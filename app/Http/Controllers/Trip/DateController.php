@@ -32,6 +32,15 @@ class DateController extends Controller
         return DateResource::collection($trip->dates);
     }
 
+    public function getPackages($slug)
+    {
+        $trip = Trip::where('slug', $slug)->where('agency_id', userAgency('id'))->first('id');
+        if (!$trip) {
+            return ApiResponse::error(message: 'Tour not found');
+        }
+
+        return response()->json($trip->packages()->select('id', 'name')->get());
+    }
     public function store(string $slug, DateStoreRequest $request)
     {
         try {
@@ -95,6 +104,7 @@ class DateController extends Controller
                             'trip_price_category_id' => $categoryArray[$price['for']],
                         ],
                         [
+                            'trip_package_id'     => $price['packageId'],
                             'selling_price'       => $price['sellingPrice'],
                             'selling_type'        => $price['sellingType'],
                             'group_discount_type' => $price['groupDiscountType'],

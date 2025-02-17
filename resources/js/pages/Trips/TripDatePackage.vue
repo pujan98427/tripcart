@@ -1,20 +1,140 @@
 <script setup lang="ts">
 import Accordion from "@/components/Accordion.vue";
 import Input from "@/components/Input.vue";
+import {usePackageStore} from "@/store/usePackageStore";
+import { useTripStore } from "@/store/useTripStore";
+import { PropType, ref } from 'vue';
+import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
 
+interface PricingInterface {
+  for: string;
+  packageId?: string;
+  sellingPrice: number | null;
+  sellingType: string;
+  crossedPrice: number | null;
+  isSellingPriceChanged: boolean;
+  groupDiscountType: string;
+  discounts: any[];
+  groupSizeDiscounts: any[];
+}
+
+const props = defineProps({
+  datePricing: {
+    type: Array as PropType<PricingInterface[]>,
+    required: true
+  }
+});
+
+const modifyCategoryLabel = (category: string) => {
+  return category.charAt(0).toUpperCase() + category.slice(1);
+};
+
+const packageStore = usePackageStore();
+const useTrip = useTripStore();
+
+// For discount modal
+const showDiscountModel = ref(false);
+const selectedPriceIndex = ref(0);
+const discountModalTitle = ref("");
+
+function priceChange(price) {
+    // Find matching price category in useTrip.pricing
+    const originalPrice = useTrip.pricing.find(p => p.for === price.for);
+    
+    if (!originalPrice || !price.sellingPrice) {
+        price.isSellingPriceChanged = false;
+        return;
+    }
+
+    // Check if selling types match and price is different
+    if (
+        originalPrice.sellingType === price.sellingType && 
+        originalPrice.sellingPrice !== price.sellingPrice &&
+        price.sellingPrice > 0
+    ) {
+        price.isSellingPriceChanged = true;
+    } else {
+        price.isSellingPriceChanged = false;
+    }
+}
+
+function openGroupDiscountModal(category: string, priceIndex: number, price) {
+    showDiscountModel.value = true;
+    selectedPriceIndex.value = priceIndex;
+    discountModalTitle.value = category;
+
+    // Initialize discounts if empty
+    if (!price.discounts.length) {
+        price.discounts.push({
+            min: 1,
+            max: null,
+            amount: price.sellingPrice ?? null,
+        });
+    }
+
+    // Initialize group size discounts if empty
+    if (!price.groupSizeDiscounts.length) {
+        const originalPrice = useTrip.pricing.find(p => p.for === price.for);
+        price.groupSizeDiscounts = originalPrice?.groupSizeDiscounts?.map(discount => ({
+            ...discount,
+            is_active: false
+        })) ?? [];
+    }
+}
+
+function calculatePriceDiscount(discountIndex: number): void {
+    const currentPrice = props.datePricing[selectedPriceIndex.value];
+    const currentMinValue = Number(currentPrice.discounts[discountIndex].min);
+    const currentMaxValue = Number(currentPrice.discounts[discountIndex].max);
+
+    if (currentMaxValue <= 0) {
+        currentPrice.discounts.length = discountIndex ? discountIndex : 1;
+        return;
+    }
+
+    if (discountIndex === 0) {
+        currentPrice.discounts[0].min = 1;
+        if (currentMaxValue < 2) {
+            currentPrice.discounts[0].max = 2;
+        } else {
+            if (currentPrice.discounts.length === 1) {
+                currentPrice.discounts.push({
+                    min: currentMaxValue + 1,
+                    max: null,
+                    amount: currentPrice.sellingPrice ?? null,
+                });
+            } else {
+                currentPrice.discounts[discountIndex + 1].min = currentMaxValue + 1;
+            }
+        }
+        return;
+    }
+
+    if (currentMinValue < currentMaxValue) {
+        if (currentPrice.discounts.length - 1 === discountIndex) {
+            currentPrice.discounts.push({
+                min: currentMaxValue + 1,
+                max: null,
+                amount: currentPrice.sellingPrice,
+            });
+        } else {
+            currentPrice.discounts[discountIndex + 1].min = currentMaxValue + 1;
+        }
+    }
+}
 </script>
 
 <template>
     <div class="mt-6">
         <div class="space-y-5">
-            <div class="bg-base-20 rounded-xl p-1">
+            <div v-for="(tripPackage, index) in packageStore.packages" :key="index" class="bg-base-20 rounded-xl p-1">
                 <Accordion :class="'py-1  px-6'">
                     <template #AccodionTitle>
-                        <h4 class="leading-[1.6]">Budget Explorer</h4>
+                        <h4 class="leading-[1.6]">{{ tripPackage.name}}</h4>
                     </template>
                     <div class="px-6 pt-4 pb-6 bg-white rounded-lg">
-                        <!-- adult -->
-                        <div class="space-y-5 mt-5">
+                        <!-- category wise price -->
+                        <div v-for="(price, priceIndex) in props.datePricing" :key="priceIndex" class="space-y-5 mt-5">
                             <div
                                 class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
                             >
@@ -22,7 +142,7 @@ import Input from "@/components/Input.vue";
                                     <label
                                         class="text-sm font-medium text-base-100"
                                         for="package_type"
-                                        >Selling Price (Adult)
+                                        >Selling Price ({{ modifyCategoryLabel(price.for) }})
                                     </label>
                                 </div>
                                 <div class="flex-1">
@@ -37,18 +157,21 @@ import Input from "@/components/Input.vue";
                                             id="custom_payment_price"
                                             class="w-full border-transparent"
                                             type="text"
+                                            v-model="price.sellingPrice"
+                                            @input="priceChange(price)"
                                         />
                                     </div>
                                 </div>
                             </div>
                             <div
+                                v-if="price.isSellingPriceChanged"
                                 class="flex  flex-col tablet-md:flex-row gap:4 md:gap-8"
                             >
                                 <div class="basis-[280px]">
                                     <label
                                         class="text-sm font-medium text-base-100"
                                         for="package_type"
-                                        >Crossed Price (Adult)
+                                        >Crossed Price ({{ modifyCategoryLabel(price.for) }})
                                     </label>
                                 </div>
                                 <div class="flex-1">
@@ -63,6 +186,7 @@ import Input from "@/components/Input.vue";
                                             id="custom_payment_price"
                                             class="w-full border-transparent"
                                             type="text"
+                                            v-model="price.crossedPrice"
                                         />
                                     </div>
                                     <p
@@ -72,62 +196,10 @@ import Input from "@/components/Input.vue";
                                         price
                                         <span
                                             class="text-primary-100 transition-all underline underline-offset-4 hover:underline-offset-[6px] cursor-pointer"
+                                            @click="openGroupDiscountModal(modifyCategoryLabel(price.for), priceIndex, price)"
                                             >from here.</span
                                         >
                                     </p>
-                                </div>
-                            </div>
-                            <div
-                                class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
-                            >
-                                <div class="basis-[280px]">
-                                    <label
-                                        class="text-sm font-medium text-base-100"
-                                        for="package_type"
-                                        >Selling Price (Adult)
-                                    </label>
-                                </div>
-                                <div class="flex-1">
-                                    <div
-                                        class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
-                                    >
-                                        <span
-                                            class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                            >USD $</span
-                                        >
-                                        <Input
-                                            id="custom_payment_price"
-                                            class="w-full border-transparent"
-                                            type="text"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                            <div
-                                class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
-                            >
-                                <div class="basis-[280px]">
-                                    <label
-                                        class="text-sm font-medium text-base-100"
-                                        for="package_type"
-                                        >Crossed Price (Adult)
-                                    </label>
-                                </div>
-                                <div class="flex-1">
-                                    <div
-                                        class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
-                                    >
-                                        <span
-                                            class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                            >USD $</span
-                                        >
-                                        <Input
-                                            id="custom_payment_price"
-                                            class="w-full border-transparent"
-                                            type="text"
-                                        />
-                                    </div>
-                                    
                                 </div>
                             </div>
                         </div>
@@ -136,4 +208,69 @@ import Input from "@/components/Input.vue";
             </div>
         </div>
     </div>
+
+    <the-discount-modal
+        :price-category-title="discountModalTitle"
+        :toggle="showDiscountModel"
+        @close-modal="showDiscountModel = !showDiscountModel"
+    >
+        <div v-if="props.datePricing[selectedPriceIndex]">
+            <div class="flex gap-5">
+                <div class="">
+                    <div class="inline-flex items-center gap-1.5 mb-1.5">
+                        <label
+                            for="email_address"
+                            class="text-sm font-medium text-base-100"
+                        >Number of {{ discountModalTitle }}</label>
+                    </div>
+                    <div class="space-y-4">
+                        <div
+                            class="flex items-center"
+                            v-for="(discount, discountIndex) in props.datePricing[selectedPriceIndex].discounts"
+                            :key="discountIndex"
+                        >
+                            <Input
+                                v-model="discount.min"
+                                type="number"
+                                min="0"
+                                readonly
+                                tabindex="-1"
+                            />
+                            <span class="text-black inline-block mx-3">-</span>
+                            <Input
+                                v-model="discount.max"
+                                type="number"
+                                min="0"
+                                placeholder="Unlimited"
+                                @update:model-value="calculatePriceDiscount(discountIndex)"
+                                autofocus
+                            />
+                        </div>
+                    </div>
+                </div>
+                <div class="">
+                    <div class="inline-flex items-center gap-1.5 mb-1.5">
+                        <label
+                            for="email_address"
+                            class="text-sm font-medium text-base-100"
+                        >Price/Person</label>
+                    </div>
+                    <div class="space-y-4">
+                        <div
+                            class="flex items-center"
+                            v-for="(discount, discountIndex) in props.datePricing[selectedPriceIndex].discounts"
+                            :key="discountIndex"
+                        >
+                            <Input
+                                v-model="discount.amount"
+                                type="number"
+                                min="0"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-base-20 pt-6 mt-6"></div>
+        </div>
+    </the-discount-modal>
 </template>

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
 import Input from "@/components/Input.vue";
-import Button from "@/components/Button.vue";
 import SelectField from "@/components/SelectField.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -16,12 +15,13 @@ import { weeks, months } from "@/helpers/dateProvider.ts";
 import { useTripStore } from "@/store/useTripStore";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
-import duration from "@/config/sellingTypes";
 import monthToReadableLabel from "@/helpers/monthProvider";
 import { DateInterface } from "@/helpers/tripDateTypes.ts";
 import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
+import {usePackageStore} from "@/store/usePackageStore";
+
 import {
     checkTripExists,
     getCurrency,
@@ -38,12 +38,10 @@ import DeleteModal from "@/components/DeleteModal.vue";
 import ArticleLoader from "@/components/ArticleLoader.vue";
 import AddInsideCircleSvg from "@/svgs/AddInsideCircleSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
-import MoonSvg from "@/svgs/MoonSvg.vue";
-import AddSvg from "@/svgs/AddSvg.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import TripDatePackage from "./TripDatePackage.vue";
 
 const useAuth = useAuthStore();
+const packageStore = usePackageStore();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const currency = ref([]);
@@ -146,7 +144,7 @@ const checkIfTripExists = async (slug = "") => {
         console.log(error);
     }
 };
-function datePricingGenerator(): Array<T> {
+function datePricingGenerator(): Array<any> {
     const filteredPricingDate = useTrip.pricing.filter(
         (price) => price.sellingPrice,
     );
@@ -168,6 +166,7 @@ function datePricingGenerator(): Array<T> {
     return filteredPricingDate.map(function (price) {
         return {
             for: price?.for,
+            packageId: price?.tripPackageId,
             sellingPrice: price?.sellingPrice ?? null,
             sellingType: price?.sellingType ?? "per_person",
             crossedPrice: price?.crossedPrice ?? null,
@@ -497,10 +496,17 @@ onMounted(async () => {
     );
 
     await getCurrencies();
+    await packageStore.initializePackageType(generalTrip.value.slug);
+
     if (location.name === "trips-edit") {
         await fetchDates();
         await fetchPriceCategory();
         await fetchBlockDates();
+        await packageStore.getPackages(generalTrip.value.slug);
+        if (packageStore.packageType == "multiple") {
+            const response = await getTripPriceCategory(useTrip.getOldSlug);
+            useTrip.pricing = response.data.data;
+        }
     }
 
     onEvent("tripChangeEventHandler", (data) => {
@@ -954,7 +960,7 @@ const navigation = ref([
                                 </template>
 
                                 <div class="mt-4 px-6 pb-5" >
-                                    <div class="border-b border-base-20">
+                                    <div v-if="packageStore.packageType == 'multiple'" class="border-b border-base-20">
                                         <nav
                                             aria-label="Tabs"
                                             class="-mb-px flex space-x-5"
@@ -979,7 +985,7 @@ const navigation = ref([
                                             </button>
                                         </nav>
                                     </div>
-                                    <div class="space-y-6 mt-5" v-if="currentNavigation.key === 'general'">
+                                    <div class="space-y-6 mt-5" v-if="currentNavigation.key === 'general' || packageStore.packageType == 'single'">
                                         <!-- field -->
                                         <div>
                                             <div
@@ -1071,6 +1077,7 @@ const navigation = ref([
                                         </div>
 
                                         <template
+                                            v-if="packageStore.packageType == 'single'"
                                             v-for="(
                                                 price, __index
                                             ) in date.pricing"
@@ -1128,23 +1135,6 @@ const navigation = ref([
                                                                 v-optimistic
                                                                 v-numericOnly
                                                             />
-                                                            <!-- <SelectField
-                                                                :lists="
-                                                                    duration
-                                                                "
-                                                                valueKey="slug"
-                                                                nameKey="title"
-                                                                class="max-w-[144px] w-full"
-                                                                v-model="
-                                                                    price.sellingType
-                                                                "
-                                                                @update:model-value="
-                                                                    priceChange(
-                                                                        index,
-                                                                        __index,
-                                                                    )
-                                                                "
-                                                            /> -->
                                                         </div>
 
                                                         <ValidationError
@@ -1192,10 +1182,10 @@ const navigation = ref([
                                                                             .for
                                                                     ]
                                                                 }})
-                                                              
+
                                                             </label>
                                                         </div>
-                                                        
+
                                                         <div class="flex-1 max-w-[320px]">
                                                         <div
                                                             class="flex items-center gap-1.5  pl-1 rounded border border-base-30"
@@ -1221,7 +1211,7 @@ const navigation = ref([
                                                                 v-optimistic
                                                                 v-numericOnly
                                                             />
-                                                           
+
                                                         </div>
 
                                                         <ValidationError
@@ -1265,7 +1255,7 @@ const navigation = ref([
                                                     >
                                                 </p>
                                             </div>
-                                            <!--                                            show error message if there is any error message for groupSizeDiscounts-->
+                                            <!--show error message if there is any error message for groupSizeDiscounts-->
                                             <ValidationError
                                                 v-if="
                                                     Object.keys(
@@ -1764,7 +1754,7 @@ const navigation = ref([
                                     </div>
                                     <template v-if="currentNavigation.key === 'packages'">
                                         <div class="space-y-6 mt-5">
-                                            <TripDatePackage />
+                                            <TripDatePackage :datePricing="date.pricing"/>
                                         </div>
                                     </template>
                                 </div>
@@ -1929,12 +1919,6 @@ const navigation = ref([
                     </template>
                 </form>
             </div>
-            <!-- <Button
-                @button-clicked="saveDate"
-                classes=" mt-8"
-            >
-                Save & Continue
-            </Button> -->
         </div>
         <the-discount-modal
             :price-category-title="discountModalTitle"

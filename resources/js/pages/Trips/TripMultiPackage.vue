@@ -30,6 +30,7 @@ import DeleteModal from "@/components/DeleteModal.vue";
 
 // Add interfaces for type safety
 interface PackageGeneral {
+    slug: string;
     name: string;
     label: string;
     is_default: boolean;
@@ -120,14 +121,15 @@ onMounted(async () => {
         tourPackages.value = [
             {
                 general: {
+                    slug: "",
                     name: "Default",
                     label: "",
                     is_default: true,
                 },
                 priceCategories: [...useTrip.priceCategories.map((category) => ({
                     key: category.slug,
-                    selling_price: 0,
-                    crossed_price: 0,
+                    selling_price: null,
+                    crossed_price: null,
                     min_pax: 1,
                     max_pax: null,
                     is_group_discount_enabled:false,
@@ -151,14 +153,15 @@ onUnmounted(() => {
 function addNewPackage() {
     tourPackages.value.push({
         general: {
+            slug: "",
             name: `Package ${tourPackages.value.length + 1}`,
             label: "",
             is_default: false,
         },
         priceCategories: [...useTrip.priceCategories.map((category) => ({
             key: category.slug,
-            selling_price: 0,
-            crossed_price: 0,
+            selling_price: null,
+            crossed_price: null,
             min_pax: 1,
             max_pax: 0,
             is_group_discount_enabled: false,
