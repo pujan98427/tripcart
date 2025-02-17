@@ -169,10 +169,12 @@
 <script>
     let page = 2;
     let hasMorePages = true;
+    let isLoading = false;
     function loadMoreReviews() {
-        if (!hasMorePages) {
+        if (!hasMorePages || isLoading) {
             return;
         }
+        isLoading = true;
         const url = `{{ secureURL(route('reviews.loadmore')) }}`;
         let loadMoreBtn = document.getElementById("load-more-btn");
         let reviewsContainer = document.getElementById("reviews-container");
@@ -197,6 +199,8 @@
             })
             .catch(error => {
                 console.error("Error loading reviews:", error);
+            }).finally(() => {
+                isLoading = false;
             });
     }
 </script>
