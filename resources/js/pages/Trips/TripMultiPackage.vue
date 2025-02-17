@@ -26,6 +26,8 @@ import { Image } from "@/services/gallery/types.ts";
 import DragSvg from "@/svgs/DragSvg.vue";
 import List from "@editorjs/list";
 import {getSelectedTools} from "@/editorjs/editorTools.ts";
+import DeleteModal from "@/components/DeleteModal.vue";
+
 // Add interfaces for type safety
 interface PackageGeneral {
     name: string;
@@ -53,6 +55,7 @@ interface PackageDetails {
     gallery: Array<Image>;
     highlights: string;
     description: string;
+    confirm_while_delete: boolean;
 }
 
 interface TourPackage {
@@ -117,8 +120,8 @@ onMounted(async () => {
         tourPackages.value = [
             {
                 general: {
-                    name: "Budget Explorer",
-                    label: "Recommended",
+                    name: "Default",
+                    label: "",
                     is_default: true,
                 },
                 priceCategories: [...useTrip.priceCategories.map((category) => ({
@@ -134,6 +137,7 @@ onMounted(async () => {
                     gallery: [],
                     highlights: "",
                     description: "",
+                    confirm_while_delete: false,
                 },
             },
         ];
@@ -164,12 +168,40 @@ function addNewPackage() {
             gallery: [],
             highlights: "",
             description: "",
+            confirm_while_delete: false,
         },
     });
 }
+
+// Add ref for delete modal
+const showDeleteModal = ref(false);
+const packageToDelete = ref(null);
+
+// Update removeTourPackage function
 function removeTourPackage(index) {
-    tourPackages.value.splice(index, 1);
-    handleDefaultPackageChange();
+    if (tourPackages.value[index].details.confirm_while_delete) {
+        packageToDelete.value = index;
+        showDeleteModal.value = true;
+    } else {
+        tourPackages.value.splice(index, 1);
+        handleDefaultPackageChange();
+    }
+}
+
+// Add function to handle confirmed deletion
+function handleConfirmDelete() {
+    if (packageToDelete.value !== null) {
+        tourPackages.value.splice(packageToDelete.value, 1);
+        handleDefaultPackageChange();
+        showDeleteModal.value = false;
+        packageToDelete.value = null;
+    }
+}
+
+// Add function to handle cancel deletion
+function handleCancelDelete() {
+    showDeleteModal.value = false;
+    packageToDelete.value = null;
 }
 
 function updateDiscounts(packageIndex: number, categoryIndex: number, discountIndex: number): void {
@@ -497,6 +529,7 @@ defineExpose({
                                                     v-model="priceCategory.selling_price"
                                                     class="w-full border-transparent"
                                                     type="text"
+                                                    placeholder="250"
                                                 />
                                             </div>
                                         </div>
@@ -536,6 +569,7 @@ defineExpose({
                                                     v-model="priceCategory.crossed_price"
                                                     class="w-full border-transparent"
                                                     type="text"
+                                                    placeholder="320"
                                                 />
                                             </div>
                                         </div>
@@ -901,6 +935,14 @@ defineExpose({
             title="Gallery Image"
             :select-multiple="true"
             @file-selected="(images) => updateSelectedImages(images, currentGalleryPackageIndex)"
+        />
+
+        <!-- Add DeleteModal component -->
+        <DeleteModal
+            v-if="showDeleteModal"
+            title="Delete Package"
+            @cancel-delete="handleCancelDelete"
+            @confirm-delete="handleConfirmDelete"
         />
     </div>
 </template>

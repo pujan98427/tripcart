@@ -187,12 +187,11 @@ class PageController extends Controller
         ], 'Fetched successfully');
     }
 
-    public function getCustomerReview(Request $request)
+    public function getCustomerReview(Request $request, CustomFormService $customFormService)
     {
         $view = '';
         if($request->has('slugs') && $request->slugs){
-            $selectedReviews = $request->slugs;
-            $view = view("frontend.reviews.customer-review", compact('selectedReviews'))->render();
+            $view = $customFormService->getCustomerReview($request->slugs);
         }
         return ApiResponse::success([
             'customerReviewHtml' => $view,
