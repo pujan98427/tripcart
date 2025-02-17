@@ -327,10 +327,10 @@ function toggleSeoImageDialog(socialType) {
                                     >
                                 </div>
                                 <div class="flex-1 flex items-center gap-1.5">
-                                    <div class="flex items-center flex-1">
+                                    <div class="flex items-center flex-1 max-w-[676px]">
                                         <Input
                                             type="url"
-                                            class="text-base-40 pointer-events-none !border-r-0 basis-[236px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
+                                            class="text-base-40 pointer-events-none !border-r-0 basis-[286px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
                                             :value="`${finalUrl}/`"
                                             readonly
                                         />
@@ -347,6 +347,13 @@ function toggleSeoImageDialog(socialType) {
                                             class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
                                         />
                                     </div>
+                                    <button
+                                    @click.prevent="toggleDefaultSeoModal('tour')"
+                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                >
+                                    <span><RankSvg /></span>
+                                    SEO
+                                </button>
                                     <PreviewLink
                                         :url="`${finalUrl}/${seoData.trip ?? ''}/`"
                                     />
@@ -355,13 +362,7 @@ function toggleSeoImageDialog(socialType) {
                                         :errors="validationErrors.trip"
                                     />
                                 </div>
-                                <button
-                                    @click.prevent="toggleDefaultSeoModal('tour')"
-                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
-                                >
-                                    <span><RankSvg /></span>
-                                    SEO
-                                </button>
+                                
                             </div>
                             <!-- field  -->
                             <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -377,10 +378,10 @@ function toggleSeoImageDialog(socialType) {
                                 </div>
 
                                 <div class="flex-1 flex items-center gap-1.5">
-                                    <div class="flex items-center flex-1">
+                                    <div class="flex items-center flex-1 ">
                                         <Input
                                             type="url"
-                                            class="text-base-40 pointer-events-none !border-r-0 basis-[236px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
+                                            class="text-base-40 pointer-events-none !border-r-0 basis-[286px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
                                             :value="`${finalUrl}/`"
                                             readonly
                                         />
@@ -422,10 +423,10 @@ function toggleSeoImageDialog(socialType) {
                                 </div>
 
                                 <div class="flex-1 flex items-center gap-1.5">
-                                    <div class="flex items-center flex-1">
+                                    <div class="flex items-center flex-1 ">
                                         <Input
                                             type="url"
-                                            class="text-base-40 pointer-events-none !border-r-0 basis-[236px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
+                                            class="text-base-40 pointer-events-none !border-r-0 basis-[286px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
                                             :value="`${finalUrl}/`"
                                             readonly
                                         />
@@ -467,10 +468,10 @@ function toggleSeoImageDialog(socialType) {
                                 </div>
 
                                 <div class="flex-1 flex items-center gap-1.5">
-                                    <div class="flex items-center flex-1">
+                                    <div class="flex items-center flex-1 max-w-[676px]">
                                         <Input
                                             type="url"
-                                            class="text-base-40 pointer-events-none !border-r-0 basis-[236px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
+                                            class="text-base-40 pointer-events-none !border-r-0 basis-[286px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
                                             :value="`${finalUrl}/`"
                                             readonly
                                         />
@@ -487,6 +488,13 @@ function toggleSeoImageDialog(socialType) {
                                             class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
                                         />
                                     </div>
+                                    <button
+                                    @click.prevent="toggleDefaultSeoModal('blog')"
+                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                >
+                                    <span><RankSvg /></span>
+                                    SEO
+                                </button>
                                     <PreviewLink
                                         :url="`${finalUrl}/${seoData.post ?? ''}/`"
                                     />
@@ -495,13 +503,7 @@ function toggleSeoImageDialog(socialType) {
                                         :errors="validationErrors.post"
                                     />
                                 </div>
-                                <button
-                                    @click.prevent="toggleDefaultSeoModal('blog')"
-                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
-                                >
-                                    <span><RankSvg /></span>
-                                    SEO
-                                </button>
+                                
                             </div>
                             <!-- post category  -->
                             <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -517,10 +519,10 @@ function toggleSeoImageDialog(socialType) {
                                 </div>
 
                                 <div class="flex-1 flex items-center gap-1.5">
-                                    <div class="flex items-center flex-1">
+                                    <div class="flex items-center flex-1 ">
                                         <Input
                                             type="url"
-                                            class="text-base-40 pointer-events-none !border-r-0 basis-[236px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
+                                            class="text-base-40 pointer-events-none !border-r-0 basis-[286px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
                                             :value="`${finalUrl}/`"
                                             readonly
                                         />
@@ -557,10 +559,10 @@ function toggleSeoImageDialog(socialType) {
                                 </div>
 
                                 <div class="flex-1 flex items-center gap-1.5">
-                                    <div class="flex items-center flex-1">
+                                    <div class="flex items-center flex-1 max-w-[676px]">
                                         <Input
                                             type="url"
-                                            class="text-base-40 pointer-events-none !border-r-0 basis-[236px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
+                                            class="text-base-40 pointer-events-none !border-r-0 basis-[286px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
                                             :value="`${finalUrl}/`"
                                             readonly
                                         />
@@ -577,6 +579,13 @@ function toggleSeoImageDialog(socialType) {
                                             class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
                                         />
                                     </div>
+                                    <button
+                                    @click.prevent="toggleDefaultSeoModal('account')"
+                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                >
+                                    <span><RankSvg /></span>
+                                    SEO
+                                </button>
                                     <PreviewLink
                                         :url="`${finalUrl}/${seoData.client_account ?? ''}/`"
                                     />
@@ -585,13 +594,7 @@ function toggleSeoImageDialog(socialType) {
                                         :errors="validationErrors.client_account"
                                     />
                                 </div>
-                                <button
-                                    @click.prevent="toggleDefaultSeoModal('account')"
-                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
-                                >
-                                    <span><RankSvg /></span>
-                                    SEO
-                                </button>
+                                
                             </div>
                         </div>
 
