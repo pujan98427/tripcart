@@ -2,6 +2,7 @@ import vue from "@vitejs/plugin-vue";
 import laravel from "laravel-vite-plugin";
 import path from "path";
 import { defineConfig } from "vite";
+
 export default defineConfig((configEnv) => {
     const isServe = configEnv.command === "serve";
     return {
@@ -42,3 +43,4 @@ export default defineConfig((configEnv) => {
         } : undefined
     }
 });
+
