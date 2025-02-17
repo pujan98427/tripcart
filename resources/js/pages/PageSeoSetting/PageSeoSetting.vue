@@ -344,10 +344,10 @@ const fetchSocialSeoSetting = async (): void => {
                     selectedOption.value.toLowerCase(),
                 );
             }
-            if(generalSeoDetails.value.title){
+            if(generalSeoDetails.value.title && !socialFormData.value[socialType].title){
                 socialFormData.value[socialType].title = generalSeoDetails.value.title;
             }
-            if(generalSeoDetails.value.description){
+            if(generalSeoDetails.value.description && !socialFormData.value[socialType].description){
                 socialFormData.value[socialType].description = generalSeoDetails.value.description;
             }
         }
