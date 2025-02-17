@@ -90,12 +90,12 @@ onUnmounted(() => {
 });
 
 // Watch for changes and emit events
-const handleInputChange = () => {
-    emitEvent('tripChangeEventHandler', {
-        component: 'CustomBookingLink',
-        is_updated: true
-    });
-};
+// const handleInputChange = () => {
+//     emitEvent('tripChangeEventHandler', {
+//         component: 'CustomBookingLink',
+//         is_updated: true
+//     });
+// };
 </script>
 <template>
     <div>
