@@ -75,7 +75,7 @@
                     </div>
                 </div>
                 <div class="mt-12">
-                    <div class="-mt-6 sm:columns-2 gap-6 lg:columns-3">
+                    <div class="mt-6 sm:columns-2 gap-6 lg:columns-3" id="reviews-container">
                         @foreach ($reviews['data'] as $review)
                             <div class="pt-6 sm:inline-block sm:w-full">
                                 <figure
@@ -149,7 +149,7 @@
                         @endforeach
                     </div>
                     <div class="mt-12 text-center">
-                        <x-button class="px-6 py-2.5">Load More...</x-button>
+                        <x-button onclick="loadMoreReviews()" class="px-6 py-2.5">Load More...</x-button>
                     </div>
                 </div>
             </div>

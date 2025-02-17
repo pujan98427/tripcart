@@ -165,6 +165,31 @@
 @endsection
 
 @push("scripts")
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+    let page = 1;
+    function loadMoreReviews() {
+        const url = `{{ route('reviews.loadmore') }}?page=${page + 1}`;
+        let loadMoreBtn = document.getElementById("load-more-btn");
+        let reviewsContainer = document.getElementById("reviews-container");
+
+        axios.get(url)
+            .then(response => {
+                if (response.data.html) {
+                    reviewsContainer.insertAdjacentHTML('beforeend', response.data.html);
+                }
+                if (!response.data.has_more_pages) {
+                    loadMoreBtn.style.display = "none";
+                }
+                if (response.data.has_more_pages && response.data.next_page) {
+                    page = response.data.next_page;
+                }
+            })
+            .catch(error => {
+                console.error("Error loading reviews:", error);
+            });
+    }
+</script>
     <script src="https://www.google.com/recaptcha/api.js" defer></script>
     <script>
         @foreach($customFormIds as $customFormId)

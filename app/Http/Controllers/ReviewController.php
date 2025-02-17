@@ -6,6 +6,7 @@ use App\Http\Resources\ReviewResource;
 use App\Models\Review;
 use Illuminate\Http\Request;
 use App\Response\ApiResponse;
+use App\Services\Form\CustomFormService;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\ReviewRetrivalService;
 use Illuminate\Http\JsonResponse;
@@ -115,6 +116,17 @@ class ReviewController extends Controller
         ReviewRetrivalService::syncRatingReviews(userAgency());
         return response()->json([
             'message' => "Saved successfully"
+        ], 200);
+    }
+
+    public function loadMoreReviews(Request $request, CustomFormService $customFormService)
+    {
+        $reviews = $customFormService->loadMoreCustomerReview();
+        $html = view("frontend.reviews.load-more-review", compact(['reviews']))->render();
+        return response()->json([
+            'html' => $html,
+            'next_page' => $reviews['next_page'],
+            'has_more_pages' => $reviews['has_more_pages'],
         ], 200);
     }
 }

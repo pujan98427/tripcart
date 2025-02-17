@@ -253,6 +253,26 @@ class CustomFormService
         return view("frontend.reviews.customer-review", compact(['selectedReviews', 'reviews']))->render();
     }
 
+    public function loadMoreCustomerReview(){
+        $perPage = 10;
+        $selectedReview = request()->has('type') ? request('type') : 'tripadvisor';
+        $page = request()->has('page') ? request('page') : 1;
+        $reviews = RatingReview::query()
+            ->with(['images', 'trips'])
+            ->where(['agency_id' => agency('id'), 'type' => $selectedReview])
+            ->latest()
+            ->paginate($perPage, ['*'], 'page', $page);
+
+        $nextPage = $reviews->currentPage() + 1;
+        $hasMorePages = $reviews->hasMorePages();
+        
+        return [
+            'data' => RatingReviewResource::collection($reviews)??[],
+            'next_page' => $hasMorePages ? $nextPage : null,
+            'has_more_pages' => $hasMorePages,
+        ];
+    }
+
     public function customFormFields($idColumn, $idValue, $agencyId = null)
     {
         $customFormFields = CustomForm::query()
