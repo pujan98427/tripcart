@@ -503,6 +503,16 @@ function checkAndUpdateContact(formValue, formField) {
     }
 }
 
+const checkValidation = (block,max) => {
+    if (Number(max) < Number(block.value)) {
+        block.value = max;
+        setTimeout(() => {
+            const event = new Event('input', { bubbles: true });
+            document.querySelector(`input[value="${block.value}"]`)?.dispatchEvent(event);
+        }, 0);
+    }
+}
+
 </script>
 
 <template>
@@ -1037,6 +1047,8 @@ function checkAndUpdateContact(formValue, formField) {
                                             type="number"
                                             class="inline-block text-center !appearance-none min-w-[52px] !py-2 !h-auto !px-1 text-xs sliderInput"
                                             v-model="block.value"
+                                            :max="block.max ? block.max : 12"
+                                            @change="checkValidation(block, (block.max ? Number(block.max) : 12))"
                                         />
                                     </div>
                                 </div>
@@ -2083,6 +2095,8 @@ function checkAndUpdateContact(formValue, formField) {
                                                 type="number"
                                                 class="inline-block text-center !appearance-none min-w-[52px] !py-2 !h-auto pl-1 pr-5 text-xs sliderInput"
                                                 v-model="option.value"
+                                                :max="option.max ? Number(option.max) : 100"
+                                                @change="checkValidation(option, (option.max ? Number(option.max) : 100))"
                                             />
 
                                             <span
