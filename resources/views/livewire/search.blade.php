@@ -477,7 +477,7 @@
                     <div class="max-[1200px]:px-4">
                         <div class="flex items-center justify-between">
                             <h1 class="text-tc_4xl page-title">
-                                {{ $title }}
+                                {{ issetVal(isset($seoMataHeaders["title"]) && $seoMataHeaders["title"] ? $seoMataHeaders["title"]: $title) }}
                             </h1>
                             @if ($trips->total() > 0)
                                 <select wire:change="setSorting($event.target.value)" aria-label="trip sorting"
