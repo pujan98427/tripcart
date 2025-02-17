@@ -22,6 +22,7 @@ import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { useEventBus } from "@/eventBus";
 import PreviewLink from "@/components/PreviewLink.vue";
+import CustomBookingLink from "./CustomBookingLink.vue";
 import TripReviewSetting from "./TripReview/TripReviewSetting.vue";
 const { onEvent, offEvent } = useEventBus();
 
@@ -61,6 +62,8 @@ const customizeField = computed(() => {
             return ExtraServices;
         case "TripRoomSetting":
             return TripRoomSetting;
+        case "CustomBookingLinkSetting":
+            return CustomBookingLink;
         default:
             return TripGeneralSetting;
     }

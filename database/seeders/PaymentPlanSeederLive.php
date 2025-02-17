@@ -14,11 +14,11 @@ class PaymentPlanSeederLive extends Seeder
      */
     public function run(): void
     {
-        Schema::disableForeignKeyConstraints();
-        DB::table('payment_plans')->truncate();
-        DB::table('agency_subscriptions')->truncate();
-        DB::table('users')->update(['stripe_id' => null]);
-        Schema::enableForeignKeyConstraints();
+        // Schema::disableForeignKeyConstraints();
+        // DB::table('payment_plans')->truncate();
+        // DB::table('agency_subscriptions')->truncate();
+        // DB::table('users')->update(['stripe_id' => null]);
+        // Schema::enableForeignKeyConstraints();
         $plans =
             [
                 [
@@ -155,6 +155,14 @@ class PaymentPlanSeederLive extends Seeder
                             "size" => 0,
                             "order" => 16,
                             "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
+                        ],
+                        [
+                            "title" => "Custom booking link",
+                            "slug" => "custom-booking-link",
+                            "is_available" => false,
+                            "size" => 0,
+                            "order" => 17,
+                            "tooltip" => "Create a custom booking link for your tours and activities. This can be used to share the booking link with your customers."
                         ],
                     ]
                 ],
@@ -293,6 +301,14 @@ class PaymentPlanSeederLive extends Seeder
                             "order" => 16,
                             "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
                         ],
+                        [
+                            "title" => "Custom booking link",
+                            "slug" => "custom-booking-link",
+                            "is_available" => true,
+                            "size" => 1,
+                            "order" => 17,
+                            "tooltip" => "Create a custom booking link for your tours and activities. This can be used to share the booking link with your customers."
+                        ],
                     ]
                 ],
                 [
@@ -430,9 +446,17 @@ class PaymentPlanSeederLive extends Seeder
                             "order" => 16,
                             "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
                         ],
+                        [
+                            "title" => "Custom booking link",
+                            "slug" => "custom-booking-link",
+                            "is_available" => true,
+                            "size" => 1,
+                            "order" => 17,
+                            "tooltip" => "Create a custom booking link for your tours and activities. This can be used to share the booking link with your customers."
+                        ],
                     ]
                 ],
             ];
-        collect($plans)->each(fn($plan) => PaymentPlan::create($plan));
+        collect($plans)->each(fn($plan) => PaymentPlan::updateOrCreate(['title' => $plan['title']], $plan));
     }
 }
