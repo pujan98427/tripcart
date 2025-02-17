@@ -13,6 +13,9 @@ import GridSvg from '@/svgs/GridSvg.vue';
 import { useTripStore } from "@/store/useTripStore";
 import BedSvg from '@/svgs/BedSvg.vue';
 import CalenderPlusSvg from '@/svgs/CalenderPlusSvg.vue';
+import CustomBookingLinkSvg from '@/svgs/CustomBookingLinkSvg.vue';
+import { useAuthStore } from "@/store/useAuthStore";
+const authStore = useAuthStore();
 import ReviewSvg from '@/svgs/ReviewSvg.vue';
 const tripStore = useTripStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
@@ -122,10 +125,18 @@ const asideMenus = [
    },
    {
        name: 'Accomodation',
-       icon: BedSvg,
-       event: 'TripRoomSetting',
-       type: 'menu',
-   },
+        icon: BedSvg,
+        event: 'TripRoomSetting',
+        type: 'menu',
+    },
+    {
+        name: 'Booking Link',
+        icon: CustomBookingLinkSvg,
+        event: 'CustomBookingLinkSetting',
+        type: 'menu',
+        divider: true,
+       
+    },
 ];
 
 
@@ -136,6 +147,9 @@ const activeTab = computed(() => {
 const menus = computed(() => {
     if (generalTrip.value?.type === 'single day') {
         return asideMenus.filter(item => item.name !== 'Accomodation');
+    }
+    if(!authStore.user.plansAndUsages.booking_link){
+        return asideMenus.filter(item => item.name !== 'Booking Link');
     }
     return asideMenus;
 });
