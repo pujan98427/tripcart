@@ -145,13 +145,14 @@ const activeTab = computed(() => {
 });
 
 const menus = computed(() => {
-    if (generalTrip.value?.type === 'single day') {
-        return asideMenus.filter(item => item.name !== 'Accomodation');
-    }
+    let menus = asideMenus;
     if(!authStore.user.plansAndUsages.booking_link){
-        return asideMenus.filter(item => item.name !== 'Booking Link');
+        menus= menus.filter(item => item.name !== 'Booking Link');
     }
-    return asideMenus;
+    if (generalTrip.value?.type === 'single day') {
+        menus= menus.filter(item => item.name !== 'Accomodation');
+    }    
+    return menus;
 });
 </script>
 
