@@ -88,11 +88,7 @@ class ImportController extends Controller
                      * Attach cover image to the post
                      */
                     if ($featureMedia) {
-                        $gallery = new Galleryable();
-                        $gallery->gallery_id = $featureMedia->id;
-                        $gallery->galleryable_id = $postData->id;
-                        $gallery->galleryable_type = Post::class;
-                        $gallery->save();
+                        $this->attachGalleryImage($postData, $featureMedia, Post::class);
                     }
                 }
             }
@@ -101,6 +97,17 @@ class ImportController extends Controller
             return ApiResponse::error([], $e->getMessage());
         }
     }
+
+    private function attachGalleryImage($data, $featureMedia, $type)
+    {
+        $gallery = new Galleryable();
+        $gallery->gallery_id = $featureMedia->id;
+        $gallery->galleryable_id = $data->id;
+        $gallery->galleryable_type = $type;
+        $gallery->save();
+    }
+
+    private function attachPostCategory() {}
 
     public function importPages(Request $request)
     {
@@ -131,7 +138,6 @@ class ImportController extends Controller
                     $featureMedia = $this->parseCoverImage($mediaUrl);
                     $parsedBlocks = $this->parseEditorJSBlocks($page['content']);
 
-
                     $pageData = new BlogPage();
                     $pageData->title = $title;
                     $pageData->slug = $slug;
@@ -142,14 +148,18 @@ class ImportController extends Controller
                     $pageData->save();
 
                     /**
+                     * SEO Meta
+                     */
+                    $pageData->seoSetting()->create([
+                        'title' => $post['meta_title'] ?? $title,
+                        'description' => $post['meta_description'] ?? '',
+                    ]);
+
+                    /**
                      * Attach cover image to the post
                      */
                     if ($featureMedia) {
-                        $gallery = new Galleryable();
-                        $gallery->gallery_id = $featureMedia->id;
-                        $gallery->galleryable_id = $pageData->id;
-                        $gallery->galleryable_type = Post::class;
-                        $gallery->save();
+                        $this->attachGalleryImage($pageData, $featureMedia, BlogPage::class);
                     }
                 }
             }
