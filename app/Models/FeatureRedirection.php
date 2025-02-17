@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\QueryFilters\SearchRedirection;
+use App\QueryFilters\SortBy;
 use Illuminate\Routing\Pipeline;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -22,14 +23,16 @@ class FeatureRedirection extends Model
 
     public static function filteredRedirectionList()
     {
+        $authUser = auth()->user();
         $redirection = FeatureRedirection::query()
-                        ->where('feature_id', auth()->user()->feature->id)
-                        ->where('agency_id', userAgency('id'));
+                        ->where('feature_id', $authUser->agency->feature->id)
+                        ->where('agency_id', $authUser->agency_id);
 
         return app(Pipeline::class)
             ->send($redirection)
             ->through([
                 SearchRedirection::class,
+                SortBy::class,
             ])
             ->thenReturn()
             ->paginate(request()->input('perPage', 10));

@@ -36,12 +36,11 @@ export default defineConfig((configEnv) => {
                 "@scss": path.resolve(__dirname, "resources/scss/"),
             },
         },
-        server: isServe
-            ? {
-                  host: "127.0.0.1",
-                  port: 5173,
-                  cors: true,
-              }
-            : undefined,
-    };
+        server: isServe ? {
+            host: "127.0.0.1",
+            port: 5173,
+            cors: true,
+        } : undefined
+    }
 });
+

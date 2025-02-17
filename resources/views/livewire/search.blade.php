@@ -475,11 +475,19 @@
 
                 <div class="w-full mb-8 md:mb-12">
                     <div class="max-[1200px]:px-4">
-                        <div class="flex items-center justify-between">
-                            <h1 class="text-tc_4xl page-title">
-                                {{ $title }}
-                            </h1>
-                            @if ($trips->total() > 0)
+                        <div class="flex items-center gap-6 justify-between">
+                          
+                            
+                            <div class="relative flex-1">
+                                <input type="text" wire:change="searchByKey($event.target.value)" placeholder="Search..." class=" rounded-full bg-[rgb(var(--base-color-20))] text-tc_xs border border-transparent placeholder:text-[rgb(var(--base-color-50))] pr-3.5 pl-[42px] py-3  w-full ">
+                                <button
+                                type="button"
+                                class="admin absolute top-[14px]  left-4 text-base-100 hover:text-primary-100"
+                               wire:click="searchByKey($event.target.value)"
+                            >
+                                <x-svgs.SearchSvg />
+                            </button>
+                            </div>
                                 <select wire:change="setSorting($event.target.value)" aria-label="trip sorting"
                                     class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded hidden min-[1201px]:block max-w-[260px]">
                                     <option value="created_at,desc"
@@ -493,8 +501,11 @@
                                         Z-A
                                     </option>
                                 </select>
-                            @endif
+                           
                         </div>
+                        <h1 class="text-tc_4xl mt-4 page-title">
+                            {{ $title }}
+                        </h1>
                         <div class="mt-4 description">
                             {{--                            <x-single-editor-description :content="$description" /> --}}
                             <x-editor-description :content="$description" />
@@ -1096,19 +1107,19 @@
                                                         @endif
                                                     </div>
                                                     <div class="space-y-2 mt-4 trip-meta">
-                                                        @if ($trip->destinations->count() > 0)
+                                                        @if ($trip->destinations->count() > 0 && $show_destination_info)
                                                             <x-destinations-comma-separated :showLabel="true"
                                                                 :destinations="$trip->destinations" :$seoDestinationSlug :tripId="$trip->id"
                                                                 :showMore="false" :class="'text-tc_xs'" :key="'destinations-' . $trip->id" />
                                                         @endif
 
-                                                        @if ($trip->activities->count() > 0)
+                                                        @if ($trip->activities->count() > 0 && $show_activity_info)
                                                             <x-activities-comma-separated :activities="$trip->activities"
                                                                 :seoActivitySlug="$seoActivitySlug" :tripId="$trip->id" :showMore="false"
                                                                 :key="'activities-' . $trip->id" />
                                                         @endif
 
-                                                        @if ($trip->difficultyLevel)
+                                                        @if ($trip->difficultyLevel && $show_difficulty_level)
                                                             <div
                                                                 class="flex max-[767px]:justify-between difficulty-wrapper">
                                                                 <strong
@@ -1118,10 +1129,7 @@
 
                                                                 <span
                                                                     class="inline-flex difficulty-level gap-2 text-tc_xs">
-                                                                    <a href='{{ url('/' . $seoTripSlug) . '?' . http_build_query(['difficulty' => $trip->difficultyLevel->slug]) }}'
-                                                                        aria-label="{{ $trip->difficultyLevel->title }}"
-                                                                        class="hover:text-[rgba(var(--primary-color-100),0.9)]">
-                                                                        {{ $trip->difficultyLevel->title }}</a>
+                                                                        {{ $trip->difficultyLevel->title }}
                                                                     @if ($trip->difficultyLevel->description)
                                                                         <span
                                                                             class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
@@ -1140,7 +1148,7 @@
                                                             </div>
                                                         @endif
 
-                                                        @if ($trip->age_range)
+                                                        @if ($trip->age_range && $show_age_range_info)
                                                             <div
                                                                 class="flex max-[767px]:justify-between age-range-wrapper text-tc_xs">
                                                                 <strong class="font-semibold title flex-[0_0_110px]">

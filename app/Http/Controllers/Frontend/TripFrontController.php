@@ -147,10 +147,10 @@ class TripFrontController extends Controller
                     $feature = $this->redisService->get("feature");
                     $siteKey = $feature && $feature->is_reCaptcha_enabled && $feature->reCaptcha_site_key ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
 
-                    $reviews = $this->redisService->get("reviews");
+                    $reviews = $this->redisService->get("$slug-review");
                     if (!$reviews) {
-                        $this->agencyService->updateReviewCache($agency);
-                        $reviews = $this->redisService->get("reviews");
+                        $this->tourCacheService->updateReviewCache($trip,$agency);
+                        $reviews = $this->redisService->get("$slug-review");
                     }
                     $priceCategories=[];
                     if($trip['type']=='single day'){

@@ -87,6 +87,7 @@
                         class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
                     >
                         <div class="inline-flex items-center">
+                            @if ($show_destination_info)
                             <x-destinations-comma-separated
                                 :showLabel="false"
                                 :destinations="$trip->destinations"
@@ -96,6 +97,7 @@
                                 :class="'text-tc_sm'"
                                 :key="'destinations-' . $trip->destinations"
                             />
+                            @endif
                         </div>
                         <h3 class="text-tc_lg mt-2 tour-title">
                             <a
@@ -190,7 +192,7 @@
                                     </li>
                                 @endif
 
-                                @if ($trip->difficultyLevel)
+                                @if ($trip->difficultyLevel && $show_difficulty_level)
                                     <li
                                         class="inline-flex text-tc_sm difficulty items-center flex-nowrap"
                                     >
