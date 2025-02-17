@@ -214,7 +214,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
 
                     @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
                         <section
-                            id="tripcart-review"
+                            id="reviews"
                             class="lg:mb-16 mb-8 scroll-mt-16"
                         >
                             <livewire:trip-review

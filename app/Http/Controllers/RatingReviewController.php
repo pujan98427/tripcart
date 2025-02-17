@@ -7,6 +7,7 @@ use App\Http\Resources\RatingReviewResource;
 use App\Models\RatingReview;
 use App\Services\RatingReviewService;
 use App\Models\Trip;
+use App\Services\ReviewRetrivalService;
 use Illuminate\Http\Request;
 
 
@@ -128,6 +129,7 @@ class RatingReviewController extends Controller
         $trip->show_review = $request->show_review == 'true' ? true : false;
         $trip->save();
         $selected_reviews = explode(',', $request->selected_reviews);
+        $trip->ratingReviews()->detach();
         foreach ($selected_reviews as $review) {
             $trip->ratingReviews()->syncWithoutDetaching($review);
         }
@@ -144,5 +146,22 @@ class RatingReviewController extends Controller
             'message' => 'Review deleted successfully'
         ]);
     }
-    
+
+    public function disableReview($reviewId)
+    {
+        $review = RatingReview::where('id', $reviewId)->where('agency_id', userAgency('id'))->first();
+        $review->disable_review = true;
+        $review->save();
+        return response()->json([
+            'message' => 'Review disabled successfully'
+        ]);
+    }
+
+    public function syncPlatformReviews()
+    {
+        ReviewRetrivalService::syncRatingReviews(userAgency());
+        return response()->json([
+            'message' => 'Reviews synced successfully'
+        ]);
+    }
 }

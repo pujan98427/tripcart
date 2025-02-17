@@ -184,13 +184,13 @@ class TripCacheService extends BaseCacheService
         if ($review = $agency->review) {
             $review_label = $review->review_label;
             if ($tour->ratingReviews->count() > 0) {
-                $tripadvisor_reviews = $tour->ratingReviews()->where('type', 'tripadvisor')->with('images')->get();
-                $google_reviews = $tour->ratingReviews()->where('type', 'google')->with('images')->get();
-                $trustpilot_reviews = $tour->ratingReviews()->where('type', 'trustpilot')->with('images')->get();
+                $tripadvisor_reviews = $tour->ratingReviews()->where('type', 'tripadvisor')->where('disable_review', false)->with('images')->get();
+                $google_reviews = $tour->ratingReviews()->where('type', 'google')->where('disable_review', false)->with('images')->get();
+                $trustpilot_reviews = $tour->ratingReviews()->where('type', 'trustpilot')->where('disable_review', false)->with('images')->get();
             }else{
-                $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->with('images')->where('type', 'tripadvisor')->get();
-                $google_reviews = RatingReview::where('agency_id', $agency->id)->with('images')->where('type', 'google')->get();
-                $trustpilot_reviews = RatingReview::where('agency_id', $agency->id)->with('images')->where('type', 'trustpilot')->get();
+                $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'tripadvisor')->get();
+                $google_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'google')->get();
+                $trustpilot_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'trustpilot')->get();
             }
             
             if ($tripadvisor_reviews) {

@@ -26,6 +26,7 @@ class RatingReview extends Model
         'description',
         'user_avatar',
         'review_time',
+        'disable_review',
     ];
 
     protected $casts = [
