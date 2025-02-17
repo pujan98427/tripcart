@@ -23,6 +23,7 @@ import DeleteModal from "@/components/DeleteModal.vue";
 import { createToaster } from "@/toast";
 import { useAuthStore } from "@/store/useAuthStore";
 import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
+import Pagination from "@/components/Pagination.vue";
 
 const authStore = useAuthStore();
 const router = useRouter();
@@ -32,6 +33,7 @@ const filter = ref({
     status: "",
     search: "",
     page: 1,
+    perPage: 10,
 });
 const couponList = ref<CouponList>(<CouponList>{});
 const emptyMessage = ref({
@@ -128,6 +130,21 @@ watch(
     },
     { deep: true },
 );
+function paginationData(pagination_param, page_no) {
+    switch (pagination_param) {
+        case "prev":
+            filter.value.page = filter.value.page - 1;
+            break;
+        case "page":
+            filter.value.page = page_no;
+            break;
+        case "next":
+            filter.value.page = filter.value.page + 1;
+            break;
+        default:
+            break;
+    }
+}
 </script>
 
 <template>
@@ -416,6 +433,16 @@ watch(
                                 </tbody>
                             </table>
                         </div>
+                        <Pagination
+                            v-if="
+                                couponList.meta &&
+                                couponList.meta.total > filter.perPage
+                            "
+                            :meta="couponList.meta"
+                            :class="'pb-0'"
+                            :links="couponList.links"
+                            @buttonClicked="paginationData"
+                        ></Pagination>
                     </div>
                 </div>
             </section>
