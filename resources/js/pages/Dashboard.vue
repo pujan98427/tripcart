@@ -785,7 +785,7 @@ function closeModal(){
                                         class="text-center p-5 border-t border-base-30"
                                     >
                                         <router-link
-                                            :to="{ name: 'booking-report' }"
+                                            :to="{ name: 'upcoming-tours' }"
                                             class="text-primary-100 text-sm font-medium"
                                         >
                                             View All

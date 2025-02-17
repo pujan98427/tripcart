@@ -13,6 +13,7 @@ import GridSvg from '@/svgs/GridSvg.vue';
 import { useTripStore } from "@/store/useTripStore";
 import BedSvg from '@/svgs/BedSvg.vue';
 import CalenderPlusSvg from '@/svgs/CalenderPlusSvg.vue';
+import ReviewSvg from '@/svgs/ReviewSvg.vue';
 const tripStore = useTripStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
 interface PropsInterface {
@@ -85,6 +86,13 @@ const asideMenus = [
        event: 'TripMapSetting',
        type: 'menu',
        divider: true,
+
+   },
+   {
+       name: 'Review',
+       icon: ReviewSvg,
+       event: 'TripReviewSetting',
+       type: 'menu',
 
    },
    {

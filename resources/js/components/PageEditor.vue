@@ -13,11 +13,13 @@ import Marker from "@editorjs/marker";
 import { Image } from "@/services/gallery/types.ts";
 import GalleryImage from "../editorjs/GalleryImage";
 import CustomForm from "../editorjs/CustomForm";
+import CustomerReview from "../editorjs/CustomerReview";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import Modal from "@/components/Modal.vue";
 import Api from "@/services/Api.ts";
 import { AxiosError, AxiosResponse } from "axios";
 import RadioToggle from "@/components/RadioToggle.vue";
+import CheckBox from "@/components/CheckBox.vue";
 import Button from "@/components/Button.vue";
 import Alert from "editorjs-alert";
 import Iframe from "@hammaadhrasheedh/editorjs-iframe";
@@ -26,6 +28,7 @@ interface PropsInterface {
     note?: object;
     placeholder?: string;
     customForm?: boolean;
+    customerReview?: boolean;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -36,9 +39,13 @@ const emits = defineEmits(["saveNote"]);
 
 const notes = ref(props.note);
 const customFormModal = ref(false);
+const customerReviewModal = ref(false);
 const customForms = ref([]);
+const customerReviews = ref([]);
 const selectedCustomForm = ref(null);
+const selectedCustomerReview = ref<string[]>([]);
 const addCustomForm = ref(null);
+const _addCustomerReview = ref(null);
 const editorId = props?.note?.time
     ? props.note.time
     : Math.floor(Math.random() * 10000);
@@ -135,12 +142,19 @@ if (props.customForm) {
     };
 }
 
+if (props.customerReview) {
+    tools.customerReview = {
+        class: CustomerReview,
+        config: {
+            showCustomerReviewModal: (data) => addCustomerReview(data),
+        },
+    };
+}
+
 const editor = new EditorJS({
     holder: "editorjs" + editorId,
     placeholder: props.placeholder,
-    config: {
-        minHeight: 100,
-    },
+    minHeight: 100,
     tools: tools,
     onChange: () => {
         autoSave();
@@ -192,6 +206,9 @@ function autoSave(): void {
                 if (block.type === "customForm" && block.data.customFormId === "") {
                     return false;
                 }
+                if (block.type === "customerReview" && (!block.data.customerReviewIds || block.data.customerReviewIds.length === 0)) {
+                    return false;
+                }
                 if (block.type === "image" && block.data === undefined) {
                     return false;
                 }
@@ -218,8 +235,15 @@ const addForm = (args = null) => {
     addCustomForm.value = args;
 };
 
+const addCustomerReview = (args = null) => {
+    customerReviewModal.value = true;
+    _addCustomerReview.value = args;
+    selectedCustomerReview.value = args?.selectedCustomerReview??[];
+};
+
 function closeModal() {
     customFormModal.value = false;
+    customerReviewModal.value = false;
 }
 
 const selectCustomForm = async (form) => {
@@ -244,16 +268,57 @@ const selectCustomForm = async (form) => {
     addCustomForm.value.addCustomForm(customFormHtml, customFormId);
 };
 
-onMounted(() => {
-    Api()
-        .get("custom-forms")
+const selectCustomerReview = async () => {    
+    if (!selectedCustomerReview.value || selectedCustomerReview.value.length === 0) {
+        customerReviewModal.value = false;
+        return;
+    }
+    customerReviewModal.value = false;
+    let customerReviewHtml = [];
+    await Api()
+        .post("blog-page/get-customer-review", { slugs: selectedCustomerReview.value })
         .then((response: AxiosResponse) => {
-            customForms.value = response.data.data;
+            customerReviewHtml = response.data.data.customerReviewHtml;
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
             toast.error(error.response.data.message);
         });
+    _addCustomerReview.value.saveCustomerReview(customerReviewHtml, selectedCustomerReview.value);
+};
+
+const customerReviewToggle = (slug: string) => {
+    if (selectedCustomerReview.value.includes(slug)) {
+        selectedCustomerReview.value = selectedCustomerReview.value.filter(review => review !== slug);
+    } else {
+        selectedCustomerReview.value.push(slug);
+    }
+};
+onMounted(() => {
+    if (props.customForm) {
+        Api()
+            .get("custom-forms")
+            .then((response: AxiosResponse) => {
+                customForms.value = response.data.data;
+            })
+            .catch((error: AxiosError) => {
+                // @ts-expect-error
+                toast.error(error.response.data.message);
+            });
+    }
+    
+    if (props.customerReview) {
+        Api()
+            .get("reviews/customer-reviews")
+            .then((response: AxiosResponse) => {
+                customerReviews.value = response.data.reviews;
+                selectedCustomerReview.value = response.data?.selectedReviews??[];                
+            })
+            .catch((error: AxiosError) => {
+                // @ts-expect-error
+                toast.error(error.response.data.message);
+            });
+    }
 });
 </script>
 
@@ -293,6 +358,42 @@ onMounted(() => {
                         type="button"
                         class=""
                         @click="selectCustomForm(selectedCustomForm)"
+                        >Select
+                    </Button>
+                </div>
+            </div>
+        </Modal>
+        <Modal
+            v-if="customerReviewModal"
+            :maxHeight="'min-h-[300px]'"
+            title="Select Reviews"
+            @addCustomerReview="addCustomerReview"
+            @close-modal="closeModal"
+        >
+            <div class="border-b border-base-30 my-6"></div>
+            <div class="">
+                <div class="space-y-6 pb-20">
+                    <div
+                        class="flex items-center gap-2"
+                        v-for="(customerReview, index) in customerReviews"
+                        :key="index"
+                    >
+                        <CheckBox
+                            name="customerReview[]"
+                            :label="customerReview.title"
+                            :checked="selectedCustomerReview.includes(customerReview.slug)"
+                            @click.prevent="customerReviewToggle(customerReview.slug)"
+                        />
+                    </div>
+                </div>
+
+                <div
+                    class="absolute bg-white text-right p-4 left-0 bottom-3 right-0"
+                >
+                    <Button
+                        type="button"
+                        class=""
+                        @click="selectCustomerReview()"
                         >Select
                     </Button>
                 </div>

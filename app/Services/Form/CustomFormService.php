@@ -6,9 +6,11 @@ namespace App\Services\Form;
 
 use App\Enums\IntegrationType;
 use App\Http\Resources\Form\CustomFormResource;
+use App\Http\Resources\RatingReviewResource;
 use App\Models\CustomForm;
 use App\Models\Feature;
 use App\Models\EmailIntegration;
+use App\Models\RatingReview;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Crypt;
@@ -214,11 +216,61 @@ class CustomFormService
                 }
                 $block->data->html = view("fields", compact('customFormFields', 'renderForFrontend', 'siteKey', 'recaptchaVersion'))->render();
             }
+            if ($block->type === "customerReview") {
+                $selectedReviews = $block->data?->customerReviewIds??[];
+                $block->data->html = $this->getCustomerReview($selectedReviews);
+            }
             return $block;
         });
         $description->blocks = $blocks;
 
         return $description;
+    }
+
+    public function getCustomerReview($selectedReviews=[]){
+        $perPage = 10;
+        $selectedReview = request()->has('type') ? request('type') : $selectedReviews[0]??'tripadvisor';
+        $page = request()->has('page') ? request('page') : 1;
+        $reviews = RatingReview::query()
+            ->with(['images', 'trips'])
+            ->where(['agency_id' => agency('id'), 'type' => $selectedReview])
+            ->latest()
+            ->paginate($perPage, ['*'], 'page', $page);
+
+        $nextPage = $reviews->currentPage() + 1;
+        $hasMorePages = $reviews->hasMorePages();
+        $averageRating = ceil(RatingReview::average('rating') * 10) / 10;
+        $totalReviews = RatingReview::where(['agency_id' => agency('id'), 'type' => $selectedReview])->count();
+        
+        $reviews= [
+            'selectedReview' => $selectedReview,
+            'data' => RatingReviewResource::collection($reviews)??[],
+            'next_page' => $hasMorePages ? $nextPage : null,
+            'has_more_pages' => $hasMorePages,
+            'average_rating' => $averageRating,
+            'total_reviews' => $totalReviews
+        ];
+        return view("frontend.reviews.customer-review", compact(['selectedReviews', 'reviews']))->render();
+    }
+
+    public function loadMoreCustomerReview(){
+        $perPage = 10;
+        $selectedReview = request()->has('type') ? request('type') : 'tripadvisor';
+        $page = request()->has('page') ? request('page') : 1;
+        $reviews = RatingReview::query()
+            ->with(['images', 'trips'])
+            ->where(['agency_id' => agency('id'), 'type' => $selectedReview])
+            ->latest()
+            ->paginate($perPage, ['*'], 'page', $page);
+
+        $nextPage = $reviews->currentPage() + 1;
+        $hasMorePages = $reviews->hasMorePages();
+        
+        return [
+            'data' => RatingReviewResource::collection($reviews)??[],
+            'next_page' => $hasMorePages ? $nextPage : null,
+            'has_more_pages' => $hasMorePages,
+        ];
     }
 
     public function customFormFields($idColumn, $idValue, $agencyId = null)

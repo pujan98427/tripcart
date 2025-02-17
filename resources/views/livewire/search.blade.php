@@ -1107,19 +1107,19 @@
                                                         @endif
                                                     </div>
                                                     <div class="space-y-2 mt-4 trip-meta">
-                                                        @if ($trip->destinations->count() > 0)
+                                                        @if ($trip->destinations->count() > 0 && $show_destination_info)
                                                             <x-destinations-comma-separated :showLabel="true"
                                                                 :destinations="$trip->destinations" :$seoDestinationSlug :tripId="$trip->id"
                                                                 :showMore="false" :class="'text-tc_xs'" :key="'destinations-' . $trip->id" />
                                                         @endif
 
-                                                        @if ($trip->activities->count() > 0)
+                                                        @if ($trip->activities->count() > 0 && $show_activity_info)
                                                             <x-activities-comma-separated :activities="$trip->activities"
                                                                 :seoActivitySlug="$seoActivitySlug" :tripId="$trip->id" :showMore="false"
                                                                 :key="'activities-' . $trip->id" />
                                                         @endif
 
-                                                        @if ($trip->difficultyLevel)
+                                                        @if ($trip->difficultyLevel && $show_difficulty_level)
                                                             <div
                                                                 class="flex max-[767px]:justify-between difficulty-wrapper">
                                                                 <strong
@@ -1148,7 +1148,7 @@
                                                             </div>
                                                         @endif
 
-                                                        @if ($trip->age_range)
+                                                        @if ($trip->age_range && $show_age_range_info)
                                                             <div
                                                                 class="flex max-[767px]:justify-between age-range-wrapper text-tc_xs">
                                                                 <strong class="font-semibold title flex-[0_0_110px]">
