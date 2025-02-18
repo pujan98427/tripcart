@@ -1,6 +1,7 @@
 <?php
 
 use App\CacheService\AgencyCacheService;
+use App\Enums\PaymentGatewayType;
 use App\Http\Resources\AgencySubscriptionResource;
 use App\Http\Resources\layoutSettingMapper;
 use App\Models\Agency;
@@ -402,10 +403,12 @@ if (!function_exists('planUsagesMapper')) {
             $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024 * 1024)) * 100, 2);
             $storage_used_unit = 'Bytes';
         }
-        $bookingLink = false;
-        if(PaymentGateway::with('label')->where('type', 'custom_booking_link')->exists()){
-            $gatewayStatus = PaymentGateway::with('label')->where('type', 'custom_booking_link')->first();
-            $bookingLink = (bool) $gatewayStatus->label->is_active && (bool)$customBookingLink;
+        $bookingLink = (bool)$customBookingLink;
+        if(PaymentGateway::with('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->exists()){
+            $gatewayStatus = PaymentGateway::with('label')->whereHas('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->first();
+            if($gatewayStatus){
+                $bookingLink = (bool) $gatewayStatus->label->is_active && (bool)$customBookingLink;
+            }
         }
         return [
             'storage_space' => $storage_space,
