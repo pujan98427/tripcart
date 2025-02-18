@@ -432,6 +432,9 @@ export async function fetchMultiPackages($slug) {
 export async function fetchPackageType($slug) {
     return await Api().get(`trip/${$slug}/get-package-type`);
 }
+export async function fetchPackages($slug) {
+    return await Api().get(`trip/${$slug}/get-packages`);
+}
 export async function getTripReviews(tripSlug) {
     return await Api().get(`/rating-reviews/${tripSlug}`);
 }

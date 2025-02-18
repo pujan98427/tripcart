@@ -48,13 +48,7 @@ const multiPackageRef = ref();
 
 // Function to initialize package type
 async function initializePackageType() {
-    const response = await fetchPackageType(generalTrip.value.slug);
-    // Check if trip has multiple packages
-    if (response.data.data.type === 'multiple') {
-        packageStore.packageType = 'multiple';
-    } else {
-        packageStore.packageType = 'single';
-    }
+    await packageStore.initializePackageType(generalTrip.value.slug);
 }
 
 // Add save function for single package
@@ -90,14 +84,21 @@ async function saveSinglePackage(payload: any = { is_toster: false }) {
 // Add save function for multi package
 async function saveMultiPackage() {
     try {
-        console.log(multiPackageRef.value);
         if (!multiPackageRef.value?.tourPackages) {
             throw new Error('Tour packages data not available');
         }
 
+        // Filter out price categories with null selling_price
+        const filteredTourPackages = multiPackageRef.value.tourPackages.map(pkg => ({
+            ...pkg,
+            priceCategories: pkg.priceCategories.filter(category =>
+                category.selling_price !== null && category.selling_price !== '' && category.selling_price !== undefined
+            )
+        }));
+
         const response = await saveMultiPackages(
             generalTrip.value.slug,
-            multiPackageRef.value.tourPackages
+            filteredTourPackages
         );
 
         if (response.status === 200) {

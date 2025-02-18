@@ -16,6 +16,7 @@ class TripDatePrice extends Model
     protected $fillable = [
         'trip_date_id',
         'trip_price_category_id',
+        'trip_package_id',
         'selling_price',
         'selling_type',
         'group_discount_type',
