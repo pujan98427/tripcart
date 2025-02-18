@@ -60,15 +60,8 @@
                                         @endfor
                                     </span>
                                 </span>
-                                <span>
-                                    <a
-                                        aria-label="link"
-                                        target="_blank"
-                                        rel="noopener noreferrer nofollow"
-                                        class="border-b leading-[1.2] text-tc_sm border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
-                                    >
-                                        {{$reviews['total_reviews']}} reviews
-                                    </a>
+                                <span class="underline-offset-4 text-tc_sm underline text-[rgb(var(--base-color-80))]">
+                                    {{$reviews['total_reviews']}} reviews
                                 </span>
                             </div>
                         </div>
