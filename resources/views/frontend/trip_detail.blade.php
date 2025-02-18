@@ -87,7 +87,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                     <h1 class="text-tc_5xl trip-title">{{$tripTitle }}</h1>
                    
                 {{-- Trip Info Section --}}
-
+                <div class="relative lg:pl-14 laptop-xl:pl-0">
                     <div class="mb-10">
                         <livewire:trip-info
                             :tripInfos="$tripInfos"
@@ -247,6 +247,10 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                             />
                         </section>
                     @endif
+                    <livewire:social-media 
+                            :trip="$trip"
+                        />
+                </div>
                 </div>
 
                 <div class="flex-[0_0_380px] hidden lg:block Booking-widget-container" >
@@ -272,6 +276,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
 
                 </div>
             </div>
+            <livewire:social-media-mobile :trip="$trip" />
         </div>
         @if ($dates && count($dates['dates']) > 0 || $pricing["discount_price"] || $pricing["starting_price"])
             <div
