@@ -403,7 +403,7 @@ if (!function_exists('planUsagesMapper')) {
             $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024 * 1024)) * 100, 2);
             $storage_used_unit = 'Bytes';
         }
-        $bookingLink = (bool)$customBookingLink;
+        $bookingLink = false;
         if(PaymentGateway::with('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->exists()){
             $gatewayStatus = PaymentGateway::with('label')->whereHas('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->first();
             if($gatewayStatus){
