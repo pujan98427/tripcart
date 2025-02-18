@@ -56,6 +56,7 @@ class Post extends Model
             ->with('galleries')
             ->select(['id', 'title', 'published_on', 'published', 'slug', 'status', 'description', 'created_at'])
             ->where('agency_id', userAgency('id'))
+            ->orderBy('id', 'desc')
             ->latest();
 
         return app(Pipeline::class)
@@ -104,4 +105,3 @@ class Post extends Model
         return $query->where('agency_id', userAgency('id'));
     }
 }
-
