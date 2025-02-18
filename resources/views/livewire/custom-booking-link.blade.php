@@ -7,7 +7,7 @@
 @endpush
 
 <div class="custom-booking-link {{ $parentClass ?? "" }}">
-    @if ($show_custom_booking_link)
+    @if ($show_custom_booking_link && $custom_booking_link)
         @if ($custom_booking_link->type == "external_link")
             <a
                 href="{{ $custom_booking_link->link }}"
