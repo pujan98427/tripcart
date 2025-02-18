@@ -386,3 +386,21 @@ body .footer-credit + a{
     display:  inline-flex !important;
    
 }
+
+.social-media {
+    svg {
+        filter: brightness(0) saturate(100%);
+        transition: filter 0.2s ease-in-out;
+    }
+    a:is(:hover, :focus-visible) {
+        svg {
+            filter: none;
+        }
+    }
+}
+
+:is(.social-media, .social-media-mobile) {
+    svg {
+        @apply w-[20px] h-[20px];
+    }
+}
