@@ -278,7 +278,9 @@ blockquote {
     word-break: break-word;
 }
 .editor-content {
+    --_width: var(--width, 873px);
     word-break: break-word;
+    width: min(calc(100% - 32px), var(--_width));
 
     ul {
         @apply list-disc  ml-3;
