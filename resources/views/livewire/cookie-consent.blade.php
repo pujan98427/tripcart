@@ -24,7 +24,7 @@
                 </p>
                 <button
                     x-bind="accept"
-                    class="py-2.5 px-14 text-tc-sm whitespace-nowrap bg-[#232242] hover:bg-[#232242]/90 text-[rgb(var(--white-color))] rounded"
+                    class="py-2.5 px-14 text-tc_sm whitespace-nowrap bg-[#232242] hover:bg-[#232242]/90 text-[rgb(var(--white-color))] rounded"
                 >
                     {{ $buttonLabel }}
                 </button>
