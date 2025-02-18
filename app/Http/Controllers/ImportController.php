@@ -506,7 +506,7 @@ class ImportController extends Controller
                                 'caption' => $node->getAttribute('alt'),
                                 'withBorder' => false,
                                 'withBackground' => false,
-                                'stretched' => true,
+                                'stretched' => false,
                                 'width' => $node->getAttribute('width') ?: '100%',
                                 'height' => $node->getAttribute('height') ?: 'auto',
                             ],
