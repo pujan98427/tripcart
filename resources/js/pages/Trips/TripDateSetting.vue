@@ -39,6 +39,7 @@ import ArticleLoader from "@/components/ArticleLoader.vue";
 import AddInsideCircleSvg from "@/svgs/AddInsideCircleSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import TripDatePackage from "./TripDatePackage.vue";
+import AlertBox from "@/components/AlertBox.vue";
 
 const useAuth = useAuthStore();
 const packageStore = usePackageStore();
@@ -148,6 +149,7 @@ function datePricingGenerator(): Array<any> {
     const filteredPricingDate = useTrip.pricing.filter(
         (price) => price.sellingPrice,
     );
+    console.log(filteredPricingDate);
     if (!filteredPricingDate.length) {
         return useTrip.priceCategories.map(function (category) {
             return {
@@ -166,7 +168,7 @@ function datePricingGenerator(): Array<any> {
     return filteredPricingDate.map(function (price) {
         return {
             for: price?.for,
-            packageId: price?.tripPackageId,
+            tripPackageId: price?.tripPackageId,
             sellingPrice: price?.sellingPrice ?? null,
             sellingType: price?.sellingType ?? "per_person",
             crossedPrice: price?.crossedPrice ?? null,
@@ -179,6 +181,18 @@ function datePricingGenerator(): Array<any> {
     });
 }
 
+// Add dateNavigations ref to track navigation state for each date
+const dateNavigations = ref({});
+
+// Keep the navigation options
+const navigation = ref([
+    { label: "General", key: "general" },
+    { label: "Packages", key: "packages" },
+]);
+
+/**
+ * Create date from date picker
+ */
 function createDate(date: string): void {
     if (useTrip.pricing.length == 0) {
         toast.warning("You need to add price before adding dates.");
@@ -194,6 +208,12 @@ function createDate(date: string): void {
         toast.warning("The departure date is already selected");
         return;
     }
+
+    const newDateIndex = dates.value.length;
+    dateNavigations.value[newDateIndex] = {
+        label: "General",
+        key: "general"
+    };
 
     dates.value.push({
         startingDate: selectedDate,
@@ -371,23 +391,31 @@ async function saveDate(payload: any): void {
 }
 
 const reformTripDates = (dates = "") => {
-    return (
-        dates?.map((date) => {
-            const FinalResponseTimeSlot = date?.timeSlots.map((timeSlot) => {
-                return convertTo12HourFormat(timeSlot);
-            }) ?? [""];
-            return {
-                ...date,
-                timeSlots: FinalResponseTimeSlot,
-            };
-        }) ?? [
-            {
-                hour: "",
-                minute: "",
-                presenter: "AM",
-            },
-        ]
-    );
+    const reformedDates = dates?.map((date) => {
+        const FinalResponseTimeSlot = date?.timeSlots.map((timeSlot) => {
+            return convertTo12HourFormat(timeSlot);
+        }) ?? [""];
+        return {
+            ...date,
+            timeSlots: FinalResponseTimeSlot,
+        };
+    }) ?? [
+        {
+            hour: "",
+            minute: "",
+            presenter: "AM",
+        },
+    ];
+
+    // Initialize navigation state for all reformed dates to "General"
+    reformedDates.forEach((_, index) => {
+        dateNavigations.value[index] = {
+            label: "General",
+            key: "general"
+        };
+    });
+
+    return reformedDates;
 };
 
 function formatSelectedDate(
@@ -482,6 +510,14 @@ async function fetchDates() {
     try {
         const response = await getTripDate(useTrip.getOldSlug);
         dates.value = reformTripDates(response.data?.data);
+
+        // Initialize navigation state for all dates to "General"
+        dates.value.forEach((_, index) => {
+            dateNavigations.value[index] = {
+                label: "General",
+                key: "general"
+            };
+        });
     } catch (error) {
         toast.error("Unable to fetch the trip dates");
     }
@@ -550,7 +586,19 @@ async function removeDateFromList(index: string | number) {
         }
     }
 
+    delete dateNavigations.value[index];
     dates.value = dates.value.filter((date, __index) => index !== __index);
+
+    // Reindex the navigation states after removal
+    const newNavigations = {};
+    Object.keys(dateNavigations.value).forEach((oldIndex) => {
+        if (oldIndex > index) {
+            newNavigations[oldIndex - 1] = dateNavigations.value[oldIndex];
+        } else if (oldIndex < index) {
+            newNavigations[oldIndex] = dateNavigations.value[oldIndex];
+        }
+    });
+    dateNavigations.value = newNavigations;
 }
 
 /**
@@ -841,14 +889,6 @@ const dayNight = ref([
         slug: "PM",
     },
 ]);
-const currentNavigation = ref({
-    label: "General",
-    key: "general",
-});
-const navigation = ref([
-    { label: "General", key: "general" },
-    { label: "Packages", key: "packages" },
-]);
 </script>
 
 <template>
@@ -966,26 +1006,25 @@ const navigation = ref([
                                             class="-mb-px flex space-x-5"
                                         >
                                             <button
-                                                v-for="(
-                                                    item, index
-                                                ) in navigation"
-                                                q:key="`tab-${index}`"
-                                                @click.prevent="
-                                                    currentNavigation = item
-                                                "
+                                                v-for="(item, navIndex) in navigation"
+                                                :key="`tab-${index}-${navIndex}`"
+                                                @click.prevent="dateNavigations[index] = item"
                                                 :class="[
-                                                    currentNavigation.key ==
-                                                    item.key
+                                                    dateNavigations[index]?.key == item.key
                                                         ? 'border-primary-100 text-primary-100'
-                                                        : ' border-transparent hover:border-primary-100 hover:text-primary-100 text-base-80',
-                                                    'inline-flex items-center border-b  px-1 pb-3 text-sm font-semibold',
+                                                        : 'border-transparent hover:border-primary-100 hover:text-primary-100 text-base-80',
+                                                    'inline-flex items-center border-b px-1 pb-3 text-sm font-semibold',
                                                 ]"
                                             >
                                                 {{ item.label }}
                                             </button>
                                         </nav>
+
                                     </div>
-                                    <div class="space-y-6 mt-5" v-if="currentNavigation.key === 'general' || packageStore.packageType == 'single'">
+                                    <!--help text for package-->
+                                    <p v-if="dateNavigations[index]?.key == 'packages'" class="mt-4 text-sm text-base-70"> You can set a different price for this date here for all your packages.</p>
+
+                                    <div class="space-y-6 mt-5" v-if="dateNavigations[index]?.key === 'general' || packageStore.packageType == 'single'">
                                         <!-- field -->
                                         <div>
                                             <div
@@ -1752,7 +1791,7 @@ const navigation = ref([
                                             />
                                         </template>
                                     </div>
-                                    <template v-if="currentNavigation.key === 'packages'">
+                                    <template v-if="dateNavigations[index]?.key === 'packages'">
                                         <div class="space-y-6 mt-5">
                                             <TripDatePackage :datePricing="date.pricing"/>
                                         </div>

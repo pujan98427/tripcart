@@ -104,7 +104,7 @@ class DateController extends Controller
                             'trip_price_category_id' => $categoryArray[$price['for']],
                         ],
                         [
-                            'trip_package_id'     => $price['packageId'],
+                            'trip_package_id'     => $price['tripPackageId'],
                             'selling_price'       => $price['sellingPrice'],
                             'selling_type'        => $price['sellingType'],
                             'group_discount_type' => $price['groupDiscountType'],

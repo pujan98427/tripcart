@@ -8,7 +8,7 @@ import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
 
 interface PricingInterface {
   for: string;
-  packageId?: string;
+  tripPackageId?: string;
   sellingPrice: number | null;
   sellingType: string;
   crossedPrice: number | null;
@@ -40,7 +40,7 @@ const discountModalTitle = ref("");
 function priceChange(price) {
     // Find matching price category in useTrip.pricing
     const originalPrice = useTrip.pricing.find(p => p.for === price.for);
-    
+
     if (!originalPrice || !price.sellingPrice) {
         price.isSellingPriceChanged = false;
         return;
@@ -48,7 +48,7 @@ function priceChange(price) {
 
     // Check if selling types match and price is different
     if (
-        originalPrice.sellingType === price.sellingType && 
+        originalPrice.sellingType === price.sellingType &&
         originalPrice.sellingPrice !== price.sellingPrice &&
         price.sellingPrice > 0
     ) {
@@ -134,75 +134,77 @@ function calculatePriceDiscount(discountIndex: number): void {
                     </template>
                     <div class="px-6 pt-4 pb-6 bg-white rounded-lg">
                         <!-- category wise price -->
-                        <div v-for="(price, priceIndex) in props.datePricing" :key="priceIndex" class="space-y-5 mt-5">
-                            <div
-                                class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
-                            >
-                                <div class="basis-[280px]">
-                                    <label
-                                        class="text-sm font-medium text-base-100"
-                                        for="package_type"
+                        <template v-for="(price, priceIndex) in props.datePricing" :key="priceIndex">
+                            <div v-if="price.tripPackageId == tripPackage.id" class="space-y-5 mt-5">
+                                <div
+                                    class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                >
+                                    <div class="basis-[280px]">
+                                        <label
+                                            class="text-sm font-medium text-base-100"
+                                            for="package_type"
                                         >Selling Price ({{ modifyCategoryLabel(price.for) }})
-                                    </label>
-                                </div>
-                                <div class="flex-1">
-                                    <div
-                                        class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
-                                    >
+                                        </label>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div
+                                            class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
+                                        >
                                         <span
                                             class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                            >USD $</span
+                                        >USD $</span
                                         >
-                                        <Input
-                                            id="custom_payment_price"
-                                            class="w-full border-transparent"
-                                            type="text"
-                                            v-model="price.sellingPrice"
-                                            @input="priceChange(price)"
-                                        />
+                                            <Input
+                                                id="custom_payment_price"
+                                                class="w-full border-transparent"
+                                                type="text"
+                                                v-model="price.sellingPrice"
+                                                @input="priceChange(price)"
+                                            />
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div
-                                v-if="price.isSellingPriceChanged"
-                                class="flex  flex-col tablet-md:flex-row gap:4 md:gap-8"
-                            >
-                                <div class="basis-[280px]">
-                                    <label
-                                        class="text-sm font-medium text-base-100"
-                                        for="package_type"
+                                <div
+                                    v-if="price.isSellingPriceChanged"
+                                    class="flex  flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                >
+                                    <div class="basis-[280px]">
+                                        <label
+                                            class="text-sm font-medium text-base-100"
+                                            for="package_type"
                                         >Crossed Price ({{ modifyCategoryLabel(price.for) }})
-                                    </label>
-                                </div>
-                                <div class="flex-1">
-                                    <div
-                                        class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
-                                    >
+                                        </label>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div
+                                            class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
+                                        >
                                         <span
                                             class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                            >USD $</span
+                                        >USD $</span
                                         >
-                                        <Input
-                                            id="custom_payment_price"
-                                            class="w-full border-transparent"
-                                            type="text"
-                                            v-model="price.crossedPrice"
-                                        />
-                                    </div>
-                                    <p
-                                        class="font-normal text-sm mt-1.5 text-base-70"
-                                    >
-                                        Create group discount for the changed
-                                        price
-                                        <span
-                                            class="text-primary-100 transition-all underline underline-offset-4 hover:underline-offset-[6px] cursor-pointer"
-                                            @click="openGroupDiscountModal(modifyCategoryLabel(price.for), priceIndex, price)"
+                                            <Input
+                                                id="custom_payment_price"
+                                                class="w-full border-transparent"
+                                                type="text"
+                                                v-model="price.crossedPrice"
+                                            />
+                                        </div>
+                                        <p
+                                            class="font-normal text-sm mt-1.5 text-base-70"
+                                        >
+                                            Create group discount for the changed
+                                            price
+                                            <span
+                                                class="text-primary-100 transition-all underline underline-offset-4 hover:underline-offset-[6px] cursor-pointer"
+                                                @click="openGroupDiscountModal(modifyCategoryLabel(price.for), priceIndex, price)"
                                             >from here.</span
-                                        >
-                                    </p>
+                                            >
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </template>
                     </div>
                 </Accordion>
             </div>
