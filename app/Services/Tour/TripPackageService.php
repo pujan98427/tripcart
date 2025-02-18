@@ -29,9 +29,15 @@ class TripPackageService
 
             // Prepare data for bulk insertion
             $groupDiscounts  = [];
-
+            $packageIdsToUpdatedOrCreated = [];
             foreach ($packagesData as $packageData) {
-                $package = TripPackage::create([
+                if (!empty($packageData['general']['slug'])) {
+                    $packageIdsToUpdatedOrCreated[] = $packageData['general']['slug'];
+                }
+
+                $package = TripPackage::query()->updateOrCreate([
+                    'id' => $packageData['general']['slug'],
+                ],[
                     'trip_id'     => $trip->id,
                     'name'        => $packageData['general']['name'],
                     'label'       => $packageData['general']['label'],
@@ -39,6 +45,10 @@ class TripPackageService
                     'highlights'  => json_encode($packageData['details']['highlights'], JSON_THROW_ON_ERROR),
                     'description' => json_encode($packageData['details']['description'], JSON_THROW_ON_ERROR),
                 ]);
+
+                if ($package->wasRecentlyCreated) {
+                    $packageIdsToUpdatedOrCreated[] = $package->id;
+                }
 
                 foreach ($packageData['priceCategories'] as $category) {
                     $tripPrice = TripPrice::create([
@@ -81,6 +91,8 @@ class TripPackageService
                     }
                 }
             }
+//            delete packages that are not in the updated list
+            $trip->packages()->whereNotIn('id', $packageIdsToUpdatedOrCreated)->delete();
 
             // Bulk insert group discounts if any
             if (!empty($groupDiscounts)) {
@@ -112,7 +124,6 @@ class TripPackageService
             Galleryable::whereIn('galleryable_id', $trip->packages->pluck('id'))
                 ->where('galleryable_type', TripPackage::class)
                 ->delete();
-            $trip->packages()->delete();
         }
     }
 }
