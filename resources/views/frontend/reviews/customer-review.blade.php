@@ -73,7 +73,7 @@
                             <div class="space-y-8 w-full mt-6 sm:inline-block rounded-2xl border border-[rgb(var(--base-color-20))] p-6">
                                 <div class="space-y-4">
                                     <div
-                                        class="flex items-center gap-4 sm:flex-row flex-col"
+                                        class="flex gap-4 sm:flex-row flex-col"
                                     >
                                         <div class="flex items-center gap-2">
                                             <span class="relative">
