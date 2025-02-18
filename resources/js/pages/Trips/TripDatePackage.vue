@@ -22,7 +22,11 @@ const props = defineProps({
   datePricing: {
     type: Array as PropType<PricingInterface[]>,
     required: true
-  }
+  },
+    currency: {
+        type: String,
+        required: true
+    }
 });
 
 const modifyCategoryLabel = (category: string) => {
@@ -152,7 +156,7 @@ function calculatePriceDiscount(discountIndex: number): void {
                                         >
                                         <span
                                             class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                        >USD $</span
+                                        >{{ currency}}</span
                                         >
                                             <Input
                                                 id="custom_payment_price"
@@ -181,7 +185,7 @@ function calculatePriceDiscount(discountIndex: number): void {
                                         >
                                         <span
                                             class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                        >USD $</span
+                                        >{{ currency}}</span
                                         >
                                             <Input
                                                 id="custom_payment_price"

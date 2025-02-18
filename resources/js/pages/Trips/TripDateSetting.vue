@@ -1793,7 +1793,7 @@ const dayNight = ref([
                                     </div>
                                     <template v-if="dateNavigations[index]?.key === 'packages'">
                                         <div class="space-y-6 mt-5">
-                                            <TripDatePackage :datePricing="date.pricing"/>
+                                            <TripDatePackage :currency="currency" :datePricing="date.pricing"/>
                                         </div>
                                     </template>
                                 </div>
