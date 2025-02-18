@@ -175,12 +175,12 @@ class TripFrontController extends Controller
                         ->get();
                     }
                     $agencyUsages = agencyUsages($agency->id);
-                    $show_custom_booking_link = $agencyUsages['custom_booking_link']?(bool)$agencyUsages['custom_booking_link']:false;
+                    $show_custom_booking_link = false;
                     $custom_booking_link = null;
                     if(PaymentGateway::with('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->exists()){
                         $gatewayStatus = PaymentGateway::with('label')->whereHas('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->first();
                         if($gatewayStatus){
-                            $show_custom_booking_link = (bool) $gatewayStatus->label->is_active && $show_custom_booking_link;
+                            $show_custom_booking_link = (bool) $gatewayStatus->label->is_active && ($agencyUsages['custom_booking_link']?(bool)$agencyUsages['custom_booking_link']:false) && ($trip['custom_booking_link']->enabled??false);
                             $custom_booking_link = $show_custom_booking_link ? $trip['custom_booking_link'] : null;
                         }
                     }
