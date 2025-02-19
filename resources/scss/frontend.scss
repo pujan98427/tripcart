@@ -278,9 +278,7 @@ blockquote {
     word-break: break-word;
 }
 .editor-content {
-    --_width: var(--width, 873px);
     word-break: break-word;
-    width: min(calc(100% - 32px), var(--_width));
 
     ul {
         @apply list-disc  ml-3;
@@ -387,4 +385,11 @@ input.simple-checkbox {
 body .footer-credit + a{
     display:  inline-flex !important;
    
+}
+
+// fix editor content width for customer review
+:is(.pages, .single-post) :is(.editor-content, .editor-content-wrapper) {
+    &:has(.customer-review-wrapper ) {
+        width: min(calc(100% - 32px), 1322px);
+    }
 }

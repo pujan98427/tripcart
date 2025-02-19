@@ -105,7 +105,7 @@
         @endif
 
     </div>
-    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-12">
+    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-12 editor-content-wrapper">
         @if($post->description)
             <div class="editor-content  description">
                 <div id="editorjs"></div>
