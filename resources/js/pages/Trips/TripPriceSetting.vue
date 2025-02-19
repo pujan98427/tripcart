@@ -170,10 +170,10 @@ watch(
 
 onMounted(async () => {
     await store.dispatchGetAgencyProfile();
+    await multiPackageRef.value?.fetchPackages();
     await initializePackageType();
-    if (packageStore.packageType === "multiple") {
-        await multiPackageRef.value?.fetchPackages();
-    }
+    // if (packageStore.packageType === "multiple") {
+    // }
     await packageStore.fetchCurrency(useAuth.user.currency);
     await packageStore.fetchFeatures();
     onEvent("tripChangeEventHandler", (data) => {

@@ -187,17 +187,17 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
     }
 }
 
-const store = useAccountStore();
-
-async function getFeatures() {
-    try {
-        const response = await getFeature();
-        packageStore.groupSizeDiscountEnabled =
-            response.data.is_feature_enabled.group_size;
-    } catch (error) {
-        console.log(error);
-    }
-}
+// const store = useAccountStore();
+//
+// async function getFeatures() {
+//     try {
+//         const response = await getFeature();
+//         packageStore.groupSizeDiscountEnabled =
+//             response.data.is_feature_enabled.group_size;
+//     } catch (error) {
+//         console.log(error);
+//     }
+// }
 
 onMounted(async () => {
     fetchPriceCategoryAndCheckIfItIsEditPage();
