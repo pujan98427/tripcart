@@ -3,27 +3,23 @@
         class="space-y-8 w-full mt-6 sm:inline-block rounded-2xl border border-[rgb(var(--base-color-20))] p-6"
     >
         <div class="space-y-4">
-            <div class="flex items-center gap-4 sm:flex-row flex-col">
+            <div class="flex gap-4 sm:flex-row flex-col">
                 <div class="flex items-center gap-2">
-                    <span class="relative">
-                        <span class="whitespace-nowrap -space-x-[2px]">
-                            @for ($i = 0; $i < (float)$review['rating']; $i++)
-                                <span
-                                    class="inline-block rounded-full align-middle h-[16px] w-[16px] bg-base-30"
-                                ></span>
-                            @endfor
-                        </span>
-                        <span
-                            class="absolute top-0 left-0 -space-x-[2px] overflow-hidden whitespace-nowrap text-[#00AA6C]"
-                            style="width: calc(4 / 5) * 100%"
-                        >
-                            @for ($i = 0; $i < (float)$review['rating']; $i++)
-                                <span
-                                    class="inline-block rounded-full align-middle h-[16px] bg-[#00AA6C] w-[16px]"
-                                ></span>
-                            @endfor
-                        </span>
-                    </span>
+                    <div class="relative">
+                        @if ($reviews["selectedReview"] == "google")
+                            <x-custom-review.google-rating
+                                :rating="(float)$review['rating']"
+                            />
+                        @elseif ($reviews["selectedReview"] == "tripadvisor")
+                            <x-custom-review.tripadvisor-rating
+                                :rating="(float)$review['rating']"
+                            />
+                        @elseif ($reviews["selectedReview"] == "trustpilot")
+                            <x-custom-review.trustpilot-rating
+                                :rating="(float)$review['rating']"
+                            />
+                        @endif
+                    </div>
                     <span>
                         <span
                             class="leading-[1.2] text-tc_sm text-[rgb(var(--base-color-100))]"
