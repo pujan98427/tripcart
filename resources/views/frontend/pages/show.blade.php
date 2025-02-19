@@ -178,7 +178,9 @@
         const url = `{{ secureURL(route('reviews.loadmore')) }}`;
         let loadMoreBtn = document.getElementById("load-more-btn");
         let reviewsContainer = document.getElementById("reviews-container");
-
+        reviewsContainer.classList.add("animate-pulse");
+        loadMoreBtn.textContent = "Loading...";
+        loadMoreBtn.disabled = true;
         axios.get(url, {
                 params: {
                     type: loadMoreBtn.getAttribute("data-selected-review"),
@@ -200,6 +202,9 @@
             .catch(error => {
                 console.error("Error loading reviews:", error);
             }).finally(() => {
+                reviewsContainer.classList.remove("animate-pulse");
+                loadMoreBtn.textContent = "Load More...";
+                loadMoreBtn.disabled = false;
                 isLoading = false;
             });
     }

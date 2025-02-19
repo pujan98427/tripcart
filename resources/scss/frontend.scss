@@ -387,6 +387,13 @@ body .footer-credit + a{
    
 }
 
+// fix editor content width for customer review
+:is(.pages, .single-post) :is(.editor-content, .editor-content-wrapper) {
+    &:has(.customer-review-wrapper ) {
+        width: min(calc(100% - 32px), 1322px);
+    }
+}
+
 .social-media {
     svg {
         filter: brightness(0) saturate(100%);
