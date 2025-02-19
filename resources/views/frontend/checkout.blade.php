@@ -125,7 +125,7 @@
                         class="block lg:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
                         <livewire:trip-summary :trip="$trip" :params="$params" :trip-dates="$tripDates" :categories="$priceCategories"
                             :date="$date" :extra-services="$extraServices" type="mobile" :currency="$currency" :oldData="old()"
-                            :bookingFee="$bookingFee" :trip-rooms="$tripRooms" />
+                            :bookingFee="$bookingFee" :trip-rooms="$tripRooms" :coupon_count="$coupon_count"/>
                     </div>
 
                     {{-- Special Requests/Comments from customer --}}
@@ -339,7 +339,7 @@
                 <div class="flex-[0_0_380px] hidden lg:block">
                     <livewire:trip-summary :trip="$trip" :params="$params" :trip-dates="$tripDates" :categories="$priceCategories"
                         :date="$date" :extra-services="$extraServices" type="desktop" :currency="$currency" :oldData="old()"
-                        :bookingFee="$bookingFee" :trip-rooms="$tripRooms" />
+                        :bookingFee="$bookingFee" :trip-rooms="$tripRooms" :coupon_count="$coupon_count"/>
                 </div>
             </div>
         </div>

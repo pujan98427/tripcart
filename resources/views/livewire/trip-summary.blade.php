@@ -136,7 +136,7 @@ class="space-y-6"
         
         >
             <div class="space-y-2" x-data="{coupon:false}">
-    
+            @if ($coupon_count > 0)
                 {{-- Coupon discount --}}
                 @if ($selectedCoupon)
                     <?php $selectedCoupon = json_decode($selectedCoupon); ?>
@@ -198,7 +198,7 @@ class="space-y-6"
     
                     </div>
                 @endif
-                
+
                     <div x-show="@entangle('$couponAlertMessage')" x-transition:enter="transition ease-out duration-300"
                     x-transition:enter-start="opacity-0 transform scale-90"
                     x-transition:enter-end="opacity-100 transform scale-100"
@@ -209,6 +209,7 @@ class="space-y-6"
                     </div>
               
                 {{-- Coupon discount end --}}
+            @endif
     
                 <h4 class="text-tc_base">{{ $translations['Price Details'] }}</h4>
                 <div class="border-t border-base-30 "></div>

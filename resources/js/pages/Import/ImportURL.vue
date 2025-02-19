@@ -35,7 +35,6 @@ const checkUrl = async () => {
         }
         importStore.disableImportBtn = false;
     } catch (e) {
-        // alert("Could not fetch data from the provided URL");
         importStore.disableImportBtn = true;
         importStore.fetchError = "Could not fetch data from the provided URL";
         importStore.postCount = 0;

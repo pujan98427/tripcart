@@ -91,10 +91,12 @@ class SyncRatingReviews implements ShouldQueue
                         ]);
                         if (array_key_exists("photos", $tripadvisor_review)) {
                             foreach ($tripadvisor_review["photos"] as $photo) {
-                                RatingReviewImage::create([
-                                    'rating_review_id' => $ratingReview->id,
-                                    'image_path' => $photo["images"]["large"]["url"],
-                                ]);
+                                if ($photo && array_key_exists("images", $photo) && array_key_exists("large", $photo["images"])) {
+                                    RatingReviewImage::create([
+                                        'rating_review_id' => $ratingReview->id,
+                                        'image_path' => $photo["images"]["large"]["url"]
+                                    ]);
+                                }
                             }
                         }
                     }

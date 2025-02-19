@@ -241,7 +241,7 @@ function closeModal() {
                                                 <td
                                                     class="px-6 py-4 text-sm text-base-100 font-semibold w-[72px] text-center whitespace-nowrap"
                                                 >
-                                                    {{ index + 1 }}
+                                                    {{ leads.meta.total - (leads.meta.per_page * (leads.meta.current_page - 1) + index) }}
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 w-[192px] max-[1024px]:whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"

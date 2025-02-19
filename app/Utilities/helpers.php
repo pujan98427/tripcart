@@ -1,11 +1,13 @@
 <?php
 
 use App\CacheService\AgencyCacheService;
+use App\Enums\PaymentGatewayType;
 use App\Http\Resources\AgencySubscriptionResource;
 use App\Http\Resources\layoutSettingMapper;
 use App\Models\Agency;
 use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
+use App\Models\PaymentGateway;
 use App\Models\PaymentPlan;
 use App\Models\SequenceEntry;
 use App\Models\Translation;
@@ -317,7 +319,8 @@ if (!function_exists('basicPlanUsages')) {
                 'deposit-payment',
                 'booking-fee',
                 'discount-coupon',
-                'custom-payment'
+                'custom-payment',
+                'custom-booking-link'
             ])
             ->mapWithKeys(function ($feature) {
                 $key = str_replace('-', '_', $feature['slug']) . "_size";
@@ -341,7 +344,8 @@ if (!function_exists('planUsagesMapper')) {
             $accommodation = config('travel-sass.allowed_accommodation_size_to_trial_access');
             $bookingFee = config('travel-sass.allowed_booking_fee_size_to_trial_access');
             $discountCoupon = config('travel-sass.allowed_discount_coupon_trial_access');
-            $customPayment = config('travel-sass.allowed_discount_coupon_trial_access');
+            $customPayment = config('travel-sass.allowed_custom_payment_trial_access');
+            $customBookingLink = config('travel-sass.allowed_custom_booking_link_trial_access');
         } else {
             $email_size = $features['email_notifications_size'] ?? config('travel-sass.allowed_email_notifications_size_to_trial_access');
             $team_size = $features['team_members_size'] ?? config('travel-sass.allowed_team_members_size_to_trial_access');
@@ -351,6 +355,7 @@ if (!function_exists('planUsagesMapper')) {
             $bookingFee = $features['booking_fee_size'] ?? config('travel-sass.allowed_booking_fee_size_to_trial_access');
             $discountCoupon = $features['discount_coupon_size'] ?? config('travel-sass.allowed_discount_coupon_trial_access');
             $customPayment = $features['custom_payment_size'] ?? config('travel-sass.allowed_custom_payment_trial_access');
+            $customBookingLink = $features['custom_booking_link_size'] ?? config('travel-sass.allowed_custom_booking_link_trial_access');
         }
 
         $space_usages = agencyStorageUsages($agencyID);
@@ -398,7 +403,13 @@ if (!function_exists('planUsagesMapper')) {
             $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024 * 1024)) * 100, 2);
             $storage_used_unit = 'Bytes';
         }
-
+        $bookingLink = false;
+        if(PaymentGateway::with('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->exists()){
+            $gatewayStatus = PaymentGateway::with('label')->whereHas('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->first();
+            if($gatewayStatus){
+                $bookingLink = (bool) $gatewayStatus->label->is_active && (bool)$customBookingLink;
+            }
+        }
         return [
             'storage_space' => $storage_space,
             'storage_used' => $storage_used,
@@ -415,6 +426,8 @@ if (!function_exists('planUsagesMapper')) {
             'booking_fee' => $bookingFee,
             'coupon_discount' => $discountCoupon,
             'custom_payment' => $customPayment,
+            'custom_booking_link' => $customBookingLink,
+            'booking_link' => $bookingLink,
         ];
     }
 }

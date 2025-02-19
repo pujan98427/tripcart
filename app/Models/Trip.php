@@ -53,6 +53,12 @@ class Trip extends Model
         'show_review',
         'deposit_type',
         'deposit_value',
+        'trip_id',
+        'enabled',
+        'type',
+        'link',
+        'open_in_new_tab',
+        'html_code'
     ];
 
     protected $hidden = [
@@ -115,6 +121,10 @@ class Trip extends Model
     public function faqs(): HasMany
     {
         return $this->hasMany(TripFaq::class)->orderBy('order');
+    }
+    public function customBookingLink(): HasOne
+    {
+        return $this->hasOne(CustomBookingLink::class);
     }
 
     public function tripExtraServices(): HasMany
@@ -242,6 +252,11 @@ class Trip extends Model
     public function rooms()
     {
         return $this->hasMany(TripRoomSetting::class, 'trip_id');
+    }
+
+    public function packages(): HasMany
+    {
+        return $this->hasMany(TripPackage::class, 'trip_id');
     }
 
     public function scopeFilterByUserAgency($query)

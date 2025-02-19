@@ -21,6 +21,7 @@ class DatePriceResource extends JsonResource
 
         return [
             'for'                   => $this->provisionPriceCategory(),
+            'tripPackageId'         => $this->trip_package_id,
             'crossedPrice'          => $this->crossed_price,
             'sellingPrice'          => $this->selling_price,
             'sellingType'           => $this->selling_type,
