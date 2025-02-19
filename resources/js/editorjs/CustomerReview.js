@@ -23,6 +23,16 @@ export default class CustomerReview {
     render() {
         this.wrapper.classList.add("customer-review-wrapper");
         this.wrapper.id = "customer-review-wrapper";
+        
+        // Set CSS variable after element is mounted
+        setTimeout(() => {
+            const parentElement = this.wrapper.closest('.editor-content');
+            console.log(parentElement);
+            if (parentElement) {
+                parentElement.style.setProperty('--width', '1322px');
+            }
+        }, 0);
+        
         if (this.data && this.data.customerReviewIds && this.data.customerReviewIds.length > 0) {
             this._addCustomerReview(this.data.html, this.data.customerReviewIds);
         } else {
