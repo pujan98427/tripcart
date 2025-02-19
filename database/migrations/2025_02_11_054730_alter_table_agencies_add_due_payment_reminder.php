@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('agencies', function (Blueprint $table) {
             $table->integer('due_payment_reminder')->default('7');
-            $table->string('checkout_message')->default('Your payment for this booking is due by {due_date}.');
+            $table->string('checkout_message')->default('Please ensure the remaining payment is made by {payment_due_date} to confirm your booking.');
             $table->boolean('deposit_for_late_bookings')->default(false);
         });
     }
