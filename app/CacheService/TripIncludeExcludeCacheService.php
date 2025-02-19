@@ -24,12 +24,12 @@ class TripIncludeExcludeCacheService extends BaseCacheService
     /**
      * Update the Redis cache for a given TripIncludeExclude.
      *
-     * @param  $model
+     * @param  $tripIncludeExclude
      * @return void
      */
-    public function updateCache($model): void
+    public function updateCache($tripIncludeExclude): void
     {
-        $tripIncludeExclude = $model->load('trip');
+        $tripIncludeExclude = $tripIncludeExclude->load('trip');
         if ($tripIncludeExclude->trip) {
             $this->tripCacheService->updateCache($tripIncludeExclude->trip);
         }
@@ -38,11 +38,11 @@ class TripIncludeExcludeCacheService extends BaseCacheService
     /**
      * Reset the cache for a given TripIncludeExclude.
      *
-     * @param  $model
+     * @param  $tripIncludeExclude
      * @return void
      */
-    public function resetCache($model): void
+    public function resetCache($tripIncludeExclude): void
     {
-        $this->updateCache($model);
+        $this->updateCache($tripIncludeExclude);
     }
 }
