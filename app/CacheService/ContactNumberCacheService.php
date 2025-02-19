@@ -26,29 +26,29 @@ class ContactNumberCacheService extends BaseCacheService
     /**
      * Update the Redis cache for a given post.
      *
-     * @param  $model
+     * @param  $contactNumber
      * @return void
      */
-    public function updateCache($model): void
+    public function updateCache($contactNumber): void
     {
-        $this->redisService->set('contact-numbers', $this->getContactNumbers($model));
+        $this->redisService->set('contact-numbers', $this->getContactNumbers($contactNumber));
     }
 
     /**
      * Reset the cache for a given post.
      *
-     * @param  $model
+     * @param  $contactNumber
      * @return void
      */
-    public function resetCache($model): void
+    public function resetCache($contactNumber): void
     {
         $this->redisService->delete('contact-numbers');
     }
 
-    private function getContactNumbers($model)
+    private function getContactNumbers($contactNumber)
     {
         return ContactNumber::query()
-            ->where('agency_id', $model->agency_id)
+            ->where('agency_id', $contactNumber->agency_id)
             ->get();
     }
 }

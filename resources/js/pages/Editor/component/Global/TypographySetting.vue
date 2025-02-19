@@ -120,7 +120,7 @@ const typographySettings = ref({
                     type: "slider",
                     text: "Font Size",
                     unit: "px",
-                    value: 22,
+                    value: 20,
                 },
             },
             h6: {
@@ -133,7 +133,7 @@ const typographySettings = ref({
                     type: "slider",
                     text: "Font Size",
                     unit: "px",
-                    value: 20,
+                    value: 18,
                 },
             },
         },

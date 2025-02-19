@@ -24,12 +24,12 @@ class TripRoomSettingCacheService extends BaseCacheService
     /**
      * Update the Redis cache for a given TripRoomSetting.
      *
-     * @param  $model
+     * @param  $tripRoomSetting
      * @return void
      */
-    public function updateCache($model): void
+    public function updateCache($tripRoomSetting): void
     {
-        $tripRoomSetting = $model->load('trip');
+        $tripRoomSetting = $tripRoomSetting->load('trip');
         if ($tripRoomSetting->trip) {
             $this->tripCacheService->updateCache($tripRoomSetting->trip);
         }
@@ -38,11 +38,11 @@ class TripRoomSettingCacheService extends BaseCacheService
     /**
      * Reset the cache for a given TripRoomSetting.
      *
-     * @param  $model
+     * @param  $tripRoomSetting
      * @return void
      */
-    public function resetCache($model): void
+    public function resetCache($tripRoomSetting): void
     {
-        $this->updateCache($model);
+        $this->updateCache($tripRoomSetting);
     }
 }
