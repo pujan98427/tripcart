@@ -421,7 +421,7 @@ const syncReviews = async () => {
                                     >
                                         <div
                                            v-if="showDropdown === review.id"
-                                            class="overflow-y-auto toursDropdown max-w-[480px]  overflow-x-hidden shadow-[0px_3px_6px_0px_rgba(0,_0,_0,_.15)] select-dropdown small-scroll absolute top-full right-0 max-h-[332px] bg-white mt-1 w-max rounded-lg z-[9999]"
+                                            class="overflow-y-auto toursDropdown max-w-[480px]  overflow-x-hidden shadow-[0px_3px_6px_0px_rgba(0,_0,_0,_.15)] select-dropdown small-scroll absolute top-full right-0 max-h-[332px] bg-white mt-1 w-max rounded-lg z-[9998]"
                                         >
                                             <div v-for="(trip, index) in sortedTripList(review.selectedTours, tripList)" :key="index" class="">
                                                 <label
