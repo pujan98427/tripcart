@@ -37,7 +37,7 @@ class ReviewController extends Controller
     {
         $reviews = [
             [
-                'title' => 'TripAdvisor',
+                'title' => 'Tripadvisor',
                 'slug' => 'tripadvisor',
             ],
             [

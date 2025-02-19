@@ -290,7 +290,7 @@ const syncReviews = async () => {
                             },
                             {
                                 value: 'tripadvisor',
-                                label: 'TripAdvisor Reviews',
+                                label: 'Tripadvisor Reviews',
                             },
                             {
                                 value: 'trustpilot',

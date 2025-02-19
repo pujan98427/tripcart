@@ -24,7 +24,7 @@ const filterOptions = ref([
     },
     {
         value: "tripadvisor",
-        label: "TripAdvisor",
+        label: "Tripadvisor",
     },
     {
         value: "google",
