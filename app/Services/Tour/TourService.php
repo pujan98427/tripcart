@@ -40,7 +40,8 @@ class TourService
             'activities',
             'difficultyLevel',
             'defaultImage.image',
-            'defaultPrice'
+            'defaultPrice',
+            'customBookingLink'
         ]);
     }
 

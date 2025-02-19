@@ -388,7 +388,7 @@ class AgencyController extends Controller
         $soldOutForm = $this->getForm(TripSoldOutForm::class);
         $customForms = CustomForm::select('title', 'slug')->where(['agency_id' => userAgency('id'), 'is_active' => true])->get();
         $agencyValues = AgencyValue::where('agency_id', userAgency('id'))->get();
-        $itineraryToggle = $agencyValues->where('key', 'itinerary_toggle')->first()->value ?? false;
+        $itineraryToggle = $agencyValues->where('key', 'itinerary_toggle')->first()->value ?? 0;
         $roundOffDiscount = $agencyValues->where('key', 'round_off_discount')->first()->value ?? 1;
         $whatsAppInfo = ContactNumber::where('agency_id', userAgency('id'))->where(
             'type',

@@ -37,7 +37,7 @@ class ReviewController extends Controller
     {
         $reviews = [
             [
-                'title' => 'TripAdvisor',
+                'title' => 'Tripadvisor',
                 'slug' => 'tripadvisor',
             ],
             [
@@ -127,6 +127,7 @@ class ReviewController extends Controller
             'html' => $html,
             'next_page' => $reviews['next_page'],
             'has_more_pages' => $reviews['has_more_pages'],
+            'selectedReview' => $reviews['selectedReview'],
         ], 200);
     }
 }

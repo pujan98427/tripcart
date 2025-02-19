@@ -41,7 +41,7 @@ class ImportController extends Controller
             if ($data) {
                 foreach ($data as $post) {
                     $title = $post['title'];
-                    $slug = Str::slug($title);
+                    $slug = $post['slug'] ?? Str::slug($title);
 
                     if (Post::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
                         continue;
@@ -121,7 +121,7 @@ class ImportController extends Controller
                 foreach ($data as $page) {
 
                     $title = $page['title'];
-                    $slug = Str::slug($title);
+                    $slug = $page['slug'] ?? Str::slug($title);
                     if (BlogPage::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
                         continue;
                     }
@@ -250,6 +250,25 @@ class ImportController extends Controller
                     $activityTitles = data_get($meta, 'activities', []);
                     if (!blank($activityTitles)) {
                         foreach ($activityTitles as $title) {
+                            $slug = Str::slug($title);
+                            $activity = TripActivity::firstOrCreate(
+                                ['slug' => $slug, 'agency_id' => $agencyId],
+                                ['name' => $title, 'user_id' => $authUserId]
+                            );
+                            $activities[] = $activity->id;
+                        }
+                        if ($activities) {
+                            $tripData->activities()->sync($activities);
+                        }
+                    }
+
+                    /**
+                     * Importing Trip Info
+                     */
+                    $tripInfos = [];
+                    $tripInfosData = data_get($meta, 'tour_info', []);
+                    if (!blank($tripInfosData)) {
+                        foreach ($tripInfosData as $title) {
                             $slug = Str::slug($title);
                             $activity = TripActivity::firstOrCreate(
                                 ['slug' => $slug, 'agency_id' => $agencyId],
@@ -423,9 +442,17 @@ class ImportController extends Controller
                         ];
                         break;
                     case 'p':
+                        $paragraphContent = '';
+                        foreach ($node->childNodes as $child) {
+                            if ($child->nodeName === 'a') {
+                                $paragraphContent .= ' <a href="' . $child->getAttribute('href') . '">' . trim($child->textContent) . '</a>';
+                            } else {
+                                $paragraphContent .= trim($child->textContent);
+                            }
+                        }
                         $blocks[] = [
                             'type' => 'paragraph',
-                            'data' => ['text' => trim($node->textContent)],
+                            'data' => ['text' => $paragraphContent],
                         ];
                         break;
                     case 'blockquote':
@@ -455,11 +482,10 @@ class ImportController extends Controller
                         $rows = [];
                         foreach ($node->getElementsByTagName('tr') as $tr) {
                             $row = [];
-                            foreach ($tr->getElementsByTagName('th') as $th) {
-                                $row[] = trim($th->textContent);
-                            }
-                            foreach ($tr->getElementsByTagName('td') as $td) {
-                                $row[] = trim($td->textContent);
+                            foreach ($tr->childNodes as $cell) {
+                                if ($cell->nodeName === 'th' || $cell->nodeName === 'td') {
+                                    $row[] = trim($cell->textContent);
+                                }
                             }
                             if (!empty($row)) {
                                 $rows[] = $row;
@@ -480,12 +506,23 @@ class ImportController extends Controller
                                 'caption' => $node->getAttribute('alt'),
                                 'withBorder' => false,
                                 'withBackground' => false,
-                                'stretched' => true,
+                                'stretched' => false,
                                 'width' => $node->getAttribute('width') ?: '100%',
                                 'height' => $node->getAttribute('height') ?: 'auto',
                             ],
                         ];
                         break;
+                        // case 'a':
+                        //     $blocks[] = [
+                        //         'type' => 'linkTool',
+                        //         'data' => [
+                        //             'link' => $node->getAttribute('href'),
+                        //             'meta' => [
+                        //                 'title' => trim($node->textContent),
+                        //             ],
+                        //         ],
+                        //     ];
+                        //     break;
                     default:
                         // Recursively process child nodes
                         $blocks = array_merge($blocks, $this->parseNodes($node->childNodes));

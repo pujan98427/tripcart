@@ -33,7 +33,7 @@ import { usePackageStore } from "@/store/usePackageStore.js";
 const toast = createToaster();
 const packageStore = usePackageStore();
 const useTrip = useTripStore();
-const { generalTrip, tripCheckerStack, pricing, dates } = storeToRefs(useTrip);
+const { generalTrip, pricing } = storeToRefs(useTrip);
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
@@ -155,6 +155,11 @@ async function fetchPriceCategory(): void {
         // removing the index of pricing categories which are not active
         pricing.value = pricing.value.filter(
             (obj) => Object.keys(obj).length > 0,
+        );
+
+        // removing the pricing from multi package
+        pricing.value = pricing.value.filter(
+            (obj) => obj.tripPackageId === null,
         );
 
         // To add empty fields in of the active categories which may have been added or made active after creating specific tour pricing.value

@@ -21,7 +21,7 @@ const smartTagConfig = {
     "{customer_full_name}",
     "{customer_last_name}",
     "{tour_name}",
-    "{due_date}",
+    "{payment_due_date}",
     "{account_login}",
     "{site_name}"
   ],

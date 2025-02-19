@@ -17,13 +17,14 @@ class PriceResource extends JsonResource
     public function toArray(Request $request): array
     {
         // To get only active price categories data
-        if ($this->provisionPriceCategory()->status & is_null($this->trip_package_id)) {
+        if ($this->provisionPriceCategory()->status) {
             $isGroupRangeDiscountEnabled = $this->group_discount_type == GroupDiscountType::GROUP_RANGE_DISCOUNT->value && $this->has_group_discount === 1;
             $isGroupSizeDiscountEnabled  = $this->group_discount_type == GroupDiscountType::GROUP_SIZE_DISCOUNT->value && $this->has_group_discount === 1;
 
             return [
                 'name'                 => $this->provisionPriceCategory()->label,
                 'for'                  => $this->provisionPriceCategory()->slug,
+                'tripPackageId'        => $this->trip_package_id,
                 'sellingPrice'         => $this->selling_price ?? null,
                 'sellingType'          => $this->selling_type,
                 'crossedPrice'         => $this->crossed_price,

@@ -22,7 +22,7 @@ const toast = createToaster();
 const depositType = ref("percentage");
 const depositValue = ref("");
 const duePaymentReminder = ref("7");
-const checkoutMessage = ref("Your payment for this booking is due by {due_date}.");
+const checkoutMessage = ref("Please ensure the remaining payment is made by {payment_due_date} to confirm your booking.");
 const acceptDepositPayment = ref(false);
 const depositForLateBookings = ref(false);
 const submitting = ref(false);
@@ -80,14 +80,14 @@ onMounted(async () => {
         depositType.value = store.companyProfile.deposit_type;
         depositValue.value = store.companyProfile.deposit_value;
         duePaymentReminder.value = store.companyProfile.due_payment_reminder || "7";
-        checkoutMessage.value = store.companyProfile.checkout_message || "Your payment for this booking is due by {due_date}.";
+        checkoutMessage.value = store.companyProfile.checkout_message || "Please ensure the remaining payment is made by {payment_due_date} to confirm your booking.";
         depositForLateBookings.value = store.companyProfile.deposit_for_late_bookings;
         setOldDepositData(
             store.companyProfile.accept_deposit_payment,
             store.companyProfile.deposit_type,
             store.companyProfile.deposit_value,
             store.companyProfile.due_payment_reminder,
-            store.companyProfile.checkout_message || "Your payment for this booking is due by {due_date}.",
+            store.companyProfile.checkout_message || "Please ensure the remaining payment is made by {payment_due_date} to confirm your booking.",
             store.companyProfile.deposit_for_late_bookings,
         );
     }
@@ -100,7 +100,7 @@ const setOldDepositData = (acceptDepositPayment, type, value, duePaymentReminder
         type: type,
         value: value,
         duePaymentReminder: duePaymentReminder || "7",
-        checkoutMessage: checkoutMessage || "Your payment for this booking is due by {due_date}.",
+        checkoutMessage: checkoutMessage || "Please ensure the remaining payment is made by {payment_due_date} to confirm your booking.",
         depositForLateBookings: depositForLateBookings,
     };
 };
@@ -352,7 +352,7 @@ interface validationErrorsType {
                                             :centerMode="true"
                                             :bottomMode="true"
                                         >
-                                            This feature hides the deposit payment option for bookings made within the set reminder days, ensuring full payment is required.
+                                            This feature hides the deposit payment option for bookings made within the set due payment reminder days, ensuring full payment is required.
                                         </ToolTip>
                                     </span>
                                 </label>

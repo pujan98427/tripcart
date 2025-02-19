@@ -195,9 +195,10 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                     @endif
 
                     @if ($map && ($map["map_image"] || $map["iframe"]))
-                    <section id="map" class="lg:mb-16 mb-8 scroll-mt-16">
-                        <livewire:trip-map :map="$map" lazy />
-                    </section>
+                        <section id="map" class="lg:mb-16 mb-8 scroll-mt-16">
+                            <livewire:trip-map :map="$map"  />
+                        </section>
+
                     @endif
 
                     @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)

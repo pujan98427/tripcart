@@ -46,7 +46,7 @@ const chart = [
     { label: "Revenue Chart", current: "revenue" },
 ];
 const chartInterval = [
-    { label: "Upcoming Departures", current: "upcoming" },
+    { label: "Upcoming Tours", current: "upcoming" },
     { label: "Recent Bookings", current: "recent" },
 ];
 const dateFilters = [

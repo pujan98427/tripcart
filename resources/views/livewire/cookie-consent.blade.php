@@ -5,7 +5,7 @@
             x-cloak
             x-bind="dialogue"
             x-transition
-            class="bg-white fixed bottom-0 left-0 right-0 z-50 shadow-[0px_-12px_24px_0px_#00000014]"
+            class="bg-white fixed bottom-0 left-0 right-0 z-[99999] shadow-[0px_-12px_24px_0px_#00000014]"
         >
             <div
                 class="container-1320 mx-auto flex sm:flex-row flex-col sm:items-center sm:justify-center py-4 gap-4 sm:gap-14"
@@ -24,7 +24,7 @@
                 </p>
                 <button
                     x-bind="accept"
-                    class="py-2.5 px-14 text-tc-sm whitespace-nowrap bg-[#232242] hover:bg-[#232242]/90 text-[rgb(var(--white-color))] rounded"
+                    class="py-2.5 px-14 text-tc_sm whitespace-nowrap bg-[#232242] hover:bg-[#232242]/90 text-[rgb(var(--white-color))] rounded"
                 >
                     {{ $buttonLabel }}
                 </button>
