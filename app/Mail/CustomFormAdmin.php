@@ -39,7 +39,8 @@ class CustomFormAdmin extends Mailable
         $name = $user->first_name.' '.$user->last_name;
 
         return new Envelope(
-            new Address($this->mailSetting->from_address, $this->mailSetting->from_name),
+            from: new Address($this->mailSetting->from_address, $this->mailSetting->from_name),
+            to: [new Address($this->mailSetting->admin_notification_to_address)],
             replyTo: [new Address($this->mailData['email'], $this->mailData['name'])],
             subject: EmailContentFormattingService::formatEmailSubject($this->mailSetting, $name, true),
         );
