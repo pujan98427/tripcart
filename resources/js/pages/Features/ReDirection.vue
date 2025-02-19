@@ -147,8 +147,8 @@ const resetData = () => {
 };
 
 async function addRedirection() {
-    if (!redirection.value.from.endsWith("/")) redirection.value.from += "/";
-    if (!redirection.value.to.endsWith("/")) redirection.value.to += "/";
+    if (redirection.value.from && !redirection.value.from.endsWith("/")) redirection.value.from += "/";
+    if (redirection.value.to && !redirection.value.to.endsWith("/")) redirection.value.to += "/";
     try {
         const response = await storeFeature({
             redirection: redirection.value,
