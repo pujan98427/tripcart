@@ -353,7 +353,52 @@
     @endif
 
 @endsection
+
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+    let page = 2;
+    let hasMorePages = true;
+    let isLoading = false;
+    function loadMoreReviews() {
+        if (!hasMorePages || isLoading) {
+            return;
+        }
+        isLoading = true;
+        const url = `{{ secureURL(route('reviews.loadmore')) }}`;
+        let loadMoreBtn = document.getElementById("load-more-btn");
+        let reviewsContainer = document.getElementById("reviews-container");
+        reviewsContainer.classList.add("animate-pulse");
+        loadMoreBtn.textContent = "Loading...";
+        loadMoreBtn.disabled = true;
+        axios.get(url, {
+                params: {
+                    type: loadMoreBtn.getAttribute("data-selected-review"),
+                    page: page
+                }
+            })
+            .then(response => {
+                if (response.data.html) {
+                    reviewsContainer.insertAdjacentHTML('beforeend', response.data.html);
+                }
+                hasMorePages = response.data.has_more_pages;
+                if (!hasMorePages) {
+                    loadMoreBtn.style.display = "none";
+                }
+                if (hasMorePages && response.data.next_page) {
+                    page = response.data.next_page;
+                }
+            })
+            .catch(error => {
+                console.error("Error loading reviews:", error);
+            }).finally(() => {
+                reviewsContainer.classList.remove("animate-pulse");
+                loadMoreBtn.textContent = "Load More...";
+                loadMoreBtn.disabled = false;
+                isLoading = false;
+            });
+    }
+</script>
     <script src="https://www.google.com/recaptcha/api.js" defer></script>
     <script>
         @foreach($customFormIds as $customFormId)
