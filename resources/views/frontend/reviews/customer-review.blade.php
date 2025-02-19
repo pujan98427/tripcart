@@ -98,7 +98,7 @@
                                                 <span
                                                     class="leading-[1.2] text-tc_sm text-[rgb(var(--base-color-100))]"
                                                 >
-                                                    (5)
+                                                    ({{ (float)$review["rating"] }})
                                                 </span>
                                             </span>
                                         </div>
