@@ -377,13 +377,15 @@
                                                         </a>
                                                     @endif
                                                 @else
-                                                    @if ($show_custom_booking_link)
+                                                    <template
+                                                        x-if="shouldShowCustomBooking"
+                                                    >
                                                         <livewire:custom-booking-link
                                                             :custom_booking_link="$custom_booking_link"
                                                             :translations="$translations"
                                                             :show_custom_booking_link="$show_custom_booking_link"
                                                         />
-                                                    @endif
+                                                    </template>
                                                 @endif
                                             </template>
                                         </div>
@@ -412,11 +414,13 @@
             cutOfTime: @json($cutOfTime) || 0,
             prevIndex: null,
             showConfirmationBox: false,
+            shouldShowCustomBooking: @json($show_custom_booking_link),
             init() {
                 this.dates.selectors[this.selectedIndex].current = true;
             },
             toggleHandler(index) {
                 //for desktop
+                this.shouldShowCustomBooking = true;
                 this.dates.selectors[this.selectedIndex].current = false;
                 this.dates.selectors[index].current = true;
                 this.prevIndex = this.selectedIndex;
