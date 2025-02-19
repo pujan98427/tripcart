@@ -104,7 +104,7 @@
                                     <div class="mt-3 grid grid-cols-4 md:grid-cols-6 gap-2">
                                         @foreach ($tripadvisor_review["images"] as $image)
                                             <figure>
-                                                <img src="{{ $image["image_path"] }}" alt="image" class="w-full rounded h-full object-cover">
+                                                <img src="{{ $image["image_path"] }}" alt="image" class="w-full rounded h-full object-cover aspect-square">
                                             </figure>
                                         @endforeach
                                     </div>
@@ -252,7 +252,7 @@
                                     <div class="image-wrapper mt-3 grid grid-cols-4 md:grid-cols-6 gap-2">
                                         @foreach ($google_review["images"] as $image)
                                             <figure>
-                                                <img src="{{ $image["image_path"] }}" alt="image" class="w-full h-full rounded object-cover">
+                                                <img src="{{ $image["image_path"] }}" alt="image" class="w-full h-full rounded object-cover aspect-square">
                                             </figure>
                                         @endforeach
                                     </div>
@@ -399,7 +399,7 @@
                                     <div class="mt-3 grid grid-cols-4 md:grid-cols-6 gap-2">
                                         @foreach ($trustpilot_review["images"] as $image)
                                         <figure>
-                                            <img src="{{ $image["image_path"] }}" alt="image" class="w-full rounded h-full object-cover">
+                                            <img src="{{ $image["image_path"] }}" alt="image" class="w-full rounded h-full object-cover aspect-square">
 
                                         </figure>
                                         @endforeach
