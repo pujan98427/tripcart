@@ -37,7 +37,7 @@ class BulkImportRedirectionService
     }
 
     // Validate a single redirection
-    public static function validateSingleRedirection(array $redirection, $agency, $allFromUrls, $allToUrls): bool
+    public static function validateSingleRedirection(array $redirection): bool
     {
         $rules = [
             'from' => [
