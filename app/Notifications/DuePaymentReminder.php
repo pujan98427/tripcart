@@ -82,7 +82,7 @@ class DuePaymentReminder extends Notification
             '{customer_full_name}' => $clientName['full_name'],
             '{customer_last_name}' => $clientName['last_name'],
             '{tour_name}' => $booking['tour']['name'],
-            '{due_date}' => $booking['departure_date'],
+            '{payment_due_date}' => $booking['departure_date'],
             '{due_amount}' => $due_amount,
             '{site_name}' => $agency?$agency->title:'Tripcart',
             '{account_login}'=>"<a class='font-semibold block text-[rgb(var(--primary-color-100))]' target='_blank' rel='noopener' href='{$loginUrl}'>Login</a>"
@@ -93,7 +93,7 @@ class DuePaymentReminder extends Notification
             '{customer_full_name}',
             '{customer_last_name}',
             '{tour_name}',
-            '{due_date}',
+            '{payment_due_date}',
             '{due_amount}',
             '{site_name}',
             '{account_login}'
@@ -104,7 +104,7 @@ class DuePaymentReminder extends Notification
             $fillUpTable['{customer_full_name}'] ?? 'Customer Name',
             $fillUpTable['{customer_last_name}'] ?? 'Name',
             $fillUpTable['{tour_name}'] ?? 'Tour Name',
-            $fillUpTable['{due_date}'],
+            $fillUpTable['{payment_due_date}'],
             $fillUpTable['{due_amount}'],
             $fillUpTable['{site_name}']??'Tripcart',
             $fillUpTable['{account_login}']
