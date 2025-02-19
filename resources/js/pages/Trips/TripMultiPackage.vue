@@ -68,7 +68,6 @@ interface TourPackage {
 const toast = createToaster();
 const selectedEditorTools = getSelectedTools(["header", "nestedList", "Marker", "table", "quote"]);
 const packageStore = usePackageStore();
-const useAuth = useAuthStore();
 const useTrip = useTripStore();
 const { generalTrip } = storeToRefs(useTrip);
 const tourPackages = ref<Array<TourPackage>>([]);
@@ -101,9 +100,6 @@ function handleDefaultPackageChange() {
 }
 
 onMounted(async () => {
-    await packageStore.fetchCurrency(useAuth.user.currency);
-    await packageStore.fetchFeatures();
-    await fetchPackages();
     //     mutate navigation(adult and child categories) with priceCategories
     navigation.value = [
         { label: "General", key: "general" },
@@ -349,7 +345,8 @@ const drag = ref(false);
 
 // Add defineExpose at the end of the script section
 defineExpose({
-    tourPackages
+    tourPackages,
+    fetchPackages
 });
 </script>
 
@@ -534,7 +531,7 @@ defineExpose({
                                             >
                                         <span
                                             class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                        >USD $</span
+                                        >{{ packageStore.currency}}</span
                                         >
                                                 <Input
                                                     v-model="priceCategory.selling_price"
@@ -574,7 +571,7 @@ defineExpose({
                                             >
                                         <span
                                             class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                        >USD $</span
+                                        >{{ packageStore.currency}}</span
                                         >
                                                 <Input
                                                     v-model="priceCategory.crossed_price"

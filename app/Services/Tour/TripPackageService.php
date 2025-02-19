@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Log;
 
 class TripPackageService
 {
-    public function storePackages(Trip $trip, array $packagesData): bool
+    public function storePackages(Trip $trip, array $request): bool
     {
         try {
             DB::beginTransaction();
@@ -30,7 +30,7 @@ class TripPackageService
             // Prepare data for bulk insertion
             $groupDiscounts  = [];
             $packageIdsToUpdatedOrCreated = [];
-            foreach ($packagesData as $packageData) {
+            foreach ($request['packages'] as $packageData) {
                 if (!empty($packageData['general']['slug'])) {
                     $packageIdsToUpdatedOrCreated[] = $packageData['general']['slug'];
                 }
@@ -98,6 +98,12 @@ class TripPackageService
             if (!empty($groupDiscounts)) {
                 TripGroupDiscount::insert($groupDiscounts);
             }
+
+            $trip->update([
+                'is_published' => booleanValToNum($request['is_published']),
+                'deposit_type' => $request['deposit_type'],
+                'deposit_value' => $request['deposit_value']
+            ]);
 
             DB::commit();
             return true;

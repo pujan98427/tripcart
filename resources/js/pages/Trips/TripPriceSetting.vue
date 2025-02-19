@@ -9,7 +9,7 @@ import { useEventBus } from "@/eventBus";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
 import { createToaster } from "@/toast";
-import { checkTripExists, fetchPackageType, saveMultiPackages, getDepositAmount } from "@/services/trip";
+import { checkTripExists, fetchPackageType, saveMultiPackages, getDepositAmount, getCurrency } from "@/services/trip";
 import { useRouter } from "vue-router";
 import TripDepositAmout from "./TripDepositAmout.vue";
 import { useAccountStore } from "@/store/account.store";
@@ -19,13 +19,10 @@ const router = useRouter();
 const toast = createToaster();
 const packageStore = usePackageStore();
 const useTrip = useTripStore();
-const { tripCheckerStack, generalTrip } = storeToRefs(useTrip);
+const { tripCheckerStack, generalTrip, depositType, depositValue } = storeToRefs(useTrip);
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const store = useAccountStore();
 const useAuth = useAuthStore();
-
-const depositType = ref("");
-const depositValue = ref("");
 
 const checkIfTripExists = async (slug = "") => {
     try {
@@ -54,19 +51,17 @@ async function initializePackageType() {
 // Add save function for single package
 async function saveSinglePackage(payload: any = { is_toster: false }) {
     let showToast = true;
-    let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
     let isCatchError = false;
 
     if (typeof payload == "object") {
         const objectKeys = Object.keys(payload);
-        showToast = objectKeys.includes("is_toster") ? payload.is_toster : true;
-        is_published = objectKeys.includes("is_published") ? payload.is_published : is_published;
+        showToast = objectKeys.includes("is_toster") ? payload.is_toster : false;
         is_updated = objectKeys.includes("is_updated") ? payload.is_updated : is_updated;
     }
 
     try {
-        const response = await useTrip.savePricing();
+        await useTrip.savePricing();
         if (!is_updated) {
             await checkIfTripExists(generalTrip.value.slug);
         }
@@ -74,7 +69,6 @@ async function saveSinglePackage(payload: any = { is_toster: false }) {
             emitEvent("tripSavedEventHandler");
         }
     } catch (error) {
-        isCatchError = true;
         toast.error("Error while saving price");
     } finally {
         useTrip.$resetLoading();
@@ -82,7 +76,17 @@ async function saveSinglePackage(payload: any = { is_toster: false }) {
 }
 
 // Add save function for multi package
-async function saveMultiPackage() {
+async function saveMultiPackage(payload: any = {}) {
+    let showToast = true;
+    let is_updated = false;
+    let isCatchError = false;
+
+    if (typeof payload == "object") {
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes("is_toster") ? payload.is_toster : false;
+        is_updated = objectKeys.includes("is_updated") ? payload.is_updated : is_updated;
+    }
+
     try {
         if (!multiPackageRef.value?.tourPackages) {
             throw new Error('Tour packages data not available');
@@ -98,10 +102,18 @@ async function saveMultiPackage() {
 
         const response = await saveMultiPackages(
             generalTrip.value.slug,
-            filteredTourPackages
+            {
+                packages: filteredTourPackages,
+                is_published: tripCheckerStack.value.is_published,
+                deposit_type: useTrip.depositType,
+                deposit_value: useTrip.depositValue,
+            }
         );
 
-        if (response.status === 200) {
+        if (!is_updated) {
+            await checkIfTripExists(generalTrip.value.slug);
+        }
+        if (response.status === 200 && showToast && !isCatchError) {
             emitEvent("tripSavedEventHandler");
         }
     } catch (error) {
@@ -117,26 +129,27 @@ async function savePackageData(payload: any = {}) {
     if (packageStore.packageType === 'single') {
         await saveSinglePackage(payload);
     } else {
-        await saveMultiPackage();
+        await saveMultiPackage(payload);
     }
 }
 
+const globalDepositValue = ref("");
 const fetchDepositAmount = async () => {
     try {
         const response = await getDepositAmount(generalTrip.value.slug);
-        depositType.value = response.data.data.deposit_type;
-        depositValue.value = response.data.data.deposit_value;
-        packageStore.globalDepositValue = response.data.data.global_deposit_value;
-        packageStore.setOldDepositData(depositType.value, depositValue.value);
+        useTrip.depositType = response.data.data.deposit_type;
+        useTrip.depositValue = response.data.data.deposit_value;
+        globalDepositValue.value = response.data.data.global_deposit_value;
+        setOldDepositData(useTrip.depositType, useTrip.depositValue);
     } catch (error) {
         console.log(error);
     }
 };
 
-const oldDepositData = {
+const oldDepositData = ref({
     type: "",
     value: "",
-};
+});
 const setOldDepositData = (type, value) => {
     oldDepositData.value = {
         type: type,
@@ -145,25 +158,30 @@ const setOldDepositData = (type, value) => {
 };
 
 watch(
-    () => depositType.value,
+    () => useTrip.depositType,
     (newValue) => {
         if (newValue === oldDepositData.value.type) {
-            depositValue.value = oldDepositData.value.value;
+            useTrip.depositValue = oldDepositData.value.value;
         } else {
-            depositValue.value = "";
+            useTrip.depositValue = "";
         }
     },
 );
 
-onMounted(() => {
-    // Initialize package type when component mounts
-    initializePackageType();
-
+onMounted(async () => {
+    await store.dispatchGetAgencyProfile();
+    await initializePackageType();
+    if (packageStore.packageType === "multiple") {
+        await multiPackageRef.value?.fetchPackages();
+    }
+    await packageStore.fetchCurrency(useAuth.user.currency);
+    await packageStore.fetchFeatures();
     onEvent("tripChangeEventHandler", (data) => {
         if (data.component == "TripPriceSetting") {
-            savePackageData(data);
+            savePackageData({ ...data, is_toster: true });
         }
     });
+    await fetchDepositAmount();
 });
 
 onBeforeUnmount(() => {
@@ -247,9 +265,9 @@ onBeforeUnmount(() => {
 
         <div class="border-b border-base-30 mt- my-6"></div>
         <TripDepositAmout
-            v-model:depositType="depositType"
-            v-model:depositValue="depositValue"
-            v-model:globalDepositValue="packageStore.globalDepositValue"
+            v-model:depositType="useTrip.depositType"
+            v-model:depositValue="useTrip.depositValue"
+            v-model:globalDepositValue="globalDepositValue"
             :currency="packageStore.currency"
             :priceError="priceError"
             :isDepositPaymentEnabled="store.companyProfile.accept_deposit_payment"
