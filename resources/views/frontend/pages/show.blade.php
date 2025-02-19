@@ -140,7 +140,7 @@
     @endif
 
     <div
-        class="w-[min(calc(100%_-_32px),_873px)] mx-auto mt-8 md:mt-12 editor-content"
+        class="mx-auto mt-8 md:mt-12 editor-content"
     >
         <div id="editorjs"></div>
         <textarea type="hidden" id="blocks" class="hidden" name="blocks"
@@ -178,7 +178,9 @@
         const url = `{{ secureURL(route('reviews.loadmore')) }}`;
         let loadMoreBtn = document.getElementById("load-more-btn");
         let reviewsContainer = document.getElementById("reviews-container");
-
+        reviewsContainer.classList.add("animate-pulse");
+        loadMoreBtn.textContent = "Loading...";
+        loadMoreBtn.disabled = true;
         axios.get(url, {
                 params: {
                     type: loadMoreBtn.getAttribute("data-selected-review"),
@@ -200,6 +202,9 @@
             .catch(error => {
                 console.error("Error loading reviews:", error);
             }).finally(() => {
+                reviewsContainer.classList.remove("animate-pulse");
+                loadMoreBtn.textContent = "Load More...";
+                loadMoreBtn.disabled = false;
                 isLoading = false;
             });
     }
