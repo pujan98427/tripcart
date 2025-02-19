@@ -76,7 +76,7 @@
                                         <strong
                                             class="font-semibold text-[rgb(var(--base-color-100))]"
                                         >
-                                            {{ $tripadvisor_review['user_name']}}
+                                            {{ $tripadvisor_review['username']}}
                                         </strong>
                                         <span class="relative">
                                             <span class="whitespace-nowrap -space-x-[2px]">
@@ -222,7 +222,7 @@
                                         <strong
                                             class="font-semibold text-[rgb(var(--base-color-100))]"
                                         >
-                                            {{ $google_review["user_name"] }}
+                                            {{ $google_review["username"] }}
                                         </strong>
                                         <span class="relative">
                                             <span
@@ -365,7 +365,7 @@
                                         <strong
                                             class="font-semibold text-[rgb(var(--base-color-100))]"
                                         >
-                                            {{ $trustpilot_review["user_name"] }}
+                                            {{ $trustpilot_review["username"] }}
                                         </strong>
                                         <span class="relative">
                                             <span
