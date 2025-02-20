@@ -209,8 +209,7 @@ onBeforeUnmount(() => {
                         class="!z-[99999]"
                         :centerMode="true"
                         :bottomMode="true"
-                        >You can set multiple dates to specify when this tour is
-                        unavailable for booking.</ToolTip
+                        >Choose between a single or multiple package type for your trip.</ToolTip
                     >
                 </span>
             </div>
@@ -234,7 +233,7 @@ onBeforeUnmount(() => {
                             Single
                         </label>
                     </span>
-                    <span class="block flex-1">
+                    <span class="block flex-1 group relative">
                         <input
                             id="package_type_multiple"
                             v-model="packageStore.packageType"
@@ -242,13 +241,19 @@ onBeforeUnmount(() => {
                             class="hidden peer"
                             type="radio"
                             value="multiple"
+                            disabled="disabled"
                         />
                         <label
                             for="package_type_multiple"
-                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                            class="gap-2 py-2 inline-block rounded opacity-20 cursor-not-allowed text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                         >
                             Multiple
                         </label>
+                        <ToolTip
+                            class="!z-[99999]"
+                            :centerMode="true"
+                            :bottomMode="true"
+                            >Upcoming Feature</ToolTip>
                     </span>
                 </fieldset>
             </div>
