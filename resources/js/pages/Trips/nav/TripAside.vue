@@ -167,7 +167,7 @@ const menus = computed(() => {
             </span></li>
                 <TripAsideItems
                     :label="menu.name" :heading="menu.heading" :divider="menu.divider" :type="menu.type" :class="activeTab == index ? ' text-primary-100 bg-primary-20 menu-active' : ''"
-                    @click="showProfileMenu(menu.event, index)">
+                    @click="!tripCheckerStack.draft_loading && !tripCheckerStack.save_loading ? showProfileMenu(menu.event, index) : null">
                         <component :is="menu.icon"></component>
                 </TripAsideItems>
 
