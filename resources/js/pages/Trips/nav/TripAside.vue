@@ -59,14 +59,14 @@ const asideMenus = [
 
 
    },
- 
+
    {
        name: 'Tour Info',
        icon: TripSvg,
        event: 'TripInfoSetting',
-      
+
    },
- 
+
    {
        name: 'Price',
        icon: DollarSvg,
@@ -92,7 +92,7 @@ const asideMenus = [
 
    },
    {
-       name: 'Review',
+       name: 'Reviews',
        icon: ReviewSvg,
        event: 'TripReviewSetting',
        type: 'menu',
@@ -111,10 +111,10 @@ const asideMenus = [
        icon: GridSvg,
        event: 'TripOthersSetting',
        type: 'menu',
-     
+
    },
 
-   
+
    {
        name: 'Add-ons',
        icon: ShieldPlusSvg,
@@ -164,13 +164,13 @@ const menus = computed(() => {
             <li v-if="menu.heading" class="mx-8   font-semibold text-base-50 text-xs">
             <span class="py-2 block">
                 {{ menu.heading }}
-            </span></li> 
+            </span></li>
                 <TripAsideItems
                     :label="menu.name" :heading="menu.heading" :divider="menu.divider" :type="menu.type" :class="activeTab == index ? ' text-primary-100 bg-primary-20 menu-active' : ''"
-                    @click="showProfileMenu(menu.event, index)">
+                    @click="!tripCheckerStack.draft_loading && !tripCheckerStack.save_loading ? showProfileMenu(menu.event, index) : null">
                         <component :is="menu.icon"></component>
                 </TripAsideItems>
-               
+
             </template>
         </ul>
 </template>

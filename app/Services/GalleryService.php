@@ -46,19 +46,22 @@ class GalleryService
         return "";
     }
 
-    public static function makeThumbnail($image, $storagePath, $scaleWidth, $scaleHeigtht = null)
+    public static function makeThumbnail($image, $storagePath, $scaleWidth, $scaleHeight = null)
     {
         $fileLocation = 'storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', auth()->user()->id) . DIRECTORY_SEPARATOR . $image;
         file_exists($storagePath) || mkdir($storagePath,  775, true);
         $manager = new ImageManager(new Driver());
         $thumbnailImage = $manager->read($fileLocation);
-        if ($scaleHeigtht) {
-            $thumbnailImage->resize($scaleWidth, $scaleHeigtht, function ($constraint) {
-                $constraint->aspectRatio();
-            });
+        
+        if ($scaleHeight) {
+            // Use coverDown() to resize and crop while maintaining aspect ratio
+            // This prevents upscaling and potential quality loss
+            $thumbnailImage->coverDown($scaleWidth, $scaleHeight);
         } else {
+            // Scale proportionally based on width only
             $thumbnailImage->scale(width: $scaleWidth);
         }
+        
         $thumbnailPath = $storagePath . $image;
         if (!file_exists(dirname($thumbnailPath))) {
             mkdir(dirname($thumbnailPath), 775, true);

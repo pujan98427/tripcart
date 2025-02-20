@@ -414,27 +414,31 @@ export async function deleteBlockDates(identifier) {
     return await Api().delete(`block-dates/${identifier}`);
 }
 
-// CUSTOM BOOKING LINK
+
+export async function saveMultiPackages($slug, formData) {
+    return await Api().post(`trip/${$slug}/packages`, formData);
+}
+
 export async function getCustomBookingLink(tripSlug) {
     return await Api().get(`/trips/${tripSlug}/custom-booking-link`);
 }
+
 export async function updateCustomBookingLink(tripSlug, data) {
     return await Api().post(`/trips/${tripSlug}/custom-booking-link`, data);
-}
-
-export async function saveMultiPackages($slug, packages) {
-    return await Api().post(`trip/${$slug}/packages`, packages);
 }
 
 export async function fetchMultiPackages($slug) {
     return await Api().get(`trip/${$slug}/packages`);
 }
+
 export async function fetchPackageType($slug) {
     return await Api().get(`trip/${$slug}/get-package-type`);
 }
+
 export async function fetchPackages($slug) {
     return await Api().get(`trip/${$slug}/get-packages`);
 }
+
 export async function getTripReviews(tripSlug) {
     return await Api().get(`/rating-reviews/${tripSlug}`);
 }

@@ -169,7 +169,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     function savePricing() {
         return new Promise((resolve, reject) => {
             const formData = {
-                pricing: pricing.value.filter((p) => (p.sellingPrice > 0)),
+                pricing: pricing.value.filter((p) => (p.sellingPrice)),
                 is_published: tripCheckerStack.value.is_published,
                 deposit_type: depositType.value,
                 deposit_value: depositValue.value,

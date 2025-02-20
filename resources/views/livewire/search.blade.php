@@ -1090,7 +1090,7 @@
                                                     @endif
                                                 </div>
 
-                                                <div class="md:max-w-[340px] flex-1">
+                                                <div class="md:max-w-[330px] flex-1">
                                                     <h2 class="text-tc_2xl tour-title">
                                                         <a href="{{ "/$seoTripSlug/$trip->slug/" }}"
                                                             aria-label="{{ $trip->name }}"
@@ -1162,7 +1162,7 @@
                                                         @endif
                                                     </div>
                                                 </div>
-                                                <div class="md:max-w-[215px] w-full">
+                                                <div class="md:max-w-[225px] w-full">
                                                     @if ($trip->defaultPrice && ($trip->duration_value_day || $trip->hours || $trip->minutes))
                                                         <div class="flex justify-between gap-2 tour-price">
                                                             <div class="flex-1">
@@ -1202,7 +1202,7 @@
                                                             </div>
 
                                                             <div
-                                                                class="md:max-w-[105px] price-info md:w-full md:text-right">
+                                                                class="md:max-w-[120px] price-info md:w-full md:text-right">
                                                                 @if ($trip->defaultPrice->crossed_price)
                                                                     <p
                                                                         class="text-tc_xs cross-price text-[rgb(var(--base-color-100))]">
@@ -1215,7 +1215,7 @@
                                                                     </p>
                                                                 @endif
                                                                 <strong
-                                                                    class="text-tc_xl price text-[rgb(var(--base-color-100))]">
+                                                                    class="text-tc_lg price text-[rgb(var(--base-color-100))]">
                                                                     @if ($trip->defaultPrice !== null)
                                                                         {{ $currency }}{{ $trip->defaultPrice->selling_price }}
                                                                     @endif
