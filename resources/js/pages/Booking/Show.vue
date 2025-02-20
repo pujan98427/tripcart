@@ -1252,13 +1252,13 @@ const markAsComplete = (): void => {
                                                     </label>
                                                     <div v-for="(price_detail, index) in price_details" :key="index"
                                                         class="flex justify-between items-center gap-4">
-                                                        <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
+                                                        <span class="block mt-1 flex-1 text-sm text-[rgb(var(--base-color-70))]">
                                                         {{ price_detail.label }}: {{ price_detail.quantity }} x
                                                         {{ currency }}
                                                         {{ price_detail.price}}
                                                         <span
                                                             v-if="price_detail.discount > 0"
-                                                            class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
+                                                            class="bg-alert-green py-[1px] inline-block px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
                                                         >
                                                             <span v-if="roundOffDiscount == 0">
                                                                 {{ parseFloat(Number((price_detail.discount / price_detail.base_price) * 100).toFixed(2)) }}% Off
@@ -1282,7 +1282,7 @@ const markAsComplete = (): void => {
                                                 </label>
                                                 <p v-for="(room, index) in rooms" :key="index"
                                                 class="flex justify-between  text-base-100">
-                                                    <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
+                                                    <span class="block mt-1 flex-1 text-sm text-[rgb(var(--base-color-70))]">
                                                     {{ room.quantity }}
                                                     {{ room.title }} x
                                                     {{ currency }}{{ room.base_price }}
@@ -1302,7 +1302,7 @@ const markAsComplete = (): void => {
                                                         </label>
                                                         <div v-for="(add_on, index) in add_ons" :key="index"
                                                             class="flex justify-between items-center gap-4">
-                                                            <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
+                                                            <span class="block mt-1 flex-1 text-sm text-[rgb(var(--base-color-70))]">
                                                             {{ add_on.title }}: {{ add_on.quantity }} x
                                                             {{ currency }}{{ add_on.base_price }}
                                                             </span>
