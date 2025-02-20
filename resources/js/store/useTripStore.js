@@ -14,6 +14,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     const initialTrip = ref(true);
     const tripCheckerStack = ref({
         slug: "",
+        current_slug: "",
         is_back: false,
         is_published: false,
         draft_loading:false,
@@ -327,6 +328,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     watch(() => generalTrip.value, (trip) => {
         if (trip?.slug) {
             tripCheckerStack.value.slug = trip.slug;
+            tripCheckerStack.value.current_slug = trip.slug;
             tripCheckerStack.value.is_published = trip.is_published;
         }
     });

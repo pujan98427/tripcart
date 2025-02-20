@@ -93,6 +93,10 @@ const cancelDelete = (): void => {
 
 async function savedAsPublished() {
     try {
+        if(!tripCheckerStack.value.current_slug){
+            toast.error("The tour link field is required.");
+            return;
+        }
         tripCheckerStack.value.is_published = true;
         tripCheckerStack.value.save_loading = true;
         emitEvent("save-focus-keyword");
@@ -108,6 +112,10 @@ async function savedAsPublished() {
 
 async function savedAsDraft() {
     try {
+        if(!tripCheckerStack.value.current_slug){
+            toast.error("The tour link field is required.");
+            return;
+        }
         tripCheckerStack.value.is_published = false;
         tripCheckerStack.value.draft_loading = true;
         emitEvent("save-focus-keyword");
