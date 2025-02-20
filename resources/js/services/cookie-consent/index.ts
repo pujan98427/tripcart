@@ -1,4 +1,5 @@
 import Api from "@/services/Api";
+import { CookieConsentData } from "./types";
 
 
 export async function getCookieConsent() {

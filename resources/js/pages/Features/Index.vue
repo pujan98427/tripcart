@@ -177,6 +177,22 @@ const updateFeatureStatus = (section, value) => {
                                 </div>
                             </div>
 
+                            <!-- Notice Bar -->
+                            <div class="border border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <CookieSvg class="text-primary-100"/>
+                                    <h3 class="mt-2">Notice Bar</h3>
+                                    <p class="mt-2 text-sm text-base-70">This feature offers a customizable notice bar for transparency and user trust.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle v-model="enabledFeatures.cookie_consent" @update:model-value="updateFeatureStatus('cookie_consent', enabledFeatures.cookie_consent)" />
+                                    <router-link v-if="enabledFeatures.cookie_consent" :to="{ name: 'notice-bar' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                 </div>
