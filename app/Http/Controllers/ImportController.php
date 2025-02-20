@@ -58,6 +58,9 @@ class ImportController extends Controller
                     $mediaUrl = data_get($post, 'featured_image_url');
                     $featureMedia = $this->parseCoverImage($mediaUrl);
                     $description = $this->parseEditorJSBlocks($post['content']);
+                    $excerpt = data_get($post, 'excerpt', '');
+                    $seoTitle = data_get($post, 'meta_title', $title);
+                    $seoDescription = data_get($post, 'meta_description', $excerpt);
 
                     $postData = new Post();
                     $postData->title = $title;
@@ -72,8 +75,8 @@ class ImportController extends Controller
                      * SEO Meta
                      */
                     $postData->seoSetting()->create([
-                        'title' => $post['meta_title'] ?? $title,
-                        'description' => $post['meta_description'] ?? '',
+                        'title' => $seoTitle,
+                        'description' => $seoDescription,
                     ]);
 
                     /**
@@ -551,10 +554,27 @@ class ImportController extends Controller
                     case 'p':
                         $paragraphContent = '';
                         $paragraphContent = $this->parseContentWithLinks($node);
-                        $blocks[] = [
-                            'type' => 'paragraph',
-                            'data' => ['text' => $paragraphContent],
-                        ];
+                        $lines = explode("\n", $paragraphContent);
+                        $lines = array_filter($lines, function ($text) {
+                            return trim($text) !== "";
+                        });
+
+                        // Re-index array to maintain numeric order
+                        $lines = array_values($lines);
+
+                        foreach ($lines as $line) {
+
+                            $blocks[] = [
+                                'type' => 'paragraph',
+                                'data' => ['text' => trim($line)],
+                            ];
+                        }
+                        // Re-index array to maintain numeric order
+                        // dd($paragraphContent);
+                        // $blocks[] = [
+                        //     'type' => 'paragraph',
+                        //     'data' => ['text' => $paragraphContent],
+                        // ];
                         break;
                     case 'blockquote':
                         $blocks[] = [
@@ -568,17 +588,12 @@ class ImportController extends Controller
                         break;
                     case 'ul':
                     case 'ol':
-                        $items = [];
-                        foreach ($node->childNodes as $li) {
-                            if ($li->nodeName === 'li') {
-                                $items[] = trim($this->parseContentWithLinks($li));
-                            }
-                        }
+                        $parsedList = $this->parseList($node);
                         $blocks[] = [
                             'type' => 'list',
                             'data' => [
                                 'style' => $node->nodeName === 'ul' ? 'unordered' : 'ordered',
-                                'items' => $items
+                                'items' => $parsedList,
                             ],
                         ];
                         break;
@@ -617,25 +632,13 @@ class ImportController extends Controller
                                 'withBorder' => false,
                                 'withBackground' => false,
                                 'stretched' => false,
-                                'width' => $node->getAttribute('width') ?: '100%',
-                                'height' => $node->getAttribute('height') ?: 'auto',
-                            ],
-                        ];
-                        break;
-                    case 'a':
-                        $blocks[] = [
-                            'type' => 'linkTool',
-                            'data' => [
-                                'link' => $node->getAttribute('href'),
-                                'meta' => [
-                                    'title' => trim($node->textContent),
-                                ],
                             ],
                         ];
                         break;
                     default:
                         // Recursively process child nodes
                         $blocks = array_merge($blocks, $this->parseNodes($node->childNodes));
+                        break;
                 }
             }
         }
