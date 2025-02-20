@@ -643,7 +643,7 @@ class ImportController extends Controller
                 // }
 
                 $text = trim($node->textContent);
-                if (!empty($text)) {
+                if (!empty($text) && !preg_match('/\[.*?\]/', $text)) {
                     $document = new DOMDocument();
                     $p = $document->createElement('p');
                     $fragment = $document->createDocumentFragment();
