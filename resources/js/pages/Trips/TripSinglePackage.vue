@@ -29,6 +29,8 @@ import { useAccountStore } from "@/store/account.store";
 import { getFeature } from "@/services/features";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { usePackageStore } from "@/store/usePackageStore.js";
+import AddSvg from "@/svgs/AddSvg.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
 
 const toast = createToaster();
 const packageStore = usePackageStore();

@@ -100,6 +100,7 @@ function handleDefaultPackageChange() {
 }
 
 onMounted(async () => {
+    await fetchPackages();
     //     mutate navigation(adult and child categories) with priceCategories
     navigation.value = [
         { label: "General", key: "general" },
