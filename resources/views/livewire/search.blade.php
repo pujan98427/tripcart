@@ -1202,7 +1202,7 @@
                                                             </div>
 
                                                             <div
-                                                                class="md:max-w-[105px] price-info md:w-full md:text-right">
+                                                                class="md:max-w-[115px] price-info md:w-full md:text-right">
                                                                 @if ($trip->defaultPrice->crossed_price)
                                                                     <p
                                                                         class="text-tc_xs cross-price text-[rgb(var(--base-color-100))]">
@@ -1215,7 +1215,7 @@
                                                                     </p>
                                                                 @endif
                                                                 <strong
-                                                                    class="text-tc_xl price text-[rgb(var(--base-color-100))]">
+                                                                    class="text-tc_lg price text-[rgb(var(--base-color-100))]">
                                                                     @if ($trip->defaultPrice !== null)
                                                                         {{ $currency }}{{ $trip->defaultPrice->selling_price }}
                                                                     @endif
