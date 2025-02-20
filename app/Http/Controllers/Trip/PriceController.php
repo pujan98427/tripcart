@@ -95,19 +95,20 @@ class PriceController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
-        $this->redisService->flushAll('homepage-activities-list');
-        $this->redisService->flushAll('homepage-post-list');
-        $this->redisService->flushAll('homepage-destination-list');
-        $this->redisService->flushAll('homepage-tour-list');
-        // Prepare category mappings in a single query
-        $categories = TripPriceCategory::where('agency_id', userAgency('id'))
-            ->get(['id', 'slug', 'is_default']);
-
-        $categoryArray = $categories->mapWithKeys(fn($category) => [$category->slug => $category->id])->all();
-        $defaultCategory = $categories->firstWhere('is_default', 1);
 
         try {
             DB::beginTransaction();
+
+            $this->redisService->flushAll('homepage-activities-list');
+            $this->redisService->flushAll('homepage-post-list');
+            $this->redisService->flushAll('homepage-destination-list');
+            $this->redisService->flushAll('homepage-tour-list');
+            // Prepare category mappings in a single query
+            $categories = TripPriceCategory::where('agency_id', userAgency('id'))
+                ->get(['id', 'slug', 'is_default']);
+
+            $categoryArray = $categories->mapWithKeys(fn($category) => [$category->slug => $category->id])->all();
+            $defaultCategory = $categories->firstWhere('is_default', 1);
 
             // Bulk delete existing prices and group discounts
             $this->packageService->bulkDeleteExistingData($trip);

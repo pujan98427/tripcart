@@ -3,6 +3,7 @@
 namespace App\Services\Tour;
 
 use App\Enums\GroupDiscountType;
+use App\Enums\TripPackageType;
 use App\Models\Galleryable;
 use App\Models\Trip;
 use App\Models\TripGroupDiscount;
@@ -100,9 +101,10 @@ class TripPackageService
             }
 
             $trip->update([
-                'is_published' => booleanValToNum($request['is_published']),
-                'deposit_type' => $request['deposit_type'],
-                'deposit_value' => $request['deposit_value']
+                'is_published'  => booleanValToNum($request['is_published']),
+                'deposit_type'  => $request['deposit_type'],
+                'deposit_value' => $request['deposit_value'],
+                'package_type'  => TripPackageType::MULTIPLE->value,
             ]);
 
             DB::commit();

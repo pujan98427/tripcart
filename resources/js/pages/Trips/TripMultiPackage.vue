@@ -8,18 +8,15 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import draggable from "vuedraggable";
-import { ref, watch, onMounted, onUnmounted } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
 import Editor from "@/components/Editor.vue";
 import { usePackageStore } from "@/store/usePackageStore.js";
-import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore.js";
 import { storeToRefs } from "pinia";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import {
     fetchMultiPackages,
-    saveMultiPackages,
 } from "@/services/trip";
-import { useEventBus } from "@/eventBus";
 import { createToaster } from "@/toast";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";

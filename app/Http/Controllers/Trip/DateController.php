@@ -167,6 +167,7 @@ class DateController extends Controller
             return response()->json(['dates' => DateResource::collection($trip->dates), 'message' => 'Created successfully']);
         } catch (\Exception $e) {
             DB::rollBack();
+            dd($e);
         }
     }
 
