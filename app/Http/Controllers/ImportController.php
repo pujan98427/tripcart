@@ -24,6 +24,7 @@ use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use DOMDocument;
+use DOMElement;
 
 class ImportController extends Controller
 {
@@ -58,6 +59,7 @@ class ImportController extends Controller
                     $mediaUrl = data_get($post, 'featured_image_url');
                     $featureMedia = $this->parseCoverImage($mediaUrl);
                     $description = $this->parseEditorJSBlocks($post['content']);
+                    // dd($description);
                     $excerpt = data_get($post, 'excerpt', '');
                     $seoTitle = data_get($post, 'meta_title', $title);
                     $seoDescription = data_get($post, 'meta_description', $excerpt);
@@ -563,18 +565,11 @@ class ImportController extends Controller
                         $lines = array_values($lines);
 
                         foreach ($lines as $line) {
-
                             $blocks[] = [
                                 'type' => 'paragraph',
                                 'data' => ['text' => trim($line)],
                             ];
                         }
-                        // Re-index array to maintain numeric order
-                        // dd($paragraphContent);
-                        // $blocks[] = [
-                        //     'type' => 'paragraph',
-                        //     'data' => ['text' => $paragraphContent],
-                        // ];
                         break;
                     case 'blockquote':
                         $blocks[] = [
@@ -639,6 +634,22 @@ class ImportController extends Controller
                         // Recursively process child nodes
                         $blocks = array_merge($blocks, $this->parseNodes($node->childNodes));
                         break;
+                }
+            } elseif ($node->nodeType === XML_TEXT_NODE) {
+                // $text = trim($node->textContent);
+                // if (!empty($text)) {
+                //     $p = new DOMElement('p', $text);
+                //     $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                // }
+
+                $text = trim($node->textContent);
+                if (!empty($text)) {
+                    $document = new DOMDocument();
+                    $p = $document->createElement('p');
+                    $fragment = $document->createDocumentFragment();
+                    $fragment->appendXML($text);
+                    $p->appendChild($fragment);
+                    $blocks = array_merge($blocks, $this->parseNodes([$p]));
                 }
             }
         }
