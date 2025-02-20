@@ -25,6 +25,7 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 // import TripadvisorFullSvg from '@/components/svgs/TripadvisorFullSvg.vue';
 const showDropdown = ref<number | null>(null); 
 const toast = createToaster();
+const isLoading = ref(false);
 interface Reviews {
     data: any[];
     meta: {
@@ -153,16 +154,21 @@ watch(
         if(filters.value.search_review){
             filters.value.page = 1;
         }
+        isLoading.value = true
         debounceFn();
     },
     {
         deep: true,
     },
 );
-const debounceFn = useDebounceFn(() => {
-    fetchReviews();
-}, 500);
 
+const debounceFn = useDebounceFn(async () => {
+    try {
+        await fetchReviews();
+    } finally {
+        isLoading.value = false; // Reset loading state after fetch completes
+    }
+}, 500);
 function paginationData(pagination_param, page_no) {
     switch (pagination_param) {
         case "prev":
@@ -283,7 +289,7 @@ const syncReviews = async () => {
                         :lists="[
                             {
                                 value: null,
-                                label: 'Select Platform',
+                                label: 'All Platforms',
                             },
                             {
                                 value: 'google',
@@ -345,7 +351,7 @@ const syncReviews = async () => {
                 </fieldset>
             </form>
         </div>
-        <div class="-mt-6" v-if="loading">
+        <div class="-mt-6" v-if="loading || isLoading">
             <TableLoader />
         </div>
 
