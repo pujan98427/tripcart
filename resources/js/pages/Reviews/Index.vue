@@ -26,8 +26,7 @@ const navigation = ref([
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <h2 class="text-3xl text-base-90">Reviews</h2>
                 <Subdued>
-                    Configure review information on the trip detail page,
-                    allowing customers to view reviews from various platforms.
+                    Configure and manage reviews from different platforms.
                 </Subdued>
                 <div class="border-b border-base-20 my-6">
                     <nav aria-label="Tabs" class="-mb-px flex space-x-5">
