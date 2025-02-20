@@ -112,6 +112,9 @@ class PriceController extends Controller
             // Bulk delete existing prices and group discounts
             $this->packageService->bulkDeleteExistingData($trip);
 
+            //also delete package data
+            $trip->packages()->delete();
+
             $tripPrices = [];
             $tripDatePrices = [];
             $groupDiscounts = [];

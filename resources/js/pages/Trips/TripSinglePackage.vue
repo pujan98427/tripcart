@@ -29,6 +29,8 @@ import { useAccountStore } from "@/store/account.store";
 import { getFeature } from "@/services/features";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { usePackageStore } from "@/store/usePackageStore.js";
+import AddSvg from "@/svgs/AddSvg.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
 
 const toast = createToaster();
 const packageStore = usePackageStore();
@@ -97,23 +99,6 @@ interface PriceErrorInterface {
 
 const priceError = ref<PriceErrorInterface>({});
 
-const getCurrencies = async () => {
-    try {
-        const response = await getCurrency();
-        let currencies = response.data;
-
-        if (useAuth.user.currency != null) {
-            currencies.map((data) => {
-                if (data.symbol === useAuth.user.currency) {
-                    currency.value = data.code.toUpperCase() + " " + data.symbol;
-                    packageStore.currency = currency.value;
-                }
-            });
-        }
-    } catch (error) {
-        console.log(error);
-    }
-};
 const checkIfTripExists = async (slug = "") => {
     try {
         const response = await checkTripExists(slug);
@@ -204,24 +189,20 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
     }
 }
 
-const store = useAccountStore();
-
-async function getFeatures() {
-    try {
-        const response = await getFeature();
-        packageStore.groupSizeDiscountEnabled =
-            response.data.is_feature_enabled.group_size;
-    } catch (error) {
-        console.log(error);
-    }
-}
+// const store = useAccountStore();
+//
+// async function getFeatures() {
+//     try {
+//         const response = await getFeature();
+//         packageStore.groupSizeDiscountEnabled =
+//             response.data.is_feature_enabled.group_size;
+//     } catch (error) {
+//         console.log(error);
+//     }
+// }
 
 onMounted(async () => {
-    await store.dispatchGetAgencyProfile();
     fetchPriceCategoryAndCheckIfItIsEditPage();
-    await getCurrencies();
-    await packageStore.fetchCurrency(useAuth.user.currency);
-    await packageStore.fetchFeatures();
 });
 
 onUnmounted(() => {
@@ -433,17 +414,6 @@ const currentPackageCategory = ref(0);
                                                     v-optimistic
                                                     v-numericOnly
                                                 />
-                                                <!-- <div>
-                                                    <SelectField
-                                                        :lists="sellingTypes"
-                                                        valueKey="slug"
-                                                        nameKey="title"
-                                                        class="w-full"
-                                                        v-model="
-                                                            price.sellingType
-                                                        "
-                                                    />
-                                                </div> -->
                                             </div>
                                             <ValidationError
                                                 :errors="
@@ -591,7 +561,6 @@ const currentPackageCategory = ref(0);
                                             <span
                                                 class="inline-block text-base-50 hoverElement relative cursor-pointer"
                                             >
-                                                <!-- <HelpToolSvg /> -->
                                                 <ToolTip>{{
                                                     t("group_discount_info")
                                                 }}</ToolTip>
