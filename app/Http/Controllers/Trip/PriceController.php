@@ -220,7 +220,7 @@ class PriceController extends Controller
                 'slug' => Str::random(),
                 'starting_at' => now(),
                 'total_pax' => null,
-                'cutoff_time' => 2,
+                'cutoff_time' => null,
                 'cutoff_type' => 'day',
                 'repeat_enabled' => true,
                 'repeats' => json_encode([
