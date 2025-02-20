@@ -14,6 +14,7 @@ use App\Http\Controllers\CacheController;
 use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CouponController;
+use App\Http\Controllers\CustomBookingLinkController;
 use App\Http\Controllers\CustomFormController;
 use App\Http\Controllers\CustomPayment\CustomBookingController;
 use App\Http\Controllers\CustomPayment\CustomPaymentController;
@@ -107,6 +108,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::get('/get-dashboard-records', [DashboardController::class, 'getRecords']);
     Route::post('/mark-setup-widget-complete', [DashboardController::class, 'markSetupWidgetComplete']);
     Route::get('/get-dashboard-bookings/{period}', [DashboardController::class, 'getDashboardBookingsRevenues']);
+    Route::get('/trips/{trip}/custom-booking-link', [CustomBookingLinkController::class, 'show']);
+    Route::post('/trips/{trip}/custom-booking-link', [CustomBookingLinkController::class, 'store']);
 
     /**
      * User Profile APIs
@@ -498,6 +501,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('/assign-to-trip', [RatingReviewController::class, 'assignToTrip']);
         Route::post('/remove-from-trip', [RatingReviewController::class, 'removeFromTrip']);
         Route::post('/assign-trips-to-review', [RatingReviewController::class, 'storeTripsByReviewId']);
+        Route::post('/sync-platform-reviews', [RatingReviewController::class, 'syncPlatformReviews']);
+        Route::post('/{reviewSlug}/disable-review', [RatingReviewController::class, 'disableReview']);
         Route::get('/{tripSlug}', [RatingReviewController::class, 'getTripReviews']);
         Route::post('/{tripSlug}/store', [RatingReviewController::class, 'storeTripReviews']);
         Route::delete('/{tripSlug}/{id}', [RatingReviewController::class, 'deleteTripReview']);
@@ -551,3 +556,6 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
 Route::post('/import/posts', [\App\Http\Controllers\ImportController::class, 'importPosts']);
 Route::post('/import/pages', [\App\Http\Controllers\ImportController::class, 'importPages']);
 Route::post('/import/trips', [\App\Http\Controllers\ImportController::class, 'importTrips']);
+Route::prefix('reviews')->group(function () {
+    Route::get('/loadmore', [ReviewController::class, 'loadMoreReviews'])->name('reviews.loadmore');
+});

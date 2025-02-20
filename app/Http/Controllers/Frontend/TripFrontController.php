@@ -8,8 +8,10 @@ use App\CacheService\TripCacheService;
 use App\CacheService\TripHighlightCacheService;
 use App\CacheService\TripInquiryFormCacheService;
 use App\CacheService\TripSoldOutFormCacheService;
+use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Models\ContactNumber;
+use App\Models\PaymentGateway;
 use App\Services\Redis\Client\RedisService;
 use App\Models\Trip;
 use App\Models\TripDate;
@@ -172,6 +174,16 @@ class TripFrontController extends Controller
                         ])
                         ->get();
                     }
+                    $agencyUsages = agencyUsages($agency->id);
+                    $show_custom_booking_link = false;
+                    $custom_booking_link = null;
+                    if(PaymentGateway::with('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->exists()){
+                        $gatewayStatus = PaymentGateway::with('label')->whereHas('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->first();
+                        if($gatewayStatus){
+                            $show_custom_booking_link = (bool) $gatewayStatus->label->is_active && ($agencyUsages['custom_booking_link']?(bool)$agencyUsages['custom_booking_link']:false) && ($trip['custom_booking_link']->enabled??false);
+                            $custom_booking_link = $show_custom_booking_link ? $trip['custom_booking_link'] : null;
+                        }
+                    }
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
                         'pageable'            => $pagable,
@@ -224,6 +236,8 @@ class TripFrontController extends Controller
                         "priceCategories"     => $priceCategories,
                         "tripId"              => $trip['id'],
                         "contactNumbers"      => $contactNumbers,
+                        "show_custom_booking_link" => $show_custom_booking_link,
+                        "custom_booking_link" => $custom_booking_link,
                     ]);
                 }
             }

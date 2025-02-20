@@ -58,6 +58,11 @@ class Search extends Component
     public $filterEndDuration = null;
     public $filterPrices = [];
 
+    public $show_difficulty_level = true;
+    public $show_destination_info = true;
+    public $show_activity_info = true;
+    public $show_age_range_info = true;
+
     #[Session]
     public $account;
 
@@ -98,7 +103,11 @@ class Search extends Component
         }
         $this->minPrice = 0;
         $this->maxPrice = $prices->maxPrice;
-
+        
+        $this->show_difficulty_level = $agency->custom_trip_infos->where('slug', 'difficulty')->first()?->status;
+        $this->show_destination_info = $agency->custom_trip_infos->where('slug', 'destination')->first()?->status;
+        $this->show_activity_info = $agency->custom_trip_infos->where('slug', 'activities')->first()?->status;
+        $this->show_age_range_info = $agency->custom_trip_infos->where('slug', 'age-range')->first()?->status;
         /*
          * Set values for filters
          */

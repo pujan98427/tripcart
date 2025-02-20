@@ -67,7 +67,7 @@
             </div>
         @endif
         @if ($rating_value && $review_count)
-            <a href="#tripcart-review" class="flex gap-2  group items-center flex-wrap flex-row {{ $pricing['starting_price'] ? 'mt-2' : ''}} ">
+            <a href="#review" class="flex gap-2  group items-center flex-wrap flex-row {{ $pricing['starting_price'] ? 'mt-2' : ''}} ">
                 <span class="relative">
                     <span class="whitespace-nowrap text-base-30 -space-x-[4px]">
                         @for ($i = 0; $i < 5 ; $i++) <span class="inline-block align-middle">
@@ -120,15 +120,27 @@
         </ul>
         @if ($isChooseDateButtonEnabled)
         @if($tripType == 'single day')
-            @if($preview)
-                <x-button class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                    {{ $translations['Choose your date'] }}
-                </x-button>
+            @if(!$show_custom_booking_link)
+                @if($preview)
+                    <x-button class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
+                        {{ $translations['Choose your date'] }}
+                    </x-button>
+                @else
+                    <x-button x-on:click="toggleDate = !toggleDate"
+                    class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
+                        {{ $translations['Choose your date'] }}
+                    </x-button>
+                @endif
             @else
-                <x-button x-on:click="toggleDate = !toggleDate"
-                class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                    {{ $translations['Choose your date'] }}
-                </x-button>
+                @if ($show_custom_booking_link)
+                <livewire:custom-booking-link
+                    :custom_booking_link="$custom_booking_link"
+                    :translations="$translations"
+                    :show_custom_booking_link="$show_custom_booking_link"
+                    parentClass='mt-6 booking-widget-custom-link'
+                    anchorClass='w-full'
+                />
+                @endif
             @endif
         @else
         <x-button link="true" href="#availability"
@@ -203,7 +215,7 @@
                     </span>
                     </span>
                     <span>
-                        <a href="#tripcart-tripadvisor-review"
+                        <a href="#tripadvisor-review"
                             class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
                             {{ $tripadvisor_reviews["review_count"] }}
                             {{ $tripadvisor_reviews["review_count"] > 1 ? $translations['reviews'] : $translations['review'] }}
@@ -244,7 +256,7 @@
                     </span>
                     </span>
                     <span>
-                        <a href="#tripcart-google-review"
+                        <a href="#google-review"
                             class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
                             {{ $google_reviews["review_count"] }}
                             {{ $google_reviews["review_count"] > 1 ? $translations['reviews'] : $translations['review'] }}
@@ -284,7 +296,7 @@
                     @endfor
                     </span>
                     </span>
-                    <a href="#tripcart-trustpilot-review"
+                    <a href="#trustpilot-review"
                         class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
                         {{ $trustpilot_reviews["review_count"] }}
                         {{ $trustpilot_reviews["review_count"] > 1 ? $translations['reviews'] : $translations['review'] }}

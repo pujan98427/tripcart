@@ -229,6 +229,7 @@ class TranslationSeeder extends Seeder
                 array('string'=>'Special Requests/Comments', 'English' => 'Special Requests/Comments', 'Spanish' => 'Solicitud Especial / Comentarios', 'German' => 'Besondere Anfragen / Kommentare', 'French' => 'Demande Spéciale / Commentaires', 'Japanese' => '特別なリクエスト / コメント'),
                 array('string' => 'The link is no longer available for the payment. Please contact the website administrator.', 'English' => 'The link is no longer available for the payment. Please contact the website administrator.', 'Spanish' => 'El enlace ya no está disponible para el pago. Por favor, póngase en contacto con el administrador del sitio web.', 'German' => 'Der Link ist für die Zahlung nicht mehr verfügbar. Bitte kontaktieren Sie den Website-Administrator.', 'French' => 'Le lien n\'est plus disponible pour le paiement. Veuillez contacter l\'administrateur du site web.', 'Japanese' => 'お支払いのためのリンクは利用できなくなりました。ウェブサイト管理者に連絡してください。'),
                 array('string' => 'Link Expired!', 'English' => 'Link Expired!', 'Spanish' => '¡Enlace caducado!', 'German' => 'Link abgelaufen!', 'French' => 'Lien expiré!', 'Japanese' => 'リンクの有効期限が切れました！'),
+                array('string' => 'Share on', 'English' => 'Share on', 'Spanish' => 'Compartir en', 'German' => 'Teilen auf', 'French' => 'Partager sur', 'Japanese' => '共有する'),
             );
         foreach ($translations as $translation) {
             // check if the translation already exists on character by character basis

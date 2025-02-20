@@ -13,7 +13,7 @@ export const useImportStore = defineStore("useImportStore", {
         allTours: null,
         tourCount: 0,
 
-        batchSize: 5,
+        batchSize: 3,
         importType: null,
         step: 1,
         importTime: null,
@@ -99,7 +99,7 @@ export const useImportStore = defineStore("useImportStore", {
             const trips = this.allTours;
             const batchSize = this.batchSize;
             const totalBatches = Math.ceil(trips.length / batchSize);
-            const timePerBatch = 0.15; // 0.15 seconds per batch
+            const timePerBatch = 0.263; // 0.263 seconds per batch
             const totalTime = totalBatches * timePerBatch;
             this.importTime = totalTime;
         },
@@ -111,7 +111,7 @@ export const useImportStore = defineStore("useImportStore", {
             const totalPostBatches = Math.ceil(posts.length / batchSize);
             const totalPageBatches = Math.ceil(pages.length / batchSize);
             const totalBatches = totalPostBatches + totalPageBatches;
-            const timePerBatch = 0.15; // 0.15 seconds per batch
+            const timePerBatch = 0.263; // 0.263 seconds per batch
             const totalTime = totalBatches * timePerBatch;
             this.importTime = totalTime;
         },
@@ -167,7 +167,7 @@ export const useImportStore = defineStore("useImportStore", {
 
         async dispatchTourImport() {
             const trips = this.allTours;
-            const batchSize = 5;
+            const batchSize = this.batchSize;
 
             for (let i = 0; i < trips.length; i += batchSize) {
                 const batch = trips.slice(i, i + batchSize);

@@ -13,4 +13,5 @@ enum PaymentGatewayType: string
     case AUTHORIZE_NET = 'authorize_net';
     case XENDIT = 'xendit';
     case HIMALAYAN_BANK = 'himalayan_bank';
+    case CUSTOM_BOOKING_LINK = 'custom_booking_link';
 }

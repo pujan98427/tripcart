@@ -13,14 +13,16 @@ use Illuminate\Routing\Pipeline;
 class PostCategory extends Model
 {
     use HasFactory, Cacheable;
-
+    protected $fillable = ['title', 'slug', 'user_id', 'agency_id'];
     protected $guarded = ["id"];
 
     public static function filteredPostCategoryList()
     {
         $posts = PostCategory::query()
             ->select(['id', 'title', 'slug', 'description', 'status', 'created_at', 'parent_id'])
-            ->with(['galleries', 'parentPostCategory',
+            ->with([
+                'galleries',
+                'parentPostCategory',
                 'childPostCategories' => function ($query) {
                     $query->withCount('posts');
                 },

@@ -504,7 +504,7 @@
                            
                         </div>
                         <h1 class="text-tc_4xl mt-4 page-title">
-                            {{ $title }}
+                            {{ issetVal(isset($seoMataHeaders["title"]) && $seoMataHeaders["title"] ? $seoMataHeaders["title"]: $title) }}
                         </h1>
                         <div class="mt-4 description">
                             {{--                            <x-single-editor-description :content="$description" /> --}}
@@ -1107,19 +1107,19 @@
                                                         @endif
                                                     </div>
                                                     <div class="space-y-2 mt-4 trip-meta">
-                                                        @if ($trip->destinations->count() > 0)
+                                                        @if ($trip->destinations->count() > 0 && $show_destination_info)
                                                             <x-destinations-comma-separated :showLabel="true"
                                                                 :destinations="$trip->destinations" :$seoDestinationSlug :tripId="$trip->id"
                                                                 :showMore="false" :class="'text-tc_xs'" :key="'destinations-' . $trip->id" />
                                                         @endif
 
-                                                        @if ($trip->activities->count() > 0)
+                                                        @if ($trip->activities->count() > 0 && $show_activity_info)
                                                             <x-activities-comma-separated :activities="$trip->activities"
                                                                 :seoActivitySlug="$seoActivitySlug" :tripId="$trip->id" :showMore="false"
                                                                 :key="'activities-' . $trip->id" />
                                                         @endif
 
-                                                        @if ($trip->difficultyLevel)
+                                                        @if ($trip->difficultyLevel && $show_difficulty_level)
                                                             <div
                                                                 class="flex max-[767px]:justify-between difficulty-wrapper">
                                                                 <strong
@@ -1148,7 +1148,7 @@
                                                             </div>
                                                         @endif
 
-                                                        @if ($trip->age_range)
+                                                        @if ($trip->age_range && $show_age_range_info)
                                                             <div
                                                                 class="flex max-[767px]:justify-between age-range-wrapper text-tc_xs">
                                                                 <strong class="font-semibold title flex-[0_0_110px]">
@@ -1202,7 +1202,7 @@
                                                             </div>
 
                                                             <div
-                                                                class="md:max-w-[105px] price-info md:w-full md:text-right">
+                                                                class="md:max-w-[115px] price-info md:w-full md:text-right">
                                                                 @if ($trip->defaultPrice->crossed_price)
                                                                     <p
                                                                         class="text-tc_xs cross-price text-[rgb(var(--base-color-100))]">
@@ -1215,7 +1215,7 @@
                                                                     </p>
                                                                 @endif
                                                                 <strong
-                                                                    class="text-tc_xl price text-[rgb(var(--base-color-100))]">
+                                                                    class="text-tc_lg price text-[rgb(var(--base-color-100))]">
                                                                     @if ($trip->defaultPrice !== null)
                                                                         {{ $currency }}{{ $trip->defaultPrice->selling_price }}
                                                                     @endif

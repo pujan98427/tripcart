@@ -180,7 +180,9 @@ watch(gallery_search, () => debounceFn(), { deep: true });
                 <div
                     class="transition-all duration-300 ease-in-out"
                     :class="
-                        mediaLayout.grid ? 'flex items-center justify-between' : ''
+                        mediaLayout.grid
+                            ? 'flex items-center justify-between'
+                            : ''
                     "
                 >
                     <div
@@ -218,7 +220,10 @@ watch(gallery_search, () => debounceFn(), { deep: true });
                             </Button>
                         </div>
                     </div>
-                    <div class="flex items-center gap-3" v-if="mediaLayout.grid">
+                    <div
+                        class="flex items-center gap-3"
+                        v-if="mediaLayout.grid"
+                    >
                         <Button
                             :outline="true"
                             v-if="mediaLayout.bulkSelect"
@@ -242,7 +247,11 @@ watch(gallery_search, () => debounceFn(), { deep: true });
                             "
                             @click="handleMediaBulk"
                         >
-                            {{ mediaLayout.bulkSelect ? "Cancel" : "Bulk Select" }}
+                            {{
+                                mediaLayout.bulkSelect
+                                    ? "Cancel"
+                                    : "Bulk Select"
+                            }}
                         </Button>
                     </div>
                 </div>
@@ -302,7 +311,10 @@ watch(gallery_search, () => debounceFn(), { deep: true });
                                 </tr>
                             </thead>
                             <tbody class="w-full">
-                                <template v-for="(image, key) in galleryImages">
+                                <template
+                                    v-for="(image, key) in galleryImages"
+                                    :key="key"
+                                >
                                     <tr
                                         class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                     >
@@ -318,13 +330,17 @@ watch(gallery_search, () => debounceFn(), { deep: true });
                                                     <input
                                                         class="hidden simple-checkbox"
                                                         type="checkbox"
-                                                        :id="image.id + '-' + key"
+                                                        :id="
+                                                            image.id + '-' + key
+                                                        "
                                                         :value="image.id"
                                                         v-model="checkedImages"
                                                     />
                                                     <label
                                                         class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
-                                                        :for="image.id + '-' + key"
+                                                        :for="
+                                                            image.id + '-' + key
+                                                        "
                                                     ></label>
                                                 </span>
                                             </span>
@@ -336,7 +352,9 @@ watch(gallery_search, () => debounceFn(), { deep: true });
                                                 >
                                                     <img
                                                         :alt="image.alt_text"
-                                                        v-lazy="{ src: image.thumbnail }"
+                                                        v-lazy="{
+                                                            src: image.thumbnail,
+                                                        }"
                                                         class="object-cover aspect-[1] object-center rounded-md"
                                                     />
                                                 </figure>
@@ -373,7 +391,9 @@ watch(gallery_search, () => debounceFn(), { deep: true });
                                                 <span
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                     @click="
-                                                        toggleModalGallery(image)
+                                                        toggleModalGallery(
+                                                            image,
+                                                        )
                                                     "
                                                 >
                                                     <EditSvg />
@@ -389,7 +409,10 @@ watch(gallery_search, () => debounceFn(), { deep: true });
                                                 <span
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                 >
-                                                    <a :href="image.path" download>
+                                                    <a
+                                                        :href="image.path"
+                                                        download
+                                                    >
                                                         <DownloadSvg />
                                                         <span
                                                             class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
@@ -421,7 +444,9 @@ watch(gallery_search, () => debounceFn(), { deep: true });
                                                 <span
                                                     class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
                                                     @click="
-                                                        showDeleteDialog(image.id)
+                                                        showDeleteDialog(
+                                                            image.id,
+                                                        )
                                                     "
                                                 >
                                                     <DeleteSvg />

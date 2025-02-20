@@ -4,7 +4,6 @@ namespace App\Services\Feature;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 
 class BulkImportRedirectionService
 {
@@ -15,23 +14,19 @@ class BulkImportRedirectionService
         $handle = fopen($file->getPathname(), "r");
         if ($handle !== false) {
             $header = fgetcsv($handle); // Read the first row as header
-            if (is_string($header[0])) { // Check if the first element is a string
-                $header = explode(',', $header[0]); // Split the string into an array
-            }
-            if ($header === ['from', 'to']) { // Ensure valid CSV format
-                while (($row = fgetcsv($handle)) !== false) {
-                    if (is_string($row[0])) { // Handle when $row is a string
-                        $row = explode(',', $row[0]); // Split the string into an array
-                    }
-                    if(count($row) === 2){
-                        $data[] = [
-                            'from' => !str_ends_with($row[0], '/') ? $row[0] . '/' : $row[0],
-                            'to' => !str_ends_with($row[1], '/') ? $row[1] . '/' : $row[1],
-                        'type' => [
-                            'name'=> "301 - Permanent Redirect",
-                            'value'=> "301" 
-                            ]
-                        ];
+            foreach($header as $headValue){
+                if (in_array($headValue, ['from', 'to'])) { // Ensure valid CSV format
+                    while (($row = fgetcsv($handle)) !== false) {
+                        if(count($row) >= 2){
+                            $data[] = [
+                                'from' => !str_ends_with($row[0], '/') ? $row[0] . '/' : $row[0],
+                                'to' => !str_ends_with($row[1], '/') ? $row[1] . '/' : $row[1],
+                            'type' => [
+                                'name'=> "301 - Permanent Redirect",
+                                'value'=> "301" 
+                                ]
+                            ];
+                        }
                     }
                 }
             }
@@ -42,7 +37,7 @@ class BulkImportRedirectionService
     }
 
     // Validate a single redirection
-    public static function validateSingleRedirection(array $redirection, $agency, $allFromUrls, $allToUrls): bool
+    public static function validateSingleRedirection(array $redirection): bool
     {
         $rules = [
             'from' => [
@@ -69,7 +64,7 @@ class BulkImportRedirectionService
     {
         $errorIndex = [];
         $agency = userAgency();
-        $feature = auth()->user()->feature;
+        $feature = $agency->feature;
         $allFromUrls = [];
         $allToUrls = [];
         if($feature){

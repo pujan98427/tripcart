@@ -24,12 +24,12 @@ class BookingCacheService extends BaseCacheService
     /**
      * Update the Redis cache for a given booking.
      *
-     * @param  $model
+     * @param  $booking
      * @return void
      */
-    public function updateCache($model): void
+    public function updateCache($booking): void
     {
-        $bookingTrip = $model->load('trip');
+        $bookingTrip = $booking->load('trip');
         if ($bookingTrip->manually_completed_at && $bookingTrip->trip) {
             $this->tripCacheService->updateCache($bookingTrip->trip);
         }
@@ -38,12 +38,12 @@ class BookingCacheService extends BaseCacheService
     /**
      * Reset the cache for a given booking.
      *
-     * @param  $model
+     * @param  $booking
      * @return void
      */
-    public function resetCache($model): void
+    public function resetCache($booking): void
     {
-        $bookingTrip = $model->load('trip');
+        $bookingTrip = $booking->load('trip');
         if ($trip = $bookingTrip->trip) {
             $this->tripCacheService->resetCache($trip);
         }
