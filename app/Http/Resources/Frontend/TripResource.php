@@ -122,6 +122,8 @@ class TripResource extends JsonResource
             'is_published'       => $this->is_published,
             'group_size_titles'  => $trip_group_size_titles,
             'custom_booking_link' => $this->customBookingLink,
+            'rating_reviews'     => $this->ratingReviews,
+            'show_review'        => $this->show_review,
         ];
     }
 
