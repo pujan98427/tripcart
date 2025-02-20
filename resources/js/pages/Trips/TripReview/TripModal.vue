@@ -94,6 +94,7 @@ const filters = ref({
     sort_order: null,
     page: null,
     perPage: 20,
+    show_disable_review: false,
 });
 
 const emit = defineEmits(["close", "saveReview"]);

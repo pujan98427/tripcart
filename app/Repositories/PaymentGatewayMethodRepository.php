@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
+use App\Enums\PaymentGatewayType;
 use App\Models\BlogPage;
 use App\Models\GatewayMethod;
 use App\Models\GatewayMethodConset;
@@ -23,6 +24,7 @@ class PaymentGatewayMethodRepository
     public function activePaymentGateways(): Collection
     {
         return PaymentGateway::query()
+            ->whereNotIn('type', [PaymentGatewayType::CUSTOM_BOOKING_LINK])
             ->with(['consent.termsConditionPage','consent.privacyPolicyPage','label'])
             ->whereHas('label', function ($query) {
                 $query->where('is_active', true);

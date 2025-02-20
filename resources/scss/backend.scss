@@ -310,7 +310,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     border: 1px solid var(--vs-border-color);
     top: calc(100% + 3px) !important;
     border-radius: var(--vs-border-radius) !important;
-    z-index: 9999 !important;
+    z-index: 999 !important;
     padding: 0 !important;
     @apply overflow-x-hidden shadow-8;
 
