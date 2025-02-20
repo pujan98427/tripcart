@@ -190,15 +190,21 @@ class TripCacheService extends BaseCacheService
             $show_review = $tour['show_review'] ?? $tour->show_review;
             $tripReviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
                 $query->where('trip_id', $trip_id);
-            });
+            })->get();
             $show_google_review = $review->show_google_review;
             $show_tripadvisor_review = $review->show_tripadvisor_review;
             $show_trustpilot_review = $review->show_trustpilot_review;
             if ($show_review) {
                 if ($tripReviews->count() > 0) {
-                    $tripadvisor_reviews = $tripReviews->where('type', 'tripadvisor')->get();
-                    $google_reviews = $tripReviews->where('type', 'google')->get();
-                    $trustpilot_reviews = $tripReviews->where('type', 'trustpilot')->get();
+                    $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
+                        $query->where('trip_id', $trip_id);
+                    })->where('type', 'tripadvisor')->get();
+                    $google_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
+                        $query->where('trip_id', $trip_id);
+                    })->where('type', 'google')->get();
+                    $trustpilot_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
+                        $query->where('trip_id', $trip_id);
+                    })->where('type', 'trustpilot')->get();
                 }else{
                     $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'tripadvisor')->get();
                     $google_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'google')->get();
