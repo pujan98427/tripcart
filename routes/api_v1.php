@@ -190,6 +190,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
          */
         Route::middleware("can:manage_tours")->group(function () {
             Route::get('/all-trips', [TripController::class, 'allTrips']);
+            Route::get('/get-trip-filter-activities', [TripController::class, 'getTripFilterActivities']);
+            Route::get('/get-trip-filter-destinations', [TripController::class, 'getTripFilterDestinations']);
             Route::post('/{trip}/restore', [TripController::class, 'restore']);
             Route::post('/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
             Route::post('/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);

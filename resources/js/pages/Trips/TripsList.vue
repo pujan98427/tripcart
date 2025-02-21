@@ -23,11 +23,14 @@ import { useRouter } from "vue-router";
 import SearchField from "@/components/SearchField.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import PreviewLink from "@/components/PreviewLink.vue";
+import SelectField from "@/components/SelectField.vue";
 import {
     cloneTripData,
     deleteMultipleTripData,
     deleteTripData,
     getTrips,
+    getTripFilterDestinations,
+    getTripFilterActivities,
 } from "@/services/trip";
 const authStore = useAuthStore();
 const toast = createToaster();
@@ -42,6 +45,8 @@ const imageLoaded = ref([]);
 onMounted(() => {
     fetchTripList();
     fetchSeo();
+    fetchActivities();
+    fetchDestinations();
 });
 
 const emptyMessage = ref({
@@ -100,6 +105,10 @@ const filters = ref({
     perPage: 10,
     page: 1,
     search_trip: "",
+    search_published: null,
+    tour_type: null,
+    search_activity_id: null,
+    search_destination_id: null,
 });
 watch(
     filters,
@@ -203,6 +212,16 @@ const checkAllTrips = () => {
 const isAllChecked = computed(() => {
     return checkedTrips.value.length === trips.value.data.length;
 });
+const activities = ref([]);
+const destinations = ref([]);
+const fetchActivities = async () => {
+    const response = await getTripFilterActivities();
+    activities.value = response.data.data.activities;
+};
+const fetchDestinations = async () => {
+    const response = await getTripFilterDestinations();
+    destinations.value = response.data.data.destinations;
+};
 </script>
 
 <template>
@@ -220,6 +239,114 @@ const isAllChecked = computed(() => {
                                     class="max-w-[320px]"
                                     v-model="filters.search_trip"
                                 />
+                                <fieldset class="grow max-w-[256px]">
+                                    <label class="text-sm block text-base-100 font-medium"
+                                        >Choose Status</label
+                                    >
+                                    <SelectField
+                                        :lists="[
+                                            {
+                                                value: null,
+                                                label: 'All',
+                                            },
+                                            {
+                                                value: 'published',
+                                                label: 'Published',
+                                            },
+                                            {
+                                                value: 'draft',
+                                                label: 'Draft',
+                                            }
+                                        ]"
+                                        v-model="filters.search_published"
+                                        valueKey="value"
+                                        nameKey="label"
+                                        class="mt-2 font-medium"
+                                        listClass="font-medium"
+                                    />
+                                </fieldset>
+                                <fieldset class="grow max-w-[256px]">
+                                    <label class="text-sm block text-base-100 font-medium"
+                                        >Pagination</label
+                                    >
+                                    <SelectField
+                                        :lists="[
+                                            {
+                                                value: 10,
+                                                label: '10 per page',
+                                            },
+                                            {
+                                                value: 20,
+                                                label: '20 per page',
+                                            },
+                                            {
+                                                value: 50,
+                                                label: '50 per page',
+                                            },
+                                            {
+                                                value: 100,
+                                                label: '100 per page',
+                                            }
+                                        ]"
+                                        v-model="filters.perPage"
+                                        valueKey="value"
+                                        nameKey="label"
+                                        class="mt-2 font-medium"
+                                        listClass="font-medium"
+                                    />
+                                </fieldset>
+                                <fieldset class="grow max-w-[256px]">
+                                    <label class="text-sm block text-base-100 font-medium"
+                                        >Tour Type</label
+                                    >
+                                    <SelectField
+                                        :lists="[
+                                            {
+                                                value: null,
+                                                label: 'All',
+                                            },
+                                            {
+                                                value: 'single day',
+                                                label: 'Single Day',
+                                            },
+                                            {
+                                                value: 'multi day',
+                                                label: 'Multi Day',
+                                            }
+                                        ]"
+                                        v-model="filters.tour_type"
+                                        valueKey="value"
+                                        nameKey="label"
+                                        class="mt-2 font-medium"
+                                        listClass="font-medium"
+                                    />
+                                </fieldset>
+                                <fieldset class="grow max-w-[256px]">
+                                    <label class="text-sm block text-base-100 font-medium"
+                                        >Activity</label
+                                    >
+                                    <SelectField
+                                        :lists="activities"
+                                        v-model="filters.search_activity_id"
+                                        valueKey="value"
+                                        nameKey="label"
+                                        class="mt-2 font-medium"
+                                        listClass="font-medium"
+                                    />
+                                </fieldset>
+                                <fieldset class="grow max-w-[256px]">
+                                    <label class="text-sm block text-base-100 font-medium"
+                                        >Destination</label
+                                    >
+                                    <SelectField
+                                        :lists="destinations"
+                                        v-model="filters.search_destination_id"
+                                        valueKey="value"
+                                        nameKey="label"
+                                        class="mt-2 font-medium"
+                                        listClass="font-medium"
+                                    />
+                                </fieldset>
                                 <Button
                                     classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                                     @click="addNewTrips"
@@ -272,6 +399,21 @@ const isAllChecked = computed(() => {
                                                     class="inline-flex items-center"
                                                     >Title
                                                 </span>
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
+                                            >
+                                                Tour Type
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
+                                            >
+                                                Tour Duration
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
+                                            >
+                                                Tour Booked
                                             </th>
                                             <th
                                                 class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
@@ -402,6 +544,28 @@ const isAllChecked = computed(() => {
                                                                 </router-link>
                                                             </span>
                                                         </div>
+                                                    </td>
+                                                    <td
+                                                        class="px-6 py-4 text-center whitespace-nowrap capitalize"
+                                                    >
+                                                        {{ trip.type }}
+                                                    </td>
+                                                    <td
+                                                        class="px-6 py-4 text-center whitespace-nowrap capitalize"
+                                                    >
+                                                        <span v-if="trip.type=='multi day'">
+                                                            {{ trip.duration_value_day }}
+                                                            {{ trip.duration_value_days > 1 ? 'Days' : 'Day' }}
+                                                        </span>
+                                                        <span v-else>
+                                                            {{ trip.hours? trip.hours + ' Hrs' : '' }}
+                                                            {{ trip.minutes? trip.minutes + ' Min' : '' }}
+                                                        </span>
+                                                    </td>
+                                                    <td
+                                                        class="px-6 py-4 text-center whitespace-nowrap"
+                                                    >
+                                                        {{ trip.booked_count }}
                                                     </td>
                                                     <td
                                                         class="px-6 py-4 text-center whitespace-nowrap"
