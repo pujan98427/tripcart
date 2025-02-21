@@ -30,7 +30,7 @@
                             class="flex items-center gap-4 sm:flex-row flex-col"
                         >
                             <div
-                                class="font-semibold block text-[rgb(var(--base-color-100))]"
+                                class="flex items-center"
                             >
                                 @if ($reviews["selectedReview"] == "google")
                                     <x-svgs.GoogleFullLogoSvg />
