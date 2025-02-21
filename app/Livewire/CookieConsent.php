@@ -8,10 +8,10 @@ use App\Models\Feature;
 
 class CookieConsent extends Component
 {
-    public $consentMessage;
-    public $buttonLabel;
-    public $privacyPageUrl;
-    public $pageName;
+    public $consentMessage=null;
+    public $buttonLabel=null;
+    public $privacyPageUrl=null;
+    public $pageName=null;
     public function mount()
     {
         $cookieConsent = CookieConsentModel::where('agency_id', agency('id'))
@@ -21,7 +21,6 @@ class CookieConsent extends Component
         $feature = Feature::filterByAgency()
             ->where('is_cookie_consent_enabled', true)
             ->first();
-            
         if ($cookieConsent && $feature) {
             $this->consentMessage = $cookieConsent->consent_message;
             $this->buttonLabel = $cookieConsent->button_label;
