@@ -4,18 +4,11 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Header from "@/components/Header.vue";
 import GeneralSetting from "./components/GeneralSetting.vue";
 import SwitcherSetting from "./components/SwitcherSetting.vue";
+import { currencySwitcher } from "@/store/currencySwitcher";
 import { ref } from "vue";
 
-const tabs = [
-    { label: "General", current: "general" },
-    { label: "Currency Switcher", current: "switcher" },
-];
+const currencySwitcherStore = currencySwitcher();
 
-const currentTab = ref(tabs[0].current);
-
-function toggleHandler(index) {
-    currentTab.value = index;
-}
 </script>
 
 <template>
@@ -31,15 +24,15 @@ function toggleHandler(index) {
                     <div class="border-b border-base-30 mb-6">
                         <nav aria-label="Tabs" class="-mb-px flex space-x-3">
                             <button
-                                v-for="(item, index) in tabs"
+                                v-for="(item, index) in currencySwitcherStore.tabs"
                                 :key="item.label"
                                 :class="[
-                                    currentTab === item.current
+                                    currencySwitcherStore.currentTab === item.current
                                         ? 'border-primary-100 text-primary-100'
                                         : ' border-base-30 hover:border-primary-100 hover:text-primary-100 text-base-50',
                                     'inline-flex items-center border-b text-sm px-1 pb-2.5 text-This is whatsm font-medium',
                                 ]"
-                                @click.prevent="toggleHandler(item.current)"
+                                @click.prevent="currencySwitcherStore.toggleHandler(item.current)"
                             >
                                 {{ item.label }}
                             </button>
@@ -47,8 +40,8 @@ function toggleHandler(index) {
                     </div>
                 </div>
                 <div>
-                    <GeneralSetting v-if="currentTab === 'general'" />
-                    <SwitcherSetting v-if="currentTab === 'switcher'" />
+                    <GeneralSetting v-if="currencySwitcherStore.currentTab === 'general'" />
+                    <SwitcherSetting v-if="currencySwitcherStore.currentTab === 'switcher'" />
                 </div>
             </section>
         </main>
