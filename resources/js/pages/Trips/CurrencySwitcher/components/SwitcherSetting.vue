@@ -303,7 +303,7 @@ const currencySwitcherStore = currencySwitcher();
                 class="border-t border-base-20 mt-7 mb-8 mx-[calc(50%_-_50vw)] w-screen"
             ></div>
             <div class="space-y-5">
-                <div class="flex items-center justify-between flex-wrap">
+                <div class="flex items-center justify-between flex-wrap gap-4">
                     <h3 class="text-base-100 font-semibold">
                         Manage Currencies
                     </h3>
