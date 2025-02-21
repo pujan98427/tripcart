@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Trip\GlobalRoomSettingRequest;
 use App\Http\Resources\GlobalRoomSettingResource;
 use App\Models\GlobalRoomSetting;
+use App\Models\TripRoomSetting;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -69,6 +70,9 @@ class GlobalRoomSettingController extends Controller
         $globalRoomSetting = GlobalRoomSetting::query()->where('slug', $slug)->first();
         if ($globalRoomSetting) {
             $globalRoomSetting->update(['status' => !$globalRoomSetting->status]);
+            if (!$globalRoomSetting->status) {
+                TripRoomSetting::query()->where('global_room_setting_id', $globalRoomSetting->id)->update(['status' => false]);
+            }
             return ApiResponse::success([], 'Status updated successfully');
         } else {
             return ApiResponse::error([], 'Global Room Setting not found', Response::HTTP_NOT_FOUND);

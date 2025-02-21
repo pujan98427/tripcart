@@ -17,6 +17,7 @@ use App\Models\ContactNumber;
 use App\Models\CustomForm;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
+use App\Models\TripPriceCategory;
 use App\Models\TripSoldOutForm;
 use App\Models\UserAgency;
 use App\Models\Gallery;
@@ -79,7 +80,16 @@ class AgencyController extends Controller
 
             // Adding default price categories
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
-                ProcessTripPriceCategoryJob::dispatch($authUser->id, $agency->id);
+                $categories = ['Adult', 'Child'];
+                foreach ($categories as $category) {
+                    TripPriceCategory::updateOrCreate(['agency_id' => $agency->id, 'slug' => strtolower($category)],[
+                        'user_id'             => $authUser->id,
+                        'label'               => $category,
+                        'is_default'          => $category === 'Adult',
+                        'is_system_populated' => 1,
+                        'status'              => $category === 'Adult' ? 1 : 0,
+                    ]);
+                }
             }
             DB::commit();
 
