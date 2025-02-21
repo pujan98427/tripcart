@@ -6,7 +6,9 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import VSelect from "vue-select";
 import Input from "@/components/Input.vue";
 import { currencySwitcher } from "@/store/currencySwitcher";
-import { ref } from "vue";
+import Button from "@/components/Button.vue";
+import RefreshSvg from "@/svgs/RefreshSvg.vue";
+import CurrenciesTable from "./CurrenciesTable.vue";
 
 const currencySwitcherStore = currencySwitcher();
 </script>
@@ -17,8 +19,10 @@ const currencySwitcherStore = currencySwitcher();
             Set up multiple currency options so customers can view prices in
             their local currency.
         </AlertBox>
-        <div class="flex flex-col tablet-md:flex-row gap-8">
-            <div class="basis-[280px] inline-flex items-center gap-1.5">
+        <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
+            <div
+                class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+            >
                 <label
                     class="flex items-center gap-1 text-sm font-semibold text-base-100"
                 >
@@ -50,8 +54,12 @@ const currencySwitcherStore = currencySwitcher();
             <div
                 class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg"
             >
-                <div class="flex flex-col tablet-md:flex-row gap-8">
-                    <div class="basis-[280px] inline-flex items-center gap-1.5">
+                <div
+                    class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
+                >
+                    <div
+                        class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+                    >
                         <label
                             class="flex items-center gap-1 text-sm font-semibold text-base-100"
                         >
@@ -82,8 +90,12 @@ const currencySwitcherStore = currencySwitcher();
                         />
                     </div>
                 </div>
-                <div class="flex flex-col tablet-md:flex-row gap-8">
-                    <div class="basis-[280px] inline-flex items-center gap-1.5">
+                <div
+                    class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
+                >
+                    <div
+                        class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+                    >
                         <label
                             class="flex items-center gap-1 text-sm font-semibold text-base-100"
                         >
@@ -109,8 +121,12 @@ const currencySwitcherStore = currencySwitcher();
                         </v-select>
                     </div>
                 </div>
-                <div class="flex flex-col tablet-md:flex-row gap-8">
-                    <div class="basis-[280px] inline-flex items-center gap-1.5">
+                <div
+                    class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
+                >
+                    <div
+                        class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+                    >
                         <label
                             class="flex items-center gap-1 text-sm font-semibold text-base-100"
                         >
@@ -137,8 +153,12 @@ const currencySwitcherStore = currencySwitcher();
                         </span>
                     </div>
                 </div>
-                <div class="flex flex-col tablet-md:flex-row gap-8">
-                    <div class="basis-[280px] inline-flex items-center gap-1.5">
+                <div
+                    class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
+                >
+                    <div
+                        class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+                    >
                         <label
                             class="flex items-center gap-1 text-sm font-semibold text-base-100"
                         >
@@ -171,8 +191,12 @@ const currencySwitcherStore = currencySwitcher();
                         />
                     </div>
                 </div>
-                <div class="flex flex-col tablet-md:flex-row gap-8">
-                    <div class="basis-[280px] inline-flex items-center gap-1.5">
+                <div
+                    class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
+                >
+                    <div
+                        class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+                    >
                         <label
                             class="flex items-center gap-1 text-sm font-semibold text-base-100"
                         >
@@ -203,8 +227,12 @@ const currencySwitcherStore = currencySwitcher();
                         />
                     </div>
                 </div>
-                <div class="flex flex-col tablet-md:flex-row gap-8">
-                    <div class="basis-[280px] inline-flex items-center gap-1.5">
+                <div
+                    class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
+                >
+                    <div
+                        class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+                    >
                         <label
                             class="flex items-center gap-1 text-sm font-semibold text-base-100"
                         >
@@ -219,8 +247,7 @@ const currencySwitcherStore = currencySwitcher();
                                     :bottomMode="true"
                                 >
                                     {{
-                                        currencySwitcherStore.tooltips
-                                            .geolocate
+                                        currencySwitcherStore.tooltips.geolocate
                                     }}
                                 </ToolTip>
                             </span>
@@ -235,8 +262,12 @@ const currencySwitcherStore = currencySwitcher();
                         />
                     </div>
                 </div>
-                <div class="flex flex-col tablet-md:flex-row gap-8">
-                    <div class="basis-[280px] inline-flex items-center gap-1.5">
+                <div
+                    class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
+                >
+                    <div
+                        class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+                    >
                         <label
                             class="flex items-center gap-1 text-sm font-semibold text-base-100"
                         >
@@ -268,9 +299,33 @@ const currencySwitcherStore = currencySwitcher();
                     </div>
                 </div>
             </div>
+            <div
+                class="border-t border-base-20 mt-7 mb-8 mx-[calc(50%_-_50vw)] w-screen"
+            ></div>
+            <div class="space-y-5">
+                <div class="flex items-center justify-between flex-wrap">
+                    <h3 class="text-base-100 font-semibold">
+                        Manage Currencies
+                    </h3>
+                    <div
+                        class="flex items-center gap-[60px] rounded-lg border border-primary-100 py-1 pl-4 pr-1"
+                    >
+                        <span class="text-sm text-base-100 leading-6"
+                            ><b>Last Updated:</b>
+                            {{ currencySwitcherStore.lastUpdated }}</span
+                        >
+                        <Button class="flex items-center gap-2 leading-4">
+                            <RefreshSvg class="w-4 h-4" />
+                            Update Rates
+                        </Button>
+                    </div>
+                </div>
+                <CurrenciesTable />
+            </div>
+            <div
+                class="border-t border-base-20 mt-7 mb-8 mx-[calc(50%_-_50vw)] w-screen"
+            ></div>
+            <Button>Save</Button>
         </div>
     </div>
-    <div
-        class="border-t border-base-30 mt-7 mb-8 mx-[calc(50%_-_50vw)] w-screen"
-    ></div>
 </template>
