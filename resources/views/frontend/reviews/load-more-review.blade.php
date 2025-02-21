@@ -75,7 +75,7 @@
                     {{ $review["username"] }}
                 </div>
                 <div class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                    {{ $review["review_time_formatted"] }}
+                    {{ $review["review_time_formatted"]??\Carbon\Carbon::parse($review["review_time"])->format('M d, Y') }}
                 </div>
             </div>
         </div>
