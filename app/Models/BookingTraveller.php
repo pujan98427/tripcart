@@ -13,6 +13,7 @@ class BookingTraveller extends Model
     protected $table = 'booking_travellers';
 
     protected $fillable = [
+        'trip_price_category_id',
         'booking_id',
         'honorific',
         'full_name',
