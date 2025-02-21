@@ -15,9 +15,17 @@ use Illuminate\Validation\ValidationException;
 
 class ReviewController extends Controller
 {
-    public function __construct(
-        private readonly RedisService $redisService,
-    ) {}
+    protected $redisService;
+
+    /**
+     * TripFrontController constructor.
+     *
+     * @param RedisService $redisService
+     */
+    public function __construct()
+    {
+        $this->redisService = new RedisService;
+    }
 
     public function index(): JsonResponse
     {
