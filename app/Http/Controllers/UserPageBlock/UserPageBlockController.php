@@ -30,6 +30,7 @@ class UserPageBlockController extends Controller
         $this->redisService->flushAll('homepage-post-list');
         $this->redisService->flushAll('homepage-destination-list');
         $this->redisService->flushAll('homepage-tour-list');
+        $this->redisService->flushAll('navigation');
 
         return ApiResponse::success(
             UserPageBlockResource::collection(
