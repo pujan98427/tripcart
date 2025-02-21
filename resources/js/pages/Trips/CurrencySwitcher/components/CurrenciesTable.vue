@@ -73,7 +73,7 @@ onUnmounted(() => {
     <div
         class="text-left bg-white mt-8 border border-base-30 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
     >
-        <table class="w-full rounded-lg min-w-[1200px]">
+        <table class="w-full rounded-lg min-w-[900px]">
             <thead class="w-full">
                 <tr class="rounded-t-2xl bg-base-10 overflow-hidden">
                     <th
