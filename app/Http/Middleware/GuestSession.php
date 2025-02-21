@@ -23,22 +23,26 @@ class GuestSession
          */
         $agency = agency();
         if ($request->has('sessionId') && !in_array("payments", $request->segments())) {
-            if (Hash::check($agency->site_password, $request->get('sessionId'))) {
-                session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
-                if ($request->has('agencyKey')) {
-                    session(['agencyKey' => $request->agencyKey]);
+            try {
+                if (Hash::check($agency->site_password, $request->get('sessionId'))) {
+                    session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
+                    if ($request->has('agencyKey')) {
+                        session(['agencyKey' => $request->agencyKey]);
+                    }
+                    /**
+                     * Remove Session ID from the URL
+                     */
+                    $redirectUrl = $request->url();
+                    $queryParams = $request->query();
+                    unset($queryParams['sessionId']);
+                    if ($request->has('agencyKey')) {
+                        unset($queryParams['agencyKey']);
+                    }
+                    $query = http_build_query($queryParams);
+                    return redirect()->to($redirectUrl . ($query ? '?' . $query : ''));
                 }
-                /**
-                 * Remove Session ID from the URL
-                 */
-                $redirectUrl = $request->url();
-                $queryParams = $request->query();
-                unset($queryParams['sessionId']);
-                if ($request->has('agencyKey')) {
-                    unset($queryParams['agencyKey']);
-                }
-                $query = http_build_query($queryParams);
-                return redirect()->to($redirectUrl . ($query ? '?' . $query : ''));
+            } catch (\Exception $e) {
+                return redirect()->route('password.page');
             }
         }
 
@@ -67,7 +71,7 @@ class GuestSession
          * Redirect to password page if agency does not have custom domain and the guest is not authenticated using a session ID
          */
         $host = $request->getHost();
-        $baseDomains = ['ontripcart.com', 'tripcart.site', 'codewingproducts.com', 'tripcart.test', 'tripcart.io', 'excurlo.site'];
+        $baseDomains = ['ontripcart.com', 'tripcart.site', 'codewingproducts.com', 'tripcart.test', 'tripcart.io', 'excurlo.site', 'himalaya.tripcart.test'];
 
         /**
          * Allow access for localhost or authenticated users

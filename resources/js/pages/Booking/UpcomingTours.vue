@@ -17,7 +17,7 @@ import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 
 const payload = ref({
-    filter: "today",
+    filter: "this-week",
     customDate: [],
 });
 interface FilterOption {
@@ -30,10 +30,10 @@ interface EmptyMessage {
 }
 
 const filterOptions: FilterOption[] = [
-    { value: "today", label: "Today" },
     { value: "this-week", label: "This Week" },
     { value: "next-15-days", label: "Next 15 Days" },
     { value: "this-month", label: "This Month" },
+    { value: "next-month", label: "Next Month" },
 ];
 
 const handleDate = (event) => {
@@ -155,7 +155,7 @@ onMounted(() => {
                                         class="group flex justify-between items-center w-fit tablet-md:w-full gap-6 rounded-xl px-6 py-4 border border-base-20 bg-white hover:bg-base-10 transition-colors"
                                     >
                                         <div
-                                            class="text-center text-base-100 py-2 pr-6 border-r min-w-[65px] border-base-20 group-hover:text-primary-100 transition-colors"
+                                            class="text-center text-base-100 py-2 pr-6 border-r min-w-[65px] border-base-20 transition-colors"
                                         >
                                             <span
                                                 class="block text-sm font-medium"
@@ -219,6 +219,7 @@ onMounted(() => {
                                                 />
                                             </span>
                                             <router-link
+                                                @click="toggleOffCanvas(tour)"
                                                 :to="`#`"
                                                 class="line-clamp-2 text-lg font-semibold text-base-100 hover:text-primary-100 leading-7"
                                             >

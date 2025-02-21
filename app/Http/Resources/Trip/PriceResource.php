@@ -24,6 +24,7 @@ class PriceResource extends JsonResource
             return [
                 'name'                 => $this->provisionPriceCategory()->label,
                 'for'                  => $this->provisionPriceCategory()->slug,
+                'tripPackageId'        => $this->trip_package_id,
                 'sellingPrice'         => $this->selling_price ?? null,
                 'sellingType'          => $this->selling_type,
                 'crossedPrice'         => $this->crossed_price,

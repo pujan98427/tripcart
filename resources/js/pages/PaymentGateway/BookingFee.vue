@@ -162,6 +162,7 @@ const saveBookingFeeData = async (): void => {
         <PaymentUpgradeAlert
             v-if="!authStore.user.plansAndUsages.booking_fee"
             :padding="true"
+            :buttonLabel="'Upgrade Now'"
         >
             Booking fee feature is not available in your current plan. Upgrade
             your plan to use this feature.</PaymentUpgradeAlert

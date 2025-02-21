@@ -35,7 +35,7 @@ class GalleryController extends Controller
     public function getImages(): AnonymousResourceCollection
     {
         return GalleryResource::collection(
-            Gallery::query()->select(['id', 'image', 'caption', 'title', 'alt_text', 'width', 'height', 'size', 'created_at', 'agency_id', 'mobile_thumbnail','full_path'])
+            Gallery::query()->select(['id', 'image', 'caption', 'title', 'alt_text', 'width', 'height', 'size', 'created_at', 'agency_id', 'mobile_thumbnail', 'full_path'])
                 ->where('user_id', auth()->id())
                 ->where('agency_id', userAgency('id'))
                 ->get()
@@ -46,8 +46,8 @@ class GalleryController extends Controller
     {
         $filter = $request->filter;
         $query = Gallery::query();
-        $query->select(['id', 'image', 'caption', 'title', 'alt_text', 'width', 'height', 'size', 'created_at', 'thumbnail', 'mobile_thumbnail','full_path']);
-        $query->where('user_id', auth()->id());
+        $query->select(['id', 'image', 'caption', 'title', 'alt_text', 'width', 'height', 'size', 'created_at', 'thumbnail', 'mobile_thumbnail', 'full_path']);
+        // $query->where('user_id', auth()->id());
         $query->where('agency_id', userAgency('id'));
         $query->orderBy('id', 'desc');
         if (!blank($filter)) {
@@ -88,7 +88,7 @@ class GalleryController extends Controller
     public function deleteSelectedImages(Request $request): JsonResponse
     {
         try {
-            $galleries = Gallery::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->whereIn('id', $request->image_ids)->get();
+            $galleries = Gallery::where('agency_id', userAgency('id'))->whereIn('id', $request->image_ids)->get();
             foreach ($galleries as $gallery) {
                 $gallery->delete();
             }
@@ -121,5 +121,50 @@ class GalleryController extends Controller
             $image->save();
         }
         return ApiResponse::success([], "Thumbnail generated successfully");
+    }
+
+    public function generateMissingThumbnail()
+    {
+        // Get all gallery images
+        $gallery = Gallery::get();
+        foreach ($gallery as $image) {
+            $fileLocation = 'storage/' . storageOrigin('gallery', $image->user_id) . '/' . $image->image;
+            if (!$image->thumbnail) {
+                if (file_exists($fileLocation)) {
+                    $file = file_get_contents($fileLocation);
+                    $manager = new ImageManager(new Driver());
+                    $thumbnailImage = $manager->read($file);
+                    $thumbnailImage->scale(width: 300);
+                    $thumbnailPath = 'storage/thumbnails/' . $image->image;
+                    $thumbnailImage->save($thumbnailPath);
+                    $image->thumbnail = $thumbnailPath;
+                } else {
+                    $image->thumbnail = null;
+                }
+                $image->save();
+            }
+            if (file_exists($fileLocation)) {
+                if (file_exists('storage/mobile-thumbnails/' . $image->image)) {
+                    unlink('storage/mobile-thumbnails/' . $image->image);
+                }
+                $file = file_get_contents($fileLocation);
+                $manager = new ImageManager(new Driver());
+                $thumbnailImage = $manager->read($file);
+                $targetWidth = 500;
+                $targetHeight = 500;
+                $thumbnailImage->resize($targetWidth, $targetHeight, function ($constraint) {
+                    $constraint->aspectRatio();
+                });
+
+                $thumbnailPath = 'storage/mobile-thumbnails/' . $image->image;
+                $thumbnailImage->save($thumbnailPath);
+
+                $image->mobile_thumbnail = $thumbnailPath;
+            } else {
+                $image->mobile_thumbnail = null;
+            }
+            $image->save();
+        }
+        return ApiResponse::success([], "Missing Thumbnail generated successfully");
     }
 }

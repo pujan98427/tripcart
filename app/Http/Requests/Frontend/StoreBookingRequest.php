@@ -42,8 +42,8 @@ class StoreBookingRequest extends FormRequest
             'person.*.lastName'                 => ['required', 'string', 'min:2'],
             'person.*.email'                    => ['nullable', 'email'],
             'person.*.phone'                    => ['nullable',  new MobileNumber],
-            'person.*.dob_day'                  => ['required', 'integer', 'date_format:d'],
-            'person.*.dob_month'                => ['required', 'integer', 'date_format:m'],
+            'person.*.dob_day'                  => ['required', 'date_format:d'],
+            'person.*.dob_month'                => ['required', 'date_format:m'],
             'person.*.dob_year' => [
                 'required',
                 'integer',
@@ -88,7 +88,7 @@ class StoreBookingRequest extends FormRequest
          */
         $agency = agency();
         $agencyUsages = agencyUsages($agency->id);
-        $accommodation = $agencyUsages['accommodation'];
+        $accommodation = $agencyUsages['accommodation'] ?? false;
 
         if ($accommodation) {
             $totalTravellers = array_sum(array_map(function ($category) {
@@ -128,5 +128,19 @@ class StoreBookingRequest extends FormRequest
                 });
             }
         }
+    }
+
+
+    /**
+     * Get custom messages for validator errors.
+     *
+     * @return array
+     */
+    public function messages(): array
+    {
+        return [
+            'person.*.dob_day.date_format' => 'The person.0.dob_day is not a valid date.',
+            'person.*.dob_month.date_format' => 'The person.0.dob_month is not a valid month.',
+        ];
     }
 }

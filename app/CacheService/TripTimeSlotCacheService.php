@@ -24,12 +24,12 @@ class TripTimeSlotCacheService extends BaseCacheService
     /**
      * Update the Redis cache for a given TripTimeSlot.
      *
-     * @param  $model
+     * @param  $tripTimeSlot
      * @return void
      */
-    public function updateCache($model): void
+    public function updateCache($tripTimeSlot): void
     {
-        $tripTimeSlot = $model->load('trip');
+        $tripTimeSlot = $tripTimeSlot->load('trip');
         if ($tripTimeSlot->trip) {
             $this->tripCacheService->updateCache($tripTimeSlot->trip);
         }
@@ -38,11 +38,11 @@ class TripTimeSlotCacheService extends BaseCacheService
     /**
      * Reset the cache for a given TripTimeSlot.
      *
-     * @param  $model
+     * @param  $tripTimeSlot
      * @return void
      */
-    public function resetCache($model): void
+    public function resetCache($tripTimeSlot): void
     {
-        $this->updateCache($model);
+        $this->updateCache($tripTimeSlot);
     }
 }

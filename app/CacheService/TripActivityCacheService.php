@@ -32,14 +32,16 @@ class TripActivityCacheService extends BaseCacheService
     public function updateCache($activity): void
     {
         //cache activity details
+        $this->redisService->set("trip-activity-$activity->slug", $activity->load(["seoSetting", "seoSocialSetting.galleries"]));
         $this->redisService->set($activity->slug, $activity);
         $relations = $this->activityService->loadRelations($activity);
         $this->separateRelations($relations);
 
         //cache activity list also
-        $this->cacheActivityList($activity);
+        $this->cacheActivityList($activity->agency_id);
         $this->seoMetaHeader();
         $this->updateAssociatedTrip($relations->trips??[]);
+        $this->updateActivitiseWithCount($activity->agency_id);
     }
 
     public function separateRelations($activity): void
@@ -54,17 +56,21 @@ class TripActivityCacheService extends BaseCacheService
         $this->redisService->set("activities-seo-meta-header", $seoMetaHeader);
     }
 
-    private function cacheActivityList($activity): void
+    public function cacheActivityList($agency_id): void
     {
         $activities           = TripActivity::query()
-            ->where('agency_id', $activity->agency_id)
+            ->where('agency_id', $agency_id)
             ->where('is_active', 1)
+            ->withCount(['trips' => function ($builder) {
+                $builder->where(['is_active'=> true, 'is_published'=> true]);
+            }])
             ->with([
                 'galleries',
                 'trips' => function ($query) {
-                    $query->where('is_active', 1);
+                    $query->where(['is_active'=> true, 'is_published'=> true]);
                 }
             ])->get();
+        $this->redisService->set('trip-activities', $activities);
         $formatted_activities = ActivityIndexResource::collection($activities);
         $this->redisService->set('activities_listing', $formatted_activities);
     }
@@ -74,14 +80,24 @@ class TripActivityCacheService extends BaseCacheService
             $this->tripCacheService->updateCache($trip);
         }
     }
+    
+    public function updateActivitiseWithCount($agencyId=''){
+        if($agencyId){
+            $activities = TripActivity::where('agency_id', $agencyId)->withCount(['trips' => function ($builder) {
+                $builder->where('is_published', true);
+            }])->get();
+            $this->redisService->set('activities-with-count', $activities);
+        }
+    }
 
     public function resetCache($activity): void
     {
         $this->redisService->delete($activity->slug);
         $this->redisService->delete("$activity->slug-galleries");
         $this->redisService->delete("$activity->slug-trips");
-        $this->redisService->flushAll('homepage-activities-list-*');
+        $this->redisService->delete("trip-activity-$activity->slug");
+        $this->redisService->flushAll('homepage-activities-list');
         $this->seoMetaHeader();
-        $this->cacheActivityList($activity);
+        $this->cacheActivityList($activity->agency_id);
     }
 }

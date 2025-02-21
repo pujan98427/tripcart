@@ -25,12 +25,12 @@ class PostCategoryCacheService extends BaseCacheService
     /**
      * Update the Redis cache for a given post category.
      *
-     * @param  $model
+     * @param  $postCategory
      * @return void
      */
-    public function updateCache($model): void
+    public function updateCache($postCategory): void
     {
-        $loadPosts = $model->load(['posts']);
+        $loadPosts = $postCategory->load(['posts']);
         if ($posts = $loadPosts->posts) {            
             foreach ($posts as $post) {
                 $this->postCacheService->updateCache($post);
@@ -41,8 +41,8 @@ class PostCategoryCacheService extends BaseCacheService
     /**
      * Reset the cache for a given post category.
      *
-     * @param  $model
+     * @param  $postCategory
      * @return void
      */
-    public function resetCache($model): void {}
+    public function resetCache($postCategory): void {}
 }

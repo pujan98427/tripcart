@@ -43,14 +43,18 @@ const emits = defineEmits<{
             <div
                 class="grid grid-cols-2 gap-y-3 text-sm leading-6 pb-4 border-b border-base-20"
             >
-                <span class="text-base-70 mr-8">Duration:</span>
-                <span class="text-base-100 font-semibold">
-                    <span v-if="tour.duration_type === 'single day'">
-                        {{ tour.hours ?? 0 }} Hours,
-                        {{ tour.minutes ?? 0 }} Minutes
+                <template v-if="(tour.duration_type == 'multi day' && tour.duration) || (tour.duration_type=='single day' && (tour.hours || tour.minutes))">
+                    <span class="text-base-70 mr-8">Duration:</span>
+                    <span class="text-base-100 font-semibold">
+                        <span v-if="tour.duration_type === 'single day'">
+                            <template v-if="tour.hours || tour.minutes">
+                                {{ tour.hours ?? 0 }} Hours,
+                                {{ tour.minutes ?? 0 }} Minutes
+                            </template>
+                        </span>
+                        <span v-else> {{ tour.duration }} Day(s) </span>
                     </span>
-                    <span v-else> {{ tour.duration }} Day(s) </span>
-                </span>
+                </template>
 
                 <span class="text-base-70 mr-8">Starts on:</span>
                 <span class="text-base-100 font-semibold">

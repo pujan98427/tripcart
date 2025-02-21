@@ -1,0 +1,717 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\BlogPage;
+use App\Models\CustomTripInfo;
+use App\Models\Faq;
+use App\Models\Gallery;
+use App\Models\Galleryable;
+use App\Models\Page;
+use App\Models\Post;
+use App\Models\PostCategory;
+use App\Models\Trip;
+use App\Models\TripActivity;
+use App\Models\TripDestination;
+use App\Models\TripIncludeExclude;
+use App\Models\TripInfo;
+use App\Models\TripItinerary;
+use App\Models\TripMap;
+use App\Models\TripMeal;
+use App\Models\UserTripInfo;
+use App\Response\ApiResponse;
+use App\Services\GalleryService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use DOMDocument;
+use DOMElement;
+
+class ImportController extends Controller
+{
+    const DEFAULT_IMAGE = '/images/imagePlaceholder.svg';
+
+    public function importPosts(Request $request)
+    {
+        $request->validate([
+            'posts' => 'required|array',
+            'posts.*.title' => 'required|string',
+        ], [
+            'posts.*.title.required' => 'Format mismatch: title is required for each post.',
+        ]);
+
+        try {
+            $agencyId = userAgency('id');
+            $authUserId = auth()->id();
+            $data = $request->posts;
+
+            if ($data) {
+                foreach ($data as $post) {
+                    $title = $post['title'];
+                    $slug = $post['slug'] ?? Str::slug($title);
+
+                    if (Post::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
+                        continue;
+                    }
+                    /**
+                     * Parse cover image from post and store it in gallery
+                     * Attach the image to the post
+                     */
+                    $mediaUrl = data_get($post, 'featured_image_url');
+                    $featureMedia = $this->parseCoverImage($mediaUrl);
+                    $description = $this->parseEditorJSBlocks($post['content']);
+                    // dd($description);
+                    $excerpt = data_get($post, 'excerpt', '');
+                    $seoTitle = data_get($post, 'meta_title', $title);
+                    $seoDescription = data_get($post, 'meta_description', $excerpt);
+
+                    $postData = new Post();
+                    $postData->title = $title;
+                    $postData->slug = $slug;
+                    $postData->user_id = $authUserId;
+                    $postData->agency_id = $agencyId;
+                    $postData->author_id = $authUserId;
+                    $postData->description = json_encode($description);
+                    $postData->save();
+
+                    /**
+                     * SEO Meta
+                     */
+                    $postData->seoSetting()->create([
+                        'title' => $seoTitle,
+                        'description' => $seoDescription,
+                    ]);
+
+                    /**
+                     * Attach category
+                     */
+                    $categories = [];
+                    $categoryTitles = data_get($post, 'category_titles', []);
+                    if (!blank($categoryTitles)) {
+                        foreach ($categoryTitles as $title) {
+                            $slug = Str::slug($title);
+                            $category = PostCategory::firstOrCreate(
+                                ['slug' => $slug, 'agency_id' => userAgency('id')],
+                                ['title' => $title, 'user_id' => $authUserId]
+                            );
+                            $categories[] = $category->id;
+                        }
+                        if ($categories) {
+                            $postData->postCategories()->sync($categories);
+                        }
+                    }
+
+                    /**
+                     * Attach cover image to the post
+                     */
+                    if ($featureMedia) {
+                        $this->attachGalleryImage($postData, $featureMedia, Post::class);
+                    }
+                }
+            }
+            return ApiResponse::success([], 'Success');
+        } catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    public function importPages(Request $request)
+    {
+        $request->validate([
+            'pages' => 'required|array',
+            'pages.*.title' => 'required|string',
+        ], [
+            'pages.*.title.required' => 'Format mismatch: title is required for each post.',
+        ]);
+
+        try {
+            $agencyId = userAgency('id');
+            $data = $request->pages;
+
+            if ($data) {
+                foreach ($data as $page) {
+
+                    $title = $page['title'];
+                    $slug = $page['slug'] ?? Str::slug($title);
+                    if (BlogPage::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
+                        continue;
+                    }
+                    /**
+                     * Parse cover image from post and store it in gallery
+                     * Attach the image to the post
+                     */
+                    $mediaUrl = data_get($page, 'featured_image_url');
+                    $featureMedia = $this->parseCoverImage($mediaUrl);
+                    $description = $this->parseEditorJSBlocks(data_get($page, 'content'));
+
+                    $pageData = new BlogPage();
+                    $pageData->title = $title;
+                    $pageData->slug = $slug;
+                    $pageData->user_id = auth()->id();
+                    $pageData->agency_id = userAgency('id');
+                    $pageData->author_id = auth()->id();
+                    $pageData->description = json_encode($description);
+                    $pageData->save();
+
+                    /**
+                     * SEO Meta
+                     */
+                    $pageData->seoSetting()->create([
+                        'title' => $post['meta_title'] ?? $title,
+                        'description' => $post['meta_description'] ?? '',
+                    ]);
+
+                    /**
+                     * Attach cover image to the post
+                     */
+                    if ($featureMedia) {
+                        $this->attachGalleryImage($pageData, $featureMedia, BlogPage::class);
+                    }
+                }
+            }
+            return ApiResponse::success([], 'Success');
+        } catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    public function importTrips(Request $request)
+    {
+        $request->validate([
+            'trips' => 'required|array',
+            'trips.*.title' => 'required|string',
+        ], [
+            'trips.*.title.required' => 'Format mismatch: title is required for each post.',
+        ]);
+
+        try {
+            $agencyId = userAgency('id');
+            $authUserId = auth()->id();
+            $data = $request->trips;
+
+            if ($data) {
+                foreach ($data as $key => $trip) {
+                    $title = $trip['title'];
+                    $slug = $trip['slug'] ?? Str::slug($title);
+
+                    if (Trip::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
+                        continue;
+                    }
+
+                    $meta = data_get($trip, 'meta', []);
+                    $descriptionData = data_get($meta, 'overview.overview_content');
+                    $description = $this->parseEditorJSBlocks($descriptionData);
+                    $ageRange = data_get($meta, 'age_range', [10, 70]);
+                    $excerpt = data_get($trip, 'excerpt', '');
+
+                    /**
+                     * Importing general trip data
+                     */
+                    $tripData = new Trip();
+                    $tripData->name = $title;
+                    $tripData->slug = $slug;
+                    $tripData->age_range = $ageRange;
+                    $tripData->duration_value_day = data_get($meta, 'tour_duration.duration_value_day', 0);
+                    $tripData->user_id = $authUserId;
+                    $tripData->agency_id = $agencyId;
+                    $tripData->is_published = 0;
+                    $tripData->initial_factory = 0;
+                    $tripData->excerpt = $excerpt;
+                    $tripData->description = json_encode($description);
+                    $tripData->save();
+
+                    /**
+                     * Attach cover image to the tour
+                     */
+                    $mediaUrls = data_get($trip, 'meta.gallery', []);
+                    if (!blank($mediaUrls)) {
+                        foreach ($mediaUrls as $mediaUrl) {
+                            $galleryImage = $this->parseCoverImage($mediaUrl);
+                            if ($galleryImage) {
+                                $this->attachGalleryImage($tripData, $galleryImage, Trip::class);
+                            }
+                        }
+                    }
+
+                    /**
+                     * Import SEO Meta
+                     */
+                    $seoTitle = data_get($trip, 'meta_title', $title);
+                    $seoDescription = data_get($trip, 'meta_description', $excerpt);
+                    $tripData->seoSetting()->create([
+                        'title' => $seoTitle,
+                        'description' => $seoDescription,
+                    ]);
+
+                    /**
+                     * Importing tour destinations
+                     */
+                    $destinations = [];
+                    $destinationTitles = data_get($meta, 'destination', []);
+                    if (!blank($destinationTitles)) {
+                        foreach ($destinationTitles as $title) {
+                            $slug = Str::slug($title);
+                            $destination = TripDestination::firstOrCreate(
+                                ['slug' => $slug, 'agency_id' => $agencyId],
+                                ['name' => $title, 'user_id' => $authUserId]
+                            );
+                            $destinations[] = $destination->id;
+                        }
+                        if ($destinations) {
+                            $tripData->destinations()->sync($destinations);
+                        }
+                    }
+
+                    /**
+                     * Importing Activities
+                     */
+                    $activities = [];
+                    $activityTitles = data_get($meta, 'activities', []);
+                    if (!blank($activityTitles)) {
+                        foreach ($activityTitles as $title) {
+                            $slug = Str::slug($title);
+                            $activity = TripActivity::firstOrCreate(
+                                ['slug' => $slug, 'agency_id' => $agencyId],
+                                ['name' => $title, 'user_id' => $authUserId],
+                            );
+                            $activities[] = $activity->id;
+                        }
+                        if ($activities) {
+                            $tripData->activities()->sync($activities);
+                        }
+                    }
+
+                    /**
+                     * Importing Trip Info
+                     */
+                    $tripInfosData = data_get($meta, 'infos.infos', []);
+                    if (!blank($tripInfosData)) {
+                        foreach ($tripInfosData as $infoKey => $info) {
+                            $name = data_get($info, 'title');
+                            $slug = Str::slug($name);
+                            $infoValue = data_get($info, 'content');
+
+                            $infoData = CustomTripInfo::firstOrCreate(
+                                ['slug' => $slug, 'agency_id' => $agencyId],
+                                ['name' => $name, 'user_id' => $authUserId],
+                            );
+                            $infoData->tripinfo()->updateOrCreate([
+                                'infoable_id' => $infoData->id,
+                                'infoable_type' => CustomTripInfo::class,
+                                'trip_id' => $tripData->id
+                            ], [
+                                'order' => $infoKey,
+                                'value' => $infoValue
+                            ]);
+                        }
+                    }
+
+                    /**
+                     * Importing FAQs
+                     */
+                    $faq = data_get($meta, 'faq', []);
+                    $faqs = data_get($faq, 'faqs', []);
+                    $tripData->faq_section_title = $faq['section_title'] ?? '';
+                    $tripData->save();
+                    if (!blank($faqs)) {
+                        foreach ($faqs as $faq) {
+                            $faqData = new Faq();
+                            $faqData->title = $faq['question'];
+                            $faqData->description = json_encode(
+                                $this->parseEditorJSBlocks($faq['answer'])
+                            );
+                            $faqData->type = 'faq';
+                            $faqData->agency_id = $agencyId;
+                            $faqData->user_id = $authUserId;
+                            $faqData->save();
+
+                            $tripData->faqs()->create([
+                                'trip_id' => $tripData->id,
+                                'faqable_type' => Faq::class,
+                                'faqable_id' => $faqData->id,
+                            ]);
+                        }
+                    }
+
+                    /**
+                     * Importing itinerary
+                     */
+                    $itinerary = data_get($meta, 'itinerary', []);
+                    $tripData->itinerary_title = $itinerary['itinerary_section_title'] ?? '';
+                    $tripData->save();
+
+                    $itineraries = data_get($itinerary, 'itineraries', []);
+                    if (!blank($itineraries)) {
+                        foreach ($itineraries as $key => $value) {
+                            $title = data_get($value, 'title', "");
+                            $slug = Str::slug($title);
+                            $description = data_get($value, 'description', [], "");
+                            $originalSlug = $slug;
+                            $accommodation = data_get($value, 'sleep_modes', "");
+                            $meals = data_get($value, 'meals', "");
+                            $counter = 1;
+
+                            while (TripItinerary::where('slug', $slug)->exists()) {
+                                $slug = $originalSlug . '-' . $counter;
+                                $counter++;
+                            }
+
+                            $itineraryData = TripItinerary::firstOrNew(['slug' => $slug, 'trip_id' => $tripData->id]);
+
+                            $itineraryData->day = $key + 1;
+                            $itineraryData->title = $title;
+                            $itineraryData->slug = $slug;
+                            $itineraryData->description = json_encode(
+                                $this->parseEditorJSBlocks($description)
+                            );
+                            $itineraryData->trip_id = $tripData->id;
+                            $itineraryData->accommodation = $accommodation;
+                            $itineraryData->save();
+
+                            /**
+                             * Importing itinerary images
+                             */
+
+                            $itineraryImages = data_get($value, 'image', []);
+                            $selectedImageIds = [];
+                            if (!blank($itineraryImages)) {
+                                foreach ($itineraryImages as $image) {
+                                    $galleryImage = $this->parseCoverImage($image);
+                                    $selectedImageIds[] = $galleryImage->id;
+                                }
+                            }
+                            if (!empty($selectedImageIds)) {
+                                foreach ($selectedImageIds as $imageId) {
+                                    GalleryService::updateOrCreateGalleryAssociations([
+                                        'gallery_id' => $imageId,
+                                        'galleryable_id' => $itineraryData->id,
+                                        'galleryable_type' => TripItinerary::class
+                                    ]);
+                                }
+                            }
+
+
+                            /**
+                             * Importing trip itinerary meals
+                             */
+                            $tripMeals = [];
+                            foreach ($meals as $mealTitle) {
+                                $meal = TripMeal::where('name', ucfirst($mealTitle))->first();
+                                if ($meal) {
+                                    $tripMeals[] = $meal->id;
+                                }
+                            }
+                            if ($tripMeals) {
+                                $itineraryData->meals()->attach($tripMeals);
+                            }
+                        }
+                    }
+
+                    /**
+                     * Importing include/exclude
+                     */
+                    $includeExclude = data_get($meta, 'includes_excludes', []);
+
+                    $includeExcludeData = TripIncludeExclude::firstOrNew(['trip_id' => $tripData->id]);
+                    $includeExcludeData->includes_title = $includeExclude['includes_section_title'] ?? '';
+                    $includeExcludeData->excludes_title = $includeExclude['excludes_section_title'] ?? '';
+
+                    $includes = data_get($includeExclude, 'includes', []);
+                    $excludes = data_get($includeExclude, 'excludes', []);
+
+                    if (!blank($includes)) {
+                        // $includesArray = array_filter(array_map('trim', explode('.', $includes)));
+                        $includeExcludeData->includes_list = json_encode(
+                            [
+                                "time" => time() + rand(1, 1000),
+                                "blocks" => [
+                                    [
+                                        "id" => Str::uuid()->toString(),
+                                        "type" => "unorderedList",
+                                        "data" => [
+                                            "style" => "ordered",
+                                            "items" => $includes
+                                        ]
+                                    ]
+                                ],
+                                "version" => "2.31.0-rc.7"
+                            ]
+                        );
+                    }
+
+                    if (!blank($excludes)) {
+                        // $excludesArray = array_filter(array_map('trim', explode('.', $excludes)));
+                        $includeExcludeData->excludes_list = json_encode(
+                            [
+                                "time" => time() + rand(1, 1000),
+                                "blocks" => [
+                                    [
+                                        "id" => Str::uuid()->toString(),
+                                        "type" => "unorderedList",
+                                        "data" => [
+                                            "style" => "ordered",
+                                            "items" => $excludes
+                                        ]
+                                    ]
+                                ],
+                                "version" => "2.31.0-rc.7"
+                            ]
+                        );
+                    }
+
+                    $includeExcludeData->save();
+
+                    /**
+                     * Importing trip maps
+                     */
+                    $map = data_get($meta, 'map', []);
+                    $sectionTitle = data_get($map, 'section_title', '');
+                    $mapImage = data_get($map, 'map_image', '');
+                    $iframe = data_get($map, 'iframe', '');
+                    $mapType = (!blank($iframe)) ? 'iframe' : 'image';
+
+                    if ($mapImage) {
+                        $image = $this->parseCoverImage($mapImage);
+                        $this->attachGalleryImage($tripData, $image, TripMap::class);
+                    }
+
+                    $mapData = TripMap::firstOrNew(['trip_id' => $tripData->id]);
+                    $mapData->title = $sectionTitle;
+                    $mapData->iframe = $iframe;
+                    $mapData->map_type = $mapType;
+                    $mapData->save();
+                }
+            }
+            return ApiResponse::success([], 'Success');
+        } catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    private function parseEditorJSBlocks($htmlContent)
+    {
+        $document = new DOMDocument();
+        libxml_use_internal_errors(true);
+        $document->loadHTML('<?xml encoding="utf-8" ?>' . $htmlContent);
+        libxml_clear_errors();
+
+        $body = $document->getElementsByTagName('body')->item(0);
+
+        if (!$body) {
+            return ['time' => time(), 'blocks' => [], 'version' => '2.27.0'];
+        }
+
+        $blocks = $this->parseNodes($body->childNodes);
+
+        return ['time' => time(), 'blocks' => $blocks, 'version' => '2.27.0'];
+    }
+
+    private function parseContentWithLinks($node)
+    {
+        $content = '';
+
+        foreach ($node->childNodes as $child) {
+            if ($child->nodeName === 'a') {
+                $content .= ' <a href="' . $child->getAttribute('href') . '">' . trim($child->textContent) . '</a>';
+            } else if ($child->nodeName === '#text') {
+                $content .= trim($child->textContent);
+            } else if ($child->hasChildNodes()) {
+                // Recursively parse nested content
+                $innerContent = $this->parseContentWithLinks($child);
+                if ($child->nodeName === 'p') {
+                    $content .= '<p>' . $innerContent . '</p>';
+                } else if ($child->nodeName === 'div') {
+                    $content .= '<div>' . $innerContent . '</div>';
+                } else {
+                    $content .= $innerContent;
+                }
+            } else {
+                $content .= trim($child->textContent);
+            }
+        }
+
+        return $content;
+    }
+
+    private function parseNodes($nodes)
+    {
+        $blocks = [];
+
+        foreach ($nodes as $node) {
+            if ($node->nodeType === XML_ELEMENT_NODE) {
+                switch ($node->nodeName) {
+                    case 'h1':
+                    case 'h2':
+                    case 'h3':
+                    case 'h4':
+                    case 'h5':
+                    case 'h6':
+                        $blocks[] = [
+                            'type' => 'header',
+                            'data' => [
+                                'text' => trim($this->parseContentWithLinks($node)),
+                                'level' => (int) substr($node->nodeName, 1),
+                            ],
+                        ];
+                        break;
+                    case 'p':
+                        $paragraphContent = '';
+                        $paragraphContent = $this->parseContentWithLinks($node);
+                        $lines = explode("\n", $paragraphContent);
+                        $lines = array_filter($lines, function ($text) {
+                            return trim($text) !== "";
+                        });
+
+                        // Re-index array to maintain numeric order
+                        $lines = array_values($lines);
+
+                        foreach ($lines as $line) {
+                            $blocks[] = [
+                                'type' => 'paragraph',
+                                'data' => ['text' => trim($line)],
+                            ];
+                        }
+                        break;
+                    case 'blockquote':
+                        $blocks[] = [
+                            'type' => 'quote',
+                            'data' => [
+                                'text' => trim($this->parseContentWithLinks($node)),
+                                'caption' => '',
+                                'alignment' => 'left'
+                            ],
+                        ];
+                        break;
+                    case 'ul':
+                    case 'ol':
+                        $parsedList = $this->parseList($node);
+                        $blocks[] = [
+                            'type' => 'list',
+                            'data' => [
+                                'style' => $node->nodeName === 'ul' ? 'unordered' : 'ordered',
+                                'items' => $parsedList,
+                            ],
+                        ];
+                        break;
+                    case 'pre':
+                        $blocks[] = [
+                            'type' => 'RawTool',
+                            'data' => ['html' => trim($node->textContent)],
+                        ];
+                        break;
+                    case 'table':
+                        $rows = [];
+                        foreach ($node->getElementsByTagName('tr') as $tr) {
+                            $row = [];
+                            foreach ($tr->childNodes as $cell) {
+                                if ($cell->nodeName === 'th' || $cell->nodeName === 'td') {
+                                    $row[] = trim($cell->textContent);
+                                }
+                            }
+                            if (!empty($row)) {
+                                $rows[] = $row;
+                            }
+                        }
+                        if (!empty($rows)) {
+                            $blocks[] = [
+                                'type' => 'table',
+                                'data' => ['content' => $rows],
+                            ];
+                        }
+                        break;
+                    case 'img':
+                        $blocks[] = [
+                            'type' => 'image',
+                            'data' => [
+                                'url' => $this->get_image_url($node->getAttribute('src')),
+                                'caption' => $node->getAttribute('alt'),
+                                'withBorder' => false,
+                                'withBackground' => false,
+                                'stretched' => false,
+                            ],
+                        ];
+                        break;
+                    default:
+                        // Recursively process child nodes
+                        $blocks = array_merge($blocks, $this->parseNodes($node->childNodes));
+                        break;
+                }
+            } elseif ($node->nodeType === XML_TEXT_NODE) {
+                // $text = trim($node->textContent);
+                // if (!empty($text)) {
+                //     $p = new DOMElement('p', $text);
+                //     $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                // }
+
+                $text = trim($node->textContent);
+                if (!empty($text) && !preg_match('/\[.*?\]/', $text)) {
+                    $document = new DOMDocument();
+                    $p = $document->createElement('p');
+                    $fragment = $document->createDocumentFragment();
+                    $fragment->appendXML($text);
+                    $p->appendChild($fragment);
+                    $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                }
+            }
+        }
+        return $blocks;
+    }
+
+    private function parseList($ulElement)
+    {
+        $items = [];
+
+        foreach ($ulElement->childNodes as $node) {
+            if ($node->nodeName === 'li') {
+                $content = trim($this->parseContentWithLinks($node));
+                $subItems = [];
+
+                foreach ($node->childNodes as $child) {
+                    if ($child->nodeName === 'ol' || $child->nodeName === 'ul') {
+                        $subItems = $this->parseList($child);
+                    }
+                }
+
+                if (!empty($content)) {
+                    $items[] = [
+                        'content' => $content,
+                        'items' => $subItems
+                    ];
+                }
+            }
+        }
+        return $items;
+    }
+
+    private function get_image_url($url)
+    {
+        try {
+            $image = GalleryService::storeUrlImages($url);
+            $url = GalleryService::getFullImagePath($image->image);
+            return $url;
+        } catch (\Exception $e) {
+            return asset(self::DEFAULT_IMAGE);
+        }
+    }
+
+    private function parseCoverImage($mediaUrl)
+    {
+        try {
+            $galleryImage = null;
+            if ($mediaUrl) {
+                $galleryImage = GalleryService::storeUrlImages($mediaUrl);
+                return $galleryImage;
+            }
+        } catch (\Exception $e) {
+            return false;
+        }
+    }
+
+    private function attachGalleryImage($data, $featureMedia, $type)
+    {
+        $gallery = new Galleryable();
+        $gallery->gallery_id = $featureMedia->id;
+        $gallery->galleryable_id = $data->id;
+        $gallery->galleryable_type = $type;
+        $gallery->save();
+    }
+}

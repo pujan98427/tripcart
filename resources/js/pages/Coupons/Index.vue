@@ -21,7 +21,11 @@ import { useRouter } from "vue-router";
 import MultiDelete from "@/components/MultiDelete.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import { createToaster } from "@/toast";
+import { useAuthStore } from "@/store/useAuthStore";
+import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
+import Pagination from "@/components/Pagination.vue";
 
+const authStore = useAuthStore();
 const router = useRouter();
 const toast = createToaster();
 const loading = ref(false);
@@ -29,6 +33,7 @@ const filter = ref({
     status: "",
     search: "",
     page: 1,
+    perPage: 10,
 });
 const couponList = ref<CouponList>(<CouponList>{});
 const emptyMessage = ref({
@@ -46,6 +51,17 @@ const getCouponList = async () => {
     loading.value = true;
     const response = await getCoupons(filter.value);
     couponList.value = response.data;
+    if (
+            filter.value.page != 1 &&
+            response.data.data.length < 1 &&
+            filter.value.search.length > 0
+        ) {
+            loading.value = true;
+            filter.value.page = 1;
+        } else {
+            filter.value.page = response.data.meta.current_page;
+            loading.value = false;
+        }
     loading.value = false;
 };
 const addNewCoupon = () => {
@@ -125,15 +141,32 @@ watch(
     },
     { deep: true },
 );
+function paginationData(pagination_param, page_no) {
+    switch (pagination_param) {
+        case "prev":
+            filter.value.page = filter.value.page - 1;
+            break;
+        case "page":
+            filter.value.page = page_no;
+            break;
+        case "next":
+            filter.value.page = filter.value.page + 1;
+            break;
+        default:
+            break;
+    }
+}
 </script>
 
 <template>
     <Layout>
         <Header />
-        <main>
-            <AsideMenu />
-            <section class="pl-[282px]">
-                <div class="max-w-[1200px] p-8 bg-white mx-auto">
+        <AsideMenu />
+        <main
+            class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
+        >
+            <section class="relative">
+                <div class="max-w-[1200px] p-8 w-full mx-auto">
                     <div class="flex justify-between mb-6">
                         <div class="inline-flex items-center gap-3">
                             <h1 class="text-3xl">Coupons</h1>
@@ -169,10 +202,21 @@ watch(
                             </Button>
                         </div>
                     </div>
+                    <PaymentUpgradeAlert
+                        :padding="true"
+                        :margin="'mt-14'"
+                        button-label="Select a Plan"
+                        v-if="!authStore.user.plansAndUsages.coupon_discount"
+                        >Discount Coupon feature is not available in your
+                        current plan. Upgrade your plan to use this
+                        feature.</PaymentUpgradeAlert
+                    >
                     <div v-if="loading" class="-mt-6">
                         <TableLoader />
                     </div>
                     <div v-else>
+                        <!-- <pre>{{ authStore.user.plansAndUsages }}</pre> -->
+
                         <div
                             class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
@@ -298,7 +342,9 @@ watch(
                                                 </span>
                                             </div>
                                         </td>
-                                        <td class="px-6 py-4 whitespace-nowrap text-center">
+                                        <td
+                                            class="px-6 py-4 whitespace-nowrap text-center"
+                                        >
                                             <span
                                                 v-if="coupon.is_expired"
                                                 class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-danger-500 bg-red-100"
@@ -398,6 +444,16 @@ watch(
                                 </tbody>
                             </table>
                         </div>
+                        <Pagination
+                            v-if="
+                                couponList.meta &&
+                                couponList.meta.total > filter.perPage
+                            "
+                            :meta="couponList.meta"
+                            :class="'pb-0'"
+                            :links="couponList.links"
+                            @buttonClicked="paginationData"
+                        ></Pagination>
                     </div>
                 </div>
             </section>

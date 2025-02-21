@@ -65,8 +65,8 @@ class BookingController extends Controller
                     "label"      => $bookkeeping->accountable->label,
                     "slug"       => $bookkeeping->accountable->slug,
                     "quantity"   => $bookkeeping->quantity,
-                    "price"      => $bookkeeping->base_price - $bookkeeping->discount_amount,
-                    "cost"       => ($bookkeeping->base_price - $bookkeeping->discount_amount) * $bookkeeping->quantity,
+                    "price"      => $bookkeeping->base_price,
+                    "cost"       => ($bookkeeping->base_price) * $bookkeeping->quantity,
                     'discount'   => $bookkeeping->discount_amount,
                     'base_price' => $bookkeeping->base_price,
                 ];
@@ -268,6 +268,9 @@ class BookingController extends Controller
                 break;
             case 'this-month':
                 $date = [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]; // this month
+                break;
+            case 'next-month':
+                $date = [Carbon::now()->startOfMonth()->addMonth(), Carbon::now()->endOfMonth()->addMonth()]; // next month
                 break;
             default:
                 $date = [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]; // this week

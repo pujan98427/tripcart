@@ -1,6 +1,9 @@
 import Api from "../Api";
 
-// TRIP ACTIVITY
+export async function fetchBasicTours() {
+    return await Api().get("/trip/basic-list");
+}
+
 export async function createTripActivity(formData, config = null) {
     return await Api().post("/trip/activities", formData, config);
 }
@@ -353,11 +356,11 @@ export async function getPriceCategory() {
 }
 
 export async function savePriceCategory(formData) {
-    return await Api().post("/travel/price-categories", formData);
+    return await Api().post("/travel/price-categories", {...formData});
 }
 
-export async function updatePriceCategory(slug, condition) {
-    return await Api().put(`/travel/price-categories/${slug}?change=${condition}`);
+export async function updatePriceCategory(category, condition='') {
+    return await Api().put(`/travel/price-categories/${category.slug}?change=${condition}`,{...category});
 }
 
 export async function deletePriceCategory(slug) {
@@ -370,9 +373,16 @@ export async function getTourHighlight() {
 export async function getFormData() {
     return await Api().get("get-form-data");
 }
+export async function getCustomizationData() {
+    return await Api().get("get-customization-data");
+}
 
-export async function saveTourHighlight(formData) {
-    return await Api().post("save-trip-highlight", formData);
+export async function saveMiscellaneous(formData) {
+    return await Api().post("save-miscellaneous", formData);
+}
+
+export async function saveGalleryLayout(formData) {
+    return await Api().post("save-gallery-layout", formData);
 }
 
 export async function generateTripSlug(title) {
@@ -402,4 +412,41 @@ export async function storeBlockDates(formData) {
 
 export async function deleteBlockDates(identifier) {
     return await Api().delete(`block-dates/${identifier}`);
+}
+
+
+export async function saveMultiPackages($slug, formData) {
+    return await Api().post(`trip/${$slug}/packages`, formData);
+}
+
+export async function getCustomBookingLink(tripSlug) {
+    return await Api().get(`/trips/${tripSlug}/custom-booking-link`);
+}
+
+export async function updateCustomBookingLink(tripSlug, data) {
+    return await Api().post(`/trips/${tripSlug}/custom-booking-link`, data);
+}
+
+export async function fetchMultiPackages($slug) {
+    return await Api().get(`trip/${$slug}/packages`);
+}
+
+export async function fetchPackageType($slug) {
+    return await Api().get(`trip/${$slug}/get-package-type`);
+}
+
+export async function fetchPackages($slug) {
+    return await Api().get(`trip/${$slug}/get-packages`);
+}
+
+export async function getTripReviews(tripSlug) {
+    return await Api().get(`/rating-reviews/${tripSlug}`);
+}
+
+export async function storeTripReviews(tripSlug, formData) {
+    return await Api().post(`/rating-reviews/${tripSlug}/store`, formData);
+}
+
+export async function deleteTripReview(tripSlug, id) {
+    return await Api().delete(`/rating-reviews/${tripSlug}/${id}`);
 }

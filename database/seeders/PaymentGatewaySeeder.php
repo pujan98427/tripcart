@@ -45,7 +45,13 @@ class PaymentGatewaySeeder extends Seeder
                 'type' => 'book_now_and_pay_later',
                 'payment_label' => 'Book Now & Pay Later',
                 'description' => 'Allow booking without payment.'
-            ]
+            ],
+            [
+                'name' => 'Custom Booking Link',
+                'type' => 'custom_booking_link',
+                'payment_label' => 'Custom Booking Link',
+                'description' => 'This feature allows you to add external booking link for your tours.'
+            ],
         ];
         foreach ($paymentGateways as $paymentGatewayData) {
             // Create or update PaymentGateway

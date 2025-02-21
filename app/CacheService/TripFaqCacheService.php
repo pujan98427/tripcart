@@ -24,12 +24,12 @@ class TripFaqCacheService extends BaseCacheService
     /**
      * Update the Redis cache for a given TripFaq.
      *
-     * @param  $model
+     * @param  $tripFaq
      * @return void
      */
-    public function updateCache($model): void
+    public function updateCache($tripFaq): void
     {
-        $tripFaq = $model->load('trip');
+        $tripFaq = $tripFaq->load('trip');
         if ($tripFaq->trip) {
             $this->tripCacheService->updateCache($tripFaq->trip);
         }
@@ -38,11 +38,11 @@ class TripFaqCacheService extends BaseCacheService
     /**
      * Reset the cache for a given TripFaq.
      *
-     * @param  $model
+     * @param  $tripFaq
      * @return void
      */
-    public function resetCache($model): void
+    public function resetCache($tripFaq): void
     {
-        $this->updateCache($model);
+        $this->updateCache($tripFaq);
     }
 }

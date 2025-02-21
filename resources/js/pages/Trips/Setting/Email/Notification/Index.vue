@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onMounted, computed, ref } from "vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import AsideNotification from "./AsideNotification.vue";
 import ValidationError from "@/components/ValidationError.vue";
@@ -15,7 +15,7 @@ import EmailOutlineSvg from "@/svgs/EmailOutlineSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from '@/toast';
-import smartTags from "@/helpers/emailSmartTags";
+import getSmartTags from "@/helpers/emailSmartTags";
 import { useDebounceFn, useClipboard, rand } from "@vueuse/core";
 import { Quill, QuillEditor } from "@vueup/vue-quill";
 import "@vueup/vue-quill/dist/vue-quill.snow.css";
@@ -184,6 +184,14 @@ const deleteEmail = async () => {
         toast.error("Notification delete failed");
     }
 };
+
+const smartTagLists = computed(() => {
+    if(notification.value?.slug==='due-payment-reminder'){
+        return getSmartTags('due_payment_reminder');
+    }    
+    const trigger = notification.value?.trigger;
+    return getSmartTags(trigger === "account" ? "account" : "default");
+});
 </script>
 <template>
     <div class="mt-8" v-if="isLoading">
@@ -320,7 +328,7 @@ const deleteEmail = async () => {
                             :value="tag"
                             v-for="(
                                 tag, index
-                            ) in smartTags"
+                            ) in smartTagLists"
                             :key="index"
                         >
                             {{ tag }}
@@ -455,7 +463,7 @@ const deleteEmail = async () => {
                                 :value="tag"
                                 v-for="(
                                     tag, index
-                                ) in smartTags"
+                                ) in smartTagLists"
                                 :key="index"
                             >
                                 {{ tag }}

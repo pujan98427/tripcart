@@ -29,6 +29,7 @@ const blocksUsed = {
         };
     },
     customForm: () => import("./editorjs/CustomForm"),
+    customerReview: () => import("./editorjs/CustomerReview"),
     marker: () => import("@editorjs/marker"),
     alert: () => import("editorjs-alert"),
     iframe: () => import("@hammaadhrasheedh/editorjs-iframe"),

@@ -6,12 +6,14 @@ import Input from "@/components/Input.vue";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { ref, computed, onMounted } from "vue";
+import ValidationError from '@/components/ValidationError.vue';
 
 interface PropsInterface {
     menuItems?: Array<MenuItemType>;
     name: string;
     link: string|null;
     custom_link: string|null;
+    validation_error: string|null
 }
 
 const isCustomLink = ref<boolean>(false);
@@ -21,6 +23,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     link: "",
     custom_link: "",
     gid: "",
+    validation_error:""
 });
 
 const selectedLink = ref<string>(props.link);
@@ -157,6 +160,7 @@ const disableSave = computed<boolean>(() => {
                 @keydown="disableSave = false;"
                 @input="emits('update:custom_link', $event.target.value);"
             />
+            <ValidationError v-if="props.validation_error" :error="props.validation_error" />
         </div>
 
         <div class="fixed bottom-0 w-full">

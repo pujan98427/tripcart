@@ -44,6 +44,7 @@ class TripSummary extends Component
     public array $tripRoomsSummary = [];
     public int $tripRoomPriceTotal = 0;
     public int $extraServiceSubtotal = 0;
+    public int $coupon_count = 0;
     public $currency = '';
     public $oldData = [];
     public $bookingFee = [];
@@ -52,6 +53,7 @@ class TripSummary extends Component
     public $paymentOption = 'full';
     public $depositType;
     public $depositValue;
+    public $isMaxPaxReached = false;
     public $couponCode = '';
     public $selectedCoupon = null;
     public $couponDiscount = 0;
@@ -68,16 +70,18 @@ class TripSummary extends Component
         $currency,
         $oldData,
         $bookingFee,
-        $tripRooms
+        $tripRooms,
+        $coupon_count
     ): void {
         $this->trip          = $trip;
         $this->params          = $params;
         $this->tripDates     = $tripDates;
         $this->dateWithPrice = $date;
-        $categories->each(fn($category) => $this->travellerDetail[$category->id] = 0);
+        $categories->each(fn($category) => $this->travellerDetail[$category->id] = $category->counter);
         $this->priceCategories = $categories;
         $this->extraServices   = $extraServices;
         $this->type            = $type;
+        $this->coupon_count    = $coupon_count;
         $formattedStartDate    = isset($params['on']) ? $params['on'] : DateTime::createFromFormat('d M, Y (D)', $this->tripDates['start'])->format('Y-m-d');
         if ($trip->type == "single day" && isset($params['time'])) {
             $formattedStartDate = "$formattedStartDate " . $params['time'] . ":00";
@@ -100,7 +104,7 @@ class TripSummary extends Component
                 }
             }
         } else {
-            $this->updateTravelerCount($categories[0]['id']);
+            $this->updateTravelerCount($categories[0]['id'],'update');
         }
         if ($oldData && isset($oldData['extra'])) {
             foreach ($oldData['extra'] as $extraservice) {
@@ -126,6 +130,16 @@ class TripSummary extends Component
     #[On('update-traveller-count')] public function updateTravelerCount(int $id, string $type = 'add'): void
     {
         $this->dispatch('update-deposit-amount');
+
+        if ($type === 'update') {
+            if (isset($this->params["group_size"])) {
+                $this->calculateGroupDiscount($id, $this->params["group_size"]);
+            } else {
+                $this->calculateGroupDiscount($id);
+            }
+            $this->generateSubtotalAndDiscount();
+            return;
+        }
         if ($type === 'add') {
             $this->travellerDetail[$id] += 1;
             if (isset($this->params["group_size"])) {
@@ -198,10 +212,14 @@ class TripSummary extends Component
         }
         if ($this->maxPax) {
             if ($total == $this->maxPax) {
+                // add condition for toast
+                $this->isMaxPaxReached = true;
+                $this->dispatch('maxPaxReached');
                 $this->dispatch('update-is-allowed', false, 'add');
                 $this->dispatch('update-is-allowed', true, 'sub');
                 $this->dispatch('update-limit-status', true);
             } else {
+                $this->isMaxPaxReached = false;
                 if ($total < $this->maxPax) {
                     $this->dispatch('update-is-allowed', true, 'add');
                     $this->dispatch('update-is-allowed', true, 'sub');
@@ -318,6 +336,10 @@ class TripSummary extends Component
 
     public function render(): View|\Illuminate\Foundation\Application|Factory|Application
     {
+
+        if ($this->isMaxPaxReached) {
+            $this->dispatch('max-pax-reached');  // Dispatch event if condition met
+        }
         return view('livewire.trip-summary');
     }
 
@@ -402,8 +424,10 @@ class TripSummary extends Component
 
                     if ($coupon->value_type === 'percentage') {
                         $discount = $this->travellerTotalPrice * ($value / 100);
-                    } else {
+                    } elseif ($coupon->value_type === 'fixed') {
                         $discount = $value;
+                    } else {
+                        $discount = 0;
                     }
 
                     /**

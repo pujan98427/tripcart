@@ -33,7 +33,7 @@
                 {{ $layout_settings[1]->value }}
             </p>
         @endif
-
+        @if (isset($trips) && $trips)
         <div
             class="container-1320 mx-auto flex trip-post-wrapper flex-wrap justify-center gap-14 sm:gap-x-[22px] sm:gap-y-16 mt-14"
         >
@@ -104,6 +104,7 @@
                     </figure>
                     <div class="px-6 pt-6 pb-8">
                         <div class="inline-flex items-center">
+                            @if ($show_destination_info)
                             <x-destinations-comma-separated
                                 :showLabel="false"
                                 :destinations="$trip->destinations"
@@ -113,6 +114,7 @@
                                 :class="'text-tc_sm'"
                                 :key="'destinations-' . $trip->destinations"
                             />
+                            @endif
                         </div>
                         <h3 class="text-tc_lg mt-2 tour-title">
                             <a
@@ -127,7 +129,7 @@
                             <ul
                                 class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
                             >
-                            @if ($trip->duration_value_day || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
+                                @if (($trip->type=='multi day' && $trip->duration_value_day) || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
                                     <li
                                         class="inline-flex duration text-tc_sm items-center flex-nowrap"
                                     >
@@ -207,7 +209,7 @@
                                     </li>
                                 @endif
 
-                                @if ($trip->difficultyLevel)
+                                @if ($trip->difficultyLevel && $show_difficulty_level)
                                     <li
                                         class="inline-flex text-tc_sm difficulty items-center flex-nowrap"
                                     >
@@ -251,6 +253,7 @@
                 </div>
             @endforeach
         </div>
+        @endif
         <div
             class="mt-8 px-4 md:mt-14 text-center cta-button-wrapper max-w-[326px] w-full mx-auto"
         >

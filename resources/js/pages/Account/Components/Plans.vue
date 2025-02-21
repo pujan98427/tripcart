@@ -10,14 +10,19 @@ import PlaneUpSvg from "@/svgs/PlaneUpSvg.vue";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useAuthStore } from "@/store/useAuthStore";
-import { getPlan } from "@/services/invoice";
+import { cancelSubscription, getPlan } from "@/services/invoice";
 import { useRoute, useRouter } from "vue-router";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-const activePlan = ref({});
+import { createToaster } from "@/toast";
+import Modal from "@/components/Modal.vue";
+
+const toast = createToaster();
+const activePlan = ref(null);
 let plans = ref([]);
 const isYearlyPlan = ref(true);
+const cancellationModalToggle = ref(false);
 const changePlan = ref("");
 const agencySubscriptionTime = ref("");
 const router = useRouter();
@@ -65,18 +70,41 @@ const CheckoutTo = (url) => {
             items: [
                 {
                     item_id: useAuth.user._agency_key,
-                    item_name: plan_info.name+ " - " + (isYearlyPlan.value?"Yearly":"Monthly"),
+                    item_name:
+                        plan_info.name +
+                        " - " +
+                        (isYearlyPlan.value ? "Yearly" : "Monthly"),
                     currency: "USD",
-                    price: (isYearlyPlan.value
+                    price: isYearlyPlan.value
                         ? parseFloat(plan_info.annual_charge)
-                        : parseFloat(plan_info.monthly_charge)),
-                    quantity: 1
-                }
-            ]
-        }
+                        : parseFloat(plan_info.monthly_charge),
+                    quantity: 1,
+                },
+            ],
+        },
     });
     window.location.href = url;
 };
+const cancelLoading = ref(false);
+const cancelSubscriptionPlan = async (payload) => {
+    try {
+        cancelLoading.value = true;
+        const response = await cancelSubscription(payload);
+        if (response.status === 200) {
+            getPlans();
+            window.scrollTo(0, 0);
+        }
+        toast.success(response.data.message);
+    } catch (error) {
+        toast.error(error.response.data.message);
+    } finally {
+        cancelLoading.value = false;
+        cancellationModalToggle.value = false;
+    }
+};
+function closeModal() {
+    cancellationModalToggle.value = false;
+}
 </script>
 
 <template>
@@ -86,6 +114,28 @@ const CheckoutTo = (url) => {
             class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"
         ></div>
 
+        <div
+            class="flex justify-between items-center gap-4 mt-8 border border-primary-100 rounded-lg py-4 px-6"
+            v-if="activePlan?.is_canceled"
+        >
+            <div class="flex-1">
+                <h4 class="text-lg font-semibold">Subscription Canceled</h4>
+                <p class="mt-1">
+                    Your subscription to Tripcart
+                    <strong>{{ activePlan.title }}</strong> expires on
+                    <strong>{{ activePlan.next_bill_date }}</strong
+                    >. Are you sure you want to cancel your subscription before
+                    it expires?
+                </p>
+            </div>
+            <Button
+                :loading="cancelLoading"
+                class="max-w-[245px] px-6 py-4 md:whitespace-nowrap"
+                @click.prevent="cancelSubscriptionPlan({ cancel: false })"
+            >
+                KEEP SUBSCRIPTION
+            </Button>
+        </div>
         <div
             class="bg-[#FFF5EB] border border-[#E3B98E] mt-12 px-6 py-4 rounded-lg mb-6"
             v-if="useAuth.user?.is_subscribed === false"
@@ -124,7 +174,6 @@ const CheckoutTo = (url) => {
                         has been expired.</span
                     >
                     Get first 3 months for just $1/month.
-               
                 </p>
             </div>
         </div>
@@ -312,12 +361,6 @@ const CheckoutTo = (url) => {
                                         ? `$1/month for the first 3 months in your first year, then $${plan.annual_charge}/month. Billed annually.`
                                         : `$1/month for the first 3 months in your first year, then $${plan.monthly_charge}/month.`
                                 }}
-
-                                <!-- <template v-else>
-                                {{
-                                    isYearlyPlan ? "billed annually" : "/month"
-                                }}
-                            </template> -->
                             </p>
                         </template>
                         <div class="mt-4">
@@ -571,5 +614,57 @@ const CheckoutTo = (url) => {
                 </ul>
             </div>
         </div>
+        <div
+            class="flex justify-between gap-4 items-center mt-8 border border-primary-100 rounded-lg py-4 px-6"
+            v-if="activePlan && !activePlan?.is_canceled"
+        >
+            <div class="flex-1">
+                <h4 class="text-lg font-semibold">Cancel Subscription</h4>
+                <p class="mt-1">
+                    Do you wish to cancel your paid subscription?
+                </p>
+            </div>
+            <Button
+                class="max-w-[260px] md:whitespace-nowrap px-6 py-4"
+                @click.prevent="cancellationModalToggle = true"
+            >
+                CANCEL MY SUBSCRIPTION
+            </Button>
+        </div>
     </div>
+    <Modal
+        v-if="cancellationModalToggle"
+        :max-height="'max-height-auto'"
+        max-width="max-w-[600px]"
+        title="Final Cancellation"
+        @closeModal="closeModal"
+    >
+        <div class="border-t border-base-30 mt-4 mb-6"></div>
+        <p class="">
+            Are you sure you want to cancel your subscription to
+            <strong class="font-medium uppercase"
+                >{{ activePlan.title }}?</strong
+            >
+        </p>
+        <div class="flex items-center justify-end mt-6 space-x-4">
+            <Button
+                class="w-full flex items-center justify-center"
+               
+                
+                  @button-clicked="cancellationModalToggle = false"
+            >
+            No, Keep Subscription
+            </Button>
+            <Button
+                class="w-full flex justify-center"
+                :outline="true"
+                 :loading="cancelLoading"
+                @click.prevent="cancelSubscriptionPlan({ cancel: true })"
+            >
+            Cancel Subscription
+            </Button>
+            
+            
+        </div>
+    </Modal>
 </template>

@@ -289,7 +289,7 @@ class AuthController extends Controller
             $authUser = auth()->user();
             $agency = $authUser->agency;
             $agency->title = $request->title;
-            $agency->phone_code = $request->phone_code;
+            $agency->phone_code_id = $request->phone_code_id;
             $agency->phone_number = $request->phone_number;
             $agency->address1 = $request->address1;
             $agency->address2 = $request->address2;
@@ -331,24 +331,20 @@ class AuthController extends Controller
             /*
              * Create or update user
              */
+            $returnMessage = 'User updated successfully.';
             $user = User::where('email', $request->email)->first();
-            $returnMessage = 'User added successfully.';
+
             if (!$user) {
-                if (isset($request->id) and !blank($request->id)) {
-                    $user = User::findOrFail($request->id);
-                    $returnMessage = 'User updated successfully.';
-                } else {
-                    /**
-                     * While creating new user
-                     * Return with error message if number of user exceeds subscribed plan.
-                     */
-                    $newUser = true;
-                    if (!$this->canAddUser()) {
-                        return ApiResponse::error([], "You have exceeded the user limit.", 422);
-                    }
-                    $user = new User();
-                    $user->password = Hash::make(config('travel-sass.default_password'));
+                /**
+                 * While creating new user
+                 * Return with error message if number of user exceeds subscribed plan.
+                 */
+                $newUser = true;
+                if (!$this->canAddUser()) {
+                    return ApiResponse::error([], "You have exceeded the user limit.", 422);
                 }
+                $user = new User();
+                $user->password = Hash::make(config('travel-sass.default_password'));
                 $user->slug = Str::slugify(User::class, $request->first_name . ' ' . $request->last_name);
                 $user->first_name = $request->first_name;
                 $user->last_name = $request->last_name;
@@ -356,6 +352,7 @@ class AuthController extends Controller
                 $user->agency_id = $agency->id;
                 $user->user_type = UserType::TRAVELAGENT;
                 $user->save();
+                $returnMessage = 'User added successfully.';
             }
 
             /**
@@ -430,7 +427,6 @@ class AuthController extends Controller
                 $reset->save();
                 $user->notify(new UserAddedNotification($authUser, $user, $agency, $url));
             }
-
             return ApiResponse::successObject($userData, $returnMessage, 200);
         } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();

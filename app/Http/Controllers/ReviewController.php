@@ -6,6 +6,8 @@ use App\Http\Resources\ReviewResource;
 use App\Models\Review;
 use Illuminate\Http\Request;
 use App\Response\ApiResponse;
+use App\Services\Form\CustomFormService;
+use App\Services\Redis\Agency\RedisService;
 use App\Services\ReviewRetrivalService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Validator;
@@ -13,6 +15,18 @@ use Illuminate\Validation\ValidationException;
 
 class ReviewController extends Controller
 {
+    protected $redisService;
+
+    /**
+     * TripFrontController constructor.
+     *
+     * @param RedisService $redisService
+     */
+    public function __construct()
+    {
+        $this->redisService = new RedisService;
+    }
+
     public function index(): JsonResponse
     {
         try {
@@ -25,6 +39,29 @@ class ReviewController extends Controller
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), 500);
         }
+    }
+
+    public function customerReviews(): JsonResponse
+    {
+        $reviews = [
+            [
+                'title' => 'Tripadvisor',
+                'slug' => 'tripadvisor',
+            ],
+            [
+                'title' => 'Google',
+                'slug' => 'google',
+            ],
+            [
+                'title' => 'Trustpilot',
+                'slug' => 'trustpilot',
+            ]
+        ];
+        $trustpilot = ['tripadvisor','trustpilot'];
+        return response()->json([
+            'reviews' => $reviews,
+            // 'selectedReviews' => $selectedReviews,
+        ]);
     }
 
     public function store(Request $request)
@@ -69,6 +106,7 @@ class ReviewController extends Controller
         if ($validator->errors()->isNotEmpty()) {
             throw new ValidationException($validator);
         }
+        $this->redisService->flushAll();
 
         $review = Review::updateOrCreate([
             'agency_id' => userAgency('id'),
@@ -83,8 +121,21 @@ class ReviewController extends Controller
             'show_trustpilot_review' => $request->show_trustpilot_review??false,
             'trustpilot_business_url' => $request->trustpilot_business_url,
         ]);
+        ReviewRetrivalService::syncRatingReviews(userAgency());
         return response()->json([
             'message' => "Saved successfully"
+        ], 200);
+    }
+
+    public function loadMoreReviews(Request $request, CustomFormService $customFormService)
+    {
+        $reviews = $customFormService->loadMoreCustomerReview();
+        $html = view("frontend.reviews.load-more-review", compact(['reviews']))->render();
+        return response()->json([
+            'html' => $html,
+            'next_page' => $reviews['next_page'],
+            'has_more_pages' => $reviews['has_more_pages'],
+            'selectedReview' => $reviews['selectedReview'],
         ], 200);
     }
 }

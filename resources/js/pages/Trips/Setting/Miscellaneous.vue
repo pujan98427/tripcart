@@ -9,7 +9,7 @@ import Subdued from "@/components/Subdued.vue";
 import Editor from "@/components/Editor.vue";
 import {
     getTourHighlight,
-    saveTourHighlight,
+    saveMiscellaneous,
     getFormData,
 } from "@/services/trip";
 import List from "@editorjs/list";
@@ -19,6 +19,10 @@ import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import Input from "@/components/Input.vue";
 import ArticleLoader from "@/components/ArticleLoader.vue";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import UploadSvg from "@/svgs/UploadSvg.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import ValidationError from "@/components/ValidationError.vue";
 
 const toast = createToaster();
 const submitting = ref(false);
@@ -32,6 +36,31 @@ const roundOffDiscount = ref(1);
 const itineraryToggle = ref(0);
 const soldOutButtonLabel = ref("Sold Out");
 const buttonLabel = ref("Ask a Question");
+const displayWhatsAppInfo = ref(false);
+const whatsAppInfo = ref({
+    name: "",
+    photoId: "",
+    tagline: "Need help? Talk to an expert.",
+    initial_message: "Hello, how can I help you?",
+    number: "+1-2345678901",
+});
+
+const validationErrors = ref({
+    "whatsAppInfo.name": [],
+    "whatsAppInfo.initial_message": [],
+    "whatsAppInfo.number": [],
+    "whatsAppInfo.tagline": [],
+});
+
+const selectedImage = ref(null);
+function selectAgentPhoto(image) {
+    selectedImage.value = image;
+    whatsAppInfo.value.photoId = image.id;
+}
+const removeSelectedImage = () => {
+    selectedImage.value = null;
+    whatsAppInfo.value.photoId = "";
+};
 
 async function getTripHighlight() {
     try {
@@ -53,6 +82,12 @@ async function fetchInquiryForm() {
             roundOffDiscount.value = response.data.data?.roundOffDiscount;
             itineraryToggle.value = response.data.data?.itineraryToggle;
             const inquiryData = response.data.data?.inquiryForm.form;
+            if (response.data.data?.whatsAppInfo){
+                whatsAppInfo.value = response.data.data?.whatsAppInfo;
+                selectedImage.value = response.data.data?.whatsAppInfo.photo;
+                displayWhatsAppInfo.value = whatsAppInfo.value ? true : false;
+            }
+
             if (inquiryData) {
                 inquiryForm.value = {
                     title: inquiryData.title,
@@ -83,7 +118,7 @@ async function fetchInquiryForm() {
 async function submitForm() {
     try {
         submitting.value = true;
-        const response = await saveTourHighlight({
+        const response = await saveMiscellaneous({
             description: description.value,
             inquiryForm: inquiryForm.value,
             button_label: buttonLabel.value,
@@ -91,12 +126,16 @@ async function submitForm() {
             sold_out_button_label: soldOutButtonLabel.value,
             roundOffDiscount: roundOffDiscount.value,
             itineraryToggle: itineraryToggle.value,
+            displayWhatsAppInfo: displayWhatsAppInfo.value,
+            whatsAppInfo: whatsAppInfo.value,
         });
         if (response) {
             toast.success("Saved!");
+            validationErrors.value = {};
         }
     } catch (e) {
         submitting.value = false;
+        validationErrors.value = e.response.data.errors;
         toast.error("Error submitting form");
     } finally {
         submitting.value = false;
@@ -110,6 +149,7 @@ onBeforeMount(async () => {
     await getTripHighlight();
     await fetchInquiryForm();
 });
+
 </script>
 
 <template>
@@ -133,7 +173,7 @@ onBeforeMount(async () => {
                                     Tour Highlights
                                 </label>
                             </div>
-                            <ArticleLoader :editor="true" v-if="loader" />
+                            <ArticleLoader v-if="loader" :editor="true" />
                             <div
                                 v-if="loadEditor"
                                 class="mic-editor rounded-lg border w-full border-base-30 misc-editor"
@@ -157,14 +197,17 @@ onBeforeMount(async () => {
                         </div>
 
                         <div class="border-t border-base-30"></div>
-                        <label
-                            class="text-base font-semibold text-base-100 block"
-                        >
-                            Tour Inquiry Lead Form
-                        </label>
-                        <subdued>
-                            Select the lead form you want to display on tour page. Customer can ask your questions about tours using this form.
-                        </subdued>
+                        <div class="">
+                            <label
+                                class="text-base font-semibold text-base-100 block"
+                            >
+                                Tour Inquiry Lead Form
+                            </label>
+                            <subdued>
+                                Select the lead form you want to display on tour page. Customer can ask your questions about tours using this form.
+                            </subdued>
+
+                        </div>
                         <div
                             class="flex flex-col items-center tablet-md:flex-row gap-4"
                         >
@@ -203,21 +246,26 @@ onBeforeMount(async () => {
                             </div>
                             <div class=" w-full">
                                 <Input
+                                    v-model="buttonLabel"
                                     type="text"
                                     placeholder="Enter Button Label"
-                                    v-model="buttonLabel"
                                 />
                             </div>
                         </div>
+
+                        <!-- sold out form-->
                         <div class="border-t border-base-30"></div>
-                        <label
-                            class="text-base font-semibold text-base-100 block"
-                        >
-                            Sold Out Lead Form
-                        </label>
-                        <subdued>
-                            Select the lead form you want to display instead of "Book Now" button when a tour sold. The lead form will replace "Book Now" button.
-                        </subdued>
+                        <div class="">
+                            <label
+                                class="text-base font-semibold text-base-100 block"
+                            >
+                                Sold Out Lead Form
+                            </label>
+                            <subdued>
+                                Select the lead form you want to display instead of "Book Now" button when a tour sold. The lead form will replace "Book Now" button.
+                            </subdued>
+
+                        </div>
                         <div
                             class="flex flex-col items-center tablet-md:flex-row gap-4"
                         >
@@ -262,6 +310,8 @@ onBeforeMount(async () => {
                                 />
                             </div>
                         </div>
+                        <!--end sold out form-->
+
                         <div class="border-t border-base-30 pb-2"></div>
                         <div class="flex md:items-center flex-col tablet-md:flex-row gap-4">
                             <div
@@ -278,11 +328,11 @@ onBeforeMount(async () => {
                                 <span class="block flex-1">
                                     <input
                                         id="roundoff_discount_true"
+                                        v-model="roundOffDiscount"
                                         name="roundoff_discount"
                                         class="hidden peer"
                                         type="radio"
                                         :value="1"
-                                        v-model="roundOffDiscount"
                                     />
                                     <label
                                         for="roundoff_discount_true"
@@ -294,11 +344,11 @@ onBeforeMount(async () => {
                                     <span class="block flex-1">
                                     <input
                                         id="roundoff_discount_false"
+                                        v-model="roundOffDiscount"
                                         name="roundoff_discount"
                                         class="hidden peer"
                                         type="radio"
                                         :value="0"
-                                        v-model="roundOffDiscount"
                                     />
                                     <label
                                         for="roundoff_discount_false"
@@ -327,11 +377,11 @@ onBeforeMount(async () => {
                                 <span class="block flex-1">
                                     <input
                                         id="itinerary_collapsed"
+                                        v-model="itineraryToggle"
                                         name="itinerary-toggle"
                                         class="hidden peer"
                                         type="radio"
                                         :value="0"
-                                        v-model="itineraryToggle"
                                     />
                                     <label
                                         for="itinerary_collapsed"
@@ -343,11 +393,11 @@ onBeforeMount(async () => {
                                     <span class="block flex-1">
                                     <input
                                         id="itinerary_expanded"
+                                        v-model="itineraryToggle"
                                         name="itinerary-toggle"
                                         class="hidden peer"
                                         type="radio"
                                         :value="1"
-                                        v-model="itineraryToggle"
                                     />
                                     <label
                                         for="itinerary_expanded"
@@ -359,6 +409,181 @@ onBeforeMount(async () => {
                                 </fieldset>
                             </div>
                         </div>
+
+                        <!-- whatsapp-->
+                        <div class="border-t border-base-30"></div>
+                        <div
+                            class="flex flex-col items-center tablet-md:flex-row gap-4"
+                        >
+                            <div class="basis-[248px]">
+                                <label
+                                    class="text-sm font-semibold text-base-100 block"
+                                    for="email_address"
+                                >
+                                    Display WhatsApp Info
+                                </label>
+                            </div>
+                            <div class=" w-full">
+                                <switch-toggle
+                                    v-model="displayWhatsAppInfo"/>
+                            </div>
+                        </div>
+
+                        <template v-if="displayWhatsAppInfo">
+                            <div class="">
+                                <label
+                                    class="text-base font-semibold text-base-100 block"
+                                >
+                                    WhatsApp Quick Help
+                                </label>
+                                <subdued >
+                                    These information display below the pricing section display on the right on the tour page.
+                                </subdued>
+
+                            </div>
+                            <div
+                                class="flex flex-col items-center tablet-md:flex-row gap-4"
+                            >
+                                <div class="basis-[248px]">
+                                    <label
+                                        class="text-sm font-semibold text-base-100 block"
+                                        for="email_address"
+                                    >
+                                         Name
+                                    </label>
+                                </div>
+                                <div class=" w-full">
+                                    <Input
+                                        v-model="whatsAppInfo.name"
+                                        type="text"
+                                        placeholder="Sophia Reynolds"
+                                    />
+                                    <ValidationError :errors="validationErrors['whatsAppInfo.name']" />
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex flex-col items-center tablet-md:flex-row gap-4"
+                            >
+                                <div class="basis-[248px]">
+                                    <label
+                                        class="text-sm font-semibold text-base-100 block"
+                                        for="email_address"
+                                    >
+                                        Tagline
+                                    </label>
+                                </div>
+                                <div class=" w-full">
+                                    <Input
+                                        v-model="whatsAppInfo.tagline"
+                                        type="text"
+                                        placeholder="Need help? Talk to an expert."
+                                    />
+                                    <span
+                                        class="mt-2 inline-block text-xs text-base-70"
+                                    >
+                                    A short and catchy sentence that introduces or highlights the contact person’s role or availability, designed to grab attention.
+                                    </span>
+                                    <ValidationError :errors="validationErrors['whatsAppInfo.tagline']" />
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex flex-col items-center tablet-md:flex-row gap-4"
+                            >
+                                <div class="basis-[248px]">
+                                    <label
+                                        class="text-sm font-semibold text-base-100 block"
+                                        for="email_address"
+                                    >
+                                        Greeting Message
+                                    </label>
+                                </div>
+                                <div class=" w-full">
+                                    <Input
+                                        v-model="whatsAppInfo.initial_message"
+                                        type="text"
+                                        placeholder="Hello, how can I help you?"
+                                    />
+                                    <span
+                                        class="mt-2 inline-block text-xs text-base-70"
+                                    >
+                                    Here you can add the default greetings message for Whatsapp.
+                                    </span>
+                                    <ValidationError :errors="validationErrors['whatsAppInfo.initial_message']" />
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex flex-col items-center tablet-md:flex-row gap-4"
+                            >
+                                <div class="basis-[248px]">
+                                    <label
+                                        class="text-sm font-semibold text-base-100 block"
+                                        for="email_address"
+                                    >
+                                        WhatsApp Number
+                                    </label>
+                                </div>
+                                <div class=" w-full">
+                                    <Input
+                                        v-model="whatsAppInfo.number"
+                                        type="text"
+                                         placeholder="+1-2345678901"
+                                    />
+                                    <span
+                                        class="mt-2 inline-block text-xs text-base-70"
+                                    >
+                                    Please add the phone number with country code like +1-2345679081
+                                    </span>
+                                    <ValidationError :errors="validationErrors['whatsAppInfo.number']" />
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex flex-col items-center tablet-md:flex-row gap-4"
+                            >
+                                <div class="basis-[248px]">
+                                    <label
+                                        class="text-sm font-semibold text-base-100 block"
+                                        for="email_address"
+                                    >
+                                        Photo
+                                    </label>
+                                </div>
+                                <div class=" w-full">
+                                    <select-file ref="agentImage" class="!z-[9999999]" @file-selected="selectAgentPhoto" />
+                                    <div v-if="!selectedImage && displayWhatsAppInfo">
+                                        <div
+                                            class="rounded shadow-1 p-4 cursor-pointer text-center border border-base-30 w-full"
+                                             @click="$refs.agentImage.openDialog()">
+                                                <span class="inline-block text-center text-primary-100">
+                                                    <UploadSvg />
+                                                </span>
+                                            <p class="text-sm">
+                                                <span class="font-semibold text-primary-100">Open Image Gallery</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div v-if="selectedImage && displayWhatsAppInfo" class="flex items-center justify-start gap-3">
+                                        <div class="group">
+                                            <img :src="selectedImage.path" class="rounded-full w-14 h-14 object-cover object-center aspect-square" />
+                                        </div>
+                                        <div class="flex items-center justify-center gap-4">
+                                            <Button @click="$refs.agentImage.openDialog()">
+                                                Replace
+                                            </Button>
+
+                                            <Button :danger="true" @click="removeSelectedImage">
+                                                Delete
+                                            </Button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        <!--end whats app-->
+
                         <Button type="submit" classes="py-[11px] px-6 ">
                             <spinner-svg1
                                 v-if="submitting"

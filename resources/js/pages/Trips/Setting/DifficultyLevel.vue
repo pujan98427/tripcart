@@ -302,7 +302,7 @@ const cancelDelete = (): void => {
                                                 v-model="
                                                     difficultyLevel.description
                                                 "
-                                                class="w-full border py-2.5 px-4 [field-sizing:content] rounded"
+                                                class="w-full border border-base-30 py-2.5 px-4 [field-sizing:content] rounded"
                                             ></textarea>
                                             <ValidationError
                                                 :errors="

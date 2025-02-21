@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
 import Input from "@/components/Input.vue";
-import Button from "@/components/Button.vue";
 import SelectField from "@/components/SelectField.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -16,12 +15,13 @@ import { weeks, months } from "@/helpers/dateProvider.ts";
 import { useTripStore } from "@/store/useTripStore";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
-import duration from "@/config/sellingTypes";
 import monthToReadableLabel from "@/helpers/monthProvider";
 import { DateInterface } from "@/helpers/tripDateTypes.ts";
 import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
+import {usePackageStore} from "@/store/usePackageStore";
+
 import {
     checkTripExists,
     getCurrency,
@@ -38,11 +38,11 @@ import DeleteModal from "@/components/DeleteModal.vue";
 import ArticleLoader from "@/components/ArticleLoader.vue";
 import AddInsideCircleSvg from "@/svgs/AddInsideCircleSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
-import MoonSvg from "@/svgs/MoonSvg.vue";
-import AddSvg from "@/svgs/AddSvg.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
+import TripDatePackage from "./TripDatePackage.vue";
+import AlertBox from "@/components/AlertBox.vue";
 
 const useAuth = useAuthStore();
+const packageStore = usePackageStore();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const currency = ref([]);
@@ -145,10 +145,11 @@ const checkIfTripExists = async (slug = "") => {
         console.log(error);
     }
 };
-function datePricingGenerator(): Array<T> {
+function datePricingGenerator(): Array<any> {
     const filteredPricingDate = useTrip.pricing.filter(
         (price) => price.sellingPrice,
     );
+    console.log(filteredPricingDate);
     if (!filteredPricingDate.length) {
         return useTrip.priceCategories.map(function (category) {
             return {
@@ -167,6 +168,7 @@ function datePricingGenerator(): Array<T> {
     return filteredPricingDate.map(function (price) {
         return {
             for: price?.for,
+            tripPackageId: price?.tripPackageId,
             sellingPrice: price?.sellingPrice ?? null,
             sellingType: price?.sellingType ?? "per_person",
             crossedPrice: price?.crossedPrice ?? null,
@@ -179,6 +181,18 @@ function datePricingGenerator(): Array<T> {
     });
 }
 
+// Add dateNavigations ref to track navigation state for each date
+const dateNavigations = ref({});
+
+// Keep the navigation options
+const navigation = ref([
+    { label: "General", key: "general" },
+    { label: "Packages", key: "packages" },
+]);
+
+/**
+ * Create date from date picker
+ */
 function createDate(date: string): void {
     if (useTrip.pricing.length == 0) {
         toast.warning("You need to add price before adding dates.");
@@ -194,6 +208,12 @@ function createDate(date: string): void {
         toast.warning("The departure date is already selected");
         return;
     }
+
+    const newDateIndex = dates.value.length;
+    dateNavigations.value[newDateIndex] = {
+        label: "General",
+        key: "general"
+    };
 
     dates.value.push({
         startingDate: selectedDate,
@@ -355,7 +375,7 @@ async function saveDate(payload: any): void {
         datesError.value = {};
         if (!is_updated) {
             checkIfTripExists(generalTrip.value.slug);
-        }        
+        }
     } catch (error) {
         isCatchError = true;
         if (error.response.status === 422) {
@@ -371,23 +391,31 @@ async function saveDate(payload: any): void {
 }
 
 const reformTripDates = (dates = "") => {
-    return (
-        dates?.map((date) => {
-            const FinalResponseTimeSlot = date?.timeSlots.map((timeSlot) => {
-                return convertTo12HourFormat(timeSlot);
-            }) ?? [""];
-            return {
-                ...date,
-                timeSlots: FinalResponseTimeSlot,
-            };
-        }) ?? [
-            {
-                hour: "",
-                minute: "",
-                presenter: "AM",
-            },
-        ]
-    );
+    const reformedDates = dates?.map((date) => {
+        const FinalResponseTimeSlot = date?.timeSlots.map((timeSlot) => {
+            return convertTo12HourFormat(timeSlot);
+        }) ?? [""];
+        return {
+            ...date,
+            timeSlots: FinalResponseTimeSlot,
+        };
+    }) ?? [
+        {
+            hour: "",
+            minute: "",
+            presenter: "AM",
+        },
+    ];
+
+    // Initialize navigation state for all reformed dates to "General"
+    reformedDates.forEach((_, index) => {
+        dateNavigations.value[index] = {
+            label: "General",
+            key: "general"
+        };
+    });
+
+    return reformedDates;
 };
 
 function formatSelectedDate(
@@ -482,6 +510,14 @@ async function fetchDates() {
     try {
         const response = await getTripDate(useTrip.getOldSlug);
         dates.value = reformTripDates(response.data?.data);
+
+        // Initialize navigation state for all dates to "General"
+        dates.value.forEach((_, index) => {
+            dateNavigations.value[index] = {
+                label: "General",
+                key: "general"
+            };
+        });
     } catch (error) {
         toast.error("Unable to fetch the trip dates");
     }
@@ -496,10 +532,17 @@ onMounted(async () => {
     );
 
     await getCurrencies();
+    await packageStore.initializePackageType(generalTrip.value.slug);
+
     if (location.name === "trips-edit") {
         await fetchDates();
         await fetchPriceCategory();
         await fetchBlockDates();
+        await packageStore.getPackages(generalTrip.value.slug);
+        if (packageStore.packageType == "multiple") {
+            const response = await getTripPriceCategory(useTrip.getOldSlug);
+            useTrip.pricing = response.data.data;
+        }
     }
 
     onEvent("tripChangeEventHandler", (data) => {
@@ -543,7 +586,19 @@ async function removeDateFromList(index: string | number) {
         }
     }
 
+    delete dateNavigations.value[index];
     dates.value = dates.value.filter((date, __index) => index !== __index);
+
+    // Reindex the navigation states after removal
+    const newNavigations = {};
+    Object.keys(dateNavigations.value).forEach((oldIndex) => {
+        if (oldIndex > index) {
+            newNavigations[oldIndex - 1] = dateNavigations.value[oldIndex];
+        } else if (oldIndex < index) {
+            newNavigations[oldIndex] = dateNavigations.value[oldIndex];
+        }
+    });
+    dateNavigations.value = newNavigations;
 }
 
 /**
@@ -841,11 +896,11 @@ const dayNight = ref([
         <div class="">
             <div class="space-y-6">
                 <!-- field -->
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                <div class="flex flex-col tablet-md:flex-row gap:4 md:gap-8">
+                    <div class="basis-[280px] inline-flex items-center gap-1.5">
                         <label
                             for="email_address"
-                            class="text-sm font-semibold text-base-100"
+                            class="text-sm font-medium text-base-100"
                         >
                             Cut Off Time
                             <span
@@ -880,25 +935,29 @@ const dayNight = ref([
                             disabled="true"
                             v-model="generalTrip.bufferTime.duration"
                         /> -->
-                        <div class="bg-base-20 rounded">
+                        <div
+                            class="flex items-center gap-1.5 max-w-[152px] pr-1 rounded border border-base-30"
+                        >
                             <Input
                                 v-model="generalTrip.bufferTime.time"
                                 v-numericOnly
-                                class="max-w-[163px] !rounded !rounded-r-[0]"
+                                class="max-w-[163px] border-transparent remove-spin-button"
                                 type="number"
                             />
-                            <label class="text-sm py-2.5 px-4" for=""
+                            <label
+                                class="text-sm h-9 rounded-sm bg-base-20 align-middle flex items-center justify-center px-4"
+                                for=""
                                 >Day(s)</label
                             >
                         </div>
                     </div>
                 </div>
                 <!-- field -->
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                <div class="flex flex-col tablet-md:flex-row gap:4 md:gap-8">
+                    <div class="basis-[280px] inline-flex items-center gap-1.5">
                         <label
                             for="email_address"
-                            class="text-sm font-semibold text-base-100"
+                            class="text-sm font-medium text-base-100"
                         >
                             Starting Dates</label
                         >
@@ -923,12 +982,14 @@ const dayNight = ref([
                         :key="index"
                     >
                         <div
-                            class="border border-base-30 flex-1 shadow-1 rounded p-5"
+                            class="border border-base-20 rounded-2xl p-1 flex-1"
                         >
-                            <Accordion>
+                            <Accordion
+                                :class="'py-4 rounded-xl bg-base-20 px-6'"
+                            >
                                 <template #AccodionTitle>
                                     <p
-                                        class="text-base-100 ml-3 font-medium cursor-pointer"
+                                        class="text-base-100 font-medium cursor-pointer"
                                     >
                                         {{
                                             monthToReadableLabel(
@@ -937,19 +998,44 @@ const dayNight = ref([
                                         }}
                                     </p>
                                 </template>
-                                <div class="mt-6">
-                                    <div class="space-y-6">
+
+                                <div class="mt-4 px-6 pb-5" >
+                                    <div v-if="packageStore.packageType == 'multiple'" class="border-b border-base-20">
+                                        <nav
+                                            aria-label="Tabs"
+                                            class="-mb-px flex space-x-5"
+                                        >
+                                            <button
+                                                v-for="(item, navIndex) in navigation"
+                                                :key="`tab-${index}-${navIndex}`"
+                                                @click.prevent="dateNavigations[index] = item"
+                                                :class="[
+                                                    dateNavigations[index]?.key == item.key
+                                                        ? 'border-primary-100 text-primary-100'
+                                                        : 'border-transparent hover:border-primary-100 hover:text-primary-100 text-base-80',
+                                                    'inline-flex items-center border-b px-1 pb-3 text-sm font-semibold',
+                                                ]"
+                                            >
+                                                {{ item.label }}
+                                            </button>
+                                        </nav>
+
+                                    </div>
+                                    <!--help text for package-->
+                                    <p v-if="dateNavigations[index]?.key == 'packages'" class="mt-4 text-sm text-base-70"> You can set a different price for this date here for all your packages.</p>
+
+                                    <div class="space-y-6 mt-5" v-if="dateNavigations[index]?.key === 'general' || packageStore.packageType == 'single'">
                                         <!-- field -->
                                         <div>
                                             <div
-                                                class="flex flex-col tablet-md:flex-row gap-4"
+                                                class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
                                             >
                                                 <div
-                                                    class="basis-[248px] inline-flex items-center gap-1.5"
+                                                    class="basis-[280px] inline-flex items-center gap-1.5"
                                                 >
                                                     <label
                                                         for="email_address"
-                                                        class="text-sm font-semibold text-base-100"
+                                                        class="text-sm font-medium text-base-100"
                                                         >Starting Dates</label
                                                     >
                                                 </div>
@@ -991,14 +1077,14 @@ const dayNight = ref([
                                         <!-- field -->
                                         <div>
                                             <div
-                                                class="flex flex-col tablet-md:flex-row gap-4"
+                                                class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
                                             >
                                                 <div
-                                                    class="basis-[248px] inline-flex items-center gap-1.5"
+                                                    class="basis-[280px] inline-flex items-center gap-1.5"
                                                 >
                                                     <label
                                                         for="email_address"
-                                                        class="text-sm font-semibold text-base-100"
+                                                        class="text-sm font-medium text-base-100"
                                                     >
                                                         No. of Pax</label
                                                     >
@@ -1030,6 +1116,7 @@ const dayNight = ref([
                                         </div>
 
                                         <template
+                                            v-if="packageStore.packageType == 'single'"
                                             v-for="(
                                                 price, __index
                                             ) in date.pricing"
@@ -1040,39 +1127,41 @@ const dayNight = ref([
                                             ></div>
                                             <div>
                                                 <div
-                                                    class="flex flex-col tablet-md:flex-row gap-4 mt-4"
+                                                    class="flex flex-col tablet-md:flex-row gap:4 md:gap-8 mt-4"
                                                 >
                                                     <div
-                                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                                        class="basis-[280px] inline-flex items-center gap-1.5"
                                                     >
                                                         <label
                                                             for="email_address"
-                                                            class="text-sm font-semibold text-base-100"
+                                                            class="text-sm font-medium text-base-100"
                                                         >
                                                             Selling Price ({{
                                                                 categoryToObject[
                                                                     price.for
                                                                 ]
                                                             }})
-                                                            <span
+                                                        </label>
+                                                    </div>
+                                                    <div class="flex-1 max-w-[320px]">
+                                                        <div
+                                                            class="flex items-center gap-1.5  pl-1 rounded border border-base-30"
+                                                        >
+                                                            <label
                                                                 v-if="
                                                                     currency.length >
                                                                     0
                                                                 "
+                                                                class="text-sm h-9 rounded-sm bg-base-20 align-middle flex items-center justify-center px-4"
+                                                                for=""
                                                                 >({{
                                                                     currency
-                                                                }})</span
+                                                                }})</label
                                                             >
-                                                        </label>
-                                                    </div>
-                                                    <div class="flex-1">
-                                                        <div
-                                                            class="flex items-center gap-1.5"
-                                                        >
                                                             <Input
+                                                                class="border-transparent flex-1"
                                                                 type="text"
                                                                 placeholder="250"
-                                                                class="w-full"
                                                                 v-model.number="
                                                                     price.sellingPrice
                                                                 "
@@ -1084,23 +1173,6 @@ const dayNight = ref([
                                                                 "
                                                                 v-optimistic
                                                                 v-numericOnly
-                                                            />
-                                                            <SelectField
-                                                                :lists="
-                                                                    duration
-                                                                "
-                                                                valueKey="slug"
-                                                                nameKey="title"
-                                                                class="max-w-[144px] w-full"
-                                                                v-model="
-                                                                    price.sellingType
-                                                                "
-                                                                @update:model-value="
-                                                                    priceChange(
-                                                                        index,
-                                                                        __index,
-                                                                    )
-                                                                "
                                                             />
                                                         </div>
 
@@ -1133,14 +1205,14 @@ const dayNight = ref([
                                             >
                                                 <div>
                                                     <div
-                                                        class="flex flex-col tablet-md:flex-row gap-4 mt-4"
+                                                        class="flex flex-col tablet-md:flex-row gap:4 md:gap-8 mt-4"
                                                     >
                                                         <div
-                                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                                            class="basis-[280px] inline-flex items-center gap-1.5"
                                                         >
                                                             <label
                                                                 for="email_address"
-                                                                class="text-sm font-semibold text-base-100"
+                                                                class="text-sm font-medium text-base-100"
                                                             >
                                                                 Crossed Price
                                                                 ({{
@@ -1149,31 +1221,48 @@ const dayNight = ref([
                                                                             .for
                                                                     ]
                                                                 }})
-                                                                <span
-                                                                    v-if="
-                                                                        currency.length >
-                                                                        0
-                                                                    "
-                                                                    >({{
-                                                                        currency
-                                                                    }})</span
-                                                                >
+
                                                             </label>
                                                         </div>
+
+                                                        <div class="flex-1 max-w-[320px]">
                                                         <div
-                                                            class="flex items-center gap-1.5 flex-1"
+                                                            class="flex items-center gap-1.5  pl-1 rounded border border-base-30"
                                                         >
+                                                            <label
+                                                                v-if="
+                                                                    currency.length >
+                                                                    0
+                                                                "
+                                                                class="text-sm h-9 rounded-sm bg-base-20 align-middle flex items-center justify-center px-4"
+                                                                for=""
+                                                                >({{
+                                                                    currency
+                                                                }})</label
+                                                            >
                                                             <Input
+                                                                class="border-transparent flex-1"
                                                                 type="text"
                                                                 placeholder="250"
-                                                                class="w-full"
                                                                 v-model="
                                                                     price.crossedPrice
                                                                 "
                                                                 v-optimistic
                                                                 v-numericOnly
                                                             />
+
                                                         </div>
+
+                                                        <ValidationError
+                                                            :errors="
+                                                                errorPriceMessage(
+                                                                    index,
+                                                                    __index,
+                                                                    'sellingPrice',
+                                                                )
+                                                            "
+                                                        />
+                                                    </div>
                                                     </div>
                                                     <ValidationError
                                                         :errors="
@@ -1205,7 +1294,7 @@ const dayNight = ref([
                                                     >
                                                 </p>
                                             </div>
-                                            <!--                                            show error message if there is any error message for groupSizeDiscounts-->
+                                            <!--show error message if there is any error message for groupSizeDiscounts-->
                                             <ValidationError
                                                 v-if="
                                                     Object.keys(
@@ -1243,17 +1332,17 @@ const dayNight = ref([
                                             "
                                         ></div>
                                         <div
-                                            class="flex flex-col tablet-md:flex-row gap-4"
+                                            class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
                                             v-if="
                                                 generalTrip.type == 'single day'
                                             "
                                         >
                                             <div
-                                                class="basis-[248px] inline-flex items-center gap-1.5"
+                                                class="basis-[280px] inline-flex items-center gap-1.5"
                                             >
                                                 <label
                                                     for="email_address"
-                                                    class="text-sm font-semibold text-base-100"
+                                                    class="text-sm font-medium text-base-100"
                                                 >
                                                     Time</label
                                                 >
@@ -1358,16 +1447,16 @@ const dayNight = ref([
                                             class="border-b border-base-20 my-4"
                                         ></div>
                                         <div
-                                            class="flex flex-col tablet-md:flex-row gap-4"
+                                            class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
                                         >
                                             <div
-                                                class="basis-[248px] inline-flex items-center gap-1.5"
+                                                class="basis-[280px] inline-flex items-center gap-1.5"
                                             >
                                                 <label
                                                     for="email_address"
-                                                    class="text-sm font-semibold text-base-100"
+                                                    class="text-sm font-medium text-base-100"
                                                 >
-                                                    Repeat</label
+                                                    Repeat Date</label
                                                 >
                                             </div>
                                             <div
@@ -1390,7 +1479,12 @@ const dayNight = ref([
                                             <!-- field -->
                                             <label
                                                 :for="`dateDaily-${index}`"
-                                                class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
+                                                class="block border border-primary-20 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
+                                                :class="{
+                                                    'border-primary-60':
+                                                        date.repeatIn ===
+                                                        'daily',
+                                                }"
                                             >
                                                 <span
                                                     class="inline-flex items-center gap-3"
@@ -1415,7 +1509,12 @@ const dayNight = ref([
                                                 @click="
                                                     date.repeatIn = 'weekly'
                                                 "
-                                                class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
+                                                class="block border border-primary-20 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
+                                                :class="{
+                                                    'border-primary-60':
+                                                        date.repeatIn ===
+                                                        'weekly',
+                                                }"
                                             >
                                                 <span
                                                     class="inline-flex items-center gap-3"
@@ -1497,7 +1596,12 @@ const dayNight = ref([
                                                 @click="
                                                     date.repeatIn = 'monthly'
                                                 "
-                                                class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
+                                                class="block border border-primary-20 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
+                                                :class="{
+                                                    'border-primary-60':
+                                                        date.repeatIn ===
+                                                        'monthly',
+                                                }"
                                             >
                                                 <span
                                                     class="inline-flex items-center gap-3"
@@ -1577,7 +1681,12 @@ const dayNight = ref([
                                             <!-- field -->
                                             <label
                                                 :for="`dateYearly-${index}`"
-                                                class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
+                                                class="block border border-primary-20 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
+                                                :class="{
+                                                    'border-primary-60':
+                                                        date.repeatIn ===
+                                                        'yearly',
+                                                }"
                                             >
                                                 <span
                                                     class="inline-flex items-center gap-3"
@@ -1617,14 +1726,14 @@ const dayNight = ref([
                                             <!-- field -->
                                             <div>
                                                 <div
-                                                    class="flex flex-col tablet-md:flex-row gap-4"
+                                                    class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
                                                 >
                                                     <div
-                                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                                        class="basis-[280px] inline-flex items-center gap-1.5"
                                                     >
                                                         <label
                                                             for="email_address"
-                                                            class="text-sm font-semibold text-base-100"
+                                                            class="text-sm font-medium text-base-100"
                                                             >Repeat Until</label
                                                         >
                                                     </div>
@@ -1682,11 +1791,16 @@ const dayNight = ref([
                                             />
                                         </template>
                                     </div>
+                                    <template v-if="dateNavigations[index]?.key === 'packages'">
+                                        <div class="space-y-6 mt-5">
+                                            <TripDatePackage :currency="currency" :datePricing="date.pricing"/>
+                                        </div>
+                                    </template>
                                 </div>
                             </Accordion>
                         </div>
                         <button
-                            class="text-alert-red hover:text-alert-red/90 mt-6"
+                            class="text-base-50 hover:text-alert-red/90 mt-6"
                             @click="removeDateFromList(index)"
                         >
                             <DeleteSvg />
@@ -1697,17 +1811,17 @@ const dayNight = ref([
 
             <div class="border-t border-base-30 mt-6"></div>
             <!-- Block Dates -->
-            <div class="space-y-6 mt-6">
-                <h2>Block Dates</h2>
+            <div class="space-y-4 mt-6 border border-base-20 rounded-2xl p-1">
+                <h2 class="py-4 text-xl rounded-2xl bg-base-20 px-6">Block Dates</h2>
 
-                <form @submit.prevent="saveBlockDates">
-                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                <form @submit.prevent="saveBlockDates" class="px-6 pb-5">
+                    <div class="flex flex-col tablet-md:flex-row gap:4 md:gap-8">
                         <div
-                            class="basis-[248px] inline-flex items-center gap-1.5"
+                            class="basis-[280px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"
-                                class="text-sm font-semibold text-base-100"
+                                class="text-sm font-medium text-base-100"
                             >
                                 Choose Dates
                                 <span
@@ -1739,12 +1853,12 @@ const dayNight = ref([
                         </div>
                     </div>
                     <template v-if="isDataLoading">
-                        <div class="mt-8">
+                        <div class="mt-5">
                             <ArticleLoader :editor="true" />
                         </div>
                     </template>
                     <template v-else>
-                        <div class="space-y-6 mt-8">
+                        <div class="space-y-6 mt-5">
                             <div
                                 class="flex items-start gap-4"
                                 v-for="(date, blockIndex) in blockDates"
@@ -1821,7 +1935,7 @@ const dayNight = ref([
                                         </p>
                                         <div class="flex items-center gap-3">
                                             <p
-                                                class="text-base-100 text-sm inline cursor-pointer"
+                                                class="text-base-70 text-sm inline cursor-pointer"
                                             >
                                                 Repeat every year:
                                             </p>
@@ -1831,7 +1945,7 @@ const dayNight = ref([
                                         </div>
                                     </div>
                                     <button
-                                        class="text-alert-red hover:text-alert-red/90 mt-6"
+                                        class="text-base-50 hover:text-alert-red mt-6"
                                         @click.prevent="
                                             removeBlockDateFromList(blockIndex)
                                         "
@@ -1844,12 +1958,6 @@ const dayNight = ref([
                     </template>
                 </form>
             </div>
-            <!-- <Button
-                @button-clicked="saveDate"
-                classes=" mt-8"
-            >
-                Save & Continue
-            </Button> -->
         </div>
         <the-discount-modal
             :price-category-title="discountModalTitle"
@@ -1868,7 +1976,7 @@ const dayNight = ref([
                         <div class="inline-flex items-center gap-1.5 mb-1.5">
                             <label
                                 for="email_address"
-                                class="text-sm font-semibold text-base-100"
+                                class="text-sm font-medium text-base-100"
                                 >Number of {{ discountModalTitle }}</label
                             >
                         </div>
@@ -1907,7 +2015,7 @@ const dayNight = ref([
                         <div class="inline-flex items-center gap-1.5 mb-1.5">
                             <label
                                 for="email_address"
-                                class="text-sm font-semibold text-base-100"
+                                class="text-sm font-medium text-base-100"
                                 >Price/Person</label
                             >
                         </div>
@@ -1963,7 +2071,10 @@ const dayNight = ref([
                         </thead>
                         <tbody>
                             <tr
-                                v-for="(discount, discountIndex) in dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts"
+                                v-for="(discount, discountIndex) in dates[
+                                    selectedDateIndex
+                                ].pricing[selectedPriceIndex]
+                                    .groupSizeDiscounts"
                                 :key="discountIndex"
                                 class="rounded-2xl border-b border-base-20 last:border-b-0"
                             >

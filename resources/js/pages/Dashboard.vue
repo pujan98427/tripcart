@@ -46,7 +46,7 @@ const chart = [
     { label: "Revenue Chart", current: "revenue" },
 ];
 const chartInterval = [
-    { label: "Upcoming Departures", current: "upcoming" },
+    { label: "Upcoming Tours", current: "upcoming" },
     { label: "Recent Bookings", current: "recent" },
 ];
 const dateFilters = [
@@ -785,7 +785,7 @@ function closeModal(){
                                         class="text-center p-5 border-t border-base-30"
                                     >
                                         <router-link
-                                            :to="{ name: 'booking-report' }"
+                                            :to="{ name: 'upcoming-tours' }"
                                             class="text-primary-100 text-sm font-medium"
                                         >
                                             View All

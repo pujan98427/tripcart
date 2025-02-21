@@ -52,6 +52,7 @@ const logOut = async () => {
         isFlushLoading.value = true;
         await logoutSession();
         localStorage.clear();
+        authStore.$reset();
         await router.push({name: "login"});
     } catch (error) {
         toast.error("Error while flushing authenticated user data.");

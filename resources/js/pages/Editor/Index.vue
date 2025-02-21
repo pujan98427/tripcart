@@ -446,7 +446,7 @@ const styles = reactive<Styles>({
                         type: "",
                         text: "",
                         unit: "px",
-                        value: 56,
+                        value: 48,
                     },
                 },
                 h2: {
@@ -459,7 +459,7 @@ const styles = reactive<Styles>({
                         type: "",
                         text: "",
                         unit: "px",
-                        value: 48,
+                        value: 40,
                     },
                 },
                 h3: {
@@ -472,7 +472,7 @@ const styles = reactive<Styles>({
                         type: "",
                         text: "",
                         unit: "px",
-                        value: 42,
+                        value: 32,
                     },
                 },
                 h4: {
@@ -485,7 +485,7 @@ const styles = reactive<Styles>({
                         type: "",
                         text: "",
                         unit: "px",
-                        value: 36,
+                        value: 24,
                     },
                 },
                 h5: {
@@ -498,7 +498,7 @@ const styles = reactive<Styles>({
                         type: "",
                         text: "",
                         unit: "px",
-                        value: 28,
+                        value: 20,
                     },
                 },
                 h6: {
@@ -511,7 +511,7 @@ const styles = reactive<Styles>({
                         type: "",
                         text: "",
                         unit: "px",
-                        value: 24,
+                        value: 18,
                     },
                 },
             },
@@ -649,22 +649,22 @@ watch(globalSettings, (newData) => {
             "px";
         styles.typographySetting.heading_font.heading_type.h1.font_size.value =
             globalSettings?.typography_setting?.heading_font?.heading_type?.h1
-                ?.font_size?.value ?? 56;
+                ?.font_size?.value ?? 48;
         styles.typographySetting.heading_font.heading_type.h2.font_size.value =
             globalSettings?.typography_setting?.heading_font?.heading_type?.h2
-                ?.font_size?.value ?? 48;
+                ?.font_size?.value ?? 40;
         styles.typographySetting.heading_font.heading_type.h3.font_size.value =
             globalSettings?.typography_setting?.heading_font?.heading_type?.h3
-                ?.font_size?.value ?? 42;
+                ?.font_size?.value ?? 32;
         styles.typographySetting.heading_font.heading_type.h4.font_size.value =
             globalSettings?.typography_setting?.heading_font?.heading_type?.h4
-                ?.font_size?.value ?? 36;
+                ?.font_size?.value ?? 24;
         styles.typographySetting.heading_font.heading_type.h5.font_size.value =
             globalSettings?.typography_setting?.heading_font?.heading_type?.h5
-                ?.font_size?.value ?? 28;
+                ?.font_size?.value ?? 20;
         styles.typographySetting.heading_font.heading_type.h6.font_size.value =
             globalSettings?.typography_setting?.heading_font?.heading_type?.h6
-                ?.font_size?.value ?? 24;
+                ?.font_size?.value ?? 18;
     }
     // Remove existing font links
     const iframe = document.querySelector(".tripcart-iframe__body");

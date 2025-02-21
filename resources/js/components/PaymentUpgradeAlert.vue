@@ -46,7 +46,7 @@ const props = defineProps({
                             />
                         </svg>
                     </span>
-                    <span class="pl-9"> <slot /> </span>
+                    <span class="pl-9 inline-block"> <slot /> </span>
                 </div>
                 <router-link
                     :to="{ name: 'plans' }"

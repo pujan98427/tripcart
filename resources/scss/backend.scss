@@ -217,6 +217,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     box-shadow:
         0px 0px 0px 4px #dceafc,
         0px 1px 2px 0px rgba(42, 133, 255, 0.05) !important;
+    @apply transition-all
 }
 
 .vs__dropdown-toggle {
@@ -248,6 +249,8 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     outline: none !important;
     box-shadow: none !important;
     font-size: inherit !important;
+    border: transparent;
+
 }
 .dp__input {
     --dp-font-size: 14px;
@@ -307,7 +310,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     border: 1px solid var(--vs-border-color);
     top: calc(100% + 3px) !important;
     border-radius: var(--vs-border-radius) !important;
-    z-index: 9999 !important;
+    z-index: 999 !important;
     padding: 0 !important;
     @apply overflow-x-hidden shadow-8;
 
