@@ -12,6 +12,7 @@ import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import { ColorPicker } from "vue-color-kit";
+import "vue-color-kit/dist/vue-color-kit.css";
 
 const toast = createToaster();
 const loading = ref(false);
@@ -29,7 +30,7 @@ const noticeBar = ref({
     button_label: "",
     button_link: "",
     open_in_new_tab: false,
-    background_color: "#000000",
+    background_color: "#005DA5",
 });
 const defaultColors = [
     "#96c7fd",
@@ -65,7 +66,7 @@ const changeColor = (colorVal) => {
 onMounted(async () => {
     try {
         const response = await getNoticeBar();
-        if (response.data) {
+        if (response.data && typeof response.data === 'object') {
             noticeBar.value = response.data;
         }
     } catch (error) {
@@ -123,7 +124,7 @@ const submitForm = async () => {
                 <div class="max-w-[1139px] mx-auto px-8">
                     <form class="space-y-6" @submit.prevent="submitForm">
                         <!-- Title -->
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="flex flex-col tablet-md:items-center tablet-md:flex-row gap-4">
                             <div class="tablet-md:basis-[248px]">
                                 <label class="text-sm font-semibold text-base-100 block">
                                     Title
@@ -142,7 +143,7 @@ const submitForm = async () => {
                             </div>
                         </div>
                         <!-- Button Label -->
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="flex flex-col  tablet-md:items-center tablet-md:flex-row gap-4">
                             <div class="tablet-md:basis-[248px]">
                                 <label class="text-sm font-semibold text-base-100 block">
                                     Button Label
@@ -162,7 +163,7 @@ const submitForm = async () => {
                         </div>
 
                         <!-- Button Link -->
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="flex flex-col  tablet-md:items-center tablet-md:flex-row gap-4">
                             <div class="tablet-md:basis-[248px]">
                                 <label class="text-sm font-semibold text-base-100 block">
                                     Button Link
@@ -183,7 +184,11 @@ const submitForm = async () => {
 
                         <!-- Open in New Tab -->
                         <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div class="tablet-md:basis-[248px]"></div>
+                            <div class="tablet-md:basis-[248px]">
+                                <label class="text-sm font-semibold text-base-100 block">
+                                    Open in New Tab
+                                </label>
+                            </div>
                             <div class="flex-1">
                                 <SwitchToggle
                                     v-model="noticeBar.open_in_new_tab"
@@ -199,38 +204,34 @@ const submitForm = async () => {
                                     Background Color
                                 </label>
                             </div>
-                            <div class="relative flex-1">
-                                <ColorPicker
-                                    v-model="noticeBar.background_color"
-                                    label="Background Color"
-                                />
+                            <div class="relative ">
                                 <span
                                     :style="`background-color: ${noticeBar.background_color}`"
                                     class="w-[26px] h-[26px] rounded-full inline-flex selected-color cursor-pointer border border-base-30"
-                                    @click="!showColorPicker"
+                                    @click="showColorPicker =!showColorPicker"
                     >
                                 </span>
                                 <div
                                     v-if="showColorPicker"
-                                    class="color-picker--wrapper right-0 top-[calc(100%_+_10px)]"
+                                    class="color-picker--wrapper right-auto left-auto top-[calc(100%_+_10px)]"
                                 >
                                     <ColorPicker
                                         :color="noticeBar.background_color"
                                         :colors-default="defaultColors"
                                         :sucker-area="[]"
                                         :sucker-canvas="null"
-                                        :sucker-hide="!showColorPicker"
+                                        :sucker-hide="showColorPicker==true"
                                         theme="light"
                                         @open-sucker="openSucker"
                                         @change-color="changeColor"
                                     />
-                                    <button @click=" showColorPicker =!showColorPicker">Close</button>
+                                    <button @click="showColorPicker =!showColorPicker">Close</button>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Submit Button -->
-                        <div class="flex justify-end">
+                        <div >
                             <Button type="submit" :disabled="loading">
                                 {{ loading ? "Saving..." : "Save" }}
                             </Button>

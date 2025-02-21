@@ -1,27 +1,28 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
+namespace Database\Seeders;
 
-return new class extends Migration
+use App\Models\Agency;
+use App\Models\NoticeBar;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class NoticeBarSeeder extends Seeder
 {
-    public function up(): void
+    public function run(): void
     {
-        Schema::create('notice_bars', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('agency_id')->constrained()->cascadeOnDelete();
-            $table->string('title');
-            $table->string('button_label')->nullable();
-            $table->string('button_link')->nullable();
-            $table->boolean('open_in_new_tab')->default(false);
-            $table->string('background_color')->default('#000000');
-            $table->timestamps();
-        });
-    }
-
-    public function down(): void
-    {
-        Schema::dropIfExists('notice_bars');
+        $agencies = Agency::all();
+        foreach ($agencies as $agency) {
+            if (!$agency->noticeBar) {
+                NoticeBar::create([
+                    'agency_id' => $agency->id,
+                    'title' => '',
+                    'button_label' => '',
+                    'button_link' => '',
+                    'open_in_new_tab' => true,
+                    'background_color' => '#005DA5',
+                ]);
+            }
+        }
     }
 };

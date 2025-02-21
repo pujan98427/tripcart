@@ -19,7 +19,7 @@ class NoticeBarController extends Controller
                 'button_label' => '',
                 'button_link' => '',
                 'open_in_new_tab' => false,
-                'background_color' => '#000000',
+                'background_color' => '#005DA5',
             ]);
         }
 
@@ -36,7 +36,6 @@ class NoticeBarController extends Controller
                 ['agency_id' => $agencyId],
                 $validated
             );
-
             return response()->json($noticeBar, 201);
         } catch (\Exception $e) {
             \Log::error('Notice Bar Error: ' . $e->getMessage());
