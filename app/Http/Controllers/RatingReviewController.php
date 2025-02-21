@@ -139,7 +139,9 @@ class RatingReviewController extends Controller
         $trip->ratingReviews()->detach();
         $this->redisService->flushAll("$trip->slug-review");
         foreach ($selected_reviews as $review) {
-            $trip->ratingReviews()->syncWithoutDetaching($review);
+            if ($review != '') {
+                $trip->ratingReviews()->syncWithoutDetaching($review);
+            }
         }
         return response()->json([
             'message' => 'Reviews stored successfully'
