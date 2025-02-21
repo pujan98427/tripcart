@@ -13,7 +13,6 @@ use App\Models\TripGroupDiscount;
 use App\Models\TripPriceCategory;
 use App\Models\TripTimeSlot;
 use App\Response\ApiResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -24,7 +23,16 @@ class DateController extends Controller
      */
     public function index(string $slug)
     {
-        $trip = Trip::with(['dates.prices.groupDiscounts', 'dates.timeSlot'])->where('slug', $slug)->where('agency_id', userAgency('id'))->where('initial_factory', 0)->first('id');
+        $trip = Trip::with([
+            'dates.prices.groupDiscounts', 
+            'dates.timeSlot',
+            'dates.prices.priceCategory'
+        ])
+            ->where('slug', $slug)
+            ->where('agency_id', userAgency('id'))
+            ->where('initial_factory', 0)
+            ->first('id');
+        
         if (!$trip) {
             return ApiResponse::error(message: 'Tour not found');
         }

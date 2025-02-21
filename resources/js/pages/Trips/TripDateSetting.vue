@@ -152,6 +152,7 @@ function datePricingGenerator(): Array<any> {
         return useTrip.priceCategories.map(function (category) {
             return {
                 for: category.slug,
+                name: category.name,
                 sellingPrice: null,
                 sellingType: "per_person",
                 crossedPrice: null,
@@ -166,6 +167,7 @@ function datePricingGenerator(): Array<any> {
     return filteredPricingDate.map(function (price) {
         return {
             for: price?.for,
+            name: price?.name,
             tripPackageId: price?.tripPackageId,
             sellingPrice: price?.sellingPrice ?? null,
             sellingType: price?.sellingType ?? "per_person",

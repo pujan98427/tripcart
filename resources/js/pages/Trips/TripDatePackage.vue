@@ -9,6 +9,7 @@ import { storeToRefs } from "pinia";
 
 interface PricingInterface {
   for: string;
+  name: string;
   tripPackageId?: string;
   sellingPrice: number | null;
   sellingType: string;
@@ -30,10 +31,6 @@ const props = defineProps({
     }
 });
 const useTrip = useTripStore();
-const {pricing} = storeToRefs(useTrip);
-const modifyCategoryLabel = (category: string) => {
-  return category.charAt(0).toUpperCase() + category.slice(1);
-};
 
 const packageStore = usePackageStore();
 
@@ -148,7 +145,7 @@ function calculatePriceDiscount(discountIndex: number): void {
                                         <label
                                             class="text-sm font-medium text-base-100"
                                             for="package_type"
-                                        >Selling Price ({{ modifyCategoryLabel(datePrice.for) }})
+                                        >Selling Price ({{ datePrice.name }})
                                         </label>
                                     </div>
                                     <div class="flex-1">
@@ -177,7 +174,7 @@ function calculatePriceDiscount(discountIndex: number): void {
                                         <label
                                             class="text-sm font-medium text-base-100"
                                             for="package_type"
-                                        >Crossed Price ({{ modifyCategoryLabel(datePrice.for) }})
+                                        >Crossed Price ({{ datePrice.name }})
                                         </label>
                                     </div>
                                     <div class="flex-1">

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Trip;
 use App\Enums\GroupDiscountType;
 use App\Enums\TripPackageType;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Trip\MultiPackagePriceStoreRequest;
 use App\Http\Requests\Trip\PriceStoreRequest;
 use App\Http\Resources\Trip\PriceResource;
 use App\Http\Resources\Trip\TripMultiPackageResource;
@@ -66,7 +67,7 @@ class PriceController extends Controller
 
         return ApiResponse::success(['type' => $trip->packages->count() ? TripPackageType::MULTIPLE->value : TripPackageType::SINGLE->value]);
     }
-    public function storePackages(string $slug, Request $request)
+    public function storePackages(string $slug, MultiPackagePriceStoreRequest $request)
     {
         $trip = Trip::where('slug', $slug)
             ->where('agency_id', userAgency('id'))
@@ -146,7 +147,7 @@ class PriceController extends Controller
                 $tripPrices[] = $tripPrice;
 
                 // Ensure trip has at least one date
-                $this->ensureTripHasDate($trip);
+                $this->packageService->ensureTripHasDate($trip);
 
                 // Prepare trip date prices
                 $this->prepareTripDatePrices(
@@ -213,25 +214,7 @@ class PriceController extends Controller
         return ApiResponse::created('Tour price and discount created');
     }
 
-// Extract trip date creation logic
-    private function ensureTripHasDate(Trip $trip): void
-    {
-        if ($trip->dates()->count() === 0) {
-            $trip->dates()->create([
-                'slug' => Str::random(),
-                'starting_at' => now(),
-                'total_pax' => null,
-                'cutoff_time' => 2,
-                'cutoff_type' => 'day',
-                'repeat_enabled' => true,
-                'repeats' => json_encode([
-                    'in' => 'daily',
-                    'when' => []
-                ]),
-                'repeat_ends_at' => null
-            ]);
-        }
-    }
+
 
 // Extract trip date price preparation logic
     private function prepareTripDatePrices(

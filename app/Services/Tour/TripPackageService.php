@@ -11,8 +11,10 @@ use App\Models\TripPackage;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use App\Services\GalleryService;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class TripPackageService
 {
@@ -27,9 +29,12 @@ class TripPackageService
                 ->where('agency_id', $trip->agency_id)
                 ->pluck('id', 'key');
 
+            $tripDates = $trip->dates()->with('prices')->get();
 
             // Prepare data for bulk insertion
-            $groupDiscounts  = [];
+            $groupDiscounts               = [];
+            $tripDatePrices               = [];
+            $toDeleteTripDatePrices       = [];
             $packageIdsToUpdatedOrCreated = [];
             foreach ($request['packages'] as $packageData) {
                 if (!empty($packageData['general']['slug'])) {
@@ -51,6 +56,9 @@ class TripPackageService
                     $packageIdsToUpdatedOrCreated[] = $package->id;
                 }
 
+                // Ensure trip has at least one date
+                $this->ensureTripHasDate($trip);
+
                 foreach ($packageData['priceCategories'] as $category) {
                     $tripPrice = TripPrice::create([
                         'trip_id'                => $trip->id,
@@ -64,21 +72,15 @@ class TripPackageService
                         'group_discount_type'    => GroupDiscountType::GROUP_RANGE_DISCOUNT->value,
                     ]);
 
+                    // Prepare trip date prices for this category
+                    $this->prepareTripDatePrices($tripPrice, $category, $tripDates, $tripDatePrices, $toDeleteTripDatePrices);
 
+                    // Handle group discounts
                     if (!empty($category['group_discounts']) && $category['is_group_discount_enabled']) {
-                        foreach ($category['group_discounts'] as $discount) {
-                            $groupDiscounts[] = [
-                                'discountable_type' => TripPrice::class,
-                                'discountable_id'   => $tripPrice->id,
-                                'min_person'        => $discount['min_person'],
-                                'max_person'        => $discount['max_person'],
-                                'price'             => $discount['price'],
-                                'created_at'        => now(),
-                                'updated_at'        => now(),
-                            ];
-                        }
+                        $this->prepareGroupDiscounts($tripPrice, $category['group_discounts'], $groupDiscounts);
                     }
                 }
+
 
                 //store galleries
                 if (!empty($packageData['details']['gallery'])) {
@@ -94,10 +96,21 @@ class TripPackageService
             }
 //            delete packages that are not in the updated list
             $trip->packages()->whereNotIn('id', $packageIdsToUpdatedOrCreated)->delete();
+//            delete single package trip date prices
+            $toDeleteTripDatePrices = array_filter($toDeleteTripDatePrices);
+            $toDeleteTripDatePrices = array_unique($toDeleteTripDatePrices);
+            if (!empty($toDeleteTripDatePrices)) {
+                DB::table('trip_date_prices')->whereIn('id', $toDeleteTripDatePrices)->delete();
+            }
 
             // Bulk insert group discounts if any
             if (!empty($groupDiscounts)) {
                 TripGroupDiscount::insert($groupDiscounts);
+            }
+
+            // Bulk insert trip date prices if any
+            if (!empty($tripDatePrices)) {
+                DB::table('trip_date_prices')->insert($tripDatePrices);
             }
 
             $trip->update([
@@ -132,6 +145,87 @@ class TripPackageService
             Galleryable::whereIn('galleryable_id', $trip->packages->pluck('id'))
                 ->where('galleryable_type', TripPackage::class)
                 ->delete();
+        }
+    }
+
+    // Extract trip date creation logic
+    public function ensureTripHasDate(Trip $trip): void
+    {
+        if ($trip->dates()->count() === 0) {
+            $trip->dates()->create([
+                'slug' => Str::random(),
+                'starting_at' => now(),
+                'total_pax' => null,
+                'cutoff_time' => 2,
+                'cutoff_type' => 'day',
+                'repeat_enabled' => true,
+                'repeats' => json_encode([
+                    'in' => 'daily',
+                    'when' => []
+                ]),
+                'repeat_ends_at' => null
+            ]);
+        }
+    }
+
+    /**
+     * Prepare trip date prices for a given category
+     */
+    private function prepareTripDatePrices(
+        TripPrice $tripPrice,
+        array $category,
+        Collection $tripDates,
+        array &$tripDatePrices,
+        array &$toDeleteTripDatePrices
+    ): void {
+        foreach ($tripDates as $tripDate) {
+            // Get IDs of prices to delete and merge them into the main array
+            $toDeleteTripDatePrices = array_merge(
+                $toDeleteTripDatePrices,
+                $tripDate->prices->whereNull('trip_package_id')->pluck('id')->toArray()
+            );
+
+            $existingPrice = DB::table('trip_date_prices')
+                ->where('trip_date_id', $tripDate->id)
+                ->where('trip_price_category_id', $tripPrice->trip_price_category_id)
+                ->where('trip_package_id', $tripPrice->trip_package_id)
+                ->exists();
+
+            if (!$existingPrice) {
+                $tripDatePrices[] = [
+                    'trip_date_id'           => $tripDate->id,
+                    'trip_price_category_id' => $tripPrice->trip_price_category_id,
+                    'trip_package_id'        => $tripPrice->trip_package_id,
+                    'selling_price'          => $category['selling_price'],
+                    'crossed_price'          => $category['crossed_price'],
+                    'selling_type'           => 'per_person', // Default value
+                    'group_discount_type'    => GroupDiscountType::GROUP_RANGE_DISCOUNT->value,
+                    'has_group_discount'     => false,
+                    'created_at'             => now(),
+                    'updated_at'             => now(),
+                ];
+            }
+        }
+    }
+
+    /**
+     * Prepare group discounts for bulk insertion
+     */
+    private function prepareGroupDiscounts(
+        TripPrice $tripPrice,
+        array $discounts,
+        array &$groupDiscounts
+    ): void {
+        foreach ($discounts as $discount) {
+            $groupDiscounts[] = [
+                'discountable_type' => TripPrice::class,
+                'discountable_id' => $tripPrice->id,
+                'min_person' => $discount['min_person'],
+                'max_person' => $discount['max_person'],
+                'price' => $discount['price'],
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
         }
     }
 }

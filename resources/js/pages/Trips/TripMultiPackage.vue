@@ -34,6 +34,7 @@ interface PackageGeneral {
 }
 
 interface PriceCategory {
+    name: string;
     key: string;
     selling_price: number;
     crossed_price: number;
@@ -73,6 +74,9 @@ const navigation = ref([
     { label: "General", key: "general" },
     { label: "Details", key: "details" },
 ]);
+
+// Add new ref for active accordion
+const activeAccordionIndex = ref<number | null>(null);
 
 // Add function to fetch packages
 async function fetchPackages() {
@@ -117,6 +121,7 @@ onMounted(async () => {
                     is_default: true,
                 },
                 priceCategories: [...useTrip.priceCategories.map((category) => ({
+                    name: category.name,
                     key: category.slug,
                     selling_price: null,
                     crossed_price: null,
@@ -155,6 +160,7 @@ function addNewPackage() {
             is_default: false,
         },
         priceCategories: [...useTrip.priceCategories.map((category) => ({
+            name: category.name,
             key: category.slug,
             selling_price: null,
             crossed_price: null,
@@ -176,6 +182,9 @@ function addNewPackage() {
         label: "General",
         key: "general"
     });
+
+    // Set the new package as active
+    activeAccordionIndex.value = tourPackages.value.length - 1;
 }
 
 // Add ref for delete modal
@@ -184,6 +193,18 @@ const packageToDelete = ref(null);
 
 // Update removeTourPackage function
 function removeTourPackage(index) {
+    // Don't allow deleting if it's the last package
+    if (tourPackages.value.length <= 1) {
+        toast.error('Cannot delete the last package');
+        return;
+    }
+
+    // Don't allow deleting if it's the default package
+    if (tourPackages.value[index].general.is_default) {
+        toast.error('Cannot delete the default package');
+        return;
+    }
+
     if (tourPackages.value[index].details.confirm_while_delete) {
         packageToDelete.value = index;
         showDeleteModal.value = true;
@@ -197,6 +218,21 @@ function removeTourPackage(index) {
 // Add function to handle confirmed deletion
 function handleConfirmDelete() {
     if (packageToDelete.value !== null) {
+        // Double check the validations here too
+        if (tourPackages.value.length <= 1) {
+            toast.error('Cannot delete the last package');
+            showDeleteModal.value = false;
+            packageToDelete.value = null;
+            return;
+        }
+
+        if (tourPackages.value[packageToDelete.value].general.is_default) {
+            toast.error('Cannot delete the default package');
+            showDeleteModal.value = false;
+            packageToDelete.value = null;
+            return;
+        }
+
         tourPackages.value.splice(packageToDelete.value, 1);
         currentPackageCategories.value.splice(packageToDelete.value, 1);
         handleDefaultPackageChange();
@@ -353,7 +389,10 @@ defineExpose({
         <div class="space-y-5">
             <div v-for="(tourPackage, packageIndex) in tourPackages" :key="packageIndex" class="flex items-start gap-4">
                 <div class="border border-base-20 rounded-2xl p-1 flex-1">
-                    <Accordion :class="'py-4 rounded-2xl bg-base-20 px-6'">
+                    <Accordion
+                        :class="'py-4 rounded-2xl bg-base-20 px-6'"
+                        :is-active="activeAccordionIndex === packageIndex"
+                    >
                         <template #AccodionTitle>
                             <h4 class="text-xl">{{ tourPackage.general.name}}</h4>
                         </template>
