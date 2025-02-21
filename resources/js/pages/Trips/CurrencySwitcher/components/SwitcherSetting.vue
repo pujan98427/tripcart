@@ -4,11 +4,11 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import VSelect from "vue-select";
+import Input from "@/components/Input.vue";
 import { currencySwitcher } from "@/store/currencySwitcher";
 import { ref } from "vue";
 
 const currencySwitcherStore = currencySwitcher();
-
 </script>
 
 <template>
@@ -32,14 +32,18 @@ const currencySwitcherStore = currencySwitcher();
                             :centerMode="true"
                             :bottomMode="true"
                         >
-                            Set a name for the coupon. This is different from
-                            the unique coupon code.
+                            {{
+                                currencySwitcherStore.tooltips
+                                    .displayCurrencySwitcher
+                            }}
                         </ToolTip>
                     </span>
                 </label>
             </div>
             <div class="flex-1">
-                <switch-toggle v-model="currencySwitcherStore.displayCurrencySwitcher" />
+                <switch-toggle
+                    v-model="currencySwitcherStore.displayCurrencySwitcher"
+                />
             </div>
         </div>
         <div v-if="currencySwitcherStore.displayCurrencySwitcher">
@@ -61,14 +65,21 @@ const currencySwitcherStore = currencySwitcher();
                                     :centerMode="true"
                                     :bottomMode="true"
                                 >
-                                    Set a name for the coupon. This is different
-                                    from the unique coupon code.
+                                    {{
+                                        currencySwitcherStore.tooltips
+                                            .stickySwitcher
+                                    }}
                                 </ToolTip>
                             </span>
                         </label>
                     </div>
                     <div class="flex-1">
-                        <switch-toggle />
+                        <switch-toggle
+                            v-model="
+                                currencySwitcherStore.currencySwitcherField
+                                    .stickySwitcher
+                            "
+                        />
                     </div>
                 </div>
                 <div class="flex flex-col tablet-md:flex-row gap-8">
@@ -81,11 +92,14 @@ const currencySwitcherStore = currencySwitcher();
                     </div>
                     <div class="flex-1">
                         <v-select
-                            v-model="providers"
-                            :options="providers"
+                            v-model="
+                                currencySwitcherStore.currencySwitcherField
+                                    .provider
+                            "
+                            :options="currencySwitcherStore.providers"
                             label="name"
                             :clearable="false"
-                            class="max-w-[512px] text-sm"
+                            class="max-w-[320px] text-sm bg-white"
                             placeholder="Select"
                             required
                         >
@@ -93,6 +107,164 @@ const currencySwitcherStore = currencySwitcher();
                                 <span></span>
                             </template>
                         </v-select>
+                    </div>
+                </div>
+                <div class="flex flex-col tablet-md:flex-row gap-8">
+                    <div class="basis-[280px] inline-flex items-center gap-1.5">
+                        <label
+                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                        >
+                            API Key
+                        </label>
+                    </div>
+                    <div class="flex-1">
+                        <Input
+                            v-model="
+                                currencySwitcherStore.currencySwitcherField
+                                    .apiKey
+                            "
+                            placeholder="Enter API Key"
+                        />
+                        <span class="mt-1 text-sm text-base-70 leading-7"
+                            >Get an API key
+                            <a
+                                href="#"
+                                target="_blank"
+                                class="text-primary-100 underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
+                            >
+                                from here
+                            </a>
+                        </span>
+                    </div>
+                </div>
+                <div class="flex flex-col tablet-md:flex-row gap-8">
+                    <div class="basis-[280px] inline-flex items-center gap-1.5">
+                        <label
+                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                        >
+                            Decimals
+                            <span
+                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                            >
+                                <HelpToolSvg />
+                                <ToolTip
+                                    class="!z-[99999]"
+                                    :centerMode="true"
+                                    :bottomMode="true"
+                                >
+                                    {{
+                                        currencySwitcherStore.tooltips
+                                            .decimalPlaces
+                                    }}
+                                </ToolTip>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="flex-1">
+                        <Input
+                            v-model="
+                                currencySwitcherStore.currencySwitcherField
+                                    .decimalPlaces
+                            "
+                            class="max-w-[152px] bg-white"
+                            placeholder="Enter Decimal Places"
+                        />
+                    </div>
+                </div>
+                <div class="flex flex-col tablet-md:flex-row gap-8">
+                    <div class="basis-[280px] inline-flex items-center gap-1.5">
+                        <label
+                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                        >
+                            Decimal Round
+                            <span
+                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                            >
+                                <HelpToolSvg />
+                                <ToolTip
+                                    class="!z-[99999]"
+                                    :centerMode="true"
+                                    :bottomMode="true"
+                                >
+                                    {{
+                                        currencySwitcherStore.tooltips
+                                            .decimalRound
+                                    }}
+                                </ToolTip>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="flex-1">
+                        <switch-toggle
+                            v-model="
+                                currencySwitcherStore.currencySwitcherField
+                                    .decimalRound
+                            "
+                        />
+                    </div>
+                </div>
+                <div class="flex flex-col tablet-md:flex-row gap-8">
+                    <div class="basis-[280px] inline-flex items-center gap-1.5">
+                        <label
+                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                        >
+                            Geolocate
+                            <span
+                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                            >
+                                <HelpToolSvg />
+                                <ToolTip
+                                    class="!z-[99999]"
+                                    :centerMode="true"
+                                    :bottomMode="true"
+                                >
+                                    {{
+                                        currencySwitcherStore.tooltips
+                                            .geolocate
+                                    }}
+                                </ToolTip>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="flex-1">
+                        <switch-toggle
+                            v-model="
+                                currencySwitcherStore.currencySwitcherField
+                                    .geolocate
+                            "
+                        />
+                    </div>
+                </div>
+                <div class="flex flex-col tablet-md:flex-row gap-8">
+                    <div class="basis-[280px] inline-flex items-center gap-1.5">
+                        <label
+                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                        >
+                            Auto Update Rates
+                            <span
+                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                            >
+                                <HelpToolSvg />
+                                <ToolTip
+                                    class="!z-[99999]"
+                                    :centerMode="true"
+                                    :bottomMode="true"
+                                >
+                                    {{
+                                        currencySwitcherStore.tooltips
+                                            .autoUpdateRates
+                                    }}
+                                </ToolTip>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="flex-1">
+                        <switch-toggle
+                            v-model="
+                                currencySwitcherStore.currencySwitcherField
+                                    .autoUpdateRates
+                            "
+                        />
                     </div>
                 </div>
             </div>
