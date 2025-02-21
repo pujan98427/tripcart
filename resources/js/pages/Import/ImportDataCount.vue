@@ -90,9 +90,9 @@ const importData = async () => {
                 </p>
             </div>
         </div>
-        <p class="" v-if="importStore.fetchError">
+        <!-- <p class="" v-if="importStore.fetchError">
             {{ importStore.fetchError }}
-        </p>
+        </p> -->
     </div>
     <div class="w-full flex justify-center">
         <Button
