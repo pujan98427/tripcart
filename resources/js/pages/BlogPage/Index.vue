@@ -16,6 +16,7 @@ import Pagination from "@/components/Pagination.vue";
 import { useDebounceFn } from "@vueuse/core";
 import MultiDelete from "@/components/MultiDelete.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
+import SelectField from "@/components/SelectField.vue";
 import { createToaster } from "@/toast";
 import { computed } from "@vue/reactivity";
 import { useRouter } from "vue-router";
@@ -130,6 +131,7 @@ function addBlogPage() {
 
 const filters = ref({
     perPage: 10,
+    search_status: null,
     page: 1,
     search_blog_page: "",
 });
@@ -206,6 +208,11 @@ async function fetchPages() {
                             class="inline-flex text-3xl text-base-90 items-center gap-2"
                         >
                             Pages
+                            <span
+                                class="text-[12px] inline-block text-white bg-alert-green font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
+                            >
+                                {{ pages.meta?.total }}
+                            </span>
                         </h2>
 
                         <div class="flex justify-center items-center gap-3">
@@ -213,6 +220,62 @@ async function fetchPages() {
                                 class="max-w-[320px]"
                                 v-model="filters.search_blog_page"
                             />
+                            <fieldset class="grow max-w-[256px]">
+                                <label class="text-sm block text-base-100 font-medium"
+                                    >Choose Status</label
+                                >
+                                <SelectField
+                                    :lists="[
+                                        {
+                                            value: null,
+                                            label: 'All',
+                                        },
+                                        {
+                                            value: 'published',
+                                            label: 'Published',
+                                        },
+                                        {
+                                            value: 'draft',
+                                            label: 'Draft',
+                                        }
+                                    ]"
+                                    v-model="filters.search_status"
+                                    valueKey="value"
+                                    nameKey="label"
+                                    class="mt-2 font-medium"
+                                    listClass="font-medium"
+                                />
+                            </fieldset>
+                            <fieldset class="grow max-w-[256px]">
+                                <label class="text-sm block text-base-100 font-medium"
+                                    >Pagination</label
+                                >
+                                <SelectField
+                                    :lists="[
+                                        {
+                                            value: 10,
+                                            label: '10 per page',
+                                        },
+                                        {
+                                            value: 20,
+                                            label: '20 per page',
+                                        },
+                                        {
+                                            value: 50,
+                                            label: '50 per page',
+                                        },
+                                        {
+                                            value: 100,
+                                            label: '100 per page',
+                                        }
+                                    ]"
+                                    v-model="filters.perPage"
+                                    valueKey="value"
+                                    nameKey="label"
+                                    class="mt-2 font-medium"
+                                    listClass="font-medium"
+                                />
+                            </fieldset>
 
                             <router-link
                                 :to="{ name: 'blog-page-create' }"

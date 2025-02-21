@@ -392,6 +392,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
      * Post APIs
      */
     Route::get('/post-category/get-parent-post-categories', [PostCategoryController::class, 'getParentPostCategories'])->middleware('can:manage_posts');
+    Route::get('/post-category/get-post-category-list', [PostCategoryController::class, 'getPostCategoryList'])->middleware('can:manage_posts');
     Route::post('delete-selected-post-categories', [PostCategoryController::class, 'deleteSelectedPostCategories'])->middleware('can:manage_posts');
     Route::post('delete-post-category-image', [PostCategoryController::class, 'deleteImage'])->middleware('can:manage_posts');
     Route::apiResource('post-categories', PostCategoryController::class)->middleware('can:manage_posts');

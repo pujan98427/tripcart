@@ -20,6 +20,7 @@ import { createToaster } from "@/toast";
 import { computed } from "@vue/reactivity";
 import { useRouter } from "vue-router";
 import EmptyCase from "@/components/EmptyCase.vue";
+import SelectField from "@/components/SelectField.vue";
 import Api from "@/services/Api.ts";
 import PreviewLink from "@/components/PreviewLink.vue";
 import {
@@ -27,6 +28,7 @@ import {
     deleteMultiplePost,
     deleteSinglePost,
     getAllPosts,
+    getPostCategoryList,
 } from "@/services/post";
 import { getSeoData } from "@/services/seo";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
@@ -45,6 +47,7 @@ const seoData = ref<Array<any>>([]);
 onMounted(() => {
     fetchPosts();
     fetchSeo();
+    fetchCategories();
 });
 const debounceFn = useDebounceFn(() => {
     fetchPosts();
@@ -161,6 +164,8 @@ function addPost() {
 const filters = ref({
     perPage: 10,
     page: 1,
+    search_status: null,
+    search_category: null,
     search_post: "",
 });
 watch(
@@ -196,6 +201,18 @@ const fetchSeo = async (): void => {
         console.log(e.message);
     }
 };
+
+const categories = ref([]);
+
+const fetchCategories = async (): void => {
+    try {
+        const response = await getPostCategoryList();
+        console.log(response.data.data.postCategories);
+        categories.value = response.data.data.postCategories;
+    } catch (e) {
+        console.log(e.message);
+    }
+};
 </script>
 <template>
     <Layout>
@@ -204,15 +221,88 @@ const fetchSeo = async (): void => {
         <main class="pl-[282px] bg-white min-h-full overflow-hidden">
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-3xl text-base-90">Posts</h2>
-
+                    <h2 class="text-3xl text-base-90">Posts
+                        <span 
+                            class="text-[12px] inline-block text-white bg-alert-green font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
+                        >
+                            {{ posts.meta?.total }}
+                        </span>
+                    </h2>
                     <div class="flex justify-center items-center gap-3">
                         <SearchField
                             v-if="posts.data?.length >= 1"
                             class="max-w-[320px]"
                             v-model="filters.search_post"
                         />
-
+                        <fieldset class="grow max-w-[256px]">
+                                <label class="text-sm block text-base-100 font-medium"
+                                    >Choose Status</label
+                                >
+                                <SelectField
+                                    :lists="[
+                                        {
+                                            value: null,
+                                            label: 'All',
+                                        },
+                                        {
+                                            value: 'published',
+                                            label: 'Published',
+                                        },
+                                        {
+                                            value: 'draft',
+                                            label: 'Draft',
+                                        }
+                                    ]"
+                                    v-model="filters.search_status"
+                                    valueKey="value"
+                                    nameKey="label"
+                                    class="mt-2 font-medium"
+                                    listClass="font-medium"
+                                />
+                            </fieldset>
+                            <fieldset class="grow max-w-[256px]">
+                                <label class="text-sm block text-base-100 font-medium"
+                                    >Pagination</label
+                                >
+                                <SelectField
+                                    :lists="[
+                                        {
+                                            value: 10,
+                                            label: '10 per page',
+                                        },
+                                        {
+                                            value: 20,
+                                            label: '20 per page',
+                                        },
+                                        {
+                                            value: 50,
+                                            label: '50 per page',
+                                        },
+                                        {
+                                            value: 100,
+                                            label: '100 per page',
+                                        }
+                                    ]"
+                                    v-model="filters.perPage"
+                                    valueKey="value"
+                                    nameKey="label"
+                                    class="mt-2 font-medium"
+                                    listClass="font-medium"
+                                />
+                            </fieldset>
+                            <fieldset class="grow max-w-[256px]">
+                                <label class="text-sm block text-base-100 font-medium"
+                                    >Category</label
+                                >
+                                <SelectField
+                                    :lists="categories"
+                                    v-model="filters.search_category"
+                                    valueKey="value"
+                                    nameKey="label"
+                                    class="mt-2 font-medium"
+                                    listClass="font-medium"
+                                />
+                            </fieldset>
                         <router-link
                             :to="{ name: 'post-create' }"
                             class="group relative overflow-hidden rounded border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm"
