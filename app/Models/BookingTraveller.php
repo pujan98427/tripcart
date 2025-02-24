@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Notifications\Notifiable;
 
 class BookingTraveller extends Model
@@ -26,4 +27,9 @@ class BookingTraveller extends Model
     protected $casts = [
         'dob' => 'datetime'
     ];
+
+    public function category(): HasOne
+    {
+        return $this->hasOne(TripPriceCategory::class, 'id', 'trip_price_category_id');
+    }
 }

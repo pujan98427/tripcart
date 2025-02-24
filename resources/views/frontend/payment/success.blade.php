@@ -427,6 +427,8 @@
                             {{ $translations['Traveller'] }} {{ $loop->iteration }}
                             @if ($traveller->email || $loop->index === 0)
                                 ({{ $translations['Lead Traveller'] }})
+                            @else
+                                ({{ $traveller->category->label??'' }})
                             @endif
                         </h2>
                         <div class="border-b border-[rgb(var(--base-color-30))]"></div>
