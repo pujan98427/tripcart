@@ -3,7 +3,7 @@
 namespace App\Livewire;
 
 use Livewire\Component;
-
+use App\Services\Redis\Client\RedisService;
 class SocialMediaMobile extends Component
 {
     public $slug;
@@ -17,7 +17,10 @@ class SocialMediaMobile extends Component
 
     public function render()
     {
-        $tripUrl = url("/trips/" . $this->slug);
+        $redisService = new RedisService();
+        $seo = $redisService->get('seo');
+
+        $tripUrl = url("/$seo->trip/" . $this->slug);
 
         $socialMedia = [
             'facebook' => "https://www.facebook.com/sharer/sharer.php?u=" . urlencode($tripUrl),
