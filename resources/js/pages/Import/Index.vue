@@ -33,6 +33,10 @@ const changeImportType = (index) => {
     importStore.importType = importOptions[index];
     importTypeModel.value = importOptions[index].type;
 };
+const closeModal = () => {
+    showImportModal.value = false;
+    importStore.clearData();
+};
 onMounted(() => {
     importStore.importType = importOptions[0];
 });
@@ -96,10 +100,7 @@ onMounted(() => {
                         Proceed to Next Step
                     </Button>
                 </div>
-                <ImportModal
-                    :show="showImportModal"
-                    @close="showImportModal = false"
-                />
+                <ImportModal :show="showImportModal" @close="closeModal" />
             </section>
         </main>
     </Layout>

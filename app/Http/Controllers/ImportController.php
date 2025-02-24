@@ -5,26 +5,21 @@ namespace App\Http\Controllers;
 use App\Models\BlogPage;
 use App\Models\CustomTripInfo;
 use App\Models\Faq;
-use App\Models\Gallery;
 use App\Models\Galleryable;
-use App\Models\Page;
 use App\Models\Post;
 use App\Models\PostCategory;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\TripIncludeExclude;
-use App\Models\TripInfo;
 use App\Models\TripItinerary;
 use App\Models\TripMap;
 use App\Models\TripMeal;
-use App\Models\UserTripInfo;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use DOMDocument;
-use DOMElement;
 use Illuminate\Support\Facades\Http;
 use GuzzleHttp\Client;
 
@@ -47,7 +42,7 @@ class ImportController extends Controller
         }
     }
 
-    public function fetchData(Request $request)
+    public function fetchPostPageData(Request $request)
     {
         try {
             $url = $request->websiteUrl;
@@ -78,7 +73,7 @@ class ImportController extends Controller
             $data = $request->posts;
 
             if ($data) {
-                foreach ($data as $post) {
+                foreach ($data as $key => $post) {
                     $title = $post['title'];
                     $slug = $post['slug'] ?? Str::slug($title);
 
@@ -161,8 +156,7 @@ class ImportController extends Controller
             $data = $request->pages;
 
             if ($data) {
-                foreach ($data as $page) {
-
+                foreach ($data as $key => $page) {
                     $title = $page['title'];
                     $slug = $page['slug'] ?? Str::slug($title);
                     if (BlogPage::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {

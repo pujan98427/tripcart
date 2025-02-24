@@ -19,7 +19,7 @@ export const useImportStore = defineStore("useImportStore", {
         importTime: null,
 
         // Loading
-        fetchPostLoading: true,
+        fetchPostLoading: false,
         fetchPageLoading: false,
         fetchTourLoading: false,
         importing: false,
@@ -167,6 +167,7 @@ export const useImportStore = defineStore("useImportStore", {
                         error: error.response?.data?.message || "Batch import failed",
                     });
                 } finally {
+                    this.postImportedCount += batch.length;
                     this.importing = false;
                 }
             }
@@ -212,6 +213,11 @@ export const useImportStore = defineStore("useImportStore", {
             this.importTime = null;
             this.importing = false;
             this.disableImportBtn = true;
+            this.fetchPostLoading = false;
+            this.fetchPageLoading = false;
+            this.fetchTourLoading = false;
+            this.importSuccess = false;
+            this.fetchError = null;
         }
     }
 });
