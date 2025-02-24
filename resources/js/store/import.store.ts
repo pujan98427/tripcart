@@ -214,8 +214,6 @@ export const useImportStore = defineStore("useImportStore", {
             this.fetchPostLoading = false;
             this.fetchPageLoading = false;
             this.fetchTourLoading = false;
-            this.importSuccess = false;
-            this.fetchError = null;
         }
     }
 });
