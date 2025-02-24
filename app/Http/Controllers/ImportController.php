@@ -374,7 +374,7 @@ class ImportController extends Controller
                     }
 
                     $meta = data_get($trip, 'meta', []);
-                    $descriptionData = data_get($trip, 'overview.overview_content', null);
+                    $descriptionData = data_get($meta, 'overview.overview_content', null);
                     $description = $this->parseEditorJSBlocks($descriptionData);
                     $ageRange = data_get($meta, 'age_range', [10, 70]);
                     $excerpt = data_get($trip, 'excerpt', '');
