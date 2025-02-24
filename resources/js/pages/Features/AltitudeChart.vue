@@ -8,6 +8,7 @@ import { ref, onMounted, onUnmounted } from "vue";
 import { ColorPicker } from "vue-color-kit";
 import "vue-color-kit/dist/vue-color-kit.css";
 import Button from "@/components/Button.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const altitudeChart = ref({
     position: "above-itinerary",
@@ -15,6 +16,8 @@ const altitudeChart = ref({
     color: "#2A85FF",
     showColorPicker: false,
 });
+
+const saveLoading = ref(false);
 
 const positionOptions = [
     { name: "Above Itinerary", value: "above-itinerary" },
@@ -67,7 +70,16 @@ const changeColor = (colorVal) => {
 };
 
 async function storeAltitudeChart() {
-    console.log(altitudeChart.value);
+    saveLoading.value = true;
+    setTimeout(() => {
+        try {
+            console.log(altitudeChart.value);
+        } catch (error) {
+            console.log(error);
+        } finally {
+            saveLoading.value = false;
+        }
+    }, 1000);
 }
 </script>
 
@@ -77,7 +89,7 @@ async function storeAltitudeChart() {
         <main class="">
             <AsideMenu />
             <section class="pl-[282px]">
-                <div class="max-w-[1139px] over px-8 py-4 bg-white mx-auto">
+                <div class="max-w-[1139px] px-8 py-4 bg-white mx-auto">
                     <div class="flex items-center text-base-90 font-medium">
                         <router-link
                             :to="{ name: 'features' }"
@@ -96,7 +108,10 @@ async function storeAltitudeChart() {
                         tours.
                     </p>
                     <div class="border-t border-base-30 my-6"></div>
-                    <form class="space-y-8" @submit.prevent="storeAltitudeChart">
+                    <form
+                        class="space-y-8"
+                        @submit.prevent="storeAltitudeChart"
+                    >
                         <div
                             class="flex flex-col md:items-center md:flex-row gap-4"
                         >
@@ -216,7 +231,19 @@ async function storeAltitudeChart() {
                                 </div>
                             </div>
                         </div>
-                        <Button type="submit">Save</Button>
+                        <div class="border-t border-base-20 mt-6 mb-8"></div>
+                        <Button
+                            classes="flex items-center"
+                            type="submit"
+                            :disabled="saveLoading"
+                            @click="storeAltitudeChart"
+                        >
+                            <spinner-svg1
+                                v-if="saveLoading"
+                                class="mr-1 mt-0.5"
+                            />
+                            Save
+                        </Button>
                     </form>
                 </div>
             </section>
