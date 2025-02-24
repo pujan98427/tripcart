@@ -66,6 +66,7 @@ class ImportController extends Controller
 
     public function importPosts(Request $request)
     {
+        ini_set('max_execution_time', 300);
         $request->validate([
             'posts' => 'required|array',
             'posts.*.title' => 'required|string',
@@ -93,7 +94,6 @@ class ImportController extends Controller
                     $mediaUrl = data_get($post, 'featured_image_url');
                     $featureMedia = $this->parseCoverImage($mediaUrl);
                     $description = $this->parseEditorJSBlocks($post['content']);
-                    // dd($description);
                     $excerpt = data_get($post, 'excerpt', '');
                     $seoTitle = data_get($post, 'meta_title', $title);
                     $seoDescription = data_get($post, 'meta_description', $excerpt);
@@ -150,6 +150,7 @@ class ImportController extends Controller
 
     public function importPages(Request $request)
     {
+        ini_set('max_execution_time', 300);
         $request->validate([
             'pages' => 'required|array',
             'pages.*.title' => 'required|string',
