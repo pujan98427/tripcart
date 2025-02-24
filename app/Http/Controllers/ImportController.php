@@ -386,7 +386,7 @@ class ImportController extends Controller
                     $tripData->name = $title;
                     $tripData->slug = $slug;
                     $tripData->age_range = $ageRange;
-                    $tripData->duration_value_day = data_get($meta, 'tour_duration.duration_value_day', 0);
+                    $tripData->duration_value_day = data_get($meta, 'tour_duration.duration_value', 0);
                     $tripData->user_id = $authUserId;
                     $tripData->agency_id = $agencyId;
                     $tripData->is_published = 0;
@@ -797,7 +797,7 @@ class ImportController extends Controller
                     case 'pre':
                         $blocks[] = [
                             'type' => 'RawTool',
-                            'data' => ['html' => trim($node->textContent)],
+                            'data' => ['html' => $node->textContent],
                         ];
                         break;
                     case 'table':
