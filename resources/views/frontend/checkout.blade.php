@@ -118,7 +118,7 @@
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
 
-                        <livewire:traveller-detail :primary_category="$priceCategories->first()->label" :_nationalities="$_nationalities" :show_category="count($priceCategories) > 1"
+                        <livewire:traveller-detail :primary_category="$priceCategories->first()->label" :_nationalities="$_nationalities"
                             :errors="$errors->any() ? $errors->all() : null" :oldData="old()" />
                     </div>
                     <div

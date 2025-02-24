@@ -29,10 +29,8 @@
                     <span>
                     @if($loop->index === 0)
                         ({{ $translations['Lead Traveller'] }})
-                    @elseif($show_category)
-                        ({{ $traveller}})
                     @else
-
+                        ({{ $traveller}})
                     @endif
                     </span>
                 </h4>
