@@ -556,7 +556,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
 Route::post('/import/posts', [\App\Http\Controllers\ImportController::class, 'importPosts']);
 Route::post('/import/pages', [\App\Http\Controllers\ImportController::class, 'importPages']);
 Route::post('/import/trips', [\App\Http\Controllers\ImportController::class, 'importTrips']);
-Route::post('/fetch-data', [\App\Http\Controllers\ImportController::class, 'fetchData']);
+Route::post('/fetch-data', [\App\Http\Controllers\ImportController::class, 'fetchPostPageData']);
 Route::post('/fetch-tour-data', [\App\Http\Controllers\ImportController::class, 'fetchTourData']);
 Route::prefix('reviews')->group(function () {
     Route::get('/loadmore', [ReviewController::class, 'loadMoreReviews'])->name('reviews.loadmore');

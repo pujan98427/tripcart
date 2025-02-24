@@ -5,78 +5,50 @@ namespace App\Http\Controllers;
 use App\Models\BlogPage;
 use App\Models\CustomTripInfo;
 use App\Models\Faq;
-use App\Models\Gallery;
 use App\Models\Galleryable;
-use App\Models\Page;
 use App\Models\Post;
 use App\Models\PostCategory;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\TripIncludeExclude;
-use App\Models\TripInfo;
 use App\Models\TripItinerary;
 use App\Models\TripMap;
 use App\Models\TripMeal;
-use App\Models\UserTripInfo;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use DOMDocument;
-use DOMElement;
+use Exception;
 use Illuminate\Support\Facades\Http;
+use GuzzleHttp\Client;
 
 class ImportController extends Controller
 {
     const DEFAULT_IMAGE = '/images/imagePlaceholder.svg';
 
-    // public function fetchTourData(Request $request)
-    // {
-    //     try {
-    //         $url = $request->websiteUrl;
-    //         if (empty($url)) {
-    //             return ApiResponse::error([], 'URL is required.');
-    //         }
+    public function fetchTourData(Request $request)
+    {
+        try {
+            $allPosts = [];
+            $url = $request->websiteUrl;
+            if (empty($url)) {
+                return ApiResponse::error([], 'URL is required.');
+            }
+            // $client = new Client();
+            // $response = $client->get($url);
+            // $allPosts = json_decode($response->getBody()->getContents(), true);
 
-    //         $allPosts = [];
-    //         $currentPage = 1;
+            $response = Http::get($url);
+            $allPosts = $response->json();
+            return ApiResponse::success($allPosts);
+        } catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
 
-    //         // Fetch the first page to get total pages
-    //         $response = Http::get($url, [
-    //             'posts_per_page' => 2, // Maximum allowed per request
-    //             'page' => $currentPage
-    //         ]);
-
-    //         // dd($response->headers());
-    //         if ($response->failed()) {
-    //             return ApiResponse::error([], 'Failed to fetch posts.');
-    //         }
-
-    //         $totalPages = $response->header('X-Total-No-Pages', 1);
-    //         $allPosts = $response->json();
-    //         // dd($totalPages);
-    //         // Loop through remaining pages
-    //         for ($currentPage = 2; $currentPage <= $totalPages; $currentPage++) {
-    //             $response = Http::get("$url/wp-json/wp/v2/posts", [
-    //                 'posts_per_page' => 2,
-    //                 'page' => $currentPage
-    //             ]);
-
-    //             if ($response->failed()) {
-    //                 break; // Stop if request fails
-    //             }
-
-    //             $allPosts = array_merge($allPosts, $response->json());
-    //         }
-
-    //         return ApiResponse::success($allPosts);
-    //     } catch (\Exception $e) {
-    //         return ApiResponse::error([], $e->getMessage());
-    //     }
-    // }
-
-    public function fetchData(Request $request)
+    public function fetchPostPageData(Request $request)
     {
         try {
             $url = $request->websiteUrl;
@@ -91,6 +63,7 @@ class ImportController extends Controller
             return ApiResponse::error([], $e->getMessage());
         }
     }
+
     public function importPosts(Request $request)
     {
         $request->validate([
@@ -106,7 +79,7 @@ class ImportController extends Controller
             $data = $request->posts;
 
             if ($data) {
-                foreach ($data as $post) {
+                foreach ($data as $key => $post) {
                     $title = $post['title'];
                     $slug = $post['slug'] ?? Str::slug($title);
 
@@ -189,8 +162,7 @@ class ImportController extends Controller
             $data = $request->pages;
 
             if ($data) {
-                foreach ($data as $page) {
-
+                foreach ($data as $key => $page) {
                     $title = $page['title'];
                     $slug = $page['slug'] ?? Str::slug($title);
                     if (BlogPage::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
@@ -252,8 +224,7 @@ class ImportController extends Controller
             if ($data) {
                 foreach ($data as $key => $trip) {
                     $title = $trip['title'];
-                    $trip_slug = $slug = $trip['slug'] ?? Str::slug($title);
-
+                    $slug = $trip['slug'] ?? Str::slug($title);
 
                     if (Trip::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
                         continue;
@@ -481,7 +452,6 @@ class ImportController extends Controller
                     $excludes = data_get($includeExclude, 'excludes', []);
 
                     if (!blank($includes)) {
-                        // $includesArray = array_filter(array_map('trim', explode('.', $includes)));
                         $includeExcludeData->includes_list = json_encode(
                             [
                                 "time" => time() + rand(1, 1000),
@@ -499,9 +469,7 @@ class ImportController extends Controller
                             ]
                         );
                     }
-                    // dd($trip);
                     if (!blank($excludes)) {
-                        // $excludesArray = array_filter(array_map('trim', explode('.', $excludes)));
                         $includeExcludeData->excludes_list = json_encode(
                             [
                                 "time" => time() + rand(1, 1000),
@@ -698,20 +666,25 @@ class ImportController extends Controller
                         break;
                 }
             } elseif ($node->nodeType === XML_TEXT_NODE) {
-                // $text = trim($node->textContent);
-                // if (!empty($text)) {
-                //     $p = new DOMElement('p', $text);
-                //     $blocks = array_merge($blocks, $this->parseNodes([$p]));
-                // }
-
                 $text = trim($node->textContent);
-                if (!empty($text) && !preg_match('/\[.*?\]/', $text)) {
+
+                if (!blank($text) && !preg_match('/\[.*?\]/', $text)) {
                     $document = new DOMDocument();
                     $p = $document->createElement('p');
                     $fragment = $document->createDocumentFragment();
-                    $fragment->appendXML($text);
-                    $p->appendChild($fragment);
-                    $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                    if ($fragment) {
+                        try {
+                            $safeText = htmlspecialchars($text, ENT_XML1, 'UTF-8');
+                            if (!@$fragment->appendXML($safeText)) {
+                                throw new Exception("Invalid XML content: " . $text);
+                            }
+                            // $fragment->appendXML($text);
+                            $p->appendChild($fragment);
+                            $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                        } catch (Exception $e) {
+                            error_log($e->getMessage());
+                        }
+                    }
                 }
             }
         }
