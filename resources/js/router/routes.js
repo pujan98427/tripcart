@@ -137,6 +137,24 @@ let routes = [
             auth: true,
         },
     },
+    {
+        path: "/app/tools/altitude-chart",
+        name: "altitude-chart",
+        component: importPageFromDir("Features", "AltitudeChart"),
+        meta: {
+            title: "Altitude Chart",
+            auth: true,
+        },
+    },
+    {
+        path: "/app/tools/itinerary-info",
+        name: "itinerary-info",
+        component: importPageFromDir("Features", "ItineraryInfo"),
+        meta: {
+            title: "Itinerary Info",
+            auth: true,
+        },
+    },
 
     {
         path: "/checkout",
