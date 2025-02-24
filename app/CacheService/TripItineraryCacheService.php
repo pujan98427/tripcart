@@ -24,12 +24,12 @@ class TripItineraryCacheService extends BaseCacheService
     /**
      * Update the Redis cache for a given TripItinerary.
      *
-     * @param  $model
+     * @param  $tripItinerary
      * @return void
      */
-    public function updateCache($model): void
+    public function updateCache($tripItinerary): void
     {
-        $tripItinerary = $model->load('trip');
+        $tripItinerary = $tripItinerary->load('trip');
         if ($tripItinerary->trip) {
             $this->tripCacheService->updateCache($tripItinerary->trip);
         }
@@ -38,11 +38,11 @@ class TripItineraryCacheService extends BaseCacheService
     /**
      * Reset the cache for a given TripItinerary.
      *
-     * @param  $model
+     * @param  $tripItinerary
      * @return void
      */
-    public function resetCache($model): void
+    public function resetCache($tripItinerary): void
     {
-        $this->updateCache($model);
+        $this->updateCache($tripItinerary);
     }
 }

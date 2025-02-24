@@ -46,18 +46,22 @@ class GalleryService
         return "";
     }
 
-    public static function makeThumbnail($image, $storagePath, $scaleWidth, $scaleHeigtht = null){
+    public static function makeThumbnail($image, $storagePath, $scaleWidth, $scaleHeight = null)
+    {
         $fileLocation = 'storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', auth()->user()->id) . DIRECTORY_SEPARATOR . $image;
-        file_exists( $storagePath) || mkdir( $storagePath,  775, true);
+        file_exists($storagePath) || mkdir($storagePath,  775, true);
         $manager = new ImageManager(new Driver());
         $thumbnailImage = $manager->read($fileLocation);
-        if($scaleHeigtht){
-            $thumbnailImage->resize($scaleWidth, $scaleHeigtht, function ($constraint) {
-                $constraint->aspectRatio();
-            });
-        }else{
+        
+        if ($scaleHeight) {
+            // Use coverDown() to resize and crop while maintaining aspect ratio
+            // This prevents upscaling and potential quality loss
+            $thumbnailImage->coverDown($scaleWidth, $scaleHeight);
+        } else {
+            // Scale proportionally based on width only
             $thumbnailImage->scale(width: $scaleWidth);
         }
+        
         $thumbnailPath = $storagePath . $image;
         if (!file_exists(dirname($thumbnailPath))) {
             mkdir(dirname($thumbnailPath), 775, true);
@@ -87,7 +91,7 @@ class GalleryService
              */
             $image->storeAs(self::getImageStoragePath(), $filename);
 
-            if (in_array($extension, ["jpeg", "jpg", "png", "webp","JPEG","JPG","PNG","WEBP"])) {
+            if (in_array($extension, ["jpeg", "jpg", "png", "webp", "JPEG", "JPG", "PNG", "WEBP"])) {
                 /**
                  * Convert image to webp
                  */
@@ -142,6 +146,86 @@ class GalleryService
 
                 return $image;
             }
+            return false;
+        }
+    }
+
+    public static function storeUrlImages($imagesUrl)
+    {
+        try {
+            /**
+             * Initialize variables
+             */
+            $fullPath = $fileSize = $imageName = '';
+            $size = [];
+
+            /**
+             * Get image details
+             */
+            $image = file_get_contents($imagesUrl);
+
+            $filename = basename($imagesUrl);
+            $originalName = pathinfo($filename, PATHINFO_FILENAME);
+            $extension = pathinfo($imagesUrl, PATHINFO_EXTENSION);
+            /**
+             * Store image
+             */
+            Storage::put(self::getImageStoragePath() . DIRECTORY_SEPARATOR . $filename, $image);
+
+            if (in_array($extension, ["jpeg", "jpg", "png", "webp", "JPEG", "JPG", "PNG", "WEBP"])) {
+                /**
+                 * Convert image to webp
+                 */
+                $fullPath = 'storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', auth()->id()) . DIRECTORY_SEPARATOR . $filename;
+                $webp = public_path($fullPath);
+                /**
+                 * Get image Size
+                 */
+                $size = getimagesizefromstring($image);
+                $fileSize = 0;
+                $im = imagecreatefromstring(file_get_contents($webp));
+                imagepalettetotruecolor($im);
+                $new_webp = preg_replace('"\.(jpg|jpeg|png|webp)$"', '.webp', $webp);
+                unlink($webp);
+                $info = pathinfo($filename);
+                $imageName = $info['filename'] . '.webp';
+                imagewebp($im, $new_webp, 50);
+
+                $fullPathName = 'storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', auth()->id()) . DIRECTORY_SEPARATOR . $imageName;
+                /**
+                 * Create Blur hash
+                 */
+                $imageHash = self::getImageHash($imageName);
+
+                /**
+                 * Create Thumbnail
+                 */
+                $thumbnailPath = self::makeThumbnail($imageName, 'storage/thumbnails/', 300);
+
+                /**
+                 * Create mobile thumbnail
+                 */
+                $mobileThumbnailPath = self::makeThumbnail($imageName, 'storage/mobile-thumbnails/', 500, 340);
+
+                $image = Gallery::create([
+                    'image' => $imageName,
+                    'user_id' => auth()->id(),
+                    'agency_id' => userAgency('id'),
+                    'title' => $originalName,
+                    'alt_text' => $originalName,
+                    'width' => $size[0],
+                    'height' => $size[1],
+                    'size' => $fileSize . 'MB',
+                    'full_path' => $fullPathName,
+                    'blur_hash' => $imageHash,
+                    'thumbnail' => $thumbnailPath,
+                    'mobile_thumbnail' => $mobileThumbnailPath,
+                ]);
+
+                return $image;
+            }
+            return false;
+        } catch (\Exception $e) {
             return false;
         }
     }

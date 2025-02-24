@@ -11,4 +11,7 @@ enum PaymentGatewayType: string
     case CYBERSOURCE = 'cybersource';
     case NABIL_BANK = 'nabil_bank';
     case AUTHORIZE_NET = 'authorize_net';
+    case XENDIT = 'xendit';
+    case HIMALAYAN_BANK = 'himalayan_bank';
+    case CUSTOM_BOOKING_LINK = 'custom_booking_link';
 }

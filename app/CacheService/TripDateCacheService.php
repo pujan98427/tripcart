@@ -24,12 +24,12 @@ class TripDateCacheService extends BaseCacheService
     /**
      * Update the Redis cache for a given TripDate.
      *
-     * @param  $model
+     * @param  $tripDate
      * @return void
      */
-    public function updateCache($model): void
+    public function updateCache($tripDate): void
     {
-        $tripDate = $model->load('Trip');
+        $tripDate = $tripDate->load('Trip');
         if ($tripDate->Trip) {
             $this->tripCacheService->resetCache($tripDate->Trip);
         }
@@ -38,11 +38,11 @@ class TripDateCacheService extends BaseCacheService
     /**
      * Reset the cache for a given TripDate.
      *
-     * @param  $model
+     * @param  $tripDate
      * @return void
      */
-    public function resetCache($model): void
+    public function resetCache($tripDate): void
     {
-        $this->updateCache($model);
+        $this->updateCache($tripDate);
     }
 }

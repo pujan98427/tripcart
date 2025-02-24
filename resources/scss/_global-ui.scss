@@ -26,9 +26,32 @@ select,
 .customFocus,
 // [contenteditable]:not(.cdx-block),
 textarea:not(.openInput) {
+    @apply outline-none transition-all;
+    box-shadow:
+            0px 0px 0px 4px transparent,
+            0px 1px 2px 0px rgba(42, 133, 255, 0) !important;
     &:focus,
     &:focus-visible {
-        @apply outline outline-primary-100;
+        @apply border-primary-100  outline-none;
+        box-shadow:
+            0px 0px 0px 4px #dceafc,
+            0px 1px 2px 0px rgba(42, 133, 255, 0.05) !important;
+    }
+}
+
+.radio-hidden-toggle {
+
+    label {
+        @apply outline-none transition-all;
+        box-shadow:
+                0px 0px 0px 4px transparent,
+                0px 1px 2px 0px rgba(42, 133, 255, 0) !important;
+    }
+
+    input:checked + label,
+    input:focus + label,
+    input:focus-visible + label {
+        @apply border-primary-100 outline-none;
         box-shadow:
             0px 0px 0px 4px #dceafc,
             0px 1px 2px 0px rgba(42, 133, 255, 0.05) !important;
@@ -347,5 +370,5 @@ option[disabled]:not([value="null"]) {
     margin: .4em 0;
 }
 .custom-transition {
-    transition: all 0.2s cubic-bezier(0.5, 0, 0, 1.25), opacity 0.15s ease-out;
+    transition: all 0.3s cubic-bezier(0.5, 0, 0, 1.25), opacity 0.15s ease-out;
   }

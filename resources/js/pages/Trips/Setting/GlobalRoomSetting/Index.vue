@@ -157,7 +157,8 @@ const cancelDelete = (): void => {
                             title="No Global Room Settings"
                         >
                         </EmptyCase>
-                        <PaymentUpgradeAlert
+                        <PaymentUpgradeAlert class="mt-6"
+                          :buttonLabel="'Upgrade Now'"
                             v-if="!authStore.user.plansAndUsages.accommodation"
                             >Accommodation feature is not available in your
                             current plan. Upgrade your plan to use this

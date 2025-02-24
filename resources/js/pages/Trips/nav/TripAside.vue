@@ -13,6 +13,10 @@ import GridSvg from '@/svgs/GridSvg.vue';
 import { useTripStore } from "@/store/useTripStore";
 import BedSvg from '@/svgs/BedSvg.vue';
 import CalenderPlusSvg from '@/svgs/CalenderPlusSvg.vue';
+import CustomBookingLinkSvg from '@/svgs/CustomBookingLinkSvg.vue';
+import { useAuthStore } from "@/store/useAuthStore";
+const authStore = useAuthStore();
+import ReviewSvg from '@/svgs/ReviewSvg.vue';
 const tripStore = useTripStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
 interface PropsInterface {
@@ -55,14 +59,14 @@ const asideMenus = [
 
 
    },
- 
+
    {
        name: 'Tour Info',
        icon: TripSvg,
        event: 'TripInfoSetting',
-      
+
    },
- 
+
    {
        name: 'Price',
        icon: DollarSvg,
@@ -88,6 +92,13 @@ const asideMenus = [
 
    },
    {
+       name: 'Reviews',
+       icon: ReviewSvg,
+       event: 'TripReviewSetting',
+       type: 'menu',
+
+   },
+   {
        name: "FAQ's",
        icon: FileCheckSvg,
        event: 'TripFaqSetting',
@@ -100,10 +111,10 @@ const asideMenus = [
        icon: GridSvg,
        event: 'TripOthersSetting',
        type: 'menu',
-     
+
    },
 
-   
+
    {
        name: 'Add-ons',
        icon: ShieldPlusSvg,
@@ -114,10 +125,18 @@ const asideMenus = [
    },
    {
        name: 'Accomodation',
-       icon: BedSvg,
-       event: 'TripRoomSetting',
-       type: 'menu',
-   },
+        icon: BedSvg,
+        event: 'TripRoomSetting',
+        type: 'menu',
+    },
+    {
+        name: 'Booking Link',
+        icon: CustomBookingLinkSvg,
+        event: 'CustomBookingLinkSetting',
+        type: 'menu',
+        divider: true,
+       
+    },
 ];
 
 
@@ -126,10 +145,14 @@ const activeTab = computed(() => {
 });
 
 const menus = computed(() => {
-    if (generalTrip.value?.type === 'single day') {
-        return asideMenus.filter(item => item.name !== 'Accomodation');
+    let menus = asideMenus;
+    if(!authStore.user.plansAndUsages.booking_link){
+        menus= menus.filter(item => item.name !== 'Booking Link');
     }
-    return asideMenus;
+    if (generalTrip.value?.type === 'single day') {
+        menus= menus.filter(item => item.name !== 'Accomodation');
+    }    
+    return menus;
 });
 </script>
 
@@ -141,13 +164,13 @@ const menus = computed(() => {
             <li v-if="menu.heading" class="mx-8   font-semibold text-base-50 text-xs">
             <span class="py-2 block">
                 {{ menu.heading }}
-            </span></li> 
+            </span></li>
                 <TripAsideItems
                     :label="menu.name" :heading="menu.heading" :divider="menu.divider" :type="menu.type" :class="activeTab == index ? ' text-primary-100 bg-primary-20 menu-active' : ''"
-                    @click="showProfileMenu(menu.event, index)">
+                    @click="!tripCheckerStack.draft_loading && !tripCheckerStack.save_loading ? showProfileMenu(menu.event, index) : null">
                         <component :is="menu.icon"></component>
                 </TripAsideItems>
-               
+
             </template>
         </ul>
 </template>

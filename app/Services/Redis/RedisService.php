@@ -90,25 +90,32 @@ class RedisService
 
     public function flushAll(string $pattern): int
     {
-        if (env('CACHE_DRIVER') == 'redis') {
-            Redis::select(config('database.redis.cache.database', 1));
-            $cursor = 0;
-            $keys = [];
-
-            $prefix = env('REDIS_PREFIX') . slug(env('APP_NAME')) . "_cache_:$pattern";
-            do {
-                list($cursor, $foundKeys) = Redis::scan($cursor, 'match', $prefix);
-                $keys = array_merge($keys, $foundKeys);
-            } while ($cursor != 0);
-            foreach ($keys as $key) {
-                Cache::forget(Str::afterLast($key, '_cache_:'));
-            }
-            return count($keys);
-        } else {
+        if (env('CACHE_DRIVER') !== 'redis') {
             Artisan::call('optimize:clear');
             Artisan::call('cache:clear');
             return true;
         }
+
+        Redis::select(config('database.redis.cache.database', 1));
+        $cursor = 0;
+        $keys = [];
+        $prefix = env('REDIS_PREFIX') . slug(env('APP_NAME')) . "_cache_:$pattern" . (!str_ends_with($pattern, '*') ? '*' : '');
+        do {
+            [$cursor, $foundKeys] = Redis::scan($cursor, 'match', $prefix);
+            if (!empty($foundKeys)) {
+                $keys = array_merge($keys, $foundKeys);
+            }
+        } while ($cursor != 0);
+
+        if (empty($keys)) {
+            return 0;
+        }
+
+        foreach ($keys as $key) {
+            Cache::forget(Str::afterLast($key, '_cache_:'));
+        }
+
+        return count($keys);
     }
 
 

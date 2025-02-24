@@ -7,6 +7,7 @@ define('URL_SEPARATOR', '/');
 use App\Models\BlogPage;
 use App\Models\Post;
 use App\Models\PostCategory;
+use App\Models\Seo;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
@@ -201,7 +202,13 @@ class AgencyNavigationLinksService
                 'hasParent' => (bool)$d->parent_id,
             ];
         });
-
+        $agencySeo = Seo::where('agency_id',userAgency('id'))->first();
+        $links[] = [
+            'label' => 'Account',
+            'link' => "/$agencySeo->client_account",
+            'gid' => ":id/client/$agencySeo->id",
+            'hasParent' => false,
+        ];
         return $links;
     }
 

@@ -43,11 +43,11 @@ class FormatService
         $this->menus->each(function ($menu) {
             $menu->submenus->each(function ($secondLevel) {
                 $secondLevel->submenus->each(function ($lastLevel) {
-                    $this->flattened->push($lastLevel->only(['resource_type', 'resource_id', 'is_collection']));
+                    $this->flattened->push($lastLevel->only(['resource_type', 'resource_id', 'is_collection', 'general_id']));
                 });
-                $this->flattened->push($secondLevel->only(['resource_type', 'resource_id', 'is_collection']));
+                $this->flattened->push($secondLevel->only(['resource_type', 'resource_id', 'is_collection', 'general_id']));
             });
-            $this->flattened->push($menu->only(['resource_type', 'resource_id', 'is_collection']));
+            $this->flattened->push($menu->only(['resource_type', 'resource_id', 'is_collection', 'general_id']));
         });
 
         return $this;
@@ -207,7 +207,16 @@ class FormatService
                     }
                 }
             }
-
+            if ($type === Seo::class) {
+                foreach($group as $seoGroup){
+                    $seo = Seo::select('trip','activity','destination','post_category','post','blog_page','client_account')->find($seoGroup['resource_id']);
+                    if($seo){
+                        if (strpos($seoGroup['general_id'], 'client') !== false) {
+                            $this->slugged[md5(Seo::class . '-' . $seoGroup['resource_id'])] = "/$seo->client_account";
+                        }
+                    }
+                }
+            }
             if ($type === 'App\Models\AwayLink') {
                 foreach ($group as $g) {
                     $this->slugged[md5('App\Models\AwayLink' . '-' . $g['resource_id'])] = $g['resource_id'];

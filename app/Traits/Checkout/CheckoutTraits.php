@@ -3,6 +3,7 @@
 namespace App\Traits\Checkout;
 
 use App\Enums\GroupDiscountType;
+use Illuminate\Support\Facades\Log;
 
 trait CheckoutTraits
 {

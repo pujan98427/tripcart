@@ -4,6 +4,7 @@
     @foreach ($tripInfos as $tripInfo)
         @if ($tripInfo['value'])
             @if(($tripInfo['name'] == 'Duration' && $tripType == 'single day'))
+                @if(($hours || $minutes))
                 <div class="flex gap-3  tripInfo-item ">
                     <div class="text-[rgb(var(--base-color-60))]">
                         @if ($tripInfo["slug"] == "difficulty")
@@ -48,6 +49,7 @@
                             </p>
                     </div>
                 </div>
+                @endif
             @else
                 <div class="flex gap-3 tripInfo-item flex-[1_0_30%]">
                     <div class="text-[rgb(var(--base-color-60))]">
@@ -118,7 +120,7 @@
                             </span>
                         @else
                             @if($tripInfo['slug']=='difficulty')
-                                <a href="{{ $tripInfo['link'] }}" class="text-[rgb(var(--base-color-80))] hover:text-[rgb(var(--primary-color-100))] text-tc_sm mt-0.5 value flex gap-1 items-center">
+                                <div class="text-[rgb(var(--base-color-80))] text-tc_sm mt-0.5 value flex gap-1 items-center">
                                     {{ $tripInfo["value"] }}
                                 @if ($tripInfo["tooltip"])
                                     <span
@@ -137,7 +139,7 @@
                                     </span>
                                     </span>
                                 @endif
-                                </a>
+                                </div>
                             @else
                             <p
                                 class="text-[rgb(var(--base-color-80))] text-tc_sm mt-0.5 value"

@@ -24,26 +24,33 @@ class PaymentGatewaysIconSeeder extends Seeder
                 'icon' => 'images/payment/stripe.png',
                 'sort_order'=> 2
             ],
-            [
-                'type' => 'book_now_and_pay_later',
-                'icon' => 'images/payment/book_now_and_pay_later.png',
-                'sort_order'=> 3
-            ],
+            
             [
                 'type' => 'bank_transfer',
                 'icon' => 'images/payment/bank_transfer.png',
-                'sort_order' => 4
+                'sort_order' => 3
             ],
             [
                 'type' => 'cybersource',
                 'icon' => 'images/payment/bank_transfer.png',
-                'sort_order' => 5
+                'sort_order' => 4
             ],
             [
                 'type' => 'nabil_bank',
                 'icon' => 'images/payment/nabil_bank.png',
+                'sort_order'=> 5
+            ],
+            
+            [
+                'type' => 'custom_booking_link',
+                'icon' => 'images/payment/custom_booking_link.png',
                 'sort_order'=> 6
-            ]
+            ],
+            [
+                'type' => 'book_now_and_pay_later',
+                'icon' => 'images/payment/book_now_and_pay_later.png',
+                'sort_order'=> 7
+            ],
         ];
 
         array_walk($paymentGateways, fn($paymentGateway) => PaymentGateway::where('type', $paymentGateway['type'])->update(['icon' => $paymentGateway['icon'], 'sort_order' => $paymentGateway['sort_order']]));

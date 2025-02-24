@@ -27,6 +27,7 @@
             @yield('content')
         </div>
         @livewire("scroll-to-top")
+        @livewire("cookie-consent")
         <footer class="footer m-[var(--section-spacing)]">
             @livewire("top-footer")
             @livewire("mid-footer")

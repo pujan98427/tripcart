@@ -112,5 +112,9 @@ class EmailTemplateSeeder extends Seeder
         foreach(User::where('user_type', UserType::TRAVELADMIN->value)->get() as $user) {
             array_walk($globalEmailTemplates, fn ($email_template) => $user->emailSequenceEmails()->create($email_template));
         }
+        $this->call([
+            ClientEmailTemplateSeeder::class,
+            CustomBookingEmailTemplateSeeder::class
+        ]);
     }
 }

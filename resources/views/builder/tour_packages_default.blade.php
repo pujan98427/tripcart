@@ -34,7 +34,7 @@
                     {{ $layout_settings[1]->value }}
                 </p>
             @endif
-
+            @if (isset($trips) && $trips)
             <div
                 class="container-1320 mx-auto flex flex-wrap trip-post-wrapper justify-center gap-5 sm:gap-[22px] mt-8 sm:mt-14"
             >
@@ -86,6 +86,7 @@
                         </figure>
                         <div class="px-6 pt-4 pb-8">
                             <div class="inline-flex items-center">
+                                @if ($show_destination_info)
                                 <x-destinations-comma-separated
                                     :showLabel="false"
                                     :destinations="$trip->destinations"
@@ -95,6 +96,7 @@
                                     :class="'text-tc_sm'"
                                     :key="'destinations-' . $trip->destinations"
                                 />
+                                @endif
                             </div>
                             <h3 class="text-tc_lg mt-2 tour-title">
                                 <a
@@ -156,7 +158,7 @@
                                         </li>
                                     @endif
 
-                                    @if ($trip->duration_value_day || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
+                                    @if (($trip->type=='multi day' && $trip->duration_value_day) || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
                                         <li
                                             class="inline-flex items-center duration flex-nowrap"
                                         >
@@ -197,7 +199,7 @@
                                         </li>
                                     @endif
 
-                                    @if ($trip->difficultyLevel)
+                                    @if ($trip->difficultyLevel && $show_difficulty_level)
                                         <li
                                             class="inline-flex items-center difficulty flex-nowrap"
                                         >
@@ -224,7 +226,7 @@
                                                     <span
                                                         class="text-[rgba(var(--base-color-50),1)] text-tc_xs block"
                                                     >
-                                                        {{ $translations['grade'] }}
+                                                        {{ $translations['Grade'] }}
                                                     </span>
                                                     {{ $trip->difficultyLevel->title }}
                                                 </span>
@@ -237,6 +239,7 @@
                     </div>
                 @endforeach
             </div>
+            @endif
         </div>
         <div
             class="mt-8 md:mt-14 cta-button-wrapper px-4 text-center max-w-[326px] w-full mx-auto"

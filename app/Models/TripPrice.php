@@ -18,6 +18,7 @@ class TripPrice extends Model
     protected $fillable = [
         'trip_id',
         'trip_price_category_id',
+        'trip_package_id',
         'selling_price',
         'selling_type',
         'crossed_price',
@@ -54,5 +55,10 @@ class TripPrice extends Model
                 'current'    => $key === 0,
             ];
         })->toArray() : [];
+    }
+
+    public function tripPackage(): BelongsTo
+    {
+        return $this->belongsTo(TripPackage::class);
     }
 }

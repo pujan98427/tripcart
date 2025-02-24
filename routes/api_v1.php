@@ -4,14 +4,20 @@ use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\Billing\InvoiceController;
+use App\Http\Controllers\Billing\StripeCheckoutController;
 use App\Http\Controllers\Block\BlockController;
 use App\Http\Controllers\BlockDateController;
 use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\CacheController;
+use App\Http\Controllers\CookieConsentController;
+use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CouponController;
+use App\Http\Controllers\CustomBookingLinkController;
 use App\Http\Controllers\CustomFormController;
+use App\Http\Controllers\CustomPayment\CustomBookingController;
+use App\Http\Controllers\CustomPayment\CustomPaymentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\Email\EmailSequenceGlobalController;
@@ -36,6 +42,7 @@ use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayMethodsController;
 use App\Http\Controllers\GlobalRoomSettingController;
+use App\Http\Controllers\RatingReviewController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
@@ -101,6 +108,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::get('/get-dashboard-records', [DashboardController::class, 'getRecords']);
     Route::post('/mark-setup-widget-complete', [DashboardController::class, 'markSetupWidgetComplete']);
     Route::get('/get-dashboard-bookings/{period}', [DashboardController::class, 'getDashboardBookingsRevenues']);
+    Route::get('/trips/{trip}/custom-booking-link', [CustomBookingLinkController::class, 'show']);
+    Route::post('/trips/{trip}/custom-booking-link', [CustomBookingLinkController::class, 'store']);
 
     /**
      * User Profile APIs
@@ -151,8 +160,10 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::post('block-dates', [BlockDateController::class, 'store']);
     Route::delete('block-dates/{identifier}', [BlockDateController::class, 'delete']);
     Route::get('get-form-data', [AgencyController::class, 'getFormData']);
-    Route::post('save-trip-highlight', [AgencyController::class, 'storeTripHighlight']);
+    Route::get('get-customization-data', [AgencyController::class, 'getCustomizationData']);
+    Route::post('save-miscellaneous', [AgencyController::class, 'storeMiscellaneous']);
     Route::get('get-trip-highlight', [AgencyController::class, 'getTripHighlight']);
+    Route::post('save-gallery-layout', [AgencyController::class, 'saveGalleryLayout']);
     Route::get('domain', [AgencyController::class, 'getDomain']);
     Route::post('check-connection', [AgencyController::class, 'checkConnection']);
     Route::put('domain', [AgencyController::class, 'updateDomain']);
@@ -187,11 +198,12 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::post('deposit-payment', [TripController::class, 'saveDepositPayment']);
         });
     });
-    Route::apiResource('trips', TripController::class)->only(['index', 'show']);
-    Route::apiResource('trips', TripController::class)->except(['index', 'show'])->middleware('can:manage_tours');
+    Route::apiResource('trips', TripController::class)->only('index');
+    Route::apiResource('trips', TripController::class)->except('index')->middleware(['can:manage_tours']);
 
     Route::prefix('trip')->middleware('can:manage_tours')->group(function () {
         Route::get('default', [TripController::class, 'default']);
+        Route::get('basic-list', [TripController::class, 'basicList']);
         Route::get('check-if-trip-exists/{slug}', [TripController::class, 'checkIfTripExists']);
         Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
         Route::post('destinations-page-builder', [DestinationController::class, 'getDestinationsForPageBuilder']);
@@ -237,6 +249,10 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
 
         Route::apiResource('prices', PriceController::class);
         Route::apiResource('dates', TripDateController::class);
+        Route::post('packages', [PriceController::class, 'storePackages']);
+        Route::get('packages', [PriceController::class, 'getPackages']);
+        Route::get('get-packages', [TripDateController::class, 'getPackages']);
+        Route::get('get-package-type', [PriceController::class, 'getPackageType']);
     });
 
     /**
@@ -291,6 +307,15 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::delete('delete-galleryable/{id}', [GalleryController::class, 'deletegalleryableImage']);
         Route::post('delete-selected-images', [GalleryController::class, 'deleteSelectedImages']);
         Route::put('update-image-info/{id}', [GalleryController::class, 'updateImageInfo']);
+    });
+    /**
+     * Cookie Consent APIs
+     */
+    Route::prefix('cookie-consent')->group(function () {
+        Route::get('/', [CookieConsentController::class, 'index']);
+        Route::post('/', [CookieConsentController::class, 'store']);
+        Route::put('/{id}', [CookieConsentController::class, 'update']);
+        Route::get('/get-create-meta', [CookieConsentController::class, 'getCreateMeta']);
     });
 
     /**
@@ -347,6 +372,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('blog-page/clone', [BlogPageController::class, 'clone']);
         Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData']);
         Route::post('blog-page/get-custom-form', [BlogPageController::class, 'getCustomForm']);
+        Route::post('blog-page/get-customer-review', [BlogPageController::class, 'getCustomerReview']);
         Route::get('/blocks', [BlockController::class, 'index']);
         Route::apiResource('/blog-pages', BlogPageController::class);
     });
@@ -428,6 +454,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('invoices/{id}', [InvoiceController::class, 'show']);
         Route::get('invoices/{id}/download', [InvoiceController::class, 'pdf'])->middleware('throttle:export');
         Route::get('upcoming', [InvoiceController::class, 'upcoming']);
+        Route::post('/cancel-subscription', [StripeCheckoutController::class, 'cancelSubscription']);
     });
 
     /**
@@ -439,6 +466,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('/', [FeatureController::class, 'store']);
         Route::post('/status', [FeatureController::class, 'updateStatus']);
         Route::post('/redirection/multi-delete', [FeatureRedirectionController::class, 'multiDelete']);
+        Route::post('/redirection/bulk-import', [FeatureController::class, 'getBulkImportedRedirections']);
+        Route::post('/redirection/save-imported-redirections', [FeatureController::class, 'saveBulkImportedRedirections']);
     });
 
     /**
@@ -464,12 +493,41 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
      */
     Route::prefix('reviews')->group(function () {
         Route::get('/', [ReviewController::class, 'index']);
+        Route::get('/customer-reviews', [ReviewController::class, 'customerReviews']);
         Route::post('/', [ReviewController::class, 'store']);
+    });
+    Route::prefix('rating-reviews')->group(function () {
+        Route::get('/', [RatingReviewController::class, 'index']);
+        Route::post('/assign-to-trip', [RatingReviewController::class, 'assignToTrip']);
+        Route::post('/remove-from-trip', [RatingReviewController::class, 'removeFromTrip']);
+        Route::post('/assign-trips-to-review', [RatingReviewController::class, 'storeTripsByReviewId']);
+        Route::post('/sync-platform-reviews', [RatingReviewController::class, 'syncPlatformReviews']);
+        Route::post('/{reviewSlug}/disable-review', [RatingReviewController::class, 'disableReview']);
+        Route::get('/{tripSlug}', [RatingReviewController::class, 'getTripReviews']);
+        Route::post('/{tripSlug}/store', [RatingReviewController::class, 'storeTripReviews']);
+        Route::delete('/{tripSlug}/{id}', [RatingReviewController::class, 'deleteTripReview']);
     });
 
     /**
-     * Coupon APIs
+     * Custom Payments
      */
+    Route::controller(CustomPaymentController::class)
+        ->prefix('custom-payments')
+        ->as('custom-payments.')
+        ->group(function () {
+            Route::post('/', 'index')->name('index');
+            Route::post('/filters', 'filters')->name('filters');
+            Route::post('/bulk-delete', 'bulkDelete')->name('bulk.destroy');
+            Route::get('/{payment_code}/details', 'details')->name('details');
+            Route::get('/{payment_flag}/lists', 'lists')->name('lists');
+            Route::get('/{payment_type}/{booking_code}', 'show')->name('show');
+            Route::delete('/{booking_code}', 'destroy')->name('destroy');
+        });
+    Route::controller(CustomBookingController::class)->prefix('custom-bookings')->group(function () {
+        Route::post('/update-traveller/{booking_code}', 'updateBookingDetails');
+        Route::post('/{payment_type}', 'store');
+        Route::post('/{payment_type}/{booking_code}', 'update');
+    });
     Route::prefix('coupon')->group(function () {
         Route::get('/list', [CouponController::class, 'index']);
         Route::post('/save', [CouponController::class, 'store']);
@@ -478,4 +536,28 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('/get-create-meta', [CouponController::class, 'getCreateMeta']);
         Route::post('/delete-coupon', [CouponController::class, 'deleteCoupon']);
     });
+
+    /**
+     * Customer APIs
+     */
+    Route::controller(CustomerController::class)
+        ->prefix('customers')
+        ->as('customers.')
+        ->group(function () {
+            Route::any('/', 'index')->name('index');
+            Route::delete('/{code}', 'destroy')->name('destroy');
+            Route::post('/multi-delete', 'multiDestroy')->name('multi.destroy');
+        });
+});
+
+/**
+ * Import data
+ */
+Route::post('/import/posts', [\App\Http\Controllers\ImportController::class, 'importPosts']);
+Route::post('/import/pages', [\App\Http\Controllers\ImportController::class, 'importPages']);
+Route::post('/import/trips', [\App\Http\Controllers\ImportController::class, 'importTrips']);
+Route::post('/fetch-data', [\App\Http\Controllers\ImportController::class, 'fetchPostPageData']);
+Route::post('/fetch-tour-data', [\App\Http\Controllers\ImportController::class, 'fetchTourData']);
+Route::prefix('reviews')->group(function () {
+    Route::get('/loadmore', [ReviewController::class, 'loadMoreReviews'])->name('reviews.loadmore');
 });

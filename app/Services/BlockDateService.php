@@ -11,23 +11,26 @@ class BlockDateService
 {
     public function getUnBlockedDatesOnly($expandedDates, $tripSlug)
     {
-        if(in_array(\Request::route()->getName(), ["dates.store","prices.store"])){
-            $trip = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first();
-        }else{
-            $trip = Trip::where('agency_id', agency('id'))->where('slug', $tripSlug)->first();
-        }
+        $agency = auth()->check() ? userAgency() : agency();
+        $trip = Trip::where('slug', $tripSlug)->where('agency_id', $agency->id)->first();
+
+//        if(in_array(\Request::route()->getName(), ["dates.store","prices.store"])){
+//            $trip = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first();
+//        }else{
+//            $trip = Trip::where('agency_id', agency('id'))->where('slug', $tripSlug)->first();
+//        }
 
         $tripDuration = $trip->duration_value_day;
-        
+
         // Fetch global block dates for the current agency
         $globalBlockDates = BlockDate::select(['start_date', 'end_date', 'repeat_every_year'])
-            ->where('agency_id', auth()->check() ? userAgency('id') : agency('id'))
+            ->where('agency_id', $agency->id)
             ->where('is_global', true)
             ->get();
 
         // Fetch trip-specific block dates for the current agency and trip
         $tripBlockDates = BlockDate::select(['start_date', 'end_date', 'repeat_every_year'])
-            ->where('agency_id', auth()->check() ? userAgency('id') : agency('id'))
+            ->where('agency_id', $agency->id)
             ->where('trip_id', $trip->id)
             ->where('is_global', false)
             ->get();
@@ -48,12 +51,12 @@ class BlockDateService
                 $blockEndDate = Carbon::parse($blockDate->end_date);
 
                 // Handle dates with "repeat every year" enabled
-                $currentRepeatedBlockStartDate = $blockDate->repeat_every_year 
-                    ? $currentStartDate->format('Y') . '-' . $blockStartDate->format('m-d') 
+                $currentRepeatedBlockStartDate = $blockDate->repeat_every_year
+                    ? $currentStartDate->format('Y') . '-' . $blockStartDate->format('m-d')
                     : null;
 
-                $currentRepeatedBlockEndDate = $blockDate->repeat_every_year 
-                    ? $currentStartDate->format('Y') . '-' . $blockEndDate->format('m-d') 
+                $currentRepeatedBlockEndDate = $blockDate->repeat_every_year
+                    ? $currentStartDate->format('Y') . '-' . $blockEndDate->format('m-d')
                     : null;
 
                 // Check if the current start date falls within the block date range
@@ -73,8 +76,8 @@ class BlockDateService
                     });
                     break;
                 }
-                
-                
+
+
                 /**
                  * Checks if the block start date or block end date falls between the current start date and end date.
                  * If so, it filters out the expanded dates that fall within the block date range.

@@ -4,10 +4,12 @@ import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 
 interface PropsInterface {
     isActive?: boolean;
+    class?: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     isActive: false,
+    class: '',
 });
 
 const activeAccordion = ref<boolean>(props.isActive);
@@ -17,7 +19,8 @@ watch(() => props.isActive, () => activeAccordion.value = props.isActive);
 
 <template>
     <div class="">
-        <div class="flex justify-between items-center gap-4 cursor-pointer" @click="activeAccordion = !activeAccordion">
+        <div class="flex justify-between items-center gap-4 cursor-pointer"  :class="class"
+        @click="activeAccordion = !activeAccordion">
             <slot name="AccodionTitle"></slot>
             <span class="text-base-50 transition-all duration-300 ease-in-out"
                 :class="activeAccordion ? 'rotate-0' : 'rotate-180'">

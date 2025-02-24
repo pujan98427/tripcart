@@ -24,12 +24,12 @@ class TripBookingStatusCacheService extends BaseCacheService
     /**
      * Update the Redis cache for a given TripBookingStatus.
      *
-     * @param  $model
+     * @param  $tripBookingStatus
      * @return void
      */
-    public function updateCache($model): void
+    public function updateCache($tripBookingStatus): void
     {
-        $tripBooking = $model->load('trip');
+        $tripBooking = $tripBookingStatus->load('trip');
         if ($tripBooking->trip) {
             $this->tripCacheService->updateCache($tripBooking->trip);
         }
@@ -38,11 +38,11 @@ class TripBookingStatusCacheService extends BaseCacheService
     /**
      * Reset the cache for a given TripBookingStatus.
      *
-     * @param  $model
+     * @param  $tripBookingStatus
      * @return void
      */
-    public function resetCache($model): void
+    public function resetCache($tripBookingStatus): void
     {
-        $this->updateCache($model);
+        $this->updateCache($tripBookingStatus);
     }
 }
