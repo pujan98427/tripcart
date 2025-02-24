@@ -184,15 +184,13 @@ export const useImportStore = defineStore("useImportStore", {
                     const response = await importWordpressTrips({
                         trips: batch,
                     });
-                    this.tourImportCount += batch.length;
-
                 } catch (error) {
                     this.importErrors.push({
                         batch,
                         error: error.response?.data?.message || "Batch import failed",
                     });
                 } finally {
-
+                    this.tourImportCount += batch.length;
                 }
             }
             this.importSuccess = true;
