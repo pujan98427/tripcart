@@ -34,7 +34,7 @@ use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Config;
 use App\Models\EmailIntegration;
-
+use App\Services\Redis\Client\RedisService as ClientRedisService;
 class PageController extends Controller
 {
     use AgencyHomePage;
@@ -133,8 +133,14 @@ class PageController extends Controller
         $slug                = $request->route('slug');
         $parentSlug          = $request->route('parentSlug');
         $agency              = agency();
-        $domain              = $agency->domain;
         $seo                 = data_get($agency, "seo");
+        if(!isset($seo->page) || !$seo->page){
+            $redisService = new ClientRedisService;
+            $redisService->delete('agency');
+            $agency              = agency();
+            $seo                 = data_get($agency, "seo");
+        }
+        $domain              = $agency->domain;
         $agencyDomainURL     = agencyDomainURL();
         $site_url            = "$agencyDomainURL/$seo->page";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];

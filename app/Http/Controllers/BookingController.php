@@ -277,7 +277,7 @@ class BookingController extends Controller
         }
 
         $query = Booking::query();
-        $query->with(['trip', 'bookingDate'])->where("agency_id", userAgency('id'));
+        $query->with(['trip', 'bookingDate','travellers'])->where("agency_id", userAgency('id'));
 
         if (!blank($customDateFrom) or !blank($customDateTo)) {
             $query->whereBetween('starts_at', [$customDateFrom, $customDateTo]);
