@@ -42,6 +42,7 @@ use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayMethodsController;
 use App\Http\Controllers\GlobalRoomSettingController;
+use App\Http\Controllers\NoticeBarController;
 use App\Http\Controllers\RatingReviewController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SendGridController;
@@ -316,6 +317,15 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('/', [CookieConsentController::class, 'store']);
         Route::put('/{id}', [CookieConsentController::class, 'update']);
         Route::get('/get-create-meta', [CookieConsentController::class, 'getCreateMeta']);
+    });
+
+    /**
+     * Notice Bar APIs
+     */
+    Route::prefix('notice-bar')->group(function () {
+        Route::get('/', [NoticeBarController::class, 'index']);
+        Route::post('/', [NoticeBarController::class, 'store']);
+        Route::put('/{id}', [NoticeBarController::class, 'update']);
     });
 
     /**

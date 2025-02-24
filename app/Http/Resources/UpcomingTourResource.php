@@ -35,8 +35,13 @@ class UpcomingTourResource extends JsonResource
         $date = $bookingDate->date;
         $time = $bookingDate->time;
 
-        $bookingIds = BookingDate::where('date',  $date)->where('time', $time)->pluck('booking_id')->toArray();
-
+        $bookingIds = BookingDate::where('date', $date)
+        ->where('time', $time)
+        ->whereHas('trip_date', function($query) use ($tripId) {
+            $query->where('trip_id', $tripId);
+        })
+        ->pluck('booking_id')
+        ->toArray();
         $booking_data = Booking::whereIn('id', $bookingIds)
             ->with(['leadTraveller'])
             ->withCount('travellers')->get();

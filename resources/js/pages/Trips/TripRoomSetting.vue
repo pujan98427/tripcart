@@ -18,7 +18,7 @@ import TableLoader from "@/components/TableLoader.vue";
 import Input from "@/components/Input.vue";
 import AlertBox from "@/components/AlertBox.vue";
 import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
-
+import YoutubeSvg from "@/svgs/YoutubeSvg.vue";
 const useAuth = useAuthStore();
 
 const toast = createToaster();
@@ -153,7 +153,21 @@ async function update(is_toaster = true) {
 </script>
 <template>
     <div class="relative">
-        <h2 class="text-3xl text-base-90">Accommodation</h2>
+        <div class="flex items-center justify-between">
+            <h2 class="text-3xl text-base-90">Accommodation</h2>
+            <a
+                href="https://www.youtube.com/watch?v=kCnDy45o6uc"
+                rel="noopener noreferrer nofollow"
+                target="_blank"
+                class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
+            >
+                <span class="text-alert-red">
+                    <YoutubeSvg />
+                </span>
+                Video Tutorial
+            </a>
+        </div>
+        <div class="border-t border-base-30 my-2"></div>
         <Subdued>
         
             Provide flexible lodging options to suit every guest's preference.

@@ -6,15 +6,28 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Subdued from "@/components/Subdued.vue";
 import ReviewSetting from "./ReviewSetting.vue";
 import Show from "./Show.vue";
+import Button from "@/components/Button.vue";
 const currentActiveReview = ref({
     label: "All Reviews",
     key: "all-reviews",
 });
 
+const showRef = ref();
+const syncLoading = ref(false);
 const navigation = ref([
     { label: "All Reviews", key: "all-reviews" },
     { label: "Settings", key: "settings" },
 ]);
+const syncReviews = async () => {
+    try {
+        syncLoading.value = true;
+        await showRef.value?.syncReviews();
+    } finally {
+        syncLoading.value = false;
+    }
+};
+
+
 </script>
 <template>
     <Layout>
@@ -24,10 +37,39 @@ const navigation = ref([
             class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
         >
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
-                <h2 class="text-3xl text-base-90">Reviews</h2>
-                <Subdued>
-                    Configure and manage reviews from different platforms.
-                </Subdued>
+                <div class="flex justify-between items-center">
+                    <div class="">
+                        <h2 class="text-3xl text-base-90">Reviews</h2>
+                        <Subdued>
+                            Configure and manage reviews from different
+                            platforms.
+                        </Subdued>
+                    </div>
+                    <Button
+                        v-if="currentActiveReview.key == 'all-reviews'"
+                        @click="syncReviews"
+                        class="inline-flex items-center gap-2"
+                    >
+                    <span >
+                        <svg :class="{ 'animate-spin': syncLoading }"
+                            class="w-4 h-4"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                            />
+                        </svg>
+
+                    </span>
+                        Sync Reviews
+                    </Button>
+                </div>
                 <div class="border-b border-base-20 my-6">
                     <nav aria-label="Tabs" class="-mb-px flex space-x-5">
                         <button
@@ -46,7 +88,7 @@ const navigation = ref([
                     </nav>
                 </div>
                 <div class="" v-if="currentActiveReview.key == 'all-reviews'">
-                    <Show />
+                    <Show ref="showRef" />
                 </div>
                 <div class="" v-if="currentActiveReview.key == 'settings'">
                     <ReviewSetting />
