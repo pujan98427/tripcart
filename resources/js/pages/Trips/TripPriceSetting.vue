@@ -68,8 +68,15 @@ async function saveSinglePackage(payload: any = { is_toster: false }) {
         if (showToast && !isCatchError) {
             emitEvent("tripSavedEventHandler");
         }
+        // Clear any existing errors
+        priceError.value = {};
     } catch (error) {
-        toast.error("Error while saving price");
+        if (error.response?.data?.errors) {
+            toast.error("Please fix all the errors before saving.");
+            priceError.value = error.response.data.errors;
+        } else {
+            toast.error("Error while saving price.");
+        }
     } finally {
         useTrip.$resetLoading();
     }
@@ -116,12 +123,12 @@ async function saveMultiPackage(payload: any = {}) {
         if (response.status === 200 && showToast && !isCatchError) {
             emitEvent("tripSavedEventHandler");
         }
+        // Clear any existing errors
+        priceError.value = {};
     } catch (error) {
         if (error.response?.data?.errors) {
-            const validationErrors = Object.values(error.response.data.errors).flat();
-            validationErrors.forEach(error => toast.error(error));
-        } else if (error.response?.data?.message) {
-            toast.error(error.response.data.message);
+            toast.error("Please fix all the errors before saving.");
+            priceError.value = error.response.data.errors;
         } else {
             toast.error('Failed to save packages');
         }
@@ -174,6 +181,14 @@ watch(
     },
 );
 
+// Add interface for price error
+interface PriceError {
+    [key: string]: string[];
+}
+
+// Add priceError ref
+const priceError = ref<PriceError>({});
+
 onMounted(async () => {
     await store.dispatchGetAgencyProfile();
     await initializePackageType();
@@ -215,8 +230,7 @@ onBeforeUnmount(() => {
                         class="!z-[99999]"
                         :centerMode="true"
                         :bottomMode="true"
-                        >You can set multiple dates to specify when this tour is
-                        unavailable for booking.</ToolTip
+                        >Choose between a single or multiple package type for your trip.</ToolTip
                     >
                 </span>
             </div>
@@ -260,10 +274,14 @@ onBeforeUnmount(() => {
             </div>
         </div>
 
-        <TripSinglePackage v-if="packageStore.packageType === 'single'" />
+        <TripSinglePackage
+            v-if="packageStore.packageType === 'single'"
+            :priceError="priceError"
+        />
         <TripMultiPackage
             v-if="packageStore.packageType === 'multiple'"
             ref="multiPackageRef"
+            :priceError="priceError"
         />
 
         <div class="border-b border-base-30 mt- my-6"></div>
