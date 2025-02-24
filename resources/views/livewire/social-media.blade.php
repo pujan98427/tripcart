@@ -1,7 +1,7 @@
 <div
     class="social-media hidden lg:block my-8 lg:my-0 lg:absolute lg:h-full lg:top-0 lg:-left-[5px] lg:z-[9998] laptop-xl:-left-[60px] 2xl:-left-[80px]"
 >
-    <div class="sticky top-6">
+    <div class="sticky top-14 mt-14">
         <div class="flex flex-row flex-wrap lg:flex-col gap-4">
             @foreach ($socialMedia as $platform => $url)
                 <a

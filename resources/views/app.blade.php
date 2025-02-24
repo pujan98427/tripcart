@@ -72,15 +72,13 @@
 @endphp
 </body>
     @if (config('app.env') === 'production')
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "nbok3vpb87");
-    </script>
-    <script type="text/javascript">
-        window.$crisp=[];window.CRISP_WEBSITE_ID="c27d2d31-2d92-4cb8-b918-8a6011d46904";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();
-    </script>
+        <script type="text/javascript">
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "nbok3vpb87");
+        </script>
+        <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="c27d2d31-2d92-4cb8-b918-8a6011d46904";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
     @endif
 </html>

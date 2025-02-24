@@ -230,10 +230,11 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                             title=""
                             page="other_info" />
                     </section>
+                    @endif
+
                     <livewire:social-media
                         :trip="$trip" />
                 </div>
-                @endif
             </div>
 
             <div class="flex-[0_0_380px] hidden lg:block Booking-widget-container">
@@ -693,20 +694,8 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
         }
     }
 
-    function onSubmitCustomForm {
-        {
-            $formId
-        }
-    }(token) {
+    function onSubmitCustomForm{{ $formId }}(token) {
         document.getElementById(`CustomForm{{ $formId }}`).submit();
-    }
-
-    function onSubmitCustomForm {
-        {
-            $soldOutFormId
-        }
-    }(token) {
-        document.getElementById(`CustomForm{{ $soldOutFormId }}`).submit();
     }
 
     function timeComponent() {
