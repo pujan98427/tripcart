@@ -232,6 +232,7 @@ const cancelDelete = (): void => {
                                                     v-model="
                                                         globalRoomSetting.no_of_guests
                                                     "
+                                                    min="1"
                                                     class="!w-16"
                                                 />
                                             </td>
