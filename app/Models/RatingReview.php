@@ -12,6 +12,7 @@ use Illuminate\Routing\Pipeline;
 use App\QueryFilters\SearchReview;
 use App\QueryFilters\SearchType;
 use App\QueryFilters\SearchRating;
+use App\QueryFilters\ShowDisableReview;
 
 class RatingReview extends Model
 {
@@ -63,6 +64,7 @@ class RatingReview extends Model
                 SearchReview::class,
                 SearchType::class,
                 SearchRating::class,
+                ShowDisableReview::class,
             ])
             ->thenReturn()
             ->paginate(request()->input('perPage', 10));

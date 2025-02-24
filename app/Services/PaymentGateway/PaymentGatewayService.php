@@ -4,6 +4,7 @@ declare(strict_types = 1);
 
 namespace App\Services\PaymentGateway;
 
+use App\Enums\PaymentGatewayType;
 use App\Mail\RequestPaymentGateway;
 use App\Models\Agency;
 use App\Models\GatewayMethodConset;
@@ -62,23 +63,24 @@ class PaymentGatewayService
     public function updateMethodConset()
     {
         try {
-            if (PaymentLabel::active()->where('agency_id',userAgency('id'))->count() === 1) {
-                $activePaymentLabel = PaymentLabel::active()->where('agency_id',userAgency('id'))->first();
-                // Set all method consents as non-default
-                GatewayMethodConset::query()->update(['is_default' => false]);
-                Agency::pluck('id')->each(function ($id) use ($activePaymentLabel) {
-                    if(GatewayMethodConset::where(['default_payment_gateway_id'=> $activePaymentLabel->payment_gateway_id,'agency_id'=>$id])->first()){
-                        GatewayMethodConset::where(['default_payment_gateway_id'=> $activePaymentLabel->payment_gateway_id,'agency_id'=>$id])->update(['is_default' => true]);
-                    }else{
-                        GatewayMethodConset::create([
-                            'default_payment_gateway_id'=> $activePaymentLabel->payment_gateway_id,'agency_id'=>$id, 'is_default' => true,
-                            'gateway_methods'=>[],'privacy_consent'=>'I agree to'
-                        ]);
-                    }
-                });
+            $agencyID = userAgency('id');
+            $paymentLabel = PaymentLabel::active()->whereHas('paymentGateway')->where('agency_id', $agencyID);
+            $countQuery= clone $paymentLabel;
+            $activePaymentLabel = clone $paymentLabel;
+            if ($countQuery->count() === 1 && $activePayment = $activePaymentLabel->first()) {
+                $paymentID = $activePayment->payment_gateway_id;
+                GatewayMethodConset::query()->where('agency_id', $agencyID)->update(['is_default' => false]);
+                if(GatewayMethodConset::where(['default_payment_gateway_id'=> $paymentID,'agency_id'=>$agencyID])->exists()){
+                    GatewayMethodConset::where(['default_payment_gateway_id'=> $paymentID,'agency_id'=>$agencyID])->latest()->first()->update(['is_default' => true]);
+                }else{
+                    GatewayMethodConset::create([
+                        'default_payment_gateway_id'=> $paymentID,'agency_id'=>$agencyID, 'is_default' => true,
+                        'gateway_methods'=>[],'privacy_consent'=>'I agree to'
+                    ]);
+                }
             }
         } catch (\Exception $e) {
-            // Log or handle exception if needed
+            Log::error(['function'=>'updateMethodConset','message'=>$e->getMessage(),'trace'=>$e->getTraceAsString()]);
         }
     }
 }

@@ -129,18 +129,19 @@ function closeModal() {
 
 const handleGatewayToggleChange = async (index, status) => {
     try {
-        await updatePaymentGatewayStatus(paymentGateways.value[index].type, {
+        const response = await updatePaymentGatewayStatus(paymentGateways.value[index].type, {
             is_active: status,
-        }).then((response) => {
-            if (response.data?.status == "success") {
-                toast.success(
-                    response.data?.message ??
-                        "Payment gateway status updated successfully",
-                );
-            } else {
-                toast.error("Failed to update payment gateway status");
-            }
         });
+        
+        if (response.data?.status == "success") {
+            await authStore.fetchUser();
+            toast.success(
+                response.data?.message ??
+                    "Payment gateway status updated successfully",
+            );
+        } else {
+            toast.error("Failed to update payment gateway status");
+        }
     } catch (error) {
         toast.error(error.response.data.message);
     }

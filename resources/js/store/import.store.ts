@@ -1,4 +1,4 @@
-import { importWordpressPages, importWordpressPosts, importWordpressTrips } from "@/services/import";
+import { fetchData, fetchTourData, importWordpressPages, importWordpressPosts, importWordpressTrips } from "@/services/import";
 import { defineStore } from "pinia";
 
 export const useImportStore = defineStore("useImportStore", {
@@ -64,8 +64,11 @@ export const useImportStore = defineStore("useImportStore", {
         async dispatchFetchPosts() {
             this.fetchPostLoading = true;
             let posts = [];
-            const response = await fetch(`${this.websiteUrl}/wp-json/tripcart/v1/posts`);
-            posts = await response.json();
+            // const response = await fetch(`${this.websiteUrl}/wp-json/tripcart/v1/posts`);
+            const response = await fetchData({
+                websiteUrl: `${this.websiteUrl}/wp-json/tripcart/v1/posts`,
+            });
+            posts = response.data.data;
             this.allPosts = posts;
             this.postCount = posts.length;
             this.fetchPostLoading = false;
@@ -74,8 +77,11 @@ export const useImportStore = defineStore("useImportStore", {
         async dispatchFetchPages() {
             this.fetchPageLoading = true;
             let pages = [];
-            const response = await fetch(`${this.websiteUrl}/wp-json/tripcart/v1/pages`);
-            pages = await response.json();
+            // const response = await fetch(`${this.websiteUrl}/wp-json/tripcart/v1/pages`);
+            const response = await fetchData({
+                websiteUrl: `${this.websiteUrl}/wp-json/tripcart/v1/pages`,
+            });
+            pages = response.data.data;
             this.allPages = pages;
             this.pageCount = pages.length;
             this.fetchPageLoading = false;
@@ -86,8 +92,11 @@ export const useImportStore = defineStore("useImportStore", {
         async dispatchFetchTours() {
             this.fetchTourLoading = true;
             let tours = [];
-            const response = await fetch(`${this.websiteUrl}/wp-json/tripcart/v1/trips`);
-            tours = await response.json();
+            // const response = await fetch(`${this.websiteUrl}/wp-json/tripcart/v1/trips`);
+            const response = await fetchData({
+                websiteUrl: `${this.websiteUrl}/wp-json/tripcart/v1/trips`,
+            });
+            tours = await response.data.data;
             this.allTours = tours;
             this.tourCount = tours.length;
             this.fetchTourLoading = false;

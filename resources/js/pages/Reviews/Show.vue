@@ -132,6 +132,7 @@ const closeDropdown = async (event: Event) => {
             rating_review_id: review.id
         });
         showDropdown.value = null;
+        toast.success("Saved");
         document.removeEventListener("click", closeDropdown);
     }
 };
@@ -388,7 +389,7 @@ const syncReviews = async () => {
                                         <div
                                             class="text-tc_sm inline-flex text-[rgb(var(--base-color-70))] pl-2"
                                         >
-                                            {{ review.review_time }}
+                                            {{ review.review_time_formatted }}
                                         </div>
                                     </div>
                                 </figcaption>

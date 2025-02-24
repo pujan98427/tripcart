@@ -30,7 +30,7 @@
                             class="flex items-center gap-4 sm:flex-row flex-col"
                         >
                             <div
-                                class="font-semibold block text-[rgb(var(--base-color-100))]"
+                                class="flex items-center"
                             >
                                 @if ($reviews["selectedReview"] == "google")
                                     <x-svgs.GoogleFullLogoSvg />
@@ -155,7 +155,7 @@
                                         <div
                                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                                         >
-                                            {{ $review["review_time_formatted"] }}
+                                            {{ $review["review_time_formatted"]??\Carbon\Carbon::parse($review["review_time"])->format('M d, Y') }}
                                         </div>
                                     </div>
                                 </div>

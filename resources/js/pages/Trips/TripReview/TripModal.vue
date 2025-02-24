@@ -94,6 +94,7 @@ const filters = ref({
     sort_order: null,
     page: null,
     perPage: 20,
+    show_disable_review: false,
 });
 
 const emit = defineEmits(["close", "saveReview"]);
@@ -187,7 +188,7 @@ const toggleReview = (reviewId) => {
                                 :lists="[
                                     {
                                         value: null,
-                                        label: 'Select Platform',
+                                        label: 'All Platform',
                                     },
                                     {
                                         value: 'google',
@@ -288,7 +289,7 @@ const toggleReview = (reviewId) => {
                                                     <div
                                                         class="text-tc_sm inline-flex text-[rgb(var(--base-color-70))] pl-2"
                                                     >
-                                                        {{ review.review_time }}
+                                                        {{ review.review_time_formatted }}
                                                     </div>
                                                 </div>
                                             </figcaption>

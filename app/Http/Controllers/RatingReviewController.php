@@ -7,12 +7,17 @@ use App\Http\Resources\RatingReviewResource;
 use App\Models\RatingReview;
 use App\Services\RatingReviewService;
 use App\Models\Trip;
+use App\Services\Redis\Agency\RedisService;
 use App\Services\ReviewRetrivalService;
 use Illuminate\Http\Request;
 
 
 class RatingReviewController extends Controller
 {
+
+    public function __construct(
+        private readonly RedisService $redisService,
+    ) {}
 
     public function index()
     {
@@ -45,6 +50,7 @@ class RatingReviewController extends Controller
 
             // Sync the reviews with the trip
             $trip->ratingReviews()->sync($request->review_ids);
+            $this->redisService->flushAll("$trip->slug-review");
 
             return response()->json([
                 'message' => 'Reviews assigned successfully'
@@ -76,7 +82,7 @@ class RatingReviewController extends Controller
 
             // Remove the specified reviews from the trip
             $trip->ratingReviews()->detach($request->review_ids);
-
+            $this->redisService->flushAll("$trip->slug-review");
             return response()->json([
                 'message' => 'Reviews removed successfully'
             ]);
@@ -98,6 +104,7 @@ class RatingReviewController extends Controller
         foreach ($request->selected_trips as $trip_slug) {
             $trip = Trip::where('slug', $trip_slug)->where('agency_id', userAgency('id'))->first();
             $trip->ratingReviews()->syncWithoutDetaching($ratingReview);
+            $this->redisService->flushAll("$trip->slug-review");
         }
         return response()->json([
             'message' => 'Trips assigned successfully'
@@ -107,7 +114,7 @@ class RatingReviewController extends Controller
     public function getTripReviews($tripSlug)
     {
         $trip = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first();
-        $reviews = RatingReviewResource::collection($trip->ratingReviews);
+        $reviews = RatingReviewResource::collection($trip->ratingReviews->where('disable_review', false));
         $show_review = $trip->show_review;
         $selected_reviews = $trip->ratingReviews()->pluck('rating_reviews.id')->toArray();
         return response()->json([
@@ -130,8 +137,12 @@ class RatingReviewController extends Controller
         $trip->save();
         $selected_reviews = explode(',', $request->selected_reviews);
         $trip->ratingReviews()->detach();
+        $this->redisService->flushAll("$trip->slug-review");
+        $this->redisService->flushAll("$trip->slug");
         foreach ($selected_reviews as $review) {
-            $trip->ratingReviews()->syncWithoutDetaching($review);
+            if ($review != '') {
+                $trip->ratingReviews()->syncWithoutDetaching($review);
+            }
         }
         return response()->json([
             'message' => 'Reviews stored successfully'
@@ -142,6 +153,7 @@ class RatingReviewController extends Controller
     {
         $trip = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first();
         $trip->ratingReviews()->detach($id);
+        $this->redisService->flushAll("$trip->slug-review");
         return response()->json([
             'message' => 'Review deleted successfully'
         ]);
@@ -150,7 +162,7 @@ class RatingReviewController extends Controller
     public function disableReview($reviewId)
     {
         $review = RatingReview::where('id', $reviewId)->where('agency_id', userAgency('id'))->first();
-        $review->disable_review = true;
+        $review->disable_review = !$review->disable_review;
         $review->save();
         return response()->json([
             'message' => 'Review disabled successfully'
@@ -160,6 +172,7 @@ class RatingReviewController extends Controller
     public function syncPlatformReviews()
     {
         ReviewRetrivalService::syncRatingReviews(userAgency());
+        $this->redisService->flushAll();
         return response()->json([
             'message' => 'Reviews synced successfully'
         ]);

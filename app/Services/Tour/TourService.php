@@ -41,7 +41,8 @@ class TourService
             'difficultyLevel',
             'defaultImage.image',
             'defaultPrice',
-            'customBookingLink'
+            'customBookingLink',
+            'ratingReviews',
         ]);
     }
 
