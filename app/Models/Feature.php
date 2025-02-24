@@ -21,6 +21,7 @@ class Feature extends Model
         'is_reCaptcha_enabled',
         'is_group_size_enabled',
         'is_cookie_consent_enabled',
+        'is_notice_bar_enabled',
         'custom_scripts_header',
         'custom_scripts_body',
         'custom_scripts_footer',
@@ -35,6 +36,7 @@ class Feature extends Model
         'is_custom_script_enabled' => 'boolean',
         'is_custom_css_enabled' => 'boolean',
         'is_reCaptcha_enabled' => 'boolean',
+        
     ];
 
     public function user(): BelongsTo
