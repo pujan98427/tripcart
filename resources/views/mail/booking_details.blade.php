@@ -223,6 +223,8 @@
             <strong class="text-tc_xl text-base-100">Traveller {{ $loop->iteration }}</strong>
             @if ($traveller->email || $loop->index === 0)
                 <span class="text-tc_xl">(Lead Traveller)</span>
+            @elseif($traveller->category && $traveller->category->label)
+                <span class="text-tc_xl">({{ $traveller->category->label }})</span>
             @endif
         </p>
         <div class="border-b border-base-30 mt-4 mb-6"></div>
