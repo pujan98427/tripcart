@@ -401,9 +401,9 @@ const currentPackageCategory = ref(0);
                                                 class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
                                             >
                                                 <span
-                                                    v-if="currency.length > 0"
+                                                    v-if="packageStore.currency.length > 0"
                                                     class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                                    >({{ currency }})</span
+                                                    >({{ packageStore.currency }})</span
                                                 >
                                                 <Input
                                                     class="w-full border-transparent"
@@ -464,9 +464,9 @@ const currentPackageCategory = ref(0);
                                                 class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
                                             >
                                                 <span
-                                                    v-if="currency.length > 0"
+                                                    v-if="packageStore.currency.length > 0"
                                                     class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                                    >({{ currency }})</span
+                                                    >({{ packageStore.currency }})</span
                                                 >
                                                 <Input
                                                     class="w-full border-transparent"

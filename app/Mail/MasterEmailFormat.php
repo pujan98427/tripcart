@@ -28,7 +28,8 @@ class MasterEmailFormat extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            new Address($this->sender_information['sender_address'], $this->sender_information['user_name']),
+            from: new Address($this->sender_information['from_email'], $this->sender_information['user_name']),
+            to: [new Address($this->sender_information['sender_address'])],
             replyTo: [
                 new Address($this->sender_information['from_email'], $this->sender_information['user_name']),
             ],

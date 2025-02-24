@@ -51,7 +51,11 @@ class ProcessSequenceEntriesExecutionJob implements ShouldQueue
                 $email_used_percentage = 0;
             } else {
                 $usages = agencyUsages($entry->agency_id);
-                $email_used_percentage = $usages['email_used_percentage'];
+                if (!isset($usages['email_used_percentage'])) {
+                    $email_used_percentage = 0;
+                } else {
+                    $email_used_percentage = $usages['email_used_percentage'];
+                }
             }
             if ($email_used_percentage < 100) {
                 $carbonatedTime = Carbon::parse($entry->execute_at);
