@@ -1,8 +1,8 @@
 @extends("layouts.master", [
-    "class" => "trip-detail-page " . "trip-id-" . ($tripId)
+"class" => "trip-detail-page " . "trip-id-" . ($tripId)
 ])
 @php
-$tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip['duration_value_day'] .' '. $translations['Days'] )
+$tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['duration_value_day'] .' '. $translations['Days'] )
 @endphp
 @section("meta")
 @include(
@@ -64,69 +64,65 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
 @section("content")
 @livewire("header")
 
-    {{-- Image gallery Section --}}
-    <livewire:trip-gallery
-        :galleries="$galleries"
-        :slide_galleries="$slide_galleries"
-        :counter="$agency->getValue('trip_gallery_layout')"
-    />
+{{-- Image gallery Section --}}
+<livewire:trip-gallery
+    :galleries="$galleries"
+    :slide_galleries="$slide_galleries"
+    :counter="$agency->getValue('trip_gallery_layout')" />
 
 
-    <div x-data="{ modal: @json($errors->any()), soldOutModal : @json($errors->any()), toggleDate: false }">
-        <div class="container-1320 mx-auto">
-            <div class="mt-6">
-                @if ($breadcrumb_settings["enabled"])
-                    <livewire:bread-crumb
-                        :breadcrumbs="$breadcrumbs"
-                        :breadcrumb_settings="$breadcrumb_settings"
-                    />
-                @endif
-            </div>
-            <div class="mt-2 md:mt-4 flex flex-col lg:flex-row gap-10">
-                <div class="flex-1">
-                    <h1 class="text-tc_5xl trip-title">{{$tripTitle }}</h1>
-                   
+<div x-data="{ modal: @json($errors->any()), soldOutModal : @json($errors->any()), toggleDate: false }">
+    <div class="container-1320 mx-auto">
+        <div class="mt-6">
+            @if ($breadcrumb_settings["enabled"])
+            <livewire:bread-crumb
+                :breadcrumbs="$breadcrumbs"
+                :breadcrumb_settings="$breadcrumb_settings" />
+            @endif
+        </div>
+        <div class="mt-2 md:mt-4 flex flex-col lg:flex-row gap-10">
+            <div class="flex-1">
+                <h1 class="text-tc_5xl trip-title">{{$tripTitle }}</h1>
+
                 {{-- Trip Info Section --}}
 
-                    <div class="mb-10">
-                        <livewire:trip-info
-                            :tripInfos="$tripInfos"
+                <div class="mb-10">
+                    <livewire:trip-info
+                        :tripInfos="$tripInfos"
+                        :tripType="$tripType"
+                        :hours="$hours"
+                        :minutes="$minutes" />
+                    <div class="lg:hidden mt-6">
+                        <livewire:trip-booking-widget
                             :tripType="$tripType"
-                            :hours="$hours"
-                            :minutes="$minutes"
-                        />
-                        <div class="lg:hidden mt-6">
-                            <livewire:trip-booking-widget
-                                :tripType="$tripType"
-                                :preview="$preview"
-                                :pricing="$pricing"
-                                :currency="$currency"
-                                :highlight="$highlight"
-                                :inquiryFormInfo="$inquiryFormInfo"
-                                :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
-                                :index="1"
-                                :tripadvisor_reviews="$tripadvisor_reviews"
-                                :google_reviews="$google_reviews"
-                                :trustpilot_reviews="$trustpilot_reviews"
-                                :review_count="$review_count"
-                                :rating_value="$rating_value"
-                                :contact_numbers="$contactNumbers"
-                            />
-                        </div>
+                            :preview="$preview"
+                            :pricing="$pricing"
+                            :currency="$currency"
+                            :highlight="$highlight"
+                            :inquiryFormInfo="$inquiryFormInfo"
+                            :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
+                            :index="1"
+                            :tripadvisor_reviews="$tripadvisor_reviews"
+                            :google_reviews="$google_reviews"
+                            :trustpilot_reviews="$trustpilot_reviews"
+                            :review_count="$review_count"
+                            :rating_value="$rating_value"
+                            :contact_numbers="$contactNumbers" />
                     </div>
+                </div>
 
+                <div class="relative lg:pl-14 laptop-xl:pl-0">
+                    @php
+                    $hasTripDescription =
+                    $tripDescription !== "" &&
+                    $tripDescription !== '""' &&
+                    $tripDescription !== null &&
+                    $tripDescription !== "null";
+                    @endphp
 
-                @php
-                $hasTripDescription =
-                $tripDescription !== "" &&
-                $tripDescription !== '""' &&
-                $tripDescription !== null &&
-                $tripDescription !== "null";
-                @endphp
-
-                <div
-                    class="mb-8 sticky pt-2 top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998] trip-nav">
-                    <livewire:trip-detail-nav :trip="[
+                    <div
+                        class="mb-8 sticky pt-2 top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998] trip-nav">
+                        <livewire:trip-detail-nav :trip="[
                             'tripType' => $tripType,
                             'overview' => $hasTripDescription,
                             'itinerary' => $itineraries && count($itineraries) > 0 ? true : false,
@@ -137,194 +133,185 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                             'other_infos' => $other_info != 'null' && $other_info && json_decode($other_info)->blocks ? true : false,
                             'reviews' => ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews) ? true : false,
                         ]" />
-                </div>
+                    </div>
                     @if ($hasTripDescription)
-                        <section
-                            id="overview"
-                            class="lg:mb-16 mb-8 scroll-mt-16"
-                        >
-                            <x-overview
-                                :content="$tripDescription"
-                                title=""
-                                page="trip_description"
-                            />
+                    <section
+                        id="overview"
+                        class="lg:mb-16 mb-8 scroll-mt-16">
+                        <x-overview
+                            :content="$tripDescription"
+                            title=""
+                            page="trip_description" />
 
-                        </section>
+                    </section>
                     @endif
 
                     @if ($itineraries && count($itineraries))
-                        <section
-                            id="itinerary"
-                            class="lg:mb-16 mb-8 scroll-mt-16 trip-itinerary"
-                        >
-                            <livewire:trip-detail-itinerary
-                                :tripItineraryTitle="$itinerary_title ?: 'Tour Itinerary'"
-                                :tripType="$tripType"
-                                :itineraries="$itineraries"
-                                :durationType="$durationType"
-                                :galleries="$galleries"
-                                :agency="$agency"
-                            />
-                        </section>
+                    <section
+                        id="itinerary"
+                        class="lg:mb-16 mb-8 scroll-mt-16 trip-itinerary">
+                        <livewire:trip-detail-itinerary
+                            :tripItineraryTitle="$itinerary_title ?: 'Tour Itinerary'"
+                            :tripType="$tripType"
+                            :itineraries="$itineraries"
+                            :durationType="$durationType"
+                            :galleries="$galleries"
+                            :agency="$agency" />
+                    </section>
                     @endif
 
                     @if ($hasIncludeExcludes)
-                        <section
-                            id="includeExclude"
-                            class="include-exclude lg:mb-16 mb-8 scroll-mt-16"
-                        >
-                            <livewire:trip-include-exclude
-                                :includeExcludes="$includeExcludes"
-                            />
-                        </section>
+                    <section
+                        id="includeExclude"
+                        class="include-exclude lg:mb-16 mb-8 scroll-mt-16">
+                        <livewire:trip-include-exclude
+                            :includeExcludes="$includeExcludes" />
+                    </section>
                     @endif
-{{--                    <section--}}
-{{--                            id="packages"--}}
-{{--                            class="packages lg:mb-16 mb-8 scroll-mt-16"--}}
-{{--                        >--}}
-{{--                        <x-package />--}}
-{{--                    </section>--}}
+                    {{-- <section--}}
+                    {{-- id="packages"--}}
+                    {{-- class="packages lg:mb-16 mb-8 scroll-mt-16"--}}
+                    {{-- >--}}
+                    {{-- <x-package />--}}
+                    {{-- </section>--}}
                     @if ($dates && count($dates["dates"]) > 0 && $tripType != "single day")
-                        <section
-                            id="availability"
-                            class="lg:mb-16 mb-8 scroll-mt-16 trip-availability"
-                        >
-                            <livewire:departure-availability
-                                :pricing="$pricing"
-                                :dates="$dates"
-                                :currency="$currency"
-                                :groupDiscounts="$groupDiscounts"
-                                :cutOfTime="$cutOfDetail['cutoff_time']"
-                                :cutOfUnit="$cutOfDetail['cutoff_type']"
-                                :isPreview="isset($preview) ? $preview : false"
-                                :inquiryFormInfo="$inquiryFormInfo"
-                                :soldOutFormInfo="$soldOutFormInfo"
-                                :groupSizeTitles="$groupSizeTitles"
-                                :show_custom_booking_link="$show_custom_booking_link"
-                                :custom_booking_link="$custom_booking_link"
-                            />
-                        </section>
+                    <section
+                        id="availability"
+                        class="lg:mb-16 mb-8 scroll-mt-16 trip-availability">
+                        <livewire:departure-availability
+                            :pricing="$pricing"
+                            :dates="$dates"
+                            :currency="$currency"
+                            :groupDiscounts="$groupDiscounts"
+                            :cutOfTime="$cutOfDetail['cutoff_time']"
+                            :cutOfUnit="$cutOfDetail['cutoff_type']"
+                            :isPreview="isset($preview) ? $preview : false"
+                            :inquiryFormInfo="$inquiryFormInfo"
+                            :soldOutFormInfo="$soldOutFormInfo"
+                            :groupSizeTitles="$groupSizeTitles"
+                            :show_custom_booking_link="$show_custom_booking_link"
+                            :custom_booking_link="$custom_booking_link" />
+                    </section>
                     @endif
 
                     @if ($map && ($map["map_image"] || $map["iframe"]))
                         <section id="map" class="lg:mb-16 mb-8 scroll-mt-16">
-                            <livewire:trip-map :map="$map" lazy />
+                            <livewire:trip-map :map="$map"  />
                         </section>
+
                     @endif
 
                     @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
-                        <section
-                            id="tripcart-review"
-                            class="lg:mb-16 mb-8 scroll-mt-16"
-                        >
-                            <livewire:trip-review
-                                :review_label="$review_label"
-                                :tripadvisor_reviews="$tripadvisor_reviews"
-                                :google_reviews="$google_reviews"
-                                :trustpilot_reviews="$trustpilot_reviews"
-                            />
-                        </section>
+                    <section
+                        id="reviews"
+                        class="lg:mb-16 mb-8 scroll-mt-16">
+                        <livewire:trip-review
+                            :review_label="$review_label"
+                            :tripadvisor_reviews="$tripadvisor_reviews"
+                            :google_reviews="$google_reviews"
+                            :trustpilot_reviews="$trustpilot_reviews" />
+                    </section>
                     @endif
 
                     @if ($faqs && count($faqs))
-                        <section id="faq" class="lg:mb-16 mb-8 scroll-mt-16">
-                            <livewire:trip-faqs
-                                :faqs="$faqs"
-                                :faqSectionTitle="$faq_section_title"
-                            />
-                        </section>
+                    <section id="faq" class="lg:mb-16 mb-8 scroll-mt-16">
+                        <livewire:trip-faqs
+                            :faqs="$faqs"
+                            :faqSectionTitle="$faq_section_title" />
+                    </section>
                     @endif
 
                     @if ($other_info)
-                        <section
-                            id="other_infos"
-                            class="lg:mb-16 mb-8 scroll-mt-16"
-                        >
-                            <x-overview
-                                :content="$other_info"
-                                title=""
-                                page="other_info"
-                            />
-                        </section>
+                    <section
+                        id="other_infos"
+                        class="lg:mb-16 mb-8 scroll-mt-16">
+                        <x-overview
+                            :content="$other_info"
+                            title=""
+                            page="other_info" />
+                    </section>
                     @endif
-                </div>
 
-                <div class="flex-[0_0_380px] hidden lg:block Booking-widget-container" >
-
-                    <livewire:trip-booking-widget
-                        :tripType="$tripType"
-                        :preview="$preview"
-                        :pricing="$pricing"
-                        :currency="$currency"
-                        :highlight="$highlight"
-                        :inquiryFormInfo="$inquiryFormInfo"
-                        :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
-                        :index="2"
-                        :tripadvisor_reviews="$tripadvisor_reviews"
-                        :google_reviews="$google_reviews"
-                        :trustpilot_reviews="$trustpilot_reviews"
-                        :review_count="$review_count"
-                        :rating_value="$rating_value"
-                        :contact_numbers="$contactNumbers"
-                        :show_custom_booking_link="$show_custom_booking_link"
-                        :custom_booking_link="$custom_booking_link"
-                    />
-
+                    <livewire:social-media
+                        :trip="$trip" />
                 </div>
             </div>
+
+            <div class="flex-[0_0_380px] hidden lg:block Booking-widget-container">
+
+                <livewire:trip-booking-widget
+                    :tripType="$tripType"
+                    :preview="$preview"
+                    :pricing="$pricing"
+                    :currency="$currency"
+                    :highlight="$highlight"
+                    :inquiryFormInfo="$inquiryFormInfo"
+                    :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
+                    :index="2"
+                    :tripadvisor_reviews="$tripadvisor_reviews"
+                    :google_reviews="$google_reviews"
+                    :trustpilot_reviews="$trustpilot_reviews"
+                    :review_count="$review_count"
+                    :rating_value="$rating_value"
+                    :contact_numbers="$contactNumbers"
+                    :show_custom_booking_link="$show_custom_booking_link"
+                    :custom_booking_link="$custom_booking_link" />
+
+            </div>
         </div>
-        @if ($dates && count($dates['dates']) > 0 || $pricing["discount_price"] || $pricing["starting_price"])
-            <div
-                class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
-                x-data="{ pricingBox: false }"
-                @scroll.window="pricingBox = true"
-                x-show="pricingBox"
-                x-transition:enter="transition-transform duration-300 ease-in-out"
-                x-transition:enter-start="opacity-0 transform translate-y-full"
-                x-transition:enter-end="opacity-100 transform translate-y-0"
-                x-transition:leave="transition-transform duration-700 ease"
-                x-transition:leave-start="opacity-100 transform translate-y-0"
-                x-transition:leave-end="opacity-0 transform translate-y-full"
-                x-cloak
-            >
-                <div class="flex py-4 px-5 items-center  {{$pricing["discount_price"] || $pricing["starting_price"] ? 'justify-between':'justify-center'}}">
-                   
-                        @if($pricing["discount_price"] || $pricing["starting_price"])
-                            <div class="">
-                                @if($pricing['starting_price'] > $pricing['discount_price'])
-                                    <span class="text-tc_xs font-semibold mb-1">
-                                    {{ $translations['From'] }}
-                                    <del class="text-[rgb(var(--base-color-40))]">
-                                        {{ $currency }}{{ $pricing["starting_price"] }}
-                                    </del>
-                                </span>
-                                @endif
-                                <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
-                                    {{ $currency }}{{ $pricing["discount_price"] }}
-                                </strong>
-                            </div>
-                        @endif
-                        @if(!$show_custom_booking_link)
-                            @if ($dates && count($dates['dates']) > 0)
-                                <div class="">
-                                    @if($tripType == 'single day')
-                                        @if($preview==true)
+        <livewire:social-media-mobile :trip="$trip" />
+    </div>
+    @if ($dates && count($dates['dates']) > 0 || $pricing["discount_price"] || $pricing["starting_price"])
+    <div
+        class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
+        x-data="{ pricingBox: false }"
+        @scroll.window="pricingBox = true"
+        x-show="pricingBox"
+        x-transition:enter="transition-transform duration-300 ease-in-out"
+        x-transition:enter-start="opacity-0 transform translate-y-full"
+        x-transition:enter-end="opacity-100 transform translate-y-0"
+        x-transition:leave="transition-transform duration-700 ease"
+        x-transition:leave-start="opacity-100 transform translate-y-0"
+        x-transition:leave-end="opacity-0 transform translate-y-full"
+        x-cloak>
+        <div class="flex py-4 px-5 items-center  {{$pricing["discount_price"] || $pricing["starting_price"] ? 'justify-between':'justify-center'}}">
 
-                                            <x-button class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                                Choose your date
-                                            </x-button>
-                                        @else
-                                            <x-button  x-on:click="toggleDate = !toggleDate" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                                Choose your date
-                                            </x-button>
-                                        @endif
-                                    @else
-                                        <x-button link="true" href="#availability" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                            Choose your date
-                                        </x-button>
-                                    @endif
+            @if($pricing["discount_price"] || $pricing["starting_price"])
+            <div class="">
+                @if($pricing['starting_price'] > $pricing['discount_price'])
+                <span class="text-tc_xs font-semibold mb-1">
+                    {{ $translations['From'] }}
+                    <del class="text-[rgb(var(--base-color-40))]">
+                        {{ $currency }}{{ $pricing["starting_price"] }}
+                    </del>
+                </span>
+                @endif
+                <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
+                    {{ $currency }}{{ $pricing["discount_price"] }}
+                </strong>
+            </div>
+            @endif
+            @if(!$show_custom_booking_link)
+            @if ($dates && count($dates['dates']) > 0)
+            <div class="">
+                @if($tripType == 'single day')
+                @if($preview==true)
 
-                                    {{--
+                <x-button class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                    Choose your date
+                </x-button>
+                @else
+                <x-button x-on:click="toggleDate = !toggleDate" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                    Choose your date
+                </x-button>
+                @endif
+                @else
+                <x-button link="true" href="#availability" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                    Choose your date
+                </x-button>
+                @endif
+
+                {{--
                                         @if ($isChooseDateButtonEnabled)
                                         @if ($tripType == "single day")
                                         <x-button
@@ -344,175 +331,153 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                                         @endif
                                         @endif
                                     --}}
-                                </div>
-                            @endif
-                        @else
-                            <livewire:custom-booking-link
-                                :custom_booking_link="$custom_booking_link"
-                                :translations="$translations"
-                                :show_custom_booking_link="$show_custom_booking_link"
-                                :custom_booking_link="$custom_booking_link"
-                            />
-                          
-                        @endif
-                </div>
             </div>
-        @endif
-        @if ($inquiryFormInfo)
+            @endif
+            @else
+            <livewire:custom-booking-link
+                :custom_booking_link="$custom_booking_link"
+                :translations="$translations"
+                :show_custom_booking_link="$show_custom_booking_link"
+                :custom_booking_link="$custom_booking_link" />
+
+            @endif
+        </div>
+    </div>
+    @endif
+    @if ($inquiryFormInfo)
+    <div
+        class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
+        x-transition:enter="transition ease-out duration-100"
+        x-transition:enter-start="transform opacity-0 scale-95"
+        x-transition:enter-end="transform opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-75"
+        x-transition:leave-start="transform opacity-100 scale-100"
+        x-transition:leave-end="transform opacity-0 scale-95"
+        x-cloak
+        x-init="modal"
+        x-show="modal">
+        <div
+            class="flex justify-center relative z-1 items-center h-full w-full p-4">
             <div
-                class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
-                x-transition:enter="transition ease-out duration-100"
-                x-transition:enter-start="transform opacity-0 scale-95"
-                x-transition:enter-end="transform opacity-100 scale-100"
-                x-transition:leave="transition ease-in duration-75"
-                x-transition:leave-start="transform opacity-100 scale-100"
-                x-transition:leave-end="transform opacity-0 scale-95"
-                x-cloak
-                x-init="modal"
-                x-show="modal"
-            >
-                <div
-                    class="flex justify-center relative z-1 items-center h-full w-full p-4"
-                >
-                    <div
-                        class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
-                        x-on:click="modal = !modal"
-                    ></div>
+                class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
+                x-on:click="modal = !modal"></div>
 
-                    <div
-                        class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]"
-                    >
-                        <div
-                            class="bg-white relative rounded-2xl p-8 min-h-[440px]"
-                        >
-                            <h3 class="text-tc_lg">
-                                {{ $inquiryFormInfo["title"] }}
-                            </h3>
-                            <button
-                                class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
-                                x-on:click="modal = !modal"
-                            >
-                                <x-svgs.CrossSvg />
-                            </button>
-                            <div
-                                class="border-b border-[rgb(var(--base-color-30))] my-6"
-                            ></div>
-
-                            {!! $inquiryFormInfo["form"] !!}
-                            <input
-                                type="hidden"
-                                name="pageable_id"
-                                form="CustomForm{{$formId}}"
-                                value="{{ $pageable["id"] }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="pageable_type"
-                                form="CustomForm{{$formId}}"
-                                value="{{ $pageable["type"] }}"
-                            />
-                        </div>
-                    </div>
-                </div>
-            </div>
-        @endif
-
-        @if ($soldOutFormInfo)
             <div
-                class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
-                x-transition:enter="transition ease-out duration-100"
-                x-transition:enter-start="transform opacity-0 scale-95"
-                x-transition:enter-end="transform opacity-100 scale-100"
-                x-transition:leave="transition ease-in duration-75"
-                x-transition:leave-start="transform opacity-100 scale-100"
-                x-transition:leave-end="transform opacity-0 scale-95"
-                x-cloak
-                x-init="soldOutModal"
-                x-show="soldOutModal"
-            >
+                class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
                 <div
-                    class="flex justify-center relative z-1 items-center h-full w-full p-4"
-                >
+                    class="bg-white relative rounded-2xl p-8 min-h-[440px]">
+                    <h3 class="text-tc_lg">
+                        {{ $inquiryFormInfo["title"] }}
+                    </h3>
+                    <button
+                        class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
+                        x-on:click="modal = !modal">
+                        <x-svgs.CrossSvg />
+                    </button>
                     <div
-                        class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
-                        x-on:click="soldOutModal = !soldOutModal"
-                    ></div>
+                        class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
 
-                    <div
-                        class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]"
-                    >
-                        <div
-                            class="bg-white relative rounded-2xl p-8 min-h-[440px]"
-                        >
-                            <h3 class="text-tc_lg">
-                                {{ $soldOutFormInfo["title"] }}
-                            </h3>
-                            <button
-                                class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
-                                x-on:click="soldOutModal = !soldOutModal"
-                            >
-                                <x-svgs.CrossSvg />
-                            </button>
-                            <div
-                                class="border-b border-[rgb(var(--base-color-30))] my-6"
-                            ></div>
-
-                            {!! $soldOutFormInfo["form"] !!}
-                            <input
-                                type="hidden"
-                                name="pageable_id"
-                                form="CustomForm{{$soldOutFormId}}"
-                                value="{{ $pageable["id"] }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="pageable_type"
-                                form="CustomForm{{$soldOutFormId}}"
-                                value="{{ $pageable["type"] }}"
-                            />
-                        </div>
-                    </div>
+                    {!! $inquiryFormInfo["form"] !!}
+                    <input
+                        type="hidden"
+                        name="pageable_id"
+                        form="CustomForm{{$formId}}"
+                        value="{{ $pageable["id"] }}" />
+                    <input
+                        type="hidden"
+                        name="pageable_type"
+                        form="CustomForm{{$formId}}"
+                        value="{{ $pageable["type"] }}" />
                 </div>
             </div>
-        @endif
+        </div>
+    </div>
+    @endif
 
-        @if ($related_trips && count($related_trips) > 0)
-            <div class="container-1320 mx-auto mt-8 lg:mt-14">
-                <section id="related_trips" class="lg:mb-16 mb-8 scroll-mt-16">
-                    <x-related-trips
-                        :trips="$related_trips"
-                        :seoTripSlug="$seo->trip"
-                        :seoDestinationSlug="$seo->destination"
-                        :currency="$currency"
-                        :title="$translations['Related Tours']"
-                    />
-                </section>
-            </div>
-        @endif
-
-        @if (session("message"))
+    @if ($soldOutFormInfo)
+    <div
+        class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
+        x-transition:enter="transition ease-out duration-100"
+        x-transition:enter-start="transform opacity-0 scale-95"
+        x-transition:enter-end="transform opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-75"
+        x-transition:leave-start="transform opacity-100 scale-100"
+        x-transition:leave-end="transform opacity-0 scale-95"
+        x-cloak
+        x-init="soldOutModal"
+        x-show="soldOutModal">
+        <div
+            class="flex justify-center relative z-1 items-center h-full w-full p-4">
             <div
-                id="toast-body"
-                class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]"
-                style="display: block"
-            >
+                class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
+                x-on:click="soldOutModal = !soldOutModal"></div>
+
+            <div
+                class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
                 <div
-                    class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]"
-                >
-                    <p>{{ session("message") }}</p>
+                    class="bg-white relative rounded-2xl p-8 min-h-[440px]">
+                    <h3 class="text-tc_lg">
+                        {{ $soldOutFormInfo["title"] }}
+                    </h3>
+                    <button
+                        class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
+                        x-on:click="soldOutModal = !soldOutModal">
+                        <x-svgs.CrossSvg />
+                    </button>
+                    <div
+                        class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+
+                    {!! $soldOutFormInfo["form"] !!}
+                    <input
+                        type="hidden"
+                        name="pageable_id"
+                        form="CustomForm{{$soldOutFormId}}"
+                        value="{{ $pageable["id"] }}" />
+                    <input
+                        type="hidden"
+                        name="pageable_type"
+                        form="CustomForm{{$soldOutFormId}}"
+                        value="{{ $pageable["type"] }}" />
                 </div>
             </div>
-            <script>
-                setTimeout(function () {
-                    var toastBody = document.getElementById('toast-body');
-                    if (toastBody) {
-                        toastBody.style.display = 'none';
-                    }
-                }, 5000);
-            </script>
-        @endif
+        </div>
+    </div>
+    @endif
 
-        <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
+    @if ($related_trips && count($related_trips) > 0)
+    <div class="container-1320 mx-auto mt-8 lg:mt-14">
+        <section id="related_trips" class="lg:mb-16 mb-8 scroll-mt-16">
+            <x-related-trips
+                :trips="$related_trips"
+                :seoTripSlug="$seo->trip"
+                :seoDestinationSlug="$seo->destination"
+                :currency="$currency"
+                :title="$translations['Related Tours']" />
+        </section>
+    </div>
+    @endif
+
+    @if (session("message"))
+    <div
+        id="toast-body"
+        class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]"
+        style="display: block">
+        <div
+            class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]">
+            <p>{{ session("message") }}</p>
+        </div>
+    </div>
+    <script>
+        setTimeout(function() {
+            var toastBody = document.getElementById('toast-body');
+            if (toastBody) {
+                toastBody.style.display = 'none';
+            }
+        }, 5000);
+    </script>
+    @endif
+
+    <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
         x-cloak :class="toggleDate ? '' : 'translate-x-full'">
         <div class="max-w-[485px] w-screen pointer-events-auto">
             <div x-data="initializeData({{json_encode($priceCategories)}})" @counter-event-changed.window="validateAvailability($event.detail)"
@@ -531,64 +496,64 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
 
                 <div class="px-8 space-y-2">
                     <template x-for="(category, index) in categories" :key="index">
-                    <div class="flex items-center justify-between">
-                        <div class="">
-                            <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
-                                <span x-text="category.label"></span>
-                                <template x-if="category.age_group">
-                                    <span>
-                                        (<span x-text="category.age_group"></span>)
+                        <div class="flex items-center justify-between">
+                            <div class="">
+                                <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
+                                    <span x-text="category.label"></span>
+                                    <template x-if="category.age_group">
+                                        <span>
+                                            (<span x-text="category.age_group"></span>)
 
-                                    </span>
-                                </template>
-                                <template x-if="category.description">
-                                    <span
-                                    class="cursor-pointer inline-block text-[rgb(var(--base-color-50))] group relative">
-                                    <x-svgs.TooltipSvg />
-                                    <span
-                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-[-20px] w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] top-[calc(100%_+_20px)] rounded-lg block custom-transition">
+                                        </span>
+                                    </template>
+                                    <template x-if="category.description">
                                         <span
-                                            class="border-[12px] -top-6 inline-block drop-shadow-1 absolute max-md:right-[8%] border-transparent border-b-base-90"></span>
-                                        <span x-text="category.description"></span>
+                                            class="cursor-pointer inline-block text-[rgb(var(--base-color-50))] group relative">
+                                            <x-svgs.TooltipSvg />
+                                            <span
+                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-[-20px] w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] top-[calc(100%_+_20px)] rounded-lg block custom-transition">
+                                                <span
+                                                    class="border-[12px] -top-6 inline-block drop-shadow-1 absolute max-md:right-[8%] border-transparent border-b-base-90"></span>
+                                                <span x-text="category.description"></span>
+                                            </span>
+                                        </span>
+                                    </template>
+
+                                </label>
+                                <template x-if="pCategories[category.label.replaceAll(' ', '')]">
+                                    <span class="text-tc_xs block">
+                                        from <span x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>
                                     </span>
-                                </span>
                                 </template>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-3">
+                                    <!-- Decrease Button -->
+                                    <button
+                                        class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] font-semibold hover:border-[rgb(var(--primary-color-100))]"
+                                        @click="changeCounter(category.label, Math.max(0, counterEvent[category.label.replaceAll(' ', '')] - 1))"
+                                        :disabled="counterEvent[category.label.replaceAll(' ', '')] <= 0"
+                                        :class="{'opacity-50 cursor-not-allowed': counterEvent[category.label.replaceAll(' ', '')] === 0, 'hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]': counterEvent[category.label.replaceAll(' ', '')] > 0}">
+                                        ―
+                                    </button>
 
-                            </label>
-                            <template x-if="pCategories[category.label.replaceAll(' ', '')]">
-                                <span class="text-tc_xs block">
-                                    from <span x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>
-                                </span>
-                            </template>
-                        </div>
-                        <div >
-                            <div class="flex items-center gap-3">
-                                <!-- Decrease Button -->
-                                <button
-                                    class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] font-semibold hover:border-[rgb(var(--primary-color-100))]"
-                                    @click="changeCounter(category.label, Math.max(0, counterEvent[category.label.replaceAll(' ', '')] - 1))"
-                                    :disabled="counterEvent[category.label.replaceAll(' ', '')] <= 0"
-                                    :class="{'opacity-50 cursor-not-allowed': counterEvent[category.label.replaceAll(' ', '')] === 0, 'hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]': counterEvent[category.label.replaceAll(' ', '')] > 0}">
-                                    ―
-                                </button>
+                                    <!-- Counter Display -->
+                                    <span
+                                        class="text-tc_sm text-[rgb(var(--base-color-100))] transition-transform duration-300 ease-out"
+                                        x-text="counterEvent[category.label.replaceAll(' ', '')]" :class="{'scale-105': animating}"></span>
 
-                                <!-- Counter Display -->
-                                <span
-                                    class="text-tc_sm text-[rgb(var(--base-color-100))] transition-transform duration-300 ease-out"
-                                    x-text="counterEvent[category.label.replaceAll(' ', '')]" :class="{'scale-105': animating}"></span>
-
-                                <!-- Increase Button -->
-                                <button
-                                    class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                                    @click="changeCounter(category.label, counterEvent[category.label.replaceAll(' ', '')] + 1)">
-                                    <span class="w-4 h-4 inline-flex items-center justify-center">
-                                        <x-svgs.AddSvg />
-                                    </span>
-                                </button>
+                                    <!-- Increase Button -->
+                                    <button
+                                        class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                        @click="changeCounter(category.label, counterEvent[category.label.replaceAll(' ', '')] + 1)">
+                                        <span class="w-4 h-4 inline-flex items-center justify-center">
+                                            <x-svgs.AddSvg />
+                                        </span>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </template>
+                    </template>
                 </div>
                 <div class="px-8">
                     <div class="border-t border-base-30 mt-4 pt-4"></div>
@@ -599,7 +564,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                         <span class="text-alert-red">*</span>
                     </label>
                     <div class="mt-3">
-                        <x-date-picker :dates="isset($dates['dates']) ? $dates['dates'] : []" :currency="$currency" x-bind:counter-event="counterEvent"/>
+                        <x-date-picker :dates="isset($dates['dates']) ? $dates['dates'] : []" :currency="$currency" x-bind:counter-event="counterEvent" />
                     </div>
                 </div>
 
@@ -689,139 +654,137 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
             </div>
         </div>
     </div>
-    </div>
+</div>
 @endsection
 
 @push("scripts")
-    <script>
-        let recaptchaLoaded = false;
+<script>
+    let recaptchaLoaded = false;
 
-        function loadRecaptcha() {
-            if (!recaptchaLoaded) {
-                let script = document.createElement('script');
-                script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit';
-                script.defer = true;
-                document.body.appendChild(script);
-                recaptchaLoaded = true; // Ensure the script is only loaded once
-            }
+    function loadRecaptcha() {
+        if (!recaptchaLoaded) {
+            let script = document.createElement('script');
+            script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit';
+            script.defer = true;
+            document.body.appendChild(script);
+            recaptchaLoaded = true; // Ensure the script is only loaded once
         }
+    }
 
-        // Callback function to render reCAPTCHA instances dynamically
-        function onRecaptchaLoadCallback() {
-            if (typeof grecaptcha !== 'undefined') {
-                // Find all elements with the .g-recaptcha class
-                document.querySelectorAll('.g-recaptcha').forEach((element) => {
-                    const sitekey = element.getAttribute('data-sitekey');
-                    const formId = element.getAttribute('data-form-id');
+    // Callback function to render reCAPTCHA instances dynamically
+    function onRecaptchaLoadCallback() {
+        if (typeof grecaptcha !== 'undefined') {
+            // Find all elements with the .g-recaptcha class
+            document.querySelectorAll('.g-recaptcha').forEach((element) => {
+                const sitekey = element.getAttribute('data-sitekey');
+                const formId = element.getAttribute('data-form-id');
 
-                    // Render reCAPTCHA only if it hasn't been rendered on this element yet
-                    if (element && sitekey && !element.getAttribute('data-rendered')) {
-                        grecaptcha.render(element, {
-                            'sitekey': sitekey
-                        });
+                // Render reCAPTCHA only if it hasn't been rendered on this element yet
+                if (element && sitekey && !element.getAttribute('data-rendered')) {
+                    grecaptcha.render(element, {
+                        'sitekey': sitekey
+                    });
 
-                        // Mark the element as rendered to avoid duplicate renders
-                        element.setAttribute('data-rendered', 'true');
-                    }
-                });
-            } else {
-                console.log("grecaptcha is not defined");
-            }
+                    // Mark the element as rendered to avoid duplicate renders
+                    element.setAttribute('data-rendered', 'true');
+                }
+            });
+        } else {
+            console.log("grecaptcha is not defined");
         }
+    }
 
-        function onSubmitCustomForm{{ $formId }}(token) {
-            document.getElementById(`CustomForm{{ $formId }}`).submit();
-        }
-        function onSubmitCustomForm{{ $soldOutFormId }}(token) {
-            document.getElementById(`CustomForm{{ $soldOutFormId }}`).submit();
-        }
+    function onSubmitCustomForm{{ $formId }}(token) {
+        document.getElementById(`CustomForm{{ $formId }}`).submit();
+    }
 
-        function timeComponent() {
-            return {
-                open: false,
-                toggle() {
-                    this.open = !this.open;
-                    if (this.open) {
-                        this.$refs.button1.focus();
-                    } else {
-                        this.close();
-                    }
-                },
-                close(focusAfter = null) {
-                    this.open = false;
-                    // if (focusAfter) focusAfter.focus();
-                },
-                selectTime(time) {
+    function timeComponent() {
+        return {
+            open: false,
+            toggle() {
+                this.open = !this.open;
+                if (this.open) {
+                    this.$refs.button1.focus();
+                } else {
                     this.close();
-                },
-                formatTimeWithMeridian(time) {
-                    if (time === 'Time') {
-                        return "{{ $translations['Time'] }}";
-                    }
-                    let [hour, minute] = time.split(':');
-                    hour = parseInt(hour, 10);
-                    const meridian = hour >= 12 ? 'PM' : 'AM';
-                    hour = hour % 12 || 12; // Convert to 12-hour format
+                }
+            },
+            close(focusAfter = null) {
+                this.open = false;
+                // if (focusAfter) focusAfter.focus();
+            },
+            selectTime(time) {
+                this.close();
+            },
+            formatTimeWithMeridian(time) {
+                if (time === 'Time') {
+                    return "{{ $translations['Time'] }}";
+                }
+                let [hour, minute] = time.split(':');
+                hour = parseInt(hour, 10);
+                const meridian = hour >= 12 ? 'PM' : 'AM';
+                hour = hour % 12 || 12; // Convert to 12-hour format
 
-                    // Pad the hour with a leading zero if it's less than 10
-                    hour = String(hour).padStart(2, '0');
-                    return `${hour}:${minute} ${meridian}`;
-                },
-            };
-        }
-        function initializeData(priceCategories) {
-            return {
-                selectedDate: '',
-                pCategories: {},
-                selectedPrice: '',
-                timeSlots: [],
-                booking: '',
-                bookingTime: 'Time',
-                categories: priceCategories,
-                counterEvent: mapCounterEvent(priceCategories),
-                animating: false,
-                resetData() {
-                    this.selectedDate = '';
-                    this.pCategories = {};
-                    this.selectedPrice = '';
-                    this.timeSlots = [];
-                    this.booking = '';
-                    this.bookingTime = 'Time';
-                    Object.keys(this.counterEvent).forEach((el, index)=>{
-                        this.counterEvent[el]=index===0?1:0;
-                    })
+                // Pad the hour with a leading zero if it's less than 10
+                hour = String(hour).padStart(2, '0');
+                return `${hour}:${minute} ${meridian}`;
+            },
+        };
+    }
+
+    function initializeData(priceCategories) {
+        return {
+            selectedDate: '',
+            pCategories: {},
+            selectedPrice: '',
+            timeSlots: [],
+            booking: '',
+            bookingTime: 'Time',
+            categories: priceCategories,
+            counterEvent: mapCounterEvent(priceCategories),
+            animating: false,
+            resetData() {
+                this.selectedDate = '';
+                this.pCategories = {};
+                this.selectedPrice = '';
+                this.timeSlots = [];
+                this.booking = '';
+                this.bookingTime = 'Time';
+                Object.keys(this.counterEvent).forEach((el, index) => {
+                    this.counterEvent[el] = index === 0 ? 1 : 0;
+                })
+                setTimeout(() => {
+                    this.$dispatch('counter-event-updated', this.counterEvent);
+                }, 300);
+            },
+            changeCounter(label, value) {
+                const normalizedLabel = label.replaceAll(' ', '');
+                if (this.counterEvent[normalizedLabel] !== undefined) {
+                    this.counterEvent[normalizedLabel] = value;
+                    this.animating = true;
                     setTimeout(() => {
-                        this.$dispatch('counter-event-updated', this.counterEvent);
+                        this.animating = false;
                     }, 300);
-                },
-                changeCounter(label, value) {
-                    const normalizedLabel = label.replaceAll(' ', '');
-                    if (this.counterEvent[normalizedLabel] !== undefined) {
-                        this.counterEvent[normalizedLabel] = value;
-                        this.animating = true;
-                        setTimeout(() => {
-                            this.animating = false;
-                        }, 300);
-                        this.$dispatch('counter-event-updated', this.counterEvent);
-                    }
-                },
-                getBookingLink() {
-                    if (this.booking && (!this.timeSlots.length || (this.timeSlots.length && this.bookingTime !== 'Time'))) {
-                        const counterEventQuery = encodeURIComponent(JSON.stringify(this.counterEvent));
-                        return `${this.booking}${this.bookingTime !== 'Time' ? `&time=${this.bookingTime}` : ''}&counters=${counterEventQuery}`;
-                    }
-                    return 'javascript:void(0)';
-                },
-            };
-        }
+                    this.$dispatch('counter-event-updated', this.counterEvent);
+                }
+            },
+            getBookingLink() {
+                if (this.booking && (!this.timeSlots.length || (this.timeSlots.length && this.bookingTime !== 'Time'))) {
+                    const counterEventQuery = encodeURIComponent(JSON.stringify(this.counterEvent));
+                    return `${this.booking}${this.bookingTime !== 'Time' ? `&time=${this.bookingTime}` : ''}&counters=${counterEventQuery}`;
+                }
+                return 'javascript:void(0)';
+            },
+        };
+    }
 
-        function mapCounterEvent(priceCategories) {
-            return priceCategories.reduce((acc, item) => {
-                const key = item.label.replaceAll(' ', '');
-                acc[key] = item.counter || 0;
-                return acc;
-            }, {});
-        }
-    </script>
-    @vite("resources/js/multi_editor.js")
+    function mapCounterEvent(priceCategories) {
+        return priceCategories.reduce((acc, item) => {
+            const key = item.label.replaceAll(' ', '');
+            acc[key] = item.counter || 0;
+            return acc;
+        }, {});
+    }
+</script>
+@vite("resources/js/multi_editor.js")
 @endpush

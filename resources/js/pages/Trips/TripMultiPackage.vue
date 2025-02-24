@@ -30,6 +30,7 @@ import DeleteModal from "@/components/DeleteModal.vue";
 
 // Add interfaces for type safety
 interface PackageGeneral {
+    slug: string;
     name: string;
     label: string;
     is_default: boolean;
@@ -66,16 +67,11 @@ interface TourPackage {
 
 const toast = createToaster();
 const selectedEditorTools = getSelectedTools(["header", "nestedList", "Marker", "table", "quote"]);
-const { emitEvent, onEvent, offEvent } = useEventBus();
 const packageStore = usePackageStore();
-const useAuth = useAuthStore();
 const useTrip = useTripStore();
-const { generalTrip, tripCheckerStack } = storeToRefs(useTrip);
+const { generalTrip } = storeToRefs(useTrip);
 const tourPackages = ref<Array<TourPackage>>([]);
-const currentPackageCategory = ref({
-    label: "General",
-    key: "general",
-});
+const currentPackageCategories = ref<Array<{label: string, key: string}>>([]);
 const navigation = ref([
     { label: "General", key: "general" },
     { label: "Details", key: "details" },
@@ -104,8 +100,6 @@ function handleDefaultPackageChange() {
 }
 
 onMounted(async () => {
-    await packageStore.fetchCurrency(useAuth.user.currency);
-    await packageStore.fetchFeatures();
     await fetchPackages();
     //     mutate navigation(adult and child categories) with priceCategories
     navigation.value = [
@@ -120,14 +114,15 @@ onMounted(async () => {
         tourPackages.value = [
             {
                 general: {
+                    slug: "",
                     name: "Default",
                     label: "",
                     is_default: true,
                 },
                 priceCategories: [...useTrip.priceCategories.map((category) => ({
                     key: category.slug,
-                    selling_price: 0,
-                    crossed_price: 0,
+                    selling_price: null,
+                    crossed_price: null,
                     min_pax: 1,
                     max_pax: null,
                     is_group_discount_enabled:false,
@@ -142,6 +137,12 @@ onMounted(async () => {
             },
         ];
     }
+
+    // Initialize currentPackageCategories for each package
+    currentPackageCategories.value = tourPackages.value.map(() => ({
+        label: "General",
+        key: "general"
+    }));
 });
 
 onUnmounted(() => {
@@ -151,16 +152,17 @@ onUnmounted(() => {
 function addNewPackage() {
     tourPackages.value.push({
         general: {
+            slug: "",
             name: `Package ${tourPackages.value.length + 1}`,
             label: "",
             is_default: false,
         },
         priceCategories: [...useTrip.priceCategories.map((category) => ({
             key: category.slug,
-            selling_price: 0,
-            crossed_price: 0,
+            selling_price: null,
+            crossed_price: null,
             min_pax: 1,
-            max_pax: 0,
+            max_pax: null,
             is_group_discount_enabled: false,
             group_discounts: [],
         }))],
@@ -170,6 +172,12 @@ function addNewPackage() {
             description: "",
             confirm_while_delete: false,
         },
+    });
+
+    // Add new category selection for the new package
+    currentPackageCategories.value.push({
+        label: "General",
+        key: "general"
     });
 }
 
@@ -184,6 +192,7 @@ function removeTourPackage(index) {
         showDeleteModal.value = true;
     } else {
         tourPackages.value.splice(index, 1);
+        currentPackageCategories.value.splice(index, 1);
         handleDefaultPackageChange();
     }
 }
@@ -192,6 +201,7 @@ function removeTourPackage(index) {
 function handleConfirmDelete() {
     if (packageToDelete.value !== null) {
         tourPackages.value.splice(packageToDelete.value, 1);
+        currentPackageCategories.value.splice(packageToDelete.value, 1);
         handleDefaultPackageChange();
         showDeleteModal.value = false;
         packageToDelete.value = null;
@@ -325,12 +335,10 @@ const removeGalleryImage = (packageIndex: number, imageIndex: number) => {
 };
 
 const tripMultiplePackageGallery = ref<SelectFile | null>(null);
-const tempSelectedImages = ref([]);
 const currentGalleryPackageIndex = ref(0);
 const toggleImageModalGeneral = (packageIndex): void => {
     currentGalleryPackageIndex.value = packageIndex;
     tripMultiplePackageGallery.value.openDialog();
-    // tempSelectedImages.value = [...generalTrip.value.selectedImages];
 };
 
 // Add drag ref
@@ -338,7 +346,8 @@ const drag = ref(false);
 
 // Add defineExpose at the end of the script section
 defineExpose({
-    tourPackages
+    tourPackages,
+    fetchPackages
 });
 </script>
 
@@ -361,13 +370,13 @@ defineExpose({
                                         v-for="(item, index) in navigation"
                                         :key="`tab-${index}`"
                                         :class="[
-                                        currentPackageCategory.key == item.key
+                                        currentPackageCategories[packageIndex].key == item.key
                                             ? 'border-primary-100 text-primary-100'
                                             : ' border-transparent hover:border-primary-100 hover:text-primary-100 text-base-80',
                                         'inline-flex items-center border-b  px-1 pb-3 text-sm font-semibold',
                                     ]"
                                         @click.prevent="
-                                        currentPackageCategory = item
+                                        currentPackageCategories[packageIndex] = item
                                     "
                                     >
                                         {{ item.label }}
@@ -377,7 +386,7 @@ defineExpose({
 
                             <!-- general -->
                             <div
-                                v-if="currentPackageCategory.key == 'general'"
+                                v-if="currentPackageCategories[packageIndex].key == 'general'"
                                 class="space-y-5 mt-5"
                             >
                                 <div
@@ -491,7 +500,7 @@ defineExpose({
                                     :key="categoryIndex"
                             >
                                 <div
-                                    v-if="currentPackageCategory.key == priceCategory.key"
+                                    v-if="currentPackageCategories[packageIndex].key == priceCategory.key"
                                     class="space-y-5 mt-5"
                                 >
                                     <div
@@ -523,7 +532,7 @@ defineExpose({
                                             >
                                         <span
                                             class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                        >USD $</span
+                                        >{{ packageStore.currency}}</span
                                         >
                                                 <Input
                                                     v-model="priceCategory.selling_price"
@@ -563,7 +572,7 @@ defineExpose({
                                             >
                                         <span
                                             class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                        >USD $</span
+                                        >{{ packageStore.currency}}</span
                                         >
                                                 <Input
                                                     v-model="priceCategory.crossed_price"
@@ -615,7 +624,7 @@ defineExpose({
                                                 <label
                                                     class="text-sm block font-medium text-base-100"
                                                     for="package_type"
-                                                >Min Pax.
+                                                >Max Pax.
                                                 </label>
                                                 <Input
                                                     v-model="priceCategory.max_pax"
@@ -770,7 +779,7 @@ defineExpose({
 
                             <!-- details -->
                             <div
-                                v-if="currentPackageCategory.key == 'details'"
+                                v-if="currentPackageCategories[packageIndex].key == 'details'"
                                 class="space-y-5 mt-5"
                             >
                                 <div

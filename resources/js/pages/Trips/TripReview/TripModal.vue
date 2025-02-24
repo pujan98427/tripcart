@@ -94,6 +94,7 @@ const filters = ref({
     sort_order: null,
     page: null,
     perPage: 20,
+    show_disable_review: false,
 });
 
 const emit = defineEmits(["close", "saveReview"]);
@@ -164,10 +165,12 @@ const toggleReview = (reviewId) => {
                 :max-height="'max-height-auto'"
                 :max-width="'max-w-[920px]'"
                 :title="'Select Reviews to Display'"
+                
+                :smallPadding="true"
                 @close-modal="handleClose"
             >
                 <!-- filter -->
-                <div class="pt-4 mt-4 mb-10 border-t border-base-20">
+                <div class="pt-4 pb-4 mt-4  border-t border-base-20 sticky top-0 bg-white z-10">
                     <form class="flex gap-5">
                         <fieldset class="flex-1">
                             <label
@@ -185,7 +188,7 @@ const toggleReview = (reviewId) => {
                                 :lists="[
                                     {
                                         value: null,
-                                        label: 'Select Platform',
+                                        label: 'All Platform',
                                     },
                                     {
                                         value: 'google',
@@ -193,7 +196,7 @@ const toggleReview = (reviewId) => {
                                     },
                                     {
                                         value: 'tripadvisor',
-                                        label: 'TripAdvisor Reviews',
+                                        label: 'Tripadvisor Reviews',
                                     },
                                     {
                                         value: 'trustpilot',
@@ -252,7 +255,7 @@ const toggleReview = (reviewId) => {
                     <ListLoader />
                 </div>
                 <template v-else>
-                    <div class="mt-8 max-h-[460px] overflow-y-auto small-scroll" v-if="reviews.data && reviews.data.length > 0">
+                    <div class="" v-if="reviews.data && reviews.data.length > 0">
                         <div class="space-y-3 gap-6">
                             <div
                                 v-for="(review, index) in reviews.data"
@@ -286,7 +289,7 @@ const toggleReview = (reviewId) => {
                                                     <div
                                                         class="text-tc_sm inline-flex text-[rgb(var(--base-color-70))] pl-2"
                                                     >
-                                                        {{ review.review_time }}
+                                                        {{ review.review_time_formatted }}
                                                     </div>
                                                 </div>
                                             </figcaption>
@@ -345,14 +348,16 @@ const toggleReview = (reviewId) => {
                             v-if="
                                 reviews.meta && reviews.meta.total > filters.perPage
                             "
+                            :class="'!px-0'"
                             :meta="reviews.meta"
-                            :class="'pb-0'"
                             :links="reviews.links"
                             @buttonClicked="paginationData"
                         ></Pagination>
                     </div>
-                    <div class="border-t border-base-20 pt-4">
-                        <Button @click="handleAddReviews">Add Reviews</Button>
+                    <div class="sticky bottom-0 bg-white pb-4">
+                        <div class="border-t border-base-20 pt-4">
+                            <Button @click="handleAddReviews">Add Reviews</Button>
+                        </div>
                     </div>
                 </template>
             </Modal>

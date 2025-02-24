@@ -10,11 +10,11 @@ class ReviewRetrivalService
 {
     public static function fetchTripadvisorReviews($tripadvisorUrl, $rapidapikey, $returnAllReviews = false)
     {
-        // Use regex to extract page id information of the TripAdvisor URL
+        // Use regex to extract page id information of the Tripadvisor URL
         $regex = '/tripadvisor\.[^\/]+\/(?:.*?)-(d\d+)-[^\/]*\.html/i';
         preg_match($regex, $tripadvisorUrl, $matches);
         if (empty($matches)) {
-            Log::error('Invalid TripAdvisor URL.');
+            Log::error('Invalid Tripadvisor URL.');
         }
         // Extract the page ID from the URL
         $pageId = $matches[1] ?? null;
@@ -24,7 +24,7 @@ class ReviewRetrivalService
             $reviews = static::getTripAdvisorReviews($pageId, $rapidapikey, $returnAllReviews);
             return $reviews;
         } catch (\Throwable $th) {
-            Log::error('Failed to fetch TripAdvisor reviews.');
+            Log::error('Failed to fetch Tripadvisor reviews.');
         }
     }
 

@@ -15,9 +15,17 @@ use Illuminate\Validation\ValidationException;
 
 class ReviewController extends Controller
 {
-    public function __construct(
-        private readonly RedisService $redisService,
-    ) {}
+    protected $redisService;
+
+    /**
+     * TripFrontController constructor.
+     *
+     * @param RedisService $redisService
+     */
+    public function __construct()
+    {
+        $this->redisService = new RedisService;
+    }
 
     public function index(): JsonResponse
     {
@@ -37,7 +45,7 @@ class ReviewController extends Controller
     {
         $reviews = [
             [
-                'title' => 'TripAdvisor',
+                'title' => 'Tripadvisor',
                 'slug' => 'tripadvisor',
             ],
             [
@@ -98,7 +106,7 @@ class ReviewController extends Controller
         if ($validator->errors()->isNotEmpty()) {
             throw new ValidationException($validator);
         }
-        $this->redisService->delete('reviews');
+        $this->redisService->flushAll();
 
         $review = Review::updateOrCreate([
             'agency_id' => userAgency('id'),
@@ -127,6 +135,7 @@ class ReviewController extends Controller
             'html' => $html,
             'next_page' => $reviews['next_page'],
             'has_more_pages' => $reviews['has_more_pages'],
+            'selectedReview' => $reviews['selectedReview'],
         ], 200);
     }
 }

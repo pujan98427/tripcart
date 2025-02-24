@@ -270,6 +270,7 @@ class CustomFormService
             'data' => RatingReviewResource::collection($reviews)??[],
             'next_page' => $hasMorePages ? $nextPage : null,
             'has_more_pages' => $hasMorePages,
+            'selectedReview' => $selectedReview,
         ];
     }
 

@@ -399,17 +399,20 @@ const debouncedSlugGenerator = useDebounceFn(
         if (tripStore.isInitialTrip && generalTrip.value.name.length > 0) {
             const resp = await generateTripSlug(generalTrip.value.name);
             generalTrip.value.slug = resp.data.slug;
+            tripCheckerStack.value.current_slug = resp.data.slug;
         }
         destinationFormData.value.slug = generateSlug(
             destinationFormData.value.name,
         );
         activityFormData.value.slug = generateSlug(activityFormData.value.name);
+        tripCheckerStack.value.current_slug = generalTrip.value.slug;
     },
     500,
     { maxWait: 1000 },
 );
 
 const checkSlugAvailability = async (slug) => {
+    tripCheckerStack.value.current_slug = slug;
     if (slug) {
         checkingSlugAvailability.value = true;
         generalTrip.value.slug = generateSlug(slug);
@@ -699,7 +702,8 @@ const selectedEditorTools = getAllTools();
                             type="text"
                             @keyup="checkSlugAvailability($event.target.value)"
                         />
-                        <div class="text-base-50 hover:text-primary-100 mt-1 text-sm " v-if="generalTrip.name!=''&& seoData.trip ">
+                        <ValidationError v-if="generalTrip.name && !tripCheckerStack.current_slug" error="The tour link field is required." />
+                        <div class="text-base-50 hover:text-primary-100 mt-1 text-sm " v-else-if="generalTrip.name!=''&& seoData.trip ">
                             <a target="_blank" :href="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
                             }/${generalTrip.slug}/`">{{ `${authStore.user.agency_domain}/${

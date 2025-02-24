@@ -204,7 +204,7 @@ class CheckoutController extends Controller
             $duePaymentDay = Carbon::createFromFormat('d M, Y (D)', $tripDates['start'])->subDays($agency->due_payment_reminder);
             if(!$duePaymentDay->isPast()){
                 $duePaymentDate = Carbon::createFromFormat('d M, Y (D)', $tripDates['start'])->subDays($agency->due_payment_reminder)->format('F d, Y');
-                $checkoutMessage = str_replace('{due_date}', "<b>{$duePaymentDate}</b>", $agency->checkout_message);
+                $checkoutMessage = str_replace('{payment_due_date}', "<b>{$duePaymentDate}</b>", $agency->checkout_message);
                 $isDepositBooking = true;
             }
         }

@@ -23,6 +23,7 @@ export default class CustomerReview {
     render() {
         this.wrapper.classList.add("customer-review-wrapper");
         this.wrapper.id = "customer-review-wrapper";
+        
         if (this.data && this.data.customerReviewIds && this.data.customerReviewIds.length > 0) {
             this._addCustomerReview(this.data.html, this.data.customerReviewIds);
         } else {

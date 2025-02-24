@@ -1,12 +1,13 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
-import { getCurrency, getDepositAmount } from "@/services/trip";
+import { fetchPackages, fetchPackageType, getCurrency, getDepositAmount } from "@/services/trip";
 import { getFeature } from "@/services/features";
 
 export const usePackageStore = defineStore("package", () => {
     // State
-    const packageType = ref("");
+    const packageType = ref("single");
     const currency = ref([]);
+    const packages = ref([]);
     const groupSizeDiscountEnabled = ref(false);
     const depositType = ref("");
     const depositValue = ref("");
@@ -17,6 +18,14 @@ export const usePackageStore = defineStore("package", () => {
     });
 
     // Actions
+    const getPackages = async (tripSlug) => {
+        try {
+            const response = await fetchPackages(tripSlug);
+            packages.value = response.data;
+        } catch (error) {
+            console.error("Error fetching package:", error);
+        }
+    };
     const fetchCurrency = async (userCurrency) => {
         try {
             const response = await getCurrency();
@@ -31,6 +40,19 @@ export const usePackageStore = defineStore("package", () => {
             }
         } catch (error) {
             console.error("Error fetching currency:", error);
+        }
+    };
+
+    const initializePackageType = async (tripSlug)  => {
+        if(packageType.value) {
+            return;
+        }
+        const response = await fetchPackageType(tripSlug);
+        // Check if trip has multiple packages
+        if (response.data.data.type === "multiple") {
+            packageType.value = "multiple";
+        } else {
+            packageType.value = "single";
         }
     };
 
@@ -67,6 +89,7 @@ export const usePackageStore = defineStore("package", () => {
     // State
         packageType,
         currency,
+        packages,
         groupSizeDiscountEnabled,
         depositType,
         depositValue,
@@ -77,6 +100,8 @@ export const usePackageStore = defineStore("package", () => {
         fetchCurrency,
         fetchFeatures,
         fetchDepositAmount,
-        setOldDepositData
+        setOldDepositData,
+        initializePackageType,
+        getPackages
     };
 });

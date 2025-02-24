@@ -129,9 +129,7 @@ async function getCountryCode(e = null, value = null) {
     selectedCode.value = store.countries.filter((i) => input === i.phone_code);
 
     if (selectedCode.value.length) {
-        if (e !== null) {
-            formData.value.phone_code_id = selectedCode.value[0].id;
-        }
+        formData.value.phone_code_id = selectedCode.value[0].id;
         phoneCode.value = "+" + input;
     } else {
         formData.value.phone_code_id = null;

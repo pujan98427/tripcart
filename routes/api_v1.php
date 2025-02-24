@@ -251,6 +251,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::apiResource('dates', TripDateController::class);
         Route::post('packages', [PriceController::class, 'storePackages']);
         Route::get('packages', [PriceController::class, 'getPackages']);
+        Route::get('get-packages', [TripDateController::class, 'getPackages']);
         Route::get('get-package-type', [PriceController::class, 'getPackageType']);
     });
 
@@ -500,6 +501,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('/assign-to-trip', [RatingReviewController::class, 'assignToTrip']);
         Route::post('/remove-from-trip', [RatingReviewController::class, 'removeFromTrip']);
         Route::post('/assign-trips-to-review', [RatingReviewController::class, 'storeTripsByReviewId']);
+        Route::post('/sync-platform-reviews', [RatingReviewController::class, 'syncPlatformReviews']);
+        Route::post('/{reviewSlug}/disable-review', [RatingReviewController::class, 'disableReview']);
         Route::get('/{tripSlug}', [RatingReviewController::class, 'getTripReviews']);
         Route::post('/{tripSlug}/store', [RatingReviewController::class, 'storeTripReviews']);
         Route::delete('/{tripSlug}/{id}', [RatingReviewController::class, 'deleteTripReview']);
@@ -553,6 +556,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
 Route::post('/import/posts', [\App\Http\Controllers\ImportController::class, 'importPosts']);
 Route::post('/import/pages', [\App\Http\Controllers\ImportController::class, 'importPages']);
 Route::post('/import/trips', [\App\Http\Controllers\ImportController::class, 'importTrips']);
+Route::post('/fetch-data', [\App\Http\Controllers\ImportController::class, 'fetchData']);
+Route::post('/fetch-tour-data', [\App\Http\Controllers\ImportController::class, 'fetchTourData']);
 Route::prefix('reviews')->group(function () {
     Route::get('/loadmore', [ReviewController::class, 'loadMoreReviews'])->name('reviews.loadmore');
 });

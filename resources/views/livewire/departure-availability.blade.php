@@ -221,15 +221,15 @@
                                         ></span>
                                     </template>
                                     <div
-                                        class="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-12"
+                                        class="flex flex-col xl:flex-row xl:items-center xl:justify-between xl:gap-12"
                                     >
                                         <div
-                                            class="flex justify-between lg:items-center gap-8"
+                                            class="flex justify-between xl:items-center gap-8"
                                         >
                                             <div class="relative">
                                                 <div class="space-y-1">
                                                     <span
-                                                        class="block text-tc_sm font-semibold start-day"
+                                                        class="block text-tc_sm font-semibold start-day break-normal"
                                                         x-text="date.translated_start_day"
                                                     ></span>
                                                     <strong
@@ -247,7 +247,7 @@
                                             <div class="relative">
                                                 <div class="space-y-1">
                                                     <span
-                                                        class="block text-tc_sm font-semibold end-day"
+                                                        class="block text-tc_sm font-semibold end-day break-normal"
                                                         x-text="date.translated_end_day"
                                                     ></span>
                                                     <strong
@@ -258,13 +258,14 @@
                                             </div>
                                         </div>
                                         <div
-                                            class="flex max-[1024px]:border-t max-[1024px]:border-[rgb(var(--base-color-30))] max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12"
+                                            class="flex border-t border-[rgb(var(--base-color-30))] xl:border-none mt-4 xl:mt-0 pt-4 xl:pt-0 xl:items-center flex-row-reverse justify-between xl:flex-row gap-12"
                                         >
                                             <div class="space-y-1 text-center">
                                                 <strong
                                                     class="text-tc_2xl text-[rgb(var(--base-color-100))] block selling-rpice"
                                                 >
                                                     <span
+                                                        class="break-normal"
                                                         x-text="
                                                             currency +
                                                                 (date.price.group_discount_type == 'group_range_discount'
@@ -293,7 +294,7 @@
                                                             x-text="date.available"
                                                         ></span>
                                                         <span
-                                                            class="block text-[rgb(var(--base-color-100))]"
+                                                            class="block text-[rgb(var(--base-color-100))] break-normal"
                                                         >
                                                             {{ $translations["available"] }}
                                                         </span>
@@ -333,7 +334,7 @@
                                                         type="button"
                                                         outline="true"
                                                         x-on:click="loadRecaptcha(); soldOutModal = !soldOutModal"
-                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]"
+                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap w-full xl:w-auto mt-5 xl:mt-0 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]"
                                                     >
                                                         {{ isset($soldOutFormInfo["button_label"]) ? $soldOutFormInfo["button_label"] : "Ask a Question" }}
                                                     </x-button>
@@ -342,13 +343,13 @@
                                                         type="button"
                                                         outline="true"
                                                         x-on:click="loadRecaptcha(); modal = !modal"
-                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]"
+                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap w-full xl:w-auto mt-5 xl:mt-0 book-btn group border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]"
                                                     >
                                                         {{ isset($inquiryFormInfo["button_label"]) ? $inquiryFormInfo["button_label"] : "Ask a Question" }}
                                                     </x-button>
                                                 @else
                                                     <a
-                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 sold-out-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgba(var(--primary-color-100),0.4)] border-none cursor-not-allowed"
+                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap w-full xl:w-auto mt-5 xl:mt-0 sold-out-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgba(var(--primary-color-100),0.4)] border-none cursor-not-allowed"
                                                         aria-disabled="true"
                                                         aria-label="link"
                                                     >
@@ -362,7 +363,7 @@
                                                 @if (! $show_custom_booking_link)
                                                     @if ($isPreview)
                                                         <a
-                                                            class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                                            class="px-6 py-2.5 inline-block text-center whitespace-nowrap w-full xl:w-auto mt-5 xl:mt-0 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                                                             aria-label="link"
                                                         >
                                                             {{ $translations["Book Now"] }}
@@ -370,20 +371,22 @@
                                                     @else
                                                         <a
                                                             :href="groupSizeTitles.length > 0 ? `${date.booking}&group_size_title=${groupSizeTitles[selectedGroupSizeIndex].group_name}` : date.booking"
-                                                            class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                                            class="px-6 py-2.5 inline-block text-center whitespace-nowrap w-full xl:w-auto mt-5 xl:mt-0 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                                                             aria-label="link"
                                                         >
                                                             {{ $translations["Book Now"] }}
                                                         </a>
                                                     @endif
                                                 @else
-                                                    @if ($show_custom_booking_link)
+                                                    <template
+                                                        x-if="shouldShowCustomBooking"
+                                                    >
                                                         <livewire:custom-booking-link
                                                             :custom_booking_link="$custom_booking_link"
                                                             :translations="$translations"
                                                             :show_custom_booking_link="$show_custom_booking_link"
                                                         />
-                                                    @endif
+                                                    </template>
                                                 @endif
                                             </template>
                                         </div>
@@ -412,11 +415,13 @@
             cutOfTime: @json($cutOfTime) || 0,
             prevIndex: null,
             showConfirmationBox: false,
+            shouldShowCustomBooking: @json($show_custom_booking_link),
             init() {
                 this.dates.selectors[this.selectedIndex].current = true;
             },
             toggleHandler(index) {
                 //for desktop
+                this.shouldShowCustomBooking = true;
                 this.dates.selectors[this.selectedIndex].current = false;
                 this.dates.selectors[index].current = true;
                 this.prevIndex = this.selectedIndex;

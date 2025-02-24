@@ -78,7 +78,7 @@ const emitElseSubmit = (): void => {
 
     <button v-else
         :type="props.buttonType"
-        class="group rounded px-6 py-2.5 text-sm border font-medium transition-all"
+        class="group rounded px-6 py-2.5 text-sm border font-medium transition-all items-center"
         :class="classes"
         @click="emitElseSubmit"
         :disabled="props.disabled"
