@@ -334,6 +334,17 @@ function errorMessage(
     return [];
 }
 const currentPackageCategory = ref(0);
+
+// Add to component props
+interface Props {
+  priceError?: {
+    [key: string]: string[];
+  };
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  priceError: () => ({})
+});
 </script>
 
 <template>
@@ -416,12 +427,7 @@ const currentPackageCategory = ref(0);
                                                 />
                                             </div>
                                             <ValidationError
-                                                :errors="
-                                                    errorMessage(
-                                                        index,
-                                                        'sellingPrice',
-                                                    )
-                                                "
+                                                :errors="props.priceError[`pricing.${index}.sellingPrice`]"
                                             />
                                         </div>
                                     </div>
@@ -481,12 +487,7 @@ const currentPackageCategory = ref(0);
                                             </div>
 
                                         <ValidationError
-                                            :errors="
-                                                errorMessage(
-                                                    index,
-                                                    'crossedPrice',
-                                                )
-                                            "
+                                            :errors="props.priceError[`pricing.${index}.crossedPrice`]"
                                         />
                                     </div>
                                 </div>
@@ -832,7 +833,7 @@ const currentPackageCategory = ref(0);
                                                         />
                                                         <ValidationError
                                                             :errors="
-                                                                priceError[
+                                                                props.priceError[
                                                                     `pricing.${index}.groupSizeDiscounts.${discountIndex}.group_name`
                                                                 ]
                                                             "
@@ -850,7 +851,7 @@ const currentPackageCategory = ref(0);
                                                         />
                                                         <ValidationError
                                                             :errors="
-                                                                priceError[
+                                                                props.priceError[
                                                                     `pricing.${index}.groupSizeDiscounts.${discountIndex}.group_size`
                                                                 ]
                                                             "
@@ -870,7 +871,7 @@ const currentPackageCategory = ref(0);
                                                         />
                                                         <ValidationError
                                                             :errors="
-                                                                priceError[
+                                                                props.priceError[
                                                                     `pricing.${index}.groupSizeDiscounts.${discountIndex}.amount`
                                                                 ]
                                                             "
