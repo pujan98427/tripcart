@@ -43,6 +43,9 @@ class PaymentGateway extends Model
     public function label(): HasOne
     {
         $query = $this->hasOne(PaymentLabel::class, 'payment_gateway_id', 'id');
+        if (app()->runningInConsole()) {
+            return $query;
+        }
         if(in_array(\Request::route()->getName(), ["checkout","payments.custom","trip.detail"])){
             return $query->where('agency_id',agency('id'));    
         }
