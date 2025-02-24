@@ -20,6 +20,7 @@ use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use DOMDocument;
+use Exception;
 use Illuminate\Support\Facades\Http;
 use GuzzleHttp\Client;
 
@@ -666,14 +667,23 @@ class ImportController extends Controller
                 }
             } elseif ($node->nodeType === XML_TEXT_NODE) {
                 $text = trim($node->textContent);
+
                 if (!blank($text) && !preg_match('/\[.*?\]/', $text)) {
                     $document = new DOMDocument();
                     $p = $document->createElement('p');
                     $fragment = $document->createDocumentFragment();
                     if ($fragment) {
-                        $fragment->appendXML($text);
-                        $p->appendChild($fragment);
-                        $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                        try {
+                            $safeText = htmlspecialchars($text, ENT_XML1, 'UTF-8');
+                            if (!@$fragment->appendXML($safeText)) {
+                                throw new Exception("Invalid XML content: " . $text);
+                            }
+                            // $fragment->appendXML($text);
+                            $p->appendChild($fragment);
+                            $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                        } catch (Exception $e) {
+                            error_log($e->getMessage());
+                        }
                     }
                 }
             }
