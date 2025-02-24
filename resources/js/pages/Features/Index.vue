@@ -21,6 +21,7 @@ import EasyIconSvg from "@/svgs/EasyIconSvg.vue";
 import HardIconSvg from "@/svgs/HardIconSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import CookieSvg from "@/svgs/CookieSvg.vue";
+import NoticeSvg from "@/svgs/NoticeSvg.vue";
 
 const toast = createToaster();
 const isLoading = ref(true);
@@ -181,7 +182,7 @@ const updateFeatureStatus = (section, value) => {
                             <!-- Notice Bar -->
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
-                                    <CookieSvg class="text-primary-100"/>
+                                    <NoticeSvg class="text-primary-100"/>
                                     <h3 class="mt-2">Notice Bar</h3>
                                     <p class="mt-2 text-sm text-base-70">Add a notice bar at the top of your site to display important announcements.</p>
                                 </div>
