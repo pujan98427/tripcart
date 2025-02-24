@@ -170,6 +170,7 @@ class BookingService extends SetterService
     private static function travellers(Booking $booking): void
     {
         foreach (static::$travellers as $traveller) {
+            $tripPriceCategory = TripPriceCategory::select('id')->where(['label'=> $traveller['category'], 'agency_id' => $booking->agency_id])->first();
             BookingTraveller::create([
                 'booking_id'  => $booking->id,
                 'honorific'   => $traveller['honorific'],
@@ -177,7 +178,8 @@ class BookingService extends SetterService
                 'email'       => array_key_exists('email', $traveller) ? $traveller['email'] : null,
                 'phone'       => array_key_exists('phone', $traveller) ? $traveller['phone'] : null,
                 'dob'         => $traveller['dob_year'] . '-' . $traveller['dob_month'] . '-' . $traveller['dob_day'],
-                'nationality' => $traveller['nationality']
+                'nationality' => $traveller['nationality'],
+                'trip_price_category_id' => $tripPriceCategory->id ?? null
             ]);
         }
     }

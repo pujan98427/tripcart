@@ -36,6 +36,7 @@
                     @endif
                     </span>
                 </h4>
+                <input id="category-{{ $traveller_index }}" type="hidden" name="person[{{ $loop->index }}][category]" form="checkout-form" value="{{ $traveller }}"/>
                 <div class="">
                     <label class="font-semibold text-tc_sm">{{ $translations['Full Name'] }} <span
                             class="text-alert-red">*</span></label>

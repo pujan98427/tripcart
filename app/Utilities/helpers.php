@@ -691,8 +691,7 @@ if (!function_exists('agencyDomainURL')) {
 if (!function_exists('isDevEnv')) {
     function isDevEnv()
     {
-//        return str_contains(hostOrigin(), '127.') || env('APP_DEBUG', false) == true || env('APP_ENV', 'local') == 'local';
-        return str_contains(hostOrigin(), '127.');
+        return str_contains(hostOrigin(), '127.') || env('APP_LOCAL_SETUP', false);
     }
 }
 if (!function_exists('booleanValToNum')) {
