@@ -36,7 +36,7 @@ class ExcludeVueRoutes
             $vueRoutes = array_merge($vueRoutes, $routes);
         }
         if (in_array($path, $vueRoutes)) {
-            if (isDomain() || isDevEnv()) {
+            if (isDomain()) {
                 return response()->view('app');
             }
             return Redirect::to('/');

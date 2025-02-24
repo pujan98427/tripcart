@@ -44,7 +44,13 @@ class EmailTemplateFormattingService
         }else if($sequenceEntryInstance->resourceable_type==CustomPayment::class){
             $booking = $sequenceEntryInstance->resourceable_type::find($sequenceEntryInstance->resourceable_id);
         }else{
-            $booking = $sequenceEntryInstance->resourceable_type::with('bookingDate')->find($sequenceEntryInstance->resourceable_id);
+            $booking = $sequenceEntryInstance->resourceable_type::with([
+                'trip',
+                'bookingDate',
+                'travellers.category',
+                'leadTraveller',
+                'completedPayment' => fn($q) => $q->with('paymentGateway')
+            ])->find($sequenceEntryInstance->resourceable_id);
         }
         $endsOn = $booking_details && isset($booking_details['ends_on'])?$booking_details['ends_on']:null;
         $currency = $booking_details && isset($booking_details['currency'])?$booking_details['currency']:null;
