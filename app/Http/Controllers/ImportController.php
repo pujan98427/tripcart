@@ -666,20 +666,16 @@ class ImportController extends Controller
                         break;
                 }
             } elseif ($node->nodeType === XML_TEXT_NODE) {
-                // $text = trim($node->textContent);
-                // if (!empty($text)) {
-                //     $p = new DOMElement('p', $text);
-                //     $blocks = array_merge($blocks, $this->parseNodes([$p]));
-                // }
-
                 $text = trim($node->textContent);
-                if (!empty($text) && !preg_match('/\[.*?\]/', $text)) {
+                if (!blank($text) && !preg_match('/\[.*?\]/', $text)) {
                     $document = new DOMDocument();
                     $p = $document->createElement('p');
                     $fragment = $document->createDocumentFragment();
-                    $fragment->appendXML($text);
-                    $p->appendChild($fragment);
-                    $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                    if ($fragment) {
+                        $fragment->appendXML($text);
+                        $p->appendChild($fragment);
+                        $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                    }
                 }
             }
         }

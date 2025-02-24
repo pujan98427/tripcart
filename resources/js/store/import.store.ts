@@ -13,7 +13,7 @@ export const useImportStore = defineStore("useImportStore", {
         allTours: null,
         tourCount: 0,
 
-        batchSize: 3,
+        batchSize: 2,
         importType: null,
         step: 1,
         importTime: null,
@@ -106,7 +106,7 @@ export const useImportStore = defineStore("useImportStore", {
             const trips = this.allTours;
             const batchSize = this.batchSize;
             const totalBatches = Math.ceil(trips.length / batchSize);
-            const timePerBatch = 0.263; // 0.263 seconds per batch
+            const timePerBatch = 0.4;
             const totalTime = totalBatches * timePerBatch;
             this.importTime = totalTime;
         },
@@ -118,7 +118,7 @@ export const useImportStore = defineStore("useImportStore", {
             const totalPostBatches = Math.ceil(posts.length / batchSize);
             const totalPageBatches = Math.ceil(pages.length / batchSize);
             const totalBatches = totalPostBatches + totalPageBatches;
-            const timePerBatch = 0.263; // 0.263 seconds per batch
+            const timePerBatch = 0.4;
             const totalTime = totalBatches * timePerBatch;
             this.importTime = totalTime;
         },
@@ -135,7 +135,7 @@ export const useImportStore = defineStore("useImportStore", {
                     const response = await importWordpressPosts({
                         posts: batch,
                     });
-                    this.postImportedCount += batch.length;
+
                 } catch (error) {
                     this.importErrors.push({
                         batch,
@@ -144,6 +144,7 @@ export const useImportStore = defineStore("useImportStore", {
                 } finally {
                     const endTime = performance.now();
                     const timeTaken = endTime - startTime;
+                    this.postImportedCount += batch.length;
                     console.log(`Batch ${i / batchSize + 1} took ${timeTaken} ms`);
                 }
             }
