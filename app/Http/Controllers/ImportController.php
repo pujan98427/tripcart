@@ -689,10 +689,8 @@ class ImportController extends Controller
         }
 
         $document = new DOMDocument();
-
-        // Suppress warnings for malformed HTML but clear them after
         libxml_use_internal_errors(true);
-        $document->loadHTML(mb_convert_encoding($htmlContent, 'HTML-ENTITIES', 'UTF-8'));
+        $document->loadHTML('<?xml encoding="utf-8" ?>' . $htmlContent);
         libxml_clear_errors();
 
         // Extract body content
