@@ -23,6 +23,7 @@ use DOMDocument;
 use Exception;
 use Illuminate\Support\Facades\Http;
 use GuzzleHttp\Client;
+use Illuminate\Support\Facades\DB;
 
 class ImportController extends Controller
 {
@@ -64,9 +65,94 @@ class ImportController extends Controller
         }
     }
 
+    // public function importPosts(Request $request)
+    // {
+    //     ini_set('max_execution_time', 300);
+    //     $request->validate([
+    //         'posts' => 'required|array',
+    //         'posts.*.title' => 'required|string',
+    //     ], [
+    //         'posts.*.title.required' => 'Format mismatch: title is required for each post.',
+    //     ]);
+
+    //     try {
+    //         $agencyId = userAgency('id');
+    //         $authUserId = auth()->id();
+    //         $data = $request->posts;
+
+    //         if ($data) {
+    //             foreach ($data as $key => $post) {
+    //                 $title = $post['title'];
+    //                 $slug = $post['slug'] ?? Str::slug($title);
+
+    //                 if (Post::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
+    //                     continue;
+    //                 }
+    //                 /**
+    //                  * Parse cover image from post and store it in gallery
+    //                  * Attach the image to the post
+    //                  */
+    //                 $mediaUrl = data_get($post, 'featured_image_url');
+    //                 $featureMedia = $this->parseCoverImage($mediaUrl);
+    //                 $description = $this->parseEditorJSBlocks($post['content']);
+    //                 $excerpt = data_get($post, 'excerpt', '');
+    //                 $seoTitle = data_get($post, 'meta_title', $title);
+    //                 $seoDescription = data_get($post, 'meta_description', $excerpt);
+
+    //                 $postData = new Post();
+    //                 $postData->title = $title;
+    //                 $postData->slug = $slug;
+    //                 $postData->user_id = $authUserId;
+    //                 $postData->agency_id = $agencyId;
+    //                 $postData->author_id = $authUserId;
+    //                 $postData->description = json_encode($description);
+    //                 $postData->save();
+
+    //                 /**
+    //                  * SEO Meta
+    //                  */
+    //                 $postData->seoSetting()->create([
+    //                     'title' => $seoTitle,
+    //                     'description' => $seoDescription,
+    //                 ]);
+
+    //                 /**
+    //                  * Attach category
+    //                  */
+    //                 $categories = [];
+    //                 $categoryTitles = data_get($post, 'category_titles', []);
+    //                 if (!blank($categoryTitles)) {
+    //                     foreach ($categoryTitles as $title) {
+    //                         $slug = Str::slug($title);
+    //                         $category = PostCategory::firstOrCreate(
+    //                             ['slug' => $slug, 'agency_id' => userAgency('id')],
+    //                             ['title' => $title, 'user_id' => $authUserId]
+    //                         );
+    //                         $categories[] = $category->id;
+    //                     }
+    //                     if ($categories) {
+    //                         $postData->postCategories()->sync($categories);
+    //                     }
+    //                 }
+
+    //                 /**
+    //                  * Attach cover image to the post
+    //                  */
+    //                 if ($featureMedia) {
+    //                     $this->attachGalleryImage($postData, $featureMedia, Post::class);
+    //                 }
+    //             }
+    //         }
+    //         return ApiResponse::success([], 'Success');
+    //     } catch (\Exception $e) {
+    //         return ApiResponse::error([], $e->getMessage());
+    //     }
+    // }
+
     public function importPosts(Request $request)
     {
         ini_set('max_execution_time', 300);
+
         $request->validate([
             'posts' => 'required|array',
             'posts.*.title' => 'required|string',
@@ -74,79 +160,130 @@ class ImportController extends Controller
             'posts.*.title.required' => 'Format mismatch: title is required for each post.',
         ]);
 
+        DB::beginTransaction();
         try {
             $agencyId = userAgency('id');
             $authUserId = auth()->id();
-            $data = $request->posts;
+            $posts = $request->posts;
 
-            if ($data) {
-                foreach ($data as $key => $post) {
-                    $title = $post['title'];
-                    $slug = $post['slug'] ?? Str::slug($title);
+            if (empty($posts)) {
+                return ApiResponse::error([], 'No posts to import.');
+            }
 
-                    if (Post::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
-                        continue;
+            // Fetch existing slugs in bulk to minimize queries
+            $existingSlugs = Post::where('agency_id', $agencyId)
+                ->whereIn('slug', array_map(fn($post) => $post['slug'] ?? Str::slug($post['title']), $posts))
+                ->pluck('slug')
+                ->toArray();
+
+            $postData = [];
+            $seoData = [];
+            $postCategories = [];
+            $coverImages = [];
+
+            foreach ($posts as $post) {
+                $title = $post['title'];
+                $slug = $post['slug'] ?? Str::slug($title);
+
+                if (in_array($slug, $existingSlugs)) {
+                    continue; // Skip if post already exists
+                }
+
+                $description = json_encode($this->parseEditorJSBlocks($post['content']));
+                $excerpt = data_get($post, 'excerpt', '');
+                $seoTitle = data_get($post, 'meta_title', $title);
+                $seoDescription = data_get($post, 'meta_description', $excerpt);
+
+                // Prepare post data for batch insert
+                $postData[] = [
+                    'title' => $title,
+                    'slug' => $slug,
+                    'user_id' => $authUserId,
+                    'agency_id' => $agencyId,
+                    'author_id' => $authUserId,
+                    'description' => $description,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+
+                // Prepare SEO meta data
+                $seoData[$slug] = [
+                    'title' => $seoTitle,
+                    'description' => $seoDescription,
+                ];
+
+                // Process categories
+                $postCategories[$slug] = $this->processCategories(data_get($post, 'category_titles', []), $agencyId, $authUserId);
+
+                // Process cover image
+                if ($mediaUrl = data_get($post, 'featured_image_url')) {
+                    $coverImages[$slug] = $this->parseCoverImage($mediaUrl);
+                }
+            }
+
+            // Insert posts in bulk and retrieve inserted IDs
+            if (!empty($postData)) {
+                Post::insert($postData);
+                $insertedPosts = Post::where('agency_id', $agencyId)
+                    ->whereIn('slug', array_column($postData, 'slug'))
+                    ->get()
+                    ->keyBy('slug');
+
+                // Attach SEO meta & categories
+                foreach ($insertedPosts as $slug => $post) {
+                    $post->seoSetting()->create($seoData[$slug]);
+
+                    if (!empty($postCategories[$slug])) {
+                        $post->postCategories()->sync($postCategories[$slug]);
                     }
-                    /**
-                     * Parse cover image from post and store it in gallery
-                     * Attach the image to the post
-                     */
-                    $mediaUrl = data_get($post, 'featured_image_url');
-                    $featureMedia = $this->parseCoverImage($mediaUrl);
-                    $description = $this->parseEditorJSBlocks($post['content']);
-                    $excerpt = data_get($post, 'excerpt', '');
-                    $seoTitle = data_get($post, 'meta_title', $title);
-                    $seoDescription = data_get($post, 'meta_description', $excerpt);
 
-                    $postData = new Post();
-                    $postData->title = $title;
-                    $postData->slug = $slug;
-                    $postData->user_id = $authUserId;
-                    $postData->agency_id = $agencyId;
-                    $postData->author_id = $authUserId;
-                    $postData->description = json_encode($description);
-                    $postData->save();
-
-                    /**
-                     * SEO Meta
-                     */
-                    $postData->seoSetting()->create([
-                        'title' => $seoTitle,
-                        'description' => $seoDescription,
-                    ]);
-
-                    /**
-                     * Attach category
-                     */
-                    $categories = [];
-                    $categoryTitles = data_get($post, 'category_titles', []);
-                    if (!blank($categoryTitles)) {
-                        foreach ($categoryTitles as $title) {
-                            $slug = Str::slug($title);
-                            $category = PostCategory::firstOrCreate(
-                                ['slug' => $slug, 'agency_id' => userAgency('id')],
-                                ['title' => $title, 'user_id' => $authUserId]
-                            );
-                            $categories[] = $category->id;
-                        }
-                        if ($categories) {
-                            $postData->postCategories()->sync($categories);
-                        }
-                    }
-
-                    /**
-                     * Attach cover image to the post
-                     */
-                    if ($featureMedia) {
-                        $this->attachGalleryImage($postData, $featureMedia, Post::class);
+                    if (isset($coverImages[$slug])) {
+                        $this->attachGalleryImage($post, $coverImages[$slug], Post::class);
                     }
                 }
             }
-            return ApiResponse::success([], 'Success');
+            DB::commit();
+            return ApiResponse::success([], 'Posts imported successfully.');
         } catch (\Exception $e) {
-            return ApiResponse::error([], $e->getMessage());
+            DB::rollBack();
+            return ApiResponse::error([], 'Import failed');
         }
     }
+
+    /**
+     * Process categories and return their IDs.
+     */
+    private function processCategories(array $categoryTitles, $agencyId, $authUserId)
+    {
+        if (empty($categoryTitles)) {
+            return [];
+        }
+
+        $slugs = array_map(fn($title) => Str::slug($title), $categoryTitles);
+        $existingCategories = PostCategory::where('agency_id', $agencyId)
+            ->whereIn('slug', $slugs)
+            ->pluck('id', 'slug')
+            ->toArray();
+
+        $categories = [];
+        foreach ($categoryTitles as $title) {
+            $slug = Str::slug($title);
+            if (isset($existingCategories[$slug])) {
+                $categories[] = $existingCategories[$slug];
+            } else {
+                $category = PostCategory::create([
+                    'slug' => $slug,
+                    'title' => $title,
+                    'agency_id' => $agencyId,
+                    'user_id' => $authUserId,
+                ]);
+                $categories[] = $category->id;
+            }
+        }
+
+        return $categories;
+    }
+
 
     public function importPages(Request $request)
     {
@@ -158,6 +295,7 @@ class ImportController extends Controller
             'pages.*.title.required' => 'Format mismatch: title is required for each post.',
         ]);
 
+        DB::beginTransaction();
         try {
             $agencyId = userAgency('id');
             $data = $request->pages;
@@ -202,8 +340,10 @@ class ImportController extends Controller
                     }
                 }
             }
+            DB::commit();
             return ApiResponse::success([], 'Success');
         } catch (\Exception $e) {
+            DB::rollBack();
             return ApiResponse::error([], $e->getMessage());
         }
     }
@@ -218,6 +358,7 @@ class ImportController extends Controller
             'trips.*.title.required' => 'Format mismatch: title is required for each post.',
         ]);
 
+        DB::beginTransaction();
         try {
             $agencyId = userAgency('id');
             $authUserId = auth()->id();
@@ -233,7 +374,7 @@ class ImportController extends Controller
                     }
 
                     $meta = data_get($trip, 'meta', []);
-                    $descriptionData = data_get($trip, 'content');
+                    $descriptionData = data_get($trip, 'overview.overview_content', null);
                     $description = $this->parseEditorJSBlocks($descriptionData);
                     $ageRange = data_get($meta, 'age_range', [10, 70]);
                     $excerpt = data_get($trip, 'excerpt', '');
@@ -266,6 +407,7 @@ class ImportController extends Controller
                             }
                         }
                     }
+
                     /**
                      * Import SEO Meta
                      */
@@ -319,16 +461,16 @@ class ImportController extends Controller
                      */
                     $tripInfosData = data_get($meta, 'infos.infos', []);
                     if (!blank($tripInfosData)) {
-                        foreach ($tripInfosData as $infoKey => $info) {
-                            $name = data_get($info, 'title');
+                        foreach ($tripInfosData as $infoKey => $infoVal) {
+                            // \Log::info('Trip Info Value Length:', ['length' => strlen($infoVal)]);
+                            $name = data_get($infoVal, 'title');
                             $slug = Str::slug($name);
-                            $infoValue = data_get($info, 'content');
-
+                            $infoValue = data_get($infoVal, 'content');
                             $infoData = CustomTripInfo::firstOrCreate(
                                 ['slug' => $slug, 'agency_id' => $agencyId],
-                                ['name' => $name, 'user_id' => $authUserId],
+                                ['name' => $name, 'user_id' => $authUserId]
                             );
-                            $infoData->tripinfo()->updateOrCreate([
+                            $result = $infoData->tripinfo()->updateOrCreate([
                                 'infoable_id' => $infoData->id,
                                 'infoable_type' => CustomTripInfo::class,
                                 'trip_id' => $tripData->id
@@ -414,7 +556,7 @@ class ImportController extends Controller
                                     $selectedImageIds[] = $galleryImage->id;
                                 }
                             }
-                            if (!empty($selectedImageIds)) {
+                            if (!empty($selectedImageIds && $itineraryData->id)) {
                                 foreach ($selectedImageIds as $imageId) {
                                     GalleryService::updateOrCreateGalleryAssociations([
                                         'gallery_id' => $imageId,
@@ -429,14 +571,16 @@ class ImportController extends Controller
                              * Importing trip itinerary meals
                              */
                             $tripMeals = [];
-                            foreach ($meals as $mealTitle) {
-                                $meal = TripMeal::where('name', ucfirst($mealTitle))->first();
-                                if ($meal) {
-                                    $tripMeals[] = $meal->id;
+                            if (!blank($meals)) {
+                                foreach ($meals as $mealTitle) {
+                                    $meal = TripMeal::where('name', ucfirst($mealTitle))->first();
+                                    if ($meal) {
+                                        $tripMeals[] = $meal->id;
+                                    }
                                 }
-                            }
-                            if ($tripMeals) {
-                                $itineraryData->meals()->attach($tripMeals);
+                                if ($tripMeals) {
+                                    $itineraryData->meals()->attach($tripMeals);
+                                }
                             }
                         }
                     }
@@ -513,13 +657,15 @@ class ImportController extends Controller
                     $mapData->save();
                 }
             }
+            DB::commit();
             return ApiResponse::success([], 'Success');
         } catch (\Exception $e) {
-            return ApiResponse::error([], $e->getMessage());
+            DB::rollBack();
+            return ApiResponse::error([], $e->getMessage() . ' ' . $e->getLine() . ' ' . $e->getFile());
         }
     }
 
-    private function parseEditorJSBlocks($htmlContent)
+    private function parseEditorJSBlocksOld($htmlContent)
     {
         $document = new DOMDocument();
         libxml_use_internal_errors(true);
@@ -536,6 +682,32 @@ class ImportController extends Controller
 
         return ['time' => time(), 'blocks' => $blocks, 'version' => '2.27.0'];
     }
+    private function parseEditorJSBlocks($htmlContent)
+    {
+        if (empty($htmlContent)) {
+            return ['time' => time(), 'blocks' => [], 'version' => '2.27.0'];
+        }
+
+        $document = new DOMDocument();
+
+        // Suppress warnings for malformed HTML but clear them after
+        libxml_use_internal_errors(true);
+        $document->loadHTML(mb_convert_encoding($htmlContent, 'HTML-ENTITIES', 'UTF-8'));
+        libxml_clear_errors();
+
+        // Extract body content
+        $body = $document->getElementsByTagName('body')->item(0);
+        if (!$body || !$body->hasChildNodes()) {
+            return ['time' => time(), 'blocks' => [], 'version' => '2.27.0'];
+        }
+
+        return [
+            'time' => time(),
+            'blocks' => $this->parseNodes($body->childNodes),
+            'version' => '2.27.0'
+        ];
+    }
+
 
     private function parseContentWithLinks($node)
     {
