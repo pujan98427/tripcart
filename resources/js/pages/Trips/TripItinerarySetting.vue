@@ -21,7 +21,9 @@ import {
     updateItinerary,
     updateItineraryTitle,
 } from "@/services/trip";
-
+import ToolTip from "@/components/ToolTip.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import AltitudeChart from "@/pages/Trips/AltitudeChart.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 
 const toast = createToaster();
@@ -602,6 +604,94 @@ const editorTools = {
                                         </div>
                                     </div>
                                 </div>
+                                <!-- field -->
+                                <div v-if="true">
+                                    <div
+                                        class="border-b border-base-20 my-6"
+                                    ></div>
+                                    <div
+                                        class="flex items-start flex-col tablet-md:flex-row gap-4"
+                                    >
+                                        <div
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                for="email_address"
+                                                class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
+                                            >
+                                                Itinerary Info
+                                                <span
+                                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                                >
+                                                    <HelpToolSvg />
+                                                    <ToolTip
+                                                        class="!z-[99999]"
+                                                        :centerMode="true"
+                                                        :bottomMode="true"
+                                                    >
+                                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                                                    </ToolTip>
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-5">
+                                                <div class="space-y-1.5">
+                                                    <label
+                                                        for="trek_distance"
+                                                        class="text-sm font-medium text-base-70"
+                                                    >
+                                                        Trek Distance</label
+                                                    >
+                                                    <Input
+                                                        id="trek_distance"
+                                                        type="text"
+                                                        placeholder="Enter Trek Distance"
+                                                    />
+                                                </div>
+                                                <div class="space-y-1.5">
+                                                    <label
+                                                        for="highest_altitude"
+                                                        class="text-sm font-medium text-base-70"
+                                                    >
+                                                        Highest Altitude</label
+                                                    >
+                                                    <Input
+                                                        id="highest_altitude"
+                                                        type="text"
+                                                        placeholder="Enter Highest Altitude"
+                                                    />
+                                                </div>
+                                                <div class="space-y-1.5">
+                                                    <label
+                                                        for="trek_duration"
+                                                        class="text-sm font-medium text-base-70"
+                                                    >
+                                                        Trek Duration</label
+                                                    >
+                                                    <Input
+                                                        id="trek_duration"
+                                                        type="text"
+                                                        placeholder="Enter Trek Duration"
+                                                    />
+                                                </div>
+                                                <div class="space-y-1.5">
+                                                    <label
+                                                        for="transportation"
+                                                        class="text-sm font-medium text-base-70"
+                                                    >
+                                                        Transportation</label
+                                                    >
+                                                    <Input
+                                                        id="transportation"
+                                                        type="text"
+                                                        placeholder="Enter Transportation"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -622,6 +712,9 @@ const editorTools = {
                     Add Itinerary
                 </ButtonOutline>
                 <div class="border-b border-base-20 mt-6 mb-8"></div>
+                <AltitudeChart 
+
+                />
             </div>
         </form>
     </div>
@@ -631,7 +724,6 @@ const editorTools = {
 .pulse-primary {
     -webkit-animation: pulse-shadow-primary 1.5s infinite;
 }
-
 
 @keyframes pulse-shadow-primary {
     0% {

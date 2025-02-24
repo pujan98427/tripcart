@@ -111,7 +111,7 @@ const saveItineraryInfo = async (): Promise<void> => {
     }
 };
 
-const deleteItineraryInfo = async (slug: string, index?: number): void => {
+const deleteItineraryInfo = async (slug: string, index?: number): Promise<void> => {
     itineraryInfo.value.splice(index, 1);
 };
 
@@ -246,7 +246,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                         class="space-x-6 min-w-[48px] mx-auto text-center inline-block"
                                                         v-else
                                                     >
-                                                        <span
+                                                        <button
                                                             class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                             @click="
                                                                 deleteItineraryInfo(
@@ -264,7 +264,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                                 ></span>
                                                                 Delete
                                                             </span>
-                                                        </span>
+                                                        </button>
                                                     </span>
                                                 </td>
                                             </tr>

@@ -22,7 +22,7 @@ import HardIconSvg from "@/svgs/HardIconSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import CookieSvg from "@/svgs/CookieSvg.vue";
 import LineChartUpSvg from "@/svgs/LineChartUpSvg.vue";
-import RouteSvg from "@/svgs/RouteSvg.vue";
+import TripSvg from "@/svgs/TripSvg.vue";
 
 const toast = createToaster();
 const isLoading = ref(true);
@@ -200,7 +200,7 @@ const updateFeatureStatus = (section, value) => {
                             <!-- Itinerary Info -->
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
-                                    <RouteSvg class="text-primary-100"/>
+                                    <TripSvg class="text-primary-100"/>
                                     <h3 class="mt-2">Itinerary Info</h3>
                                     <p class="mt-2 text-sm text-base-70">Add extra details for your itinerary to provide more information.</p>
                                 </div>
