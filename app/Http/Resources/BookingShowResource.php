@@ -75,6 +75,7 @@ class BookingShowResource extends JsonResource
                         'child'      => $traveller->dob->age < 18,
                         'adult'      => $traveller->dob->age >= 18,
                         'country'    => $traveller->nationality ?? '',
+                        'category'   => $traveller->category?->label ?? '',
                     ];
                 }),
             ],

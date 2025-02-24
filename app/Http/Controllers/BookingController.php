@@ -33,7 +33,7 @@ class BookingController extends Controller
         $booking = Booking::with([
             'trip',
             'bookingDate',
-            'travellers',
+            'travellers.category',
             'leadTraveller',
             'completedPayment' => fn($q) => $q->with('paymentGateway')
         ])
