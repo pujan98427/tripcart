@@ -59,7 +59,7 @@ class AgencyController extends Controller
 
             $agency->title         = $request->name;
             $agency->domain        = $request->subdomain;
-            $agency->currency      = '$';
+            $agency->currency      = 'USD $';
             $agency->site_password = Str::random(6);
             $agency->save();
 
