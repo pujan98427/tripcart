@@ -24,7 +24,10 @@ class MultiPackagePriceStoreRequest extends FormRequest
      */
     public function rules(): array
     {
-        $defaultPriceCategory = TripPriceCategory::where('is_default', true)->first();
+        $defaultPriceCategory = TripPriceCategory::query()
+            ->where('agency_id', userAgency('id'))
+            ->where('is_default', true)
+            ->first();
         $input                   = $this->all();
 
         return [
@@ -33,27 +36,27 @@ class MultiPackagePriceStoreRequest extends FormRequest
                 'array',
                 function ($attribute, $value, $fail) use ($defaultPriceCategory) {
                     foreach ($value as $package) {
-                        // Check if priceCategories exists and is array
+                        // Check if priceCategories exists and is Array
                         if (!isset($package['priceCategories']) || !is_array($package['priceCategories'])) {
                             continue;
                         }
 
-                        // Check if default price category exists
+                        // Check if default price category exists and has price set
                         $hasDefaultCategory = false;
                         foreach ($package['priceCategories'] as $category) {
                             if (isset($category['key']) && $category['key'] === $defaultPriceCategory->slug ?? '') {
                                 $hasDefaultCategory = true;
-                                // Check if selling price is set for default category
-                                if (!isset($category['selling_price'])) {
+                                // Check if selling price is set and valid for default category
+                                if (!isset($category['selling_price']) || !is_numeric($category['selling_price']) || $category['selling_price'] <= 0) {
                                     $name = $defaultPriceCategory->label ?? 'default';
-                                    $fail("The selling price for ${$name} price category is required.");
+                                    $fail("A valid selling price greater than 0 is required for the {$name} price category.");
                                 }
                                 break;
                             }
                         }
 
                         if (!$hasDefaultCategory) {
-                            $fail("The default price category is required for each package.");
+                            $fail("The valid selling price for ".$defaultPriceCategory->label." is required for each package.");
                         }
                     }
                 }
@@ -88,7 +91,7 @@ class MultiPackagePriceStoreRequest extends FormRequest
             'packages.*.details'                      => ['required', 'array'],
             'packages.*.details.gallery'              => ['nullable', 'array'],
             'packages.*.details.highlights'           => ['nullable', 'string'],
-            'packages.*.details.description'          => ['required', 'string'],
+            'packages.*.details.description'          => ['required'],
             'packages.*.details.confirm_while_delete' => ['nullable', 'boolean'],
 
             'is_published'  => ['required', 'boolean'],
@@ -99,7 +102,7 @@ class MultiPackagePriceStoreRequest extends FormRequest
                 'min:0',
                 function ($attribute, $value, $fail) use ($input) {
                     if ($input['deposit_type'] === 'percentage' && $value > 100) {
-                        $fail('The deposit amount must not exceed 100%.');
+                        $fail('The deposit percentage must not exceed 100%.');
                     }
                 },
             ],

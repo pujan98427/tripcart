@@ -117,8 +117,14 @@ async function saveMultiPackage(payload: any = {}) {
             emitEvent("tripSavedEventHandler");
         }
     } catch (error) {
-        console.error('Error saving packages:', error);
-        toast.error('Failed to save packages');
+        if (error.response?.data?.errors) {
+            const validationErrors = Object.values(error.response.data.errors).flat();
+            validationErrors.forEach(error => toast.error(error));
+        } else if (error.response?.data?.message) {
+            toast.error(error.response.data.message);
+        } else {
+            toast.error('Failed to save packages');
+        }
     } finally {
         useTrip.$resetLoading();
     }
