@@ -32,10 +32,15 @@ class ImportController extends Controller
         try {
             $allPosts = [];
             $url = $request->websiteUrl;
-            $client = new Client();
-            $response = $client->get($url);
+            if (empty($url)) {
+                return ApiResponse::error([], 'URL is required.');
+            }
+            // $client = new Client();
+            // $response = $client->get($url);
+            // $allPosts = json_decode($response->getBody()->getContents(), true);
 
-            $allPosts = json_decode($response->getBody()->getContents(), true);
+            $response = Http::get($url);
+            $allPosts = $response->json();
             return ApiResponse::success($allPosts);
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage());
