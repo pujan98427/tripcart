@@ -696,13 +696,13 @@ class ImportController extends Controller
         // Extract body content
         $body = $document->getElementsByTagName('body')->item(0);
         if (!$body || !$body->hasChildNodes()) {
-            return ['time' => time(), 'blocks' => [], 'version' => '2.27.0'];
+            return ['time' => time(), 'blocks' => [], "version" => "2.31.0-rc.7"];
         }
 
         return [
             "time" => time() + rand(1, 1000),
             'blocks' => $this->parseNodes($body->childNodes),
-            'version' => '2.27.0'
+            "version" => "2.31.0-rc.7"
         ];
     }
 
@@ -789,7 +789,7 @@ class ImportController extends Controller
                         $blocks[] = [
                             'type' => 'list',
                             'data' => [
-                                'style' => $node->nodeName === 'ul' ? 'unordered' : 'ordered',
+                                'style' => 'unordered',
                                 'items' => $parsedList,
                             ],
                         ];
