@@ -700,7 +700,7 @@ class ImportController extends Controller
         }
 
         return [
-            'time' => time(),
+            "time" => time() + rand(1, 1000),
             'blocks' => $this->parseNodes($body->childNodes),
             'version' => '2.27.0'
         ];
@@ -839,25 +839,34 @@ class ImportController extends Controller
                 }
             } elseif ($node->nodeType === XML_TEXT_NODE) {
                 $text = trim($node->textContent);
-
-                if (!blank($text) && !preg_match('/\[.*?\]/', $text)) {
+                if (!empty($text) && !preg_match('/\[.*?\]/', $text)) {
                     $document = new DOMDocument();
                     $p = $document->createElement('p');
                     $fragment = $document->createDocumentFragment();
-                    if ($fragment) {
-                        try {
-                            $safeText = htmlspecialchars($text, ENT_XML1, 'UTF-8');
-                            if (!@$fragment->appendXML($safeText)) {
-                                throw new Exception("Invalid XML content: " . $text);
-                            }
-                            // $fragment->appendXML($text);
-                            $p->appendChild($fragment);
-                            $blocks = array_merge($blocks, $this->parseNodes([$p]));
-                        } catch (Exception $e) {
-                            error_log($e->getMessage());
-                        }
-                    }
+                    $fragment->appendXML($text);
+                    $p->appendChild($fragment);
+                    $blocks = array_merge($blocks, $this->parseNodes([$p]));
                 }
+                // $text = trim($node->textContent);
+
+                // if (!blank($text) && !preg_match('/\[.*?\]/', $text)) {
+                //     $document = new DOMDocument();
+                //     $p = $document->createElement('p');
+                //     $fragment = $document->createDocumentFragment();
+                //     if ($fragment) {
+                //         try {
+                //             $safeText = htmlspecialchars($text, ENT_XML1, 'UTF-8');
+                //             if (!@$fragment->appendXML($safeText)) {
+                //                 throw new Exception("Invalid XML content: " . $text);
+                //             }
+                //             // $fragment->appendXML($text);
+                //             $p->appendChild($fragment);
+                //             $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                //         } catch (Exception $e) {
+                //             error_log($e->getMessage());
+                //         }
+                //     }
+                // }
             }
         }
         return $blocks;
