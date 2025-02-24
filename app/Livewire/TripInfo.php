@@ -26,7 +26,7 @@ class TripInfo extends Component
                     array_key_exists('value', $info) &&
                     array_key_exists('icon', $info) &&
                     !empty($info['slug']) &&
-                    (!empty($info['icon']) || $info) &&
+                    (!empty($info['icon']) || $info['icon'] === "0") &&
                     !empty($info['value']) &&
                     $info['slug'] !== 'difficulty' 
                 ) {

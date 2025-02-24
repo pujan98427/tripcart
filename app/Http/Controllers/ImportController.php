@@ -25,11 +25,72 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use DOMDocument;
 use DOMElement;
+use Illuminate\Support\Facades\Http;
 
 class ImportController extends Controller
 {
     const DEFAULT_IMAGE = '/images/imagePlaceholder.svg';
 
+    // public function fetchTourData(Request $request)
+    // {
+    //     try {
+    //         $url = $request->websiteUrl;
+    //         if (empty($url)) {
+    //             return ApiResponse::error([], 'URL is required.');
+    //         }
+
+    //         $allPosts = [];
+    //         $currentPage = 1;
+
+    //         // Fetch the first page to get total pages
+    //         $response = Http::get($url, [
+    //             'posts_per_page' => 2, // Maximum allowed per request
+    //             'page' => $currentPage
+    //         ]);
+
+    //         // dd($response->headers());
+    //         if ($response->failed()) {
+    //             return ApiResponse::error([], 'Failed to fetch posts.');
+    //         }
+
+    //         $totalPages = $response->header('X-Total-No-Pages', 1);
+    //         $allPosts = $response->json();
+    //         // dd($totalPages);
+    //         // Loop through remaining pages
+    //         for ($currentPage = 2; $currentPage <= $totalPages; $currentPage++) {
+    //             $response = Http::get("$url/wp-json/wp/v2/posts", [
+    //                 'posts_per_page' => 2,
+    //                 'page' => $currentPage
+    //             ]);
+
+    //             if ($response->failed()) {
+    //                 break; // Stop if request fails
+    //             }
+
+    //             $allPosts = array_merge($allPosts, $response->json());
+    //         }
+
+    //         return ApiResponse::success($allPosts);
+    //     } catch (\Exception $e) {
+    //         return ApiResponse::error([], $e->getMessage());
+    //     }
+    // }
+
+    public function fetchData(Request $request)
+    {
+        try {
+            $url = $request->websiteUrl;
+            if (empty($url)) {
+                return ApiResponse::error([], 'URL is required.');
+            }
+            $response = Http::get($url);
+
+            $data = $response->json();
+            return ApiResponse::success($data);
+        } catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
     public function importPosts(Request $request)
     {
         $request->validate([
@@ -191,7 +252,8 @@ class ImportController extends Controller
             if ($data) {
                 foreach ($data as $key => $trip) {
                     $title = $trip['title'];
-                    $slug = $trip['slug'] ?? Str::slug($title);
+                    $trip_slug = $slug = $trip['slug'] ?? Str::slug($title);
+
 
                     if (Trip::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
                         continue;
@@ -231,7 +293,6 @@ class ImportController extends Controller
                             }
                         }
                     }
-
                     /**
                      * Import SEO Meta
                      */
@@ -304,6 +365,7 @@ class ImportController extends Controller
                             ]);
                         }
                     }
+
 
                     /**
                      * Importing FAQs
@@ -437,7 +499,7 @@ class ImportController extends Controller
                             ]
                         );
                     }
-
+                    // dd($trip);
                     if (!blank($excludes)) {
                         // $excludesArray = array_filter(array_map('trim', explode('.', $excludes)));
                         $includeExcludeData->excludes_list = json_encode(
