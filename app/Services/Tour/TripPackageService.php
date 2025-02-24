@@ -24,10 +24,16 @@ class TripPackageService
             DB::beginTransaction();
             $this->bulkDeleteExistingData($trip);
 
-            $tripPriceCategories = TripPriceCategory::query()
-                ->select('id', 'slug as key')
-                ->where('agency_id', $trip->agency_id)
-                ->pluck('id', 'key');
+            $categories = TripPriceCategory::where('agency_id', userAgency('id'))
+                ->get(['id', 'slug', 'is_default']);
+
+            $tripPriceCategories = $categories->mapWithKeys(fn($category) => [$category->slug => $category->id])->all();
+            $defaultCategory = $categories->firstWhere('is_default', 1);
+
+//            $tripPriceCategories = TripPriceCategory::query()
+//                ->select('id', 'slug as key')
+//                ->where('agency_id', $trip->agency_id)
+//                ->pluck('id', 'key');
 
             $tripDates = $trip->dates()->with('prices')->get();
 
@@ -63,6 +69,7 @@ class TripPackageService
                     $tripPrice = TripPrice::create([
                         'trip_id'                => $trip->id,
                         'trip_price_category_id' => $tripPriceCategories[$category['key']],
+                        'is_default'             => $package->is_default && ($category['key'] == $defaultCategory->slug),
                         'trip_package_id'        => $package->id,
                         'selling_price'          => $category['selling_price'],
                         'crossed_price'          => $category['crossed_price'],
@@ -96,6 +103,7 @@ class TripPackageService
             }
 //            delete packages that are not in the updated list
             $trip->packages()->whereNotIn('id', $packageIdsToUpdatedOrCreated)->delete();
+
 //            delete single package trip date prices
             $toDeleteTripDatePrices = array_filter($toDeleteTripDatePrices);
             $toDeleteTripDatePrices = array_unique($toDeleteTripDatePrices);

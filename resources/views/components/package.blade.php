@@ -35,7 +35,7 @@
 </style>
 @endpush
 
-<h2 class="text-tc_4xl mb-8 package-main-title">Choose a Packages</h2>
+<h2 class="text-tc_4xl mb-8 package-main-title">Choose a Package</h2>
 
 <div
     class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 package-container"
@@ -46,9 +46,9 @@
             class="text-tc_sm relative text-center font-semibold bg-[rgba(var(--primary-color-100),0.08)] package-title p-3 rounded-t-lg"
         >
             Budget Explorer
-            
+
                 <span class="bg-alert-yellow align-middle absolute text-white -top-[12px] left-4 uppercase text-tc_xxs px-3 py-1 rounded-full">Recommended</span>
-            
+
         </h3>
         <div class="mt-4 px-4">
             @for ($i = 0; $i < 3; $i++)
@@ -85,7 +85,7 @@
         <div class="max-w-[320px]">
             <figure class="rounded-xl ">
                 <img class="rounded-xl h-[320px] w-full object-cover" src="https://placehold.co/600x400" alt="">
-                
+
             </figure>
             <div class="mt-2">
                 <figure class="flex items-center space-x-2 small-scroll overflow-x-auto">

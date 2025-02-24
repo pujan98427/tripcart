@@ -113,13 +113,9 @@ class PriceController extends Controller
 
             // Bulk delete existing prices and group discounts
             $this->packageService->bulkDeleteExistingData($trip);
-            
+
             //also delete package data
             $trip->packages()->delete();
-
-            $tripPrices = [];
-            $tripDatePrices = [];
-            $groupDiscounts = [];
 
             // Process prices in chunks
             foreach ($request->pricing as $key => $price) {
@@ -138,7 +134,7 @@ class PriceController extends Controller
                     'trip_price_category_id' => $categoryArray[$price['for']],
                     'is_default' => $defaultCategory->slug === $price['for'],
                     'selling_price' => $price['sellingPrice'],
-                    'selling_type' => $price['sellingType'], 
+                    'selling_type' => $price['sellingType'],
                     'crossed_price' => $price['crossedPrice'],
                     'min_pax' => $price['minPax'],
                     'max_pax' => $price['maxPax'],

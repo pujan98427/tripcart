@@ -466,7 +466,7 @@ defineExpose({
                                             placeholder="Budget Explorer"
                                             class="w-full"
                                         />
-                                        <ValidationError 
+                                        <ValidationError
                                             :errors="props.priceError[`packages.${packageIndex}.general.name`]"
                                         />
                                     </div>
@@ -591,7 +591,7 @@ defineExpose({
                                                     placeholder="250"
                                                 />
                                             </div>
-                                            <ValidationError 
+                                            <ValidationError
                                                 :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.selling_price`]"
                                             />
                                         </div>
@@ -634,7 +634,7 @@ defineExpose({
                                                     placeholder="320"
                                                 />
                                             </div>
-                                            <ValidationError 
+                                            <ValidationError
                                                 :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.crossed_price`]"
                                             />
                                         </div>
@@ -675,7 +675,7 @@ defineExpose({
                                                     placeholder="2"
                                                     class="max-w-[152px] mt-1.5"
                                                 />
-                                                <ValidationError 
+                                                <ValidationError
                                                     :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.min_pax`]"
                                                 />
                                             </div>
@@ -691,7 +691,7 @@ defineExpose({
                                                     placeholder="Unlimited"
                                                     class="max-w-[152px] mt-1.5"
                                                 />
-                                                <ValidationError 
+                                                <ValidationError
                                                     :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.max_pax`]"
                                                 />
                                             </div>
@@ -828,7 +828,7 @@ defineExpose({
                                                         >
                                                             <DeleteSvg />
                                                         </button>
-                                                        <ValidationError 
+                                                        <ValidationError
                                                             :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.group_discounts.${discountIndex}.price`]"
                                                         />
                                                     </div>
@@ -950,7 +950,7 @@ defineExpose({
                                         </div>
                                     </div>
                                 </div>
-                                <div class="flex-1">
+                                <div class="">
                                     <div
                                         class="basis-[280px] inline-flex items-center gap-1.5"
                                     >
@@ -978,7 +978,11 @@ defineExpose({
                                             :tools="selectedEditorTools"
                                         />
                                     </div>
+                                    <ValidationError
+                                        :errors="props.priceError[`packages.${packageIndex}.details.description`]"
+                                    />
                                 </div>
+
                             </div>
                         </div>
                     </Accordion>

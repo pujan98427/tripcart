@@ -53,10 +53,20 @@ class TripCacheService extends BaseCacheService
                 $this->durationValueDay($tour->agency_id);
                 $this->agencyTripPrice($tour->agency_id);
                 $this->updateReviewCache($tour, $tour->agency);
+                $this->updatePackageCache($tour);
             }
         } catch (\Exception $e) {
             $this->resetCache($tour);
         }
+    }
+    private function updatePackageCache(Trip $tour)
+    {
+        $tour->packages = $tour->packages->map(function ($package) {
+            $package->highlights = $package->highlights ? json_decode($package->highlights, false, 512, JSON_THROW_ON_ERROR) : null;
+            $package->description = $package->description ? json_decode($package->description, false, 512, JSON_THROW_ON_ERROR) : null;
+            return $package;
+        });
+        $this->redisService->set("$tour->slug-packages", $tour->packages);
     }
     public function agencyTripPrice($agencyID = '')
     {
@@ -77,12 +87,14 @@ class TripCacheService extends BaseCacheService
     public function nextDepartures($tour): void
     {
         $pricing   = $tour->prices->where('is_default', 1)->first();
+
         $dates = $pricing ? NextDepartureService::setDuration($tour->duration_value_day, $tour->duration_type)
             ->setBufferTime($tour->buffer_time)
             ->setTripSlug($tour->slug)
             ->queryDomain($tour->agency_id)
             ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
             ->dates($tour->id, 3) : '';
+
         $this->redisService->set("$tour->slug-next-departures", $dates);
     }
     public function separateRelations($tour): void
