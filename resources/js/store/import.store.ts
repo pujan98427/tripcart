@@ -13,13 +13,13 @@ export const useImportStore = defineStore("useImportStore", {
         allTours: null,
         tourCount: 0,
 
-        batchSize: 3,
+        batchSize: 2,
         importType: null,
         step: 1,
         importTime: null,
 
         // Loading
-        fetchPostLoading: true,
+        fetchPostLoading: false,
         fetchPageLoading: false,
         fetchTourLoading: false,
         importing: false,
@@ -106,7 +106,7 @@ export const useImportStore = defineStore("useImportStore", {
             const trips = this.allTours;
             const batchSize = this.batchSize;
             const totalBatches = Math.ceil(trips.length / batchSize);
-            const timePerBatch = 0.263; // 0.263 seconds per batch
+            const timePerBatch = 0.4;
             const totalTime = totalBatches * timePerBatch;
             this.importTime = totalTime;
         },
@@ -118,7 +118,7 @@ export const useImportStore = defineStore("useImportStore", {
             const totalPostBatches = Math.ceil(posts.length / batchSize);
             const totalPageBatches = Math.ceil(pages.length / batchSize);
             const totalBatches = totalPostBatches + totalPageBatches;
-            const timePerBatch = 0.263; // 0.263 seconds per batch
+            const timePerBatch = 0.4;
             const totalTime = totalBatches * timePerBatch;
             this.importTime = totalTime;
         },
@@ -135,7 +135,7 @@ export const useImportStore = defineStore("useImportStore", {
                     const response = await importWordpressPosts({
                         posts: batch,
                     });
-                    this.postImportedCount += batch.length;
+
                 } catch (error) {
                     this.importErrors.push({
                         batch,
@@ -144,6 +144,7 @@ export const useImportStore = defineStore("useImportStore", {
                 } finally {
                     const endTime = performance.now();
                     const timeTaken = endTime - startTime;
+                    this.postImportedCount += batch.length;
                     console.log(`Batch ${i / batchSize + 1} took ${timeTaken} ms`);
                 }
             }
@@ -166,6 +167,7 @@ export const useImportStore = defineStore("useImportStore", {
                         error: error.response?.data?.message || "Batch import failed",
                     });
                 } finally {
+                    this.postImportedCount += batch.length;
                     this.importing = false;
                 }
             }
@@ -182,15 +184,13 @@ export const useImportStore = defineStore("useImportStore", {
                     const response = await importWordpressTrips({
                         trips: batch,
                     });
-                    this.tourImportCount += batch.length;
-
                 } catch (error) {
                     this.importErrors.push({
                         batch,
                         error: error.response?.data?.message || "Batch import failed",
                     });
                 } finally {
-
+                    this.tourImportCount += batch.length;
                 }
             }
             this.importSuccess = true;
@@ -211,6 +211,11 @@ export const useImportStore = defineStore("useImportStore", {
             this.importTime = null;
             this.importing = false;
             this.disableImportBtn = true;
+            this.fetchPostLoading = false;
+            this.fetchPageLoading = false;
+            this.fetchTourLoading = false;
+            this.importSuccess = false;
+            this.fetchError = null;
         }
     }
 });

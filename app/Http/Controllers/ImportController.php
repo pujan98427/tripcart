@@ -5,26 +5,22 @@ namespace App\Http\Controllers;
 use App\Models\BlogPage;
 use App\Models\CustomTripInfo;
 use App\Models\Faq;
-use App\Models\Gallery;
 use App\Models\Galleryable;
-use App\Models\Page;
 use App\Models\Post;
 use App\Models\PostCategory;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\TripIncludeExclude;
-use App\Models\TripInfo;
 use App\Models\TripItinerary;
 use App\Models\TripMap;
 use App\Models\TripMeal;
-use App\Models\UserTripInfo;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use DOMDocument;
-use DOMElement;
+use Exception;
 use Illuminate\Support\Facades\Http;
 use GuzzleHttp\Client;
 
@@ -37,17 +33,22 @@ class ImportController extends Controller
         try {
             $allPosts = [];
             $url = $request->websiteUrl;
-            $client = new Client();
-            $response = $client->get($url);
+            if (empty($url)) {
+                return ApiResponse::error([], 'URL is required.');
+            }
+            // $client = new Client();
+            // $response = $client->get($url);
+            // $allPosts = json_decode($response->getBody()->getContents(), true);
 
-            $allPosts = json_decode($response->getBody()->getContents(), true);
+            $response = Http::get($url);
+            $allPosts = $response->json();
             return ApiResponse::success($allPosts);
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage());
         }
     }
 
-    public function fetchData(Request $request)
+    public function fetchPostPageData(Request $request)
     {
         try {
             $url = $request->websiteUrl;
@@ -78,7 +79,7 @@ class ImportController extends Controller
             $data = $request->posts;
 
             if ($data) {
-                foreach ($data as $post) {
+                foreach ($data as $key => $post) {
                     $title = $post['title'];
                     $slug = $post['slug'] ?? Str::slug($title);
 
@@ -161,8 +162,7 @@ class ImportController extends Controller
             $data = $request->pages;
 
             if ($data) {
-                foreach ($data as $page) {
-
+                foreach ($data as $key => $page) {
                     $title = $page['title'];
                     $slug = $page['slug'] ?? Str::slug($title);
                     if (BlogPage::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
@@ -666,20 +666,25 @@ class ImportController extends Controller
                         break;
                 }
             } elseif ($node->nodeType === XML_TEXT_NODE) {
-                // $text = trim($node->textContent);
-                // if (!empty($text)) {
-                //     $p = new DOMElement('p', $text);
-                //     $blocks = array_merge($blocks, $this->parseNodes([$p]));
-                // }
-
                 $text = trim($node->textContent);
-                if (!empty($text) && !preg_match('/\[.*?\]/', $text)) {
+
+                if (!blank($text) && !preg_match('/\[.*?\]/', $text)) {
                     $document = new DOMDocument();
                     $p = $document->createElement('p');
                     $fragment = $document->createDocumentFragment();
-                    $fragment->appendXML($text);
-                    $p->appendChild($fragment);
-                    $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                    if ($fragment) {
+                        try {
+                            $safeText = htmlspecialchars($text, ENT_XML1, 'UTF-8');
+                            if (!@$fragment->appendXML($safeText)) {
+                                throw new Exception("Invalid XML content: " . $text);
+                            }
+                            // $fragment->appendXML($text);
+                            $p->appendChild($fragment);
+                            $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                        } catch (Exception $e) {
+                            error_log($e->getMessage());
+                        }
+                    }
                 }
             }
         }
