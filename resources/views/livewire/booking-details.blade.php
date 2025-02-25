@@ -361,7 +361,7 @@
                 <h4 class="text-tc_2xl text-[rgb(var(--base-color-100))]" x-text="selectedBooking.trip.name">
                     Everest Base Camp Trek: See the Majestic Mt. Everest
                 </h4>
-                <a class="mt-4 text-sm text-primary-100 font-medium transition-all duration-300 ease-in-out underline underline-offset-2 hover:underline-offset-4" target="_blank" :link='true' x-bind:href="selectedBooking.tripUrl">View Details</a>
+                <a class="mt-4 text-sm text-primary-100 font-medium transition-all duration-300 ease-in-out underline underline-offset-2 hover:underline-offset-4" target="_blank"  x-bind:href="selectedBooking.tripUrl">View Details</a>
 
                 <div class=" border-[rgb(var(--base-color-30))] border-b my-5"></div>
                 <h4 class="text-tc_lg leading-7 text-[rgb(var(--base-color-100))]">
