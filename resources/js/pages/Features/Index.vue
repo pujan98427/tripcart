@@ -21,6 +21,7 @@ import EasyIconSvg from "@/svgs/EasyIconSvg.vue";
 import HardIconSvg from "@/svgs/HardIconSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import CookieSvg from "@/svgs/CookieSvg.vue";
+import NoticeSvg from "@/svgs/NoticeSvg.vue";
 
 const toast = createToaster();
 const isLoading = ref(true);
@@ -31,6 +32,7 @@ const enabledFeatures = ref({
     reCaptcha: false,
     group_size: false,
     cookie_consent: false,
+    notice_bar: false,
 });
 
 onMounted(() => {
@@ -173,6 +175,22 @@ const updateFeatureStatus = (section, value) => {
                                 <div class="flex items-center justify-between p-4">
                                     <SwitchToggle v-model="enabledFeatures.cookie_consent" @update:model-value="updateFeatureStatus('cookie_consent', enabledFeatures.cookie_consent)" />
                                     <router-link v-if="enabledFeatures.cookie_consent" :to="{ name: 'cookie-consent' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
+                                </div>
+                            </div>
+
+                            <!-- Notice Bar -->
+                            <div class="border border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <NoticeSvg class="text-primary-100"/>
+                                    <h3 class="mt-2">Notice Bar</h3>
+                                    <p class="mt-2 text-sm text-base-70">Add a notice bar at the top of your site to display important announcements.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle v-model="enabledFeatures.notice_bar" @update:model-value="updateFeatureStatus('notice_bar', enabledFeatures.notice_bar)" />
+                                    <router-link v-if="enabledFeatures.notice_bar" :to="{ name: 'notice-bar' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
                                     <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>

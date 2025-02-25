@@ -55,7 +55,6 @@ class TripCacheService extends BaseCacheService
                 $this->updateReviewCache($tour, $tour->agency);
             }
         } catch (\Exception $e) {
-            dd($e);
             $this->resetCache($tour);
         }
     }
@@ -183,10 +182,10 @@ class TripCacheService extends BaseCacheService
         $worst_rating   = null;
         $review_count   = null;
         $rating_value   = null;
+        $trip_slug = $tour['slug'] ?? $tour->slug;
         if ($review = $agency->review) {
             $review_label = $review->review_label;
             $trip_id = $tour['id'] ?? $tour->id;
-            $trip_slug = $tour['slug'] ?? $tour->slug;
             $show_review = $tour['show_review'] ?? $tour->show_review;
             $tripReviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
                 $query->where('trip_id', $trip_id);
@@ -210,7 +209,7 @@ class TripCacheService extends BaseCacheService
                     $google_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'google')->get();
                     $trustpilot_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'trustpilot')->get();
                 }
-                
+
                 if ($tripadvisor_reviews->count() > 0 && $show_tripadvisor_review) {
                     $average_rating = 0;
                     $best_tripadvisor_rating  = $tripadvisor_reviews->max('rating');
@@ -250,11 +249,11 @@ class TripCacheService extends BaseCacheService
                         $rating_value   += ($tripadvisor_reviews['average_rating'] * $tripadvisor_reviews['review_count']);
                         $rating_schemas = array_merge($rating_schemas, $tripadvisor_reviews['rating_schemas']);
                     }
-                    
+
                 }else{
                     $tripadvisor_reviews = null;
                 }
-    
+
                 if ($google_reviews->count() > 0 && $show_google_review) {
                     $average_rating = $google_reviews->avg('rating');
                     $best_google_rating  = $google_reviews->max('rating');

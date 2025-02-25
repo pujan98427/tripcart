@@ -68,8 +68,15 @@ async function saveSinglePackage(payload: any = { is_toster: false }) {
         if (showToast && !isCatchError) {
             emitEvent("tripSavedEventHandler");
         }
+        // Clear any existing errors
+        priceError.value = {};
     } catch (error) {
-        toast.error("Error while saving price");
+        if (error.response?.data?.errors) {
+            toast.error("Please fix all the errors before saving.");
+            priceError.value = error.response.data.errors;
+        } else {
+            toast.error("Error while saving price.");
+        }
     } finally {
         useTrip.$resetLoading();
     }
@@ -80,12 +87,6 @@ async function saveMultiPackage(payload: any = {}) {
     let showToast = true;
     let is_updated = false;
     let isCatchError = false;
-
-    if (typeof payload == "object") {
-        const objectKeys = Object.keys(payload);
-        showToast = objectKeys.includes("is_toster") ? payload.is_toster : false;
-        is_updated = objectKeys.includes("is_updated") ? payload.is_updated : is_updated;
-    }
 
     try {
         if (!multiPackageRef.value?.tourPackages) {
@@ -116,9 +117,15 @@ async function saveMultiPackage(payload: any = {}) {
         if (response.status === 200 && showToast && !isCatchError) {
             emitEvent("tripSavedEventHandler");
         }
+        // Clear any existing errors
+        priceError.value = {};
     } catch (error) {
-        console.error('Error saving packages:', error);
-        toast.error('Failed to save packages');
+        if (error.response?.data?.errors) {
+            toast.error("Please fix all the errors before saving.");
+            priceError.value = error.response.data.errors;
+        } else {
+            toast.error('Failed to save packages');
+        }
     } finally {
         useTrip.$resetLoading();
     }
@@ -167,6 +174,14 @@ watch(
         }
     },
 );
+
+// Add interface for price error
+interface PriceError {
+    [key: string]: string[];
+}
+
+// Add priceError ref
+const priceError = ref<PriceError>({});
 
 onMounted(async () => {
     await store.dispatchGetAgencyProfile();
@@ -259,10 +274,14 @@ onBeforeUnmount(() => {
             </div>
         </div>
 
-        <TripSinglePackage v-if="packageStore.packageType === 'single'" />
+        <TripSinglePackage
+            v-if="packageStore.packageType === 'single'"
+            :priceError="priceError"
+        />
         <TripMultiPackage
             v-if="packageStore.packageType === 'multiple'"
             ref="multiPackageRef"
+            :priceError="priceError"
         />
 
         <div class="border-b border-base-30 mt- my-6"></div>

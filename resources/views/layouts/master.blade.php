@@ -23,6 +23,7 @@
             {!! json_decode($customHeaders->custom_scripts_body) !!}
         @endif
         <div class=" min-h-full  relative ">
+            @livewire("notice-bar")
             <div id="main ">
             @yield('content')
         </div>
