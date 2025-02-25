@@ -90,7 +90,7 @@ class MultiPackagePriceStoreRequest extends FormRequest
 
             'packages.*.details'                      => ['required', 'array'],
             'packages.*.details.gallery'              => ['nullable', 'array'],
-            'packages.*.details.highlights'           => ['nullable', 'string'],
+            'packages.*.details.highlights'           => ['nullable'],
             'packages.*.details.description'          => ['required'],
             'packages.*.details.confirm_while_delete' => ['nullable', 'boolean'],
 

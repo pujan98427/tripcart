@@ -72,11 +72,9 @@ async function saveSinglePackage(payload: any = { is_toster: false }) {
         priceError.value = {};
     } catch (error) {
         if (error.response?.data?.errors) {
-            toast.error("Please fix all the errors before saving.");
             priceError.value = error.response.data.errors;
-        } else {
-            toast.error("Error while saving price.");
         }
+        toast.error("Error while saving price.");
     } finally {
         useTrip.$resetLoading();
     }

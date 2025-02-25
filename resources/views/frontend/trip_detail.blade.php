@@ -132,6 +132,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                             'map' => ($map && ($map['iframe'] || $map['map_image'])) ? true : false,
                             'other_infos' => $other_info != 'null' && $other_info && json_decode($other_info)->blocks ? true : false,
                             'reviews' => ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews) ? true : false,
+                            'packages' => $packages && count($packages) ? true : false,
                         ]" />
                     </div>
                     @if ($hasTripDescription)
@@ -169,12 +170,14 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                     </section>
                     @endif
 
+                    @if($packages && count($packages))
                      <section
                      id="packages"
                      class="packages lg:mb-16 mb-8 scroll-mt-16"
                      >
-                     <x-package />
+                     <x-package :packages="$packages"/>
                      </section>
+                     @endif
 
                     @if ($dates && count($dates["dates"]) > 0 && $tripType != "single day")
                     <section

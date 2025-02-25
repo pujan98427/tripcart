@@ -233,6 +233,7 @@ const cancelDelete = (): void => {
                                                         globalRoomSetting.no_of_guests
                                                     "
                                                     class="!w-16"
+                                                    min="1"
                                                 />
                                             </td>
                                             <td

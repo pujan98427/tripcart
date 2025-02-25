@@ -63,7 +63,7 @@ class TripCacheService extends BaseCacheService
     {
         $tour->packages = $tour->packages->map(function ($package) {
             $package->highlights = $package->highlights ? json_decode($package->highlights, false, 512, JSON_THROW_ON_ERROR) : null;
-            $package->description = $package->description ? json_decode($package->description, false, 512, JSON_THROW_ON_ERROR) : null;
+//            $package->description = $package->description ? json_decode($package->description, false, 512, JSON_THROW_ON_ERROR) : null;
             return $package;
         });
         $this->redisService->set("$tour->slug-packages", $tour->packages);
