@@ -154,6 +154,11 @@ class Search extends Component
         $this->seoTripSlug = data_get($agency, 'seo.trip');
         $this->seoDestinationSlug = data_get($agency, 'seo.destination');
         $this->seoActivitySlug = data_get($agency, 'seo.activity');
+
+        // get seo setting for search page
+        $this->seoMataHeaders = $this->seoMetaHeaders();
+        $this->params = request()->query();
+
         $this->setDefaultTitle();
 
         if (!empty($this->destinationSlug)) {
@@ -189,6 +194,16 @@ class Search extends Component
             }
 
             $this->title = $destination->name;
+            $seoMataHeader = $destination->seoSetting ?: new \stdClass();
+            if ($destination->seoSocialSetting && count($destination->seoSocialSetting) > 0) {
+                $seoMataHeader->socialSettings = $destination->seoSocialSetting;
+                $mapper = new SeoMapper();
+                $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
+            } else {
+                // add default seo meta headers
+                $mapper                = new DefaultSeoMapper();
+                $this->seoMataHeaders  = $mapper->toArray($destination);
+            }
             $this->description = $destination->description;
             //seo data populate
             if ($destination->description !== "" && $destination->description !== '""' && $destination->description !== null && $destination->description !== 'null') {
@@ -219,6 +234,17 @@ class Search extends Component
 
             $this->filterActivities[] = $activity->id;
             $this->title = $activity->name;
+
+            $seoMataHeader = $activity->seoSetting ?: new \stdClass();
+            if ($activity->seoSocialSetting && count($activity->seoSocialSetting) > 0) {
+                $seoMataHeader->socialSettings = $activity->seoSocialSetting;
+                $mapper = new SeoMapper();
+                $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
+            } else {
+                // add default seo meta headers
+                $mapper          = new DefaultSeoMapper();
+                $this->seoMataHeaders  = $mapper->toArray($activity);
+            }
             $this->description = $activity->description;
             //seo data populate
             if ($activity->description !== "" && $activity->description !== '""' && $activity->description !== null && $activity->description !== 'null') {
@@ -291,15 +317,12 @@ class Search extends Component
             $difficulty_level = $this->difficultyLevels->where('slug', request('difficulty'))->first();
             $this->filterDifficultyLevels = [$difficulty_level->id];
         }
-        // get seo setting for search page
-        $this->seoMataHeaders = $this->seoMetaHeaders();
-
-        $this->params = request()->query();
     }
 
     private function setDefaultTitle(): void
     {
-        $this->title = Str::title(Str::replace('-', ' ', $this->seoTripSlug));
+        $defaultTitle = Str::title(Str::replace('-', ' ', $this->seoTripSlug));
+        $this->title = issetVal($this->seoMataHeaders["title"] ?? $defaultTitle);
     }
 
     // #[Layout('layouts.app')]
