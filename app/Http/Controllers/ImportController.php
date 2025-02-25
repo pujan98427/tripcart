@@ -549,7 +549,9 @@ class ImportController extends Controller
                             if (!blank($itineraryImages)) {
                                 foreach ($itineraryImages as $image) {
                                     $galleryImage = $this->parseCoverImage($image);
-                                    $selectedImageIds[] = $galleryImage->id;
+                                    if ($galleryImage) {
+                                        $selectedImageIds[] = $galleryImage->id;
+                                    }
                                 }
                             }
                             if (!empty($selectedImageIds && $itineraryData->id)) {
@@ -709,7 +711,7 @@ class ImportController extends Controller
 
         foreach ($node->childNodes as $child) {
             if ($child->nodeName === 'a') {
-                $content .= ' <a href="' . $child->getAttribute('href') . '">' . trim($child->textContent) . '</a>';
+                $content .= ' <a href="' . $child->getAttribute('href') . '">' . trim($child->textContent) . '</a> ';
             } else if ($child->nodeName === '#text') {
                 $content .= trim($child->textContent);
             } else if ($child->hasChildNodes()) {
@@ -744,6 +746,7 @@ class ImportController extends Controller
                     case 'h5':
                     case 'h6':
                         $blocks[] = [
+                            'id' => Str::random(10),
                             'type' => 'header',
                             'data' => [
                                 'text' => trim($this->parseContentWithLinks($node)),
@@ -755,7 +758,6 @@ class ImportController extends Controller
                         $paragraphContent = '';
                         $paragraphContent = $this->parseContentWithLinks($node);
                         $paragraphContent = str_replace(["\r", '"'], '', $paragraphContent);
-                        // dd($paragraphContent);
                         $lines = explode("\n", $paragraphContent);
                         $lines = array_filter($lines, function ($text) {
                             return trim($text) !== "";
@@ -766,6 +768,7 @@ class ImportController extends Controller
 
                         foreach ($lines as $line) {
                             $blocks[] = [
+                                'id' => Str::random(10),
                                 'type' => 'paragraph',
                                 'data' => ['text' => trim($line)],
                             ];
@@ -773,6 +776,7 @@ class ImportController extends Controller
                         break;
                     case 'blockquote':
                         $blocks[] = [
+                            'id' => Str::random(10),
                             'type' => 'quote',
                             'data' => [
                                 'text' => trim($this->parseContentWithLinks($node)),
@@ -785,15 +789,17 @@ class ImportController extends Controller
                     case 'ol':
                         $parsedList = $this->parseList($node);
                         $blocks[] = [
-                            'type' => 'list',
+                            'id' => Str::random(10),
+                            'type' => 'nestedList',
                             'data' => [
-                                'style' => 'unordered',
+                                'style' => $node->nodeName === 'ul' ? 'unordered' : 'ordered',
                                 'items' => $parsedList,
                             ],
                         ];
                         break;
                     case 'pre':
                         $blocks[] = [
+                            'id' => Str::random(10),
                             'type' => 'RawTool',
                             'data' => ['html' => $node->textContent],
                         ];
@@ -813,6 +819,7 @@ class ImportController extends Controller
                         }
                         if (!empty($rows)) {
                             $blocks[] = [
+                                'id' => Str::random(10),
                                 'type' => 'table',
                                 'data' => ['content' => $rows],
                             ];
@@ -820,6 +827,7 @@ class ImportController extends Controller
                         break;
                     case 'img':
                         $blocks[] = [
+                            'id' => Str::random(10),
                             'type' => 'image',
                             'data' => [
                                 'url' => $this->get_image_url($node->getAttribute('src')),
