@@ -37,10 +37,6 @@ class ImportController extends Controller
             if (empty($url)) {
                 return ApiResponse::error([], 'URL is required.');
             }
-            // $client = new Client();
-            // $response = $client->get($url);
-            // $allPosts = json_decode($response->getBody()->getContents(), true);
-
             $response = Http::get($url);
             $allPosts = $response->json();
             return ApiResponse::success($allPosts);
@@ -758,6 +754,8 @@ class ImportController extends Controller
                     case 'p':
                         $paragraphContent = '';
                         $paragraphContent = $this->parseContentWithLinks($node);
+                        $paragraphContent = str_replace(["\r", '"'], '', $paragraphContent);
+                        // dd($paragraphContent);
                         $lines = explode("\n", $paragraphContent);
                         $lines = array_filter($lines, function ($text) {
                             return trim($text) !== "";
@@ -883,7 +881,8 @@ class ImportController extends Controller
 
                 foreach ($node->childNodes as $child) {
                     if ($child->nodeName === 'ol' || $child->nodeName === 'ul') {
-                        $subItems = $this->parseList($child);
+                        $subItems = trim($this->parseContentWithLinks($child));
+                        // $this->parseList($child);
                     }
                 }
 
