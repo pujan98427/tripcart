@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Jobs\GoogleReviewJob;
 use Illuminate\Support\Facades\Log;
 use App\Models\Agency;
 use App\Jobs\SyncRatingReviews;
@@ -172,9 +173,15 @@ class ReviewRetrivalService
                 $result = json_decode($response->getBody(), true);
                 $cursor = $result['data']['reviews'][count($result['data']['reviews']) - 1]['review_cursor'];
                 $totalReviews = $result['data']['review_count'];
-                if ($totalReviews < $maxReviews) {
+                if ($totalReviews <= $maxReviews) {
                     $maxReviews = $totalReviews;
                 }
+                elseif ($totalReviews > $maxReviews) {
+                    //queue the remaining reviews and save
+                    $remainingReviews = $totalReviews - $maxReviews;
+                    GoogleReviewJob::dispatch($placeId, $rapidapikey, $remainingReviews, $cursor);
+                }
+
                 if (!empty($result['data']['reviews'])) {
                     $allReviews = array_merge($allReviews, $result['data']['reviews']);
                 }
