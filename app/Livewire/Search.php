@@ -193,16 +193,18 @@ class Search extends Component
                 $this->filterDestinations[] = $destination->id;
             }
 
-            $this->title = $destination->name;
-            $seoMataHeader = $destination->seoSetting ?: new \stdClass();
-            if ($destination->seoSocialSetting && count($destination->seoSocialSetting) > 0) {
-                $seoMataHeader->socialSettings = $destination->seoSocialSetting;
-                $mapper = new SeoMapper();
-                $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
-            } else {
-                // add default seo meta headers
-                $mapper                = new DefaultSeoMapper();
-                $this->seoMataHeaders  = $mapper->toArray($destination);
+            if (request()->is("{$this->seoDestinationSlug}/*")) {
+                $this->title = $destination->name;
+                $seoMataHeader = $destination->seoSetting ?: new \stdClass();
+                if ($destination->seoSocialSetting && count($destination->seoSocialSetting) > 0) {
+                    $seoMataHeader->socialSettings = $destination->seoSocialSetting;
+                    $mapper = new SeoMapper();
+                    $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
+                } else {
+                    // add default seo meta headers
+                    $mapper                = new DefaultSeoMapper();
+                    $this->seoMataHeaders  = $mapper->toArray($destination);
+                }
             }
             $this->description = $destination->description;
             //seo data populate
@@ -233,17 +235,19 @@ class Search extends Component
             }
 
             $this->filterActivities[] = $activity->id;
-            $this->title = $activity->name;
+            if (request()->is("{$this->seoActivitySlug}/*")) {
+                $this->title = $activity->name;
 
-            $seoMataHeader = $activity->seoSetting ?: new \stdClass();
-            if ($activity->seoSocialSetting && count($activity->seoSocialSetting) > 0) {
-                $seoMataHeader->socialSettings = $activity->seoSocialSetting;
-                $mapper = new SeoMapper();
-                $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
-            } else {
-                // add default seo meta headers
-                $mapper          = new DefaultSeoMapper();
-                $this->seoMataHeaders  = $mapper->toArray($activity);
+                $seoMataHeader = $activity->seoSetting ?: new \stdClass();
+                if ($activity->seoSocialSetting && count($activity->seoSocialSetting) > 0) {
+                    $seoMataHeader->socialSettings = $activity->seoSocialSetting;
+                    $mapper = new SeoMapper();
+                    $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
+                } else {
+                    // add default seo meta headers
+                    $mapper          = new DefaultSeoMapper();
+                    $this->seoMataHeaders  = $mapper->toArray($activity);
+                }
             }
             $this->description = $activity->description;
             //seo data populate
