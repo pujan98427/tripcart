@@ -2,6 +2,7 @@
 
 namespace App\Jobs\Email;
 
+use App\Models\CustomPayment\CustomPayment;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Log;
 use App\Models\EmailSequenceEmail;
@@ -103,9 +104,10 @@ class ProcessCustomPaymentSequenceEntries
                 }
                 $customerDetails = [];
                 if ($sequence->type == 'admin') {
+                    $currentTraveller = $this->source->generalTravelers()->orderBy('created_at', 'desc')->first();
                     $customerDetails = [
-                        'name' => $sequence->user->name ?? '',
-                        'email' => $sequence->user->email ?? ''
+                        'name' => $currentTraveller->first_name . " " . $currentTraveller->last_name,
+                        'email' => $currentTraveller->email
                     ];
                 } else {
                     $customerDetails = [

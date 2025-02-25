@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\CustomPayment\CustomPayment;
 use App\Services\AgencyNavigationLinksService;
 use App\Traits\AgencyHomePage;
 use App\Traits\Cacheable;
@@ -301,5 +302,10 @@ class Agency extends Model
     public function cookieConsent(): HasOne
     {
         return $this->hasOne(CookieConsent::class);
+    }
+
+    public function customPayments(): HasMany
+    {
+        return $this->hasMany(CustomPayment::class);
     }
 }

@@ -139,6 +139,7 @@ class EmailTemplateFormattingService
         $trip = $booking_details && isset($booking_details['trip'])?$booking_details['trip']:null;
         $travellers = $booking_details?$booking_details['travellers']:null;
         $agency = Agency::find($sequenceEntryInstance->agency_id);
+        $user = User::select(['id', 'first_name', 'last_name', 'email', 'agency_id'])->where('id', $sequenceEntryInstance->user_id)->first();
         $fillUpTable = [
             '{customer_first_name}' => $clientName['first_name'],
             '{customer_full_name}' => $clientName['full_name'],
@@ -153,6 +154,8 @@ class EmailTemplateFormattingService
             ),
             '{tour_booked_date}' => $bookedAt,
             '{site_name}' => $agency?$agency->title:'Tripcart',
+            '{custom_booking_listing_link}' => "https://app.tripcart.com/bookings/custom-booking",
+            '{admin_name}' => $user ? $user->first_name : 'Admin',
         ];
 
         $keyWordsArray = [
@@ -163,6 +166,8 @@ class EmailTemplateFormattingService
             '{booking_details}',
             '{tour_booked_date}',
             '{site_name}',
+            '{custom_booking_listing_link}',
+            '{admin_name}',
         ];
 
         $keyWordsPlacementArray = [
@@ -173,6 +178,8 @@ class EmailTemplateFormattingService
             $fillUpTable['{booking_details}'] ?? 'Booking Details',
             $fillUpTable['{tour_booked_date}'],
             $fillUpTable['{site_name}']??'Tripcart',
+            $fillUpTable['{custom_booking_listing_link}'],
+            $fillUpTable['{admin_name}'],
         ];
 
         $email = EmailSequenceEmail::where('id', $sequenceEntryInstance->sequence_email_id)->first();
@@ -376,7 +383,9 @@ class EmailTemplateFormattingService
      */
     public static function getFormattedEmailContent($entry, $user)
     {
+        // \Log::info($entry);
         if($entry->resourceable_type==CustomPayment::class){
+            // \Log::info($entry);
             return static::replaceEmailCustomPaymentKeyWords($entry);
         } 
         return static::replaceEmailKeyWords($user, $entry);
