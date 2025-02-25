@@ -24,6 +24,7 @@ use Exception;
 use Illuminate\Support\Facades\Http;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class ImportController extends Controller
 {
@@ -244,7 +245,7 @@ class ImportController extends Controller
             return ApiResponse::success([], 'Posts imported successfully.');
         } catch (\Exception $e) {
             DB::rollBack();
-            return ApiResponse::error([], 'Import failed');
+            return ApiResponse::error([], 'Import failed' . 'On Line: ' . $e->getLine() . ' ' . $e->getMessage());
         }
     }
 
@@ -281,7 +282,6 @@ class ImportController extends Controller
 
         return $categories;
     }
-
 
     public function importPages(Request $request)
     {
@@ -460,7 +460,6 @@ class ImportController extends Controller
                     $tripInfosData = data_get($meta, 'infos.infos', []);
                     if (!blank($tripInfosData)) {
                         foreach ($tripInfosData as $infoKey => $infoVal) {
-                            // \Log::info('Trip Info Value Length:', ['length' => strlen($infoVal)]);
                             $name = data_get($infoVal, 'title');
                             $slug = Str::slug($name);
                             $infoValue = data_get($infoVal, 'content');
@@ -714,18 +713,26 @@ class ImportController extends Controller
         foreach ($node->childNodes as $child) {
             switch ($child->nodeName) {
                 case 'a':
-                    $content .= ' <a href="' . $child->getAttribute('href') . '">' . trim($child->textContent) . '</a> ';
+                    $nextSibling = $child->nextSibling;
+                    $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
+                    $content .= ' <a href="' . $child->getAttribute('href') . '">' . trim($child->textContent) . '</a>' . $trailingSpace;
                     break;
                 case 'b':
                 case 'strong':
-                    $content .= ' <strong>' . $this->parseContentWithLinks($child) . '</strong> ';
+                    $nextSibling = $child->nextSibling;
+                    $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
+                    $content .= ' <strong>' . $this->parseContentWithLinks($child) . '</strong>' . $trailingSpace;
                     break;
                 case 'i':
                 case 'em':
-                    $content .= ' <em>' . $this->parseContentWithLinks($child) . '</em> ';
+                    $nextSibling = $child->nextSibling;
+                    $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
+                    $content .= ' <em>' . $this->parseContentWithLinks($child) . '</em>' . $trailingSpace;
                     break;
                 case 'u':
-                    $content .= ' <u>' . $this->parseContentWithLinks($child) . '</u> ';
+                    $nextSibling = $child->nextSibling;
+                    $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
+                    $content .= ' <u>' . $this->parseContentWithLinks($child) . '</u>' . $trailingSpace;
                     break;
                 case '#text':
                     $content .= trim($child->textContent);
@@ -742,33 +749,6 @@ class ImportController extends Controller
 
         return $content;
     }
-
-    // private function parseContentWithLinks($node)
-    // {
-    //     $content = '';
-
-    //     foreach ($node->childNodes as $child) {
-    //         if ($child->nodeName === 'a') {
-    //             $content .= ' <a href="' . $child->getAttribute('href') . '">' . trim($child->textContent) . '</a> ';
-    //         } else if ($child->nodeName === '#text') {
-    //             $content .= trim($child->textContent);
-    //         } else if ($child->hasChildNodes()) {
-    //             // Recursively parse nested content
-    //             $innerContent = $this->parseContentWithLinks($child);
-    //             if ($child->nodeName === 'p') {
-    //                 $content .= '<p>' . $innerContent . '</p>';
-    //             } else if ($child->nodeName === 'div') {
-    //                 $content .= '<div>' . $innerContent . '</div>';
-    //             } else {
-    //                 $content .= $innerContent;
-    //             }
-    //         } else {
-    //             $content .= trim($child->textContent);
-    //         }
-    //     }
-
-    //     return $content;
-    // }
 
     private function parseNodes($nodes, $listType = 'nestedList')
     {
@@ -796,15 +776,17 @@ class ImportController extends Controller
                         $paragraphContent = '';
                         $paragraphContent = $this->parseContentWithLinks($node);
                         $paragraphContent = str_replace(["\r", '"'], '', $paragraphContent);
+
                         $lines = explode("\n", $paragraphContent);
                         $lines = array_filter($lines, function ($text) {
+                            $text = str_replace(["\r", '"'], '', $text);
                             return trim($text) !== "";
                         });
 
                         // Re-index array to maintain numeric order
                         $lines = array_values($lines);
-
                         foreach ($lines as $line) {
+
                             $blocks[] = [
                                 'id' => Str::random(10),
                                 'type' => 'paragraph',
@@ -887,30 +869,12 @@ class ImportController extends Controller
                     $document = new DOMDocument();
                     $p = $document->createElement('p');
                     $fragment = $document->createDocumentFragment();
+                    // Log::info('Unstructured: ' . $text);
+                    $text = str_replace(["\r", '"'], '', $text);
                     $fragment->appendXML($text);
                     $p->appendChild($fragment);
                     $blocks = array_merge($blocks, $this->parseNodes([$p]));
                 }
-                // $text = trim($node->textContent);
-
-                // if (!blank($text) && !preg_match('/\[.*?\]/', $text)) {
-                //     $document = new DOMDocument();
-                //     $p = $document->createElement('p');
-                //     $fragment = $document->createDocumentFragment();
-                //     if ($fragment) {
-                //         try {
-                //             $safeText = htmlspecialchars($text, ENT_XML1, 'UTF-8');
-                //             if (!@$fragment->appendXML($safeText)) {
-                //                 throw new Exception("Invalid XML content: " . $text);
-                //             }
-                //             // $fragment->appendXML($text);
-                //             $p->appendChild($fragment);
-                //             $blocks = array_merge($blocks, $this->parseNodes([$p]));
-                //         } catch (Exception $e) {
-                //             error_log($e->getMessage());
-                //         }
-                //     }
-                // }
             }
         }
         return $blocks;
