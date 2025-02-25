@@ -185,7 +185,7 @@ class ImportController extends Controller
                     continue; // Skip if post already exists
                 }
 
-                $description = json_encode($this->parseEditorJSBlocks($post['content']));
+                $description = json_encode($this->parseEditorJSBlocks($post['content'], 'list'));
                 $excerpt = data_get($post, 'excerpt', '');
                 $seoTitle = data_get($post, 'meta_title', $title);
                 $seoDescription = data_get($post, 'meta_description', $excerpt);
@@ -309,7 +309,7 @@ class ImportController extends Controller
                      */
                     $mediaUrl = data_get($page, 'featured_image_url');
                     $featureMedia = $this->parseCoverImage($mediaUrl);
-                    $description = $this->parseEditorJSBlocks(data_get($page, 'content'));
+                    $description = $this->parseEditorJSBlocks(data_get($page, 'content'), 'list');
 
                     $pageData = new BlogPage();
                     $pageData->title = $title;
@@ -680,7 +680,7 @@ class ImportController extends Controller
 
         return ['time' => time(), 'blocks' => $blocks, 'version' => '2.27.0'];
     }
-    private function parseEditorJSBlocks($htmlContent)
+    private function parseEditorJSBlocks($htmlContent, $listType = 'nestedList')
     {
         if (empty($htmlContent)) {
             return ['time' => time(), 'blocks' => [], 'version' => '2.27.0'];
@@ -699,7 +699,7 @@ class ImportController extends Controller
 
         return [
             "time" => time() + rand(1, 1000),
-            'blocks' => $this->parseNodes($body->childNodes),
+            'blocks' => $this->parseNodes($body->childNodes, $listType),
             "version" => "2.31.0-rc.7"
         ];
     }
@@ -732,7 +732,7 @@ class ImportController extends Controller
         return $content;
     }
 
-    private function parseNodes($nodes)
+    private function parseNodes($nodes, $listType = 'nestedList')
     {
         $blocks = [];
 
@@ -790,7 +790,7 @@ class ImportController extends Controller
                         $parsedList = $this->parseList($node);
                         $blocks[] = [
                             'id' => Str::random(10),
-                            'type' => 'nestedList',
+                            'type' => $listType,
                             'data' => [
                                 'style' => $node->nodeName === 'ul' ? 'unordered' : 'ordered',
                                 'items' => $parsedList,
