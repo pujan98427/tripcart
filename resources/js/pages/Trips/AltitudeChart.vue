@@ -82,14 +82,18 @@ watch(
                                         Altitude</label
                                     >
                                     <div class="flex items-center gap-3">
-                                        <Input
-                                            v-model="location.altitude"
-                                            v-optimistic
-                                            v-numericOnly
-                                            type="text"
-                                            min="1"
-                                            placeholder="Enter Altitude"
-                                        />
+                                        <div class="relative w-full">
+                                            <Input
+                                                v-model="location.altitude"
+                                                v-optimistic
+                                                v-numericOnly
+                                                type="text"
+                                                min="1"
+                                                placeholder="Enter Altitude"
+                                                class="pr-20"
+                                            />
+                                            <span class="absolute right-1 top-1/2 transform -translate-y-1/2 z-10 text-base-100 text-sm leading-6 bg-base-20 px-3 py-1.5">Meter</span>
+                                        </div>
                                         <button
                                             v-if="location.delete"
                                             class="flex items-center justify-center relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
