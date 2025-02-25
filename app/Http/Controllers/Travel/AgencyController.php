@@ -7,6 +7,7 @@ use App\Enums\UserType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\MiscellaneousRequest;
 use App\Http\Requests\Travel\AgencyStoreRequest;
+use App\Http\Resources\CurrencyResource;
 use App\Http\Resources\InquiryFormResource;
 use App\Jobs\CheckDomainStatus;
 use App\Jobs\ProcessTripPriceCategoryJob;
@@ -14,6 +15,7 @@ use App\Jobs\ResizeGalleryImageJob;
 use App\Models\Agency;
 use App\Models\AgencyValue;
 use App\Models\ContactNumber;
+use App\Models\Currency;
 use App\Models\CustomForm;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
@@ -82,7 +84,7 @@ class AgencyController extends Controller
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
                 $categories = ['Adult', 'Child'];
                 foreach ($categories as $category) {
-                    TripPriceCategory::updateOrCreate(['agency_id' => $agency->id, 'slug' => strtolower($category)],[
+                    TripPriceCategory::updateOrCreate(['agency_id' => $agency->id, 'slug' => strtolower($category)], [
                         'user_id'             => $authUser->id,
                         'label'               => $category,
                         'is_default'          => $category === 'Adult',
@@ -188,7 +190,8 @@ class AgencyController extends Controller
 
     public function getCurrencyList()
     {
-        return $this->getCurrenciesOrCheckSymbol('list');
+        $currencies = Currency::all();
+        return CurrencyResource::collection($currencies);
     }
 
     public function saveCurrency(Request $request)
