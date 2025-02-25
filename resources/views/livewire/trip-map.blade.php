@@ -44,6 +44,8 @@
                         src="{{ $map["map_image"] }}"
                         alt="{{ $map["title"] }}"
                         title="{{ $map["title"] }}"
+                        width="{{ $map["map_image_width"] }}"
+                        height="{{ $map["map_image_height"] }}"
                     />
             </template>
             @endif
