@@ -118,9 +118,9 @@
                                 <img
                                     loading="lazy"
                                     class="rounded-lg w-full object-cover h-full"
-                                    srcset="{{ $activity->galleries->first()->full_path }} 428w"
+                                    srcset="{{ asset($activity->galleries->first()->full_path) }} 428w"
                                     sizes="(max-width: 767px) 428px,427px"
-                                    src="{{ $activity->galleries->first()->full_path }}"
+                                    src="{{ asset($activity->galleries->first()->full_path) }}"
                                     alt="{{ $activity->galleries->first()->title }}"
                                     width="{{ $activity->galleries->first()->width }}"
                                     height="{{ $activity->galleries->first()->height }}"
@@ -128,9 +128,9 @@
                             @else
                                 <img
                                     class="rounded-lg w-full object-cover h-full"
-                                    srcset="{{ $activity->galleries->first()->full_path }} 428w"
+                                    srcset="{{ asset($activity->galleries->first()->full_path) }} 428w"
                                     sizes="(max-width: 767px) 428px,427px"
-                                    src="{{ $activity->galleries->first()->full_path }}"
+                                    src="{{ asset($activity->galleries->first()->full_path) }}"
                                     alt="{{ $activity->galleries->first()->title }}"
                                     width="{{ $activity->galleries->first()->width }}"
                                     height="{{ $activity->galleries->first()->height }}"
@@ -214,10 +214,10 @@
                                 <img
                                     loading="lazy"
                                     class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover transition-all duration-300 ease-in-out"
-                                    srcset="{{ $activity->galleries->first()->full_path }} 428w"
+                                    srcset="{{ asset($activity->galleries->first()->full_path) }} 428w"
                                     sizes="(max-width: 767px) 428px,
                                             427px"
-                                    src="{{ $activity->galleries->first()->full_path }}"
+                                    src="{{ asset($activity->galleries->first()->full_path) }}"
                                     alt="{{ $activity->galleries->first()->title }}"
                                     width="427"
                                     height="512"
@@ -225,10 +225,10 @@
                             @else
                                 <img
                                     class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover transition-all duration-300 ease-in-out"
-                                    srcset="{{ $activity->galleries->first()->full_path }} 428w"
+                                    srcset="{{ asset($activity->galleries->first()->full_path) }} 428w"
                                     sizes="(max-width: 767px) 428px,
                                             427px"
-                                    src="{{ $activity->galleries->first()->full_path }}"
+                                    src="{{ asset($activity->galleries->first()->full_path) }}"
                                     alt="{{ $activity->galleries->first()->title }}"
                                     width="427"
                                     height="512"
