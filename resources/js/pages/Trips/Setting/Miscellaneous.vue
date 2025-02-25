@@ -42,7 +42,7 @@ const whatsAppInfo = ref({
     photoId: "",
     tagline: "Need help? Talk to an expert.",
     initial_message: "Hello, how can I help you?",
-    number: "+1-2345678901",
+    number: "",
 });
 
 const validationErrors = ref({
@@ -529,7 +529,7 @@ onBeforeMount(async () => {
                                     <Input
                                         v-model="whatsAppInfo.number"
                                         type="text"
-                                         placeholder="+1-2345678901"
+                                        placeholder="+1-2345678901"
                                     />
                                     <span
                                         class="mt-2 inline-block text-xs text-base-70"
