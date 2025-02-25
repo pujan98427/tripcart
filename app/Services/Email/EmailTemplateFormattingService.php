@@ -228,8 +228,8 @@ class EmailTemplateFormattingService
             $sender_information = [
                 'user_name' => 'Tripcart',
                 'to_email' => $user?->email,
-                'from_email' => 'support@tripcart.com',
-                'sender_address'=>'notifications@ontripcart.com',
+                'from_email' => 'notifications@tripcart.com',
+                'sender_address'=> 'notifications@tripcart.com',
             ];
             $headerImage = 'https://app.tripcart.com/images/tripCartLogoPng.png';
             $footerNote = "This is an automated email from Tripcart. Please do not reply to this email.";
@@ -238,7 +238,7 @@ class EmailTemplateFormattingService
                 'user_name' => $user_name,
                 'to_email' => $client?->email,
                 'from_email' => $user?->email,
-                'sender_address'=>'notifications@ontripcart.com',
+                'sender_address'=> $entry->resourceable_type == CustomPayment::class ? $client->email : 'notifications@tripcart.com',
             ];
             $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
             $agency = Agency::where('id', $user->agency_id)->first();
@@ -262,7 +262,6 @@ class EmailTemplateFormattingService
             }
             if ($userIntegration && $userIntegration->integration_type == 'other') {
                 $smtpConfig = $user->smtp;
-                $sender_information['sender_address'] = $userIntegration->sender_email;
                 Config::set('mail.mailers.smtp', [
                     'transport' => 'smtp',
                     'host' => $smtpConfig->host,

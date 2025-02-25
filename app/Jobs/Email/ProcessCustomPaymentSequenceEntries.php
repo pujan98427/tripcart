@@ -103,18 +103,11 @@ class ProcessCustomPaymentSequenceEntries
                     $extraBookingInfo['traveler_size'] = 1;
                 }
                 $customerDetails = [];
-                if ($sequence->type == 'admin') {
-                    $currentTraveller = $this->source->generalTravelers()->orderBy('created_at', 'desc')->first();
-                    $customerDetails = [
-                        'name' => $currentTraveller->first_name . " " . $currentTraveller->last_name,
-                        'email' => $currentTraveller->email
-                    ];
-                } else {
-                    $customerDetails = [
-                        'name' => trim($this->source->leadTraveler->honorific . " " .$this->source->leadTraveler->first_name . " " . $this->source->leadTraveler->last_name),
-                        'email' => $this->source->leadTraveler->email
-                    ];
-                }
+                $currentTraveller = $this->source->generalTravelers()->orderBy('created_at', 'desc')->first();
+                $customerDetails = [
+                    'name' => $currentTraveller->first_name . " " . $currentTraveller->last_name,
+                    'email' => $currentTraveller->email
+                ];
                 $sequenceEntry = SequenceEntry::create([
                     'agency_id' => $this->payment->agency_id,
                     'user_id' => $sequence->user_id,
