@@ -710,27 +710,63 @@ class ImportController extends Controller
         $content = '';
 
         foreach ($node->childNodes as $child) {
-            if ($child->nodeName === 'a') {
-                $content .= ' <a href="' . $child->getAttribute('href') . '">' . trim($child->textContent) . '</a> ';
-            } else if ($child->nodeName === '#text') {
-                $content .= trim($child->textContent);
-            } else if ($child->hasChildNodes()) {
-                // Recursively parse nested content
-                $innerContent = $this->parseContentWithLinks($child);
-                if ($child->nodeName === 'p') {
-                    $content .= '<p>' . $innerContent . '</p>';
-                } else if ($child->nodeName === 'div') {
-                    $content .= '<div>' . $innerContent . '</div>';
-                } else {
-                    $content .= $innerContent;
-                }
-            } else {
-                $content .= trim($child->textContent);
+            switch ($child->nodeName) {
+                case 'a':
+                    $content .= ' <a href="' . $child->getAttribute('href') . '">' . trim($child->textContent) . '</a> ';
+                    break;
+                case 'b':
+                case 'strong':
+                    $content .= ' <strong>' . $this->parseContentWithLinks($child) . '</strong> ';
+                    break;
+                case 'i':
+                case 'em':
+                    $content .= ' <em>' . $this->parseContentWithLinks($child) . '</em> ';
+                    break;
+                case 'u':
+                    $content .= ' <u>' . $this->parseContentWithLinks($child) . '</u> ';
+                    break;
+                case '#text':
+                    $content .= trim($child->textContent);
+                    break;
+                default:
+                    if ($child->hasChildNodes()) {
+                        $content .= $this->parseContentWithLinks($child);
+                    } else {
+                        $content .= trim($child->textContent);
+                    }
+                    break;
             }
         }
 
         return $content;
     }
+
+    // private function parseContentWithLinks($node)
+    // {
+    //     $content = '';
+
+    //     foreach ($node->childNodes as $child) {
+    //         if ($child->nodeName === 'a') {
+    //             $content .= ' <a href="' . $child->getAttribute('href') . '">' . trim($child->textContent) . '</a> ';
+    //         } else if ($child->nodeName === '#text') {
+    //             $content .= trim($child->textContent);
+    //         } else if ($child->hasChildNodes()) {
+    //             // Recursively parse nested content
+    //             $innerContent = $this->parseContentWithLinks($child);
+    //             if ($child->nodeName === 'p') {
+    //                 $content .= '<p>' . $innerContent . '</p>';
+    //             } else if ($child->nodeName === 'div') {
+    //                 $content .= '<div>' . $innerContent . '</div>';
+    //             } else {
+    //                 $content .= $innerContent;
+    //             }
+    //         } else {
+    //             $content .= trim($child->textContent);
+    //         }
+    //     }
+
+    //     return $content;
+    // }
 
     private function parseNodes($nodes, $listType = 'nestedList')
     {
@@ -889,8 +925,7 @@ class ImportController extends Controller
 
                 foreach ($node->childNodes as $child) {
                     if ($child->nodeName === 'ol' || $child->nodeName === 'ul') {
-                        $subItems = trim($this->parseContentWithLinks($child));
-                        // $this->parseList($child);
+                        $subItems = $this->parseList($child);
                     }
                 }
 
