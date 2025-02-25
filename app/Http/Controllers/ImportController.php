@@ -31,6 +31,7 @@ class ImportController extends Controller
 
     public function fetchTourData(Request $request)
     {
+        ini_set('max_execution_time', 300);
         try {
             $allPosts = [];
             $url = $request->websiteUrl;
@@ -47,6 +48,7 @@ class ImportController extends Controller
 
     public function fetchPostPageData(Request $request)
     {
+        ini_set('max_execution_time', 300);
         try {
             $url = $request->websiteUrl;
             if (empty($url)) {
