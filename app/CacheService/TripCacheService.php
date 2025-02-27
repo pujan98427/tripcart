@@ -220,18 +220,21 @@ class TripCacheService extends BaseCacheService
                         $rating                       = (int) $reviewdata->rating;
                         $rating_schemas_tripadvisor[] = [
                             '@type'         => "Review",
-                                'author'        => [
-                                    '@type' => "Person",
-                                    'name'  => $reviewdata->username,
-                                ],
-                                'datePublished' => $reviewdata->review_time->format("Y-m-d"),
-                                "reviewBody"    => $reviewdata->description,
-                                "name"          => $reviewdata->title,
-                                'reviewRating'  => [
-                                    '@type'       => "Rating",
-                                    'ratingValue' => $rating,
-                                ],
-                            ];
+                            "reviewBody"    => $reviewdata->description,
+                            'author'        => [
+                                '@type' => "Person",
+                                'name'  => $reviewdata->username,
+                            ],
+                            'datePublished' => $reviewdata->review_time->format("Y-m-d"),
+                            'reviewRating'  => [
+                                '@type'       => "Rating",
+                                'ratingValue' => $rating,
+                            ],
+                            "publisher"=> [
+                                "@type" => "Organization",
+                                "name"  => $agency->title
+                            ]
+                        ];
                     }
                     $tripadvisor_reviews = [
                         'reviews'        => $tripadvisor_reviews,

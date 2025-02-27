@@ -24,6 +24,7 @@ use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use App\Services\Redis\Client\RedisService as ClientRedisService;
 use App\Services\Redis\Agency\RedisService as AgencyRedisService;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
 
 /**
@@ -43,6 +44,14 @@ if (!function_exists('trailSlash')) {
         return rtrim($url, '/') . '/';
     }
 }
+
+if (!function_exists('flatten')) {
+    function flatten($array)
+    {
+        return Arr::flatten($array, 1);
+    }
+}
+
 
 if (!function_exists('dataVal')) {
     /**

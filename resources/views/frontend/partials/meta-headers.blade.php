@@ -312,73 +312,52 @@
     <meta name="msapplication-TileImage" content="{{ $icon }}" />
 @endif
 @if(request()->route()->getName()==="trip.detail")
+@php
+    $galleryImages = $galleries?collect($galleries)->pluck('image')->unique()->toArray():[];
+    $slideGalleryImages = $slide_galleries?collect($slide_galleries)->pluck('image')->unique()->toArray():[];
+    $itineraryImages = $itineraries?collect(flatten(collect($itineraries)->pluck('images')->toArray()))->pluck('image')->toArray():[];  
+    $galleryImages = array_merge($galleryImages, $slideGalleryImages, $itineraryImages);
+    $galleryImages = array_unique($galleryImages);
+    $priceValidUntil = optional(optional($dates)[count($dates) - 1])[count(optional($dates)[count($dates) - 1]) - 1]['end']['date'] ? date('Y-m-d', strtotime(optional(optional($dates)[count($dates) - 1])[count(optional($dates)[count($dates) - 1]) - 1]['end']['date'])) : null;
+    $itineraryItems = $itineraries?collect($itineraries)->map(function ($day, $index) {
+            return [
+                "@type" => "ListItem",
+                "position" => $index + 1,
+                "item" => [
+                    "@type" => "TouristAttraction",
+                    "name" => $day['title'],
+                    "description" => strip_tags(json_decode($day['description'], true)['blocks'][0]['data']['text'] ?? ''),
+                ]
+            ];
+        })->values():[];
+@endphp
 <script type="application/ld+json">
     {
         "@context": "https://schema.org/",
         "@type": "Product",
-        "name": "Tour Name",
-        "image": [
-            "https://example.com/photos/1x1/product.jpg",
-            "https://example.com/photos/4x3/product.jpg",
-            "https://example.com/photos/16x9/product.jpg"
-        ],
-        "description": "Tour Excerpt",
+        "name": "{{$trip['name']}}",
+        "image": @json($galleryImages),
+        "description": "{{$trip['excerpt']??$description}}",
         "brand": {
             "@type": "Brand",
-            "name": "TOUR NAME"
+            "name": "{{$trip['name']}}"
         },
         "aggregateRating": {
             "@type": "AggregateRating",
-            "ratingValue": "5",
-            "bestRating": "5",
-            "worstRating": "1",
-            "reviewCount": "13"
+            "ratingValue": "{{ $rating_value }}",
+            "bestRating": "{{ $best_rating }}",
+            "worstRating": "{{ $worst_rating }}",
+            "reviewCount": "{{ $review_count }}"
         },
         "offers": {
             "@type": "Offer",
-            "url": "TOUR URL",
-            "priceCurrency": "TOUR CURRENCY",
-            "price": "TOUR PRICE",
-            "priceValidUntil": "2030-12-31",
+            "url": "{{ trailSlash(secureURL($canonical_url)) }}",
+            "priceCurrency": "{{$currency}}",
+            "price": "{{$pricing['discount_price']}}",
+            "priceValidUntil": "{{$priceValidUntil}}",
             "availability": "https://schema.org/InStock"
         },
-        "reviews": [
-            {
-                "@type": "Review",
-                "reviewBody": "REVIEW TEXT",
-                "author": {
-                    "@type": "Person",
-                    "name": "REVIEW AUTHOR"
-                },
-                "datePublished": "REVIEW DATE",
-                "reviewRating": {
-                    "@type": "Rating",
-                    "ratingValue": "REVIEW RATING"
-                },
-                "publisher": {
-                    "@type": "Organization",
-                    "name": "AGENCY NAME"
-                }
-            },
-            {
-                "@type": "Review",
-                "reviewBody": "REVIEW TEXT",
-                "author": {
-                    "@type": "Person",
-                    "name": "REVIEW AUTHOR"
-                },
-                "name": "TOUR NAME",
-                "datePublished": "REVIEW DATE",
-                "reviewRating": {
-                    "@type": "Rating",
-                    "ratingValue": "REVIEW SCORE"
-                },
-                "publisher": {
-                    "@type": "Organization",
-                    "name": "AGENCY NAME"
-                }
-            }
-        ]
+        "reviews": @json($rating_schemas)
     }
 </script>
 
@@ -386,52 +365,24 @@
     {
         "@context": "https://schema.org",
         "@type": "Trip",
-        "name": "Amazing European Tour",
-        "description": "A 10-day guided tour through Europe's most iconic cities including Paris, Rome, and Barcelona.",
+        "name": "{{$trip['name']}}",
+        "description": "{{$trip['excerpt']??$description}}",
         "itinerary": {
             "@type": "ItemList",
-            "itemListElement": [
-                {
-                    "@type": "ListItem",
-                    "position": 1,
-                    "item": {
-                        "@type": "TouristAttraction",
-                        "name": "Eiffel Tower",
-                        "description": "add description here"
-                    }
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 2,
-                    "item": {
-                        "@type": "TouristAttraction",
-                        "name": "Colosseum",
-                        "description": "add description here"
-                    }
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 3,
-                    "item": {
-                        "@type": "TouristAttraction",
-                        "name": "Sagrada Familia",
-                        "description": "add description here"
-                    }
-                }
-            ]
+            "itemListElement": @json($itineraryItems)
         },
         "offers": {
             "@type": "Offer",
-            "url": "https://example.com/amazing-european-tour",
-            "priceCurrency": "USD",
-            "price": "1299.00",
-            "priceValidUntil": "2030-12-31",
+            "url": "{{ trailSlash(secureURL($canonical_url)) }}",
+            "priceCurrency": "{{$currency}}",
+            "price": "{{$pricing['discount_price']}}",
+            "priceValidUntil": "{{$priceValidUntil}}",
             "availability": "https://schema.org/InStock"
         },
         "provider": {
             "@type": "Organization",
-            "name": "AGENCY NAME",
-            "url": "WEBSITE URL"
+            "name": "{{$siteName}}",
+            "url": "{{ trailSlash(secureURL(hostOrigin())) }}"
         }
     }
 </script>
@@ -440,32 +391,7 @@
     {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "What is your return policy?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Our return policy lasts 30 days from the date of purchase. If 30 days have gone by since your purchase, unfortunately, we can’t offer you a refund or exchange."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "How do I track my order?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Once your order is shipped, you will receive an email with a tracking number and a link to track your package."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Do you offer international shipping?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes, we offer international shipping to select countries. Shipping fees and delivery times vary depending on your location."
-                }
-            }
-        ]
+        "mainEntity": @json($faq_schemas)
     }
 </script>
 @endif

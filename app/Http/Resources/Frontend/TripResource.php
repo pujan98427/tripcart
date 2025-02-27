@@ -67,6 +67,7 @@ class TripResource extends JsonResource
             'minutes'            => $this->minutes,
             'title'              => $this->name,
             'description'        => $this->description,
+            'excerpt'            => $this->excerpt,
             'age_range'          => $this->age_range,
             'itinerary_title'    => $this->itinerary_title,
             'itineraries'        => $this->itineraries->load("meals")->map(function ($item) {
