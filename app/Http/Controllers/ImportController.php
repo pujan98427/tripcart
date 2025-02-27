@@ -64,90 +64,6 @@ class ImportController extends Controller
         }
     }
 
-    // public function importPosts(Request $request)
-    // {
-    //     ini_set('max_execution_time', 300);
-    //     $request->validate([
-    //         'posts' => 'required|array',
-    //         'posts.*.title' => 'required|string',
-    //     ], [
-    //         'posts.*.title.required' => 'Format mismatch: title is required for each post.',
-    //     ]);
-
-    //     try {
-    //         $agencyId = userAgency('id');
-    //         $authUserId = auth()->id();
-    //         $data = $request->posts;
-
-    //         if ($data) {
-    //             foreach ($data as $key => $post) {
-    //                 $title = $post['title'];
-    //                 $slug = $post['slug'] ?? Str::slug($title);
-
-    //                 if (Post::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
-    //                     continue;
-    //                 }
-    //                 /**
-    //                  * Parse cover image from post and store it in gallery
-    //                  * Attach the image to the post
-    //                  */
-    //                 $mediaUrl = data_get($post, 'featured_image_url');
-    //                 $featureMedia = $this->parseCoverImage($mediaUrl);
-    //                 $description = $this->parseEditorJSBlocks($post['content']);
-    //                 $excerpt = data_get($post, 'excerpt', '');
-    //                 $seoTitle = data_get($post, 'meta_title', $title);
-    //                 $seoDescription = data_get($post, 'meta_description', $excerpt);
-
-    //                 $postData = new Post();
-    //                 $postData->title = $title;
-    //                 $postData->slug = $slug;
-    //                 $postData->user_id = $authUserId;
-    //                 $postData->agency_id = $agencyId;
-    //                 $postData->author_id = $authUserId;
-    //                 $postData->description = json_encode($description);
-    //                 $postData->save();
-
-    //                 /**
-    //                  * SEO Meta
-    //                  */
-    //                 $postData->seoSetting()->create([
-    //                     'title' => $seoTitle,
-    //                     'description' => $seoDescription,
-    //                 ]);
-
-    //                 /**
-    //                  * Attach category
-    //                  */
-    //                 $categories = [];
-    //                 $categoryTitles = data_get($post, 'category_titles', []);
-    //                 if (!blank($categoryTitles)) {
-    //                     foreach ($categoryTitles as $title) {
-    //                         $slug = Str::slug($title);
-    //                         $category = PostCategory::firstOrCreate(
-    //                             ['slug' => $slug, 'agency_id' => userAgency('id')],
-    //                             ['title' => $title, 'user_id' => $authUserId]
-    //                         );
-    //                         $categories[] = $category->id;
-    //                     }
-    //                     if ($categories) {
-    //                         $postData->postCategories()->sync($categories);
-    //                     }
-    //                 }
-
-    //                 /**
-    //                  * Attach cover image to the post
-    //                  */
-    //                 if ($featureMedia) {
-    //                     $this->attachGalleryImage($postData, $featureMedia, Post::class);
-    //                 }
-    //             }
-    //         }
-    //         return ApiResponse::success([], 'Success');
-    //     } catch (\Exception $e) {
-    //         return ApiResponse::error([], $e->getMessage());
-    //     }
-    // }
-
     public function importPosts(Request $request)
     {
         ini_set('max_execution_time', 300);
@@ -373,7 +289,37 @@ class ImportController extends Controller
 
                     $meta = data_get($trip, 'meta', []);
                     $descriptionData = data_get($meta, 'overview.overview_content', null);
+                    $tripHighlightTitle = data_get($meta, 'highlights.highlights_title', null);
+
+                    /**
+                     * Adding trip highlights to the description
+                     */
+                    !blank($tripHighlightTitle) ? $descriptionData .= '<h2>' . $tripHighlightTitle . '</h2>' : "";
+                    $tripHighlight = data_get($meta, 'highlights.highlights_content', null);
+                    if (!blank($tripHighlight)) {
+                        foreach ($tripHighlight as $highlight) {
+                            $highlights[] = [
+                                "content" => $highlight,
+                                "items" => []
+                            ];
+                        }
+                        $highlightData = [
+                            "id" => Str::uuid()->toString(),
+                            "type" => "nestedList",
+                            "data" => [
+                                "style" => "unordered",
+                                "items" => $highlights
+                            ]
+                        ];
+                    }
                     $description = $this->parseEditorJSBlocks($descriptionData);
+                    if (!blank($highlights)) {
+                        $description['blocks'] = array_merge(
+                            $description['blocks'],
+                            [$highlightData]
+                        );
+                    }
+
                     $ageRange = data_get($meta, 'age_range', [10, 70]);
                     $excerpt = data_get($trip, 'excerpt', '');
 
@@ -708,6 +654,8 @@ class ImportController extends Controller
 
     private function parseContentWithLinks($node)
     {
+        // Log::alert('Node Name: ' . $node->nodeName);
+        // Log::alert('Node COntent: ' . $node->textContent);
         $content = '';
 
         foreach ($node->childNodes as $child) {
@@ -735,6 +683,7 @@ class ImportController extends Controller
                     $content .= ' <u>' . $this->parseContentWithLinks($child) . '</u>' . $trailingSpace;
                     break;
                 case '#text':
+                    // $content .= $this->parseContentWithLinks($child);
                     $content .= trim($child->textContent);
                     break;
                 default:
@@ -786,7 +735,6 @@ class ImportController extends Controller
                         // Re-index array to maintain numeric order
                         $lines = array_values($lines);
                         foreach ($lines as $line) {
-
                             $blocks[] = [
                                 'id' => Str::random(10),
                                 'type' => 'paragraph',
@@ -865,6 +813,7 @@ class ImportController extends Controller
                 }
             } elseif ($node->nodeType === XML_TEXT_NODE) {
                 $text = trim($node->textContent);
+                Log::alert('Text: ' . $text);
                 if (!empty($text) && !preg_match('/\[.*?\]/', $text)) {
                     $document = new DOMDocument();
                     $p = $document->createElement('p');
