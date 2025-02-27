@@ -92,7 +92,7 @@ export const useImportStore = defineStore("useImportStore", {
             this.fetchTourLoading = true;
             let tours = [];
             const response = await fetchTourData({
-                websiteUrl: `${this.websiteUrl}/wp-json/tripcart/v1/trips`,
+                websiteUrl: `${this.websiteUrl}/wp-json/tripcart/v1/all-trips`,
             });
             tours = await response.data.data;
             this.allTours = tours;
