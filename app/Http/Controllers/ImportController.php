@@ -890,7 +890,10 @@ class ImportController extends Controller
                                 // If it's plain text, create a text node
                                 $textNode = $document->createTextNode($text);
                                 $p->appendChild($textNode);
-                                $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                                $pContent = $this->parseNodes([$p]);
+                                if ($pContent) {
+                                    $blocks = array_merge($blocks, $pContent);
+                                }
                             }
                         } catch (\Exception $e) {
                             // Fallback: create a simple paragraph block with plain text
