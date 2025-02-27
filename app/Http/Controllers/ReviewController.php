@@ -43,24 +43,30 @@ class ReviewController extends Controller
 
     public function customerReviews(): JsonResponse
     {
-        $reviews = [
-            [
-                'title' => 'Tripadvisor',
-                'slug' => 'tripadvisor',
-            ],
-            [
-                'title' => 'Google',
-                'slug' => 'google',
-            ],
-            [
-                'title' => 'Trustpilot',
-                'slug' => 'trustpilot',
-            ]
-        ];
-        $trustpilot = ['tripadvisor','trustpilot'];
+        $review = userAgency()->review;
+        $reviews = [];
+        if($review){
+            if((bool)$review->show_tripadvisor_review){
+                $reviews[] = [
+                    'title' => 'Tripadvisor',
+                    'slug' => 'tripadvisor',
+                ];
+            }
+            if((bool)$review->show_google_review){
+                $reviews[] = [
+                    'title' => 'Google',
+                    'slug' => 'google',
+                ];
+            }
+            if((bool)$review->show_trustpilot_review){
+                $reviews[] = [
+                    'title' => 'Trustpilot',
+                    'slug' => 'trustpilot',
+                ];
+            }
+        }
         return response()->json([
             'reviews' => $reviews,
-            // 'selectedReviews' => $selectedReviews,
         ]);
     }
 
