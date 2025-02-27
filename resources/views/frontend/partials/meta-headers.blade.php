@@ -155,161 +155,6 @@
     
 @endphp
 
-<!-- Title and Description Meta Tags -->
-@section("title")
-    {{ $title }}
-@endsection
-
-<meta name="title" content="{{ $title }}" />
-<meta name="description" content="{{ $description }}" />
-<meta name="keywords" content="{{ $keywords }}" />
-
-@if ($agency)
-    <link
-        rel="sitemap"
-        type="application/xml"
-        title="Sitemap"
-        href="{{ secureURL("sitemap/{$agency->domain}/sitemap.xml") }}"
-    />
-@endif
-
-<!-- Meta Author -->
-@if(request()->route()->getName()==="page.show" && isset($post))
-    <meta name="author" content="{{ $post->author->name }}" />
-    <meta name="article:author" content="{{ $post->author->name }}" />
-@endif
-
-<!-- Robots Meta Tag -->
-@if ($robots)
-    <meta name="robots" content="{{ $robots }}" />
-@endif
-
-<!-- Open Graph Meta Tags -->
-<meta property="og:locale" content="en_US" />
-<meta property="og:type" content="website" />
-@if ($ogTitle)
-    <meta property="og:title" content="{{ $ogTitle }}" />
-@endif
-
-@if ($ogDescription)
-    <meta property="og:description" content="{{ $ogDescription }}" />
-@endif
-
-@if ($canonical_url)
-    <meta
-        property="og:url"
-        content="{{ trailSlash(secureURL($canonical_url)) }}"
-    />
-@endif
-
-@if ($siteName)
-    <meta property="og:site_name" content="{{ $siteName }}" />
-@endif
-
-@if ($published_time)
-    <meta property="og:published_time" content="{{ $published_time }}" />
-@endif
-
-@if ($updated_time)
-    <meta property="og:updated_time" content="{{ $updated_time }}" />
-@endif
-
-@if ($modified_time)
-    <meta property="og:modified_time" content="{{ $modified_time }}" />
-@endif
-
-@if ($ogImage)
-    <meta property="og:image" content="{{ secureURL($ogImage) }}" />
-    <meta property="og:image:secure_url" content="{{ secureURL($ogImage) }}" />
-    <meta property="og:image:width" content="{{ $ogImageWidth }}" />
-    <meta property="og:image:height" content="{{ $ogImageHeight }}" />
-    <meta property="og:image:title" content="{{ $ogImageTitle }}" />
-    <meta property="og:image:alt" content="{{ $ogImageAlt }}" />
-    <meta property="og:image:type" content="image/{{ $ogImageType }}" />
-@endif
-
-<!-- Twitter Card Meta Tags -->
-<meta
-    property="twitter:url"
-    content="{{ trailSlash(secureURL($canonical_url)) }}"
-/>
-@if ($twitterCard)
-    <meta property="twitter:card" content="{{ $twitterCard }}" />
-@endif
-
-@if ($twitterTitle)
-    <meta property="twitter:site" content="{{ $siteName }}" />
-    <meta property="twitter:title" content="{{ $twitterTitle }}" />
-@endif
-
-@if ($twitterDescription)
-    <meta property="twitter:description" content="{{ $twitterDescription }}" />
-@endif
-
-@if ($creator)
-    <meta property="twitter:creator" content="{{ $creator }}" />
-@endif
-
-@if ($twitterImage)
-    <meta property="twitter:image" content="{{ secureURL($twitterImage) }}" />
-    <meta
-        property="twitter:image:secure_url"
-        content="{{ secureURL($twitterImage) }}"
-    />
-    <meta property="twitter:image:width" content="{{ $twitterImageWidth }}" />
-    <meta
-        property="twitter:image:height"
-        content="{{ $twitterImageHeight }}"
-    />
-    <meta property="twitter:image:title" content="{{ $twitterImageTitle }}" />
-    <meta property="twitter:image:alt" content="{{ $twitterImageAlt }}" />
-    <meta
-        property="twitter:image:type"
-        content="image/{{ $twitterImageType }}"
-    />
-@endif
-
-<!-- Additional Meta Tags -->
-@if ($generator)
-    <meta name="generator" content="{{ $generator }}" />
-@endif
-
-@if ($published_time)
-    <meta name="article:published_time" content="{{ $published_time }}" />
-@endif
-
-@if ($updated_time)
-    <meta name="article:updated_time" content="{{ $updated_time }}" />
-@endif
-
-@if ($modified_time)
-    <meta name="article:modified_time" content="{{ $modified_time }}" />
-@endif
-
-<!-- Meta Nitro Verify -->
-@if ($nitroVerify)
-    <meta name="nitro-verify" content="{{ $nitroVerify }}" />
-@endif
-
-<!-- Canonical Link Tag -->
-@if ($canonical_url)
-    <link rel="canonical" href="{{ trailSlash(secureURL($canonical_url)) }}" />
-    <link
-        rel="alternate"
-        hreflang="x-default"
-        href="{{ trailSlash(secureURL($canonical_url)) }}"
-    />
-@endif
-
-<!-- Favicon and Apple Touch Icon -->
-@if ($icon)
-    <link rel="shortcut icon" href="{{ $icon }}" type="image/x-icon" />
-    <link rel="apple-touch-icon" href="{{ $icon }}" />
-    <link rel="apple-touch-startup-image" href="{{ $icon }}" />
-    <meta rel="apple-touch-icon-precomposed" content="{{ $icon }}" />
-    <meta name="msapplication-logo" content="{{ $icon }}" />
-    <meta name="msapplication-TileImage" content="{{ $icon }}" />
-@endif
 @if(request()->route()->getName()==="trip.detail")
     @php
         $galleryImages = $galleries?collect($galleries)->pluck('image')->unique()->toArray():[];
@@ -507,3 +352,159 @@
         "paymentAccepted": "{{ $paymentGateways }}"
     }
 </script>
+
+<!-- Title and Description Meta Tags -->
+@section("title")
+    {{ $title }}
+@endsection
+
+<meta name="title" content="{{ $title }}" />
+<meta name="description" content="{{ $description }}" />
+<meta name="keywords" content="{{ $keywords }}" />
+
+@if ($agency)
+    <link
+        rel="sitemap"
+        type="application/xml"
+        title="Sitemap"
+        href="{{ secureURL("sitemap/{$agency->domain}/sitemap.xml") }}"
+    />
+@endif
+
+<!-- Meta Author -->
+@if(request()->route()->getName()==="page.show" && isset($post))
+    <meta name="author" content="{{ $post->author->name }}" />
+    <meta name="article:author" content="{{ $post->author->name }}" />
+@endif
+
+<!-- Robots Meta Tag -->
+@if ($robots)
+    <meta name="robots" content="{{ $robots }}" />
+@endif
+
+<!-- Open Graph Meta Tags -->
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="website" />
+@if ($ogTitle)
+    <meta property="og:title" content="{{ $ogTitle }}" />
+@endif
+
+@if ($ogDescription)
+    <meta property="og:description" content="{{ $ogDescription }}" />
+@endif
+
+@if ($canonical_url)
+    <meta
+        property="og:url"
+        content="{{ trailSlash(secureURL($canonical_url)) }}"
+    />
+@endif
+
+@if ($siteName)
+    <meta property="og:site_name" content="{{ $siteName }}" />
+@endif
+
+@if ($published_time)
+    <meta property="og:published_time" content="{{ $published_time }}" />
+@endif
+
+@if ($updated_time)
+    <meta property="og:updated_time" content="{{ $updated_time }}" />
+@endif
+
+@if ($modified_time)
+    <meta property="og:modified_time" content="{{ $modified_time }}" />
+@endif
+
+@if ($ogImage)
+    <meta property="og:image" content="{{ secureURL($ogImage) }}" />
+    <meta property="og:image:secure_url" content="{{ secureURL($ogImage) }}" />
+    <meta property="og:image:width" content="{{ $ogImageWidth }}" />
+    <meta property="og:image:height" content="{{ $ogImageHeight }}" />
+    <meta property="og:image:title" content="{{ $ogImageTitle }}" />
+    <meta property="og:image:alt" content="{{ $ogImageAlt }}" />
+    <meta property="og:image:type" content="image/{{ $ogImageType }}" />
+@endif
+
+<!-- Twitter Card Meta Tags -->
+<meta
+    property="twitter:url"
+    content="{{ trailSlash(secureURL($canonical_url)) }}"
+/>
+@if ($twitterCard)
+    <meta property="twitter:card" content="{{ $twitterCard }}" />
+@endif
+
+@if ($twitterTitle)
+    <meta property="twitter:site" content="{{ $siteName }}" />
+    <meta property="twitter:title" content="{{ $twitterTitle }}" />
+@endif
+
+@if ($twitterDescription)
+    <meta property="twitter:description" content="{{ $twitterDescription }}" />
+@endif
+
+@if ($creator)
+    <meta property="twitter:creator" content="{{ $creator }}" />
+@endif
+
+@if ($twitterImage)
+    <meta property="twitter:image" content="{{ secureURL($twitterImage) }}" />
+    <meta
+        property="twitter:image:secure_url"
+        content="{{ secureURL($twitterImage) }}"
+    />
+    <meta property="twitter:image:width" content="{{ $twitterImageWidth }}" />
+    <meta
+        property="twitter:image:height"
+        content="{{ $twitterImageHeight }}"
+    />
+    <meta property="twitter:image:title" content="{{ $twitterImageTitle }}" />
+    <meta property="twitter:image:alt" content="{{ $twitterImageAlt }}" />
+    <meta
+        property="twitter:image:type"
+        content="image/{{ $twitterImageType }}"
+    />
+@endif
+
+<!-- Additional Meta Tags -->
+@if ($generator)
+    <meta name="generator" content="{{ $generator }}" />
+@endif
+
+@if ($published_time)
+    <meta name="article:published_time" content="{{ $published_time }}" />
+@endif
+
+@if ($updated_time)
+    <meta name="article:updated_time" content="{{ $updated_time }}" />
+@endif
+
+@if ($modified_time)
+    <meta name="article:modified_time" content="{{ $modified_time }}" />
+@endif
+
+<!-- Meta Nitro Verify -->
+@if ($nitroVerify)
+    <meta name="nitro-verify" content="{{ $nitroVerify }}" />
+@endif
+
+<!-- Canonical Link Tag -->
+@if ($canonical_url)
+    <link rel="canonical" href="{{ trailSlash(secureURL($canonical_url)) }}" />
+    <link
+        rel="alternate"
+        hreflang="x-default"
+        href="{{ trailSlash(secureURL($canonical_url)) }}"
+    />
+@endif
+
+<!-- Favicon and Apple Touch Icon -->
+@if ($icon)
+    <link rel="shortcut icon" href="{{ $icon }}" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="{{ $icon }}" />
+    <link rel="apple-touch-startup-image" href="{{ $icon }}" />
+    <meta rel="apple-touch-icon-precomposed" content="{{ $icon }}" />
+    <meta name="msapplication-logo" content="{{ $icon }}" />
+    <meta name="msapplication-TileImage" content="{{ $icon }}" />
+@endif
