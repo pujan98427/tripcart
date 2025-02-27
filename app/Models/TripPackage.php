@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class TripPackage extends Model
 {
@@ -31,8 +32,13 @@ class TripPackage extends Model
         return $this->hasMany(TripPrice::class, 'trip_package_id');
     }
 
-    public function galleries()
+//    public function galleries()
+//    {
+//        return $this->morphMany(Galleryable::class, 'galleryable');
+//    }
+
+    public function galleries(): MorphToMany
     {
-        return $this->morphMany(Galleryable::class, 'galleryable');
+        return $this->morphToMany(Gallery::class, 'galleryable')->withPivot('thumbnail_path');
     }
 }

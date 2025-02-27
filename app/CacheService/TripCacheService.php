@@ -7,15 +7,19 @@ use App\Models\RatingReview;
 use App\Models\Review;
 use App\Models\Trip;
 use App\Models\TripPrice;
+use App\Services\BuilderFrontendService;
+use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\Tour\TourService;
 use App\Services\TripDate\NextDepartureService;
+use App\Traits\AgencyHomePage;
 use App\Traits\ValidatesClassName;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 
 class TripCacheService extends BaseCacheService
 {
-    use ValidatesClassName;
+    use ValidatesClassName, AgencyHomePage;
     protected $redisService;
     protected $tourService;
     protected $model = Trip::class;
@@ -61,9 +65,36 @@ class TripCacheService extends BaseCacheService
     }
     private function updatePackageCache(Trip $tour)
     {
-        $tour->packages = $tour->packages->map(function ($package) {
+        $agency_path = $this->useAgencyHomePage();
+
+        $tour->packages = $tour->packages->map(function ($package) use ($agency_path) {
             $package->highlights = $package->highlights ? json_decode($package->highlights, false, 512, JSON_THROW_ON_ERROR) : null;
 //            $package->description = $package->description ? json_decode($package->description, false, 512, JSON_THROW_ON_ERROR) : null;
+
+            $package->galleries = $package->galleries?->map(function ($gallery) use ($agency_path) {
+                $thumbnail_image = null;
+                if (data_get($gallery, 'pivot.thumbnail_path')) {
+                    $thumbnail_image = $agency_path.'/'.($gallery->pivot->thumbnail_path);
+                } else {
+                    if ($gallery->image) {
+                        $thumbnail_image = $agency_path.'/'.$gallery->full_path;
+                    }
+                }
+                $mobileThumbnail = null;
+                if ($gallery->mobile_thumbnail) {
+                    $mobileThumbnail = $agency_path.'/'.$gallery->mobile_thumbnail;
+                }
+                return [
+                    'id'               => $gallery->id,
+                    'image'            => $gallery->image ? $agency_path.'/'.$gallery->full_path : null,
+                    'image_title'      => $gallery->title,
+                    'image_caption'    => $gallery->caption,
+                    'image_width'      => $gallery->width,
+                    'image_height'     => $gallery->height,
+                    'thumbnail_image'  => $thumbnail_image,
+                    'mobile_thumbnail' => $mobileThumbnail,
+                ];
+            });
             return $package;
         });
         $this->redisService->set("$tour->slug-packages", $tour->packages);

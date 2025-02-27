@@ -30,11 +30,6 @@ class TripPackageService
             $tripPriceCategories = $categories->mapWithKeys(fn($category) => [$category->slug => $category->id])->all();
             $defaultCategory = $categories->firstWhere('is_default', 1);
 
-//            $tripPriceCategories = TripPriceCategory::query()
-//                ->select('id', 'slug as key')
-//                ->where('agency_id', $trip->agency_id)
-//                ->pluck('id', 'key');
-
             $tripDates = $trip->dates()->with('prices')->get();
 
             // Prepare data for bulk insertion

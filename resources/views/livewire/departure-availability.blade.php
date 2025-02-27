@@ -1,5 +1,5 @@
 <div>
-    <div x-data="bookingComponent()" x-init="init">
+    <div x-data="bookingComponent()" x-init="init" x-effect="handlePackageChange($store.packageStore.selectedPackage)">
         <div>
             <h2 class="text-tc_4xl title">{{ $translations["Booking"] }}</h2>
 
@@ -48,6 +48,7 @@
                     </template>
                 </select>
 
+{{--                group size selector--}}
                 <template x-if="groupSizeTitles.length > 1">
                     <div
                         class="lg:mt-9 mb-7 py-1 sticky px-1 top-[46px] space-y-2 z-10 bg-white space-x-2"
@@ -72,6 +73,7 @@
                         </template>
                     </div>
                 </template>
+{{--                end group size selector--}}
 
                 <div class="flex flex-col gap-7 lg:gap-10 booking-container">
                     <template
@@ -241,7 +243,6 @@
                                             <span
                                                 class="text-[rgb(var(--base-color-40))]"
                                             >
-                                                <!-- Replace with your SVG component -->
                                                 <x-svgs.ArrowCircleRightSvg />
                                             </span>
                                             <div class="relative">
@@ -325,6 +326,7 @@
                                                 </template>
                                             </div>
                                         </div>
+
                                         <div>
                                             <template
                                                 x-if="date.available == 0"
@@ -408,10 +410,12 @@
             dates: @json($dates),
             groupSizeTitles: @json($groupSizeTitles),
             groupDiscounts: @json($groupDiscounts),
+            tripPackages: @json($tripPackages),
             currency: @json($currency),
             // bookingButtonSelfClass: 'block',
             selectedIndex: 0,
             selectedGroupSizeIndex: 0,
+            selectedTripPackageId: 0,
             cutOfTime: @json($cutOfTime) || 0,
             prevIndex: null,
             showConfirmationBox: false,
@@ -428,27 +432,25 @@
                 this.selectedIndex = index;
             },
             toggleGroupSizeHandler(index) {
-                //for desktop
-                this.groupSizeTitles[this.selectedGroupSizeIndex].current =
-                    false;
+                // Deselect the currently selected group size
+                this.groupSizeTitles[this.selectedGroupSizeIndex].current = false;
+                // Select the new group size
                 this.groupSizeTitles[index].current = true;
+                // Update the selected group size index
                 this.selectedGroupSizeIndex = index;
             },
             matchesSelectedGroupSize(date) {
-                if (this.groupSizeTitles.length > 1) {
-                    let groupSizeTitles = Object.keys(
-                        date?.price?.group_size_details,
-                    );
-                    if (
-                        groupSizeTitles.includes(
-                            this.groupSizeTitles[this.selectedGroupSizeIndex]
-                                .group_name,
-                        )
-                    ) {
+                // Check if there are multiple group sizes available
+                if (this.groupSizeTitles.length > 0) {
+                    // Get the group size titles from the date's price details
+                    let groupSizeTitles = Object.keys(date?.price?.group_size_details);
+                    // Check if the selected group size is included in the date's group size titles
+                    if (groupSizeTitles.includes(this.groupSizeTitles[this.selectedGroupSizeIndex].group_name)) {
                         return true;
                     }
                     return false;
                 }
+                // If there is no group size available, return true
                 return true;
             },
             selectHandler() {
@@ -463,6 +465,11 @@
                 let start = new Date(startDate).getTime();
                 this.diffInDays =
                     Math.floor((start - now) / (1000 * 60 * 60 * 24)) + 1;
+            },
+            handlePackageChange(package) {
+                if (package) {
+                    this.selectedTripPackageId = package.id;
+                }
             },
         };
     }

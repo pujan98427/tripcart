@@ -195,7 +195,8 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                             :soldOutFormInfo="$soldOutFormInfo"
                             :groupSizeTitles="$groupSizeTitles"
                             :show_custom_booking_link="$show_custom_booking_link"
-                            :custom_booking_link="$custom_booking_link" />
+                            :custom_booking_link="$custom_booking_link"
+                            :tripPackages="$packages" />
                     </section>
                     @endif
 

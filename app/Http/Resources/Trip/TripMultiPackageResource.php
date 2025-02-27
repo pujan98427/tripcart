@@ -60,9 +60,9 @@ class TripMultiPackageResource extends JsonResource
             'details' => [
                 'gallery'              => $this->galleries->map(function ($gallery) {
                     return [
-                        'id'        => $gallery->image->id,
-                        'thumbnail' => GalleryService::getFullStorageImagePath($gallery->image->full_path),
-                        'alt_text'  => $gallery->image->alt_text,
+                        'id'        => $gallery->id,
+                        'thumbnail' => GalleryService::getFullStorageImagePath($gallery->full_path),
+                        'alt_text'  => $gallery->alt_text,
                     ];
                 })->toArray(),
                 'highlights'           => $this->highlights ? json_decode($this->highlights, false, 512,

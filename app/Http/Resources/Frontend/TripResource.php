@@ -25,7 +25,7 @@ class TripResource extends JsonResource
         // } else {
         //     $title = $this->name.' - '.$this->duration_value_day.' '.$this->duration_type.($this->duration_value_day > 1 ? 's' : '');
         // }
-        $agency = userAgency() ?? agency();
+//        $agency = userAgency() ?? agency();
         $agency_path = $this->useAgencyHomePage();
         $pricing   = $this->prices->where('is_default', 1)->first();
         $galleries = $this->getGalleryImages($this, $agency_path);

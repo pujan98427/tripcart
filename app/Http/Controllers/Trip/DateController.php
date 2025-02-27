@@ -24,7 +24,7 @@ class DateController extends Controller
     public function index(string $slug)
     {
         $trip = Trip::with([
-            'dates.prices.groupDiscounts', 
+            'dates.prices.groupDiscounts',
             'dates.timeSlot',
             'dates.prices.priceCategory'
         ])
@@ -32,7 +32,7 @@ class DateController extends Controller
             ->where('agency_id', userAgency('id'))
             ->where('initial_factory', 0)
             ->first('id');
-        
+
         if (!$trip) {
             return ApiResponse::error(message: 'Tour not found');
         }
@@ -110,9 +110,9 @@ class DateController extends Controller
                         [
                             'trip_date_id'           => $tripDate->id,
                             'trip_price_category_id' => $categoryArray[$price['for']],
+                            'trip_package_id'     => $price['tripPackageId'],
                         ],
                         [
-                            'trip_package_id'     => $price['tripPackageId'],
                             'selling_price'       => $price['sellingPrice'],
                             'selling_type'        => $price['sellingType'],
                             'group_discount_type' => $price['groupDiscountType'],

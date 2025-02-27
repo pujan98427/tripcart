@@ -56,10 +56,34 @@
         [x-cloak] {
             display: none !important;
         }
+
+        .small-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: rgb(var(--primary-color-100)) transparent;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+        }
+
+        .small-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .small-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .small-scroll::-webkit-scrollbar-thumb {
+            background-color: rgb(var(--primary-color-100));
+            border-radius: 20px;
+        }
     </style>
 @endpush
 
-<div x-data="{ selectedPackage: @js($packages->first()) }">
+<div x-data="{
+    selectedPackage: $store.packageStore.selectedPackage
+}"
+x-init="$store.packageStore.setSelectedPackage(@js($packages->first()))">
     <h2 class="text-tc_4xl mb-8 package-main-title">Choose a Package</h2>
 
     <div
@@ -72,8 +96,8 @@
                     name="package"
                     class="peer hidden"
                     id="package-{{ $package->id }}"
-                    x-on:change="selectedPackage = $el.checked ? @js($package) : null"
-                    :checked="selectedPackage?.id === {{ $package->id }}"
+                    x-on:change="$store.packageStore.setSelectedPackage(@js($package))"
+                    :checked="$store.packageStore.selectedPackage?.id === {{ $package->id }}"
                 >
                 <label for="package-{{ $package->id }}"
                     class="border block border-[rgba(var(--primary-color-100),0.08)] transition-all duration-300 bg-[rgba(var(--primary-color-100),0.08)] package-label peer-checked:bg-[rgb(var(--primary-color-100))] rounded-lg peer-checked:border-[rgb(var(--primary-color-100))]"
@@ -134,69 +158,76 @@
         @endforeach
     </div>
 
-    <div class="mt-6">
-        <div
-            x-show="selectedPackage"
-            x-cloak
-            class="flex border border-[rgb(var(--base-color-20))] p-2 rounded-2xl"
-        >
-            <div class="max-w-[320px]">
-                <figure class="rounded-xl">
-                    <img
-                        class="rounded-xl h-[320px] w-full object-cover"
-                        src="https://placehold.co/600x400"
-                        alt=""
-                    />
-                </figure>
-                <div class="mt-2">
-                    <figure
-                        class="flex items-center space-x-2 small-scroll overflow-x-auto"
-                    >
-                        <img
-                            class="rounded-lg w-[74px] h-[74px] object-cover"
-                            src="https://placehold.co/100x100"
-                            alt=""
-                        />
-                        <img
-                            class="rounded-lg w-[74px] h-[74px object-cover"
-                            src="https://placehold.co/100x100"
-                            alt=""
-                        />
-                        <img
-                            class="rounded-lg w-[74px] h-[74px object-cover"
-                            src="https://placehold.co/100x100"
-                            alt=""
-                        />
-                        <img
-                            class="rounded-lg w-[74px] h-[74px object-cover"
-                            src="https://placehold.co/100x100"
-                            alt=""
-                        />
-                        <img
-                            class="rounded-lg w-[74px] h-[74px object-cover"
-                            src="https://placehold.co/100x100"
-                            alt=""
-                        />
-                    </figure>
+    @foreach($packages as $package)
+        <div class="mt-6">
+            <div
+                x-show="$store.packageStore.selectedPackage?.id === {{ $package->id }}"
+                x-cloak
+                class="flex border border-[rgb(var(--base-color-20))] p-2 rounded-2xl"
+            >
+                <div class="max-w-[320px]">
+                    @if($package->galleries->count() > 0)
+                        <figure class="rounded-xl">
+                            <img
+                                class="rounded-xl h-[320px] w-full object-cover cursor-pointer gallery-image"
+                                src="{{ $package->galleries->first()['image'] }}"
+                                alt=""
+                                data-images="{{ json_encode($package->galleries->pluck('image')->toArray()) }}"
+                                data-image-detail="{{ json_encode($package->galleries->first()) }}"
+                            />
+                        </figure>
+                        @if($package->galleries->count() > 1)
+                            <div class="mt-2">
+                                <figure class="flex items-center space-x-2 overflow-x-auto small-scroll">
+                                    @foreach($package->galleries as $gallery)
+                                        <img
+                                            class="rounded-lg w-[74px] h-[74px] object-cover cursor-pointer gallery-image"
+                                            src="{{ $gallery['image'] }}"
+                                            alt=""
+                                            data-images="{{ json_encode($package->galleries->pluck('image')->toArray()) }}"
+                                            data-image-detail="{{ json_encode($gallery) }}"
+                                        />
+                                    @endforeach
+                                </figure>
+                            </div>
+                        @endif
+                    @else
+                        <figure class="rounded-xl">
+                            <img
+                                class="rounded-xl h-[320px] w-full object-cover"
+                                src="https://placehold.co/600x400"
+                                alt=""
+                            />
+                        </figure>
+                    @endif
+
                 </div>
-            </div>
-            <div class="flex-1 px-8 py-6">
-                <h3 class="text-tc_xl font-semibold" x-text="selectedPackage?.name">selected package title</h3>
-                <div class="mt-2">
-                    @foreach($packages as $package)
-                        <div x-show="selectedPackage?.id === {{ $package->id }}" id="editorJsPackage{{$package->id}}"></div>
+                <div class="flex-1 px-8 py-6">
+                    <h3 class="text-tc_xl font-semibold" x-text="$store.packageStore.selectedPackage?.name">selected package title</h3>
+                    <div class="mt-2">
+                        <div  id="editorJsPackage{{$package->id}}"></div>
                         <textarea type="hidden" id="blocksPackage{{$package->id}}" class="hidden" name="blocks"
                                   hidden>{{ $package->description }}</textarea>
-                    @endforeach
+                    </div>
+                    <x-button class="mt-4 py-2.5 px-6">Choose a Date</x-button>
                 </div>
-                <x-button class="mt-4 py-2.5 px-6">Choose a Date</x-button>
             </div>
         </div>
-    </div>
+    @endforeach
 </div>
 
 @push("scripts")
+    <script src="{{ asset('js/fslightbox.js') }}" defer></script>
     <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.store('packageStore', {
+                selectedPackage: null,
+                setSelectedPackage(package) {
+                    this.selectedPackage = package;
+                }
+            });
+        });
+
         window.editors = window.editors || [];
         //     push includes and excludes editor to window.editors
         @foreach($packages as $package)
@@ -204,5 +235,35 @@
             { editorId: "editorJsPackage{{$package->id}}", blocksId: "blocksPackage{{$package->id}}" },
         );
         @endforeach
+
+        // Add lightbox functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const galleryImages = document.querySelectorAll('.gallery-image');
+            galleryImages.forEach(image => {
+                image.addEventListener('click', function() {
+                    const images = JSON.parse(image.dataset.images);
+                    const imageDetail = JSON.parse(image.dataset.imageDetail);
+                    openGallery(images, imageDetail);
+                });
+            });
+
+            function openGallery(images, imageDetail = '') {
+                let startIndex = 0;
+
+                if (imageDetail) {
+                    const index = images.indexOf(imageDetail.image);
+                    if (index !== -1) {
+                        startIndex = index;
+                    }
+                }
+
+                var lightbox = new FsLightbox();
+                lightbox.props.sources = images;
+                lightbox.props.startIndex = startIndex;
+                lightbox.open(startIndex);
+            }
+        });
+
+
     </script>
 @endpush
