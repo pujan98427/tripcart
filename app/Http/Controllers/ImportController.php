@@ -298,6 +298,7 @@ class ImportController extends Controller
                      */
                     !blank($tripHighlightTitle) ? $descriptionData .= '<h2>' . $tripHighlightTitle . '</h2>' : "";
                     $tripHighlight = data_get($meta, 'highlights.highlights_content', null);
+                    $highlights = [];
                     if (!blank($tripHighlight)) {
                         foreach ($tripHighlight as $highlight) {
                             $highlights[] = [
@@ -360,16 +361,19 @@ class ImportController extends Controller
                     $pricing = data_get($meta, 'prices', []);
                     if (!blank($pricing)) {
                         foreach ($pricing as $priceData) {
+                            if (empty($priceData['label'] || $priceData['price'] == 0)) {
+                                continue;
+                            }
                             $price = null;
                             $crossedPrice = null;
                             $label = data_get($priceData, 'label', '');
                             $minPax = data_get($priceData, 'min_pax', 1);
                             $maxPax = data_get($priceData, 'max_pax', null);
                             if ($priceData['enable_sale_price']) {
-                                $price = $priceData['sale_price'];
-                                $crossedPrice = $priceData['price'];
+                                $price = $priceData['sale_price'] ? $priceData['sale_price'] : null;
+                                $crossedPrice = $priceData['price'] ? $priceData['price'] : null;
                             } else {
-                                $price = $priceData['price'];
+                                $price = $priceData['price'] ?? null;
                                 $crossedPrice = null;
                             }
                             $priceCategory = TripPriceCategory::firstOrCreate(
@@ -470,10 +474,13 @@ class ImportController extends Controller
                     $tripData->save();
                     if (!blank($faqs)) {
                         foreach ($faqs as $faq) {
+                            if (empty($faq['question']) || empty($faq['answer'])) {
+                                continue;
+                            }
                             $faqData = new Faq();
                             $faqData->title = $faq['question'];
                             $faqData->description = json_encode(
-                                $this->parseEditorJSBlocks($faq['answer'])
+                                $this->parseEditorJSBlocks($faq['answer'], 'nestedList')
                             );
                             $faqData->type = 'faq';
                             $faqData->agency_id = $agencyId;
@@ -517,7 +524,7 @@ class ImportController extends Controller
                             $itineraryData->title = $title;
                             $itineraryData->slug = $slug;
                             $itineraryData->description = json_encode(
-                                $this->parseEditorJSBlocks($description)
+                                $this->parseEditorJSBlocks($description, 'list')
                             );
                             $itineraryData->trip_id = $tripData->id;
                             $itineraryData->accommodation = $accommodation;
@@ -737,132 +744,172 @@ class ImportController extends Controller
 
     private function parseNodes($nodes, $listType = 'nestedList')
     {
-        $blocks = [];
+        try {
+            $blocks = [];
+            foreach ($nodes as $node) {
+                if ($node->nodeType === XML_ELEMENT_NODE) {
+                    switch ($node->nodeName) {
+                        case 'h1':
+                        case 'h2':
+                        case 'h3':
+                        case 'h4':
+                        case 'h5':
+                        case 'h6':
+                            $blocks[] = [
+                                'id' => Str::random(10),
+                                'type' => 'header',
+                                'data' => [
+                                    'text' => trim($this->parseContentWithLinks($node)),
+                                    'level' => (int) substr($node->nodeName, 1),
+                                ],
+                            ];
+                            break;
+                        case 'p':
+                            $paragraphContent = '';
+                            $paragraphContent = $this->parseContentWithLinks($node);
+                            $paragraphContent = str_replace(["\r", '"'], '', $paragraphContent);
 
-        foreach ($nodes as $node) {
-            if ($node->nodeType === XML_ELEMENT_NODE) {
-                switch ($node->nodeName) {
-                    case 'h1':
-                    case 'h2':
-                    case 'h3':
-                    case 'h4':
-                    case 'h5':
-                    case 'h6':
-                        $blocks[] = [
-                            'id' => Str::random(10),
-                            'type' => 'header',
-                            'data' => [
-                                'text' => trim($this->parseContentWithLinks($node)),
-                                'level' => (int) substr($node->nodeName, 1),
-                            ],
-                        ];
-                        break;
-                    case 'p':
-                        $paragraphContent = '';
-                        $paragraphContent = $this->parseContentWithLinks($node);
-                        $paragraphContent = str_replace(["\r", '"'], '', $paragraphContent);
+                            $lines = explode("\n", $paragraphContent);
+                            $lines = array_filter($lines, function ($text) {
+                                $text = str_replace(["\r", '"'], '', $text);
+                                return trim($text) !== "";
+                            });
 
-                        $lines = explode("\n", $paragraphContent);
-                        $lines = array_filter($lines, function ($text) {
+                            // Re-index array to maintain numeric order
+                            $lines = array_values($lines);
+                            foreach ($lines as $line) {
+                                $blocks[] = [
+                                    'id' => Str::random(10),
+                                    'type' => 'paragraph',
+                                    'data' => ['text' => trim($line)],
+                                ];
+                            }
+                            break;
+                        case 'blockquote':
+                            $blocks[] = [
+                                'id' => Str::random(10),
+                                'type' => 'quote',
+                                'data' => [
+                                    'text' => trim($this->parseContentWithLinks($node)),
+                                    'caption' => '',
+                                    'alignment' => 'left'
+                                ],
+                            ];
+                            break;
+                        case 'ul':
+                        case 'ol':
+                            if ($listType == 'nestedList') {
+                                $parsedList = $this->parseList($node);
+                                $blocks[] = [
+                                    'id' => Str::random(10),
+                                    'type' => $listType,
+                                    'data' => [
+                                        'style' => $node->nodeName === 'ul' ? 'unordered' : 'ordered',
+                                        'items' => $parsedList,
+                                    ],
+                                ];
+                            } else {
+                                $listItems = [];
+                                foreach ($node->childNodes as $li) {
+                                    if ($li->nodeName === 'li') {
+                                        $listItems[] = trim($this->parseContentWithLinks($li));
+                                    }
+                                }
+                                $blocks[] = [
+                                    'id' => Str::random(10),
+                                    'type' => $listType,
+                                    'data' => [
+                                        'style' => $node->nodeName === 'ul' ? 'unordered' : 'ordered',
+                                        'items' => $listItems,
+                                    ],
+                                ];
+                            }
+                            break;
+                        case 'pre':
+                            $blocks[] = [
+                                'id' => Str::random(10),
+                                'type' => 'RawTool',
+                                'data' => ['html' => $node->textContent],
+                            ];
+                            break;
+                        case 'table':
+                            $rows = [];
+                            foreach ($node->getElementsByTagName('tr') as $tr) {
+                                $row = [];
+                                foreach ($tr->childNodes as $cell) {
+                                    if ($cell->nodeName === 'th' || $cell->nodeName === 'td') {
+                                        $row[] = trim($cell->textContent);
+                                    }
+                                }
+                                if (!empty($row)) {
+                                    $rows[] = $row;
+                                }
+                            }
+                            if (!empty($rows)) {
+                                $blocks[] = [
+                                    'id' => Str::random(10),
+                                    'type' => 'table',
+                                    'data' => ['content' => $rows],
+                                ];
+                            }
+                            break;
+                        case 'img':
+                            $blocks[] = [
+                                'id' => Str::random(10),
+                                'type' => 'image',
+                                'data' => [
+                                    'url' => $this->get_image_url($node->getAttribute('src')),
+                                    'caption' => $node->getAttribute('alt'),
+                                    'withBorder' => false,
+                                    'withBackground' => false,
+                                    'stretched' => false,
+                                ],
+                            ];
+                            break;
+                        default:
+                            // Recursively process child nodes
+                            $blocks = array_merge($blocks, $this->parseNodes($node->childNodes));
+                            break;
+                    }
+                } elseif ($node->nodeType === XML_TEXT_NODE) {
+                    $text = trim($node->textContent);
+                    if (!empty($text) && !preg_match('/\[.*?\]/', $text)) {
+                        try {
+                            $document = new DOMDocument();
+                            $p = $document->createElement('p');
+                            $fragment = $document->createDocumentFragment();
+
+                            // Clean and validate the text
                             $text = str_replace(["\r", '"'], '', $text);
-                            return trim($text) !== "";
-                        });
 
-                        // Re-index array to maintain numeric order
-                        $lines = array_values($lines);
-                        foreach ($lines as $line) {
+                            // Check if text contains HTML
+                            if (strip_tags($text) !== $text) {
+                                // If it contains HTML, use appendXML
+                                if (@$fragment->appendXML($text)) {
+                                    $p->appendChild($fragment);
+                                    $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                                }
+                            } else {
+                                // If it's plain text, create a text node
+                                $textNode = $document->createTextNode($text);
+                                $p->appendChild($textNode);
+                                $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                            }
+                        } catch (\Exception $e) {
+                            // Fallback: create a simple paragraph block with plain text
                             $blocks[] = [
                                 'id' => Str::random(10),
                                 'type' => 'paragraph',
-                                'data' => ['text' => trim($line)],
+                                'data' => ['text' => $text]
                             ];
                         }
-                        break;
-                    case 'blockquote':
-                        $blocks[] = [
-                            'id' => Str::random(10),
-                            'type' => 'quote',
-                            'data' => [
-                                'text' => trim($this->parseContentWithLinks($node)),
-                                'caption' => '',
-                                'alignment' => 'left'
-                            ],
-                        ];
-                        break;
-                    case 'ul':
-                    case 'ol':
-                        $parsedList = $this->parseList($node);
-                        $blocks[] = [
-                            'id' => Str::random(10),
-                            'type' => $listType,
-                            'data' => [
-                                'style' => $node->nodeName === 'ul' ? 'unordered' : 'ordered',
-                                'items' => $parsedList,
-                            ],
-                        ];
-                        break;
-                    case 'pre':
-                        $blocks[] = [
-                            'id' => Str::random(10),
-                            'type' => 'RawTool',
-                            'data' => ['html' => $node->textContent],
-                        ];
-                        break;
-                    case 'table':
-                        $rows = [];
-                        foreach ($node->getElementsByTagName('tr') as $tr) {
-                            $row = [];
-                            foreach ($tr->childNodes as $cell) {
-                                if ($cell->nodeName === 'th' || $cell->nodeName === 'td') {
-                                    $row[] = trim($cell->textContent);
-                                }
-                            }
-                            if (!empty($row)) {
-                                $rows[] = $row;
-                            }
-                        }
-                        if (!empty($rows)) {
-                            $blocks[] = [
-                                'id' => Str::random(10),
-                                'type' => 'table',
-                                'data' => ['content' => $rows],
-                            ];
-                        }
-                        break;
-                    case 'img':
-                        $blocks[] = [
-                            'id' => Str::random(10),
-                            'type' => 'image',
-                            'data' => [
-                                'url' => $this->get_image_url($node->getAttribute('src')),
-                                'caption' => $node->getAttribute('alt'),
-                                'withBorder' => false,
-                                'withBackground' => false,
-                                'stretched' => false,
-                            ],
-                        ];
-                        break;
-                    default:
-                        // Recursively process child nodes
-                        $blocks = array_merge($blocks, $this->parseNodes($node->childNodes));
-                        break;
-                }
-            } elseif ($node->nodeType === XML_TEXT_NODE) {
-                $text = trim($node->textContent);
-                Log::alert('Text: ' . $text);
-                if (!empty($text) && !preg_match('/\[.*?\]/', $text)) {
-                    $document = new DOMDocument();
-                    $p = $document->createElement('p');
-                    $fragment = $document->createDocumentFragment();
-                    // Log::info('Unstructured: ' . $text);
-                    $text = str_replace(["\r", '"'], '', $text);
-                    $fragment->appendXML($text);
-                    $p->appendChild($fragment);
-                    $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                    }
                 }
             }
+            return $blocks;
+        } catch (\Exception $e) {
+            Log::alert('Error Message Apple: ' . $e->getMessage());
         }
-        return $blocks;
     }
 
     private function parseList($ulElement)
