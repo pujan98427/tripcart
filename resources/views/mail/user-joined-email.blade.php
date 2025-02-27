@@ -10,20 +10,23 @@
                     </p>
                     @if (!blank($roles))
                         <div class="mt-8">
-                            {{ $user->first_name ?? '' }} has
+                            <b>{{ $user->first_name ?? '' }} {{ $user->last_name ?? '' }}</b> has
                             successfully joined your
-                            team. You have provided
-                            <strong>
-                                {{ $roles ?? '' }}
-                            </strong>
-                            role.
+                            workspace, <b>{{ $admin->agency->title ?? '' }}</b>. They have been granted the following permissions:
+                            <ul>
+                                @foreach ($roles as $role)
+                                    <li>
+                                        <b>{{ $role }}</b>
+                                    </li>
+                                @endforeach
+                            </ul>
                         </div>
                     @endif
                     <div class="mt-4">
-                        If you haven’t added this
+                        If you did not invite this
                         user, please login to your
-                        dashboard and remove the
-                        user.
+                        account to review and remove their
+                        access.
                     </div>
                     <div class="mt-8">
                         Best regards,
