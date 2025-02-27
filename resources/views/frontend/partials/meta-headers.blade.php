@@ -301,7 +301,7 @@
     <meta name="msapplication-logo" content="{{ $icon }}" />
     <meta name="msapplication-TileImage" content="{{ $icon }}" />
 @endif
-
+@if(request()->route()->getName()==="trip.detail")
 <script type="application/ld+json">
     {
         "@context": "https://schema.org/",
@@ -458,7 +458,7 @@
         ]
     }
 </script>
-
+@endif
 <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -503,7 +503,7 @@
         }
     }
 </script>
-
+@if(request()->route()->getName()==="page.show")
 <script type="application/ld+json">
     {
         "@context": "http://schema.org/",
@@ -534,7 +534,7 @@
         }
     }
 </script>
-
+@endif
 <script type="application/ld+json">
     {
         "@context": "https://schema.org",
