@@ -412,7 +412,7 @@ const markAsComplete = (): void => {
             <section class=" pl-[282px] ">
                 <div class="bg-white pb-6">
                     <div class="pt-6 bg-white sticky top-[60px] z-20">
-                        <div class=" max-w-[1139px] mx-auto flex items-center justify-between gap-4">
+                        <div class=" max-w-[1139px] px-8 mx-auto flex items-center justify-between gap-4">
                             <div class="flex items-center">
                                 <router-link
                                     :to="{ name: 'booking-report' }"

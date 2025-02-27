@@ -158,7 +158,7 @@ class Search extends Component
         // get seo setting for search page
         $this->seoMataHeaders = $this->seoMetaHeaders();
         $this->params = request()->query();
-        
+
         $this->setDefaultTitle();
 
         if (!empty($this->destinationSlug)) {

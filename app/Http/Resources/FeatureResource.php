@@ -32,6 +32,7 @@ class FeatureResource extends JsonResource
                 'reCaptcha'     => $this->is_reCaptcha_enabled ?? false,
                 'group_size'    => $this->is_group_size_enabled ?? false,
                 'cookie_consent' => $this->is_cookie_consent_enabled ?? false,
+                'notice_bar' => $this->is_notice_bar_enabled ?? false,
             ],
             'redirection' => $redirections ?? null,
             'custom_script' => [
