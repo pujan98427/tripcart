@@ -1,35 +1,71 @@
-<div x-data="chartComponent()" x-init="initializeChart()">
-    <div class="flex justify-center items-center">
-        <span class="text-base">Altitude Unit</span>
-        <div class="flex items-center justify-between">
-            <div>
-                <input type="radio" id="meter" name="altitude_unit" />
-                <label for="meter">M</label>
-            </div>
-            <div>
-                <input type="radio" id="feet" name="altitude_unit" />
-                <label for="feet">FT</label>
-            </div>
+<div
+    x-data="chartComponent()"
+    x-init="initializeChart()"
+    class="altitude-chart before:!content-[none] rounded-lg border border-[rgb(var(--base-color-20))] px-4 pt-5 pb-3 mb-8">
+    <div class="flex justify-center items-center gap-4">
+        <span class="text-tc_sm text-[rgb(var(--base-color-100))]">
+            Altitude Unit
+        </span>
+        <label for="meter" class="flex items-center gap-2 cursor-pointer">
+            <input
+                type="radio"
+                id="meter"
+                name="altitude_unit"
+                checked="{{ $chartData["unit"] === "meter" }}" />
+            <span
+                class="text-tc_sm font-bold text-[rgb(var(--base-color-100))]">
+                M.
+            </span>
+        </label>
+        <label for="feet" class="flex items-center gap-2 cursor-pointer">
+            <input
+                type="radio"
+                id="feet"
+                name="altitude_unit"
+                checked="{{ $chartData["unit"] === "feet" }}" />
+            <span
+                class="text-tc_sm font-bold text-[rgb(var(--base-color-100))]">
+                FT.
+            </span>
+        </label>
+    </div>
+    <div class="overflow-x-auto">
+        <div class="min-w-[800px] ">
+            <canvas id="myChart" wire:ignore></canvas>
         </div>
     </div>
-    <canvas id="myChart" wire:ignore></canvas>
 </div>
 
 @push("scripts")
-    <script src="{{ asset("js/chart.min.js") }}" defer></script>
-    <script
-        src="{{ asset("js/chartjs-plugin-datalabels.min.js") }}"
-        defer
-    ></script>
-    <!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
-    <script>
-        document.addEventListener('alpine:init', () => {
-            Alpine.data('chartComponent', () => ({
-                chart: null,
-                loading: false,
-                unit: 'meter',
+<script>
+    document.addEventListener('alpine:init', () => {
+        Alpine.data('chartComponent', () => ({
+            chart: null,
+            loading: false,
+            unit: 'meter',
 
-                async initializeChart() {
+            async loadScripts() {
+                const scripts = [
+                    '{{ asset("js/chart.min.js") }}',
+                    '{{ asset("js/chartjs-plugin-datalabels.min.js") }}',
+                ];
+
+                for (const src of scripts) {
+                    await new Promise((resolve, reject) => {
+                        const script = document.createElement('script');
+                        script.src = src;
+                        script.onload = resolve;
+                        script.onerror = reject;
+                        document.head.appendChild(script);
+                    });
+                }
+            },
+
+            async initializeChart() {
+                try {
+                    this.loading = true;
+                    await this.loadScripts();
+
                     // Ensure Chart.js is loaded
                     while (typeof Chart === 'undefined') {
                         await new Promise((resolve) =>
@@ -37,53 +73,195 @@
                         );
                     }
 
-                    try {
-                        this.loading = true;
-                        const ctx = document
-                            .getElementById('myChart')
-                            .getContext('2d');
-                        this.createChart(ctx, @json($chartData));
-                    } catch (error) {
-                        console.error('Error initializing chart:', error);
-                    } finally {
-                        this.loading = false;
-                    }
+                    const ctx = document
+                        .getElementById('myChart')
+                        .getContext('2d');
+                    this.createChart(ctx, @json($chartData));
+                } catch (error) {
+                    console.error('Error initializing chart:', error);
+                } finally {
+                    this.loading = false;
+                }
 
-                    Livewire.on('updateChart', (chartData) => {
-                        this.updateChartData(chartData);
-                    });
-                },
+                Livewire.on('updateChart', (chartData) => {
+                    this.updateChartData(chartData);
+                });
+            },
 
-                createChart(ctx, data) {
-                    if (this.chart) {
-                        this.chart.destroy();
-                    }
+            createChart(ctx, data) {
+                if (this.chart) {
+                    this.chart.destroy();
+                }
 
-                    this.chart = new Chart(ctx, {
-                        type: 'line',
-                        data: data,
-                        plugins: [ChartDataLabels],
-                        options: {
-                            responsive: true,
-                            plugins: {
-                                datalabels: {
-                                    color: '#36A2EB',
+                const baseColor30 = getComputedStyle(document.documentElement).getPropertyValue('--base-color-30');
+                const baseColor100 = getComputedStyle(document.documentElement).getPropertyValue('--base-color-100');
+                const baseColor50 = getComputedStyle(document.documentElement).getPropertyValue('--base-color-50');
+                const borderColor = baseColor30 || '15, 29, 35';
+                const labelColor = baseColor50 || '15, 29, 35';
+                const textColor = baseColor100 || '15, 29, 35';
+
+                
+                const gradient = ctx.createLinearGradient(0, 0, 0, 450);
+                gradient.addColorStop(0, `rgba(${data.bgColor}, 0.24)`);
+                gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+                this.chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        ...data,
+                        datasets: data.datasets.map(dataset => ({
+                            ...dataset,
+                            backgroundColor: gradient,
+                        })),
+                    },
+                    plugins: [ChartDataLabels],
+                    options: {
+                        showAllTooltips: true,
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        layout: {
+                            padding: 0
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    align: 'center',
+                                    text: "Altitude",
+                                    color: `rgb(${textColor})`,
+                                    font: {
+                                        size: 14
+                                    },
+                                    padding: 0,
                                 },
+                                border: {
+                                    color: `rgb(${borderColor})`,
+                                },
+                                grid: {
+                                    color: `rgb(${borderColor})`,
+                                },
+                                ticks: {
+                                    color: `rgb(${labelColor})`,
+                                    font: {
+                                        size: 14
+                                    },
+                                    beginAtZero: true,
+                                    padding: 20,
+                                    autoSkip: false,
+                                    maxRotation: 0,
+                                    minRotation: 0,
+                                }
+                            },
+                            x: {
+                                border: {
+                                    dash: [6, 6],
+                                    color: `rgb(${borderColor})`,
+                                },
+                                grid: {
+                                    color: `rgb(${borderColor})`,
+                                },
+                                ticks: {
+                                    color: `rgb(${labelColor})`,
+                                    font: {
+                                        size: 14
+                                    },
+                                    beginAtZero: true,
+                                    padding: 20,
+                                    autoSkip: false,
+                                    maxRotation: 0,
+                                    minRotation: 0,
+                                    callback: function(value, index, ticks) {
+                                        const label = this.getLabelForValue(value);
+                                        if (Array.isArray(label)) {
+                                            const currentDay = label[0];
+                                            const place = label[1];
+
+                                            // Count how many times this day appears in labels
+                                            const dayCount = this.chart.data.labels.filter(l => l[0] === currentDay).length;
+
+                                            // If the day appears multiple times, include the place name
+                                            if (dayCount > 1) {
+                                                return [currentDay, place];
+                                            }
+
+                                            // If the day appears only once, return just the day
+                                            return currentDay;
+                                        }
+                                        return label;
+                                    }
+                                }
+                            },
+
+                        },
+                        plugins: {
+                            datalabels: {
+                                labels: {
+                                    name: {
+                                        color: `rgb(${textColor})`,
+                                        align: "top",
+                                        offset: 28,
+                                        font: {
+                                            size: 14,
+                                            lineHeight: 1.7
+                                        },
+                                        formatter: function(value, context) {
+                                            const label = context.chart.data.labels[context.dataIndex];
+                                            return `${label[1]}`;
+                                        }
+                                    },
+                                    value: {
+                                        color: `rgb(${textColor})`,
+                                        align: "top",
+                                        offset: 4,
+                                        font: {
+                                            size: 14,
+                                            weight: "bold",
+                                            lineHeight: 1.7
+                                        },
+                                        padding: 4,
+                                        formatter: function(value, context) {
+                                            const label = context.chart.data.datasets[context.datasetIndex].data[context.dataIndex];
+                                            return `${label}m`;
+                                        }
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: '#0F1D23',
+                                titleColor: '#fff',
+                                titleFont: {
+                                    size: 16,
+                                    weight: 'bold',
+                                },
+                                titleMarginBottom: 16,
+                                bodyFont: {
+                                    size: 14,
+                                },
+                                bodyColor: '#fff',
+                                padding:12,
+                                cornerRadius: 6,
+                                caretSize: 8,
+                                displayColors: false,
+                            },
+                            legend: {
+                                display: false
                             },
                         },
-                    });
-                },
+                    },
+                });
+            },
 
-                updateChartData(data) {
-                    if (this.chart) {
-                        this.chart.destroy();
-                    }
-                    this.createChart(
-                        document.getElementById('myChart').getContext('2d'),
-                        data,
-                    );
-                },
-            }));
-        });
-    </script>
+            updateChartData(data) {
+                if (this.chart) {
+                    this.chart.destroy();
+                }
+                this.createChart(
+                    document.getElementById('myChart').getContext('2d'),
+                    data,
+                );
+            },
+        }));
+    });
+</script>
 @endpush
