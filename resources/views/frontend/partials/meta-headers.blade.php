@@ -1,7 +1,7 @@
 @php
     $agency = agency();
     $countryName = isset($agency->countryDetails) ? $agency->countryDetails->name : "";
-    $siteName = $creator = $author = $articleAuthor = $agency ? $agency->title : env("APP_NAME", "Tripcart");
+    $siteName = $creator = $agency ? $agency->title : env("APP_NAME", "Tripcart");
     $generator = env("APP_NAME", "Tripcart");
     // Determine robots meta tag
     $robots = "";
@@ -174,8 +174,9 @@
 @endif
 
 <!-- Meta Author -->
-@if ($author)
-    <meta name="author" content="{{ $author }}" />
+@if(request()->route()->getName()==="page.show" && isset($post))
+    <meta name="author" content="{{ $post->author->name }}" />
+    <meta name="article:author" content="{{ $post->author->name }}" />
 @endif
 
 <!-- Robots Meta Tag -->
@@ -285,8 +286,6 @@
     <meta name="article:modified_time" content="{{ $modified_time }}" />
 @endif
 
-<meta name="article:author" content="{{ $articleAuthor }}" />
-
 <!-- Meta Nitro Verify -->
 @if ($nitroVerify)
     <meta name="nitro-verify" content="{{ $nitroVerify }}" />
@@ -312,88 +311,93 @@
     <meta name="msapplication-TileImage" content="{{ $icon }}" />
 @endif
 @if(request()->route()->getName()==="trip.detail")
-@php
-    $galleryImages = $galleries?collect($galleries)->pluck('image')->unique()->toArray():[];
-    $slideGalleryImages = $slide_galleries?collect($slide_galleries)->pluck('image')->unique()->toArray():[];
-    $itineraryImages = $itineraries?collect(flatten(collect($itineraries)->pluck('images')->toArray()))->pluck('image')->toArray():[];  
-    $galleryImages = array_merge($galleryImages, $slideGalleryImages, $itineraryImages);
-    $galleryImages = array_unique($galleryImages);
-    $priceValidUntil = optional(optional($dates)[count($dates) - 1])[count(optional($dates)[count($dates) - 1]) - 1]['end']['date'] ? date('Y-m-d', strtotime(optional(optional($dates)[count($dates) - 1])[count(optional($dates)[count($dates) - 1]) - 1]['end']['date'])) : null;
-    $itineraryItems = $itineraries?collect($itineraries)->map(function ($day, $index) {
-            return [
-                "@type" => "ListItem",
-                "position" => $index + 1,
-                "item" => [
-                    "@type" => "TouristAttraction",
-                    "name" => $day['title'],
-                    "description" => strip_tags(json_decode($day['description'], true)['blocks'][0]['data']['text'] ?? ''),
-                ]
-            ];
-        })->values():[];
-@endphp
-<script type="application/ld+json">
-    {
-        "@context": "https://schema.org/",
-        "@type": "Product",
-        "name": "{{$trip['name']}}",
-        "image": @json($galleryImages),
-        "description": "{{$trip['excerpt']??$description}}",
-        "brand": {
-            "@type": "Brand",
-            "name": "{{$trip['name']}}"
-        },
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "{{ $rating_value }}",
-            "bestRating": "{{ $best_rating }}",
-            "worstRating": "{{ $worst_rating }}",
-            "reviewCount": "{{ $review_count }}"
-        },
-        "offers": {
-            "@type": "Offer",
-            "url": "{{ trailSlash(secureURL($canonical_url)) }}",
-            "priceCurrency": "{{$currency}}",
-            "price": "{{$pricing['discount_price']}}",
-            "priceValidUntil": "{{$priceValidUntil}}",
-            "availability": "https://schema.org/InStock"
-        },
-        "reviews": @json($rating_schemas)
-    }
-</script>
-
-<script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Trip",
-        "name": "{{$trip['name']}}",
-        "description": "{{$trip['excerpt']??$description}}",
-        "itinerary": {
-            "@type": "ItemList",
-            "itemListElement": @json($itineraryItems)
-        },
-        "offers": {
-            "@type": "Offer",
-            "url": "{{ trailSlash(secureURL($canonical_url)) }}",
-            "priceCurrency": "{{$currency}}",
-            "price": "{{$pricing['discount_price']}}",
-            "priceValidUntil": "{{$priceValidUntil}}",
-            "availability": "https://schema.org/InStock"
-        },
-        "provider": {
-            "@type": "Organization",
-            "name": "{{$siteName}}",
-            "url": "{{ trailSlash(secureURL(hostOrigin())) }}"
+    @php
+        $galleryImages = $galleries?collect($galleries)->pluck('image')->unique()->toArray():[];
+        $slideGalleryImages = $slide_galleries?collect($slide_galleries)->pluck('image')->unique()->toArray():[];
+        $itineraryImages = $itineraries?collect(flatten(collect($itineraries)->pluck('images')->toArray()))->pluck('image')->toArray():[];  
+        $galleryImages = array_merge($galleryImages, $slideGalleryImages, $itineraryImages);
+        $galleryImages = array_unique($galleryImages);
+        $priceValidUntil = optional(optional($dates)[count($dates) - 1])[count(optional($dates)[count($dates) - 1]) - 1]['end']['date'] ? date('Y-m-d', strtotime(optional(optional($dates)[count($dates) - 1])[count(optional($dates)[count($dates) - 1]) - 1]['end']['date'])) : null;
+        $itineraryItems = $itineraries?collect($itineraries)->map(function ($day, $index) {
+                return [
+                    "@type" => "ListItem",
+                    "position" => $index + 1,
+                    "item" => [
+                        "@type" => "TouristAttraction",
+                        "name" => $day['title'],
+                        "description" => strip_tags(json_decode($day['description'], true)['blocks'][0]['data']['text'] ?? ''),
+                    ]
+                ];
+            })->values():[];
+    @endphp
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org/",
+            "@type": "Product",
+            "name": "{{$trip['name']}}",
+            "image": @json($galleryImages),
+            "description": "{{$trip['excerpt']??$description}}",
+            "brand": {
+                "@type": "Brand",
+                "name": "{{$trip['name']}}"
+            },
+            @if(isset($review_count))
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "{{ $rating_value }}",
+                "bestRating": "{{ $best_rating }}",
+                "worstRating": "{{ $worst_rating }}",
+                "reviewCount": "{{ $review_count }}"
+            },
+            @endif
+            "offers": {
+                "@type": "Offer",
+                "url": "{{ trailSlash(secureURL($canonical_url)) }}",
+                "priceCurrency": "{{$currency}}",
+                "price": "{{$pricing['discount_price']}}",
+                "priceValidUntil": "{{$priceValidUntil}}",
+                "availability": "https://schema.org/InStock"
+            },
+            @if(isset($rating_schemas))
+            "reviews": @json($rating_schemas)
+            @endif
         }
-    }
-</script>
+    </script>
 
-<script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": @json($faq_schemas)
-    }
-</script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Trip",
+            "name": "{{$trip['name']}}",
+            "description": "{{$trip['excerpt']??$description}}",
+            "itinerary": {
+                "@type": "ItemList",
+                "itemListElement": @json($itineraryItems)
+            },
+            "offers": {
+                "@type": "Offer",
+                "url": "{{ trailSlash(secureURL($canonical_url)) }}",
+                "priceCurrency": "{{$currency}}",
+                "price": "{{$pricing['discount_price']}}",
+                "priceValidUntil": "{{$priceValidUntil}}",
+                "availability": "https://schema.org/InStock"
+            },
+            "provider": {
+                "@type": "Organization",
+                "name": "{{$siteName}}",
+                "url": "{{ trailSlash(secureURL(hostOrigin())) }}"
+            }
+        }
+    </script>
+    @if(isset($faq_schemas))
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": @json($faq_schemas)
+        }
+    </script>
+    @endif
 @endif
 <script type="application/ld+json">
     {
@@ -439,33 +443,44 @@
         }
     }
 </script>
-@if(request()->route()->getName()==="page.show")
+@if(request()->route()->getName()==="page.show" && isset($post))
+@php
+    $postDescription = $post->description?strip_tags(json_decode($post->description, true)['blocks'][0]['data']['text'] ?? ''):$description;
+    $authorURL = route("author.index", $post->author->slug);
+    $postImage = $ogImage??$twitterImage;
+    $postImageHeight = $ogImageHeight??$twitterImageHeight;
+    $postImageWidth = $ogImageWidth??$twitterImageWidth;
+@endphp
 <script type="application/ld+json">
     {
         "@context": "http://schema.org/",
-        "mainEntityOfPage": "ARTICLE URL",
+        "mainEntityOfPage": "{{trailSlash(secureURL($canonical_url))}}",
         "@type": "Article",
-        "headline": "ARTICLE TITLE",
-        "datePublished": "2025-01-26",
-        "dateModified": "2025-01-26",
-        "description": "EXCERPT",
+        "headline": "{{$post->title}}",
+        "datePublished": "{{$post->created_at->format('Y-m-d')}}",
+        "dateModified": "{{$post->updated_at->format('Y-m-d')}}",
+        "description": "{{$postDescription}}",
+        @if($postImage)
         "image": {
             "@type": "ImageObject",
-            "height": "518",
-            "width": "1024",
-            "url": "FEATURED IMAGE URL"
+            "height": "{{$postImageHeight}}",
+            "width": "{{$postImageWidth}}",
+            "url": "{{ secureURL($postImage) }}"
         },
+        @endif
+        @if($post->author)
         "author": {
             "@type": "Person",
-            "name": "AUTHOR NAME",
-            "url": "AUTHOR ARCHIVE LINK"
+            "name": "{{$post->author->name}}",
+            "url": "{{trailSlash(secureURL($authorURL))}}"
         },
+        @endif
         "publisher": {
             "@type": "Organization",
-            "name": "AGENCY NAME",
+            "name": "{{$siteName}}",
             "logo": {
                 "@type": "ImageObject",
-                "url": "SITE LOGO URL"
+                "url": "{{ secureURL($logo) }}"
             }
         }
     }
