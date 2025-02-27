@@ -12,22 +12,35 @@
                             <div
                                 class="relative image-wrapper group z-[1] overflow-hidden"
                             >
-                                <div
-                                    class="relative rounded-2xl w-full overflow-hidden"
-                                >
-                                    <figure
-                                        class="overflow-hidden rounded-2xl pt-[78%] w-full h-full"
+                            
+                                
+                                    <div
+                                        class="relative rounded-2xl w-full overflow-hidden"
                                     >
-                                        <img
-                                            loading="lazy"
-                                            :src="booking.image"
-                                            class="rounded-2xl top-0 left-0 absolute align-top h-full  block w-full"
-                                            :alt="booking.trip.name"
-                                            width="2524"
-                                            height="1685"
-                                        />
-                                    </figure>
-                                </div>
+                                        <figure
+                                            class="overflow-hidden rounded-2xl pt-[78%] w-full h-full"
+                                        >
+                                        <template x-if="booking.image">
+                                            <img
+                                                loading="lazy"
+                                                :src="booking.image"
+                                                class="rounded-2xl top-0 left-0 absolute align-top h-full  block w-full"
+                                                alt="Default Image"
+                                                width="2524"
+                                                height="1685"
+                                            />
+                                        </template>
+                                            <template x-if="!booking.image">
+                                                <div
+                                                    
+                                                    class="rounded-2xl top-0 left-0 absolute align-top h-full  block w-full bg-[rgba(var(--primary-color-100),0.2)] image-fallback aspect-video   ">
+                                                </div>
+            
+                                            </template>
+                                        </figure>
+                                    </div>
+                              
+                                
                             </div>
                         </div>
                         <div
