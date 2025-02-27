@@ -100,10 +100,24 @@
                 const labelColor = baseColor50 || '15, 29, 35';
                 const textColor = baseColor100 || '15, 29, 35';
 
-                
-                const gradient = ctx.createLinearGradient(0, 0, 0, 450);
-                gradient.addColorStop(0, `rgba(${data.bgColor}, 0.24)`);
-                gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                let width, height, gradient;
+
+                function getGradient(ctx, chartArea) {
+                    const chartWidth = chartArea.right - chartArea.left;
+                    const chartHeight = chartArea.bottom - chartArea.top;
+                    if (!gradient || width !== chartWidth || height !== chartHeight) {
+                        // Create the gradient because this is either the first render
+                        // or the size of the chart has changed
+                        width = chartWidth;
+                        height = chartHeight;
+                        gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+                        gradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                        gradient.addColorStop(0.5, `rgba(${data.bgColor}, 0.1)`);
+                        gradient.addColorStop(1, `rgba(${data.bgColor}, 0.25)`);
+                    }
+
+                    return gradient;
+                }
 
                 this.chart = new Chart(ctx, {
                     type: 'line',
@@ -111,7 +125,19 @@
                         ...data,
                         datasets: data.datasets.map(dataset => ({
                             ...dataset,
-                            backgroundColor: gradient,
+                            backgroundColor: function(context) {
+                                const chart = context.chart;
+                                const {
+                                    ctx,
+                                    chartArea
+                                } = chart;
+
+                                if (!chartArea) {
+                                    // This case happens on initial chart load
+                                    return;
+                                }
+                                return getGradient(ctx, chartArea);
+                            },
                         })),
                     },
                     plugins: [ChartDataLabels],
@@ -239,7 +265,7 @@
                                     size: 14,
                                 },
                                 bodyColor: '#fff',
-                                padding:12,
+                                padding: 12,
                                 cornerRadius: 6,
                                 caretSize: 8,
                                 displayColors: false,
