@@ -697,33 +697,36 @@ class ImportController extends Controller
 
     private function parseContentWithLinks($node)
     {
+        // Log::alert('Node Name: ' . $node->nodeName);
+        // Log::alert('Node COntent: ' . $node->textContent);
         $content = '';
 
         foreach ($node->childNodes as $child) {
-            /**
-             * Check for trailing Space
-             */
-            $nextSibling = $child->nextSibling;
-            $nextContent = trim($nextSibling->textContent);
-            $trailingSpace = ($nextSibling && $nextSibling->textContent &&
-                (substr($nextContent, 0, 1) === '.' || substr($nextContent, 0, 1) === ',' || substr($nextContent, 0, 1) === '!' || substr($nextContent, 0, 1) === '?')) ? '' : ' ';
-
             switch ($child->nodeName) {
                 case 'a':
+                    $nextSibling = $child->nextSibling;
+                    $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
                     $content .= ' <a href="' . $child->getAttribute('href') . '">' . trim($child->textContent) . '</a>' . $trailingSpace;
                     break;
                 case 'b':
                 case 'strong':
+                    $nextSibling = $child->nextSibling;
+                    $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
                     $content .= ' <strong>' . $this->parseContentWithLinks($child) . '</strong>' . $trailingSpace;
                     break;
                 case 'i':
                 case 'em':
+                    $nextSibling = $child->nextSibling;
+                    $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
                     $content .= ' <em>' . $this->parseContentWithLinks($child) . '</em>' . $trailingSpace;
                     break;
                 case 'u':
+                    $nextSibling = $child->nextSibling;
+                    $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
                     $content .= ' <u>' . $this->parseContentWithLinks($child) . '</u>' . $trailingSpace;
                     break;
                 case '#text':
+                    // $content .= $this->parseContentWithLinks($child);
                     $content .= trim($child->textContent);
                     break;
                 default:
