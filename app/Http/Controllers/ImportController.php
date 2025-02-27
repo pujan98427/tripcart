@@ -15,6 +15,8 @@ use App\Models\TripIncludeExclude;
 use App\Models\TripItinerary;
 use App\Models\TripMap;
 use App\Models\TripMeal;
+use App\Models\TripPrice;
+use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\Request;
@@ -349,6 +351,40 @@ class ImportController extends Controller
                             if ($galleryImage) {
                                 $this->attachGalleryImage($tripData, $galleryImage, Trip::class);
                             }
+                        }
+                    }
+
+                    /**
+                     * Importing Pricing
+                     */
+                    $pricing = data_get($meta, 'prices', []);
+                    if (!blank($pricing)) {
+                        foreach ($pricing as $priceData) {
+                            $price = null;
+                            $crossedPrice = null;
+                            $label = data_get($priceData, 'label', '');
+                            $minPax = data_get($priceData, 'min_pax', 1);
+                            $maxPax = data_get($priceData, 'max_pax', null);
+                            if ($priceData['enable_sale_price']) {
+                                $price = $priceData['sale_price'];
+                                $crossedPrice = $priceData['price'];
+                            } else {
+                                $price = $priceData['price'];
+                                $crossedPrice = null;
+                            }
+                            $priceCategory = TripPriceCategory::firstOrCreate(
+                                ['label' => $label, 'agency_id' => $agencyId],
+                                ['user_id' => $authUserId, 'slug' => Str::slug($label)]
+                            );
+                            $tripData->prices()->create([
+                                'trip_id' => $tripData->id,
+                                'selling_type' => 'per_person',
+                                'selling_price' => $price,
+                                'crossed_price' => $crossedPrice,
+                                'trip_price_category_id' => $priceCategory->id,
+                                'min_pax' => $minPax,
+                                'max_pax' => $maxPax,
+                            ]);
                         }
                     }
 
