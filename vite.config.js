@@ -17,17 +17,35 @@ export default defineConfig((configEnv) => {
             }),
             laravel({
                 input: [
-                    "resources/scss/app.scss",
-                    "resources/scss/backend.scss",
-                    "resources/scss/frontend.scss",
                     "resources/scss/font-awesome.scss",
                     "resources/js/app.js",
                     "resources/js/oauth-message.js",
                     "resources/js/livewire.js",
                     "resources/js/editor.js",
                     "resources/js/multi_editor.js",
+                    "resources/js/instant.js"
+        
                 ],
+                preload: {
+                    include: [
+                        "resources/scss/frontend.scss",
+                        "resources/scss/app.scss",
+                        "resources/scss/backend.scss",
+                    ]
+                },
                 refresh: true,
+                scriptAttributes: {
+                    'resources/js/editor.js': {
+                        defer: true
+                    },
+                    'resources/js/multi_editor.js': {
+                        defer: true
+                    },
+                    'resources/js/instant.js': {
+                        defer: true
+                    }
+                }
+                
             }),
         ],
         resolve: {
@@ -36,6 +54,7 @@ export default defineConfig((configEnv) => {
                 "@scss": path.resolve(__dirname, "resources/scss/"),
             },
         },
+        
         server: isServe ? {
             host: "127.0.0.1",
             port: 5173,
