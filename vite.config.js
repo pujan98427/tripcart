@@ -17,6 +17,9 @@ export default defineConfig((configEnv) => {
             }),
             laravel({
                 input: [
+                    "resources/scss/frontend.scss",
+                    "resources/scss/app.scss",
+                    "resources/scss/backend.scss",
                     "resources/scss/font-awesome.scss",
                     "resources/js/app.js",
                     "resources/js/oauth-message.js",
