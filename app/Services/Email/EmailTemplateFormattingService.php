@@ -154,7 +154,7 @@ class EmailTemplateFormattingService
             ),
             '{tour_booked_date}' => $bookedAt,
             '{site_name}' => $agency?$agency->title:'Tripcart',
-            '{custom_booking_listing_link}' => "https://app.tripcart.com/bookings/custom-booking",
+            '{custom_booking_listing_link}' => config('app.url') . "/bookings/custom-booking",
             '{admin_name}' => $user ? $user->first_name : 'Admin',
         ];
 
