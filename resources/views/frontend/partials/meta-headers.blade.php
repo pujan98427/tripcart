@@ -1,6 +1,6 @@
 @php
     $agency = agency();
-    $countryName = isset($agency->countryDetails)?$agency->countryDetails->name:'';
+    $countryName = isset($agency->countryDetails) ? $agency->countryDetails->name : "";
     $siteName = $creator = $author = $articleAuthor = $agency ? $agency->title : env("APP_NAME", "Tripcart");
     $generator = env("APP_NAME", "Tripcart");
     // Determine robots meta tag
@@ -22,7 +22,7 @@
     // SEO meta tags
     $type = issetVal($seoMataHeaders["type"] ?? "Trip");
     $section_title = $section_title ?? "";
-    $title = str_replace("{site_name}",$agency->title,issetVal(isset($seoMataHeaders["title"]) && $seoMataHeaders["title"] ? $seoMataHeaders["title"]: $section_title));
+    $title = str_replace("{site_name}", $agency->title, issetVal(isset($seoMataHeaders["title"]) && $seoMataHeaders["title"] ? $seoMataHeaders["title"] : $section_title));
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
     $description = issetVal($seoMataHeaders["description"] ?? "");
     $keywords = issetVal($seoMataHeaders["keywords"] ?? $title);
@@ -79,9 +79,9 @@
             }
         }
     }
-    $ogTitle = str_replace("{site_name}",$agency->title,$ogTitle ? $ogTitle : $title);
+    $ogTitle = str_replace("{site_name}", $agency->title, $ogTitle ? $ogTitle : $title);
     $ogDescription = $ogDescription ? $ogDescription : $description;
-    $twitterTitle = str_replace("{site_name}",$agency->title,$twitterTitle ? $twitterTitle : $title);
+    $twitterTitle = str_replace("{site_name}", $agency->title, $twitterTitle ? $twitterTitle : $title);
     $twitterDescription = $twitterDescription ? $twitterDescription : $description;
     $layoutSettings = layoutSettings();
     $icon = asset("images/favicon.ico");
@@ -127,26 +127,28 @@
             }
         }
     }
-    $icon = $icon?$icon:asset("images/favicon.ico");
-    $logo = $logo?$logo: asset("images/tripCartLogoMain.svg");
+    $icon = $icon ? $icon : asset("images/favicon.ico");
+    $logo = $logo ? $logo : asset("images/tripCartLogoMain.svg");
 
     $tripEndDate = null;
-    if(isset($dates) && count($dates)) {
+    if (isset($dates) && count($dates)) {
         $dateIndex = count($dates) - 1;
         $nestedIndex = count($dates[$dateIndex]) - 1;
-        $endDateValue = $dates[$dateIndex][$nestedIndex]['end']['date'] ?? null;
+        $endDateValue = $dates[$dateIndex][$nestedIndex]["end"]["date"] ?? null;
         if ($endDateValue) {
             try {
                 $date = new DateTime($endDateValue);
-                $tripEndDate = $date->format('Y-m-d');
+                $tripEndDate = $date->format("Y-m-d");
             } catch (Exception $e) {
             }
         }
     }
 @endphp
 
-    <!-- Title and Description Meta Tags -->
-@section("title") {{ $title }} @endsection
+<!-- Title and Description Meta Tags -->
+@section("title")
+    {{ $title }}
+@endsection
 
 <meta name="title" content="{{ $title }}" />
 <meta name="description" content="{{ $description }}" />
@@ -183,7 +185,10 @@
 @endif
 
 @if ($canonical_url)
-    <meta property="og:url" content="{{ trailSlash(secureURL($canonical_url)) }}" />
+    <meta
+        property="og:url"
+        content="{{ trailSlash(secureURL($canonical_url)) }}"
+    />
 @endif
 
 @if ($siteName)
@@ -213,7 +218,10 @@
 @endif
 
 <!-- Twitter Card Meta Tags -->
-<meta property="twitter:url" content="{{ trailSlash(secureURL($canonical_url)) }}" />
+<meta
+    property="twitter:url"
+    content="{{ trailSlash(secureURL($canonical_url)) }}"
+/>
 @if ($twitterCard)
     <meta property="twitter:card" content="{{ $twitterCard }}" />
 @endif
@@ -286,7 +294,7 @@
 
 <!-- Favicon and Apple Touch Icon -->
 @if ($icon)
-    <link rel="shortcut icon" href="{{ $icon }}" type="image/x-icon"/>
+    <link rel="shortcut icon" href="{{ $icon }}" type="image/x-icon" />
     <link rel="apple-touch-icon" href="{{ $icon }}" />
     <link rel="apple-touch-startup-image" href="{{ $icon }}" />
     <meta rel="apple-touch-icon-precomposed" content="{{ $icon }}" />
@@ -294,121 +302,257 @@
     <meta name="msapplication-TileImage" content="{{ $icon }}" />
 @endif
 
-@if (isset($seo) && isset($seo->is_trip_schema_enabled))
-    @push("scripts")
-        <script type="application/ld+json">
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Tour Name",
+        "image": [
+            "https://example.com/photos/1x1/product.jpg",
+            "https://example.com/photos/4x3/product.jpg",
+            "https://example.com/photos/16x9/product.jpg"
+        ],
+        "description": "Tour Excerpt",
+        "brand": {
+            "@type": "Brand",
+            "name": "TOUR NAME"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "bestRating": "5",
+            "worstRating": "1",
+            "reviewCount": "13"
+        },
+        "offers": {
+            "@type": "Offer",
+            "url": "TOUR URL",
+            "priceCurrency": "TOUR CURRENCY",
+            "price": "TOUR PRICE",
+            "priceValidUntil": "2030-12-31",
+            "availability": "https://schema.org/InStock"
+        },
+        "reviews": [
             {
-                    "@context": "http://schema.org",
-                    "@graph": [
-                        {
-                            "@type": "WebSite",
-                            "name": "{{ $siteTitle }}",
-                            "url": "{{ secureURL(hostOrigin()) }}"
-                        },
-                        {
-                            "@type": "WebPage",
-                            "name": "{{ $title }}",
-                            "url": "{{ secureURL($canonical_url) }}",
-                            "description": "{{ $description }}",
-                            "image": "{{ secureURL($ogImage) }}"
-                        },
-                        {
-                            "@type": "TravelAgency",
-                            "name": "{{ $siteName }}",
-                            "url": "{{ secureURL(hostOrigin()) }}",
-                            "logo": "{{ secureURL($logo) }}",
-                            "contactPoint": {
-                                "@type": "ContactPoint",
-                                "contactType": "Customer Service",
-                                "telephone": "{{ $contact_telephone }}",
-                                "email": "{{ $contact_email }}"
-                            },
-                            "address": {
-                                "@type": "PostalAddress",
-                                "streetAddress": "{{ $agency->address1 }} {{ $agency->city }}, {{ $agency->state }} {{ $agency->zipcode }}",
-                                "addressLocality": "{{ $agency->city }}",
-                                "addressRegion": "{{ $agency->state }}",
-                                "postalCode": "{{ $agency->zipcode }}",
-                                "addressCountry": "{{$countryName}}"
-                            }
-                        },
-                        {
-                            "@type": "{{ $type }}",
-                            "name": "{{ $title }}",
-                            "url": "{{ secureURL($canonical_url) }}",
-                            "description": "{{ $description }}",
-                            "provider": {
-                                "@type": "Organization",
-                                "name": "{{ $title }}"
-                            }
-                        },
-            @if(isset($pricing) && isset($currency_code))
-                {
-                    "@type": "Product",
-                    "name": "{{ $title }}",
-                            "description": "{{ $description }}",
-                            "image": "{{ $ogImage?secureURL($ogImage):'' }}",
-                            "brand": {
-                                "@type": "Brand",
-                                "name": "{{ $siteName }}"
-                            },
-                            "offers": {
-                                "@type": "Offer",
-                                "url": "{{ secureURL($canonical_url) }}",
-                                "priceCurrency": "{{ $currency_code }}",
-                                "price": "{{ $pricing['starting_price'] }}",
-                                "priceValidUntil": "{{ $tripEndDate }}",
-                                "itemCondition": "http://schema.org/NewCondition",
-                                "availability": "http://schema.org/InStock",
-                                "seller": {
-                                    "@type": "Organization",
-                                    "name": "{{ $siteTitle }}"
-                                }
-                            },
-                            "aggregateRating": {
-                                "@type": "AggregateRating",
-                                "ratingValue": "{{ $rating_value }}",
-                                "bestRating": "{{ $best_rating }}",
-                                "worstRating": "{{ $worst_rating }}",
-                                "reviewCount": "{{ $review_count }}"
-                            }
-                @if(isset($rating_schemas) && count($rating_schemas))
-                    ,
-                    "review": @json($rating_schemas)
-                @endif
+                "@type": "Review",
+                "reviewBody": "REVIEW TEXT",
+                "author": {
+                    "@type": "Person",
+                    "name": "REVIEW AUTHOR"
+                },
+                "datePublished": "REVIEW DATE",
+                "reviewRating": {
+                    "@type": "Rating",
+                    "ratingValue": "REVIEW RATING"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "AGENCY NAME"
                 }
-            @endif
-            @if(isset($faq_schemas) && count($faq_schemas))
-                ,
-                {
-                    "@type": "FAQPage",
-                    "mainEntity": @json($faq_schemas)
+            },
+            {
+                "@type": "Review",
+                "reviewBody": "REVIEW TEXT",
+                "author": {
+                    "@type": "Person",
+                    "name": "REVIEW AUTHOR"
+                },
+                "name": "TOUR NAME",
+                "datePublished": "REVIEW DATE",
+                "reviewRating": {
+                    "@type": "Rating",
+                    "ratingValue": "REVIEW SCORE"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "AGENCY NAME"
                 }
-            @endif
-            @if ($ogImage)
-                ,
+            }
+        ]
+    }
+</script>
+
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Trip",
+        "name": "Amazing European Tour",
+        "description": "A 10-day guided tour through Europe's most iconic cities including Paris, Rome, and Barcelona.",
+        "itinerary": {
+            "@type": "ItemList",
+            "itemListElement": [
                 {
-                    "@type": "ImageObject",
-                    "url": "{{ secureURL($ogImage) }}",
-                            "width": "{{ $ogImageWidth }}",
-                            "height": "{{ $ogImageHeight }}",
-                            "contentUrl": "{{ secureURL($ogImage) }}",
-                            "description": "{{ $ogImageAlt }}"
-                        }
-            @endif
-            @if ($twitterImage)
-                ,
+                    "@type": "ListItem",
+                    "position": 1,
+                    "item": {
+                        "@type": "TouristAttraction",
+                        "name": "Eiffel Tower",
+                        "description": "add description here"
+                    }
+                },
                 {
-                    "@type": "ImageObject",
-                    "url": "{{ secureURL($twitterImage) }}",
-                            "width": "{{ $twitterImageWidth }}",
-                            "height": "{{ $twitterImageHeight }}",
-                            "contentUrl": "{{ secureURL($twitterImage) }}",
-                            "description": "{{ $twitterImageAlt }}"
-                        }
-            @endif
+                    "@type": "ListItem",
+                    "position": 2,
+                    "item": {
+                        "@type": "TouristAttraction",
+                        "name": "Colosseum",
+                        "description": "add description here"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "item": {
+                        "@type": "TouristAttraction",
+                        "name": "Sagrada Familia",
+                        "description": "add description here"
+                    }
+                }
             ]
+        },
+        "offers": {
+            "@type": "Offer",
+            "url": "https://example.com/amazing-european-tour",
+            "priceCurrency": "USD",
+            "price": "1299.00",
+            "priceValidUntil": "2030-12-31",
+            "availability": "https://schema.org/InStock"
+        },
+        "provider": {
+            "@type": "Organization",
+            "name": "AGENCY NAME",
+            "url": "WEBSITE URL"
         }
-        </script>
-    @endpush
-@endif
+    }
+</script>
+
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is your return policy?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Our return policy lasts 30 days from the date of purchase. If 30 days have gone by since your purchase, unfortunately, we can’t offer you a refund or exchange."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I track my order?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Once your order is shipped, you will receive an email with a tracking number and a link to track your package."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Do you offer international shipping?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, we offer international shipping to select countries. Shipping fees and delivery times vary depending on your location."
+                }
+            }
+        ]
+    }
+</script>
+
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Example Website Name",
+        "url": "https://example.com",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://example.com",
+            "name": "Example Website Name"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Example Organization",
+            "url": "https://example.com/about",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://example.com/organization-logo.png",
+                "width": "100",
+                "height": "100"
+            }
+        }
+    }
+</script>
+
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Everest Trips",
+        "url": "https://everesttrips.com",
+        "logo": "https://everesttrips.com/logo.png",
+        "email": "contact@example.com",
+        "telephone": "+47-99-999-9999",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Thamel, Kathmandu, Bagmati 44600",
+            "addressLocality": "Kathmandu",
+            "addressRegion": "Bagmati",
+            "postalCode": "44600",
+            "addressCountry": "NP"
+        }
+    }
+</script>
+
+<script type="application/ld+json">
+    {
+        "@context": "http://schema.org/",
+        "mainEntityOfPage": "ARTICLE URL",
+        "@type": "Article",
+        "headline": "ARTICLE TITLE",
+        "datePublished": "2025-01-26",
+        "dateModified": "2025-01-26",
+        "description": "EXCERPT",
+        "image": {
+            "@type": "ImageObject",
+            "height": "518",
+            "width": "1024",
+            "url": "FEATURED IMAGE URL"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "AUTHOR NAME",
+            "url": "AUTHOR ARCHIVE LINK"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "AGENCY NAME",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "SITE LOGO URL"
+            }
+        }
+    }
+</script>
+
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TravelAgency",
+        "name": "AGENCY NAME",
+        "url": "WEBSITE URL",
+        "logo": "LOGO URL",
+        "telephone": "PHONE NUMBER",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "123 Traveler Ave",
+            "addressLocality": "Adventure City",
+            "addressRegion": "CA",
+            "postalCode": "90210",
+            "addressCountry": "USA"
+        },
+        "priceRange": "$$$",
+        "currenciesAccepted": "USD",
+        "paymentAccepted": "Credit Card, Cash, Check"
+    }
+</script>
