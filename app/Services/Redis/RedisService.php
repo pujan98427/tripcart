@@ -138,6 +138,44 @@ class RedisService
     }
 
     /**
+     * Delete all keys matching "{prefix}*-{pattern}".
+     *
+     * @param string $pattern The pattern to match keys.
+     * @return int The number of keys deleted.
+     */
+    public function deleteMatching(string $pattern): int
+    {
+        if (env('CACHE_DRIVER') !== 'redis') {
+            Artisan::call('optimize:clear');
+            Artisan::call('cache:clear');
+            return true;
+        }
+
+        Redis::select(config('database.redis.cache.database', 1));
+        $cursor = 0;
+        $keys = [];
+
+        $fullPattern = "{$pattern}"; // Only match keys with dynamic prefix and ending in '-pattern'
+
+        do {
+            [$cursor, $foundKeys] = Redis::scan($cursor, ['match' => $fullPattern]);
+            if (!empty($foundKeys)) {
+                $keys = array_merge($keys, $foundKeys);
+            }
+        } while ($cursor != 0);
+
+        if (empty($keys)) {
+            return 0;
+        }
+
+        foreach ($keys as $key) {
+            Cache::forget($key);
+        }
+
+        return count($keys);
+    }
+
+    /**
      * Get the Time-to-Live (TTL) of a key in seconds.
      *
      * @param string $key The key to check the TTL for.

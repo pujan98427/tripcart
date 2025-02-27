@@ -106,7 +106,7 @@ class ReviewController extends Controller
         if ($validator->errors()->isNotEmpty()) {
             throw new ValidationException($validator);
         }
-        $this->redisService->flushAll();
+        $this->redisService->deleteMatching('review');
 
         $review = Review::updateOrCreate([
             'agency_id' => userAgency('id'),

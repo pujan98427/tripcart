@@ -78,6 +78,17 @@ class RedisService extends AgencyRedisService
         $key = $key?$this->serviceKey($key):authUserDomainKey().'*';
         return parent::flushAll($key);
     }
+     /**
+     * Delete all keys matching a specific pattern.
+     *
+     * @param string $pattern The pattern to match keys.
+     * @return int The number of keys deleted.
+     */
+    public function deleteMatching(string $pattern): int
+    {
+        $key= Str::snake(str_replace('-', '_', authUserDomainKey())).'*_'.$pattern;
+        return parent::deleteMatching($key);
+    }
     /**
      * Get the agency-specific domain key prefix.
      *
