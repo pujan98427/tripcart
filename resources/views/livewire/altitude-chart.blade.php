@@ -138,6 +138,20 @@
                                 }
                                 return getGradient(ctx, chartArea);
                             },
+                            parsing: {
+                                yAxisKey: 'y',
+                                xAxisKey: 'x',
+                            },
+                            borderWidth: 3,
+                            borderColor: `rgb(${data.bgColor})`,
+                            pointBackgroundColor: '#fff',
+                            pointBorderColor: `rgb(${data.bgColor})`,
+                            pointStyle: 'circle',
+                            pointRadius: 6,
+                            pointHoverRadius: 8,
+                            pointHoverBackgroundColor: '#fff',
+                            tension: 0.4,
+                            fill: true,
                         })),
                     },
                     plugins: [ChartDataLabels],
@@ -177,6 +191,7 @@
                                     autoSkip: false,
                                     maxRotation: 0,
                                     minRotation: 0,
+
                                 }
                             },
                             x: {
@@ -192,30 +207,19 @@
                                     font: {
                                         size: 14
                                     },
+                                    callback: function(val, index) {
+                                        const label = this.getLabelForValue(val);
+                                        const parts = label.split(' ');
+                                        if (parts.length <= 2) {
+                                            return label;
+                                        }
+                                        return [parts[0] + ' ' + parts[1], parts[2]];
+                                    },
                                     beginAtZero: true,
                                     padding: 20,
                                     autoSkip: false,
                                     maxRotation: 0,
-                                    minRotation: 0,
-                                    callback: function(value, index, ticks) {
-                                        const label = this.getLabelForValue(value);
-                                        if (Array.isArray(label)) {
-                                            const currentDay = label[0];
-                                            const place = label[1];
-
-                                            // Count how many times this day appears in labels
-                                            const dayCount = this.chart.data.labels.filter(l => l[0] === currentDay).length;
-
-                                            // If the day appears multiple times, include the place name
-                                            if (dayCount > 1) {
-                                                return [currentDay, place];
-                                            }
-
-                                            // If the day appears only once, return just the day
-                                            return currentDay;
-                                        }
-                                        return label;
-                                    }
+                                    minRotation: 0
                                 }
                             },
 
@@ -232,8 +236,8 @@
                                             lineHeight: 1.7
                                         },
                                         formatter: function(value, context) {
-                                            const label = context.chart.data.labels[context.dataIndex];
-                                            return `${label[1]}`;
+                                            const data = context.chart.data.datasets[context.datasetIndex].data[context.dataIndex];
+                                            return `${data.place}`;
                                         }
                                     },
                                     value: {
@@ -247,8 +251,8 @@
                                         },
                                         padding: 4,
                                         formatter: function(value, context) {
-                                            const label = context.chart.data.datasets[context.datasetIndex].data[context.dataIndex];
-                                            return `${label}m`;
+                                            const data = context.chart.data.datasets[context.datasetIndex].data[context.dataIndex];
+                                            return `${data.y}m `;
                                         }
                                     }
                                 }

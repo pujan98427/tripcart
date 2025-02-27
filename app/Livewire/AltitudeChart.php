@@ -11,32 +11,51 @@ class AltitudeChart extends Component
     public function mount()
     {
         $this->chartData = [
-            'labels' =>  [
-                ['Day 1', 'Kathmandu'],
-                ['Day 1', 'Pokhara'],
-                ['Day 2', 'Ulleri'],
-                ['Day 3', 'Ghorepani'],
-                ['Day 4', 'Tadapani'],
-                ['Day 5', 'Chomrong'],
-                ['Day 6', 'Doban'],
-                ['Day 7', 'Deurali'],
-                ['Day 7', 'Kathamdnu'],
-            ],
             'datasets' => [
                 [
                     'label' => 'Altitude',
                     'data' => [
-                        500, 150, 1230, 1945, 2500, 1455, 832, 264, 500,
+                        [
+                            'x' => 'Day 1 Kathmandu',
+                            'y' => 500,
+                            'place' => 'Kathmandu',
+                        ],
+                        [
+                            'x' => 'Day 1 Pokhara',
+                            'y' => 150,
+                            'place' => 'Pokhara',
+                        ],
+                        [
+                            'x' => 'Day 2',
+                            'y' => 1230,
+                            'place' => 'Ulleri',
+                        ],
+                        [
+                            'x' => 'Day 3',
+                            'y' => 1945,
+                            'place' => 'Ghorepani',
+                        ],
+                        [
+                            'x' => 'Day 4',
+                            'y' => 2500,
+                            'place' => 'Tadapani',
+                        ],
+                        [
+                            'x' => 'Day 5',
+                            'y' => 1455,
+                            'place' => 'Chomrong',
+                        ],
+                        [
+                            'x' => 'Day 6',
+                            'y' => 832,
+                            'place' => 'Doban',
+                        ],
+                        [
+                            'x' => 'Day 7',
+                            'y' => 264,
+                            'place' => 'Deurali',
+                        ],
                     ],
-                    'borderWidth' => 3,
-                    'borderColor' => '#1D4ED8',
-                    'pointBackgroundColor' => '#fff',
-                    'pointBorderColor' => '#1D4ED8',
-                    'pointStyle' => 'circle',
-                    'pointRadius' => 6,
-                    'pointHoverRadius' => 8,
-                    'tension' => 0.4,
-                    'fill' => true,
                 ],
             ],
             'unit' => 'meter',
