@@ -1,3 +1,10 @@
+<style>
+    .map-container {
+        iframe {
+            width: 100%;
+        }
+    }
+</style>
 <div class="trip-map overflow-hidden" x-data="{ 
     isVisible: false,
     imageHeight: 400,
@@ -22,7 +29,7 @@
     <div class="mt-8 trip--map__container content">
         
         @if ($map["map_type"] === "iframe")
-        <div class="" lazy>
+        <div class="map-container" lazy>
             {!! $map["iframe"] !!}
         </div>
             
