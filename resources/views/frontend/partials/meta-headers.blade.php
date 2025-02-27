@@ -127,9 +127,15 @@
             }
         }
     }
+    $contact_telephone = $contact_telephone ?? trim("$agency->phone_code $agency->phone_number") ;
     $icon = $icon ? $icon : asset("images/favicon.ico");
-    $logo = $logo ? $logo : asset("images/tripCartLogoMain.svg");
+    $logo = $logo ?: asset("images/tripCartLogoMain.svg");
+    $logoWidth = 100;
+    $logoHeight = 100;
 
+    if (file_exists(public_path($logo))) {
+        list($logoWidth, $logoHeight) = getimagesize($logo);
+    }
     $tripEndDate = null;
     if (isset($dates) && count($dates)) {
         $dateIndex = count($dates) - 1;
@@ -143,6 +149,10 @@
             }
         }
     }
+    $paymentGateways = acceptedPaymentGateways()??'';
+    $paymentGateways = $paymentGateways?$paymentGateways->map(fn($item) => $item->payment_label)->implode(', '):'';
+    $priceRange = agencyPriceRange();
+    
 @endphp
 
 <!-- Title and Description Meta Tags -->
@@ -463,22 +473,22 @@
     {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Example Website Name",
-        "url": "https://example.com",
+        "name": "{{$siteName}}",
+        "url": "{{ trailSlash(secureURL(hostOrigin())) }}",
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https://example.com",
-            "name": "Example Website Name"
+            "@id": "{{ secureURL(hostOrigin()) }}",
+            "name": "{{$siteName}}"
         },
         "publisher": {
             "@type": "Organization",
-            "name": "Example Organization",
-            "url": "https://example.com/about",
+            "name": "{{$siteName}}",
+            "url": "{{ trailSlash(secureURL(hostOrigin())) }}",
             "logo": {
                 "@type": "ImageObject",
-                "url": "https://example.com/organization-logo.png",
-                "width": "100",
-                "height": "100"
+                "url": "{{ secureURL($logo) }}",
+                "width": "{{ $logoWidth }}",
+                "height": "{{ $logoHeight }}"
             }
         }
     }
@@ -488,18 +498,18 @@
     {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": "Everest Trips",
-        "url": "https://everesttrips.com",
-        "logo": "https://everesttrips.com/logo.png",
-        "email": "contact@example.com",
-        "telephone": "+47-99-999-9999",
+        "name": "{{$siteName}}",
+        "url": "{{ trailSlash(secureURL(hostOrigin())) }}",
+        "logo": "{{ secureURL($logo) }}",
+        "email": "{{ $contact_email }}",
+        "telephone": "{{ $contact_telephone }}",
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Thamel, Kathmandu, Bagmati 44600",
-            "addressLocality": "Kathmandu",
-            "addressRegion": "Bagmati",
-            "postalCode": "44600",
-            "addressCountry": "NP"
+            "streetAddress": "{{ $agency->address1??$agency->address2 }}",
+            "addressLocality": "{{ $agency->city }}",
+            "addressRegion": "{{$agency->state}}",
+            "postalCode": "{{$agency->zipcode}}",
+            "addressCountry": "{{$agency->countryDetails->name??''}}"
         }
     }
 </script>
@@ -539,20 +549,20 @@
     {
         "@context": "https://schema.org",
         "@type": "TravelAgency",
-        "name": "AGENCY NAME",
-        "url": "WEBSITE URL",
-        "logo": "LOGO URL",
-        "telephone": "PHONE NUMBER",
+        "name": "{{ $siteName }}",
+        "url": "{{ trailSlash(secureURL(hostOrigin())) }}",
+        "logo": "{{ secureURL($logo) }}",
+        "telephone": "{{ $contact_telephone }}",
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "123 Traveler Ave",
-            "addressLocality": "Adventure City",
-            "addressRegion": "CA",
-            "postalCode": "90210",
-            "addressCountry": "USA"
+            "streetAddress": "{{ $agency->address1??$agency->address2 }}",
+            "addressLocality": "{{ $agency->city }}",
+            "addressRegion": "{{$agency->state}}",
+            "postalCode": "{{$agency->zipcode}}",
+            "addressCountry": "{{$agency->countryDetails->name??''}}"
         },
-        "priceRange": "$$$",
-        "currenciesAccepted": "USD",
-        "paymentAccepted": "Credit Card, Cash, Check"
+        "priceRange": "{{ $priceRange }}",
+        "currenciesAccepted": "{{ $agency->currency }}",
+        "paymentAccepted": "{{ $paymentGateways }}"
     }
 </script>

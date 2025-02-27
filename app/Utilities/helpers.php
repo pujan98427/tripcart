@@ -8,9 +8,11 @@ use App\Models\Agency;
 use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
 use App\Models\PaymentGateway;
+use App\Models\PaymentLabel;
 use App\Models\PaymentPlan;
 use App\Models\SequenceEntry;
 use App\Models\Translation;
+use App\Models\TripPrice;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -605,6 +607,33 @@ if (!function_exists('agency')) {
             }
             return $agency;
         }
+    }
+}
+
+if (!function_exists('acceptedPaymentGateways')) {
+    function acceptedPaymentGateways()
+    {
+        if (!app()->runningInConsole()) {
+            return PaymentLabel::where(['agency_id'=>agency('id'),'is_active'=>true])->select('payment_gateway_id', 'payment_label')->get();
+        }
+        return [];
+    }
+}
+
+if (!function_exists('agencyPriceRange')) {
+    function agencyPriceRange()
+    {
+        if (!app()->runningInConsole()) {
+            $agency = agency();
+            $minPrice = TripPrice::whereHas('Trip',function($query) use ($agency){
+                $query->where('agency_id', $agency->id);
+            })->min('selling_price');
+            $maxPrice = TripPrice::whereHas('Trip',function($query) use ($agency){
+                $query->where('agency_id', $agency->id);
+            })->max('selling_price');
+            return "$agency->currency$minPrice - $agency->currency$maxPrice";
+        }
+        return "";
     }
 }
 
