@@ -59,7 +59,7 @@ class AgencyController extends Controller
 
             $agency->title         = $request->name;
             $agency->domain        = $request->subdomain;
-            $agency->currency      = '$';
+            $agency->currency      = 'USD $';
             $agency->site_password = Str::random(6);
             $agency->save();
 
@@ -194,7 +194,7 @@ class AgencyController extends Controller
     public function saveCurrency(Request $request)
     {
         $validated = $request->validate([
-            'currency' => 'string|min:1|max:7|nullable',
+            'currency' => 'required|string|min:1|max:7',
         ]);
 
         $isSymbolFromTheCurrencyList = $this->getCurrenciesOrCheckSymbol('booleanValue', $request->symbol);

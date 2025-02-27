@@ -5,79 +5,53 @@ namespace App\Http\Controllers;
 use App\Models\BlogPage;
 use App\Models\CustomTripInfo;
 use App\Models\Faq;
-use App\Models\Gallery;
 use App\Models\Galleryable;
-use App\Models\Page;
 use App\Models\Post;
 use App\Models\PostCategory;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\TripIncludeExclude;
-use App\Models\TripInfo;
 use App\Models\TripItinerary;
 use App\Models\TripMap;
 use App\Models\TripMeal;
-use App\Models\UserTripInfo;
+use App\Models\TripPrice;
+use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use DOMDocument;
-use DOMElement;
+use Exception;
 use Illuminate\Support\Facades\Http;
+use GuzzleHttp\Client;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class ImportController extends Controller
 {
     const DEFAULT_IMAGE = '/images/imagePlaceholder.svg';
 
-    // public function fetchTourData(Request $request)
-    // {
-    //     try {
-    //         $url = $request->websiteUrl;
-    //         if (empty($url)) {
-    //             return ApiResponse::error([], 'URL is required.');
-    //         }
-
-    //         $allPosts = [];
-    //         $currentPage = 1;
-
-    //         // Fetch the first page to get total pages
-    //         $response = Http::get($url, [
-    //             'posts_per_page' => 2, // Maximum allowed per request
-    //             'page' => $currentPage
-    //         ]);
-
-    //         // dd($response->headers());
-    //         if ($response->failed()) {
-    //             return ApiResponse::error([], 'Failed to fetch posts.');
-    //         }
-
-    //         $totalPages = $response->header('X-Total-No-Pages', 1);
-    //         $allPosts = $response->json();
-    //         // dd($totalPages);
-    //         // Loop through remaining pages
-    //         for ($currentPage = 2; $currentPage <= $totalPages; $currentPage++) {
-    //             $response = Http::get("$url/wp-json/wp/v2/posts", [
-    //                 'posts_per_page' => 2,
-    //                 'page' => $currentPage
-    //             ]);
-
-    //             if ($response->failed()) {
-    //                 break; // Stop if request fails
-    //             }
-
-    //             $allPosts = array_merge($allPosts, $response->json());
-    //         }
-
-    //         return ApiResponse::success($allPosts);
-    //     } catch (\Exception $e) {
-    //         return ApiResponse::error([], $e->getMessage());
-    //     }
-    // }
-
-    public function fetchData(Request $request)
+    public function fetchTourData(Request $request)
     {
+        ini_set('max_execution_time', 300);
+        try {
+            $allPosts = [];
+            $url = $request->websiteUrl;
+            if (empty($url)) {
+                return ApiResponse::error([], 'URL is required.');
+            }
+            $response = Http::get($url);
+            $allPosts = $response->json();
+            return ApiResponse::success($allPosts);
+        } catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    public function fetchPostPageData(Request $request)
+    {
+        ini_set('max_execution_time', 300);
         try {
             $url = $request->websiteUrl;
             if (empty($url)) {
@@ -91,8 +65,11 @@ class ImportController extends Controller
             return ApiResponse::error([], $e->getMessage());
         }
     }
+
     public function importPosts(Request $request)
     {
+        ini_set('max_execution_time', 300);
+
         $request->validate([
             'posts' => 'required|array',
             'posts.*.title' => 'required|string',
@@ -100,83 +77,133 @@ class ImportController extends Controller
             'posts.*.title.required' => 'Format mismatch: title is required for each post.',
         ]);
 
+        DB::beginTransaction();
         try {
             $agencyId = userAgency('id');
             $authUserId = auth()->id();
-            $data = $request->posts;
+            $posts = $request->posts;
 
-            if ($data) {
-                foreach ($data as $post) {
-                    $title = $post['title'];
-                    $slug = $post['slug'] ?? Str::slug($title);
+            if (empty($posts)) {
+                return ApiResponse::error([], 'No posts to import.');
+            }
 
-                    if (Post::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
-                        continue;
+            // Fetch existing slugs in bulk to minimize queries
+            $existingSlugs = Post::where('agency_id', $agencyId)
+                ->whereIn('slug', array_map(fn($post) => $post['slug'] ?? Str::slug($post['title']), $posts))
+                ->pluck('slug')
+                ->toArray();
+
+            $postData = [];
+            $seoData = [];
+            $postCategories = [];
+            $coverImages = [];
+
+            foreach ($posts as $post) {
+                $title = $post['title'];
+                $slug = $post['slug'] ?? Str::slug($title);
+
+                if (in_array($slug, $existingSlugs)) {
+                    continue; // Skip if post already exists
+                }
+
+                $description = json_encode($this->parseEditorJSBlocks($post['content'], 'list'));
+                $excerpt = data_get($post, 'excerpt', '');
+                $seoTitle = data_get($post, 'meta_title', $title);
+                $seoDescription = data_get($post, 'meta_description', $excerpt);
+
+                // Prepare post data for batch insert
+                $postData[] = [
+                    'title' => $title,
+                    'slug' => $slug,
+                    'user_id' => $authUserId,
+                    'agency_id' => $agencyId,
+                    'author_id' => $authUserId,
+                    'description' => $description,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+
+                // Prepare SEO meta data
+                $seoData[$slug] = [
+                    'title' => $seoTitle,
+                    'description' => $seoDescription,
+                ];
+
+                // Process categories
+                $postCategories[$slug] = $this->processCategories(data_get($post, 'category_titles', []), $agencyId, $authUserId);
+
+                // Process cover image
+                if ($mediaUrl = data_get($post, 'featured_image_url')) {
+                    $coverImages[$slug] = $this->parseCoverImage($mediaUrl);
+                }
+            }
+
+            // Insert posts in bulk and retrieve inserted IDs
+            if (!empty($postData)) {
+                Post::insert($postData);
+                $insertedPosts = Post::where('agency_id', $agencyId)
+                    ->whereIn('slug', array_column($postData, 'slug'))
+                    ->get()
+                    ->keyBy('slug');
+
+                // Attach SEO meta & categories
+                foreach ($insertedPosts as $slug => $post) {
+                    $post->seoSetting()->create($seoData[$slug]);
+
+                    if (!empty($postCategories[$slug])) {
+                        $post->postCategories()->sync($postCategories[$slug]);
                     }
-                    /**
-                     * Parse cover image from post and store it in gallery
-                     * Attach the image to the post
-                     */
-                    $mediaUrl = data_get($post, 'featured_image_url');
-                    $featureMedia = $this->parseCoverImage($mediaUrl);
-                    $description = $this->parseEditorJSBlocks($post['content']);
-                    // dd($description);
-                    $excerpt = data_get($post, 'excerpt', '');
-                    $seoTitle = data_get($post, 'meta_title', $title);
-                    $seoDescription = data_get($post, 'meta_description', $excerpt);
 
-                    $postData = new Post();
-                    $postData->title = $title;
-                    $postData->slug = $slug;
-                    $postData->user_id = $authUserId;
-                    $postData->agency_id = $agencyId;
-                    $postData->author_id = $authUserId;
-                    $postData->description = json_encode($description);
-                    $postData->save();
-
-                    /**
-                     * SEO Meta
-                     */
-                    $postData->seoSetting()->create([
-                        'title' => $seoTitle,
-                        'description' => $seoDescription,
-                    ]);
-
-                    /**
-                     * Attach category
-                     */
-                    $categories = [];
-                    $categoryTitles = data_get($post, 'category_titles', []);
-                    if (!blank($categoryTitles)) {
-                        foreach ($categoryTitles as $title) {
-                            $slug = Str::slug($title);
-                            $category = PostCategory::firstOrCreate(
-                                ['slug' => $slug, 'agency_id' => userAgency('id')],
-                                ['title' => $title, 'user_id' => $authUserId]
-                            );
-                            $categories[] = $category->id;
-                        }
-                        if ($categories) {
-                            $postData->postCategories()->sync($categories);
-                        }
-                    }
-
-                    /**
-                     * Attach cover image to the post
-                     */
-                    if ($featureMedia) {
-                        $this->attachGalleryImage($postData, $featureMedia, Post::class);
+                    if (isset($coverImages[$slug])) {
+                        $this->attachGalleryImage($post, $coverImages[$slug], Post::class);
                     }
                 }
             }
-            return ApiResponse::success([], 'Success');
+            DB::commit();
+            return ApiResponse::success([], 'Posts imported successfully.');
         } catch (\Exception $e) {
-            return ApiResponse::error([], $e->getMessage());
+            DB::rollBack();
+            return ApiResponse::error([], 'Import failed' . 'On Line: ' . $e->getLine() . ' ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Process categories and return their IDs.
+     */
+    private function processCategories(array $categoryTitles, $agencyId, $authUserId)
+    {
+        if (empty($categoryTitles)) {
+            return [];
+        }
+
+        $slugs = array_map(fn($title) => Str::slug($title), $categoryTitles);
+        $existingCategories = PostCategory::where('agency_id', $agencyId)
+            ->whereIn('slug', $slugs)
+            ->pluck('id', 'slug')
+            ->toArray();
+
+        $categories = [];
+        foreach ($categoryTitles as $title) {
+            $slug = Str::slug($title);
+            if (isset($existingCategories[$slug])) {
+                $categories[] = $existingCategories[$slug];
+            } else {
+                $category = PostCategory::create([
+                    'slug' => $slug,
+                    'title' => $title,
+                    'agency_id' => $agencyId,
+                    'user_id' => $authUserId,
+                ]);
+                $categories[] = $category->id;
+            }
+        }
+
+        return $categories;
     }
 
     public function importPages(Request $request)
     {
+        ini_set('max_execution_time', 300);
         $request->validate([
             'pages' => 'required|array',
             'pages.*.title' => 'required|string',
@@ -184,13 +211,13 @@ class ImportController extends Controller
             'pages.*.title.required' => 'Format mismatch: title is required for each post.',
         ]);
 
+        DB::beginTransaction();
         try {
             $agencyId = userAgency('id');
             $data = $request->pages;
 
             if ($data) {
-                foreach ($data as $page) {
-
+                foreach ($data as $key => $page) {
                     $title = $page['title'];
                     $slug = $page['slug'] ?? Str::slug($title);
                     if (BlogPage::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
@@ -202,7 +229,7 @@ class ImportController extends Controller
                      */
                     $mediaUrl = data_get($page, 'featured_image_url');
                     $featureMedia = $this->parseCoverImage($mediaUrl);
-                    $description = $this->parseEditorJSBlocks(data_get($page, 'content'));
+                    $description = $this->parseEditorJSBlocks(data_get($page, 'content'), 'list');
 
                     $pageData = new BlogPage();
                     $pageData->title = $title;
@@ -229,14 +256,17 @@ class ImportController extends Controller
                     }
                 }
             }
+            DB::commit();
             return ApiResponse::success([], 'Success');
         } catch (\Exception $e) {
+            DB::rollBack();
             return ApiResponse::error([], $e->getMessage());
         }
     }
 
     public function importTrips(Request $request)
     {
+        ini_set('max_execution_time', 300);
         $request->validate([
             'trips' => 'required|array',
             'trips.*.title' => 'required|string',
@@ -244,6 +274,7 @@ class ImportController extends Controller
             'trips.*.title.required' => 'Format mismatch: title is required for each post.',
         ]);
 
+        DB::beginTransaction();
         try {
             $agencyId = userAgency('id');
             $authUserId = auth()->id();
@@ -252,16 +283,46 @@ class ImportController extends Controller
             if ($data) {
                 foreach ($data as $key => $trip) {
                     $title = $trip['title'];
-                    $trip_slug = $slug = $trip['slug'] ?? Str::slug($title);
-
+                    $slug = $trip['slug'] ?? Str::slug($title);
 
                     if (Trip::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
                         continue;
                     }
 
                     $meta = data_get($trip, 'meta', []);
-                    $descriptionData = data_get($meta, 'overview.overview_content');
+                    $descriptionData = data_get($meta, 'overview.overview_content', null);
+                    $tripHighlightTitle = data_get($meta, 'highlights.highlights_title', null);
+
+                    /**
+                     * Adding trip highlights to the description
+                     */
+                    !blank($tripHighlightTitle) ? $descriptionData .= '<h2>' . $tripHighlightTitle . '</h2>' : "";
+                    $tripHighlight = data_get($meta, 'highlights.highlights_content', null);
+                    $highlights = [];
+                    if (!blank($tripHighlight)) {
+                        foreach ($tripHighlight as $highlight) {
+                            $highlights[] = [
+                                "content" => $highlight,
+                                "items" => []
+                            ];
+                        }
+                        $highlightData = [
+                            "id" => Str::uuid()->toString(),
+                            "type" => "nestedList",
+                            "data" => [
+                                "style" => "unordered",
+                                "items" => $highlights
+                            ]
+                        ];
+                    }
                     $description = $this->parseEditorJSBlocks($descriptionData);
+                    if (!blank($highlights)) {
+                        $description['blocks'] = array_merge(
+                            $description['blocks'],
+                            [$highlightData]
+                        );
+                    }
+
                     $ageRange = data_get($meta, 'age_range', [10, 70]);
                     $excerpt = data_get($trip, 'excerpt', '');
 
@@ -272,7 +333,7 @@ class ImportController extends Controller
                     $tripData->name = $title;
                     $tripData->slug = $slug;
                     $tripData->age_range = $ageRange;
-                    $tripData->duration_value_day = data_get($meta, 'tour_duration.duration_value_day', 0);
+                    $tripData->duration_value_day = data_get($meta, 'tour_duration.duration_value', 0);
                     $tripData->user_id = $authUserId;
                     $tripData->agency_id = $agencyId;
                     $tripData->is_published = 0;
@@ -293,6 +354,44 @@ class ImportController extends Controller
                             }
                         }
                     }
+
+                    /**
+                     * Importing Pricing
+                     */
+                    $pricing = data_get($meta, 'prices', []);
+                    if (!blank($pricing)) {
+                        foreach ($pricing as $priceData) {
+                            if (empty($priceData['label'] || $priceData['price'] == 0)) {
+                                continue;
+                            }
+                            $price = null;
+                            $crossedPrice = null;
+                            $label = data_get($priceData, 'label', '');
+                            $minPax = data_get($priceData, 'min_pax', 1);
+                            $maxPax = data_get($priceData, 'max_pax', null);
+                            if ($priceData['enable_sale_price']) {
+                                $price = $priceData['sale_price'] ? $priceData['sale_price'] : null;
+                                $crossedPrice = $priceData['price'] ? $priceData['price'] : null;
+                            } else {
+                                $price = $priceData['price'] ?? null;
+                                $crossedPrice = null;
+                            }
+                            $priceCategory = TripPriceCategory::firstOrCreate(
+                                ['label' => $label, 'agency_id' => $agencyId],
+                                ['user_id' => $authUserId, 'slug' => Str::slug($label)]
+                            );
+                            $tripData->prices()->create([
+                                'trip_id' => $tripData->id,
+                                'selling_type' => 'per_person',
+                                'selling_price' => $price,
+                                'crossed_price' => $crossedPrice,
+                                'trip_price_category_id' => $priceCategory->id,
+                                'min_pax' => $minPax,
+                                'max_pax' => $maxPax,
+                            ]);
+                        }
+                    }
+
                     /**
                      * Import SEO Meta
                      */
@@ -346,16 +445,15 @@ class ImportController extends Controller
                      */
                     $tripInfosData = data_get($meta, 'infos.infos', []);
                     if (!blank($tripInfosData)) {
-                        foreach ($tripInfosData as $infoKey => $info) {
-                            $name = data_get($info, 'title');
+                        foreach ($tripInfosData as $infoKey => $infoVal) {
+                            $name = data_get($infoVal, 'title');
                             $slug = Str::slug($name);
-                            $infoValue = data_get($info, 'content');
-
+                            $infoValue = data_get($infoVal, 'content');
                             $infoData = CustomTripInfo::firstOrCreate(
                                 ['slug' => $slug, 'agency_id' => $agencyId],
-                                ['name' => $name, 'user_id' => $authUserId],
+                                ['name' => $name, 'user_id' => $authUserId]
                             );
-                            $infoData->tripinfo()->updateOrCreate([
+                            $result = $infoData->tripinfo()->updateOrCreate([
                                 'infoable_id' => $infoData->id,
                                 'infoable_type' => CustomTripInfo::class,
                                 'trip_id' => $tripData->id
@@ -376,10 +474,13 @@ class ImportController extends Controller
                     $tripData->save();
                     if (!blank($faqs)) {
                         foreach ($faqs as $faq) {
+                            if (empty($faq['question']) || empty($faq['answer'])) {
+                                continue;
+                            }
                             $faqData = new Faq();
                             $faqData->title = $faq['question'];
                             $faqData->description = json_encode(
-                                $this->parseEditorJSBlocks($faq['answer'])
+                                $this->parseEditorJSBlocks($faq['answer'], 'nestedList')
                             );
                             $faqData->type = 'faq';
                             $faqData->agency_id = $agencyId;
@@ -423,7 +524,7 @@ class ImportController extends Controller
                             $itineraryData->title = $title;
                             $itineraryData->slug = $slug;
                             $itineraryData->description = json_encode(
-                                $this->parseEditorJSBlocks($description)
+                                $this->parseEditorJSBlocks($description, 'list')
                             );
                             $itineraryData->trip_id = $tripData->id;
                             $itineraryData->accommodation = $accommodation;
@@ -438,10 +539,12 @@ class ImportController extends Controller
                             if (!blank($itineraryImages)) {
                                 foreach ($itineraryImages as $image) {
                                     $galleryImage = $this->parseCoverImage($image);
-                                    $selectedImageIds[] = $galleryImage->id;
+                                    if ($galleryImage) {
+                                        $selectedImageIds[] = $galleryImage->id;
+                                    }
                                 }
                             }
-                            if (!empty($selectedImageIds)) {
+                            if (!empty($selectedImageIds && $itineraryData->id)) {
                                 foreach ($selectedImageIds as $imageId) {
                                     GalleryService::updateOrCreateGalleryAssociations([
                                         'gallery_id' => $imageId,
@@ -456,14 +559,16 @@ class ImportController extends Controller
                              * Importing trip itinerary meals
                              */
                             $tripMeals = [];
-                            foreach ($meals as $mealTitle) {
-                                $meal = TripMeal::where('name', ucfirst($mealTitle))->first();
-                                if ($meal) {
-                                    $tripMeals[] = $meal->id;
+                            if (!blank($meals)) {
+                                foreach ($meals as $mealTitle) {
+                                    $meal = TripMeal::where('name', ucfirst($mealTitle))->first();
+                                    if ($meal) {
+                                        $tripMeals[] = $meal->id;
+                                    }
                                 }
-                            }
-                            if ($tripMeals) {
-                                $itineraryData->meals()->attach($tripMeals);
+                                if ($tripMeals) {
+                                    $itineraryData->meals()->attach($tripMeals);
+                                }
                             }
                         }
                     }
@@ -481,7 +586,6 @@ class ImportController extends Controller
                     $excludes = data_get($includeExclude, 'excludes', []);
 
                     if (!blank($includes)) {
-                        // $includesArray = array_filter(array_map('trim', explode('.', $includes)));
                         $includeExcludeData->includes_list = json_encode(
                             [
                                 "time" => time() + rand(1, 1000),
@@ -499,9 +603,7 @@ class ImportController extends Controller
                             ]
                         );
                     }
-                    // dd($trip);
                     if (!blank($excludes)) {
-                        // $excludesArray = array_filter(array_map('trim', explode('.', $excludes)));
                         $includeExcludeData->excludes_list = json_encode(
                             [
                                 "time" => time() + rand(1, 1000),
@@ -543,13 +645,15 @@ class ImportController extends Controller
                     $mapData->save();
                 }
             }
+            DB::commit();
             return ApiResponse::success([], 'Success');
         } catch (\Exception $e) {
-            return ApiResponse::error([], $e->getMessage());
+            DB::rollBack();
+            return ApiResponse::error([], $e->getMessage() . ' ' . $e->getLine() . ' ' . $e->getFile());
         }
     }
 
-    private function parseEditorJSBlocks($htmlContent)
+    private function parseEditorJSBlocksOld($htmlContent)
     {
         $document = new DOMDocument();
         libxml_use_internal_errors(true);
@@ -566,156 +670,246 @@ class ImportController extends Controller
 
         return ['time' => time(), 'blocks' => $blocks, 'version' => '2.27.0'];
     }
+    private function parseEditorJSBlocks($htmlContent, $listType = 'nestedList')
+    {
+        if (empty($htmlContent)) {
+            return ['time' => time(), 'blocks' => [], 'version' => '2.27.0'];
+        }
+
+        $document = new DOMDocument();
+        libxml_use_internal_errors(true);
+        $document->loadHTML('<?xml encoding="utf-8" ?>' . $htmlContent);
+        libxml_clear_errors();
+
+        // Extract body content
+        $body = $document->getElementsByTagName('body')->item(0);
+        if (!$body || !$body->hasChildNodes()) {
+            return ['time' => time(), 'blocks' => [], "version" => "2.31.0-rc.7"];
+        }
+
+        return [
+            "time" => time() + rand(1, 1000),
+            'blocks' => $this->parseNodes($body->childNodes, $listType),
+            "version" => "2.31.0-rc.7"
+        ];
+    }
+
 
     private function parseContentWithLinks($node)
     {
+        // Log::alert('Node Name: ' . $node->nodeName);
+        // Log::alert('Node COntent: ' . $node->textContent);
         $content = '';
 
         foreach ($node->childNodes as $child) {
-            if ($child->nodeName === 'a') {
-                $content .= ' <a href="' . $child->getAttribute('href') . '">' . trim($child->textContent) . '</a>';
-            } else if ($child->nodeName === '#text') {
-                $content .= trim($child->textContent);
-            } else if ($child->hasChildNodes()) {
-                // Recursively parse nested content
-                $innerContent = $this->parseContentWithLinks($child);
-                if ($child->nodeName === 'p') {
-                    $content .= '<p>' . $innerContent . '</p>';
-                } else if ($child->nodeName === 'div') {
-                    $content .= '<div>' . $innerContent . '</div>';
-                } else {
-                    $content .= $innerContent;
-                }
-            } else {
-                $content .= trim($child->textContent);
+            switch ($child->nodeName) {
+                case 'a':
+                    $nextSibling = $child->nextSibling;
+                    $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
+                    $content .= ' <a href="' . $child->getAttribute('href') . '">' . trim($child->textContent) . '</a>' . $trailingSpace;
+                    break;
+                case 'b':
+                case 'strong':
+                    $nextSibling = $child->nextSibling;
+                    $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
+                    $content .= ' <strong>' . $this->parseContentWithLinks($child) . '</strong>' . $trailingSpace;
+                    break;
+                case 'i':
+                case 'em':
+                    $nextSibling = $child->nextSibling;
+                    $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
+                    $content .= ' <em>' . $this->parseContentWithLinks($child) . '</em>' . $trailingSpace;
+                    break;
+                case 'u':
+                    $nextSibling = $child->nextSibling;
+                    $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
+                    $content .= ' <u>' . $this->parseContentWithLinks($child) . '</u>' . $trailingSpace;
+                    break;
+                case '#text':
+                    // $content .= $this->parseContentWithLinks($child);
+                    $content .= trim($child->textContent);
+                    break;
+                default:
+                    if ($child->hasChildNodes()) {
+                        $content .= $this->parseContentWithLinks($child);
+                    } else {
+                        $content .= trim($child->textContent);
+                    }
+                    break;
             }
         }
 
         return $content;
     }
 
-    private function parseNodes($nodes)
+    private function parseNodes($nodes, $listType = 'nestedList')
     {
-        $blocks = [];
-
-        foreach ($nodes as $node) {
-            if ($node->nodeType === XML_ELEMENT_NODE) {
-                switch ($node->nodeName) {
-                    case 'h1':
-                    case 'h2':
-                    case 'h3':
-                    case 'h4':
-                    case 'h5':
-                    case 'h6':
-                        $blocks[] = [
-                            'type' => 'header',
-                            'data' => [
-                                'text' => trim($this->parseContentWithLinks($node)),
-                                'level' => (int) substr($node->nodeName, 1),
-                            ],
-                        ];
-                        break;
-                    case 'p':
-                        $paragraphContent = '';
-                        $paragraphContent = $this->parseContentWithLinks($node);
-                        $lines = explode("\n", $paragraphContent);
-                        $lines = array_filter($lines, function ($text) {
-                            return trim($text) !== "";
-                        });
-
-                        // Re-index array to maintain numeric order
-                        $lines = array_values($lines);
-
-                        foreach ($lines as $line) {
+        try {
+            $blocks = [];
+            foreach ($nodes as $node) {
+                if ($node->nodeType === XML_ELEMENT_NODE) {
+                    switch ($node->nodeName) {
+                        case 'h1':
+                        case 'h2':
+                        case 'h3':
+                        case 'h4':
+                        case 'h5':
+                        case 'h6':
                             $blocks[] = [
-                                'type' => 'paragraph',
-                                'data' => ['text' => trim($line)],
+                                'id' => Str::random(10),
+                                'type' => 'header',
+                                'data' => [
+                                    'text' => trim($this->parseContentWithLinks($node)),
+                                    'level' => (int) substr($node->nodeName, 1),
+                                ],
                             ];
-                        }
-                        break;
-                    case 'blockquote':
-                        $blocks[] = [
-                            'type' => 'quote',
-                            'data' => [
-                                'text' => trim($this->parseContentWithLinks($node)),
-                                'caption' => '',
-                                'alignment' => 'left'
-                            ],
-                        ];
-                        break;
-                    case 'ul':
-                    case 'ol':
-                        $parsedList = $this->parseList($node);
-                        $blocks[] = [
-                            'type' => 'list',
-                            'data' => [
-                                'style' => $node->nodeName === 'ul' ? 'unordered' : 'ordered',
-                                'items' => $parsedList,
-                            ],
-                        ];
-                        break;
-                    case 'pre':
-                        $blocks[] = [
-                            'type' => 'RawTool',
-                            'data' => ['html' => trim($node->textContent)],
-                        ];
-                        break;
-                    case 'table':
-                        $rows = [];
-                        foreach ($node->getElementsByTagName('tr') as $tr) {
-                            $row = [];
-                            foreach ($tr->childNodes as $cell) {
-                                if ($cell->nodeName === 'th' || $cell->nodeName === 'td') {
-                                    $row[] = trim($cell->textContent);
+                            break;
+                        case 'p':
+                            $paragraphContent = '';
+                            $paragraphContent = $this->parseContentWithLinks($node);
+                            $paragraphContent = str_replace(["\r", '"'], '', $paragraphContent);
+
+                            $lines = explode("\n", $paragraphContent);
+                            $lines = array_filter($lines, function ($text) {
+                                $text = str_replace(["\r", '"'], '', $text);
+                                return trim($text) !== "";
+                            });
+
+                            // Re-index array to maintain numeric order
+                            $lines = array_values($lines);
+                            foreach ($lines as $line) {
+                                $blocks[] = [
+                                    'id' => Str::random(10),
+                                    'type' => 'paragraph',
+                                    'data' => ['text' => trim($line)],
+                                ];
+                            }
+                            break;
+                        case 'blockquote':
+                            $blocks[] = [
+                                'id' => Str::random(10),
+                                'type' => 'quote',
+                                'data' => [
+                                    'text' => trim($this->parseContentWithLinks($node)),
+                                    'caption' => '',
+                                    'alignment' => 'left'
+                                ],
+                            ];
+                            break;
+                        case 'ul':
+                        case 'ol':
+                            if ($listType == 'nestedList') {
+                                $parsedList = $this->parseList($node);
+                                $blocks[] = [
+                                    'id' => Str::random(10),
+                                    'type' => $listType,
+                                    'data' => [
+                                        'style' => $node->nodeName === 'ul' ? 'unordered' : 'ordered',
+                                        'items' => $parsedList,
+                                    ],
+                                ];
+                            } else {
+                                $listItems = [];
+                                foreach ($node->childNodes as $li) {
+                                    if ($li->nodeName === 'li') {
+                                        $listItems[] = trim($this->parseContentWithLinks($li));
+                                    }
+                                }
+                                $blocks[] = [
+                                    'id' => Str::random(10),
+                                    'type' => $listType,
+                                    'data' => [
+                                        'style' => $node->nodeName === 'ul' ? 'unordered' : 'ordered',
+                                        'items' => $listItems,
+                                    ],
+                                ];
+                            }
+                            break;
+                        case 'pre':
+                            $blocks[] = [
+                                'id' => Str::random(10),
+                                'type' => 'RawTool',
+                                'data' => ['html' => $node->textContent],
+                            ];
+                            break;
+                        case 'table':
+                            $rows = [];
+                            foreach ($node->getElementsByTagName('tr') as $tr) {
+                                $row = [];
+                                foreach ($tr->childNodes as $cell) {
+                                    if ($cell->nodeName === 'th' || $cell->nodeName === 'td') {
+                                        $row[] = trim($cell->textContent);
+                                    }
+                                }
+                                if (!empty($row)) {
+                                    $rows[] = $row;
                                 }
                             }
-                            if (!empty($row)) {
-                                $rows[] = $row;
+                            if (!empty($rows)) {
+                                $blocks[] = [
+                                    'id' => Str::random(10),
+                                    'type' => 'table',
+                                    'data' => ['content' => $rows],
+                                ];
                             }
-                        }
-                        if (!empty($rows)) {
+                            break;
+                        case 'img':
                             $blocks[] = [
-                                'type' => 'table',
-                                'data' => ['content' => $rows],
+                                'id' => Str::random(10),
+                                'type' => 'image',
+                                'data' => [
+                                    'url' => $this->get_image_url($node->getAttribute('src')),
+                                    'caption' => $node->getAttribute('alt'),
+                                    'withBorder' => false,
+                                    'withBackground' => false,
+                                    'stretched' => false,
+                                ],
+                            ];
+                            break;
+                        default:
+                            // Recursively process child nodes
+                            $blocks = array_merge($blocks, $this->parseNodes($node->childNodes));
+                            break;
+                    }
+                } elseif ($node->nodeType === XML_TEXT_NODE) {
+                    $text = trim($node->textContent);
+                    if (!empty($text) && !preg_match('/\[.*?\]/', $text)) {
+                        try {
+                            $document = new DOMDocument();
+                            $p = $document->createElement('p');
+                            $fragment = $document->createDocumentFragment();
+
+                            // Clean and validate the text
+                            $text = str_replace(["\r", '"'], '', $text);
+
+                            // Check if text contains HTML
+                            if (strip_tags($text) !== $text) {
+                                // If it contains HTML, use appendXML
+                                if (@$fragment->appendXML($text)) {
+                                    $p->appendChild($fragment);
+                                    $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                                }
+                            } else {
+                                // If it's plain text, create a text node
+                                $textNode = $document->createTextNode($text);
+                                $p->appendChild($textNode);
+                                $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                            }
+                        } catch (\Exception $e) {
+                            // Fallback: create a simple paragraph block with plain text
+                            $blocks[] = [
+                                'id' => Str::random(10),
+                                'type' => 'paragraph',
+                                'data' => ['text' => $text]
                             ];
                         }
-                        break;
-                    case 'img':
-                        $blocks[] = [
-                            'type' => 'image',
-                            'data' => [
-                                'url' => $this->get_image_url($node->getAttribute('src')),
-                                'caption' => $node->getAttribute('alt'),
-                                'withBorder' => false,
-                                'withBackground' => false,
-                                'stretched' => false,
-                            ],
-                        ];
-                        break;
-                    default:
-                        // Recursively process child nodes
-                        $blocks = array_merge($blocks, $this->parseNodes($node->childNodes));
-                        break;
-                }
-            } elseif ($node->nodeType === XML_TEXT_NODE) {
-                // $text = trim($node->textContent);
-                // if (!empty($text)) {
-                //     $p = new DOMElement('p', $text);
-                //     $blocks = array_merge($blocks, $this->parseNodes([$p]));
-                // }
-
-                $text = trim($node->textContent);
-                if (!empty($text) && !preg_match('/\[.*?\]/', $text)) {
-                    $document = new DOMDocument();
-                    $p = $document->createElement('p');
-                    $fragment = $document->createDocumentFragment();
-                    $fragment->appendXML($text);
-                    $p->appendChild($fragment);
-                    $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                    }
                 }
             }
+            return $blocks;
+        } catch (\Exception $e) {
+            Log::alert('Error Message Apple: ' . $e->getMessage());
         }
-        return $blocks;
     }
 
     private function parseList($ulElement)

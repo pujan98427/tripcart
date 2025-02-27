@@ -27,6 +27,7 @@ import DragSvg from "@/svgs/DragSvg.vue";
 import List from "@editorjs/list";
 import {getSelectedTools} from "@/editorjs/editorTools.ts";
 import DeleteModal from "@/components/DeleteModal.vue";
+import ValidationError from "@/components/ValidationError.vue";
 
 // Add interfaces for type safety
 interface PackageGeneral {
@@ -64,6 +65,16 @@ interface TourPackage {
     priceCategories: Array<PriceCategory>;
     details: PackageDetails;
 }
+
+interface Props {
+  priceError?: {
+    [key: string]: string[];
+  };
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  priceError: () => ({})
+});
 
 const toast = createToaster();
 const selectedEditorTools = getSelectedTools(["header", "nestedList", "Marker", "table", "quote"]);
@@ -419,6 +430,9 @@ defineExpose({
                                             placeholder="Budget Explorer"
                                             class="w-full"
                                         />
+                                        <ValidationError 
+                                            :errors="props.priceError[`packages.${packageIndex}.general.name`]"
+                                        />
                                     </div>
                                 </div>
                                 <div
@@ -541,6 +555,9 @@ defineExpose({
                                                     placeholder="250"
                                                 />
                                             </div>
+                                            <ValidationError 
+                                                :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.selling_price`]"
+                                            />
                                         </div>
                                     </div>
                                     <div
@@ -581,6 +598,9 @@ defineExpose({
                                                     placeholder="320"
                                                 />
                                             </div>
+                                            <ValidationError 
+                                                :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.crossed_price`]"
+                                            />
                                         </div>
                                     </div>
                                     <div
@@ -619,6 +639,9 @@ defineExpose({
                                                     placeholder="2"
                                                     class="max-w-[152px] mt-1.5"
                                                 />
+                                                <ValidationError 
+                                                    :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.min_pax`]"
+                                                />
                                             </div>
                                             <div class="">
                                                 <label
@@ -631,6 +654,9 @@ defineExpose({
                                                     type="number"
                                                     placeholder="Unlimited"
                                                     class="max-w-[152px] mt-1.5"
+                                                />
+                                                <ValidationError 
+                                                    :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.max_pax`]"
                                                 />
                                             </div>
                                         </div>
@@ -766,7 +792,9 @@ defineExpose({
                                                         >
                                                             <DeleteSvg />
                                                         </button>
-
+                                                        <ValidationError 
+                                                            :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.group_discounts.${discountIndex}.price`]"
+                                                        />
                                                     </div>
                                                 </div>
                                             </div>

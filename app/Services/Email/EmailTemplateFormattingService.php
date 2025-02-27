@@ -229,6 +229,7 @@ class EmailTemplateFormattingService
                 'user_name' => 'Tripcart',
                 'to_email' => $user?->email,
                 'from_email' => 'notifications@ontripcart.com',
+                'reply_to' => 'support@tripcart.com',
                 'sender_address'=> 'notifications@ontripcart.com',
             ];
             $headerImage = 'https://app.tripcart.com/images/tripCartLogoPng.png';
@@ -237,7 +238,8 @@ class EmailTemplateFormattingService
             $sender_information = [
                 'user_name' => $user_name,
                 'to_email' => $client?->email,
-                'from_email' => $user?->email,
+                'from_email' => 'notifications@ontripcart.com',
+                'reply_to' => $user?->email,
             ];
             $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
             $agency = Agency::where('id', $user->agency_id)->first();

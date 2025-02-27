@@ -111,7 +111,7 @@ class PriceController extends Controller
 
             // Bulk delete existing prices and group discounts
             $this->packageService->bulkDeleteExistingData($trip);
-
+            
             //also delete package data
             $trip->packages()->delete();
 
@@ -119,6 +119,7 @@ class PriceController extends Controller
             $tripDatePrices = [];
             $groupDiscounts = [];
 
+            // Process prices in chunks
             foreach ($request->pricing as $key => $price) {
                 // Validate category and pricing
                 if (!array_key_exists($price['for'], $categoryArray)) {
@@ -129,70 +130,69 @@ class PriceController extends Controller
                     return response()->json(['errors' => ["pricing.{$key}.sellingPrice" => ["Crossed price cannot be less than or equal to selling price for {$price['for']}"]]], 422);
                 }
 
-                // Prepare trip price data
-                $tripPrice = [
-                    'trip_id'                => $trip->id,
+                // Create trip price individually to trigger cache events
+                $tripPrice = TripPrice::create([
+                    'trip_id' => $trip->id,
                     'trip_price_category_id' => $categoryArray[$price['for']],
-                    'is_default'             => $defaultCategory->slug === $price['for'],
-                    'selling_price'          => $price['sellingPrice'],
-                    'selling_type'           => $price['sellingType'],
-                    'crossed_price'          => $price['crossedPrice'],
-                    'min_pax'                => $price['minPax'],
-                    'max_pax'                => $price['maxPax'],
-                    'has_group_discount'     => $price['groupDiscountEnabled'],
-                    'group_discount_type'    => $price['groupDiscountType']
-                ];
-                $tripPrices[] = $tripPrice;
+                    'is_default' => $defaultCategory->slug === $price['for'],
+                    'selling_price' => $price['sellingPrice'],
+                    'selling_type' => $price['sellingType'], 
+                    'crossed_price' => $price['crossedPrice'],
+                    'min_pax' => $price['minPax'],
+                    'max_pax' => $price['maxPax'],
+                    'has_group_discount' => $price['groupDiscountEnabled'],
+                    'group_discount_type' => $price['groupDiscountType']
+                ]);
 
                 // Ensure trip has at least one date
                 $this->ensureTripHasDate($trip);
 
-                // Prepare trip date prices
-                $this->prepareTripDatePrices(
-                    $trip,
-                    $categoryArray,
-                    $price,
-                    $tripDatePrices
-                );
+                // Create trip date prices
+                $tripDates = TripDate::where('trip_id', $trip->id)->get();
+                foreach ($tripDates as $tripDate) {
+                    $existingPrice = TripDatePrice::where('trip_date_id', $tripDate->id)
+                        ->where('trip_price_category_id', $categoryArray[$price['for']])
+                        ->first();
 
-                // Prepare group discounts
-                $this->prepareGroupDiscounts(
-                    $categoryArray,
-                    $price,
-                    $groupDiscounts
-                );
-            }
-
-            // Bulk insert trip prices
-            if (!empty($tripPrices)) {
-                TripPrice::insert($tripPrices);
-                $insertedPriceIds = TripPrice::where('trip_id', $trip->id)
-                    ->select('id', 'trip_price_category_id')
-                    ->whereIn('trip_price_category_id', array_values($categoryArray))
-                    ->get();
-
-                // Bulk insert trip date prices
-                if (!empty($tripDatePrices)) {
-                    TripDatePrice::insert($tripDatePrices);
+                    if (!$existingPrice) {
+                        TripDatePrice::create([
+                            'trip_date_id' => $tripDate->id,
+                            'trip_price_category_id' => $categoryArray[$price['for']],
+                            'selling_price' => $price['sellingPrice'],
+                            'selling_type' => $price['sellingType'],
+                            'crossed_price' => $price['crossedPrice'],
+                            'group_discount_type' => $price['groupDiscountType'],
+                            'has_group_discount' => false
+                        ]);
+                    }
                 }
 
-                // Bulk insert group discounts
-                $groupDiscountsToInsert = collect($groupDiscounts)->map(function($categoryWiseDiscounts, $trip_price_category_id) use ($insertedPriceIds) {
-                    return collect($categoryWiseDiscounts)->map(function($discount) use ($insertedPriceIds, $trip_price_category_id) {
-                        $price = $insertedPriceIds->firstWhere(
-                            'trip_price_category_id',
-                            $trip_price_category_id
-                        );
-                        return array_merge($discount, [
-                            'discountable_id' => $price->id,
-                            'discountable_type' => TripPrice::class
-                        ]);
-                    })->toArray();
-                })->toArray();
-//                flatten the array in one level
-                $groupDiscountsToInsert = array_merge(...array_values($groupDiscountsToInsert));
-                if (!empty($groupDiscountsToInsert)) {
-                    TripGroupDiscount::insert($groupDiscountsToInsert);
+                // Create group discounts
+                if ($price['groupDiscountEnabled']) {
+                    if ($price['groupDiscountType'] === GroupDiscountType::GROUP_RANGE_DISCOUNT->value) {
+                        foreach ($price['discounts'] as $discount) {
+                            TripGroupDiscount::create([
+                                'discountable_id' => $tripPrice->id,
+                                'discountable_type' => TripPrice::class,
+                                'min_person' => $discount['min'],
+                                'max_person' => $discount['max'],
+                                'price' => $discount['amount']
+                            ]);
+                        }
+                    }
+
+                    if ($price['groupDiscountType'] === GroupDiscountType::GROUP_SIZE_DISCOUNT->value) {
+                        foreach ($price['groupSizeDiscounts'] as $discount) {
+                            TripGroupDiscount::create([
+                                'discountable_id' => $tripPrice->id,
+                                'discountable_type' => TripPrice::class,
+                                'group_name' => $discount['group_name'],
+                                'min_person' => $discount['group_size'],
+                                'max_person' => $discount['group_size'],
+                                'price' => $discount['amount']
+                            ]);
+                        }
+                    }
                 }
             }
 
@@ -206,6 +206,7 @@ class PriceController extends Controller
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
+            Log::error('Trip price creation failed: ' . $e->getMessage());
             return ApiResponse::error([], 'An error occurred while saving the trip prices');
         }
 
