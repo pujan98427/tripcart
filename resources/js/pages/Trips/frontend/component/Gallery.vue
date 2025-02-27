@@ -1,6 +1,5 @@
 <script setup >
 import { ref } from "vue";
-import FsLightbox from "fslightbox-vue/v3";
 import { Swiper, SwiperSlide } from "swiper/vue";
 import "swiper/css";
 import "swiper/css/pagination";
