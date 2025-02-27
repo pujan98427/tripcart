@@ -154,11 +154,9 @@ class RedisService
         Redis::select(config('database.redis.cache.database', 1));
         $cursor = 0;
         $keys = [];
-
-        $fullPattern = "{$pattern}"; // Only match keys with dynamic prefix and ending in '-pattern'
-
+        $prefix = env('REDIS_PREFIX') . slug(env('APP_NAME')) . "_cache_:$pattern";
         do {
-            [$cursor, $foundKeys] = Redis::scan($cursor, ['match' => $fullPattern]);
+            [$cursor, $foundKeys] = Redis::scan($cursor, 'match', $prefix);
             if (!empty($foundKeys)) {
                 $keys = array_merge($keys, $foundKeys);
             }
@@ -169,7 +167,7 @@ class RedisService
         }
 
         foreach ($keys as $key) {
-            Cache::forget($key);
+            Cache::forget(Str::afterLast($key, '_cache_:'));
         }
 
         return count($keys);

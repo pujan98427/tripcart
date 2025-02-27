@@ -86,7 +86,7 @@ class RedisService extends AgencyRedisService
      */
     public function deleteMatching(string $pattern): int
     {
-        $key= Str::snake(str_replace('-', '_', authUserDomainKey())).'*_'.$pattern;
+        $key= Str::snake(str_replace('-', '_', authUserDomainKey())).'*'.$pattern;
         return parent::deleteMatching($key);
     }
     /**

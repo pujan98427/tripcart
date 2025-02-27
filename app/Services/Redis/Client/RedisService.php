@@ -75,7 +75,7 @@ class RedisService extends ClientRedisService
      */
     public function deleteMatching(string $pattern): int
     {
-        $key= Str::snake(str_replace('-', '_', clientDomainKey())).'*_'.$pattern;
+        $key= Str::snake(str_replace('-', '_', clientDomainKey())).'*'.$pattern;
         return parent::deleteMatching($key);
     }
     /**

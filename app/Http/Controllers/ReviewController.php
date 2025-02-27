@@ -106,7 +106,6 @@ class ReviewController extends Controller
         if ($validator->errors()->isNotEmpty()) {
             throw new ValidationException($validator);
         }
-        $this->redisService->deleteMatching('review');
 
         $review = Review::updateOrCreate([
             'agency_id' => userAgency('id'),
@@ -122,6 +121,7 @@ class ReviewController extends Controller
             'trustpilot_business_url' => $request->trustpilot_business_url,
         ]);
         ReviewRetrivalService::syncRatingReviews(userAgency());
+        $this->redisService->deleteMatching('review');
         return response()->json([
             'message' => "Saved successfully"
         ], 200);
