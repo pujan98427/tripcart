@@ -6,10 +6,12 @@ use App\Jobs\GoogleReviewJob;
 use Illuminate\Support\Facades\Log;
 use App\Models\Agency;
 use App\Jobs\SyncRatingReviews;
+use App\Jobs\TripadvisorReviewJob;
+use App\Jobs\TrustpilotReviewJob;
 
 class ReviewRetrivalService
 {
-    public static function fetchTripadvisorReviews($tripadvisorUrl, $rapidapikey, $returnAllReviews = false)
+    public static function fetchTripadvisorReviews($tripadvisorUrl, $rapidapikey, $agency, $returnAllReviews = false)
     {
         // Use regex to extract page id information of the Tripadvisor URL
         $regex = '/tripadvisor\.[^\/]+\/(?:.*?)-(d\d+)-[^\/]*\.html/i';
@@ -22,14 +24,14 @@ class ReviewRetrivalService
         // Remove the 'd' prefix from the page ID
         $pageId = substr($pageId, 1);
         try {
-            $reviews = static::getTripAdvisorReviews($pageId, $rapidapikey, $returnAllReviews);
+            $reviews = static::getTripAdvisorReviews($pageId, $rapidapikey, $agency, $returnAllReviews);
             return $reviews;
         } catch (\Throwable $th) {
             Log::error('Failed to fetch Tripadvisor reviews.');
         }
     }
 
-    private static function getTripAdvisorReviews($pageId, $rapidapikey,$returnAllReviews = false)
+    private static function getTripAdvisorReviews($pageId, $rapidapikey, $agency, $returnAllReviews = false)
     {
         // Scrape reviews from Tripadvisor using RapidAPI 
         if ($returnAllReviews) {
@@ -54,6 +56,10 @@ class ReviewRetrivalService
                 $totalReviews = $result['paging']['total_results'];
                 if ($totalReviews < $maxReviews) {
                     $maxReviews = $totalReviews;
+                }elseif($totalReviews > $maxReviews){
+                    $remainingReviews = $totalReviews - $maxReviews;
+                    $tripadvisor_offset = $offset + $limit;
+                    TripadvisorReviewJob::dispatch($pageId, $rapidapikey, $remainingReviews, $tripadvisor_offset, $agency);
                 }
                 $offset += $limit;
                 // Add the current page of reviews to our collection
@@ -76,7 +82,7 @@ class ReviewRetrivalService
             return json_decode($response->getBody(), true);
         }
     }
-    public static function fetchTrustPilotReviews($trustPilotUrl ,$rapidapikey, $returnAllReviews = false)
+    public static function fetchTrustPilotReviews($trustPilotUrl ,$rapidapikey, $agency, $returnAllReviews = false)
     {
         // Regex to capture the business identifier
         $regex = '/trustpilot\.com\/review\/([^\/\?]+)/i';
@@ -88,14 +94,14 @@ class ReviewRetrivalService
 
         $businessId = $matches[1] ?? null;
         try {
-            $reviews = static::getTrustPilotReviews($businessId, $rapidapikey, $returnAllReviews);
+            $reviews = static::getTrustPilotReviews($businessId, $rapidapikey, $agency, $returnAllReviews);
             return $reviews;
         } catch (\Throwable $th) {
             Log::error('Failed to fetch Trustpilot reviews.');
         }
     }
 
-    private static function getTrustPilotReviews($businessId ,$rapidapikey, $returnAllReviews)
+    private static function getTrustPilotReviews($businessId ,$rapidapikey, $agency, $returnAllReviews)
     {
         // Scrape reviews from TrustPilot using RapidAPI 
         if ($returnAllReviews) {
@@ -116,6 +122,9 @@ class ReviewRetrivalService
                 $total_pages = ceil($totalReviews / 20);
                 if ($total_pages < $max_pages) {
                     $max_pages = $total_pages;
+                }elseif($total_pages > $max_pages){
+                    $remainingPages = $total_pages - $max_pages;
+                    TrustpilotReviewJob::dispatch($businessId, $rapidapikey, $remainingPages, 5, $agency);
                 }
                 if (!empty($result['data']['reviews'])) {
                     $allReviews = array_merge($allReviews, $result['data']['reviews']);
@@ -135,21 +144,21 @@ class ReviewRetrivalService
             return json_decode($response->getBody(), true);
         }
     }
-    public static function fetchGoogleReviews($placeId, $rapidapikey, $returnAllReviews = false)
+    public static function fetchGoogleReviews($placeId, $rapidapikey, $agency, $returnAllReviews = false)
     {
         if (empty($placeId)) {
             Log::error('Invalid Google Place ID');
         }
 
         try {
-            $reviews = static::getGoogleReviews($placeId, $rapidapikey, $returnAllReviews);
+            $reviews = static::getGoogleReviews($placeId, $rapidapikey, $agency, $returnAllReviews);
             return $reviews;
         } catch (\Throwable $th) {
             Log::error('Failed to fetch Google reviews.');
         }
     }
 
-    private static function getGoogleReviews($placeId ,$rapidapikey, $returnAllReviews)
+    private static function getGoogleReviews($placeId ,$rapidapikey, $agency, $returnAllReviews)
     {
         // Scrape reviews from Goole using RapidAPI
         if ($returnAllReviews) {
@@ -179,7 +188,7 @@ class ReviewRetrivalService
                 elseif ($totalReviews > $maxReviews) {
                     //queue the remaining reviews and save
                     $remainingReviews = $totalReviews - $maxReviews;
-                    GoogleReviewJob::dispatch($placeId, $rapidapikey, $remainingReviews, $cursor);
+                    GoogleReviewJob::dispatch($placeId, $rapidapikey, $remainingReviews, $cursor, $agency);
                 }
 
                 if (!empty($result['data']['reviews'])) {

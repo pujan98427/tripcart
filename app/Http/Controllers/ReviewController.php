@@ -76,7 +76,7 @@ class ReviewController extends Controller
         if ($request->show_tripadvisor_review) {
             if (!$review || ($review && $review->tripadvisor_business_url != $request->tripadvisor_business_url)) {
                 try {
-                    ReviewRetrivalService::fetchTripadvisorReviews($request->tripadvisor_business_url, $request->rapid_api_key);
+                    ReviewRetrivalService::fetchTripadvisorReviews($request->tripadvisor_business_url, $request->rapid_api_key, userAgency());
                 } catch (\Throwable $th) {
                     $validator->errors()->add('tripadvisor_business_url', "We can't find tripadvisor account.");
                 }
@@ -86,7 +86,7 @@ class ReviewController extends Controller
         if ($request->show_google_review) {
             if (!$review || ($review && $review->google_place_id != $request->google_place_id)) {
                 try {
-                    ReviewRetrivalService::fetchGoogleReviews($request->google_place_id, $request->rapid_api_key);
+                    ReviewRetrivalService::fetchGoogleReviews($request->google_place_id, $request->rapid_api_key, userAgency());
                 } catch (\Throwable $th) {
                     $validator->errors()->add('google_place_id', "We can't find google place.");
                 }
@@ -96,7 +96,7 @@ class ReviewController extends Controller
         if ($request->show_trustpilot_review) {
             if (!$review || ($review && $review->trustpilot_business_url != $request->trustpilot_business_url)) {
                 try {
-                    ReviewRetrivalService::fetchTrustPilotReviews($request->trustpilot_business_url, $request->rapid_api_key);
+                    ReviewRetrivalService::fetchTrustPilotReviews($request->trustpilot_business_url, $request->rapid_api_key, userAgency());
                 } catch (\Throwable $th) {
                     $validator->errors()->add('trustpilot_business_url', "We can't find trustpilot business account.");
                 }
