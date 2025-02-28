@@ -19,6 +19,7 @@
                 <p class="text-tc_xs text-center sm:text-left md:text-tc_sm text-white notice-bar-title">
                     {{ $title }}
                 </p>
+                @if ($buttonLabel)
                 <a
                     href="{{ $buttonLink }}"
                     target="{{ $openInNewTab ? '_blank' : '_self' }}"
@@ -26,6 +27,7 @@
                 >
                     {{ $buttonLabel }}
                 </a>
+                @endif
             </div>
             <button x-bind="close" class="absolute w-3 h-3 flex  transition-all duration-300 notice-bar-close-button  top-3  sm:top-2/4 text-tc_xs sm:-translate-y-1/2 opacity-60 text-white hover:opacity-100 right-4">
                 <x-svgs.CrossSvg />
