@@ -11,10 +11,10 @@ const importStore = useImportStore();
 const emit = defineEmits(["next", "restart", "close-modal"]);
 
 const importData = async () => {
-    emit("next");
+    // emit("next");
     if (importStore.importType.type === "wp-post-page") {
         await importStore.dispatchPostImport();
-        await importStore.dispatchPageImport();
+        // await importStore.dispatchPageImport();
     }
     if (importStore.importType.type === "wp-travel-engine") {
         await importStore.dispatchTourImport();
