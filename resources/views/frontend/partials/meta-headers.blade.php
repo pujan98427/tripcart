@@ -249,7 +249,6 @@
                 },
                 "hasMerchantReturnPolicy": {
                     "@type": "MerchantReturnPolicy",
-                    "applicableCountry": "{{ $agency->countryDetails->name??'' }}",
                     "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
                 }
             },
