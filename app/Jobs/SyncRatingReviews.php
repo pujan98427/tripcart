@@ -32,13 +32,12 @@ class SyncRatingReviews implements ShouldQueue
         try {
             \DB::beginTransaction();
 
-            // Delete existing rating reviews for the agency
-            RatingReview::where('agency_id', $this->agency->id)->delete();
 
             if ($this->agency->review->show_google_review) {
                 $googleReviews = $reviewService->fetchGoogleReviews(
                     $this->agency->review->google_place_id,
                     $this->agency->review->rapid_api_key,
+                    $this->agency,
                     true
                 );
 
@@ -46,19 +45,25 @@ class SyncRatingReviews implements ShouldQueue
                     $google_reviews = $googleReviews;
                     foreach ($google_reviews as $reviews) {
                         foreach ($reviews as $google_review) {
-                            $ratingReview = RatingReview::create([
+                            $ratingReview = RatingReview::updateOrCreate([
                                 'type' => ReviewType::GOOGLE,
                                 'agency_id' => $this->agency->id,
                                 'username' => $google_review['user_name'],
+                                'description' => $google_review['review_text'],
+                                'review_time' => Carbon::createFromTimestamp($google_review["review_timestamp"] / 1000000)->format("Y-m-d H:i:s"),
+                            ],
+                            [
                                 'rating' => $google_review['review_rate'],
                                 'title' => null,
-                                'description' => $google_review['review_text'],
                                 'user_avatar' => $google_review['user_avatar'] ?? null,
                                 'review_time' => Carbon::createFromTimestamp($google_review["review_timestamp"] / 1000000)->format("Y-m-d H:i:s"),
                             ]);
                             if (array_key_exists("review_photos", $google_review)) {
                                 foreach ($google_review["review_photos"] as $photo) {
-                                    RatingReviewImage::create([
+                                    RatingReviewImage::updateOrCreate([
+                                        'rating_review_id' => $ratingReview->id,
+                                        'image_path' => $photo,
+                                    ],[
                                         'rating_review_id' => $ratingReview->id,
                                         'image_path' => $photo,
                                     ]);
@@ -73,26 +78,32 @@ class SyncRatingReviews implements ShouldQueue
                 $tripadvisorReviews = $reviewService->fetchTripadvisorReviews(
                     $this->agency->review->tripadvisor_business_url,
                     $this->agency->review->rapid_api_key,
+                    $this->agency,
                     true
                 );
                 
                 if ($tripadvisorReviews) {
                     $tripadvisor_reviews = $tripadvisorReviews['data'];
                     foreach ($tripadvisor_reviews as $tripadvisor_review) {
-                        $ratingReview = RatingReview::create([
+                        $ratingReview = RatingReview::updateOrCreate([
                             'type' => ReviewType::TRIPADVISOR,
                             'agency_id' => $this->agency->id,
                             'username' => $tripadvisor_review["user"]["name"] ? $tripadvisor_review["user"]["name"] : $tripadvisor_review["user"]["username"],
-                            'rating' => $tripadvisor_review['rating'],
                             'title' => $tripadvisor_review['title'],
                             'description' => $tripadvisor_review['text'],
+                            'review_time' => Carbon::parse($tripadvisor_review["published_date"]),
+                        ],[
+                            'rating' => $tripadvisor_review['rating'],
                             'user_avatar' => $tripadvisor_review["user"]["avatar"]["small"]["url"],
                             'review_time' => Carbon::parse($tripadvisor_review["published_date"]),
                         ]);
                         if (array_key_exists("photos", $tripadvisor_review)) {
                             foreach ($tripadvisor_review["photos"] as $photo) {
                                 if ($photo && array_key_exists("images", $photo) && array_key_exists("large", $photo["images"])) {
-                                    RatingReviewImage::create([
+                                    RatingReviewImage::updateOrCreate([
+                                        'rating_review_id' => $ratingReview->id,
+                                        'image_path' => $photo["images"]["large"]["url"]
+                                    ],[
                                         'rating_review_id' => $ratingReview->id,
                                         'image_path' => $photo["images"]["large"]["url"]
                                     ]);
@@ -107,6 +118,7 @@ class SyncRatingReviews implements ShouldQueue
                 $trustpilotReviews = $reviewService->fetchTrustPilotReviews(
                     $this->agency->review->trustpilot_business_url,
                     $this->agency->review->rapid_api_key,
+                    $this->agency,
                     true
                 );
                 if ($trustpilotReviews) {
@@ -118,10 +130,13 @@ class SyncRatingReviews implements ShouldQueue
                             $imgName = Str::substr($trustpilot_review["consumer_name"], 0, 1);
                             $image = "https://ui-avatars.com/api/?name=$imgName&size=40&rounded=true&background=EAECF0&color=556575";
                         }
-                        $ratingReview = RatingReview::create([
+                        $ratingReview = RatingReview::updateOrCreate([
                             'type' => ReviewType::TRUSTPILOT,
                             'agency_id' => $this->agency->id,
                             'username' => $trustpilot_review['consumer_name'],
+                            'title' => $trustpilot_review['review_title'],
+                            'review_time' => Carbon::parse($trustpilot_review["review_time"]),
+                        ],[
                             'rating' => $trustpilot_review['review_rating'],
                             'title' => $trustpilot_review['review_title'],
                             'description' => $trustpilot_review['review_text'],

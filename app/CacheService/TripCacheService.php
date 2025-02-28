@@ -184,33 +184,55 @@ class TripCacheService extends BaseCacheService
         $rating_value   = null;
         $trip_slug = $tour['slug'] ?? $tour->slug;
         if ($review = $agency->review) {
+            $reviewTypes = [];
+            if ((bool) $review->show_tripadvisor_review) {
+                $reviewTypes[] = 'tripadvisor';
+            }
+            if ((bool) $review->show_google_review) {
+                $reviewTypes[] = 'google';
+            }
+            if ((bool) $review->show_trustpilot_review) {
+                $reviewTypes[] = 'trustpilot';
+            }
             $review_label = $review->review_label;
             $trip_id = $tour['id'] ?? $tour->id;
             $show_review = $tour['show_review'] ?? $tour->show_review;
             $tripReviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
                 $query->where('trip_id', $trip_id);
-            })->get();
+            })->whereIn('type', $reviewTypes)->get();
             $show_google_review = $review->show_google_review;
             $show_tripadvisor_review = $review->show_tripadvisor_review;
             $show_trustpilot_review = $review->show_trustpilot_review;
             if ($show_review) {
                 if ($tripReviews->count() > 0) {
-                    $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
-                        $query->where('trip_id', $trip_id);
-                    })->where('type', 'tripadvisor')->get();
-                    $google_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
-                        $query->where('trip_id', $trip_id);
-                    })->where('type', 'google')->get();
-                    $trustpilot_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
-                        $query->where('trip_id', $trip_id);
-                    })->where('type', 'trustpilot')->get();
+                    if ((bool) $review->show_tripadvisor_review) {
+                        $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
+                            $query->where('trip_id', $trip_id);
+                        })->where('type', 'tripadvisor')->get();
+                    }
+                    if ((bool) $review->show_google_review) {
+                        $google_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
+                            $query->where('trip_id', $trip_id);
+                        })->where('type', 'google')->get();
+                    }
+                    if ((bool) $review->show_trustpilot_review) {
+                        $trustpilot_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
+                            $query->where('trip_id', $trip_id);
+                        })->where('type', 'trustpilot')->get();
+                    }
                 }else{
-                    $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'tripadvisor')->get();
-                    $google_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'google')->get();
-                    $trustpilot_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'trustpilot')->get();
+                    if ((bool) $review->show_tripadvisor_review) {
+                        $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'tripadvisor')->get();
+                    }
+                    if ((bool) $review->show_google_review) {
+                        $google_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'google')->get();
+                    }
+                    if ((bool) $review->show_trustpilot_review) {
+                        $trustpilot_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'trustpilot')->get();
+                    }
                 }
 
-                if ($tripadvisor_reviews->count() > 0 && $show_tripadvisor_review) {
+                if ($tripadvisor_reviews && $tripadvisor_reviews->count()) {
                     $average_rating = 0;
                     $best_tripadvisor_rating  = $tripadvisor_reviews->max('rating');
                     $worst_tripadvisor_rating = $tripadvisor_reviews->min('rating');
@@ -257,7 +279,7 @@ class TripCacheService extends BaseCacheService
                     $tripadvisor_reviews = null;
                 }
 
-                if ($google_reviews->count() > 0 && $show_google_review) {
+                if ($google_reviews && $google_reviews->count() > 0) {
                     $average_rating = $google_reviews->avg('rating');
                     $best_google_rating  = $google_reviews->max('rating');
                     $worst_google_rating = $google_reviews->min('rating');
@@ -298,7 +320,7 @@ class TripCacheService extends BaseCacheService
                 }else{
                     $google_reviews = null;
                 }
-                if ($trustpilot_reviews->count() > 0 && $show_trustpilot_review) {
+                if ($trustpilot_reviews && $trustpilot_reviews->count() > 0) {
                     $average_rating = $trustpilot_reviews->avg('rating');
                     $best_trustpilot_rating  = $trustpilot_reviews->max('rating');
                     $worst_trustpilot_rating = $trustpilot_reviews->min('rating');

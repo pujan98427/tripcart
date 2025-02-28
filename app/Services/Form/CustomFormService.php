@@ -218,7 +218,24 @@ class CustomFormService
             }
             if ($block->type === "customerReview") {
                 $selectedReviews = $block->data?->customerReviewIds??[];
-                $block->data->html = $this->getCustomerReview($selectedReviews);
+                if(request()->route()->getName()=="blog-pages.show"){
+                    $review = userAgency()->review;
+                }else{
+                    $review = agency()->review;
+                }
+                $reviewTypes = [];
+                if($review){
+                    if ((bool) $review->show_tripadvisor_review && in_array('tripadvisor', $selectedReviews)) {
+                        $reviewTypes[] = 'tripadvisor';
+                    }
+                    if ((bool) $review->show_google_review && in_array('google', $selectedReviews)) {
+                        $reviewTypes[] = 'google';
+                    }
+                    if ((bool) $review->show_trustpilot_review && in_array('trustpilot', $selectedReviews)) {
+                        $reviewTypes[] = 'trustpilot';
+                    }
+                }
+                $block->data->html = $this->getCustomerReview($reviewTypes);
             }
             return $block;
         });
