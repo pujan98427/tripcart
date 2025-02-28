@@ -117,11 +117,15 @@ class BulkImportRedirectionService
 
     private static function getFullUrl($seoSlug, $slug)
     {
-        return userDomain() . '/' . $seoSlug . '/' . $slug . '/';
+        if($seoSlug){
+            return userDomain() . '/' . $seoSlug . '/' . $slug . '/';
+        }else {
+            return userDomain() . '/' . $slug . '/';
+        }
     }
     
 
-    public static function addNewRediretcion($oldSlug, $seoSlug, $newSlug) 
+    public static function addNewRediretcion($oldSlug, $newSlug, $seoSlug = null) 
     {
         // Get the formatted url for redirection
         $oldUrl = self::getFullUrl($seoSlug, $oldSlug);

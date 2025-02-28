@@ -99,7 +99,7 @@ class ActivityController extends Controller
         if ($activity && $activity->slug != $validatedData['slug']) {
             $seo = userAgency()->seo;
 
-            BulkImportRedirectionService::addNewRediretcion($activity->slug, $seo->activity, $validatedData['slug']);
+            BulkImportRedirectionService::addNewRediretcion($activity->slug, $validatedData['slug'], $seo->activity);
         }
 
         $validatedData['is_active'] = $request->is_active ? 1 : 0;

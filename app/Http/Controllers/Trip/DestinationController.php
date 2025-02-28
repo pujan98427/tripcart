@@ -78,7 +78,7 @@ class DestinationController extends Controller
         if ($destination && $destination->slug != $validatedData['slug']) {
             $seo = userAgency()->seo;
 
-            BulkImportRedirectionService::addNewRediretcion($destination->slug, $seo->destination, $validatedData['slug']);
+            BulkImportRedirectionService::addNewRediretcion($destination->slug, $validatedData['slug'], $seo->destination);
         }
         
         if ($request->filled('gallery_id') && ($request->gallery_id != $destination->galleries->first()?->id)) {

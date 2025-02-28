@@ -10,6 +10,7 @@ use App\Models\Post;
 use App\Models\PostCategory;
 use App\Models\User;
 use App\Response\ApiResponse;
+use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
@@ -90,6 +91,9 @@ class PostController extends Controller
         $post = Post::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
         $validatedData = $request->validated();
 
+        if ($post && $post->slug != $validatedData['slug']) {
+            BulkImportRedirectionService::addNewRediretcion($post->slug, $validatedData['slug']);
+        }
         if ($request->has("post_category_id")) {
             $post->postCategories()->sync($request["post_category_id"]);
         }

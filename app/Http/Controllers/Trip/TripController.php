@@ -98,7 +98,7 @@ class TripController extends Controller
         if($trip && !$trip->initial_factory && $trip->slug != $validatedData['slug']){
             $seo = userAgency()->seo;
 
-            BulkImportRedirectionService::addNewRediretcion($trip->slug, $seo->trip, $validatedData['slug']);
+            BulkImportRedirectionService::addNewRediretcion($trip->slug, $validatedData['slug'], $seo->trip);
         }
         try {
             //            if ($request->filled('slug')) {
