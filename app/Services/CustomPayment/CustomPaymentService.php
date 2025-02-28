@@ -208,7 +208,7 @@ class CustomPaymentService
         $prefix = strtolower(substr(trim($payment->payment_flag), 0, 3));
         switch ($prefix) {
             case 'bok':
-                $customBooking = CustomBooking::with(['trip', 'leadTraveler'])->where('payment_flag', $payment->payment_flag)
+                $customBooking = CustomBooking::with(['trip', 'leadTraveler', 'generalTravelers'])->where('payment_flag', $payment->payment_flag)
                     ->where(function ($query) use ($payment) {
                         $query->whereNull('payment_code')->orWhere('payment_code', '!=', $payment->payment_code);
                     })
@@ -225,7 +225,7 @@ class CustomPaymentService
                 }
                 break;
             case 'inv':
-                $invoice = CustomInvoice::with(['leadTraveler'])->where('payment_flag', $payment->payment_flag)
+                $invoice = CustomInvoice::with(['leadTraveler', 'generalTravelers'])->where('payment_flag', $payment->payment_flag)
                     ->where(function ($query) use ($payment) {
                         $query->whereNull('payment_code')->orWhere('payment_code', '!=', $payment->payment_code);
                     })
