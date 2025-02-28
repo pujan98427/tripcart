@@ -965,8 +965,7 @@ class ImportController extends Controller
             $gallery->galleryable_type = $type;
             $gallery->save();
         } catch (\Exception $e) {
-            Log::alert('Error Message: ' . $e->getMessage());
-            Log::alert('Error Line: ' . $e->getLine());
+            Log::alert('Error Message: ' . $e->getMessage() . ' ' . $e->getLine());
         }
     }
 }
