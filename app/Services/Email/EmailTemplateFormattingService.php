@@ -385,9 +385,7 @@ class EmailTemplateFormattingService
      */
     public static function getFormattedEmailContent($entry, $user)
     {
-        // \Log::info($entry);
         if($entry->resourceable_type==CustomPayment::class){
-            // \Log::info($entry);
             return static::replaceEmailCustomPaymentKeyWords($entry);
         } 
         return static::replaceEmailKeyWords($user, $entry);
