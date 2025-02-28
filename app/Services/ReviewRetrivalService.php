@@ -39,35 +39,32 @@ class ReviewRetrivalService
             $offset = 0;
             $limit = 20;
             $maxReviews = 100;
-            do {
-                $client = new \GuzzleHttp\Client();
-                $response = $client->request('GET', 'https://tripadvisor.p.rapidapi.com/reviews/list', [
-                    'query' => [
-                        'location_id' => $pageId,
-                        'offset' => $offset,
-                        'limit' => $limit
-                    ],
-                    'headers' => [
-                        'x-rapidapi-key' => $rapidapikey,
-                        'x-rapidapi-host' => 'travel-advisor.p.rapidapi.com'
-                    ]
-                ]);
-                $result = json_decode($response->getBody(), true);
-                $totalReviews = $result['paging']['total_results'];
-                if ($totalReviews < $maxReviews) {
-                    $maxReviews = $totalReviews;
-                }elseif($totalReviews > $maxReviews){
-                    $remainingReviews = $totalReviews - $maxReviews;
-                    $tripadvisor_offset = $offset + $limit;
-                    TripadvisorReviewJob::dispatch($pageId, $rapidapikey, $remainingReviews, $tripadvisor_offset, $agency);
-                }
-                $offset += $limit;
-                // Add the current page of reviews to our collection
-                if (!empty($result['data'])) {
-                    $allReviews = array_merge($allReviews, $result['data']);
-                }
-                $offset += $limit;
-            } while (!empty($result['data']) && count($allReviews) < $maxReviews);
+            $client = new \GuzzleHttp\Client();
+            $response = $client->request('GET', 'https://tripadvisor.p.rapidapi.com/reviews/list', [
+                'query' => [
+                    'location_id' => $pageId,
+                    'offset' => $offset,
+                    'limit' => $limit
+                ],
+                'headers' => [
+                    'x-rapidapi-key' => $rapidapikey,
+                    'x-rapidapi-host' => 'travel-advisor.p.rapidapi.com'
+                ]
+            ]);
+            $result = json_decode($response->getBody(), true);
+            $totalReviews = $result['paging']['total_results'];
+            if ($totalReviews < $maxReviews) {
+                $maxReviews = $totalReviews;
+            }elseif($totalReviews > $maxReviews){
+                $remainingReviews = $totalReviews - $maxReviews;
+                $tripadvisor_offset = $offset + $limit;
+                TripadvisorReviewJob::dispatch($pageId, $rapidapikey, $remainingReviews, $tripadvisor_offset, $agency);
+            }
+            // Add the current page of reviews to our collection
+            if (!empty($result['data'])) {
+                $allReviews = array_merge($allReviews, $result['data']);
+            }
+            $offset += $limit;
             return ['data' => $allReviews];
         }else{
             $client = new \GuzzleHttp\Client();
@@ -108,29 +105,26 @@ class ReviewRetrivalService
             $allReviews = [];
             $page = 1;
             $max_pages = 5;
-            do {
-                $client = new \GuzzleHttp\Client();
-                $response = $client->request('GET', "https://trustpilot-company-and-reviews-data.p.rapidapi.com/company-reviews?company_domain=$businessId&page=$page", [
-                    'headers' => [
-                        'x-rapidapi-key' => $rapidapikey,
-                        'x-rapidapi-host' => 'trustpilot-company-and-reviews-data.p.rapidapi.com'
-                    ]
-                ]);
+            $client = new \GuzzleHttp\Client();
+            $response = $client->request('GET', "https://trustpilot-company-and-reviews-data.p.rapidapi.com/company-reviews?company_domain=$businessId&page=$page", [
+                'headers' => [
+                    'x-rapidapi-key' => $rapidapikey,
+                    'x-rapidapi-host' => 'trustpilot-company-and-reviews-data.p.rapidapi.com'
+                ]
+            ]);
 
-                $result = json_decode($response->getBody(), true);
-                $totalReviews = $result['data']['total_reviews'];
-                $total_pages = ceil($totalReviews / 20);
-                if ($total_pages < $max_pages) {
-                    $max_pages = $total_pages;
-                }elseif($total_pages > $max_pages){
-                    $remainingPages = $total_pages - $max_pages;
-                    TrustpilotReviewJob::dispatch($businessId, $rapidapikey, $remainingPages, 5, $agency);
-                }
-                if (!empty($result['data']['reviews'])) {
-                    $allReviews = array_merge($allReviews, $result['data']['reviews']);
-                }
-                $page++;
-            } while (!empty($result['data']) && ($page < $max_pages));
+            $result = json_decode($response->getBody(), true);
+            $totalReviews = $result['data']['total_reviews'];
+            $total_pages = ceil($totalReviews / 20);
+            if ($total_pages < $max_pages) {
+                $max_pages = $total_pages;
+            }elseif($total_pages > $max_pages){
+                $remainingPages = $total_pages - $max_pages;
+                TrustpilotReviewJob::dispatch($businessId, $rapidapikey, $remainingPages, 2, $agency);
+            }
+            if (!empty($result['data']['reviews'])) {
+                $allReviews = array_merge($allReviews, $result['data']['reviews']);
+            }
             return ['data' => $allReviews];
         }else{
             $client = new \GuzzleHttp\Client();
@@ -166,35 +160,33 @@ class ReviewRetrivalService
             $cursor = null;
             $limit = 20;
             $maxReviews = 100;
-            do {
-                $client = new \GuzzleHttp\Client();
-                $response = $client->request('GET', 'https://maps-data.p.rapidapi.com/reviews.php', [
-                    'headers' => [
-                        'x-rapidapi-key' => $rapidapikey,
-                        'x-rapidapi-host' => 'maps-data.p.rapidapi.com'
-                    ],
-                    'query' => [
-                        'place_id' => $placeId,
-                        'limit' => $limit,
-                        'cursor' => $cursor
-                    ]
-                ]);
-                $result = json_decode($response->getBody(), true);
-                $cursor = $result['data']['reviews'][count($result['data']['reviews']) - 1]['review_cursor'];
-                $totalReviews = $result['data']['review_count'];
-                if ($totalReviews <= $maxReviews) {
-                    $maxReviews = $totalReviews;
-                }
-                elseif ($totalReviews > $maxReviews) {
-                    //queue the remaining reviews and save
-                    $remainingReviews = $totalReviews - $maxReviews;
-                    GoogleReviewJob::dispatch($placeId, $rapidapikey, $remainingReviews, $cursor, $agency);
-                }
+            $client = new \GuzzleHttp\Client();
+            $response = $client->request('GET', 'https://maps-data.p.rapidapi.com/reviews.php', [
+                'headers' => [
+                    'x-rapidapi-key' => $rapidapikey,
+                    'x-rapidapi-host' => 'maps-data.p.rapidapi.com'
+                ],
+                'query' => [
+                    'place_id' => $placeId,
+                    'limit' => $limit,
+                    'cursor' => $cursor
+                ]
+            ]);
+            $result = json_decode($response->getBody(), true);
+            $cursor = $result['data']['reviews'][count($result['data']['reviews']) - 1]['review_cursor'];
+            $totalReviews = $result['data']['review_count'];
+            if ($totalReviews <= $maxReviews) {
+                $maxReviews = $totalReviews;
+            }
+            elseif ($totalReviews > $maxReviews) {
+                //queue the remaining reviews and save
+                $remainingReviews = $totalReviews - $maxReviews;
+                GoogleReviewJob::dispatch($placeId, $rapidapikey, $remainingReviews, $cursor, $agency);
+            }
 
-                if (!empty($result['data']['reviews'])) {
-                    $allReviews = array_merge($allReviews, $result['data']['reviews']);
-                }
-            } while (!empty($result['data']['reviews']) && count($allReviews) < $maxReviews);
+            if (!empty($result['data']['reviews'])) {
+                $allReviews = array_merge($allReviews, $result['data']['reviews']);
+            }
             return ['data' => $allReviews];
         }else{
             $client = new \GuzzleHttp\Client();
