@@ -44,7 +44,9 @@ class GoogleReviewJob implements ShouldQueue
         $cursor = $this->cursor;
         $limit = 20;
         $result = GoogleRatingRetrivalService::fetchGoogleReviews($this->placeId, $this->rapidapikey, $cursor);
-        $allReviews = $result['data'];
+        if ($result) {
+            $allReviews = $result['data'];
+        }
         //add this reviews to the database
         if ($allReviews) {
             $google_reviews = $allReviews;

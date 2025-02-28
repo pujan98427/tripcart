@@ -43,8 +43,9 @@ class TripadvisorReviewJob implements ShouldQueue
         $limit = 20;
         $allReviews = [];
         $result = TripadvisorRatingRetrivalService::fetchTripAdvisorReviews($this->pageId, $this->rapidapikey, $this->tripadvisor_offset, $limit);
-        $allReviews = $result['data'];
-        //add this reviews to the database
+        if ($result) {
+            $allReviews = $result['data'];  
+        }
         if ($allReviews) {
             $tripadvisor_reviews = $allReviews;
             foreach ($tripadvisor_reviews as $tripadvisor_review) {

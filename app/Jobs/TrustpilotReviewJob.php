@@ -42,7 +42,9 @@ class TrustpilotReviewJob implements ShouldQueue
         $allReviews = [];
         $total_pages = $this->total_pages;
         $result = TrustpilotRatingRetrivalService::fetchTrustpilotReviews($this->businessId, $this->rapidapikey, $this->page);
-        $allReviews = $result['data'];
+        if ($result) {
+            $allReviews = $result['data'];
+        }
         //add this reviews to the database
         if ($allReviews) {
             $trustpilot_reviews = $allReviews;
