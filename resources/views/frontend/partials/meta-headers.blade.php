@@ -238,23 +238,23 @@
                 "priceCurrency": "{{ $currency }}",
                 "price": "{{ $pricing['discount_price'] ?? '0.00'}}",
                 "priceValidUntil": "{{ $priceValidUntil }}",
-                "availability": "https://schema.org/InStock"
-            },
-            @if(isset($rating_schemas))
-            "reviews": @json($rating_schemas),
-            @endif
-            "shippingDetails": {
-                "@type": "OfferShippingDetails",
-                "shippingRate": {
-                    "@type": "MonetaryAmount",
-                    "currency": "{{ $currency }}",
-                    "value": "{{ $pricing['discount_price'] ?? '0.00' }}"
+                "availability": "https://schema.org/InStock",
+                "shippingDetails": {
+                    "@type": "OfferShippingDetails",
+                    "shippingRate": {
+                        "@type": "MonetaryAmount",
+                        "currency": "{{ $currency }}",
+                        "value": "{{ $pricing['discount_price'] ?? '0.00' }}"
+                    }
+                },
+                "hasMerchantReturnPolicy": {
+                    "@type": "MerchantReturnPolicy",
+                    "returnPolicyCategory": "https://schema.org/ReturnNotPermitted"
                 }
             },
-            "hasMerchantReturnPolicy": {
-                "@type": "MerchantReturnPolicy",
-                "returnPolicyCategory": "https://schema.org/ReturnNotPermitted"
-            }
+            @if(isset($rating_schemas))
+            "reviews": @json($rating_schemas)
+            @endif            
         }
     </script>
 
