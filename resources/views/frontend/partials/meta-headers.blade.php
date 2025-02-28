@@ -137,7 +137,7 @@
         list($logoWidth, $logoHeight) = getimagesize($logo);
     }
     $tripEndDate = null;
-    if (isset($dates) && count($dates)) {
+    if (isset($dates) && is_array($dates) && count($dates)) {
         $dateIndex = count($dates) - 1;
         $nestedIndex = count($dates[$dateIndex]) - 1;
         $endDateValue = $dates[$dateIndex][$nestedIndex]["end"]["date"] ?? null;
