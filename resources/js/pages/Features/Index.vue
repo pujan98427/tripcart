@@ -184,7 +184,7 @@ const updateFeatureStatus = (section, value) => {
                                 <div class="p-4">
                                     <NoticeSvg class="text-primary-100"/>
                                     <h3 class="mt-2">Notice Bar</h3>
-                                    <p class="mt-2 text-sm text-base-70">Add a notice bar at the top of your site to display important announcements.</p>
+                                    <p class="mt-2 text-sm text-base-70">This feature lets you add a notice bar at the top of your site.</p>
                                 </div>
                                 <div class="border-t border-base-30 "></div>
 
