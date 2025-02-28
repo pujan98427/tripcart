@@ -10,12 +10,11 @@
             background: #000;
         }
         .youtube-container {
-            iframe{
+            iframe {
                 position: absolute;
                 inset: 0;
             }
         }
-
 
         .youtube-thumbnail {
             position: absolute;
@@ -62,8 +61,8 @@
 
         /* Hover effects */
         .play-button:hover {
-             /* YouTube red */
-             background-color: rgba(230, 33, 23,0.8);
+            /* YouTube red */
+            background-color: rgba(230, 33, 23, 0.8);
         }
 
         /* Optional: Add overlay on thumbnail hover */
@@ -155,46 +154,90 @@
                     @endphp
 
                     @if ($isYoutube)
-                    <div class="youtube-container relative pb-[75%]" data-youtube-url="{{ $youtubeUrl }}">
-                        <picture class="youtube-thumbnail absolute inset-0" onclick="loadYoutubeVideo(this)">
-                            <img 
-                                src="{{ $thumbnail }}" 
-                                alt="Video thumbnail" 
-                                class="youtube-thumb-img"
-                                loading="lazy"
+                        <div
+                            class="youtube-container relative pb-[75%]"
+                            data-youtube-url="{{ $youtubeUrl }}"
+                        >
+                            <picture
+                                class="youtube-thumbnail absolute inset-0"
+                                onclick="loadYoutubeVideo(this)"
                             >
-                        </picture>
-                        <button class="play-button" onclick="loadYoutubeVideo(this)" aria-label="Play video"></button>
-                    </div>
-                    <script>
-                        window.loadYoutubeVideo = function (button) {
-                            const container = button.closest('.youtube-container');
-                            const youtubeUrl = container.dataset.youtubeUrl;
-                    
-                            // Create iframe
-                            const iframe = document.createElement('iframe');
-                            let videoUrl = youtubeUrl;
-                            if (!videoUrl.includes('autoplay=1')) {
-                                videoUrl += (videoUrl.includes('?') ? '&' : '?') + 'autoplay=1&mute=1';
-                            }
-                            iframe.setAttribute('src', videoUrl);
-                            iframe.setAttribute('frameborder', '0');
-                            iframe.setAttribute(
-                                'allow',
-                                'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture',
-                            );
-                            iframe.setAttribute('allowfullscreen', '');
-                            iframe.style.width = '100%';
-                            iframe.style.height = '100%';
-                    
-                            // Replace thumbnail with iframe
-                            container.innerHTML = '';
-                            container.appendChild(iframe);
-                            
-                        };
-                    </script>
+                                <img
+                                    src="{{ $thumbnail }}"
+                                    alt="Video thumbnail"
+                                    class="youtube-thumb-img"
+                                    loading="lazy"
+                                />
+                            </picture>
+                            <button
+                                class="play-button"
+                                onclick="loadYoutubeVideo(this)"
+                                aria-label="Play video"
+                            ></button>
+                        </div>
+                        <script>
+                            window.loadYoutubeVideo = function (button) {
+                                const container =
+                                    button.closest('.youtube-container');
+                                const youtubeUrl = container.dataset.youtubeUrl;
+
+                                // Create iframe
+                                const iframe = document.createElement('iframe');
+                                let videoUrl = youtubeUrl;
+                                if (!videoUrl.includes('autoplay=1')) {
+                                    videoUrl +=
+                                        (videoUrl.includes('?') ? '&' : '?') +
+                                        'autoplay=1&mute=1';
+                                }
+                                iframe.setAttribute('src', videoUrl);
+                                iframe.setAttribute('frameborder', '0');
+                                iframe.setAttribute(
+                                    'allow',
+                                    'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture',
+                                );
+                                iframe.setAttribute('allowfullscreen', '');
+                                iframe.style.width = '100%';
+                                iframe.style.height = '100%';
+
+                                // Replace thumbnail with iframe
+                                container.innerHTML = '';
+                                container.appendChild(iframe);
+                            };
+                        </script>
                     @else
-                        {!! $map["iframe"] !!}
+                    <div class="iframe-container" lazy>
+                        <div 
+                            class="lazy-iframe"
+                            data-iframe='@json($map["iframe"])'
+                        ></div>
+                    </div>
+
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            const lazyIframes = document.querySelectorAll('.lazy-iframe');
+                            
+                            const observer = new IntersectionObserver((entries) => {
+                                entries.forEach(entry => {
+                                    if (entry.isIntersecting) {
+                                        try {
+                                            // Parse the JSON-encoded iframe HTML
+                                            const iframeHTML = JSON.parse(entry.target.dataset.iframe);
+                                            entry.target.innerHTML = iframeHTML;
+                                            observer.unobserve(entry.target);
+                                        } catch (error) {
+                                            console.error('Error loading iframe:', error);
+                                        }
+                                    }
+                                });
+                            }, {
+                                rootMargin: '50px' // Load when within 50px of viewport
+                            });
+                        
+                            lazyIframes.forEach(iframe => observer.observe(iframe));
+                        });
+                        </script>
+
+                      
                     @endif
                 @endif
             </div>
@@ -220,4 +263,3 @@
         @endif
     </div>
 </div>
-
