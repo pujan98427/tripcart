@@ -742,7 +742,6 @@ class ImportController extends Controller
 
     private function parseNodes($nodes, $listType = 'nestedList')
     {
-        Log::alert('Nodes: ' . json_encode($nodes));
         try {
             $blocks = [];
             foreach ($nodes as $node) {
@@ -766,23 +765,12 @@ class ImportController extends Controller
                         case 'p':
                             $paragraphContent = '';
                             $paragraphContent = $this->parseContentWithLinks($node);
-                            // $paragraphContent = str_replace(["\r", '"'], '', $paragraphContent);
-
-                            // $lines = explode("\n", $paragraphContent);
-                            // $lines = array_filter($lines, function ($text) {
-                            //     $text = str_replace(["\r", '"'], '', $text);
-                            //     return trim($text) !== "";
-                            // });
-
-                            // Re-index array to maintain numeric order
-                            // $lines = array_values($lines);
-                            // foreach ($lines as $line) {
+                            Log::alert('Paragraph Content: ' . $paragraphContent);
                             $blocks[] = [
                                 'id' => Str::random(10),
                                 'type' => 'paragraph',
                                 'data' => ['text' => trim($paragraphContent)],
                             ];
-                            // }
                             break;
                         case 'blockquote':
                             $blocks[] = [
@@ -874,29 +862,33 @@ class ImportController extends Controller
                     $text = trim($node->textContent);
                     if (!empty($text) && !preg_match('/\[.*?\]/', $text)) {
                         try {
+                            // Log::alert('Text: ' . $text);
                             $document = new DOMDocument();
                             $p = $document->createElement('p');
                             $fragment = $document->createDocumentFragment();
-
+                            if (@$fragment->appendXML($text)) {
+                                $p->appendChild($fragment);
+                                $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                            }
                             // Clean and validate the text
-                            $text = str_replace(["\r", '"'], '', $text);
+                            // $text = str_replace(["\r", '"'], '', $text);
 
                             // Check if text contains HTML
-                            if (strip_tags($text) !== $text) {
-                                // If it contains HTML, use appendXML
-                                if (@$fragment->appendXML($text)) {
-                                    $p->appendChild($fragment);
-                                    $blocks = array_merge($blocks, $this->parseNodes([$p]));
-                                }
-                            } else {
-                                // If it's plain text, create a text node
-                                $textNode = $document->createTextNode($text);
-                                $p->appendChild($textNode);
-                                $pContent = $this->parseNodes([$p]);
-                                if ($pContent) {
-                                    $blocks = array_merge($blocks, $pContent);
-                                }
-                            }
+                            // if (strip_tags($text) !== $text) {
+                            //     // If it contains HTML, use appendXML
+                            // if (@$fragment->appendXML($text)) {
+                            //     $p->appendChild($fragment);
+                            //     $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                            // }
+                            // } else {
+                            //     // If it's plain text, create a text node
+                            //     $textNode = $document->createTextNode($text);
+                            //     $p->appendChild($textNode);
+                            //     $pContent = $this->parseNodes([$p]);
+                            //     if ($pContent) {
+                            //         $blocks = array_merge($blocks, $pContent);
+                            //     }
+                            // }
                         } catch (\Exception $e) {
                             // Fallback: create a simple paragraph block with plain text
                             $blocks[] = [
@@ -966,10 +958,15 @@ class ImportController extends Controller
 
     private function attachGalleryImage($data, $featureMedia, $type)
     {
-        $gallery = new Galleryable();
-        $gallery->gallery_id = $featureMedia->id;
-        $gallery->galleryable_id = $data->id;
-        $gallery->galleryable_type = $type;
-        $gallery->save();
+        try {
+            $gallery = new Galleryable();
+            $gallery->gallery_id = $featureMedia->id;
+            $gallery->galleryable_id = $data->id;
+            $gallery->galleryable_type = $type;
+            $gallery->save();
+        } catch (\Exception $e) {
+            Log::alert('Error Message: ' . $e->getMessage());
+            Log::alert('Error Line: ' . $e->getLine());
+        }
     }
 }
