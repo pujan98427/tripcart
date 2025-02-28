@@ -1,7 +1,7 @@
 <div
     x-data="chartComponent()"
     x-init="initializeChart()"
-    class="altitude-chart before:!content-[none] rounded-lg border border-[rgb(var(--base-color-20))] px-4 pt-5 pb-3 mb-8">
+    class="altitude-chart-container before:!content-[none] rounded-lg border border-[rgb(var(--base-color-20))] px-4 pt-5 pb-3 mb-8">
     <div class="flex justify-center items-center gap-4">
         <span class="text-tc_sm text-[rgb(var(--base-color-100))]">
             Altitude Unit
@@ -29,13 +29,28 @@
             </span>
         </label>
     </div>
-    <div class="overflow-x-auto">
-        <div class="min-w-[800px] ">
+    <div class="altitude-chart mx-auto">
+        <div class="min-w-[800px] laptop-xl:min-w-full mx-auto">
             <canvas id="myChart" wire:ignore></canvas>
         </div>
     </div>
 </div>
 
+@push("styles")
+<style>
+    .altitude-chart-container {
+        container-name: altitude-chart;
+        container-type: inline-size;
+    }
+
+    @container altitude-chart (width < 800px) {
+        .altitude-chart {
+            width: 100%;
+            overflow-x: scroll;
+        }
+    }
+</style>
+@endpush
 @push("scripts")
 <script>
     document.addEventListener('alpine:init', () => {
