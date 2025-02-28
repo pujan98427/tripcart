@@ -9,6 +9,7 @@ use App\Models\Galleryable;
 use App\Models\TripDestination;
 use App\Repositories\DestinationRepository;
 use App\Response\ApiResponse;
+use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
@@ -73,6 +74,13 @@ class DestinationController extends Controller
         $validatedData['agency_id'] = $agency->id;
         $destination                = TripDestination::whereSlug($slug)->where('agency_id', $agency->id)->first();
 
+        // Create redirection if the slug is changed
+        if ($destination && $destination->slug != $validatedData['slug']) {
+            $seo = userAgency()->seo;
+
+            BulkImportRedirectionService::addNewRediretcion($destination->slug, $seo->destination, $validatedData['slug']);
+        }
+        
         if ($request->filled('gallery_id') && ($request->gallery_id != $destination->galleries->first()?->id)) {
             GalleryService::removeAllGalleryAssociations($destination->id, TripDestination::class);
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $destination->id, 'galleryable_type' => TripDestination::class]);

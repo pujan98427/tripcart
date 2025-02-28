@@ -23,6 +23,7 @@ use App\Models\TripExtraService;
 use App\Models\TripRoomSetting;
 use App\Repositories\TripRepository;
 use App\Response\ApiResponse;
+use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
@@ -93,6 +94,12 @@ class TripController extends Controller
 
         $validatedData = $request->validated();
 
+        // Create redirection if the slug is changed
+        if($trip && !$trip->initial_factory && $trip->slug != $validatedData['slug']){
+            $seo = userAgency()->seo;
+
+            BulkImportRedirectionService::addNewRediretcion($trip->slug, $seo->trip, $validatedData['slug']);
+        }
         try {
             //            if ($request->filled('slug')) {
             //                $userTripSlugs = Trip::where('user_id', auth()->id())->where('initial_factory', 0)->whereNot('slug', $trip->slug)->pluck('slug')->toArray();

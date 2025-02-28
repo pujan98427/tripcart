@@ -9,6 +9,7 @@ use App\Models\Galleryable;
 use App\Models\TripActivity;
 use App\Repositories\ActivityRepository;
 use App\Response\ApiResponse;
+use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
@@ -92,6 +93,13 @@ class ActivityController extends Controller
 
         if (in_array($request->slug, $userActivitySlugs, true)) {
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple activities']]], 422);
+        }
+
+        // Create redirection if the slug is changed
+        if ($activity && $activity->slug != $validatedData['slug']) {
+            $seo = userAgency()->seo;
+
+            BulkImportRedirectionService::addNewRediretcion($activity->slug, $seo->activity, $validatedData['slug']);
         }
 
         $validatedData['is_active'] = $request->is_active ? 1 : 0;
