@@ -250,7 +250,7 @@
                 "hasMerchantReturnPolicy": {
                     "@type": "MerchantReturnPolicy",
                     "applicableCountry": "{{ $agency->countryDetails->name??'' }}",
-                    "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+                    "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
                 }
             },
             @if(isset($rating_schemas))
