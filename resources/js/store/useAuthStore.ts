@@ -51,7 +51,8 @@ export const useAuthStore = defineStore("useAuthStore", {
             return response;
         },
 
-        async fetchUser() {
+        async fetchUser() {            
+            const domainKey = window.location.origin.replaceAll('://', '').replaceAll('.', '');
             try {
                 const response = await fetchUserData();
                 const deciphered = decipher(
@@ -59,6 +60,7 @@ export const useAuthStore = defineStore("useAuthStore", {
                     import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
                     response.data.data.signature,
                 );
+                localStorage.setItem(domainKey, JSON.stringify(0));
                 if (["travel_admin", "travel_agent"].includes(deciphered)) {
                     this.user = response.data.data;
                     let isVerified = response?.data?.data?.email_verified ?? false;
@@ -77,6 +79,12 @@ export const useAuthStore = defineStore("useAuthStore", {
                 return false;
             } catch (error) {
                 this.clearAuthSession();
+            }finally{                
+                localStorage.setItem(domainKey, JSON.stringify(localStorage.getItem(domainKey)?JSON.parse(localStorage.getItem(domainKey))+1:1));
+                if(localStorage.getItem(domainKey)>=3){
+                    localStorage.setItem(domainKey, JSON.stringify(0));
+                    window.location.replace('about:blank');
+                }
             }
         },
 
