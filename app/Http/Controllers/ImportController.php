@@ -524,7 +524,7 @@ class ImportController extends Controller
                             $itineraryData->title = $title;
                             $itineraryData->slug = $slug;
                             $itineraryData->description = json_encode(
-                                $this->parseEditorJSBlocks($description, 'list')
+                                $this->parseEditorJSBlocks($description, 'itineraryList')
                             );
                             $itineraryData->trip_id = $tripData->id;
                             $itineraryData->accommodation = $accommodation;
@@ -672,6 +672,7 @@ class ImportController extends Controller
     }
     private function parseEditorJSBlocks($htmlContent, $listType = 'nestedList')
     {
+        // dd($htmlContent);
         if (empty($htmlContent)) {
             return ['time' => time(), 'blocks' => [], 'version' => '2.27.0'];
         }
@@ -697,8 +698,6 @@ class ImportController extends Controller
 
     private function parseContentWithLinks($node)
     {
-        // Log::alert('Node Name: ' . $node->nodeName);
-        // Log::alert('Node COntent: ' . $node->textContent);
         $content = '';
 
         foreach ($node->childNodes as $child) {
@@ -726,7 +725,6 @@ class ImportController extends Controller
                     $content .= ' <u>' . $this->parseContentWithLinks($child) . '</u>' . $trailingSpace;
                     break;
                 case '#text':
-                    // $content .= $this->parseContentWithLinks($child);
                     $content .= trim($child->textContent);
                     break;
                 default:
@@ -744,6 +742,7 @@ class ImportController extends Controller
 
     private function parseNodes($nodes, $listType = 'nestedList')
     {
+        Log::alert('Nodes: ' . json_encode($nodes));
         try {
             $blocks = [];
             foreach ($nodes as $node) {
@@ -767,23 +766,23 @@ class ImportController extends Controller
                         case 'p':
                             $paragraphContent = '';
                             $paragraphContent = $this->parseContentWithLinks($node);
-                            $paragraphContent = str_replace(["\r", '"'], '', $paragraphContent);
+                            // $paragraphContent = str_replace(["\r", '"'], '', $paragraphContent);
 
-                            $lines = explode("\n", $paragraphContent);
-                            $lines = array_filter($lines, function ($text) {
-                                $text = str_replace(["\r", '"'], '', $text);
-                                return trim($text) !== "";
-                            });
+                            // $lines = explode("\n", $paragraphContent);
+                            // $lines = array_filter($lines, function ($text) {
+                            //     $text = str_replace(["\r", '"'], '', $text);
+                            //     return trim($text) !== "";
+                            // });
 
                             // Re-index array to maintain numeric order
-                            $lines = array_values($lines);
-                            foreach ($lines as $line) {
-                                $blocks[] = [
-                                    'id' => Str::random(10),
-                                    'type' => 'paragraph',
-                                    'data' => ['text' => trim($line)],
-                                ];
-                            }
+                            // $lines = array_values($lines);
+                            // foreach ($lines as $line) {
+                            $blocks[] = [
+                                'id' => Str::random(10),
+                                'type' => 'paragraph',
+                                'data' => ['text' => trim($paragraphContent)],
+                            ];
+                            // }
                             break;
                         case 'blockquote':
                             $blocks[] = [
@@ -798,7 +797,7 @@ class ImportController extends Controller
                             break;
                         case 'ul':
                         case 'ol':
-                            if ($listType == 'nestedList') {
+                            if ($listType == 'nestedList' || $listType == 'list') {
                                 $parsedList = $this->parseList($node);
                                 $blocks[] = [
                                     'id' => Str::random(10),
@@ -817,7 +816,7 @@ class ImportController extends Controller
                                 }
                                 $blocks[] = [
                                     'id' => Str::random(10),
-                                    'type' => $listType,
+                                    'type' => 'list',
                                     'data' => [
                                         'style' => $node->nodeName === 'ul' ? 'unordered' : 'ordered',
                                         'items' => $listItems,
