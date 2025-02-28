@@ -15,6 +15,7 @@ class TripPackage extends Model
 
     protected $fillable = [
         'name',
+        'slug',
         'trip_id',
         'label',
         'is_default',

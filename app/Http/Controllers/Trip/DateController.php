@@ -116,7 +116,7 @@ class DateController extends Controller
                             'selling_price'       => $price['sellingPrice'],
                             'selling_type'        => $price['sellingType'],
                             'group_discount_type' => $price['groupDiscountType'],
-                            'crossed_price'       => $price['crossedPrice'],
+                            'crossed_price'       => $price['crossedPrice'] ?? null,
                             'has_group_discount'  => $price['isSellingPriceChanged'],
                         ]
                     );
@@ -175,7 +175,6 @@ class DateController extends Controller
             return response()->json(['dates' => DateResource::collection($trip->dates), 'message' => 'Created successfully']);
         } catch (\Exception $e) {
             DB::rollBack();
-            dd($e);
         }
     }
 

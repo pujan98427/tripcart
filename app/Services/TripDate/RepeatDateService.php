@@ -272,7 +272,7 @@ class RepeatDateService
     {
         // Getting the trip date with prices and group discounts
         $tripDate = TripDate::where('id', $id)->with([
-            'prices' => fn($query) => $query->with('groupDiscounts')
+            'prices' => fn($query) => $query->with(['groupDiscounts', 'tripPackage:id,slug']),
         ])->first();
 
 //        for multiple packages, get the default package id
@@ -332,7 +332,7 @@ class RepeatDateService
                 $packageSellingPrice = (int) $price->selling_price;
                 $packageCrossedPrice = (int) $price->crossed_price;
                 return [
-                    $price->trip_package_id => [
+                    $price->tripPackage->slug => [
                         'selling'             => $packageSellingPrice,
                         'crossed'             => $packageCrossedPrice,
                         'discount'            => $packageCrossedPrice > $packageSellingPrice ? $packageCrossedPrice - $packageSellingPrice : null,

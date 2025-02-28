@@ -45,9 +45,4 @@ class TripDate extends Model
     {
         return $this->belongsTo(Trip::class);
     }
-
-    public function tripPackages()
-    {
-        return $this->belongsToMany(TripPackage::class);
-    }
 }

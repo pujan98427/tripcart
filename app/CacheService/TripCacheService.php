@@ -4,17 +4,13 @@ namespace App\CacheService;
 
 use App\Http\Resources\Frontend\TripResource;
 use App\Models\RatingReview;
-use App\Models\Review;
 use App\Models\Trip;
 use App\Models\TripPrice;
-use App\Services\BuilderFrontendService;
-use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\Tour\TourService;
 use App\Services\TripDate\NextDepartureService;
 use App\Traits\AgencyHomePage;
 use App\Traits\ValidatesClassName;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 
 class TripCacheService extends BaseCacheService
@@ -60,6 +56,7 @@ class TripCacheService extends BaseCacheService
                 $this->updatePackageCache($tour);
             }
         } catch (\Exception $e) {
+            Log::error($e->getMessage());
             $this->resetCache($tour);
         }
     }

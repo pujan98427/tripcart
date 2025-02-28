@@ -30,7 +30,7 @@ class TripMultiPackageResource extends JsonResource
 
         return [
             'general' => [
-                'slug'       => $this->id,
+                'slug'       => $this->slug,
                 'name'       => $this->name,
                 'label'      => $this->label,
                 'is_default' => (bool) $this->is_default,

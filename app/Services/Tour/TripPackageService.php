@@ -30,6 +30,9 @@ class TripPackageService
             $tripPriceCategories = $categories->mapWithKeys(fn($category) => [$category->slug => $category->id])->all();
             $defaultCategory = $categories->firstWhere('is_default', 1);
 
+            // Ensure trip has at least one date
+            $this->ensureTripHasDate($trip);
+
             $tripDates = $trip->dates()->with('prices')->get();
 
             // Prepare data for bulk insertion
@@ -43,7 +46,8 @@ class TripPackageService
                 }
 
                 $package = TripPackage::query()->updateOrCreate([
-                    'id' => $packageData['general']['slug'],
+                    'id'   => $packageData['general']['slug'],
+                    'slug' => array_key_exists('slug', $packageData) ? $packageData['slug'] : Str::random(),
                 ],[
                     'trip_id'     => $trip->id,
                     'name'        => $packageData['general']['name'],
@@ -57,9 +61,6 @@ class TripPackageService
                     $packageIdsToUpdatedOrCreated[] = $package->id;
                 }
 
-                // Ensure trip has at least one date
-                $this->ensureTripHasDate($trip);
-
                 foreach ($packageData['priceCategories'] as $category) {
                     $tripPrice = TripPrice::create([
                         'trip_id'                => $trip->id,
@@ -67,7 +68,7 @@ class TripPackageService
                         'is_default'             => $package->is_default && ($category['key'] == $defaultCategory->slug),
                         'trip_package_id'        => $package->id,
                         'selling_price'          => $category['selling_price'],
-                        'crossed_price'          => $category['crossed_price'],
+                        'crossed_price'          => $category['crossed_price'] ?? null,
                         'min_pax'                => $category['min_pax'],
                         'max_pax'                => $category['max_pax'],
                         'has_group_discount'     => $category['is_group_discount_enabled'],
@@ -200,7 +201,7 @@ class TripPackageService
                     'trip_price_category_id' => $tripPrice->trip_price_category_id,
                     'trip_package_id'        => $tripPrice->trip_package_id,
                     'selling_price'          => $category['selling_price'],
-                    'crossed_price'          => $category['crossed_price'],
+                    'crossed_price'          => $category['crossed_price'] ?? null,
                     'selling_type'           => 'per_person', // Default value
                     'group_discount_type'    => GroupDiscountType::GROUP_RANGE_DISCOUNT->value,
                     'has_group_discount'     => false,
