@@ -65,7 +65,7 @@ export const useImportStore = defineStore("useImportStore", {
             this.fetchPostLoading = true;
             let posts = [];
             const response = await fetchData({
-                websiteUrl: `${this.websiteUrl}/wp-json/tripcart/v1/all-posts?nocache`,
+                websiteUrl: `${this.websiteUrl}/wp-json/tripcart/v1/posts?nocache`,
             });
             posts = response.data.data;
             this.allPosts = posts;
