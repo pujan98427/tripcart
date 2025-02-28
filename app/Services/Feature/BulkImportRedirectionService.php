@@ -114,4 +114,52 @@ class BulkImportRedirectionService
             'redirections' => $redirections
         ];
     }
+
+    private static function getFullUrl($seoSlug, $slug)
+    {
+        return userDomain() . '/' . $seoSlug . '/' . $slug . '/';
+    }
+    
+
+    public static function addNewRediretcion($oldSlug, $seoSlug, $newSlug) 
+    {
+        // Get the formatted url for redirection
+        $oldUrl = self::getFullUrl($seoSlug, $oldSlug);
+        $newUrl = self::getFullUrl($seoSlug, $newSlug);
+
+        // Create the redirection array
+        $redirection = [
+            'from' => $oldUrl,
+            'to' => $newUrl,
+            'type' => [
+                'name'=> "301 - Permanent Redirect",
+                'value'=> "301" 
+            ]
+        ];
+
+        $agency = userAgency();
+        $feature = $agency->feature;
+        // Validate the redirection with the rules
+        $validatedRedirection = self::validateAllRedirections([$redirection]);
+
+        // Checking if an existing redirection with same from or to url exists
+        if(count($validatedRedirection['errorIndex']) > 0){
+            $existingRedirection = $feature->redirections()->where('from', $redirection['from'])->orWhere('from', $redirection['to'])->first();
+            if($existingRedirection){
+                $existingRedirection->delete();
+            }
+        }
+
+        // Create the redirection
+        $feature->redirections()->create([
+            'agency_id' => $agency->id,
+            'feature_id' => $feature->id,
+            'from' => $redirection['from'],
+            'to' => $redirection['to'],
+            'type' => json_encode([
+                'name' => $redirection['type']['name'],
+                'value' => $redirection['type']['value'],
+            ]),
+        ]);
+    }
 }
