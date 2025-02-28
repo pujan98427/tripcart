@@ -156,7 +156,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                             :itineraries="$itineraries"
                             :durationType="$durationType"
                             :galleries="$galleries"
-                            :agency="$agency" />
+                            :agency="$agency"   />
                     </section>
                     @endif
 
@@ -165,7 +165,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                         id="includeExclude"
                         class="include-exclude lg:mb-16 mb-8 scroll-mt-16">
                         <livewire:trip-include-exclude
-                            :includeExcludes="$includeExcludes" />
+                            :includeExcludes="$includeExcludes"   />
                     </section>
                     @endif
                     {{-- <section--}}
@@ -190,7 +190,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                             :soldOutFormInfo="$soldOutFormInfo"
                             :groupSizeTitles="$groupSizeTitles"
                             :show_custom_booking_link="$show_custom_booking_link"
-                            :custom_booking_link="$custom_booking_link" />
+                            :custom_booking_link="$custom_booking_link"  />
                     </section>
                     @endif
 
@@ -209,7 +209,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                             :review_label="$review_label"
                             :tripadvisor_reviews="$tripadvisor_reviews"
                             :google_reviews="$google_reviews"
-                            :trustpilot_reviews="$trustpilot_reviews" />
+                            :trustpilot_reviews="$trustpilot_reviews"   />
                     </section>
                     @endif
 

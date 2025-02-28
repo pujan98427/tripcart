@@ -3,7 +3,7 @@
         <h2 class="text-tc_4xl itinerary-title ">{{ $tripItineraryTitle }}</h2>
  
         @if($shouldShowItineraryButton)
-        <div class="flex items-center gap-2 itinerary-btn" >
+        <div class="flex items-center gap-2 itinerary-btn" lazy>
             <span class="[rgb(var(--base-color-80))] expand-btn text-tc_xs font-medium whitespace-nowrap">{{ $translations['Expand all'] }}</span>
             <button type="button"
                     @click="enable_switch = !enable_switch; $dispatch('state-show-all-itineraries', enable_switch)"
