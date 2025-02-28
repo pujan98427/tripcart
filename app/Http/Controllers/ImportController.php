@@ -506,7 +506,7 @@ class ImportController extends Controller
                     if (!blank($itineraries)) {
                         foreach ($itineraries as $key => $value) {
                             $title = data_get($value, 'title', "");
-                            $slug = Str::slug($title);
+                            $slug = Str::slug(Str::limit($title, 200));
                             $description = data_get($value, 'description', [], "");
                             $originalSlug = $slug;
                             $accommodation = data_get($value, 'sleep_modes', "");
@@ -893,7 +893,10 @@ class ImportController extends Controller
                                 // If it's plain text, create a text node
                                 $textNode = $document->createTextNode($text);
                                 $p->appendChild($textNode);
-                                $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                                $pContent = $this->parseNodes([$p]);
+                                if ($pContent) {
+                                    $blocks = array_merge($blocks, $pContent);
+                                }
                             }
                         } catch (\Exception $e) {
                             // Fallback: create a simple paragraph block with plain text
