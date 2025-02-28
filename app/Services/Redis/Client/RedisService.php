@@ -67,7 +67,17 @@ class RedisService extends ClientRedisService
     {
         return parent::getInfo($this->serviceKey($key));
     }
-
+    /**
+     * Delete all keys matching a specific pattern.
+     *
+     * @param string $pattern The pattern to match keys.
+     * @return int The number of keys deleted.
+     */
+    public function deleteMatching(string $pattern): int
+    {
+        $key= Str::snake(str_replace('-', '_', clientDomainKey())).'*'.$pattern;
+        return parent::deleteMatching($key);
+    }
     /**
      * Get the client-specific domain key prefix.
      *
