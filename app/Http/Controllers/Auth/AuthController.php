@@ -429,6 +429,7 @@ class AuthController extends Controller
                 if(!$newUser){
                     $permissions = $user->getPermissionNames()->toArray();
                     $permissionName = $this->resolvePermissionName($permissions);
+                    $permissionName = array_unique($permissionName);
                     $authUser->notify(new UserJoinedNotification($authUser, $user, $permissionName));
                 }
             }
@@ -483,6 +484,7 @@ class AuthController extends Controller
              */
             $permissions = $user->getPermissionNames()->toArray();
             $permissionName = $this->resolvePermissionName($permissions);
+            $permissionName = array_unique($permissionName);
             $roles = '';
             if ($permissionName) {
                 $roles = implode(', ', $permissionName);
