@@ -6,7 +6,7 @@
         {{-- trip advisor --}}
         @if ($tripadvisor_reviews)
             <div class="space-y-6 scroll-mt-16" id="tripadvisor-review">
-                <div class="flex items-center gap-4" >
+                <div class="flex items-center gap-4" lazy >
                     <div
                         class="w-16 h-16 flex items-center justify-center rounded-full text-white bg-[#00AA6C]"
                     >
@@ -148,7 +148,7 @@
         {{-- google review --}}
         @if ($google_reviews)
             <div class="space-y-6 scroll-mt-16" id="google-review">
-                <div class="flex items-center gap-4" >
+                <div class="flex items-center gap-4" lazy >
                     <div
                         class="w-16 h-16 flex items-center justify-center rounded-full bg-[#FBBC05]"
                     >
@@ -206,7 +206,7 @@
                 </div>
 
                 <div
-                    class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6" 
+                    class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6" lazy
                 >
                     @foreach ($googleData as $google_review)
                         <div class="" >
@@ -298,7 +298,7 @@
         {{-- trust pilot --}}
         @if ($trustpilot_reviews)
             <div class="space-y-6 scroll-mt-16" id="trustpilot-review">
-                <div class="flex items-center gap-4" >
+                <div class="flex items-center gap-4" lazy >
                     <div
                         class="w-16 h-16 flex items-center justify-center rounded-full bg-[#29B062]"
                     >
@@ -351,7 +351,7 @@
                 </div>
 
                 <div
-                    class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6" 
+                    class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6" lazy
                 >
                     @foreach ($trustpilotData as $trustpilot_review)
                         <div class="">

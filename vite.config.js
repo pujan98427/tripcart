@@ -51,6 +51,7 @@ export default defineConfig((configEnv) => {
                 
             }),
         ],
+       
         resolve: {
             alias: {
                 "@": path.resolve(__dirname, "resources/js/"),
