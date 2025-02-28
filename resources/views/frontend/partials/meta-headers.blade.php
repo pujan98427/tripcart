@@ -162,7 +162,20 @@
         $itineraryImages = $itineraries?collect(flatten(collect($itineraries)->pluck('images')->toArray()))->pluck('image')->toArray():[];  
         $galleryImages = array_merge($galleryImages, $slideGalleryImages, $itineraryImages);
         $galleryImages = array_unique($galleryImages);
-        $priceValidUntil = optional(optional($dates)[count($dates) - 1])[count(optional($dates)[count($dates) - 1]) - 1]['end']['date'] ? date('Y-m-d', strtotime(optional(optional($dates)[count($dates) - 1])[count(optional($dates)[count($dates) - 1]) - 1]['end']['date'])) : null;
+        $priceValidUntil = null;
+        if (is_array($dates) && count($dates) > 0) {
+            $lastDates = last($dates); // Get the last element of $dates
+
+            if (is_array($lastDates) && count($lastDates) > 0) {
+                $lastSubArray = last($lastDates); // Get the last element of the sub-array
+                $endDate = data_get($lastSubArray, 'end.date'); // Use data_get() for safe retrieval
+
+                if ($endDate) {
+                    $priceValidUntil = date('Y-m-d', strtotime($endDate));
+                }
+            }
+        }
+
         $itineraryItems = $itineraries?collect($itineraries)->map(function ($day, $index) {
                 return [
                     "@type" => "ListItem",
