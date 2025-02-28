@@ -837,7 +837,7 @@ class ImportController extends Controller
                                 $row = [];
                                 foreach ($tr->childNodes as $cell) {
                                     if ($cell->nodeName === 'th' || $cell->nodeName === 'td') {
-                                        $row[] = trim($cell->textContent);
+                                        $row[] = trim($this->parseContentWithLinks($cell));
                                     }
                                 }
                                 if (!empty($row)) {
