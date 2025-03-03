@@ -297,7 +297,7 @@ const fetchCategories = async (): void => {
                             v-model="filters.search_category"
                             valueKey="value"
                             nameKey="label"
-                            class="mt-2 font-medium"
+                            class="font-medium"
                             listClass="font-medium"
                         />
                     </fieldset>
