@@ -573,7 +573,7 @@ async function saveAllRedirections() {
                                                     </a>
                                                 </td>
                                                 <td
-                                                    class="px-6 py-4 text-base-60 text-sm"
+                                                    class="px-6 py-4 text-base-60 text-sm whitespace-nowrap"
                                                 >
                                                     {{ redirect.type.name }}
                                                 </td>
