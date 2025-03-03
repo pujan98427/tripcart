@@ -7,6 +7,7 @@ use Livewire\Component;
 class ItineraryAccordion extends Component
 {
     public $index = '';
+    public $itinerary_index = '';
     public $total_itineraries = '';
     public $title = '';
     public $description = '';
@@ -25,6 +26,7 @@ class ItineraryAccordion extends Component
     public function mount($index, $total_itineraries, $title, $description, $day, $images, $images_count, $meals, $accommodation, $activeAccordion, $durationType, $tripType, $galleries): void
     {
         $this->index             = $index;
+        $this->itinerary_index   = $index;
         $this->total_itineraries = $total_itineraries;
         $this->title             = $title;
         $this->description       = $description;

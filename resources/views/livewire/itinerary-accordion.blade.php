@@ -34,8 +34,8 @@
                     <div class="space-y-6">
                         <div class="editor-content">
 {{--                            <x-editor-description :content="$description" />--}}
-                            <div id="editorJsItinerary{{$index}}"></div>
-                            <textarea type="hidden" id="blocksItinerary{{$index}}" class="hidden" name="blocks"
+                            <div id="editorJsItinerary{{$itinerary_index}}"></div>
+                            <textarea type="hidden" id="blocksItinerary{{$itinerary_index}}" class="hidden" name="blocks"
                                       hidden>{{ $description }}</textarea>
                         </div>
                         <div>
@@ -43,7 +43,7 @@
                                 <div
                                     class="sm:grid sm:grid-cols-3 max-[640px]:flex max-[640px]:item-center gap-2 max-[640px]:overflow-x-auto sm:overflow-hidden"
                                 >
-                                    @foreach ($images as $image)
+                                    @foreach ($images as $index => $image)
                                         <a
                                             class="relative image-link group max-h-[150px] max-[640px]:min-w-[207px]"
                                             aria-label="link"
@@ -220,7 +220,7 @@
         window.editors = window.editors || [];
         //     push includes and excludes editor to window.editors
         window.editors.push(
-            { editorId: "editorJsItinerary{{$index}}", blocksId: "blocksItinerary{{$index}}" },
+            { editorId: "editorJsItinerary{{$itinerary_index}}", blocksId: "blocksItinerary{{$itinerary_index}}" },
         );
     </script>
 @endpush
