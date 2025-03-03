@@ -71,7 +71,28 @@
         @endif
     </div>
 </div>
-<script src="{{ asset('js/fslightbox.js') }}" defer></script>
+<script>
+    let fsLightboxLoaded = false;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load on hover or touch
+        const targets = document.querySelectorAll('.image-link, .gallery-btn');
+        targets.forEach(target => {
+            target.addEventListener('mouseenter', loadFsLightbox, { once: true });
+            target.addEventListener('touchstart', loadFsLightbox, { once: true });
+        });
+
+        function loadFsLightbox() {
+            if (fsLightboxLoaded) return;
+            fsLightboxLoaded = true;
+
+            const script = document.createElement('script');
+            script.src = "{{ secure_asset('js/fslightbox.js') }}";
+            script.defer = true;
+            document.head.appendChild(script);
+        }
+    });
+</script>
 <script>
     // Preloading the featured image
     document.addEventListener('DOMContentLoaded', function() {
