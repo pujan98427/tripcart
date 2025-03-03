@@ -145,6 +145,21 @@ watch(
     },
 );
 
+const statusOptions = [
+    {
+        value: null,
+        label: "All",
+    },
+    {
+        value: "published",
+        label: "Published",
+    },
+    {
+        value: "draft",
+        label: "Draft",
+    },
+];
+
 function paginationData(pagination_param, page_no) {
     switch (pagination_param) {
         case "prev":
@@ -200,7 +215,7 @@ async function fetchPages() {
         <Heading />
 
         <aside-menu />
-        <main class="pl-[282px] bg-white min-h-full overflow-hidden">
+        <main class="pl-[282px] bg-white min-h-full">
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <div class="">
                     <div class="flex items-center justify-between">
@@ -220,62 +235,6 @@ async function fetchPages() {
                                 class="max-w-[320px]"
                                 v-model="filters.search_blog_page"
                             />
-                            <fieldset class="grow max-w-[256px]">
-                                <label class="text-sm block text-base-100 font-medium"
-                                    >Choose Status</label
-                                >
-                                <SelectField
-                                    :lists="[
-                                        {
-                                            value: null,
-                                            label: 'All',
-                                        },
-                                        {
-                                            value: 'published',
-                                            label: 'Published',
-                                        },
-                                        {
-                                            value: 'draft',
-                                            label: 'Draft',
-                                        }
-                                    ]"
-                                    v-model="filters.search_status"
-                                    valueKey="value"
-                                    nameKey="label"
-                                    class="mt-2 font-medium"
-                                    listClass="font-medium"
-                                />
-                            </fieldset>
-                            <fieldset class="grow max-w-[256px]">
-                                <label class="text-sm block text-base-100 font-medium"
-                                    >Pagination</label
-                                >
-                                <SelectField
-                                    :lists="[
-                                        {
-                                            value: 10,
-                                            label: '10 per page',
-                                        },
-                                        {
-                                            value: 20,
-                                            label: '20 per page',
-                                        },
-                                        {
-                                            value: 50,
-                                            label: '50 per page',
-                                        },
-                                        {
-                                            value: 100,
-                                            label: '100 per page',
-                                        }
-                                    ]"
-                                    v-model="filters.perPage"
-                                    valueKey="value"
-                                    nameKey="label"
-                                    class="mt-2 font-medium"
-                                    listClass="font-medium"
-                                />
-                            </fieldset>
 
                             <router-link
                                 :to="{ name: 'blog-page-create' }"
@@ -288,16 +247,36 @@ async function fetchPages() {
                             </router-link>
                         </div>
                     </div>
+                    <div class="border-t border-base-30 my-6"></div>
                     <div
-                        class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
-                    ></div>
-
+                        class="flex items-center rounded border border-base-30 overflow-hidden w-fit"
+                    >
+                        <label
+                            v-for="(option, index) in statusOptions"
+                            :key="option.value"
+                            class="flex-1 cursor-pointer border-r border-base-30 last:border-r-0"
+                        >
+                            <input
+                                type="radio"
+                                :value="option.value"
+                                name="upcoming-tours-filter"
+                                :checked="index === 0"
+                                class="sr-only peer"
+                                v-model="filters.search_status"
+                            />
+                            <span
+                                class="flex items-center text-center min-h-11 py-2.5 px-4 text-sm font-semibold whitespace-nowrap text-base-70 bg-white peer-checked:bg-base-20 peer-checked:text-base-100 peer-hover:bg-base-20 peer-hover:text-base-100 peer-focus:ring-2 peer-focus-visible:ring-primary-100 transition-colors"
+                            >
+                                {{ option.label }}
+                            </span>
+                        </label>
+                    </div>
                     <div class="-mt-6" v-if="loading">
                         <TableLoader />
                     </div>
                     <div
                         v-else
-                        class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
+                        class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden mt-4"
                     >
                         <EmptyCase
                             v-if="pages.data?.length < 1 && !loading"
@@ -328,7 +307,7 @@ async function fetchPages() {
                                         <span class=" ">Title </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
                                     >
                                         Status
                                     </th>
@@ -338,7 +317,7 @@ async function fetchPages() {
                                         Date Added
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-sm"
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                                     >
                                         Actions
                                     </th>
@@ -350,10 +329,10 @@ async function fetchPages() {
                                     :key="index"
                                 >
                                     <tr
-                                        class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
+                                        class="odd:bg-base-150 rounded-2xl border-b even:bg-base-10 border-base-20 last:border-b-0"
                                     >
                                         <td
-                                            class="px-6 py-4 tablet-md:min-w-[300px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                            class="px-6 py-4 tablet-md:min-w-[600px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
                                         >
                                             <span
                                                 class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
@@ -392,7 +371,7 @@ async function fetchPages() {
                                             </span>
                                         </td>
 
-                                        <td class="px-6 py-4">
+                                        <td class="px-6 py-4 text-center">
                                             <span
                                                 v-if="page.published"
                                                 class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
@@ -404,20 +383,19 @@ async function fetchPages() {
                                                 >Draft</span
                                             >
                                         </td>
-                                        <td class="px-6 py-4 text-sm">
+                                        <td class="px-6 py-4 text-sm text-base-70">
                                             <span class="whitespace-nowrap">
                                                 {{ page.created_at }}
                                             </span>
                                         </td>
 
                                         <td
-                                            class="px-6 py-4 text-center whitespace-nowrap"
+                                            class="px-6 py-4 whitespace-nowrap"
                                         >
                                             <span class="space-x-4">
                                                 <PreviewLink
                                                     :url="`${authStore.user.agency_domain}/${page.published ? '' : 'preview/'}${page.parent_slug ? `${page.parent_slug}/` : ''}${page.slug}/`"
                                                 />
-
 
                                                 <router-link
                                                     :to="{
@@ -492,13 +470,55 @@ async function fetchPages() {
                             ></MultiDelete>
                         </table>
                     </div>
-                    <div class="mt-8">
+                    <div class="flex items-center justify-between flex-wrap">
+                        <fieldset
+                            class="flex items-center gap-2 pt-5 flex-shrink-0"
+                        >
+                            <label
+                                class="text-sm block text-base-100 font-medium"
+                                >Rows per page</label
+                            >
+                            <SelectField
+                                :lists="[
+                                    {
+                                        value: 10,
+                                        label: '10',
+                                    },
+                                    {
+                                        value: 20,
+                                        label: '20',
+                                    },
+                                    {
+                                        value: 50,
+                                        label: '50',
+                                    },
+                                    {
+                                        value: 100,
+                                        label: '100',
+                                    },
+                                ]"
+                                v-model="filters.perPage"
+                                valueKey="value"
+                                nameKey="label"
+                                class="min-w-[88px]"
+                                buttonClass="flex items-center h-9 bg-white border border-dark text-base-100 sm:text-sm pl-4 pr-10"
+                            />
+                            <span
+                                class="text-base-100 text-sm font-medium ml-2"
+                            >
+                                <span class="font-bold">
+                                    {{ pages.meta?.from }} -
+                                    {{ pages.meta?.to }}
+                                </span>
+                                of {{ pages.meta?.total }}
+                            </span>
+                        </fieldset>
                         <Pagination
                             v-if="
                                 pages.meta && pages.meta.total > filters.perPage
                             "
                             :meta="pages.meta"
-                            :class="'pb-0'"
+                            :class="'pb-0 gap-2 pt-5 !px-0'"
                             :links="pages.links"
                             @buttonClicked="paginationData"
                         ></Pagination>

@@ -236,7 +236,9 @@ const fetchCategories = async (): void => {
         <main class="pl-[282px] bg-white min-h-full">
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-3xl text-base-90">
+                    <h2
+                        class="inline-flex text-3xl text-base-90 items-center gap-2"
+                    >
                         Posts
                         <span
                             class="text-[12px] inline-block text-white bg-alert-green font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
@@ -289,9 +291,7 @@ const fetchCategories = async (): void => {
                     </div>
 
                     <fieldset class="grow max-w-[192px]">
-                        <label class="sr-only"
-                            >Category</label
-                        >
+                        <label class="sr-only">Category</label>
                         <SelectField
                             :lists="categories"
                             v-model="filters.search_category"
@@ -414,7 +414,7 @@ const fetchCategories = async (): void => {
                                                 >Draft</span
                                             >
                                         </td>
-                                        <td class="px-6 py-4 text-sm">
+                                        <td class="px-6 py-4 text-sm text-base-70">
                                             <span class="whitespace-nowrap">
                                                 {{ post.created_at }}
                                             </span>
