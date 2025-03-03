@@ -163,7 +163,6 @@
             lightbox.open(startIndex);
         } catch (error) {
             console.error('Error loading gallery:', error);
-            alert('Failed to load gallery. Please try again.');
         }
     }
 
