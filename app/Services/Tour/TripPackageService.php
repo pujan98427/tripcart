@@ -39,15 +39,15 @@ class TripPackageService
             $groupDiscounts               = [];
             $tripDatePrices               = [];
             $toDeleteTripDatePrices       = [];
-            $packageIdsToUpdatedOrCreated = [];
+            $packageSlugsToUpdatedOrCreated = [];
             foreach ($request['packages'] as $packageData) {
                 if (!empty($packageData['general']['slug'])) {
-                    $packageIdsToUpdatedOrCreated[] = $packageData['general']['slug'];
+                    $packageSlugsToUpdatedOrCreated[] = $packageData['general']['slug'];
                 }
 
                 $package = TripPackage::query()->updateOrCreate([
-                    'id'   => $packageData['general']['slug'],
-                    'slug' => array_key_exists('slug', $packageData) ? $packageData['slug'] : Str::random(),
+//                    'id'   => $packageData['general']['slug'],
+                    'slug' => ($packageData['general']['slug']) ??  Str::random(),
                 ],[
                     'trip_id'     => $trip->id,
                     'name'        => $packageData['general']['name'],
@@ -58,7 +58,7 @@ class TripPackageService
                 ]);
 
                 if ($package->wasRecentlyCreated) {
-                    $packageIdsToUpdatedOrCreated[] = $package->id;
+                    $packageSlugsToUpdatedOrCreated[] = $package->slug;
                 }
 
                 foreach ($packageData['priceCategories'] as $category) {
@@ -98,7 +98,7 @@ class TripPackageService
                 }
             }
 //            delete packages that are not in the updated list
-            $trip->packages()->whereNotIn('id', $packageIdsToUpdatedOrCreated)->delete();
+            $trip->packages()->whereNotIn('slug', $packageSlugsToUpdatedOrCreated)->delete();
 
 //            delete single package trip date prices
             $toDeleteTripDatePrices = array_filter($toDeleteTripDatePrices);
