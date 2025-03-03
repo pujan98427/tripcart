@@ -633,16 +633,23 @@ class ImportController extends Controller
                     $iframe = data_get($map, 'iframe', '');
                     $mapType = (!blank($iframe)) ? 'iframe' : 'image';
 
+                    $map = $tripData->map()->updateOrCreate(['trip_id' => $tripData->id], [
+                        'title' => $sectionTitle,
+                        'iframe' => $iframe,
+                        'map_type' => $mapType,
+                    ]);
+
                     if ($mapImage) {
                         $image = $this->parseCoverImage($mapImage);
-                        $this->attachGalleryImage($tripData, $image, TripMap::class);
+                        GalleryService::removeAllGalleryAssociations($map->id, TripMap::class);
+                        if ($image) {
+                            GalleryService::updateOrCreateGalleryAssociations([
+                                'gallery_id' => $image->id,
+                                'galleryable_id' => $map->id,
+                                'galleryable_type' => TripMap::class
+                            ]);
+                        }
                     }
-
-                    $mapData = TripMap::firstOrNew(['trip_id' => $tripData->id]);
-                    $mapData->title = $sectionTitle;
-                    $mapData->iframe = $iframe;
-                    $mapData->map_type = $mapType;
-                    $mapData->save();
                 }
             }
             DB::commit();
@@ -653,23 +660,6 @@ class ImportController extends Controller
         }
     }
 
-    private function parseEditorJSBlocksOld($htmlContent)
-    {
-        $document = new DOMDocument();
-        libxml_use_internal_errors(true);
-        $document->loadHTML('<?xml encoding="utf-8" ?>' . $htmlContent);
-        libxml_clear_errors();
-
-        $body = $document->getElementsByTagName('body')->item(0);
-
-        if (!$body) {
-            return ['time' => time(), 'blocks' => [], 'version' => '2.27.0'];
-        }
-
-        $blocks = $this->parseNodes($body->childNodes);
-
-        return ['time' => time(), 'blocks' => $blocks, 'version' => '2.27.0'];
-    }
     private function parseEditorJSBlocks($htmlContent, $listType = 'nestedList')
     {
         // dd($htmlContent);
@@ -742,7 +732,6 @@ class ImportController extends Controller
 
     private function parseNodes($nodes, $listType = 'nestedList')
     {
-        Log::alert('Nodes: ' . json_encode($nodes));
         try {
             $blocks = [];
             foreach ($nodes as $node) {
@@ -766,23 +755,11 @@ class ImportController extends Controller
                         case 'p':
                             $paragraphContent = '';
                             $paragraphContent = $this->parseContentWithLinks($node);
-                            // $paragraphContent = str_replace(["\r", '"'], '', $paragraphContent);
-
-                            // $lines = explode("\n", $paragraphContent);
-                            // $lines = array_filter($lines, function ($text) {
-                            //     $text = str_replace(["\r", '"'], '', $text);
-                            //     return trim($text) !== "";
-                            // });
-
-                            // Re-index array to maintain numeric order
-                            // $lines = array_values($lines);
-                            // foreach ($lines as $line) {
                             $blocks[] = [
                                 'id' => Str::random(10),
                                 'type' => 'paragraph',
                                 'data' => ['text' => trim($paragraphContent)],
                             ];
-                            // }
                             break;
                         case 'blockquote':
                             $blocks[] = [
@@ -837,7 +814,7 @@ class ImportController extends Controller
                                 $row = [];
                                 foreach ($tr->childNodes as $cell) {
                                     if ($cell->nodeName === 'th' || $cell->nodeName === 'td') {
-                                        $row[] = trim($cell->textContent);
+                                        $row[] = trim($this->parseContentWithLinks($cell));
                                     }
                                 }
                                 if (!empty($row)) {
@@ -877,25 +854,9 @@ class ImportController extends Controller
                             $document = new DOMDocument();
                             $p = $document->createElement('p');
                             $fragment = $document->createDocumentFragment();
-
-                            // Clean and validate the text
-                            $text = str_replace(["\r", '"'], '', $text);
-
-                            // Check if text contains HTML
-                            if (strip_tags($text) !== $text) {
-                                // If it contains HTML, use appendXML
-                                if (@$fragment->appendXML($text)) {
-                                    $p->appendChild($fragment);
-                                    $blocks = array_merge($blocks, $this->parseNodes([$p]));
-                                }
-                            } else {
-                                // If it's plain text, create a text node
-                                $textNode = $document->createTextNode($text);
-                                $p->appendChild($textNode);
-                                $pContent = $this->parseNodes([$p]);
-                                if ($pContent) {
-                                    $blocks = array_merge($blocks, $pContent);
-                                }
+                            if (@$fragment->appendXML($text)) {
+                                $p->appendChild($fragment);
+                                $blocks = array_merge($blocks, $this->parseNodes([$p]));
                             }
                         } catch (\Exception $e) {
                             // Fallback: create a simple paragraph block with plain text
@@ -966,10 +927,14 @@ class ImportController extends Controller
 
     private function attachGalleryImage($data, $featureMedia, $type)
     {
-        $gallery = new Galleryable();
-        $gallery->gallery_id = $featureMedia->id;
-        $gallery->galleryable_id = $data->id;
-        $gallery->galleryable_type = $type;
-        $gallery->save();
+        try {
+            $gallery = new Galleryable();
+            $gallery->gallery_id = $featureMedia->id;
+            $gallery->galleryable_id = $data->id;
+            $gallery->galleryable_type = $type;
+            $gallery->save();
+        } catch (\Exception $e) {
+            Log::alert('Error Message: ' . $e->getMessage() . ' ' . $e->getLine());
+        }
     }
 }
