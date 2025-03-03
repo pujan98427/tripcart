@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('currency_exchange_providers', function (Blueprint $table) {
             $table->id();
             $table->string('provider_name');
-            $table->string('provider_url');
-            $table->string('api_key');
-            $table->json('exchange_rate');
-            $table->string('base_currency');
+            $table->string('provider_url')->nullable();
+            $table->string('api_key')->nullable();
+            $table->json('exchange_rate')->nullable();
+            $table->string('base_currency')->nullable();
             $table->timestamps();
         });
     }
