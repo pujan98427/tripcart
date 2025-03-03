@@ -5,7 +5,7 @@ import { getFeature } from "@/services/features";
 
 export const usePackageStore = defineStore("package", () => {
     // State
-    const packageType = ref("single");
+    const packageType = ref("");
     const currency = ref([]);
     const packages = ref([]);
     const groupSizeDiscountEnabled = ref(false);

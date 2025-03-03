@@ -331,7 +331,7 @@ class CheckoutController extends Controller
         /**
          * Verification
          */
-        if (!BookingService::verifyDetails($amount, $discount, $request->booking_fee, $appliedCoupon)) {
+        if (!BookingService::verifyDetails($amount, $discount, $request->booking_fee, $appliedCoupon, $trip)) {
             return view('frontend.payment.fail', [
                 'error' => 'Verification of the tour price failed or is altered while requesting.',
                 'checkout' => $checkoutRoute,
@@ -353,6 +353,13 @@ class CheckoutController extends Controller
             ]);
         }
 
+//        if query string has pkg then save package name in booking table
+        if ($request->query('pkg')) {
+            $pkg = $trip->packages->where('slug', $request->query('pkg'))->first()?->name;
+        } else {
+            $pkg = null;
+        }
+
         $booking = BookingService::save(
             $amount,
             $discount,
@@ -369,6 +376,7 @@ class CheckoutController extends Controller
             $request->customerNote ?? null,
             $request->applied_coupon_value ?? null,
             $request->query('group_size_title') ?? null,
+            $pkg
         );
 
         if ($appliedCoupon) {

@@ -39,7 +39,6 @@ import ArticleLoader from "@/components/ArticleLoader.vue";
 import AddInsideCircleSvg from "@/svgs/AddInsideCircleSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import TripDatePackage from "./TripDatePackage.vue";
-import AlertBox from "@/components/AlertBox.vue";
 
 const useAuth = useAuthStore();
 const packageStore = usePackageStore();
@@ -149,11 +148,11 @@ function datePricingGenerator(): Array<any> {
     const filteredPricingDate = useTrip.pricing.filter(
         (price) => price.sellingPrice,
     );
-    console.log(filteredPricingDate);
     if (!filteredPricingDate.length) {
         return useTrip.priceCategories.map(function (category) {
             return {
                 for: category.slug,
+                name: category.name,
                 sellingPrice: null,
                 sellingType: "per_person",
                 crossedPrice: null,
@@ -168,6 +167,7 @@ function datePricingGenerator(): Array<any> {
     return filteredPricingDate.map(function (price) {
         return {
             for: price?.for,
+            name: price?.name,
             tripPackageId: price?.tripPackageId,
             sellingPrice: price?.sellingPrice ?? null,
             sellingType: price?.sellingType ?? "per_person",
@@ -368,17 +368,22 @@ async function saveDate(payload: any): void {
             dates: TripDates,
             is_published: is_published,
         });
+
+        if (response == undefined || response.status != 200) {
+            throw new Error("Unable to save trip date");
+        }
         // Updating the data if the date is updated
+
         if (dates.value != response.data.dates) {
             dates.value = reformTripDates(response.data?.dates);
         }
         datesError.value = {};
         if (!is_updated) {
-            checkIfTripExists(generalTrip.value.slug);
+            await checkIfTripExists(generalTrip.value.slug);
         }
     } catch (error) {
         isCatchError = true;
-        if (error.response.status === 422) {
+        if (error.response?.status === 422) {
             datesError.value = error.response.data.errors;
         }
         toast.error("Unable to save trip date");
