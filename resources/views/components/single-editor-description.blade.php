@@ -11,7 +11,7 @@
         @endphp
 
         @if ($firstParagraphText)
-            <p>{{ $firstParagraphText }}</p>
+            <p>{{ strip_tags(html_entity_decode($firstParagraphText)) }}</p>
         @endif
     @endif
 </div>
