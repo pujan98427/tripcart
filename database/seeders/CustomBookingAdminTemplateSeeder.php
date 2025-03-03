@@ -2,9 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Enums\UserType;
 use App\Models\Agency;
-use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class CustomBookingAdminTemplateSeeder extends Seeder
