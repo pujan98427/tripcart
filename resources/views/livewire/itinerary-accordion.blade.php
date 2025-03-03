@@ -33,17 +33,17 @@
                 <div class="mt-6 md:pr-8">
                     <div class="space-y-6">
                         <div class="editor-content">
-                            <x-editor-description :content="$description" />
-                            {{--                            <div id="editorJsItinerary{{$index}}"></div>--}}
-                            {{--                            <textarea type="hidden" id="blocksItinerary{{$index}}" class="hidden" name="blocks"--}}
-                            {{--                                      hidden>{{ $description }}</textarea>--}}
+{{--                            <x-editor-description :content="$description" />--}}
+                            <div id="editorJsItinerary{{$index}}"></div>
+                            <textarea type="hidden" id="blocksItinerary{{$index}}" class="hidden" name="blocks"
+                                      hidden>{{ $description }}</textarea>
                         </div>
                         <div>
                             <div class="relative ">
                                 <div
                                     class="sm:grid sm:grid-cols-3 max-[640px]:flex max-[640px]:item-center gap-2 max-[640px]:overflow-x-auto sm:overflow-hidden"
                                 >
-                                    @foreach ($images as $index => $image)
+                                    @foreach ($images as $image)
                                         <a
                                             class="relative image-link group max-h-[150px] max-[640px]:min-w-[207px]"
                                             aria-label="link"
@@ -215,14 +215,12 @@
         }
     </style>
 </div>
-
-{{--@push("scripts")--}}
-{{--    <script>--}}
-{{--        push to window.editors if window.editors is defined and is array--}}
-{{--        window.editors = window.editors || [];--}}
-{{--        window.editors.push({--}}
-{{--            editorId: "editorJsItinerary{{$index}}",--}}
-{{--            blocksId: "blocksItinerary{{$index}}"--}}
-{{--        });--}}
-{{--    </script>--}}
-{{--@endpush--}}
+@push("scripts")
+    <script>
+        window.editors = window.editors || [];
+        //     push includes and excludes editor to window.editors
+        window.editors.push(
+            { editorId: "editorJsItinerary{{$index}}", blocksId: "blocksItinerary{{$index}}" },
+        );
+    </script>
+@endpush
