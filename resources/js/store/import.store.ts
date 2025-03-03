@@ -65,7 +65,7 @@ export const useImportStore = defineStore("useImportStore", {
             this.fetchPostLoading = true;
             let posts = [];
             const response = await fetchData({
-                websiteUrl: `${this.websiteUrl}/wp-json/tripcart/v1/posts`,
+                websiteUrl: `${this.websiteUrl}/wp-json/tripcart/v1/posts?nocache`,
             });
             posts = response.data.data;
             this.allPosts = posts;
@@ -78,7 +78,7 @@ export const useImportStore = defineStore("useImportStore", {
             let pages = [];
             // const response = await fetch(`${this.websiteUrl}/wp-json/tripcart/v1/pages`);
             const response = await fetchData({
-                websiteUrl: `${this.websiteUrl}/wp-json/tripcart/v1/pages`,
+                websiteUrl: `${this.websiteUrl}/wp-json/tripcart/v1/pages?nocache`,
             });
             pages = response.data.data;
             this.allPages = pages;
@@ -92,7 +92,7 @@ export const useImportStore = defineStore("useImportStore", {
             this.fetchTourLoading = true;
             let tours = [];
             const response = await fetchTourData({
-                websiteUrl: `${this.websiteUrl}/wp-json/tripcart/v1/all-trips`,
+                websiteUrl: `${this.websiteUrl}/wp-json/tripcart/v1/all-trips?nocache`,
             });
             tours = await response.data.data;
             this.allTours = tours;
