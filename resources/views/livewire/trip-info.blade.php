@@ -127,7 +127,7 @@
                                         class="cursor-pointer text-[rgb(var(--base-color-50))] group relative"
                                     >
                                         <x-svgs.TooltipSvg />
-                                       
+
 
                                         <span
                                         class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] max-md:right-[-20px] md:left-1/2 md:-translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] bottom-[calc(100%_+_20px)] rounded-lg block custom-transition">

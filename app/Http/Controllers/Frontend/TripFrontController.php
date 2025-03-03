@@ -123,7 +123,7 @@ class TripFrontController extends Controller
                         ],
                         [
                             'url'   => "$home_page_url/$seo->trip/" ?? 'trip',
-                            'label' => $translations['Tour'] ?? 'Tour'
+                            'label' => $translations['tour'] ?? 'Tour'
                         ],
                         [
                             'url'   => null,

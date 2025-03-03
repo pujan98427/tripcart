@@ -1,4 +1,4 @@
-@section('meta')
+    @section('meta')
     @include('frontend.partials.meta-headers', ['section_title' => ucwords($title)])
 @endsection
 
@@ -141,6 +141,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                </ul>
                             </div>
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
@@ -277,7 +278,7 @@
                                             <div class="flex items-center justify-between">
                                                 <div class="inline-flex items-center">
                                                     <span class="inline-flex items-center">
-                                                        <input wire:model.live="parentFilterDestinations" 
+                                                        <input wire:model.live="parentFilterDestinations"
                                                             value="{{ $destination->id }}"
                                                             class="hidden simple-checkbox" type="checkbox"
                                                             id="{{ $destination->slug }}" />
@@ -299,7 +300,7 @@
                                                         <div class="flex items-center justify-between">
                                                             <div class="inline-flex items-center">
                                                                 <span class="inline-flex items-center">
-                                                                    <input wire:model.live="filterDestinations" 
+                                                                    <input wire:model.live="filterDestinations"
                                                                         value="{{ $childDestination->id }}"
                                                                         class="hidden simple-checkbox" type="checkbox"
                                                                         id="{{ $childDestination->slug }}" />
@@ -368,7 +369,7 @@
                                             <div class="inline-flex items-center">
                                                 <span class="inline-flex items-center">
                                                     <input class="hidden simple-checkbox" type="checkbox"
-                                                        wire:model.live="filterActivities" 
+                                                        wire:model.live="filterActivities"
                                                         value="{{ $activity->id }}" id="{{ $activity->slug }}" />
                                                     <label for="{{ $activity->slug }}"
                                                         class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
@@ -390,7 +391,7 @@
                                                 <div class="inline-flex items-center">
                                                     <span class="inline-flex items-center">
                                                         <input class="hidden simple-checkbox" type="checkbox"
-                                                            wire:model.live="filterActivities" 
+                                                            wire:model.live="filterActivities"
                                                             value="{{ $activity->id }}"
                                                             id="{{ $activity->slug }}" />
                                                         <label for="{{ $activity->slug }}"
@@ -449,7 +450,7 @@
                                         <div class="flex items-center justify-between">
                                             <div class="inline-flex items-center">
                                                 <span class="inline-flex items-center">
-                                                    <input wire:model.live="filterDifficultyLevels" 
+                                                    <input wire:model.live="filterDifficultyLevels"
                                                         value="{{ $difficultyLevel->id }}"
                                                         class="hidden simple-checkbox" type="checkbox"
                                                         {{ $difficultyLevel->slug == ($params['difficulty'] ?? null) ? 'checked' : '' }}"
@@ -476,8 +477,8 @@
                 <div class="w-full mb-8 md:mb-12">
                     <div class="max-[1200px]:px-4">
                         <div class="flex items-center gap-6 justify-between">
-                          
-                            
+
+
                             <div class="relative flex-1">
                                 <input type="text" wire:change="searchByKey($event.target.value)" placeholder="Search..." class=" rounded-full bg-[rgb(var(--base-color-20))] text-tc_xs border border-transparent placeholder:text-[rgb(var(--base-color-50))] pr-3.5 pl-[42px] py-3  w-full ">
                                 <button
@@ -501,7 +502,7 @@
                                         Z-A
                                     </option>
                                 </select>
-                           
+
                         </div>
                         <h1 class="text-tc_4xl mt-4 page-title">
                             {{ $title }}
@@ -693,7 +694,7 @@
                                                                     <div class="inline-flex items-center">
                                                                         <span class="inline-flex items-center">
                                                                             <input class="hidden simple-checkbox"
-                                                                                wire:model.live="parentFilterDestinations" 
+                                                                                wire:model.live="parentFilterDestinations"
                                                                                 value="{{ $destination->id }}"
                                                                                 type="checkbox"
                                                                                 id="{{ $destination->slug }}-mobile" />
@@ -720,7 +721,7 @@
                                                                                     <span
                                                                                         class="inline-flex items-center">
                                                                                         <input
-                                                                                            wire:model.live="filterDestinations" 
+                                                                                            wire:model.live="filterDestinations"
                                                                                             value="{{ $childDestination->id }}"
                                                                                             class="hidden simple-checkbox"
                                                                                             type="checkbox"
@@ -787,7 +788,7 @@
                                                                 <div class="inline-flex items-center">
                                                                     <span class="inline-flex items-center">
                                                                         <input class="hidden simple-checkbox"
-                                                                            wire:model.live="filterActivities" 
+                                                                            wire:model.live="filterActivities"
                                                                             value="{{ $activity->id }}"
                                                                             type="checkbox"
                                                                             id="{{ $activity->slug }}-mobile" />
@@ -965,7 +966,7 @@
                     <div class="max-[1200px]:bg-primary-10 max-[1200px]:px-5 max-[1200px]:py-4" wire:loading.remove  >
                         <p class="text-center lg:text-left text-tc_sm lg:mt-6 mt-4 tour-found">
                             {{ $trips->total() }}
-                            {{ $trips->total() > 1 ? $translations['tours'] : $translations['Tour'] }}
+                            {{ $trips->total() > 1 ? $translations['tours'] : $translations['tour'] }}
                         </p>
                         @if ($trips->total() > 0)
                             <div

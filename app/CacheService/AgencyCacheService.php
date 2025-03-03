@@ -43,6 +43,7 @@ class AgencyCacheService extends BaseCacheService
             ]);
             $this->redisService->set('home-page-url', $this->useAgencyHomePage($agency));
             $this->redisService->set('feature', $agency->feature);
+            $this->redisService->delete('translations');
         }
     }
 
