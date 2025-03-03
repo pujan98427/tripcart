@@ -120,6 +120,21 @@ watch(
     },
 );
 
+const statusOptions = [
+    {
+        value: null,
+        label: "All",
+    },
+    {
+        value: "published",
+        label: "Published",
+    },
+    {
+        value: "draft",
+        label: "Draft",
+    },
+];
+
 function paginationData(pagination_param, page_no) {
     switch (pagination_param) {
         case "prev":
@@ -239,64 +254,48 @@ const fetchDestinations = async () => {
                                     class="max-w-[320px]"
                                     v-model="filters.search_trip"
                                 />
-                                <fieldset class="grow max-w-[256px]">
-                                    <label class="text-sm block text-base-100 font-medium"
-                                        >Choose Status</label
-                                    >
-                                    <SelectField
-                                        :lists="[
-                                            {
-                                                value: null,
-                                                label: 'All',
-                                            },
-                                            {
-                                                value: 'published',
-                                                label: 'Published',
-                                            },
-                                            {
-                                                value: 'draft',
-                                                label: 'Draft',
-                                            }
-                                        ]"
+                                <Button
+                                    classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                                    @click="addNewTrips"
+                                >
+                                    <span class="inline-flex">
+                                        <AddSvg />
+                                    </span>
+                                    Add New Tour
+                                </Button>
+                            </div>
+                        </div>
+                        <div class="border-b border-base-20 my-6"></div>
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div
+                                class="flex items-center rounded border border-base-30 overflow-hidden"
+                            >
+                                <label
+                                    v-for="(option, index) in statusOptions"
+                                    :key="option.value"
+                                    class="flex-1 cursor-pointer border-r border-base-30 last:border-r-0"
+                                >
+                                    <input
+                                        type="radio"
+                                        :value="option.value"
+                                        name="upcoming-tours-filter"
+                                        :checked="index === 0"
+                                        class="sr-only peer"
                                         v-model="filters.search_published"
-                                        valueKey="value"
-                                        nameKey="label"
-                                        class="mt-2 font-medium"
-                                        listClass="font-medium"
                                     />
-                                </fieldset>
-                                <fieldset class="grow max-w-[256px]">
-                                    <label class="text-sm block text-base-100 font-medium"
-                                        >Pagination</label
+                                    <span
+                                        class="flex items-center text-center min-h-11 py-2.5 px-4 text-sm font-semibold whitespace-nowrap text-base-70 bg-white peer-checked:bg-base-20 peer-checked:text-base-100 peer-hover:bg-base-20 peer-hover:text-base-100 peer-focus:ring-2 peer-focus-visible:ring-primary-100 transition-colors"
                                     >
-                                    <SelectField
-                                        :lists="[
-                                            {
-                                                value: 10,
-                                                label: '10 per page',
-                                            },
-                                            {
-                                                value: 20,
-                                                label: '20 per page',
-                                            },
-                                            {
-                                                value: 50,
-                                                label: '50 per page',
-                                            },
-                                            {
-                                                value: 100,
-                                                label: '100 per page',
-                                            }
-                                        ]"
-                                        v-model="filters.perPage"
-                                        valueKey="value"
-                                        nameKey="label"
-                                        class="mt-2 font-medium"
-                                        listClass="font-medium"
-                                    />
-                                </fieldset>
-                                <fieldset class="grow max-w-[256px]">
-                                    <label class="text-sm block text-base-100 font-medium"
+                                        {{ option.label }}
+                                    </span>
+                                </label>
+                            </div>
+                            <div
+                                class="flex items-center justify-between gap-2 flex-wrap"
+                            >
+                                <fieldset class="grow min-w-[192px]">
+                                    <label
+                                        class="sr-only"
                                         >Tour Type</label
                                     >
                                     <SelectField
@@ -312,17 +311,18 @@ const fetchDestinations = async () => {
                                             {
                                                 value: 'multi day',
                                                 label: 'Multi Day',
-                                            }
+                                            },
                                         ]"
                                         v-model="filters.tour_type"
                                         valueKey="value"
                                         nameKey="label"
-                                        class="mt-2 font-medium"
+                                        class="font-medium"
                                         listClass="font-medium"
                                     />
                                 </fieldset>
-                                <fieldset class="grow max-w-[256px]">
-                                    <label class="text-sm block text-base-100 font-medium"
+                                <fieldset class="grow min-w-[192px]">
+                                    <label
+                                        class="sr-only"
                                         >Activity</label
                                     >
                                     <SelectField
@@ -330,12 +330,13 @@ const fetchDestinations = async () => {
                                         v-model="filters.search_activity_id"
                                         valueKey="value"
                                         nameKey="label"
-                                        class="mt-2 font-medium"
+                                        class="font-medium"
                                         listClass="font-medium"
                                     />
                                 </fieldset>
-                                <fieldset class="grow max-w-[256px]">
-                                    <label class="text-sm block text-base-100 font-medium"
+                                <fieldset class="grow min-w-[192px]">
+                                    <label
+                                        class="sr-only"
                                         >Destination</label
                                     >
                                     <SelectField
@@ -343,19 +344,10 @@ const fetchDestinations = async () => {
                                         v-model="filters.search_destination_id"
                                         valueKey="value"
                                         nameKey="label"
-                                        class="mt-2 font-medium"
+                                        class="font-medium"
                                         listClass="font-medium"
                                     />
                                 </fieldset>
-                                <Button
-                                    classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                                    @click="addNewTrips"
-                                >
-                                    <span class="inline-flex">
-                                        <AddSvg />
-                                    </span>
-                                    Add New Tour
-                                </Button>
                             </div>
                         </div>
 
@@ -364,7 +356,7 @@ const fetchDestinations = async () => {
                                 <TableLoader />
                             </div>
                             <div
-                                class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                                class="text-left bg-white mt-4 border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
                                 v-else
                             >
                                 <EmptyCase
@@ -403,17 +395,17 @@ const fetchDestinations = async () => {
                                             <th
                                                 class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
                                             >
-                                                Tour Type
+                                                Type
                                             </th>
                                             <th
                                                 class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
                                             >
-                                                Tour Duration
+                                                Duration
                                             </th>
                                             <th
                                                 class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
                                             >
-                                                Tour Booked
+                                                Bookings
                                             </th>
                                             <th
                                                 class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
@@ -442,10 +434,10 @@ const fetchDestinations = async () => {
                                                 appear
                                             >
                                                 <tr
-                                                    class="rounded-2xl border-b border-base-20 last:border-b-0"
+                                                    class="rounded-2xl border-b border-base-20 last:border-b-0 even:bg-base-10"
                                                 >
                                                     <td
-                                                        class="px-6 py-4 w-[300px] max-[1024px]:whitespace-nowrap tablet-md:w-[600px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                                        class="px-6 py-4 w-[300px] max-[1366px]:whitespace-nowrap tablet-md:w-[600px] relative font-medium text-sm text-base-100 text-left align-middle"
                                                     >
                                                         <span
                                                             class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
@@ -546,26 +538,54 @@ const fetchDestinations = async () => {
                                                         </div>
                                                     </td>
                                                     <td
-                                                        class="px-6 py-4 text-center whitespace-nowrap capitalize"
+                                                        class="px-6 py-4 text-center whitespace-nowrap capitalize text-base-70 text-sm"
                                                     >
                                                         {{ trip.type }}
                                                     </td>
                                                     <td
-                                                        class="px-6 py-4 text-center whitespace-nowrap capitalize"
+                                                        class="px-6 py-4 text-center whitespace-nowrap capitalize text-base-70 text-sm"
                                                     >
-                                                        <span v-if="trip.type=='multi day'">
-                                                            {{ trip.duration_value_day }}
-                                                            {{ trip.duration_value_days > 1 ? 'Days' : 'Day' }}
+                                                        <span
+                                                            v-if="
+                                                                trip.type ==
+                                                                'multi day'
+                                                            "
+                                                        >
+                                                            {{
+                                                                trip.duration_value_day
+                                                            }}
+                                                            {{
+                                                                trip.duration_value_days >
+                                                                1
+                                                                    ? "Days"
+                                                                    : "Day"
+                                                            }}
                                                         </span>
                                                         <span v-else>
-                                                            {{ trip.hours? trip.hours + ' Hrs' : '' }}
-                                                            {{ trip.minutes? trip.minutes + ' Min' : '' }}
+                                                            {{
+                                                                trip.hours
+                                                                    ? trip.hours +
+                                                                      " Hrs"
+                                                                    : ""
+                                                            }}
+                                                            {{
+                                                                trip.minutes
+                                                                    ? trip.minutes +
+                                                                      " Min"
+                                                                    : ""
+                                                            }}
                                                         </span>
                                                     </td>
                                                     <td
-                                                        class="px-6 py-4 text-center whitespace-nowrap"
+                                                        class="px-6 py-4 text-center whitespace-nowrap text-base-70 leading-[18px] text-xs font-medium"
                                                     >
-                                                        {{ trip.booked_count }}
+                                                        <span
+                                                            class="bg-[#F2F4F7] rounded-2xl px-2 py-0.5"
+                                                        >
+                                                            {{
+                                                                trip.booked_count
+                                                            }}
+                                                        </span>
                                                     </td>
                                                     <td
                                                         class="px-6 py-4 text-center whitespace-nowrap"
@@ -586,7 +606,7 @@ const fetchDestinations = async () => {
                                                     </td>
 
                                                     <td
-                                                        class="px-6 py-4 text-sm whitespace-nowrap"
+                                                        class="px-6 py-4 text-sm whitespace-nowrap text-base-70"
                                                     >
                                                         <span
                                                             class="line-clamp-2 [&_*]:inline [&_*]:px-1"
@@ -668,15 +688,66 @@ const fetchDestinations = async () => {
                                 </table>
                             </div>
                         </transition>
-                        <Pagination
-                            v-if="
-                                trips.meta && trips.meta.total > filters.perPage
-                            "
-                            :meta="trips.meta"
-                            :class="'pb-0'"
-                            :links="trips.links"
-                            @buttonClicked="paginationData"
-                        ></Pagination>
+                        <div
+                            class="flex items-center justify-between flex-wrap"
+                        >
+                            <fieldset
+                                class="flex items-center gap-2 pt-5 flex-shrink-0"
+                                v-if="
+                                    trips.meta &&
+                                    trips.meta.total
+                                "
+                            >
+                                <label
+                                    class="text-sm block text-base-100 font-medium"
+                                    >Rows per page</label
+                                >
+                                <SelectField
+                                    :lists="[
+                                        {
+                                            value: 10,
+                                            label: '10',
+                                        },
+                                        {
+                                            value: 20,
+                                            label: '20',
+                                        },
+                                        {
+                                            value: 50,
+                                            label: '50',
+                                        },
+                                        {
+                                            value: 100,
+                                            label: '100',
+                                        },
+                                    ]"
+                                    v-model="filters.perPage"
+                                    valueKey="value"
+                                    nameKey="label"
+                                    class="min-w-[88px]"
+                                    buttonClass="flex items-center h-9 bg-white border border-dark text-base-100 sm:text-sm pl-4 pr-10"
+                                />
+                                <span
+                                    class="text-base-100 text-sm font-medium ml-2"
+                                >
+                                    <span class="font-bold">
+                                        {{ trips.meta?.from }} -
+                                        {{ trips.meta?.to }}
+                                    </span>
+                                    of {{ trips.meta?.total }}
+                                </span>
+                            </fieldset>
+                            <Pagination
+                                v-if="
+                                    trips.meta &&
+                                    trips.meta.total > filters.perPage
+                                "
+                                :meta="trips.meta"
+                                :class="'pb-0 gap-2 pt-5 !px-0'"
+                                :links="trips.links"
+                                @buttonClicked="paginationData"
+                            ></Pagination>
+                        </div>
                         <transition
                             enter-active-class="transition ease-out duration-100"
                             enter-from-class="transform opacity-0 scale-95"
