@@ -290,7 +290,7 @@ async function getBulkImportRedirections() {
             toast.success(`Ready to import ${allBulkImportRedirections.value.length} redirections`);
         } else {
             allowSaving.value = false;
-            toast.error("Invalid redirections found");
+            toast.error("Invalid Redirection Data");
         }
     } catch (error) {
         bulkImportError.value = error?.response?.data?.errors?.file ?? [
