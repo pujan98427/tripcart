@@ -209,7 +209,9 @@ x-init="$store.packageStore.setSelectedPackage(@js($packages->first()))">
                         <textarea type="hidden" id="blocksPackage{{$package->id}}" class="hidden" name="blocks"
                                   hidden>{{ $package->description }}</textarea>
                     </div>
-                    <x-button class="mt-4 py-2.5 px-6">Choose a Date</x-button>
+                    <x-button link="true" href="#availability" class="mt-4 py-2.5 px-6">
+                        Choose a date
+                    </x-button>
                 </div>
             </div>
         </div>
