@@ -115,6 +115,8 @@ async function saveMultiPackage(payload: any = {}) {
             }
         );
 
+        await multiPackageRef.value?.fetchPackages();
+
         if (!is_updated) {
             await checkIfTripExists(generalTrip.value.slug);
         }
@@ -125,7 +127,7 @@ async function saveMultiPackage(payload: any = {}) {
         priceError.value = {};
     } catch (error) {
         if (error.response?.data?.errors) {
-            toast.error("Please fix all the errors before saving.");
+            toast.error(error.response?.data?.message);
             priceError.value = error.response.data.errors;
         } else {
             toast.error('Failed to save packages');
