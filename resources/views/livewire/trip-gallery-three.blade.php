@@ -1,35 +1,4 @@
-{{--<style>--}}
-{{--    .main-image:before {--}}
-{{--        content: '';--}}
-{{--        position: absolute;--}}
-{{--        display: flex;--}}
-{{--        justify-content: center;--}}
-{{--        align-items: center;--}}
-{{--        background: rgba(255, 255, 255, 0);--}}
-{{--        background: -moz-linear-gradient(-45deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%);--}}
-{{--        /* FF3.6-15 */--}}
-{{--        background: -webkit-linear-gradient(-45deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%);--}}
-{{--        /* Chrome10-25,Safari5.1-6 */--}}
-{{--        background: linear-gradient(135deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%);--}}
-{{--        /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */--}}
-{{--        background-size: 400% 400%;--}}
-{{--        background-repeat: no-repeat;--}}
-{{--        cursor: pointer;--}}
-{{--        max-width: 100vw;--}}
-{{--        max-height: 100vh;--}}
-{{--        width: 412px;--}}
-{{--        height: 371px;--}}
-{{--        opacity: 0;--}}
-{{--        z-index: 1;--}}
-{{--        transition: .3s all;--}}
-{{--        /* background-position: 100% 100%; */--}}
-{{--    }--}}
 
-{{--    .main-image:hover:before {--}}
-{{--        background-position: 100% 100%;--}}
-{{--        opacity: .5;--}}
-{{--    }--}}
-{{--</style>--}}
 <div>
     <div class="relative trip-gallery px-2 trip-gallery-three md:mt-2">
         <div
@@ -82,10 +51,85 @@
         @endif
     </div>
 </div>
-<script src="{{ asset('js/fslightbox.js') }}" defer></script>
 <script>
-    // Preloading the featured image
-    document.addEventListener('DOMContentLoaded', function() {
+    let fsLightboxLoading = false;
+
+    async function loadFsLightbox() {
+        // Return if already loaded
+        if (window.FsLightbox) {
+            return Promise.resolve();
+        }
+        
+        // Return existing promise if already loading
+        if (fsLightboxLoading) {
+            return new Promise((resolve) => {
+                const checkLoaded = setInterval(() => {
+                    if (window.FsLightbox) {
+                        clearInterval(checkLoaded);
+                        resolve();
+                    }
+                }, 100);
+            });
+        }
+
+        fsLightboxLoading = true;
+
+        return new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = "{{ asset('js/fslightbox.js') }}";
+            
+            script.onload = () => {
+                // Wait for FsLightbox to be defined
+                const checkFsLightbox = setInterval(() => {
+                    if (window.FsLightbox) {
+                        clearInterval(checkFsLightbox);
+                        fsLightboxLoading = false;
+                        resolve();
+                    }
+                }, 50);
+
+                // Timeout after 5 seconds
+                setTimeout(() => {
+                    if (fsLightboxLoading) {
+                        clearInterval(checkFsLightbox);
+                        fsLightboxLoading = false;
+                        reject(new Error('FsLightbox failed to initialize'));
+                    }
+                }, 5000);
+            };
+            
+            script.onerror = () => {
+                fsLightboxLoading = false;
+                reject(new Error('Failed to load FsLightbox'));
+            };
+            
+            document.head.appendChild(script);
+        });
+    }
+
+    async function openGallery(images, imageDetail = '') {
+        try {
+            await loadFsLightbox();
+            
+            let startIndex = 0;
+
+            if (imageDetail) {
+                const index = images.indexOf(imageDetail.image);
+                if (index !== -1) {
+                    startIndex = index;
+                }
+            }
+
+            var lightbox = new FsLightbox();
+            lightbox.props.sources = images;
+            lightbox.props.startIndex = startIndex;
+            lightbox.open(startIndex);
+        } catch (error) {
+            console.error('Error loading gallery:', error);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
         // Preloading the featured image
         const imagegalleries = @json($galleries);
         if (Object.keys(imagegalleries).length > 0) {
@@ -100,12 +144,13 @@
         const targets = document.querySelectorAll('.image-link');
         if (targets) {
             targets.forEach((target) => {
-                target.addEventListener('click', function() {
+                target.addEventListener('click', async function (e) {
+                    e.preventDefault();
                     const images = JSON.parse(target.dataset.images);
-                    const imageDetail = target.dataset.imageDetail ?
-                        JSON.parse(target.dataset.imageDetail) :
-                        null;
-                    openGallery(images, imageDetail);
+                    const imageDetail = target.dataset.imageDetail
+                        ? JSON.parse(target.dataset.imageDetail)
+                        : null;
+                    await openGallery(images, imageDetail);
                 });
             });
         }
@@ -115,36 +160,28 @@
 
         if (showAllPhotosButtons) {
             showAllPhotosButtons.forEach((showAllPhotosButton) => {
-                showAllPhotosButton.addEventListener('click', function() {
-                    const images = JSON.parse(showAllPhotosButton.dataset.images);
-                    const imageDetail = showAllPhotosButton.dataset.imageDetail ?
-                        JSON.parse(showAllPhotosButton.dataset.imageDetail) :
-                        null;
-                    openGallery(images, imageDetail);
+                showAllPhotosButton.addEventListener('click', async function (e) {
+                    e.preventDefault();
+                    const images = JSON.parse(
+                        showAllPhotosButton.dataset.images,
+                    );
+                    const imageDetail = showAllPhotosButton.dataset.imageDetail
+                        ? JSON.parse(showAllPhotosButton.dataset.imageDetail)
+                        : null;
+                    await openGallery(images, imageDetail);
                 });
             });
         }
 
-        function openGallery(images, imageDetail = '') {
-            let startIndex = 0;
-
-            if (imageDetail) {
-                const index = images.indexOf(imageDetail.image);
-                if (index !== -1) {
-                    startIndex = index;
-                }
-            }
-
-            var lightbox = new FsLightbox();
-            lightbox.props.sources = images;
-            lightbox.props.startIndex = startIndex;
-            lightbox.open(startIndex);
-        }
-
         document.addEventListener('livewire:init', () => {
-            Livewire.on('slideshowgallery', () => {
-                document.getElementById('openGallery').click();
+            Livewire.on('slideshowgallery', async () => {
+                const openGalleryBtn = document.getElementById('openGallery');
+                if (openGalleryBtn) {
+                    const images = JSON.parse(openGalleryBtn.dataset.images);
+                    await openGallery(images);
+                }
             });
         });
     });
 </script>
+
