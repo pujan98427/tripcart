@@ -59,6 +59,9 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
         width: 100%;
         border-radius: 1em;
     }
+    .single-package-item:has(input:checked){
+        border-color: rgb(var(--primary-color-100));
+    }
 </style>
 @endpush
 @section("content")
@@ -71,7 +74,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
     :counter="$agency->getValue('trip_gallery_layout')" />
 
 
-<div x-data="{ modal: @json($errors->any()), soldOutModal : @json($errors->any()), toggleDate: false }">
+<div x-data="{ modal: @json($errors->any()), soldOutModal : @json($errors->any()), toggleDate: false, togglePackageDetail: false }">
     <div class="container-1320 mx-auto">
         <div class="mt-6">
             @if ($breadcrumb_settings["enabled"])
@@ -450,6 +453,47 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
     </div>
     @endif
 
+    
+    <div
+        class="fixed z-[999999] top-0 left-0 bottom-0 right-0"
+        x-transition:enter="transition ease-out duration-100"
+        x-transition:enter-start="transform opacity-0 scale-95"
+        x-transition:enter-end="transform opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-75"
+        x-transition:leave-start="transform opacity-100 scale-100"
+        x-transition:leave-end="transform opacity-0 scale-95"
+        x-cloak
+        x-init="togglePackageDetail"
+        x-show="togglePackageDetail">
+        <div
+            class="flex justify-center relative z-1 items-center h-full w-full p-4">
+            <div
+                class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
+                x-on:click="modal = !modal"></div>
+
+            <div
+                class="w-full small-scroll max-w-[832px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
+                <div
+                    class="bg-white relative rounded-xl p-4 min-h-[440px]">
+                    <h3 class="text-tc_lg">
+                        Budget Adventure
+                    </h3>
+                    <button
+                        class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
+                        x-on:click="modal = !modal">
+                        <x-svgs.CrossSvg />
+                    </button>
+                    <div
+                        class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+
+                        <p>package details</p>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
     @if ($related_trips && count($related_trips) > 0)
     <div class="container-1320 mx-auto mt-8 lg:mt-14">
         <section id="related_trips" class="lg:mb-16 mb-8 scroll-mt-16">
@@ -499,7 +543,32 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                     </button>
                 </div>
                 <div class="border-b border-[rgb(var(--base-color-30))] mb-4"></div>
+                <div class="">
+                    <label class="text-tc_sm px-8 font-semibold text-[rgb(var(--base-color-100))]">
+                        Select a Package:
+                    </label>
+                    <div class="px-8 space-y-2 mt-2">
+                       
+                        <label for="package-1" class="flex single-package-item transition-all duration-200 items-center justify-between px-4 py-3.5 border rounded-md border-[rgb(var(--base-color-30))] ">
+                            <div class="flex-1 flex items-center">
+                                <span class="inline-flex">
+                                    <input class="hidden simple-checkbox peer" type="radio"
+                                                                value="1" name="package" id="package-1" />
+                                                            <label for="package-1"
+                                                                class="rounded border inline-block bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"> </label>
+                                </span>
 
+                                <label for="package-1" class="text-tc_xs inline-block cursor-pointer pl-2 align-middle font-semibold text-[rgb(var(--base-color-100))]">
+                                    Budget Adventures
+                                </label>
+                            </div>
+                            <button aria-label="button" x-on:click="togglePackageDetail = !togglePackageDetail" class="text-tc_xs text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out">Details</button>
+    
+                        </label>
+                      
+                    </div>
+                </div>
+                <div class="border-b border-[rgb(var(--base-color-30))] mx-8 mt-4 mb-2"></div>
                 <div class="px-8 space-y-2">
                     <template x-for="(category, index) in categories" :key="index">
                         <div class="flex items-center justify-between">
