@@ -265,7 +265,7 @@ const fetchDestinations = async () => {
                                 </Button>
                             </div>
                         </div>
-                        <div class="border-b border-base-20 my-6"></div>
+                        <div class="border-b border-base-30 my-6"></div>
                         <div class="flex items-center justify-between gap-2 flex-wrap">
                             <div
                                 class="flex items-center rounded border border-base-30 overflow-hidden"
