@@ -87,12 +87,10 @@
     const FSLIGHTBOX_PATH = "{{ asset('js/fslightbox.js') }}";
 
     async function loadFsLightbox() {
-        // Return if already loaded
         if (window.FsLightbox) {
             return Promise.resolve();
         }
         
-        // Return existing promise if already loading
         if (fsLightboxLoading) {
             return new Promise((resolve) => {
                 const checkLoaded = setInterval(() => {
@@ -106,24 +104,13 @@
 
         fsLightboxLoading = true;
 
-        // First check if the file exists
-        try {
-            const fileCheck = await fetch(FSLIGHTBOX_PATH, { method: 'HEAD' });
-            if (!fileCheck.ok) {
-                throw new Error(`FsLightbox file not found at ${FSLIGHTBOX_PATH}`);
-            }
-        } catch (error) {
-            fsLightboxLoading = false;
-            throw new Error(`Failed to verify FsLightbox file: ${error.message}`);
-        }
-
         return new Promise((resolve, reject) => {
             const script = document.createElement('script');
             script.src = FSLIGHTBOX_PATH;
             
             script.onload = () => {
                 let attempts = 0;
-                const maxAttempts = 50; // 2.5 seconds maximum wait
+                const maxAttempts = 50;
                 
                 const checkFsLightbox = setInterval(() => {
                     attempts++;
@@ -134,14 +121,14 @@
                     } else if (attempts >= maxAttempts) {
                         clearInterval(checkFsLightbox);
                         fsLightboxLoading = false;
-                        reject(new Error('FsLightbox failed to initialize after loading'));
+                        reject(new Error('FsLightbox failed to initialize'));
                     }
                 }, 50);
             };
             
             script.onerror = () => {
                 fsLightboxLoading = false;
-                reject(new Error(`Failed to load FsLightbox from ${FSLIGHTBOX_PATH}`));
+                reject(new Error('Failed to load FsLightbox'));
             };
             
             document.head.appendChild(script);
@@ -153,45 +140,25 @@
             await loadFsLightbox();
             
             let startIndex = 0;
-            let imageSources = Array.isArray(images) ? images : JSON.parse(images);
 
             if (imageDetail) {
-                const imageToFind = typeof imageDetail === 'string' ? 
-                    imageDetail : 
-                    (typeof imageDetail === 'object' && imageDetail.image ? imageDetail.image : null);
-                
-                if (imageToFind) {
-                    const index = imageSources.indexOf(imageToFind);
-                    if (index !== -1) {
-                        startIndex = index;
-                    }
+                const index = images.indexOf(imageDetail.image);
+                if (index !== -1) {
+                    startIndex = index;
                 }
             }
 
-            if (!imageSources || imageSources.length === 0) {
-                throw new Error('No valid images provided');
-            }
-
-            const lightbox = new FsLightbox();
-            lightbox.props.sources = imageSources;
+            var lightbox = new FsLightbox();
+            lightbox.props.sources = images;
             lightbox.props.startIndex = startIndex;
-            lightbox.open();
-
+            lightbox.open(startIndex);
         } catch (error) {
             console.error('Error loading gallery:', error);
-            // Show user-friendly error message
-            const errorMessage = error.message.includes('not found') ? 
-                'Gallery viewer not available. Please try again later.' :
-                'Failed to load gallery. Please try again.';
-            alert(errorMessage);
+            alert('Failed to load gallery. Please try again.');
         }
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-        // Preload check for FsLightbox file
-        fetch(FSLIGHTBOX_PATH, { method: 'HEAD' })
-            .catch(error => console.warn('FsLightbox may not be available:', error));
-
         // Preloading the featured image
         const imagegalleries = @json($galleries);
         if (Object.keys(imagegalleries).length > 0) {
@@ -202,48 +169,38 @@
             document.head.appendChild(preloadFeaturedImage);
         }
 
-        // Use event delegation for all gallery-related clicks
-        document.addEventListener('click', async function(e) {
-            const target = e.target.closest('.image-link, .gallery-btn');
-            if (!target) return;
+        // Event delegation for image links
+        const targets = document.querySelectorAll('.image-link');
+        if (targets) {
+            targets.forEach((target) => {
+                target.addEventListener('click', function () {
+                    const images = JSON.parse(target.dataset.images);
+                    const imageDetail = target.dataset.imageDetail
+                        ? JSON.parse(target.dataset.imageDetail)
+                        : null;
+                    openGallery(images, imageDetail);
+                });
+            });
+        }
 
-            e.preventDefault();
-            
-            try {
-                const originalCursor = target.style.cursor;
-                target.style.cursor = 'wait';
-                
-                const images = target.dataset.images;
-                const imageDetail = target.dataset.imageDetail;
-                
-                if (!images) {
-                    throw new Error('No images data found');
-                }
-
-                await openGallery(
-                    JSON.parse(images),
-                    imageDetail ? JSON.parse(imageDetail) : null
-                );
-                
-                target.style.cursor = originalCursor;
-            } catch (error) {
-                console.error('Error handling click:', error);
-                target.style.cursor = '';
-            }
-        });
+        // Event listener for "Show all photos" button
+        const showAllPhotosButtons = document.querySelectorAll('.gallery-btn');
+        if (showAllPhotosButtons) {
+            showAllPhotosButtons.forEach((showAllPhotosButton) => {
+                showAllPhotosButton.addEventListener('click', function () {
+                    const images = JSON.parse(showAllPhotosButton.dataset.images);
+                    const imageDetail = showAllPhotosButton.dataset.imageDetail
+                        ? JSON.parse(showAllPhotosButton.dataset.imageDetail)
+                        : null;
+                    openGallery(images, imageDetail);
+                });
+            });
+        }
 
         // Handle Livewire events
         document.addEventListener('livewire:init', () => {
-            Livewire.on('slideshowgallery', async () => {
-                const openGalleryBtn = document.getElementById('openGallery');
-                if (openGalleryBtn?.dataset.images) {
-                    try {
-                        const images = JSON.parse(openGalleryBtn.dataset.images);
-                        await openGallery(images);
-                    } catch (error) {
-                        console.error('Error handling slideshow:', error);
-                    }
-                }
+            Livewire.on('slideshowgallery', () => {
+                document.getElementById('openGallery').click();
             });
         });
     });
