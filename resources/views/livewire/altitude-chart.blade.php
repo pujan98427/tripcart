@@ -296,10 +296,30 @@
                             size: 14,
                         },
                         bodyColor: '#fff',
+                        bodySpacing: 10,
                         padding: 12,
                         cornerRadius: 6,
                         caretSize: 8,
                         displayColors: false,
+                        callbacks: {
+                            label: function(context) {
+                                const data = context.raw;
+                                const unitSuffix = unit === 'feet' ? 'ft' : 'm';
+                                let lines = [`Altitude: ${data.y}${unitSuffix}`];
+                                
+                                // Add distance if available
+                                if (data.distance) {
+                                    lines.push(`Distance: ${data.distance}`);
+                                }
+                                
+                                // Add duration if available
+                                if (data.duration) {
+                                    lines.push(`Duration: ${data.duration}`);
+                                }
+                                
+                                return lines;
+                            }
+                        }
                     },
                     legend: {
                         display: false
