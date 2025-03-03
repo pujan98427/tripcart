@@ -273,7 +273,6 @@ class ImportController extends Controller
         ], [
             'trips.*.title.required' => 'Format mismatch: title is required for each post.',
         ]);
-        // dd($request->trips);
         DB::beginTransaction();
         try {
             $agencyId = userAgency('id');
@@ -872,9 +871,24 @@ class ImportController extends Controller
                             $document = new DOMDocument();
                             $p = $document->createElement('p');
                             $fragment = $document->createDocumentFragment();
-                            if (@$fragment->appendXML($text)) {
-                                $p->appendChild($fragment);
-                                $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                            // Clean and validate the text
+                            $text = str_replace(["\r", '"'], '', $text);
+
+                            // Check if text contains HTML
+                            if (strip_tags($text) !== $text) {
+                                // If it contains HTML, use appendXML
+                                if (@$fragment->appendXML($text)) {
+                                    $p->appendChild($fragment);
+                                    $blocks = array_merge($blocks, $this->parseNodes([$p]));
+                                }
+                            } else {
+                                // If it's plain text, create a text node
+                                $textNode = $document->createTextNode($text);
+                                $p->appendChild($textNode);
+                                $pContent = $this->parseNodes([$p]);
+                                if ($pContent) {
+                                    $blocks = array_merge($blocks, $pContent);
+                                }
                             }
                         } catch (\Exception $e) {
                             // Fallback: create a simple paragraph block with plain text
