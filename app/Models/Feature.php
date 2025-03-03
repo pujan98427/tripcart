@@ -22,6 +22,7 @@ class Feature extends Model
         'is_group_size_enabled',
         'is_cookie_consent_enabled',
         'is_altitude_chart_enabled',
+        'is_itinerary_info_enabled',
         'custom_scripts_header',
         'custom_scripts_body',
         'custom_scripts_footer',

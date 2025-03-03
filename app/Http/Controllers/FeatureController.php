@@ -139,6 +139,7 @@ class FeatureController extends Controller
             'group_size' => 'is_group_size_enabled',
             'cookie_consent' => 'is_cookie_consent_enabled',
             'altitude_chart' => 'is_altitude_chart_enabled',
+            'itinerary_info' => 'is_itinerary_info_enabled',
         ];
 
         $dbField = $sections[$request->section] ?? null;
