@@ -178,6 +178,21 @@ watch(
     },
 );
 
+const statusOptions = [
+    {
+        value: null,
+        label: "All",
+    },
+    {
+        value: "published",
+        label: "Published",
+    },
+    {
+        value: "draft",
+        label: "Draft",
+    },
+];
+
 function paginationData(pagination_param, page_no) {
     switch (pagination_param) {
         case "prev":
@@ -218,11 +233,12 @@ const fetchCategories = async (): void => {
     <Layout>
         <Heading />
         <aside-menu />
-        <main class="pl-[282px] bg-white min-h-full overflow-hidden">
+        <main class="pl-[282px] bg-white min-h-full">
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-3xl text-base-90">Posts
-                        <span 
+                    <h2 class="text-3xl text-base-90">
+                        Posts
+                        <span
                             class="text-[12px] inline-block text-white bg-alert-green font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
                         >
                             {{ posts.meta?.total }}
@@ -234,75 +250,7 @@ const fetchCategories = async (): void => {
                             class="max-w-[320px]"
                             v-model="filters.search_post"
                         />
-                        <fieldset class="grow max-w-[256px]">
-                                <label class="text-sm block text-base-100 font-medium"
-                                    >Choose Status</label
-                                >
-                                <SelectField
-                                    :lists="[
-                                        {
-                                            value: null,
-                                            label: 'All',
-                                        },
-                                        {
-                                            value: 'published',
-                                            label: 'Published',
-                                        },
-                                        {
-                                            value: 'draft',
-                                            label: 'Draft',
-                                        }
-                                    ]"
-                                    v-model="filters.search_status"
-                                    valueKey="value"
-                                    nameKey="label"
-                                    class="mt-2 font-medium"
-                                    listClass="font-medium"
-                                />
-                            </fieldset>
-                            <fieldset class="grow max-w-[256px]">
-                                <label class="text-sm block text-base-100 font-medium"
-                                    >Pagination</label
-                                >
-                                <SelectField
-                                    :lists="[
-                                        {
-                                            value: 10,
-                                            label: '10 per page',
-                                        },
-                                        {
-                                            value: 20,
-                                            label: '20 per page',
-                                        },
-                                        {
-                                            value: 50,
-                                            label: '50 per page',
-                                        },
-                                        {
-                                            value: 100,
-                                            label: '100 per page',
-                                        }
-                                    ]"
-                                    v-model="filters.perPage"
-                                    valueKey="value"
-                                    nameKey="label"
-                                    class="mt-2 font-medium"
-                                    listClass="font-medium"
-                                />
-                            </fieldset>
-                            <fieldset class="grow max-w-[256px]">
-                                <label class="text-sm block text-base-100 font-medium"
-                                    >Category</label
-                                >
-                                <SelectField
-                                    :lists="categories"
-                                    v-model="filters.search_category"
-                                    valueKey="value"
-                                    nameKey="label"
-                                    class="mt-2 font-medium"
-                                    listClass="font-medium"
-                                />
-                            </fieldset>
+
                         <router-link
                             :to="{ name: 'post-create' }"
                             class="group relative overflow-hidden rounded border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm"
@@ -314,9 +262,46 @@ const fetchCategories = async (): void => {
                         </router-link>
                     </div>
                 </div>
-                <div
-                    class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
-                ></div>
+                <div class="border-t border-base-30 my-6"></div>
+                <div class="flex items-center justify-between flex-wrap">
+                    <div
+                        class="flex items-center rounded border border-base-30 overflow-hidden"
+                    >
+                        <label
+                            v-for="(option, index) in statusOptions"
+                            :key="option.value"
+                            class="flex-1 cursor-pointer border-r border-base-30 last:border-r-0"
+                        >
+                            <input
+                                type="radio"
+                                :value="option.value"
+                                name="upcoming-tours-filter"
+                                :checked="index === 0"
+                                class="sr-only peer"
+                                v-model="filters.search_status"
+                            />
+                            <span
+                                class="flex items-center text-center min-h-11 py-2.5 px-4 text-sm font-semibold whitespace-nowrap text-base-70 bg-white peer-checked:bg-base-20 peer-checked:text-base-100 peer-hover:bg-base-20 peer-hover:text-base-100 peer-focus:ring-2 peer-focus-visible:ring-primary-100 transition-colors"
+                            >
+                                {{ option.label }}
+                            </span>
+                        </label>
+                    </div>
+
+                    <fieldset class="grow max-w-[192px]">
+                        <label class="sr-only"
+                            >Category</label
+                        >
+                        <SelectField
+                            :lists="categories"
+                            v-model="filters.search_category"
+                            valueKey="value"
+                            nameKey="label"
+                            class="mt-2 font-medium"
+                            listClass="font-medium"
+                        />
+                    </fieldset>
+                </div>
 
                 <div class="-mt-6" v-if="loading">
                     <TableLoader />
@@ -328,7 +313,7 @@ const fetchCategories = async (): void => {
                     >
                     </EmptyCase>
                     <div
-                        class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
+                        class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden mt-4"
                         v-else
                     >
                         <table class="w-full rounded-lg">
@@ -355,7 +340,7 @@ const fetchCategories = async (): void => {
                                         <span class="">Title </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
                                     >
                                         Status
                                     </th>
@@ -377,7 +362,7 @@ const fetchCategories = async (): void => {
                                     :key="index"
                                 >
                                     <tr
-                                        class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
+                                        class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0 even:bg-base-10"
                                     >
                                         <td
                                             class="px-6 py-4 tablet-md:min-w-[300px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
@@ -417,7 +402,7 @@ const fetchCategories = async (): void => {
                                             </span>
                                         </td>
 
-                                        <td class="px-6 py-4">
+                                        <td class="px-6 py-4 text-center">
                                             <span
                                                 v-if="post.published"
                                                 class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
@@ -517,11 +502,50 @@ const fetchCategories = async (): void => {
                         </table>
                     </div>
                 </template>
-                <div class="mt-8">
+                <div class="flex items-center justify-between flex-wrap">
+                    <fieldset
+                        class="flex items-center gap-2 pt-5 flex-shrink-0"
+                    >
+                        <label class="text-sm block text-base-100 font-medium"
+                            >Rows per page</label
+                        >
+                        <SelectField
+                            :lists="[
+                                {
+                                    value: 10,
+                                    label: '10',
+                                },
+                                {
+                                    value: 20,
+                                    label: '20',
+                                },
+                                {
+                                    value: 50,
+                                    label: '50',
+                                },
+                                {
+                                    value: 100,
+                                    label: '100',
+                                },
+                            ]"
+                            v-model="filters.perPage"
+                            valueKey="value"
+                            nameKey="label"
+                            class="min-w-[88px]"
+                            buttonClass="flex items-center h-9 bg-white border border-dark text-base-100 sm:text-sm pl-4 pr-10"
+                        />
+                        <span class="text-base-100 text-sm font-medium ml-2">
+                            <span class="font-bold">
+                                {{ posts.meta?.from }} -
+                                {{ posts.meta?.to }}
+                            </span>
+                            of {{ posts.meta?.total }}
+                        </span>
+                    </fieldset>
                     <Pagination
                         v-if="posts.meta && posts.meta.total > filters.perPage"
                         :meta="posts.meta"
-                        :class="'pb-0'"
+                        :class="'pb-0 gap-2 pt-5 !px-0'"
                         :links="posts.links"
                         @buttonClicked="paginationData"
                     ></Pagination>
