@@ -152,6 +152,7 @@ class StripeCheckoutController extends Controller
                 ]
             ],
             'mode' => 'subscription',
+            'allow_promotion_codes' => true,
             'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
             'cancel_url' => route('stripe-checkout-error', $plan) . '?session_id={CHECKOUT_SESSION_ID}',
         ]);
