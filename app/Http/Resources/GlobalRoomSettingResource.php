@@ -22,7 +22,8 @@ class GlobalRoomSettingResource extends JsonResource
             'description'      => $this->description,
             'long_description' => json_decode($this->long_description, true),
             'status'           => $this->status,
-            'is_deletable'     => $this->tripRoomSettings->isEmpty(),
+            'is_deletable'     => $this->tripRoomSettings->where("status", 1)->isEmpty() && 
+                                 $this->tripRoomSettings->flatMap->bookKeepings->isEmpty(),
         ];
     }
 }
