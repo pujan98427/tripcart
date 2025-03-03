@@ -9,11 +9,15 @@ import { ColorPicker } from "vue-color-kit";
 import "vue-color-kit/dist/vue-color-kit.css";
 import Button from "@/components/Button.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
-
+import { createToaster } from "@/toast";
+import { fetchAltitudeChartConfig, storeAltitudeChartConfig } from "@/services/altitude-chart";
+const toast = createToaster();
 const altitudeChart = ref({
+    title: "Altitude Chart",
+    description: "Configure the settings for the Altitude chart for your tours.",
     position: "above-itinerary",
-    unit: "meter",
-    color: "#2A85FF",
+    altitude_unit: "feet",
+    theme_color: "#2A85FF",
     showColorPicker: false,
 });
 
@@ -57,8 +61,19 @@ const emitAfterClickOutside = (event) => {
     }
 };
 
-onMounted(() => {
+onMounted(async () => {
     window.addEventListener("click", emitAfterClickOutside, false);
+    try {
+        const response = await fetchAltitudeChartConfig();
+        if (response.data.status=='success') {
+            const data = response.data.data[0];
+            Object.keys(data).forEach(key => {
+                altitudeChart.value[key] = data[key];
+            });
+        }
+    } catch (error) {
+        console.error('Failed to fetch altitude chart config:', error);
+    }
 });
 
 onUnmounted(() => {
@@ -66,20 +81,23 @@ onUnmounted(() => {
 });
 
 const changeColor = (colorVal) => {
-    altitudeChart.value.color = colorVal.hex;
+    altitudeChart.value.theme_color = colorVal.hex;
 };
 
 async function storeAltitudeChart() {
     saveLoading.value = true;
-    setTimeout(() => {
-        try {
-            console.log(altitudeChart.value);
-        } catch (error) {
-            console.log(error);
-        } finally {
-            saveLoading.value = false;
+    try {
+        const response = await storeAltitudeChartConfig(altitudeChart.value);
+        if (response.data.status=='success') {
+            toast.success(response.data.message);
+        } else {
+            toast.error(response.data.message);
         }
-    }, 1000);
+    } catch (error) {
+        toast.error(error?.response?.data?.message);
+    } finally {
+        saveLoading.value = false;
+    }
 }
 </script>
 
@@ -170,7 +188,7 @@ async function storeAltitudeChart() {
                                     >
                                         <input
                                             :id="option.value"
-                                            v-model="altitudeChart.unit"
+                                            v-model="altitudeChart.altitude_unit"
                                             name="unit"
                                             class="sr-only peer"
                                             type="radio"
@@ -199,7 +217,7 @@ async function storeAltitudeChart() {
                             </div>
                             <div class="relative inline-flex">
                                 <span
-                                    :style="`background-color: ${altitudeChart.color}`"
+                                    :style="`background-color: ${altitudeChart.theme_color}`"
                                     class="w-[26px] h-[26px] rounded-full inline-flex selected-color cursor-pointer border border-base-30"
                                     @click="
                                         altitudeChart.showColorPicker = true
@@ -211,7 +229,7 @@ async function storeAltitudeChart() {
                                     class="color-picker--wrapper right-0 top-[calc(100%_+_10px)]"
                                 >
                                     <ColorPicker
-                                        :color="altitudeChart.color"
+                                        :color="altitudeChart.theme_color"
                                         :colors-default="defaultColors"
                                         :sucker-area="[]"
                                         :sucker-canvas="null"

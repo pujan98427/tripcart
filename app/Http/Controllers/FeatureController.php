@@ -138,6 +138,7 @@ class FeatureController extends Controller
             'reCaptcha' => 'is_reCaptcha_enabled',
             'group_size' => 'is_group_size_enabled',
             'cookie_consent' => 'is_cookie_consent_enabled',
+            'altitude_chart' => 'is_altitude_chart_enabled',
         ];
 
         $dbField = $sections[$request->section] ?? null;

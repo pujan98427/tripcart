@@ -67,6 +67,7 @@ use App\Http\Controllers\Trip\{
 use App\Http\Controllers\UserPageBlock\UserPageBlockController;
 use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
+use App\Http\Controllers\Widget\AltitudeChartController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -561,3 +562,12 @@ Route::post('/fetch-tour-data', [\App\Http\Controllers\ImportController::class, 
 Route::prefix('reviews')->group(function () {
     Route::get('/loadmore', [ReviewController::class, 'loadMoreReviews'])->name('reviews.loadmore');
 });
+
+Route::prefix('altitude-chart')
+    ->as('altitude-chart.')
+    ->group(function () {
+        Route::get('/', [AltitudeChartController::class, 'index'])->name('index');
+        Route::post('/', [AltitudeChartController::class, 'store'])->name('store');
+        Route::patch('/{id}', [AltitudeChartController::class, 'update'])->name('update');
+        Route::put('/{id}', [AltitudeChartController::class, 'update'])->name('update');
+    });
