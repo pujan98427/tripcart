@@ -17,17 +17,18 @@ export default defineConfig((configEnv) => {
             }),
             laravel({
                 input: [
+                    "resources/scss/frontend.scss",
+                    "resources/scss/app.scss",
                     "resources/scss/backend.scss",
                     "resources/scss/font-awesome.scss",
                     "resources/js/app.js",
                     "resources/js/livewire.js",
                 ],
-                preload: {
-                    include: [
-                        "resources/scss/frontend.scss",
-                        "resources/scss/app.scss",
-                    ],
-                },
+                preload: [
+                    "resources/scss/frontend.scss",
+                    "resources/scss/app.scss",
+                ],
+
                 refresh: true,
                 scriptAttributes: {
                     "resources/js/editor.js": {
@@ -42,7 +43,6 @@ export default defineConfig((configEnv) => {
                     "resources/js/oauth-message.js": {
                         defer: true,
                     },
-
                 },
             }),
         ],
