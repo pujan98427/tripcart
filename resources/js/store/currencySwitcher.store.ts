@@ -1,5 +1,5 @@
-import {ref} from "vue";
-import {defineStore} from "pinia";
+import { ref } from "vue";
+import { defineStore } from "pinia";
 
 export const currencySwitcher = defineStore("currencySwitcher", () => {
     const tooltips = ref({
@@ -38,11 +38,11 @@ export const currencySwitcher = defineStore("currencySwitcher", () => {
         {
             name: "Currency Converter",
             value: "currency-converter",
-        },        
+        },
         {
             name: "Currency Converter Pro",
             value: "currency-converter-pro",
-        },        
+        },
     ]);
 
     const currentTab = ref(tabs[0].current);
@@ -61,7 +61,7 @@ export const currencySwitcher = defineStore("currencySwitcher", () => {
         geolocate: true,
         autoUpdateRates: true,
     });
-    
+
     return {
         tooltips,
         tabs,

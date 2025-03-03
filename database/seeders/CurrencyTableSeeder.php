@@ -20,6 +20,7 @@ class CurrencyTableSeeder extends Seeder
                 'code' => $currency['code'],
                 'label' => $currency['label'],
                 'symbol' => $currency['symbol'],
+                'flag' => $currency['flag'] ?? null,
             ]);
         }
     }

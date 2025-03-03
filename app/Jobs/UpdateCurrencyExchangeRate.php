@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Services\CurrencyExchangeRateService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -25,6 +26,13 @@ class UpdateCurrencyExchangeRate implements ShouldQueue
      */
     public function handle(): void
     {
-        //
+        // Fetch all currency exchange providers
+        $providers = \App\Models\CurrencyExchangeProvider::all();
+
+        // Update the exchange rate for each provider
+        $providers->each(function ($provider) {
+            $service = new CurrencyExchangeRateService();
+            $service->updateExchangeRate($provider, $provider->base_currency);
+        });
     }
 }

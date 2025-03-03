@@ -4,11 +4,29 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Header from "@/components/Header.vue";
 import GeneralSetting from "./components/GeneralSetting.vue";
 import SwitcherSetting from "./components/SwitcherSetting.vue";
-import { currencySwitcher } from "@/store/currencySwitcher";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
+import { useCurrencyStore } from "@/store/currency.store.ts";
 
-const currencySwitcherStore = currencySwitcher();
+const currencyStore = useCurrencyStore();
 
+const tabs = [
+    {
+        label: "General",
+        current: "general",
+    },
+    {
+        label: "Currency Switcher",
+        current: "switcher",
+    },
+];
+const currentTab = ref(tabs[0].current);
+function toggleHandler(tab: string) {
+    currentTab.value = tab;
+}
+
+onMounted(() => {
+    currencyStore.dispatchGetCurrency();
+});
 </script>
 
 <template>
@@ -24,15 +42,15 @@ const currencySwitcherStore = currencySwitcher();
                     <div class="border-b border-base-30 mb-6">
                         <nav aria-label="Tabs" class="-mb-px flex space-x-3">
                             <button
-                                v-for="(item, index) in currencySwitcherStore.tabs"
-                                :key="item.label"
+                                v-for="(item, index) in tabs"
+                                :key="index"
                                 :class="[
-                                    currencySwitcherStore.currentTab === item.current
+                                    currentTab === item.current
                                         ? 'border-primary-100 text-primary-100'
                                         : ' border-base-30 hover:border-primary-100 hover:text-primary-100 text-base-50',
                                     'inline-flex items-center border-b text-sm px-1 pb-2.5 text-This is whatsm font-medium',
                                 ]"
-                                @click.prevent="currencySwitcherStore.toggleHandler(item.current)"
+                                @click.prevent="toggleHandler(item.current)"
                             >
                                 {{ item.label }}
                             </button>
@@ -40,8 +58,8 @@ const currencySwitcherStore = currencySwitcher();
                     </div>
                 </div>
                 <div>
-                    <GeneralSetting v-if="currencySwitcherStore.currentTab === 'general'" />
-                    <SwitcherSetting v-if="currencySwitcherStore.currentTab === 'switcher'" />
+                    <GeneralSetting v-if="currentTab === 'general'" />
+                    <SwitcherSetting v-if="currentTab === 'switcher'" />
                 </div>
             </section>
         </main>

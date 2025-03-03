@@ -5,10 +5,51 @@ import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import VSelect from "vue-select";
 import Input from "@/components/Input.vue";
-import { currencySwitcher } from "@/store/currencySwitcher";
 import { ref } from "vue";
 
-const currencySwitcherStore = currencySwitcher();
+const tooltips = ref({
+    displayCurrencySwitcher: "Display the currency switcher on the trip page.",
+    stickySwitcher: "Make the currency switcher sticky on the trip page.",
+    decimalPlaces:
+        "Set the number of decimal places for the currency switcher.",
+    decimalRound: "Round the currency switcher to the nearest whole number.",
+    geolocate:
+        "Geolocate the user's location to get the currency of the user's location.",
+    autoUpdateRates:
+        "Automatically update the rates for the currency switcher.",
+});
+const displayCurrencySwitcher = ref(false);
+const currencySwitcherField = ref({
+    stickySwitcher: true,
+    provider: "",
+    apiKey: "",
+    decimalPlaces: 2,
+    decimalRound: true,
+    geolocate: true,
+    autoUpdateRates: true,
+});
+const providers = ref([
+    {
+        name: "ExchangeRate-API",
+        value: "exchangerate-api",
+    },
+    {
+        name: "CurrencyFreaks",
+        value: "currency-freaks",
+    },
+    {
+        name: "Exchangerates",
+        value: "exchangerates",
+    },
+    {
+        name: "Currency Converter",
+        value: "currency-converter",
+    },
+    {
+        name: "Currency Converter Pro",
+        value: "currency-converter-pro",
+    },
+]);
 </script>
 
 <template>
@@ -32,21 +73,16 @@ const currencySwitcherStore = currencySwitcher();
                             :centerMode="true"
                             :bottomMode="true"
                         >
-                            {{
-                                currencySwitcherStore.tooltips
-                                    .displayCurrencySwitcher
-                            }}
+                            {{ tooltips.displayCurrencySwitcher }}
                         </ToolTip>
                     </span>
                 </label>
             </div>
             <div class="flex-1">
-                <switch-toggle
-                    v-model="currencySwitcherStore.displayCurrencySwitcher"
-                />
+                <switch-toggle v-model="displayCurrencySwitcher" />
             </div>
         </div>
-        <div v-if="currencySwitcherStore.displayCurrencySwitcher">
+        <div v-if="displayCurrencySwitcher">
             <div
                 class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg"
             >
@@ -65,20 +101,14 @@ const currencySwitcherStore = currencySwitcher();
                                     :centerMode="true"
                                     :bottomMode="true"
                                 >
-                                    {{
-                                        currencySwitcherStore.tooltips
-                                            .stickySwitcher
-                                    }}
+                                    {{ tooltips.stickySwitcher }}
                                 </ToolTip>
                             </span>
                         </label>
                     </div>
                     <div class="flex-1">
                         <switch-toggle
-                            v-model="
-                                currencySwitcherStore.currencySwitcherField
-                                    .stickySwitcher
-                            "
+                            v-model="currencySwitcherField.stickySwitcher"
                         />
                     </div>
                 </div>
@@ -92,11 +122,8 @@ const currencySwitcherStore = currencySwitcher();
                     </div>
                     <div class="flex-1">
                         <v-select
-                            v-model="
-                                currencySwitcherStore.currencySwitcherField
-                                    .provider
-                            "
-                            :options="currencySwitcherStore.providers"
+                            v-model="currencySwitcherField.provider"
+                            :options="providers"
                             label="name"
                             :clearable="false"
                             class="max-w-[320px] text-sm bg-white"
@@ -119,10 +146,7 @@ const currencySwitcherStore = currencySwitcher();
                     </div>
                     <div class="flex-1">
                         <Input
-                            v-model="
-                                currencySwitcherStore.currencySwitcherField
-                                    .apiKey
-                            "
+                            v-model="currencySwitcherField.apiKey"
                             placeholder="Enter API Key"
                         />
                         <span class="mt-1 text-sm text-base-70 leading-7"
@@ -152,20 +176,14 @@ const currencySwitcherStore = currencySwitcher();
                                     :centerMode="true"
                                     :bottomMode="true"
                                 >
-                                    {{
-                                        currencySwitcherStore.tooltips
-                                            .decimalPlaces
-                                    }}
+                                    {{ tooltips.decimalPlaces }}
                                 </ToolTip>
                             </span>
                         </label>
                     </div>
                     <div class="flex-1">
                         <Input
-                            v-model="
-                                currencySwitcherStore.currencySwitcherField
-                                    .decimalPlaces
-                            "
+                            v-model="currencySwitcherField.decimalPlaces"
                             class="max-w-[152px] bg-white"
                             placeholder="Enter Decimal Places"
                         />
@@ -186,20 +204,14 @@ const currencySwitcherStore = currencySwitcher();
                                     :centerMode="true"
                                     :bottomMode="true"
                                 >
-                                    {{
-                                        currencySwitcherStore.tooltips
-                                            .decimalRound
-                                    }}
+                                    {{ tooltips.decimalRound }}
                                 </ToolTip>
                             </span>
                         </label>
                     </div>
                     <div class="flex-1">
                         <switch-toggle
-                            v-model="
-                                currencySwitcherStore.currencySwitcherField
-                                    .decimalRound
-                            "
+                            v-model="currencySwitcherField.decimalRound"
                         />
                     </div>
                 </div>
@@ -218,20 +230,14 @@ const currencySwitcherStore = currencySwitcher();
                                     :centerMode="true"
                                     :bottomMode="true"
                                 >
-                                    {{
-                                        currencySwitcherStore.tooltips
-                                            .geolocate
-                                    }}
+                                    {{ tooltips.geolocate }}
                                 </ToolTip>
                             </span>
                         </label>
                     </div>
                     <div class="flex-1">
                         <switch-toggle
-                            v-model="
-                                currencySwitcherStore.currencySwitcherField
-                                    .geolocate
-                            "
+                            v-model="currencySwitcherField.geolocate"
                         />
                     </div>
                 </div>
@@ -250,20 +256,14 @@ const currencySwitcherStore = currencySwitcher();
                                     :centerMode="true"
                                     :bottomMode="true"
                                 >
-                                    {{
-                                        currencySwitcherStore.tooltips
-                                            .autoUpdateRates
-                                    }}
+                                    {{ tooltips.autoUpdateRates }}
                                 </ToolTip>
                             </span>
                         </label>
                     </div>
                     <div class="flex-1">
                         <switch-toggle
-                            v-model="
-                                currencySwitcherStore.currencySwitcherField
-                                    .autoUpdateRates
-                            "
+                            v-model="currencySwitcherField.autoUpdateRates"
                         />
                     </div>
                 </div>
