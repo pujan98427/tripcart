@@ -84,10 +84,17 @@
 </div>
 <script>
     let fsLightboxLoading = false;
+    let fsLightboxLoaded = false;
     const FSLIGHTBOX_PATH = "{{ asset('js/fslightbox.js') }}";
 
     async function loadFsLightbox() {
+        // If already loaded, return immediately
+        if (fsLightboxLoaded) {
+            return Promise.resolve();
+        }
+
         if (window.FsLightbox) {
+            fsLightboxLoaded = true;
             return Promise.resolve();
         }
         
@@ -96,6 +103,7 @@
                 const checkLoaded = setInterval(() => {
                     if (window.FsLightbox) {
                         clearInterval(checkLoaded);
+                        fsLightboxLoaded = true;
                         resolve();
                     }
                 }, 100);
@@ -117,6 +125,7 @@
                     if (window.FsLightbox) {
                         clearInterval(checkFsLightbox);
                         fsLightboxLoading = false;
+                        fsLightboxLoaded = true;
                         resolve();
                     } else if (attempts >= maxAttempts) {
                         clearInterval(checkFsLightbox);
