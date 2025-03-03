@@ -23,42 +23,42 @@ const blocksUsed = {
 function getModuleValues(module, blockName) {
     let values = null;
     switch (blockName) {
-        case "table":
-            values = {
-                class: module.default || module,
-                inlineToolbar: true,
-            };
-            break;
+    case "table":
+        values = {
+            class: module.default || module,
+            inlineToolbar: true,
+        };
+        break;
 
-        case "image":
-            values = {
-                class: module.default || module,
-                config: { readOnly: true },
-            };
-            break;
+    case "image":
+        values = {
+            class: module.default || module,
+            config: { readOnly: true },
+        };
+        break;
 
-        case "marker":
-            values = {
-                class: module.default || module,
-                shortcut: "CMD+SHIFT+M",
-            };
-            break;
+    case "marker":
+        values = {
+            class: module.default || module,
+            shortcut: "CMD+SHIFT+M",
+        };
+        break;
 
-        case "list":
-            values = {
-                class: module.default || module,
-                inlineToolbar: true,
-                config: {
-                    defaultStyle: "unordered",
-                },
-            };
-            break;
+    case "list":
+        values = {
+            class: module.default || module,
+            inlineToolbar: true,
+            config: {
+                defaultStyle: "unordered",
+            },
+        };
+        break;
 
-        default:
-            values = {
-                class: module.default || module,
-            };
-            break;
+    default:
+        values = {
+            class: module.default || module,
+        };
+        break;
     }
     return values;
 }
