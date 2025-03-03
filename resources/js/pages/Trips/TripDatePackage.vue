@@ -5,9 +5,11 @@ import {usePackageStore} from "@/store/usePackageStore";
 import { useTripStore } from "@/store/useTripStore";
 import { PropType, ref } from 'vue';
 import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
+import { storeToRefs } from "pinia";
 
 interface PricingInterface {
   for: string;
+  name: string;
   tripPackageId?: string;
   sellingPrice: number | null;
   sellingType: string;
@@ -28,13 +30,9 @@ const props = defineProps({
         required: true
     }
 });
-
-const modifyCategoryLabel = (category: string) => {
-  return category.charAt(0).toUpperCase() + category.slice(1);
-};
+const useTrip = useTripStore();
 
 const packageStore = usePackageStore();
-const useTrip = useTripStore();
 
 // For discount modal
 const showDiscountModel = ref(false);
@@ -138,8 +136,8 @@ function calculatePriceDiscount(discountIndex: number): void {
                     </template>
                     <div class="px-6 pt-4 pb-6 bg-white rounded-lg">
                         <!-- category wise price -->
-                        <template v-for="(price, priceIndex) in props.datePricing" :key="priceIndex">
-                            <div v-if="price.tripPackageId == tripPackage.id" class="space-y-5 mt-5">
+                        <template v-for="(datePrice, priceIndex) in props.datePricing" :key="priceIndex">
+                            <div v-if="datePrice.tripPackageId == tripPackage.id" class="space-y-5 mt-5">
                                 <div
                                     class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
                                 >
@@ -147,7 +145,7 @@ function calculatePriceDiscount(discountIndex: number): void {
                                         <label
                                             class="text-sm font-medium text-base-100"
                                             for="package_type"
-                                        >Selling Price ({{ modifyCategoryLabel(price.for) }})
+                                        >Selling Price ({{ datePrice.name }})
                                         </label>
                                     </div>
                                     <div class="flex-1">
@@ -162,21 +160,21 @@ function calculatePriceDiscount(discountIndex: number): void {
                                                 id="custom_payment_price"
                                                 class="w-full border-transparent"
                                                 type="text"
-                                                v-model="price.sellingPrice"
-                                                @input="priceChange(price)"
+                                                v-model="datePrice.sellingPrice"
+                                                @input="priceChange(datePrice)"
                                             />
                                         </div>
                                     </div>
                                 </div>
                                 <div
-                                    v-if="price.isSellingPriceChanged"
+                                    v-if="datePrice.isSellingPriceChanged"
                                     class="flex  flex-col tablet-md:flex-row gap:4 md:gap-8"
                                 >
                                     <div class="basis-[280px]">
                                         <label
                                             class="text-sm font-medium text-base-100"
                                             for="package_type"
-                                        >Crossed Price ({{ modifyCategoryLabel(price.for) }})
+                                        >Crossed Price ({{ datePrice.name }})
                                         </label>
                                     </div>
                                     <div class="flex-1">
@@ -191,7 +189,7 @@ function calculatePriceDiscount(discountIndex: number): void {
                                                 id="custom_payment_price"
                                                 class="w-full border-transparent"
                                                 type="text"
-                                                v-model="price.crossedPrice"
+                                                v-model="datePrice.crossedPrice"
                                             />
                                         </div>
                                         <p
@@ -201,7 +199,7 @@ function calculatePriceDiscount(discountIndex: number): void {
                                             price
                                             <span
                                                 class="text-primary-100 transition-all underline underline-offset-4 hover:underline-offset-[6px] cursor-pointer"
-                                                @click="openGroupDiscountModal(modifyCategoryLabel(price.for), priceIndex, price)"
+                                                @click="openGroupDiscountModal(datePrice.for, priceIndex, datePrice)"
                                             >from here.</span
                                             >
                                         </p>

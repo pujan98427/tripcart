@@ -59,6 +59,7 @@ class Trip extends Model
         'link',
         'open_in_new_tab',
         'html_code',
+        'package_type',
     ];
 
     protected $hidden = [

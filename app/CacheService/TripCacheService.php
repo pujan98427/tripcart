@@ -4,18 +4,18 @@ namespace App\CacheService;
 
 use App\Http\Resources\Frontend\TripResource;
 use App\Models\RatingReview;
-use App\Models\Review;
 use App\Models\Trip;
 use App\Models\TripPrice;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\Tour\TourService;
 use App\Services\TripDate\NextDepartureService;
+use App\Traits\AgencyHomePage;
 use App\Traits\ValidatesClassName;
 use Illuminate\Support\Facades\Log;
 
 class TripCacheService extends BaseCacheService
 {
-    use ValidatesClassName;
+    use ValidatesClassName, AgencyHomePage;
     protected $redisService;
     protected $tourService;
     protected $model = Trip::class;
@@ -53,10 +53,48 @@ class TripCacheService extends BaseCacheService
                 $this->durationValueDay($tour->agency_id);
                 $this->agencyTripPrice($tour->agency_id);
                 $this->updateReviewCache($tour, $tour->agency);
+                $this->updatePackageCache($tour);
             }
         } catch (\Exception $e) {
+            Log::error($e->getMessage());
             $this->resetCache($tour);
         }
+    }
+    private function updatePackageCache(Trip $tour)
+    {
+        $agency_path = $this->useAgencyHomePage();
+
+        $tour->packages = $tour->packages->map(function ($package) use ($agency_path) {
+            $package->highlights = $package->highlights ? json_decode($package->highlights, false, 512, JSON_THROW_ON_ERROR) : null;
+//            $package->description = $package->description ? json_decode($package->description, false, 512, JSON_THROW_ON_ERROR) : null;
+
+            $package->galleries = $package->galleries?->map(function ($gallery) use ($agency_path) {
+                $thumbnail_image = null;
+                if (data_get($gallery, 'pivot.thumbnail_path')) {
+                    $thumbnail_image = $agency_path.'/'.($gallery->pivot->thumbnail_path);
+                } else {
+                    if ($gallery->image) {
+                        $thumbnail_image = $agency_path.'/'.$gallery->full_path;
+                    }
+                }
+                $mobileThumbnail = null;
+                if ($gallery->mobile_thumbnail) {
+                    $mobileThumbnail = $agency_path.'/'.$gallery->mobile_thumbnail;
+                }
+                return [
+                    'id'               => $gallery->id,
+                    'image'            => $gallery->image ? $agency_path.'/'.$gallery->full_path : null,
+                    'image_title'      => $gallery->title,
+                    'image_caption'    => $gallery->caption,
+                    'image_width'      => $gallery->width,
+                    'image_height'     => $gallery->height,
+                    'thumbnail_image'  => $thumbnail_image,
+                    'mobile_thumbnail' => $mobileThumbnail,
+                ];
+            });
+            return $package;
+        });
+        $this->redisService->set("$tour->slug-packages", $tour->packages);
     }
     public function agencyTripPrice($agencyID = '')
     {
@@ -77,12 +115,14 @@ class TripCacheService extends BaseCacheService
     public function nextDepartures($tour): void
     {
         $pricing   = $tour->prices->where('is_default', 1)->first();
+
         $dates = $pricing ? NextDepartureService::setDuration($tour->duration_value_day, $tour->duration_type)
             ->setBufferTime($tour->buffer_time)
             ->setTripSlug($tour->slug)
             ->queryDomain($tour->agency_id)
             ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
             ->dates($tour->id, 3) : '';
+
         $this->redisService->set("$tour->slug-next-departures", $dates);
     }
     public function separateRelations($tour): void

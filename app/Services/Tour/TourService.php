@@ -43,7 +43,8 @@ class TourService
             'defaultPrice',
             'customBookingLink',
             'ratingReviews',
-        ]);
+            'packages.tripPrices.TripPriceCategory',
+            ]);
     }
 
     public function pagable(Trip $tour)
