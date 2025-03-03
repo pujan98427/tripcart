@@ -22,7 +22,7 @@ export const currencySwitcher = defineStore("currencySwitcher", () => {
         },
     ];
 
-    const providers = ref([
+    const providers = [
         {
             name: "ExchangeRate-API",
             value: "exchangerate-api",
@@ -43,10 +43,31 @@ export const currencySwitcher = defineStore("currencySwitcher", () => {
             name: "Currency Converter Pro",
             value: "currency-converter-pro",
         },
-    ]);
+    ];
+
+    const symbolPositions = [
+        {
+            name: "Left",
+            value: "left",
+        },
+        {
+            name: "Right",
+            value: "right",
+        },
+        {
+            name: "Left with space",
+            value: "left-space",
+        },
+        {
+            name: "Right with space",
+            value: "right-space",
+        },
+    ];
 
     const currentTab = ref(tabs[0].current);
     const displayCurrencySwitcher = ref(false);
+
+    const lastUpdated = ref("February 19, 2025 at 17:00");
 
     function toggleHandler(index) {
         currentTab.value = index;
@@ -70,5 +91,7 @@ export const currencySwitcher = defineStore("currencySwitcher", () => {
         displayCurrencySwitcher,
         providers,
         currencySwitcherField,
+        lastUpdated,
+        symbolPositions,
     };
 });

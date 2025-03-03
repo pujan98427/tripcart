@@ -65,8 +65,8 @@ onMounted(() => {
 
 <template>
     <div class="space-y-5">
-        <div class="flex flex-col tablet-md:flex-row gap-8">
-            <div class="basis-[280px] inline-flex items-center gap-1.5">
+        <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
+            <div class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5">
                 <label class="text-sm font-semibold text-base-100"
                     >Payment Currency</label
                 >
@@ -93,8 +93,8 @@ onMounted(() => {
                 <ValidationError :errors="validationErrors.currency" />
             </div>
         </div>
-        <div class="flex flex-col tablet-md:flex-row gap-8">
-            <div class="basis-[280px] inline-flex items-center gap-1.5">
+        <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
+            <div class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5">
                 <label class="text-sm font-semibold text-base-100"
                     >Display Format</label
                 >
@@ -117,8 +117,8 @@ onMounted(() => {
                 </span>
             </div>
         </div>
-        <div class="flex flex-col tablet-md:flex-row gap-8">
-            <div class="basis-[280px] inline-flex items-center gap-1.5">
+        <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
+            <div class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5">
                 <label class="text-sm font-semibold text-base-100"
                     >Decimal Separator</label
                 >
@@ -132,8 +132,8 @@ onMounted(() => {
                 <ValidationError :errors="validationErrors.decimal_separator" />
             </div>
         </div>
-        <div class="flex flex-col tablet-md:flex-row gap-8">
-            <div class="basis-[280px] inline-flex items-center gap-1.5">
+        <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
+            <div class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5">
                 <label class="text-sm font-semibold text-base-100"
                     >Thousands Separator</label
                 >
