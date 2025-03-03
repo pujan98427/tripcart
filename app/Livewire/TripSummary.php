@@ -58,7 +58,7 @@ class TripSummary extends Component
     public $selectedCoupon = null;
     public $couponDiscount = 0;
     public $couponAlertMessage = null;
-
+    public $tripPackageName = '';
     public function mount(
         Trip $trip,
         $params,
@@ -271,6 +271,7 @@ class TripSummary extends Component
             $tripPackage = $this->trip->packages->where('slug', $this->params['pkg'])->first();
             if ($tripPackage){
                 $datePrices = $datePrices->where('trip_package_id', $tripPackage->id);
+                $this->tripPackageName = $tripPackage->name;
             }
         }
 
