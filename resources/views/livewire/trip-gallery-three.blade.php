@@ -51,9 +51,10 @@
         @endif
     </div>
 </div>
+<script src="{{ asset('js/fslightbox.js') }}" defer></script>
 <script>
     // Preloading the featured image
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
         // Preloading the featured image
         const imagegalleries = @json($galleries);
         if (Object.keys(imagegalleries).length > 0) {
@@ -68,11 +69,11 @@
         const targets = document.querySelectorAll('.image-link');
         if (targets) {
             targets.forEach((target) => {
-                target.addEventListener('click', function () {
+                target.addEventListener('click', function() {
                     const images = JSON.parse(target.dataset.images);
-                    const imageDetail = target.dataset.imageDetail
-                        ? JSON.parse(target.dataset.imageDetail)
-                        : null;
+                    const imageDetail = target.dataset.imageDetail ?
+                        JSON.parse(target.dataset.imageDetail) :
+                        null;
                     openGallery(images, imageDetail);
                 });
             });
@@ -83,11 +84,11 @@
 
         if (showAllPhotosButtons) {
             showAllPhotosButtons.forEach((showAllPhotosButton) => {
-                showAllPhotosButton.addEventListener('click', function () {
+                showAllPhotosButton.addEventListener('click', function() {
                     const images = JSON.parse(showAllPhotosButton.dataset.images);
-                    const imageDetail = showAllPhotosButton.dataset.imageDetail
-                        ? JSON.parse(showAllPhotosButton.dataset.imageDetail)
-                        : null;
+                    const imageDetail = showAllPhotosButton.dataset.imageDetail ?
+                        JSON.parse(showAllPhotosButton.dataset.imageDetail) :
+                        null;
                     openGallery(images, imageDetail);
                 });
             });
@@ -116,4 +117,3 @@
         });
     });
 </script>
-
