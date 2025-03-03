@@ -85,15 +85,27 @@
 <script>
     let fsLightboxLoading = false;
     let fsLightboxLoaded = false;
-    const FSLIGHTBOX_PATH = "{{ asset('js/fslightbox.js') }}";
+
+    // Force HTTPS using multiple methods
+    const FSLIGHTBOX_PATH = (() => {
+        // Get the current protocol (http: or https:)
+        const protocol = window.location.protocol;
+        const baseUrl = "{{ config('app.url') }}";
+        const assetPath = "{{ asset('js/fslightbox.js') }}";
+        
+        // If we're on HTTPS, ensure the script URL is HTTPS
+        if (protocol === 'https:') {
+            // Try using the full URL first
+            return `${baseUrl}/js/fslightbox.js`.replace('http://', 'https://');
+        }
+        return assetPath;
+    })();
+
+    // Fallback CDN URL if local script fails
+    const FSLIGHTBOX_CDN = "https://cdnjs.cloudflare.com/ajax/libs/fslightbox/3.4.1/index.min.js";
 
     async function loadFsLightbox() {
-        // If already loaded, return immediately
-        if (fsLightboxLoaded) {
-            return Promise.resolve();
-        }
-
-        if (window.FsLightbox) {
+        if (fsLightboxLoaded || window.FsLightbox) {
             fsLightboxLoaded = true;
             return Promise.resolve();
         }
@@ -113,36 +125,51 @@
         fsLightboxLoading = true;
 
         return new Promise((resolve, reject) => {
-            const script = document.createElement('script');
-            script.src = FSLIGHTBOX_PATH;
-            
-            script.onload = () => {
-                let attempts = 0;
-                const maxAttempts = 50;
+            const loadScript = (src) => {
+                const script = document.createElement('script');
+                script.src = src;
                 
-                const checkFsLightbox = setInterval(() => {
-                    attempts++;
-                    if (window.FsLightbox) {
-                        clearInterval(checkFsLightbox);
+                script.onload = () => {
+                    let attempts = 0;
+                    const maxAttempts = 50;
+                    
+                    const checkFsLightbox = setInterval(() => {
+                        attempts++;
+                        if (window.FsLightbox) {
+                            clearInterval(checkFsLightbox);
+                            fsLightboxLoading = false;
+                            fsLightboxLoaded = true;
+                            resolve();
+                        } else if (attempts >= maxAttempts) {
+                            clearInterval(checkFsLightbox);
+                            if (src !== FSLIGHTBOX_CDN) {
+                                // Try CDN if local file fails
+                                loadScript(FSLIGHTBOX_CDN);
+                            } else {
+                                fsLightboxLoading = false;
+                                reject(new Error('FsLightbox failed to initialize'));
+                            }
+                        }
+                    }, 50);
+                };
+                
+                script.onerror = () => {
+                    if (src !== FSLIGHTBOX_CDN) {
+                        // Try CDN if local file fails
+                        loadScript(FSLIGHTBOX_CDN);
+                    } else {
                         fsLightboxLoading = false;
-                        fsLightboxLoaded = true;
-                        resolve();
-                    } else if (attempts >= maxAttempts) {
-                        clearInterval(checkFsLightbox);
-                        fsLightboxLoading = false;
-                        reject(new Error('FsLightbox failed to initialize'));
+                        reject(new Error('Failed to load FsLightbox'));
                     }
-                }, 50);
+                };
+                
+                document.head.appendChild(script);
             };
-            
-            script.onerror = () => {
-                fsLightboxLoading = false;
-                reject(new Error('Failed to load FsLightbox'));
-            };
-            
-            document.head.appendChild(script);
+
+            loadScript(FSLIGHTBOX_PATH);
         });
     }
+
 
     async function openGallery(images, imageDetail = '') {
         try {
