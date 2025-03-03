@@ -175,7 +175,40 @@ export const useImportStore = defineStore("useImportStore", {
         },
 
         async dispatchTourImport() {
-            const trips = this.allTours;
+            // const trips = this.allTours;
+            const trips = [
+                {
+                    "title": "12 Days Everest Base Camp Trek",
+                    "slug": "12-days-everest-base-camp-trek",
+                    "excerpt": "",
+                    "meta_title": "Everest Base Camp Trek | Itinerary and cost for 2025 and 2026",
+                    "meta_description": "\"Plan your Everest Base Camp Trek for 2025 and 2026 with detailed itineraries, lowest costs, Best Time, and expert tips. Start planning today with us!\"",
+                    "meta": {
+                        "tour_duration": {},
+                        "gallery": [
+                            "https://greatadventuretreks.com/wp-content/uploads/2024/12/everest-base-camp-trek-cover.webp",
+                            "https://greatadventuretreks.com/wp-content/uploads/2024/12/everest-base-camp-trek-cover.webp"
+                        ],
+                        "prices": [],
+                        "age_range": null,
+                        "destination": [],
+                        "activities": [],
+                        "overview": {},
+                        "highlights": {},
+                        "itinerary": {},
+                        "includes_excludes": {},
+                        "infos": {},
+                        "map": {
+                            "section_title": "Everest Base Camp Trekking Route Map",
+                            "map_image": "https://greatadventuretreks.com/wp-content/uploads/2023/09/everest-base-camp-12-days.webp",
+                            "iframe": ""
+                        },
+                        "faq": {},
+                        "extra_services": [],
+                        "accommodation": {}
+                    }
+                }
+            ];
             const batchSize = this.batchSize;
 
             for (let i = 0; i < trips.length; i += batchSize) {

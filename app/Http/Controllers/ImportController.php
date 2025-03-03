@@ -273,7 +273,7 @@ class ImportController extends Controller
         ], [
             'trips.*.title.required' => 'Format mismatch: title is required for each post.',
         ]);
-
+        // dd($request->trips);
         DB::beginTransaction();
         try {
             $agencyId = userAgency('id');
@@ -633,16 +633,23 @@ class ImportController extends Controller
                     $iframe = data_get($map, 'iframe', '');
                     $mapType = (!blank($iframe)) ? 'iframe' : 'image';
 
+                    $map = $tripData->map()->updateOrCreate(['trip_id' => $tripData->id], [
+                        'title' => $sectionTitle,
+                        'iframe' => $iframe,
+                        'map_type' => $mapType,
+                    ]);
+
                     if ($mapImage) {
                         $image = $this->parseCoverImage($mapImage);
-                        $this->attachGalleryImage($tripData, $image, TripMap::class);
+                        GalleryService::removeAllGalleryAssociations($map->id, TripMap::class);
+                        if ($image) {
+                            GalleryService::updateOrCreateGalleryAssociations([
+                                'gallery_id' => $image->id,
+                                'galleryable_id' => $map->id,
+                                'galleryable_type' => TripMap::class
+                            ]);
+                        }
                     }
-
-                    $mapData = TripMap::firstOrNew(['trip_id' => $tripData->id]);
-                    $mapData->title = $sectionTitle;
-                    $mapData->iframe = $iframe;
-                    $mapData->map_type = $mapType;
-                    $mapData->save();
                 }
             }
             DB::commit();
