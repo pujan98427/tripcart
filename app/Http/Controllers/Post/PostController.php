@@ -91,6 +91,7 @@ class PostController extends Controller
         $post = Post::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
         $validatedData = $request->validated();
 
+        // Create redirection if the slug is changed
         if ($post && $post->slug != $validatedData['slug']) {
             BulkImportRedirectionService::addNewRediretcion($post->slug, $validatedData['slug']);
         }

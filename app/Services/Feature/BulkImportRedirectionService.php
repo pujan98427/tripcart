@@ -166,4 +166,37 @@ class BulkImportRedirectionService
             ]),
         ]);
     }
+
+    public static function addRedirectionForNewHost($oldHost, $newHost)
+    {
+        $agency = userAgency();
+        $feature = $agency->feature;
+        $oldHostRedirections = $feature->redirections()
+            ->where('agency_id', $agency->id)
+            ->where(function($query) use ($oldHost) {
+                $query->where('from', 'like', '%' . "/$oldHost/" . '%')
+                      ->orWhere('to', 'like', '%' . "/$oldHost/" . '%');
+            })->get();
+        foreach($oldHostRedirections as $redirection){
+            $toUrl = $redirection['to'];
+            $newToUrl = null;
+            if($toUrl && str_contains($toUrl, $oldHost)){
+                $newToUrl = str_replace($oldHost, $newHost, $toUrl);
+            }
+
+            if($newToUrl){
+                $feature->redirections()->create([
+                    'agency_id' => $agency->id,
+                    'feature_id' => $feature->id,
+                    'from' => $toUrl,
+                    'to' => $newToUrl,
+                    'type' => json_encode([
+                        'name' => "301 - Permanent Redirect",
+                        'value' => "301" 
+                    ]),
+                ]);
+                
+            }
+        }
+    }
 }
