@@ -76,7 +76,6 @@ export const useImportStore = defineStore("useImportStore", {
         async dispatchFetchPages() {
             this.fetchPageLoading = true;
             let pages = [];
-            // const response = await fetch(`${this.websiteUrl}/wp-json/tripcart/v1/pages`);
             const response = await fetchData({
                 websiteUrl: `${this.websiteUrl}/wp-json/tripcart/v1/pages?nocache`,
             });
