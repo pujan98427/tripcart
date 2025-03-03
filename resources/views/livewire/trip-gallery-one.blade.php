@@ -82,118 +82,32 @@
         @endif
     </div>
 </div>
+
 <script>
-    let fsLightboxLoading = false;
     let fsLightboxLoaded = false;
 
-    // Force HTTPS using multiple methods
-    const FSLIGHTBOX_PATH = (() => {
-        // Get the current protocol (http: or https:)
-        const protocol = window.location.protocol;
-        const baseUrl = "{{ config('app.url') }}";
-        const assetPath = "{{ asset('js/fslightbox.js') }}";
-        
-        // If we're on HTTPS, ensure the script URL is HTTPS
-        if (protocol === 'https:') {
-            // Try using the full URL first
-            return `${baseUrl}/js/fslightbox.js`.replace('http://', 'https://');
-        }
-        return assetPath;
-    })();
-
-    // Fallback CDN URL if local script fails
-    const FSLIGHTBOX_CDN = "https://cdnjs.cloudflare.com/ajax/libs/fslightbox/3.4.1/index.min.js";
-
-    async function loadFsLightbox() {
-        if (fsLightboxLoaded || window.FsLightbox) {
-            fsLightboxLoaded = true;
-            return Promise.resolve();
-        }
-        
-        if (fsLightboxLoading) {
-            return new Promise((resolve) => {
-                const checkLoaded = setInterval(() => {
-                    if (window.FsLightbox) {
-                        clearInterval(checkLoaded);
-                        fsLightboxLoaded = true;
-                        resolve();
-                    }
-                }, 100);
-            });
-        }
-
-        fsLightboxLoading = true;
-
-        return new Promise((resolve, reject) => {
-            const loadScript = (src) => {
-                const script = document.createElement('script');
-                script.src = src;
-                
-                script.onload = () => {
-                    let attempts = 0;
-                    const maxAttempts = 50;
-                    
-                    const checkFsLightbox = setInterval(() => {
-                        attempts++;
-                        if (window.FsLightbox) {
-                            clearInterval(checkFsLightbox);
-                            fsLightboxLoading = false;
-                            fsLightboxLoaded = true;
-                            resolve();
-                        } else if (attempts >= maxAttempts) {
-                            clearInterval(checkFsLightbox);
-                            if (src !== FSLIGHTBOX_CDN) {
-                                // Try CDN if local file fails
-                                loadScript(FSLIGHTBOX_CDN);
-                            } else {
-                                fsLightboxLoading = false;
-                                reject(new Error('FsLightbox failed to initialize'));
-                            }
-                        }
-                    }, 50);
-                };
-                
-                script.onerror = () => {
-                    if (src !== FSLIGHTBOX_CDN) {
-                        // Try CDN if local file fails
-                        loadScript(FSLIGHTBOX_CDN);
-                    } else {
-                        fsLightboxLoading = false;
-                        reject(new Error('Failed to load FsLightbox'));
-                    }
-                };
-                
-                document.head.appendChild(script);
-            };
-
-            loadScript(FSLIGHTBOX_PATH);
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load on hover or touch
+        const targets = document.querySelectorAll('.image-link, .gallery-btn');
+        targets.forEach(target => {
+            target.addEventListener('mouseenter', loadFsLightbox, { once: true });
+            target.addEventListener('touchstart', loadFsLightbox, { once: true });
         });
-    }
 
+        function loadFsLightbox() {
+            if (fsLightboxLoaded) return;
+            fsLightboxLoaded = true;
 
-    async function openGallery(images, imageDetail = '') {
-        try {
-            await loadFsLightbox();
-            
-            let startIndex = 0;
-
-            if (imageDetail) {
-                const index = images.indexOf(imageDetail.image);
-                if (index !== -1) {
-                    startIndex = index;
-                }
-            }
-
-            var lightbox = new FsLightbox();
-            lightbox.props.sources = images;
-            lightbox.props.startIndex = startIndex;
-            lightbox.open(startIndex);
-        } catch (error) {
-            console.error('Error loading gallery:', error);
+            const script = document.createElement('script');
+            script.src = "{{ asset('js/fslightbox.js') }}";
+            script.defer = true;
+            document.head.appendChild(script);
         }
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
+    });
+</script>
+<script>
+    // Preloading the featured image
+    document.addEventListener('DOMContentLoaded', function() {
         // Preloading the featured image
         const imagegalleries = @json($galleries);
         if (Object.keys(imagegalleries).length > 0) {
@@ -208,11 +122,11 @@
         const targets = document.querySelectorAll('.image-link');
         if (targets) {
             targets.forEach((target) => {
-                target.addEventListener('click', function () {
+                target.addEventListener('click', function() {
                     const images = JSON.parse(target.dataset.images);
-                    const imageDetail = target.dataset.imageDetail
-                        ? JSON.parse(target.dataset.imageDetail)
-                        : null;
+                    const imageDetail = target.dataset.imageDetail ?
+                        JSON.parse(target.dataset.imageDetail) :
+                        null;
                     openGallery(images, imageDetail);
                 });
             });
@@ -220,19 +134,35 @@
 
         // Event listener for "Show all photos" button
         const showAllPhotosButtons = document.querySelectorAll('.gallery-btn');
+
         if (showAllPhotosButtons) {
             showAllPhotosButtons.forEach((showAllPhotosButton) => {
-                showAllPhotosButton.addEventListener('click', function () {
+                showAllPhotosButton.addEventListener('click', function() {
                     const images = JSON.parse(showAllPhotosButton.dataset.images);
-                    const imageDetail = showAllPhotosButton.dataset.imageDetail
-                        ? JSON.parse(showAllPhotosButton.dataset.imageDetail)
-                        : null;
+                    const imageDetail = showAllPhotosButton.dataset.imageDetail ?
+                        JSON.parse(showAllPhotosButton.dataset.imageDetail) :
+                        null;
                     openGallery(images, imageDetail);
                 });
             });
         }
 
-        // Handle Livewire events
+        function openGallery(images, imageDetail = '') {
+            let startIndex = 0;
+
+            if (imageDetail) {
+                const index = images.indexOf(imageDetail.image);
+                if (index !== -1) {
+                    startIndex = index;
+                }
+            }
+
+            var lightbox = new FsLightbox();
+            lightbox.props.sources = images;
+            lightbox.props.startIndex = startIndex;
+            lightbox.open(startIndex);
+        }
+
         document.addEventListener('livewire:init', () => {
             Livewire.on('slideshowgallery', () => {
                 document.getElementById('openGallery').click();
