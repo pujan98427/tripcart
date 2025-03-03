@@ -31,7 +31,7 @@
     </div>
     <div class="altitude-chart mx-auto">
         <div class="min-w-[800px] laptop-xl:min-w-full mx-auto">
-            <canvas id="myChart" wire:ignore></canvas>
+            <canvas id="altitudeChart" wire:ignore></canvas>
         </div>
     </div>
 </div>
@@ -70,7 +70,7 @@
             }
 
             const ctx = document
-                .getElementById('myChart')
+                .getElementById('altitudeChart')
                 .getContext('2d');
             createChart(ctx, @json($chartData));
         } catch (error) {
@@ -114,6 +114,9 @@
         if (chart) {
             chart.destroy();
         }
+
+        const maxAltitude = Math.max(...data.datasets.flatMap(dataset => dataset.data.map(point => point.y)));
+        const maxAltitudeInFeet = maxAltitude + 500;
 
         const baseColor30 = getComputedStyle(document.documentElement).getPropertyValue('--base-color-30');
         const baseColor100 = getComputedStyle(document.documentElement).getPropertyValue('--base-color-100');
@@ -187,6 +190,7 @@
                 scales: {
                     y: {
                         beginAtZero: true,
+                        suggestedMax: maxAltitudeInFeet,
                         title: {
                             display: true,
                             align: 'center',
@@ -310,7 +314,7 @@
             chart.destroy();
         }
         createChart(
-            document.getElementById('myChart').getContext('2d'),
+            document.getElementById('altitudeChart').getContext('2d'),
             data,
         );
     }
