@@ -8,23 +8,32 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 
 const tripStore = useTripStore();
-const { itinerariesList } = storeToRefs(tripStore);
+const { generalTrip, itinerariesList } = storeToRefs(tripStore);
 
 const altitudePoints = ref([]);
+
+const addLocation = (index) => {
+    altitudePoints.value[index].locations.push({ name: "", altitude: "", delete: true });
+}
+
+const deleteLocation = (index, locationIndex) => {
+    altitudePoints.value[index].locations.splice(locationIndex, 1);
+}
 
 watch(
     itinerariesList,
     (newList) => {
-        if (newList.length < altitudePoints.value.length) {
-            altitudePoints.value.length = newList.length;
-        }
-        while (altitudePoints.value.length < newList.length) {
-            altitudePoints.value.push({
-                day: altitudePoints.value.length + 1,
-                locations: [
-                    { name: "", altitude: "", delete: false },
-                ],
+        if(newList?.length > 0){
+            altitudePoints.value = newList.map((item) => {
+                return {
+                    indicator: generalTrip.value?.type=='single day'?item.day:`Day ${item.day}`,
+                    locations: [
+                        { name: "", altitude: "", delete: false },
+                    ]
+                };
             });
+        }else{
+            altitudePoints.value = [];
         }
     },
     { deep: true, immediate: true }
@@ -43,18 +52,18 @@ watch(
         <div class="py-5 px-[19px]">
             <div
                 v-for="(altitudePoint, index) in altitudePoints"
-                :key="altitudePoint.day"
+                :key="altitudePoint.indicator"
             >
                 <div class="flex flex-col md:flex-row">
                     <div class="max-w-[280px] w-full gap-8">
                         <span class="text-sm text-base-100">
-                            Day {{ index + 1 }}
+                            {{ altitudePoint.indicator }}
                         </span>
                     </div>
                     <div class="flex-1">
                         <div class="space-y-4">
                             <div
-                                v-for="location in altitudePoint.locations"
+                                v-for="(location, locationIndex) in altitudePoint.locations"
                                 :key="location.name"
                                 class="flex items-center flex-col md:flex-row gap-5"
                             >
@@ -94,8 +103,7 @@ watch(
                                             />
                                             <span class="absolute right-1 top-1/2 transform -translate-y-1/2 z-10 text-base-100 text-sm leading-6 bg-base-20 px-3 py-1.5">Meter</span>
                                         </div>
-                                        <button
-                                            v-if="location.delete"
+                                        <button v-if="location.delete" @click="deleteLocation(index, locationIndex)"
                                             class="flex items-center justify-center relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                         >
                                             <DeleteSvg />
@@ -111,7 +119,7 @@ watch(
                                     </div>
                                 </div>
                             </div>
-                            <button type="button" class="flex items-center justify-center gap-1 text-primary-100 text-sm font-medium underline-offset-4 underline hover:underline-offset-[6px]">
+                            <button @click="addLocation(index)" type="button" class="flex items-center justify-center gap-1 text-primary-100 text-sm font-medium underline-offset-4 underline hover:underline-offset-[6px]">
                                 <AddSvg class="w-4 h-4"/>
                                 <span>Add New</span>
                             </button>
