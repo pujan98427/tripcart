@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Enums\UserType;
+use App\Models\Agency;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -27,8 +28,9 @@ class CustomBookingAdminTemplateSeeder extends Seeder
                 'is_default' => true,
         ];
 
-        foreach (User::where('user_type', UserType::TRAVELADMIN->value)->get() as $user) {
-            $user->emailSequenceEmails()->updateOrCreate(['type' => $globalAdminTemplate['type'], 'name' => $globalAdminTemplate['name'], 'agency_id' => $user->agency_id], $globalAdminTemplate);
+        foreach (Agency::all() as $agency) {
+            $globalAdminTemplate['user_id'] = $agency->user_id;
+            $agency->emailSequenceEmails()->updateOrCreate(['type' => $globalAdminTemplate['type'], 'name' => $globalAdminTemplate['name'], 'agency_id' => $agency->id], $globalAdminTemplate);
         }
     }
 }
