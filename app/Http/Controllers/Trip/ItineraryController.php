@@ -58,7 +58,7 @@ class ItineraryController extends Controller
                 }
                 $tripItinerary = TripItinerary::create($data);
                 $tripItinerary->meals()->attach($data['meals']);
-
+                $tripItinerary->info()->create($data['info'] + ['agency_id' => userAgency('id')]);
                 $selectedImageIds = array_map(function ($image) {
                     return $image['id'];
                 }, $data['selectedImages'] ?? []);

@@ -41,6 +41,17 @@ class TripItineraryResource extends JsonResource
                     'thumbnail' => $image->thumbnail ? asset($image->thumbnail) : GalleryService::getFullStorageImagePath($image->full_path),
                 ];
             })),
+            'info' => $this->info ? [
+                    'trek_distance' => $this->info->trek_distance,
+                    'highest_altitude' => $this->info->highest_altitude,
+                    'trek_duration' => $this->info->trek_duration,
+                    'transportation' => $this->info->transportation,
+                ] : [
+                    'trek_distance' => '',
+                    'highest_altitude' => '',
+                    'trek_duration' => '',
+                    'transportation' => '',
+            ],
         ];
     }
 }

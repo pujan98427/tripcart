@@ -39,6 +39,7 @@ interface validationErrorInterface {
     title: Array<string>;
     day: Array<string>;
     accommodation: Array<string>;
+    info: Array<string>;
     description: Array<string>;
     meals: Array<string>;
     images: Array<string>;
@@ -49,6 +50,7 @@ const validationErrors = ref<validationErrorInterface>({
     day: [],
     accommodation: [],
     description: [],
+    info: [],
     meals: [],
     images: [],
 });
@@ -98,6 +100,12 @@ const fetchTripItineraries = async () => {
                     title: "",
                     description: "",
                     accommodation: "",
+                    info:{
+                        trek_distance: "",
+                        highest_altitude: "",
+                        trek_duration: "",
+                        transportation: "",
+                    },
                     meals: [],
                     selectedImages: [],
                 },
@@ -146,6 +154,12 @@ const addItinerary = (): void => {
         title: "",
         description: "",
         accommodation: "",
+        info:{
+            trek_distance: "",
+            highest_altitude: "",
+            trek_duration: "",
+            transportation: "",
+        },
         meals: [],
         selectedImages: [],
     });
@@ -647,6 +661,7 @@ const editorTools = {
                                                         id="trek_distance"
                                                         type="text"
                                                         placeholder="Enter Trek Distance"
+                                                        v-model="itinerary.info.trek_distance"
                                                     />
                                                 </div>
                                                 <div class="space-y-1.5">
@@ -660,6 +675,7 @@ const editorTools = {
                                                         id="highest_altitude"
                                                         type="text"
                                                         placeholder="Enter Highest Altitude"
+                                                        v-model="itinerary.info.highest_altitude"
                                                     />
                                                 </div>
                                                 <div class="space-y-1.5">
@@ -673,6 +689,7 @@ const editorTools = {
                                                         id="trek_duration"
                                                         type="text"
                                                         placeholder="Enter Trek Duration"
+                                                        v-model="itinerary.info.trek_duration"
                                                     />
                                                 </div>
                                                 <div class="space-y-1.5">
@@ -686,6 +703,7 @@ const editorTools = {
                                                         id="transportation"
                                                         type="text"
                                                         placeholder="Enter Transportation"
+                                                        v-model="itinerary.info.transportation"
                                                     />
                                                 </div>
                                             </div>
