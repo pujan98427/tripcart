@@ -59,7 +59,7 @@ class TripBookingWidget extends Component
         }
         $this->whatsapp_info = $contact_numbers->where('type', 'whatsapp')->first();
         if ($this->whatsapp_info) {
-            $this->whatsapp_info->whatsapp_link = 'https://api.whatsapp.com/send?phone=' . $this->whatsapp_info->number . ($this->whatsapp_info->initial_message ? '&text=' . $this->whatsapp_info->initial_message : '');
+            $this->whatsapp_info->whatsapp_link = 'https://api.whatsapp.com/send?phone=' . str_replace(['+', '-'], '', $this->whatsapp_info->number) . ($this->whatsapp_info->initial_message ? '&text=' . $this->whatsapp_info->initial_message : '');
         }
         if ($customBookingLink) {
             $this->show_custom_booking_link = true;
