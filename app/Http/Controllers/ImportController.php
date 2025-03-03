@@ -755,7 +755,6 @@ class ImportController extends Controller
                         case 'p':
                             $paragraphContent = '';
                             $paragraphContent = $this->parseContentWithLinks($node);
-                            Log::alert('Paragraph Content: ' . $paragraphContent);
                             $blocks[] = [
                                 'id' => Str::random(10),
                                 'type' => 'paragraph',
