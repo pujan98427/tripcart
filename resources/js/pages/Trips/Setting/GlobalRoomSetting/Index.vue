@@ -249,7 +249,6 @@ const cancelDelete = (): void => {
                                                     "
                                                     min="1"
                                                     class="!w-16"
-                                                    min="1"
                                                 />
                                             </td>
                                             <td
