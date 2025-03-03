@@ -38,4 +38,13 @@ class TripDatePrice extends Model
     {
         return $this->belongsTo(TripDate::class);
     }
+
+    public function packages(){
+        return $this->belongsToMany(TripPackage::class);
+    }
+
+    public function tripPackage(): BelongsTo
+    {
+        return $this->belongsTo(TripPackage::class);
+    }
 }

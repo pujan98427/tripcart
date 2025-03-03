@@ -9,7 +9,7 @@ import { useEventBus } from "@/eventBus";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
 import { createToaster } from "@/toast";
-import { checkTripExists, fetchPackageType, saveMultiPackages, getDepositAmount, getCurrency } from "@/services/trip";
+import { checkTripExists,  saveMultiPackages, getDepositAmount } from "@/services/trip";
 import { useRouter } from "vue-router";
 import TripDepositAmout from "./TripDepositAmout.vue";
 import { useAccountStore } from "@/store/account.store";
@@ -19,7 +19,7 @@ const router = useRouter();
 const toast = createToaster();
 const packageStore = usePackageStore();
 const useTrip = useTripStore();
-const { tripCheckerStack, generalTrip, depositType, depositValue } = storeToRefs(useTrip);
+const { tripCheckerStack, generalTrip } = storeToRefs(useTrip);
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const store = useAccountStore();
 const useAuth = useAuthStore();
@@ -72,11 +72,9 @@ async function saveSinglePackage(payload: any = { is_toster: false }) {
         priceError.value = {};
     } catch (error) {
         if (error.response?.data?.errors) {
-            toast.error("Please fix all the errors before saving.");
             priceError.value = error.response.data.errors;
-        } else {
-            toast.error("Error while saving price.");
         }
+        toast.error("Error while saving price.");
     } finally {
         useTrip.$resetLoading();
     }
@@ -87,6 +85,12 @@ async function saveMultiPackage(payload: any = {}) {
     let showToast = true;
     let is_updated = false;
     let isCatchError = false;
+
+    if (typeof payload == "object") {
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes("is_toster") ? payload.is_toster : false;
+        is_updated = objectKeys.includes("is_updated") ? payload.is_updated : is_updated;
+    }
 
     try {
         if (!multiPackageRef.value?.tourPackages) {
@@ -248,7 +252,7 @@ onBeforeUnmount(() => {
                             Single
                         </label>
                     </span>
-                    <span class="block flex-1 group relative">
+                    <span class="block flex-1">
                         <input
                             id="package_type_multiple"
                             v-model="packageStore.packageType"
@@ -256,19 +260,13 @@ onBeforeUnmount(() => {
                             class="hidden peer"
                             type="radio"
                             value="multiple"
-                            disabled="disabled"
                         />
                         <label
                             for="package_type_multiple"
-                            class="gap-2 py-2 inline-block rounded opacity-20 cursor-not-allowed text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                         >
                             Multiple
                         </label>
-                        <ToolTip
-                            class="!z-[99999]"
-                            :centerMode="true"
-                            :bottomMode="true"
-                            >Upcoming Feature</ToolTip>
                     </span>
                 </fieldset>
             </div>
