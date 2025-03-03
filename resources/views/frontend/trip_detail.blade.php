@@ -453,7 +453,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
     </div>
     @endif
 
-    
+
     <div
         class="fixed z-[999999] top-0 left-0 bottom-0 right-0"
         x-transition:enter="transition ease-out duration-100"
@@ -469,7 +469,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
             class="flex justify-center relative z-1 items-center h-full w-full p-4">
             <div
                 class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
-                x-on:click="modal = !modal"></div>
+                x-on:click="togglePackageDetail = !togglePackageDetail"></div>
 
             <div
                 class="w-full small-scroll max-w-[832px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
@@ -480,19 +480,19 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                     </h3>
                     <button
                         class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
-                        x-on:click="modal = !modal">
+                        x-on:click="togglePackageDetail = !togglePackageDetail">
                         <x-svgs.CrossSvg />
                     </button>
                     <div
                         class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
 
                         <p>package details</p>
-                   
+
                 </div>
             </div>
         </div>
     </div>
-    
+
 
     @if ($related_trips && count($related_trips) > 0)
     <div class="container-1320 mx-auto mt-8 lg:mt-14">
@@ -548,7 +548,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                         Select a Package:
                     </label>
                     <div class="px-8 space-y-2 mt-2">
-                       
+
                         <label for="package-1" class="flex single-package-item transition-all duration-200 items-center justify-between px-4 py-3.5 border rounded-md border-[rgb(var(--base-color-30))] ">
                             <div class="flex-1 flex items-center">
                                 <span class="inline-flex">
@@ -563,9 +563,9 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                                 </label>
                             </div>
                             <button aria-label="button" x-on:click="togglePackageDetail = !togglePackageDetail" class="text-tc_xs text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out">Details</button>
-    
+
                         </label>
-                      
+
                     </div>
                 </div>
                 <div class="border-b border-[rgb(var(--base-color-30))] mx-8 mt-4 mb-2"></div>
