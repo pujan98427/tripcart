@@ -350,7 +350,7 @@ const fetchCategories = async (): void => {
                                         Date Added
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-sm"
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                                     >
                                         Actions
                                     </th>
@@ -365,7 +365,7 @@ const fetchCategories = async (): void => {
                                         class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0 even:bg-base-10"
                                     >
                                         <td
-                                            class="px-6 py-4 tablet-md:min-w-[300px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                            class="px-6 py-4 tablet-md:min-w-[600px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
                                         >
                                             <span
                                                 class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
@@ -421,7 +421,7 @@ const fetchCategories = async (): void => {
                                         </td>
 
                                         <td
-                                            class="px-6 py-4 text-center whitespace-nowrap"
+                                            class="px-6 py-4 whitespace-nowrap"
                                         >
                                             <span class="space-x-4">
                                                 <PreviewLink
@@ -505,6 +505,7 @@ const fetchCategories = async (): void => {
                 <div class="flex items-center justify-between flex-wrap">
                     <fieldset
                         class="flex items-center gap-2 pt-5 flex-shrink-0"
+                        v-if="posts.data?.length >= 1 && !loading"
                     >
                         <label class="text-sm block text-base-100 font-medium"
                             >Rows per page</label

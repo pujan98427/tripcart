@@ -473,6 +473,7 @@ async function fetchPages() {
                     <div class="flex items-center justify-between flex-wrap">
                         <fieldset
                             class="flex items-center gap-2 pt-5 flex-shrink-0"
+                            v-if="pages.data?.length >= 1 && !loading"
                         >
                             <label
                                 class="text-sm block text-base-100 font-medium"
