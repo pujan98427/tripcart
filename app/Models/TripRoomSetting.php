@@ -29,6 +29,6 @@ class TripRoomSetting extends Model
     }
     public function bookKeepings()
     {
-        return $this->morphMany(BookKeeping::class, 'accountable_type', 'accountable_id');
+        return $this->morphMany(Bookkeeping::class, 'accountable');
     }
 }

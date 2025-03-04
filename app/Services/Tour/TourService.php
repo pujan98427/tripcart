@@ -43,7 +43,8 @@ class TourService
             'defaultPrice',
             'customBookingLink',
             'ratingReviews',
-        ]);
+            'packages.tripPrices.TripPriceCategory',
+            ]);
     }
 
     public function pagable(Trip $tour)
@@ -74,9 +75,9 @@ class TourService
         if ($tour->faqs->count()) {
             foreach ($tour->faqs as $faq) {
                 if ($faq->faqable?->description) {
-                    $answer        = data_get((json_decode($faq->faqable->description, true) ?? [])["blocks"],
+                    $answer        = strip_tags(data_get((json_decode($faq->faqable->description, true) ?? [])["blocks"],
                         "0.data.text"
-                    );
+                    ));
                     $faq_schemas[] = [
                         '@type'          => "Question",
                         'name'           => $faq->faqable->title,

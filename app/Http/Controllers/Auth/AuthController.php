@@ -426,6 +426,12 @@ class AuthController extends Controller
                 $reset->token = $token;
                 $reset->save();
                 $user->notify(new UserAddedNotification($authUser, $user, $agency, $url));
+                if(!$newUser){
+                    $permissions = $user->getPermissionNames()->toArray();
+                    $permissionName = $this->resolvePermissionName($permissions);
+                    $permissionName = array_unique($permissionName);
+                    $authUser->notify(new UserJoinedNotification($authUser, $user, $permissionName));
+                }
             }
             return ApiResponse::successObject($userData, $returnMessage, 200);
         } catch (ModelNotFoundException | \Exception $exception) {
@@ -478,6 +484,7 @@ class AuthController extends Controller
              */
             $permissions = $user->getPermissionNames()->toArray();
             $permissionName = $this->resolvePermissionName($permissions);
+            $permissionName = array_unique($permissionName);
             $roles = '';
             if ($permissionName) {
                 $roles = implode(', ', $permissionName);
@@ -516,6 +523,9 @@ class AuthController extends Controller
         $permission = [];
         foreach ($permissionName as $name) {
             switch ($name) {
+                case 'admin_access':
+                    $name = 'Admin Access';
+                    break;
                 case 'manage_tours':
                     $name = 'Manage Tours';
                     break;

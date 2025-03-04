@@ -1,7 +1,7 @@
 @php
     $agency = agency();
-    $countryName = isset($agency->countryDetails)?$agency->countryDetails->name:'';
-    $siteName = $creator = $author = $articleAuthor = $agency ? $agency->title : env("APP_NAME", "Tripcart");
+    $countryName = isset($agency->countryDetails) ? $agency->countryDetails->name : "";
+    $siteName = $creator = $agency ? $agency->title : env("APP_NAME", "Tripcart");
     $generator = env("APP_NAME", "Tripcart");
     // Determine robots meta tag
     $robots = "";
@@ -22,7 +22,7 @@
     // SEO meta tags
     $type = issetVal($seoMataHeaders["type"] ?? "Trip");
     $section_title = $section_title ?? "";
-    $title = str_replace("{site_name}",$agency->title,issetVal(isset($seoMataHeaders["title"]) && $seoMataHeaders["title"] ? $seoMataHeaders["title"]: $section_title));
+    $title = str_replace("{site_name}", $agency->title, issetVal(isset($seoMataHeaders["title"]) && $seoMataHeaders["title"] ? $seoMataHeaders["title"] : $section_title));
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
     $description = issetVal($seoMataHeaders["description"] ?? "");
     $keywords = issetVal($seoMataHeaders["keywords"] ?? $title);
@@ -79,9 +79,9 @@
             }
         }
     }
-    $ogTitle = str_replace("{site_name}",$agency->title,$ogTitle ? $ogTitle : $title);
+    $ogTitle = str_replace("{site_name}", $agency->title, $ogTitle ? $ogTitle : $title);
     $ogDescription = $ogDescription ? $ogDescription : $description;
-    $twitterTitle = str_replace("{site_name}",$agency->title,$twitterTitle ? $twitterTitle : $title);
+    $twitterTitle = str_replace("{site_name}", $agency->title, $twitterTitle ? $twitterTitle : $title);
     $twitterDescription = $twitterDescription ? $twitterDescription : $description;
     $layoutSettings = layoutSettings();
     $icon = asset("images/favicon.ico");
@@ -127,26 +127,288 @@
             }
         }
     }
-    $icon = $icon?$icon:asset("images/favicon.ico");
-    $logo = $logo?$logo: asset("images/tripCartLogoMain.svg");
+    $contact_telephone = $contact_telephone ?? trim("$agency->phone_code $agency->phone_number");
+    $icon = $icon ? $icon : asset("images/favicon.ico");
+    $logo = $logo ?: asset("images/tripCartLogoMain.svg");
+    $logoWidth = 100;
+    $logoHeight = 100;
 
+    if (file_exists(public_path($logo))) {
+        [$logoWidth, $logoHeight] = getimagesize($logo);
+    }
     $tripEndDate = null;
-    if(isset($dates) && count($dates)) {
+    if (isset($dates) && is_array($dates) && count($dates)) {
         $dateIndex = count($dates) - 1;
         $nestedIndex = count($dates[$dateIndex]) - 1;
-        $endDateValue = $dates[$dateIndex][$nestedIndex]['end']['date'] ?? null;
+        $endDateValue = $dates[$dateIndex][$nestedIndex]["end"]["date"] ?? null;
         if ($endDateValue) {
             try {
                 $date = new DateTime($endDateValue);
-                $tripEndDate = $date->format('Y-m-d');
+                $tripEndDate = $date->format("Y-m-d");
             } catch (Exception $e) {
             }
         }
     }
+    $paymentGateways = acceptedPaymentGateways() ?? "";
+    $paymentGateways = $paymentGateways ? $paymentGateways->map(fn ($item) => $item->payment_label)->implode(", ") : "";
+    $priceRange = agencyPriceRange();
 @endphp
 
-    <!-- Title and Description Meta Tags -->
-@section("title") {{ $title }} @endsection
+@if (request()->route()->getName() === "trip.detail")
+    @php
+        $galleryImages = $galleries
+            ? collect($galleries)
+                ->pluck("image")
+                ->unique()
+                ->toArray()
+            : [];
+        $slideGalleryImages = $slide_galleries
+            ? collect($slide_galleries)
+                ->pluck("image")
+                ->unique()
+                ->toArray()
+            : [];
+        $itineraryImages = $itineraries
+            ? collect(
+                flatten(
+                    collect($itineraries)
+                        ->pluck("images")
+                        ->toArray(),
+                ),
+            )
+                ->pluck("image")
+                ->toArray()
+            : [];
+        $galleryImages = array_merge($galleryImages, $slideGalleryImages, $itineraryImages);
+        $galleryImages = array_unique($galleryImages);
+        $priceValidUntil = null;
+        if (is_array($dates) && count($dates) > 0) {
+            $lastDates = last($dates); // Get the last element of $dates
+
+            if (is_array($lastDates) && count($lastDates) > 0) {
+                $lastSubArray = last($lastDates); // Get the last element of the sub-array
+                $endDate = data_get($lastSubArray, "end.date"); // Use data_get() for safe retrieval
+
+                if ($endDate) {
+                    $priceValidUntil = date("Y-m-d", strtotime($endDate));
+                }
+            }
+        }
+
+        $itineraryItems = $itineraries
+            ? collect($itineraries)
+                ->map(function ($day, $index) {
+                    return [
+                        "@type" => "ListItem",
+                        "position" => $index + 1,
+                        "item" => [
+                            "@type" => "TouristAttraction",
+                            "name" => $day["title"],
+                            "description" => strip_tags(json_decode($day["description"], true)["blocks"][0]["data"]["text"] ?? ""),
+                        ],
+                    ];
+                })
+                ->values()
+            : [];
+    @endphp
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org/",
+            "@type": "Product",
+            "name": "{{ $trip['name'] }}",
+            "image": @json($galleryImages),
+            "description": "{{ $trip['excerpt']??$description }}",
+            "brand": {
+                "@type": "Brand",
+                "name": "{{ $trip['name'] }}"
+            },
+            @if(isset($review_count))
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "{{ $rating_value }}",
+                "bestRating": "{{ $best_rating }}",
+                "worstRating": "{{ $worst_rating }}",
+                "reviewCount": "{{ $review_count }}"
+            },
+            @endif
+            "offers": {
+                "@type": "Offer",
+                "url": "{{ trailSlash(secureURL($canonical_url)) }}",
+                "priceCurrency": "{{ $currency }}",
+                "price": "{{ $pricing['discount_price'] ?? '0.00'}}",
+                "priceValidUntil": "{{ $priceValidUntil }}",
+                "availability": "https://schema.org/InStock",
+                "shippingDetails": {
+                    "@type": "OfferShippingDetails",
+                    "shippingRate": {
+                        "@type": "MonetaryAmount",
+                        "currency": "{{ $currency }}",
+                        "value": "{{ $pricing['discount_price'] ?? '0.00' }}"
+                    }
+                },
+                "hasMerchantReturnPolicy": {
+                    "@type": "MerchantReturnPolicy",
+                    "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+                }
+            },
+            @if(isset($rating_schemas))
+            "reviews": @json($rating_schemas)
+            @endif            
+        }
+    </script>
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Trip",
+            "name": "{{ $trip["name"] }}",
+            "description": "{{ $trip["excerpt"] ?? $description }}",
+            "itinerary": {
+                "@type": "ItemList",
+                "itemListElement": @json($itineraryItems)
+            },
+            "offers": {
+                "@type": "Offer",
+                "url": "{{ trailSlash(secureURL($canonical_url)) }}",
+                "priceCurrency": "{{ $currency }}",
+                "price": "{{ $pricing["discount_price"] }}",
+                "priceValidUntil": "{{ $priceValidUntil }}",
+                "availability": "https://schema.org/InStock"
+            },
+            "provider": {
+                "@type": "Organization",
+                "name": "{{ $siteName }}",
+                "url": "{{ trailSlash(secureURL(hostOrigin())) }}"
+            }
+        }
+    </script>
+    @if (isset($faq_schemas))
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": @json($faq_schemas)
+            }
+        </script>
+    @endif
+@endif
+
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "{{ $siteName }}",
+        "url": "{{ trailSlash(secureURL(hostOrigin())) }}",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "{{ secureURL(hostOrigin()) }}",
+            "name": "{{ $siteName }}"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "{{ $siteName }}",
+            "url": "{{ trailSlash(secureURL(hostOrigin())) }}",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "{{ secureURL($logo) }}",
+                "width": "{{ $logoWidth }}",
+                "height": "{{ $logoHeight }}"
+            }
+        }
+    }
+</script>
+
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "{{ $siteName }}",
+        "url": "{{ trailSlash(secureURL(hostOrigin())) }}",
+        "logo": "{{ secureURL($logo) }}",
+        "email": "{{ $contact_email }}",
+        "telephone": "{{ $contact_telephone }}",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "{{ $agency->address1 ?? $agency->address2 }}",
+            "addressLocality": "{{ $agency->city }}",
+            "addressRegion": "{{ $agency->state }}",
+            "postalCode": "{{ $agency->zipcode }}",
+            "addressCountry": "{{ $agency->countryDetails->name ?? "" }}"
+        }
+    }
+</script>
+@if (request()->route()->getName() === "page.show" && isset($post))
+    @php
+        $postDescription = $post->description ? strip_tags(json_decode($post->description, true)["blocks"][0]["data"]["text"] ?? "") : $description;
+        $authorURL = route("author.index", $post->author->slug);
+        $postImage = $ogImage ?? $twitterImage;
+        $postImageHeight = $ogImageHeight ?? $twitterImageHeight;
+        $postImageWidth = $ogImageWidth ?? $twitterImageWidth;
+    @endphp
+
+    <script type="application/ld+json">
+        {
+                "@context": "http://schema.org/",
+                "mainEntityOfPage": "{{ trailSlash(secureURL($canonical_url)) }}",
+                "@type": "Article",
+                "headline": "{{ $post->title }}",
+                "datePublished": "{{ $post->created_at->format('Y-m-d') }}",
+                "dateModified": "{{ $post->updated_at->format('Y-m-d') }}",
+                "description": "{{ $postDescription }}",
+                @if($postImage)
+                "image": {
+                    "@type": "ImageObject",
+                    "height": "{{ $postImageHeight }}",
+                    "width": "{{ $postImageWidth }}",
+                    "url": "{{ secureURL($postImage) }}"
+                },
+                @endif
+                @if($post->author)
+                "author": {
+                    "@type": "Person",
+                    "name": "{{ $post->author->name }}",
+                    "url": "{{ trailSlash(secureURL($authorURL)) }}"
+                },
+                @endif
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "{{ $siteName }}",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "{{ secureURL($logo) }}"
+                    }
+                }
+            }
+    </script>
+@endif
+
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TravelAgency",
+        "name": "{{ $siteName }}",
+        "url": "{{ trailSlash(secureURL(hostOrigin())) }}",
+        "logo": "{{ secureURL($logo) }}",
+        "telephone": "{{ $contact_telephone }}",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "{{ $agency->address1 ?? $agency->address2 }}",
+            "addressLocality": "{{ $agency->city }}",
+            "addressRegion": "{{ $agency->state }}",
+            "postalCode": "{{ $agency->zipcode }}",
+            "addressCountry": "{{ $agency->countryDetails->name ?? "" }}"
+        },
+        "priceRange": "{{ $priceRange }}",
+        "currenciesAccepted": "{{ $agency->currency }}",
+        "paymentAccepted": "{{ $paymentGateways }}"
+    }
+</script>
+
+<!-- Title and Description Meta Tags -->
+@section("title")
+    {{ $title }}
+@endsection
 
 <meta name="title" content="{{ $title }}" />
 <meta name="description" content="{{ $description }}" />
@@ -162,8 +424,9 @@
 @endif
 
 <!-- Meta Author -->
-@if ($author)
-    <meta name="author" content="{{ $author }}" />
+@if (request()->route()->getName() === "page.show" && isset($post))
+    <meta name="author" content="{{ $post->author->name }}" />
+    <meta name="article:author" content="{{ $post->author->name }}" />
 @endif
 
 <!-- Robots Meta Tag -->
@@ -183,7 +446,10 @@
 @endif
 
 @if ($canonical_url)
-    <meta property="og:url" content="{{ trailSlash(secureURL($canonical_url)) }}" />
+    <meta
+        property="og:url"
+        content="{{ trailSlash(secureURL($canonical_url)) }}"
+    />
 @endif
 
 @if ($siteName)
@@ -213,7 +479,10 @@
 @endif
 
 <!-- Twitter Card Meta Tags -->
-<meta property="twitter:url" content="{{ trailSlash(secureURL($canonical_url)) }}" />
+<meta
+    property="twitter:url"
+    content="{{ trailSlash(secureURL($canonical_url)) }}"
+/>
 @if ($twitterCard)
     <meta property="twitter:card" content="{{ $twitterCard }}" />
 @endif
@@ -267,8 +536,6 @@
     <meta name="article:modified_time" content="{{ $modified_time }}" />
 @endif
 
-<meta name="article:author" content="{{ $articleAuthor }}" />
-
 <!-- Meta Nitro Verify -->
 @if ($nitroVerify)
     <meta name="nitro-verify" content="{{ $nitroVerify }}" />
@@ -286,129 +553,10 @@
 
 <!-- Favicon and Apple Touch Icon -->
 @if ($icon)
-    <link rel="shortcut icon" href="{{ $icon }}" type="image/x-icon"/>
+    <link rel="shortcut icon" href="{{ $icon }}" type="image/x-icon" />
     <link rel="apple-touch-icon" href="{{ $icon }}" />
     <link rel="apple-touch-startup-image" href="{{ $icon }}" />
     <meta rel="apple-touch-icon-precomposed" content="{{ $icon }}" />
     <meta name="msapplication-logo" content="{{ $icon }}" />
     <meta name="msapplication-TileImage" content="{{ $icon }}" />
-@endif
-
-@if (isset($seo) && isset($seo->is_trip_schema_enabled))
-    @push("scripts")
-        <script type="application/ld+json">
-            {
-                    "@context": "http://schema.org",
-                    "@graph": [
-                        {
-                            "@type": "WebSite",
-                            "name": "{{ $siteTitle }}",
-                            "url": "{{ secureURL(hostOrigin()) }}"
-                        },
-                        {
-                            "@type": "WebPage",
-                            "name": "{{ $title }}",
-                            "url": "{{ secureURL($canonical_url) }}",
-                            "description": "{{ $description }}",
-                            "image": "{{ secureURL($ogImage) }}"
-                        },
-                        {
-                            "@type": "TravelAgency",
-                            "name": "{{ $siteName }}",
-                            "url": "{{ secureURL(hostOrigin()) }}",
-                            "logo": "{{ secureURL($logo) }}",
-                            "contactPoint": {
-                                "@type": "ContactPoint",
-                                "contactType": "Customer Service",
-                                "telephone": "{{ $contact_telephone }}",
-                                "email": "{{ $contact_email }}"
-                            },
-                            "address": {
-                                "@type": "PostalAddress",
-                                "streetAddress": "{{ $agency->address1 }} {{ $agency->city }}, {{ $agency->state }} {{ $agency->zipcode }}",
-                                "addressLocality": "{{ $agency->city }}",
-                                "addressRegion": "{{ $agency->state }}",
-                                "postalCode": "{{ $agency->zipcode }}",
-                                "addressCountry": "{{$countryName}}"
-                            }
-                        },
-                        {
-                            "@type": "{{ $type }}",
-                            "name": "{{ $title }}",
-                            "url": "{{ secureURL($canonical_url) }}",
-                            "description": "{{ $description }}",
-                            "provider": {
-                                "@type": "Organization",
-                                "name": "{{ $title }}"
-                            }
-                        },
-            @if(isset($pricing) && isset($currency_code))
-                {
-                    "@type": "Product",
-                    "name": "{{ $title }}",
-                            "description": "{{ $description }}",
-                            "image": "{{ $ogImage?secureURL($ogImage):'' }}",
-                            "brand": {
-                                "@type": "Brand",
-                                "name": "{{ $siteName }}"
-                            },
-                            "offers": {
-                                "@type": "Offer",
-                                "url": "{{ secureURL($canonical_url) }}",
-                                "priceCurrency": "{{ $currency_code }}",
-                                "price": "{{ $pricing['starting_price'] }}",
-                                "priceValidUntil": "{{ $tripEndDate }}",
-                                "itemCondition": "http://schema.org/NewCondition",
-                                "availability": "http://schema.org/InStock",
-                                "seller": {
-                                    "@type": "Organization",
-                                    "name": "{{ $siteTitle }}"
-                                }
-                            },
-                            "aggregateRating": {
-                                "@type": "AggregateRating",
-                                "ratingValue": "{{ $rating_value }}",
-                                "bestRating": "{{ $best_rating }}",
-                                "worstRating": "{{ $worst_rating }}",
-                                "reviewCount": "{{ $review_count }}"
-                            }
-                @if(isset($rating_schemas) && count($rating_schemas))
-                    ,
-                    "review": @json($rating_schemas)
-                @endif
-                }
-            @endif
-            @if(isset($faq_schemas) && count($faq_schemas))
-                ,
-                {
-                    "@type": "FAQPage",
-                    "mainEntity": @json($faq_schemas)
-                }
-            @endif
-            @if ($ogImage)
-                ,
-                {
-                    "@type": "ImageObject",
-                    "url": "{{ secureURL($ogImage) }}",
-                            "width": "{{ $ogImageWidth }}",
-                            "height": "{{ $ogImageHeight }}",
-                            "contentUrl": "{{ secureURL($ogImage) }}",
-                            "description": "{{ $ogImageAlt }}"
-                        }
-            @endif
-            @if ($twitterImage)
-                ,
-                {
-                    "@type": "ImageObject",
-                    "url": "{{ secureURL($twitterImage) }}",
-                            "width": "{{ $twitterImageWidth }}",
-                            "height": "{{ $twitterImageHeight }}",
-                            "contentUrl": "{{ secureURL($twitterImage) }}",
-                            "description": "{{ $twitterImageAlt }}"
-                        }
-            @endif
-            ]
-        }
-        </script>
-    @endpush
 @endif

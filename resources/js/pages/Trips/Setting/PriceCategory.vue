@@ -162,12 +162,10 @@ async function updateCategory(category, condition = "field"): void {
     try {
         const response = await updatePriceCategory(category, condition);
         toast.success(response.data.message);
-        // fetchPriceCategories();
     } catch (error) {
         toast.error(error.response.data.message);
-        if (["status", "default"].includes(condition)) {
-            fetchPriceCategories();
-        }
+    }finally {
+        fetchPriceCategories();
     }
 }
 

@@ -272,7 +272,8 @@
                     >
                         <x-button
                             link="true"
-                            href="{{ $google_reviews['review_link'] }}"
+                            aria-label="link"
+                            :href="$google_reviews['review_link']"
                             target="_blank"
                             rel="noopener noreferrer nofollow"
                             class="flex !rounded-[50px] items-center gap-2.5 !border-[#FBBC05] !bg-[#FBBC05] !text-base-100 hover:opacity-90 py-3.5 px-6 font-semibold"

@@ -58,7 +58,7 @@ class TripSummary extends Component
     public $selectedCoupon = null;
     public $couponDiscount = 0;
     public $couponAlertMessage = null;
-
+    public $tripPackageName = '';
     public function mount(
         Trip $trip,
         $params,
@@ -265,8 +265,18 @@ class TripSummary extends Component
     public function generateInitialPrice(): void
     {
         $tempPrice = [];
-        if ($this->dateWithPrice->prices->count() > 0) {
-            foreach ($this->dateWithPrice->prices as $price) {
+        $datePrices = $this->dateWithPrice->prices;
+//        if multi package
+        if (isset($this->params['pkg'])){
+            $tripPackage = $this->trip->packages->where('slug', $this->params['pkg'])->first();
+            if ($tripPackage){
+                $datePrices = $datePrices->where('trip_package_id', $tripPackage->id);
+                $this->tripPackageName = $tripPackage->name;
+            }
+        }
+
+        if ($datePrices->count() > 0) {
+            foreach ($datePrices as $price) {
                 $tempPrice[] = [
                     'category_id'   => $price->trip_price_category_id,
                     'selling_price' => $price->selling_price,
@@ -291,6 +301,8 @@ class TripSummary extends Component
             }
             return;
         }
+
+//        if there is no price for the date
         foreach ($this->trip->prices as $price) {
             $tempPrice[] = [
                 'category_id'   => $price->trip_price_category_id,
@@ -336,7 +348,6 @@ class TripSummary extends Component
 
     public function render(): View|\Illuminate\Foundation\Application|Factory|Application
     {
-
         if ($this->isMaxPaxReached) {
             $this->dispatch('max-pax-reached');  // Dispatch event if condition met
         }

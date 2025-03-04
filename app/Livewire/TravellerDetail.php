@@ -9,7 +9,6 @@ class TravellerDetail extends Component
 {
     public $_nationalities;
     public $primary_category;
-    public $show_category = false;
     public $group_travellers = [];
     public $errors;
     public $oldData = [];
@@ -17,11 +16,10 @@ class TravellerDetail extends Component
 
     public array $travellers = [];
 
-    public function mount($primary_category, $_nationalities, $show_category, $errors, $oldData)
+    public function mount($primary_category, $_nationalities, $errors, $oldData)
     {
         $this->_nationalities = $_nationalities;
         $this->primary_category = $primary_category;
-        $this->show_category = $show_category;
         $this->errors = $errors;
         $this->oldData = $oldData;
         $this->currentyear = date('Y');

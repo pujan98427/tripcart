@@ -31,7 +31,7 @@ class GlobalRoomSettingRequest extends FormRequest
                     }
                 }
             }],
-            '*.no_of_guests'     => 'required|integer',
+            '*.no_of_guests'     => 'required|integer|min:1',
             '*.description'      => 'required|string',
             '*.long_description' => 'nullable',
             '*.status'           => 'required|boolean',

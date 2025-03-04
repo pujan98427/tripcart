@@ -8,9 +8,11 @@ use App\Models\Agency;
 use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
 use App\Models\PaymentGateway;
+use App\Models\PaymentLabel;
 use App\Models\PaymentPlan;
 use App\Models\SequenceEntry;
 use App\Models\Translation;
+use App\Models\TripPrice;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -22,6 +24,7 @@ use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use App\Services\Redis\Client\RedisService as ClientRedisService;
 use App\Services\Redis\Agency\RedisService as AgencyRedisService;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
 
 /**
@@ -41,6 +44,14 @@ if (!function_exists('trailSlash')) {
         return rtrim($url, '/') . '/';
     }
 }
+
+if (!function_exists('flatten')) {
+    function flatten($array)
+    {
+        return Arr::flatten($array, 1);
+    }
+}
+
 
 if (!function_exists('dataVal')) {
     /**
@@ -608,6 +619,33 @@ if (!function_exists('agency')) {
     }
 }
 
+if (!function_exists('acceptedPaymentGateways')) {
+    function acceptedPaymentGateways()
+    {
+        if (!app()->runningInConsole()) {
+            return PaymentLabel::where(['agency_id'=>agency('id'),'is_active'=>true])->select('payment_gateway_id', 'payment_label')->get();
+        }
+        return [];
+    }
+}
+
+if (!function_exists('agencyPriceRange')) {
+    function agencyPriceRange()
+    {
+        if (!app()->runningInConsole()) {
+            $agency = agency();
+            $minPrice = TripPrice::whereHas('Trip',function($query) use ($agency){
+                $query->where('agency_id', $agency->id);
+            })->min('selling_price');
+            $maxPrice = TripPrice::whereHas('Trip',function($query) use ($agency){
+                $query->where('agency_id', $agency->id);
+            })->max('selling_price');
+            return "$agency->currency$minPrice - $agency->currency$maxPrice";
+        }
+        return "";
+    }
+}
+
 if (!function_exists('agencyPaymentMethods')) {
     function agencyPaymentMethods()
     {
@@ -691,8 +729,7 @@ if (!function_exists('agencyDomainURL')) {
 if (!function_exists('isDevEnv')) {
     function isDevEnv()
     {
-//        return str_contains(hostOrigin(), '127.') || env('APP_DEBUG', false) == true || env('APP_ENV', 'local') == 'local';
-        return str_contains(hostOrigin(), '127.');
+        return str_contains(hostOrigin(), '127.0.0.1') || env('APP_LOCAL_SETUP', false);
     }
 }
 if (!function_exists('booleanValToNum')) {

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Trip;
 use App\Enums\GroupDiscountType;
 use App\Enums\TripPackageType;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Trip\MultiPackagePriceStoreRequest;
 use App\Http\Requests\Trip\PriceStoreRequest;
 use App\Http\Resources\Trip\PriceResource;
 use App\Http\Resources\Trip\TripMultiPackageResource;
@@ -66,7 +67,7 @@ class PriceController extends Controller
 
         return ApiResponse::success(['type' => $trip->packages->count() ? TripPackageType::MULTIPLE->value : TripPackageType::SINGLE->value]);
     }
-    public function storePackages(string $slug, Request $request)
+    public function storePackages(string $slug, MultiPackagePriceStoreRequest $request)
     {
         $trip = Trip::where('slug', $slug)
             ->where('agency_id', userAgency('id'))
@@ -95,29 +96,26 @@ class PriceController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
-        $this->redisService->flushAll('homepage-activities-list');
-        $this->redisService->flushAll('homepage-post-list');
-        $this->redisService->flushAll('homepage-destination-list');
-        $this->redisService->flushAll('homepage-tour-list');
-        // Prepare category mappings in a single query
-        $categories = TripPriceCategory::where('agency_id', userAgency('id'))
-            ->get(['id', 'slug', 'is_default']);
-
-        $categoryArray = $categories->mapWithKeys(fn($category) => [$category->slug => $category->id])->all();
-        $defaultCategory = $categories->firstWhere('is_default', 1);
 
         try {
             DB::beginTransaction();
 
+            $this->redisService->flushAll('homepage-activities-list');
+            $this->redisService->flushAll('homepage-post-list');
+            $this->redisService->flushAll('homepage-destination-list');
+            $this->redisService->flushAll('homepage-tour-list');
+            // Prepare category mappings in a single query
+            $categories = TripPriceCategory::where('agency_id', userAgency('id'))
+                ->get(['id', 'slug', 'is_default']);
+
+            $categoryArray = $categories->mapWithKeys(fn($category) => [$category->slug => $category->id])->all();
+            $defaultCategory = $categories->firstWhere('is_default', 1);
+
             // Bulk delete existing prices and group discounts
             $this->packageService->bulkDeleteExistingData($trip);
-            
+
             //also delete package data
             $trip->packages()->delete();
-
-            $tripPrices = [];
-            $tripDatePrices = [];
-            $groupDiscounts = [];
 
             // Process prices in chunks
             foreach ($request->pricing as $key => $price) {
@@ -136,7 +134,7 @@ class PriceController extends Controller
                     'trip_price_category_id' => $categoryArray[$price['for']],
                     'is_default' => $defaultCategory->slug === $price['for'],
                     'selling_price' => $price['sellingPrice'],
-                    'selling_type' => $price['sellingType'], 
+                    'selling_type' => $price['sellingType'],
                     'crossed_price' => $price['crossedPrice'],
                     'min_pax' => $price['minPax'],
                     'max_pax' => $price['maxPax'],
@@ -145,7 +143,7 @@ class PriceController extends Controller
                 ]);
 
                 // Ensure trip has at least one date
-                $this->ensureTripHasDate($trip);
+                $this->packageService->ensureTripHasDate($trip);
 
                 // Create trip date prices
                 $tripDates = TripDate::where('trip_id', $trip->id)->get();
@@ -213,25 +211,7 @@ class PriceController extends Controller
         return ApiResponse::created('Tour price and discount created');
     }
 
-// Extract trip date creation logic
-    private function ensureTripHasDate(Trip $trip): void
-    {
-        if ($trip->dates()->count() === 0) {
-            $trip->dates()->create([
-                'slug' => Str::random(),
-                'starting_at' => now(),
-                'total_pax' => null,
-                'cutoff_time' => null,
-                'cutoff_type' => 'day',
-                'repeat_enabled' => true,
-                'repeats' => json_encode([
-                    'in' => 'daily',
-                    'when' => []
-                ]),
-                'repeat_ends_at' => null
-            ]);
-        }
-    }
+
 
 // Extract trip date price preparation logic
     private function prepareTripDatePrices(
