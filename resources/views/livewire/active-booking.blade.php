@@ -74,7 +74,7 @@
 
                                     <span class="font-semibold leading-6"
                                           :class="{'text-alert-yellow': booking.status === 'Partial Paid', 'text-success': booking.status === 'Completed', 'text-alert-red': !['Partial Paid', 'Completed'].includes(booking.status)}"
-                                          x-text="booking.status">
+                                          x-text="getTranslatedStatus(booking.status)">
                                         Deposit Paid
                                     </span>
                                 </div>

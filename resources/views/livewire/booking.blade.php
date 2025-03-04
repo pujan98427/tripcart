@@ -113,7 +113,15 @@
                 // singleBooking: false,
                 selectedBooking: "",
                 selectedBookingTab: 0, // Default to the first tab
-
+                statusTranslations: {!! json_encode([
+                'Partial Paid' => $translations['Partial Paid'] ?? 'Partial Paid',
+                'Completed' => $translations['Completed'] ?? 'Completed',
+                'Pending' => $translations['Pending'] ?? 'Pending',
+                'Cancelled' => $translations['Cancelled'] ?? 'Cancelled'
+            ]) !!},
+                getTranslatedStatus(status) {
+                    return this.statusTranslations[status] || status;
+                },
                 // Select a tab based on the index
                 selectBookingTab(index) {
                     this.selectedBookingTab = index;

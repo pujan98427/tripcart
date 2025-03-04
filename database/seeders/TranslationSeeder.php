@@ -257,6 +257,22 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Departure', 'English' => 'Departure', 'Spanish' => 'Salida', 'German' => 'Abfahrt', 'French' => 'Départ', 'Japanese' => '出発'),
                 array('string' => 'Booking Status', 'English' => 'Booking Status', 'Spanish' => 'Estado de la Reserva', 'German' => 'Buchungsstatus', 'French' => 'Statut de la réservation', 'Japanese' => '予約ステータス'),
                 array('string' => 'Deposit', 'English' => 'Deposit', 'Spanish' => 'Depósito', 'German' => 'Anzahlung', 'French' => 'Dépôt', 'Japanese' => 'デポジット'),
+                array('string' => 'Company Name', 'English' => 'Company Name', 'Spanish' => 'Nombre de la empresa', 'German' => 'Firmenname', 'French' => 'Nom de l\'entreprise', 'Japanese' => '会社名'),
+                array('string' => 'Billing Name', 'English' => 'Billing Name', 'Spanish' => 'Nombre de facturación', 'German' => 'Rechnungsname', 'French' => 'Nom de facturation', 'Japanese' => '請求先名'),
+                array('string' => 'Billing Address', 'English' => 'Billing Address', 'Spanish' => 'Dirección de facturación', 'German' => 'Rechnungsadresse', 'French' => 'Adresse de facturation', 'Japanese' => '請求先住所'),
+                array('string' => 'City', 'English' => 'City', 'Spanish' => 'Ciudad', 'German' => 'Stadt', 'French' => 'Ville', 'Japanese' => '市区町村'),
+                array('string' => 'State', 'English' => 'State', 'Spanish' => 'Estado/Provincia', 'German' => 'Bundesland', 'French' => 'État/Province', 'Japanese' => '都道府県'),
+                array('string' => 'Country', 'English' => 'Country', 'Spanish' => 'País', 'German' => 'Land', 'French' => 'Pays', 'Japanese' => '国'),
+                array('string' => 'Zip/Postal', 'English' => 'Zip/Postal', 'Spanish' => 'Código Postal', 'German' => 'PLZ', 'French' => 'Code Postal', 'Japanese' => '郵便番号'),
+                array('string' => 'Tax/VAT No.', 'English' => 'Tax/VAT No.', 'Spanish' => 'NIF/CIF', 'German' => 'Steuer/USt-IdNr.', 'French' => 'Numéro de TVA', 'Japanese' => '税番号/VAT番号'),
+                array('string' => 'Email', 'English' => 'Email', 'Spanish' => 'Correo electrónico', 'German' => 'E-Mail', 'French' => 'E-mail', 'Japanese' => 'メール'),
+                array('string' => 'Change Password', 'English' => 'Change Password', 'Spanish' => 'Cambiar contraseña', 'German' => 'Passwort ändern', 'French' => 'Changer le mot de passe', 'Japanese' => 'パスワードを変更'),
+                array('string' => 'Please enter your current password to change your password', 'English' => 'Please enter your current password to change your password', 'Spanish' => 'Por favor, introduce tu contraseña actual para cambiar tu contraseña', 'German' => 'Bitte geben Sie Ihr aktuelles Passwort ein, um es zu ändern', 'French' => 'Veuillez entrer votre mot de passe actuel pour le modifier', 'Japanese' => 'パスワードを変更するには現在のパスワードを入力してください'),
+                array('string' => 'Current Password', 'English' => 'Current Password', 'Spanish' => 'Contraseña actual', 'German' => 'Aktuelles Passwort', 'French' => 'Mot de passe actuel', 'Japanese' => '現在のパスワード'),
+                array('string' => 'New Password', 'English' => 'New Password', 'Spanish' => 'Nueva contraseña', 'German' => 'Neues Passwort', 'French' => 'Nouveau mot de passe', 'Japanese' => '新しいパスワード'),
+                array('string' => 'Confirm New Password', 'English' => 'Confirm New Password', 'Spanish' => 'Confirmar nueva contraseña', 'German' => 'Neues Passwort bestätigen', 'French' => 'Confirmer le nouveau mot de passe', 'Japanese' => '新しいパスワードを確認'),
+                array('string' => 'Save Address', 'English' => 'Save Address', 'Spanish' => 'Guardar dirección', 'German' => 'Adresse speichern', 'French' => 'Enregistrer l\'adresse', 'Japanese' => '住所を保存'),
+                array('string' => 'Save Details', 'English' => 'Save Details', 'Spanish' => 'Guardar detalles', 'German' => 'Details speichern', 'French' => 'Enregistrer les détails', 'Japanese' => '詳細を保存'),
             );
         foreach ($translations as $translation) {
             // check if the translation already exists on character by character basis
