@@ -502,7 +502,7 @@ async function fetchPages() {
                                 valueKey="value"
                                 nameKey="label"
                                 class="min-w-[88px]"
-                                buttonClass="flex items-center h-9 bg-white border border-dark text-base-100 sm:text-sm pl-4 pr-10"
+                                buttonClass="flex items-center h-[40px] bg-white border border-dark text-base-100 sm:text-sm pl-4 pr-10"
                             />
                             <span
                                 class="text-base-100 text-sm font-medium ml-2"
@@ -519,7 +519,7 @@ async function fetchPages() {
                                 pages.meta && pages.meta.total > filters.perPage
                             "
                             :meta="pages.meta"
-                            :class="'pb-0 gap-2 pt-5 !px-0'"
+                            :class="'pb-0'"
                             :links="pages.links"
                             @buttonClicked="paginationData"
                         ></Pagination>
