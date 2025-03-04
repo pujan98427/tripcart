@@ -498,6 +498,7 @@ async function fetchPages() {
                                         label: '100',
                                     },
                                 ]"
+                                :top="true"
                                 v-model="filters.perPage"
                                 valueKey="value"
                                 nameKey="label"
