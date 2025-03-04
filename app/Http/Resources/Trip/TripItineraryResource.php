@@ -52,6 +52,16 @@ class TripItineraryResource extends JsonResource
                     'trek_duration' => '',
                     'transportation' => '',
             ],
+            'altitude_chart' => $this->altitudeChart ? [
+                'locations' => $this->altitudeChart->locations,
+            ] : [
+                'locations' => [
+                    [
+                        'name' => "",
+                        'altitude' => ""
+                    ]
+                ],
+            ],
         ];
     }
 }

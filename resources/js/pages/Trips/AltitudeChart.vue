@@ -19,7 +19,6 @@ const addLocation = (index) => {
 const deleteLocation = (index, locationIndex) => {
     altitudePoints.value[index].locations.splice(locationIndex, 1);
 }
-
 watch(
     itinerariesList,
     (newList) => {
@@ -27,9 +26,14 @@ watch(
             altitudePoints.value = newList.map((item) => {
                 return {
                     indicator: generalTrip.value?.type=='single day'?item.day:`Day ${item.day}`,
-                    locations: [
-                        { name: "", altitude: "", delete: false },
-                    ]
+                    locations: item?.altitude_chart?.locations ? 
+                        item.altitude_chart.locations.map((loc, index) => ({
+                            name: loc.name || "",
+                            altitude: loc.altitude || "",
+                            delete: index === 0 ? false : true
+                        })) : [
+                            { name: "", altitude: "", delete: false }
+                        ]
                 };
             });
         }else{
@@ -76,8 +80,6 @@ watch(
                                     >
                                     <Input
                                         v-model="location.name"
-                                        v-optimistic
-                                        v-numericOnly
                                         type="text"
                                         min="1"
                                         placeholder="Enter Location"
@@ -94,7 +96,6 @@ watch(
                                         <div class="relative w-full">
                                             <Input
                                                 v-model="location.altitude"
-                                                v-optimistic
                                                 v-numericOnly
                                                 type="text"
                                                 min="1"

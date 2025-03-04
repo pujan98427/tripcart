@@ -117,10 +117,10 @@ class ItineraryController extends Controller
 
     public function getTripItineraries(string $tripSlug): JsonResponse
     {
-        $trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
+        $trip = Trip::with('itineraries.altitudeChart')->whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
 
         return ApiResponse::success([
-            'trip_itineraries' => TripItineraryResource::collection($trip->itineraries()->get())
+            'trip_itineraries' => TripItineraryResource::collection($trip->itineraries)
         ]);
     }
 }

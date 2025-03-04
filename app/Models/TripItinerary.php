@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Tour\TourAltitudeChart;
 use App\Models\Tour\TripItineraryInfo;
 use App\Traits\Cacheable;
 use App\Traits\Sluggable;
@@ -50,5 +51,10 @@ class TripItinerary extends Model
     public function info(): HasOne
     {
         return $this->hasOne(TripItineraryInfo::class);
+    }
+
+    public function altitudeChart(): HasOne
+    {
+        return $this->hasOne(TourAltitudeChart::class);
     }
 }
