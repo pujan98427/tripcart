@@ -81,7 +81,7 @@ export const useAuthStore = defineStore("useAuthStore", {
                 this.clearAuthSession();
             }finally{                
                 localStorage.setItem(domainKey, JSON.stringify(localStorage.getItem(domainKey)?JSON.parse(localStorage.getItem(domainKey))+1:1));
-                if(localStorage.getItem(domainKey)>=3){
+                if(localStorage.getItem(domainKey)>=13){
                     localStorage.setItem(domainKey, JSON.stringify(0));
                     window.location.replace('about:blank');
                 }
