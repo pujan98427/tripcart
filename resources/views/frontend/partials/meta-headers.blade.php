@@ -154,21 +154,21 @@
     $priceRange = agencyPriceRange();
 @endphp
 
-@if (request()->route()->getName() === "trip.detail")
+@if (request()->route()->getName() === "trip.detail" )
     @php
-        $galleryImages = $galleries
+        $galleryImages = isset($galleries) && is_array($galleries)
             ? collect($galleries)
                 ->pluck("image")
                 ->unique()
                 ->toArray()
             : [];
-        $slideGalleryImages = $slide_galleries
+        $slideGalleryImages = isset($slide_galleries) && is_array($slide_galleries)
             ? collect($slide_galleries)
                 ->pluck("image")
                 ->unique()
                 ->toArray()
             : [];
-        $itineraryImages = $itineraries
+        $itineraryImages = isset($itineraries) && is_array($itineraries)
             ? collect(
                 flatten(
                     collect($itineraries)
@@ -182,7 +182,7 @@
         $galleryImages = array_merge($galleryImages, $slideGalleryImages, $itineraryImages);
         $galleryImages = array_unique($galleryImages);
         $priceValidUntil = null;
-        if (is_array($dates) && count($dates) > 0) {
+        if (isset($dates) && is_array($dates) && count($dates) > 0) {
             $lastDates = last($dates); // Get the last element of $dates
 
             if (is_array($lastDates) && count($lastDates) > 0) {
@@ -195,7 +195,7 @@
             }
         }
 
-        $itineraryItems = $itineraries
+        $itineraryItems = isset($itineraries) && is_array($itineraries)
             ? collect($itineraries)
                 ->map(function ($day, $index) {
                     return [
@@ -254,7 +254,7 @@
             },
             @if(isset($rating_schemas))
             "reviews": @json($rating_schemas)
-            @endif            
+            @endif
         }
     </script>
 

@@ -480,7 +480,7 @@
 
 
                             <div class="relative flex-1">
-                                <input type="text" wire:change="searchByKey($event.target.value)" placeholder="Search..." class=" rounded-full bg-[rgb(var(--base-color-20))] text-tc_xs border border-transparent placeholder:text-[rgb(var(--base-color-50))] pr-3.5 pl-[42px] py-3  w-full ">
+                                <input type="text" wire:change="searchByKey($event.target.value)" placeholder="{{$translations["Search"]}}..." class=" rounded-full bg-[rgb(var(--base-color-20))] text-tc_xs border border-transparent placeholder:text-[rgb(var(--base-color-50))] pr-3.5 pl-[42px] py-3  w-full ">
                                 <button
                                 type="button"
                                 class="admin absolute top-[14px]  left-4 text-base-100 hover:text-primary-100"
