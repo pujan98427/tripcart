@@ -111,7 +111,9 @@ class TripResource extends JsonResource
                 'title'     => $this->map->title,
                 'map_type'  => $this->map->map_type,
                 'iframe'    => $this->map->iframe,
-                'map_image' => $mapGallery ? GalleryService::getFullStorageImagePath($mapGallery->full_path) : null
+                'map_image' => $mapGallery ? GalleryService::getFullStorageImagePath($mapGallery->full_path) : null,
+                'map_image_width' => $mapGallery ? $mapGallery->width : null,
+                'map_image_height' => $mapGallery ? $mapGallery->height : null,
             ] : null,
             'other_info'         => $this->other_info,
             'galleries'          => $galleries,
