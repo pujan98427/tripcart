@@ -17,37 +17,42 @@ export default defineConfig((configEnv) => {
             }),
             laravel({
                 input: [
-                    "resources/scss/frontend.scss",
-                    "resources/scss/app.scss",
-                    "resources/scss/backend.scss",
+                    {
+                        input: "resources/scss/frontend.scss",
+                        preload: true
+                    },
+                    {
+                        input: "resources/scss/app.scss",
+                        preload: true
+                    },
+                    {
+                        input: "resources/scss/backend.scss",
+                        preload: true
+                    },
                     "resources/scss/font-awesome.scss",
                     "resources/js/app.js",
-                    "resources/js/oauth-message.js",
                     "resources/js/livewire.js",
-                    "resources/js/editor.js",
-                    "resources/js/multi_editor.js",
-                    "resources/js/instant.js"
-        
-                ],
-                preload: {
-                    include: [
-                        "resources/scss/frontend.scss",
-                        "resources/scss/app.scss",
-                        "resources/scss/backend.scss",
-                    ]
-                },
-                refresh: true,
-                scriptAttributes: {
-                    'resources/js/editor.js': {
+                    {
+                        input: "resources/js/oauth-message.js",
                         defer: true
                     },
-                    'resources/js/multi_editor.js': {
+                    {
+                        input: "resources/js/editor.js",
                         defer: true
                     },
-                    'resources/js/instant.js': {
+                    {
+                        input: "resources/js/multi_editor.js",
+                        defer: true
+                    },
+                    {
+                        input: "resources/js/instant.js",
                         defer: true
                     }
-                }
+        
+                ],
+               
+                refresh: true,
+              
                 
             }),
         ],
