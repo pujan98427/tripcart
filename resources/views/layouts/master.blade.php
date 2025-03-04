@@ -36,7 +36,7 @@
         </footer>
         @livewireScripts
         @stack("scripts")
-        @vite("resources/js/instant.js");
+        <script type="module" defer src="{{ Vite::asset('resources/js/instant.js') }}"></script>
 
         @if($customHeaders && $customHeaders->custom_scripts_footer)
             {!! json_decode($customHeaders->custom_scripts_footer) !!}

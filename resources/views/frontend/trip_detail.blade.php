@@ -786,5 +786,5 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
         }, {});
     }
 </script>
-@vite("resources/js/multi_editor.js")
+<script type="module" defer src="{{ Vite::asset('resources/js/multi_editor.js') }}"></script>
 @endpush
