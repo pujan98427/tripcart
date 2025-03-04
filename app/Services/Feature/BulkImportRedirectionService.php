@@ -148,9 +148,11 @@ class BulkImportRedirectionService
 
         // Checking if an existing redirection with same from or to url exists
         if(count($validatedRedirection['errorIndex']) > 0){
-            $existingRedirection = $feature->redirections()->where('from', $redirection['from'])->orWhere('from', $redirection['to'])->first();
-            if($existingRedirection){
-                $existingRedirection->delete();
+            $existingRedirection = $feature->redirections()->where('from', $redirection['from'])->orWhere('from', $redirection['to'])->get();
+            if(count($existingRedirection) > 0){
+                foreach($existingRedirection as $existedRedirection){
+                    $existedRedirection->delete();
+                }
             }
         }
 

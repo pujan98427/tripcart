@@ -37,12 +37,15 @@ class SeoController extends Controller
         if ($seo) {
             if($seo->trip != $request->trip){
                 BulkImportRedirectionService::addRedirectionForNewHost($seo->trip, $request->trip);
+                BulkImportRedirectionService::addNewRediretcion($seo->trip, $request->trip);
             }
             if($seo->destination != $request->destination){
                 BulkImportRedirectionService::addRedirectionForNewHost($seo->destination, $request->destination);
+                BulkImportRedirectionService::addNewRediretcion($seo->destination, $request->destination);
             }
             if($seo->activity != $request->activity){
                 BulkImportRedirectionService::addRedirectionForNewHost($seo->activity, $request->activity);
+                BulkImportRedirectionService::addNewRediretcion($seo->activity, $request->activity);
             }
             if($seo->post_category != $request->post_category){
                 BulkImportRedirectionService::addNewRediretcion($seo->post_category, $request->post_category);
