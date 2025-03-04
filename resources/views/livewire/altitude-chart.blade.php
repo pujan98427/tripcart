@@ -144,6 +144,29 @@
             return gradient;
         }
 
+        const annotationLine = {
+            id: 'annotationLine',
+            afterDatasetsDraw(chart, arg, plugins) {
+                const {ctx, tooltip, data, chartArea: {left, right, top, bottom, width, height}, scales: {x,y}} = chart;
+
+                if(tooltip._active.length > 0){
+                    const xCoor = tooltip._active[0].element.x;
+                    const yCoor = tooltip._active[0].element.y;
+
+                    ctx.strokeStyle = 'rgba(0, 0, 0, 1)';
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([6, 6]);
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(xCoor, top);
+                    ctx.lineTo(xCoor, bottom);
+                    ctx.stroke();
+
+                    ctx.setLineDash([]);
+                }
+            }
+        }
+        
         chart = new Chart(ctx, {
             type: 'line',
             data: {
@@ -179,7 +202,7 @@
                     fill: true,
                 })),
             },
-            plugins: [ChartDataLabels],
+            plugins: [ChartDataLabels, annotationLine],
             options: {
                 showAllTooltips: true,
                 responsive: true,
