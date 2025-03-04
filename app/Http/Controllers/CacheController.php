@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Response\ApiResponse;
 use App\Services\CloudFlare;
 use App\Services\Redis\Agency\RedisService;
+use Illuminate\Support\Facades\Artisan;
 
 class CacheController extends Controller
 {
@@ -35,6 +36,7 @@ class CacheController extends Controller
     {
         try {
             $this->redisService->flushAll();
+            Artisan::call('app:site-password-cache', ['agency_id' => userAgency('id')]);
             return ApiResponse::success([],'Cache cleared successfully.');
         }catch (\Exception $e){
             return ApiResponse::error([], 'Failed to clear cache.');

@@ -7,6 +7,7 @@ use App\Services\Redis\Agency\RedisService;
 use App\Traits\ValidatesClassName;
 use App\Services\Booking\BookingService;
 use App\Traits\AgencyHomePage;
+use Illuminate\Support\Facades\Artisan;
 
 class AgencyCacheService extends BaseCacheService
 {
@@ -43,6 +44,7 @@ class AgencyCacheService extends BaseCacheService
             ]);
             $this->redisService->set('home-page-url', $this->useAgencyHomePage($agency));
             $this->redisService->set('feature', $agency->feature);
+            Artisan::call('app:site-password-cache', ['agency_id' => $agency->id]);
         }
     }
 
@@ -54,5 +56,6 @@ class AgencyCacheService extends BaseCacheService
         $this->redisService->delete('breadcrumb-settings');
         $this->redisService->delete('home-page-url');
         $this->redisService->delete('feature');
+        Artisan::call('app:site-password-cache', ['agency_id' => $agency->id]);
     }
 }
