@@ -602,311 +602,373 @@
     {
         "label": "Mexican Peso",
         "symbol": "MXN $",
-        "code": "MXN"
+        "code": "MXN",
+        "flag": "🇲🇽"
     },
     {
         "label": "Malaysian Ringgit",
         "symbol": "RM",
-        "code": "MYR"
+        "code": "MYR",
+        "flag": "🇲🇾"
     },
     {
         "label": "Mozambican Metical",
         "symbol": "MT",
-        "code": "MZN"
+        "code": "MZN",
+        "flag": "🇲🇿"
     },
     {
         "label": "Namibian Dollar",
         "symbol": "NAD $",
-        "code": "NAD"
+        "code": "NAD",
+        "flag": "🇳🇦"
     },
     {
         "label": "Nigerian Naira",
         "symbol": "₦",
-        "code": "NGN"
+        "code": "NGN",
+        "flag": "🇳🇬"
     },
     {
         "label": "Nicaraguan Córdoba",
         "symbol": "C$",
-        "code": "NIO"
+        "code": "NIO",
+        "flag": "🇳🇮"
     },
     {
         "label": "Norwegian Krone",
         "symbol": "NOK kr",
-        "code": "NOK"
+        "code": "NOK",
+        "flag": "🇳🇴"
     },
     {
         "label": "Nepalese Rupee",
         "symbol": "NPR ₨",
-        "code": "NPR"
+        "code": "NPR",
+        "flag": "🇳🇵"
     },
     {
         "label": "New Zealand Dollar",
         "symbol": "NZD $",
-        "code": "NZD"
+        "code": "NZD",
+        "flag": "🇳🇿"
     },
     {
         "label": "Omani Rial",
         "symbol": "ر.ع.",
-        "code": "OMR"
+        "code": "OMR",
+        "flag": "🇴🇲"
     },
     {
         "label": "Panamanian Balboa",
         "symbol": "B/.",
-        "code": "PAB"
+        "code": "PAB",
+        "flag": "🇵🇦"
     },
     {
         "label": "Peruvian Nuevo Sol",
         "symbol": "S/.",
-        "code": "PEN"
+        "code": "PEN",
+        "flag": "🇵🇪"
     },
     {
         "label": "Papua New Guinean Kina",
         "symbol": "K",
-        "code": "PGK"
+        "code": "PGK",
+        "flag": "🇵🇬"
     },
     {
         "label": "Philippine Peso",
         "symbol": "₱",
-        "code": "PHP"
+        "code": "PHP",
+        "flag": "🇵🇭"
     },
     {
         "label": "Pakistani Rupee",
         "symbol": "PKR ₨",
-        "code": "PKR"
+        "code": "PKR",
+        "flag": "🇵🇰"
     },
     {
         "label": "Polish Złoty",
         "symbol": "zł",
-        "code": "PLN"
+        "code": "PLN",
+        "flag": "🇵🇱"
     },
     {
         "label": "Transnistrian Ruble",
         "symbol": "р.",
-        "code": "PRB"
+        "code": "PRB",
+        "flag": "🇲🇩"
     },
     {
         "label": "Paraguayan Guaraní",
         "symbol": "₲",
-        "code": "PYG"
+        "code": "PYG",
+        "flag": "🇵🇾"
     },
     {
         "label": "Qatari Riyal",
         "symbol": "ر.ق",
-        "code": "QAR"
+        "code": "QAR",
+        "flag": "🇶🇦"
     },
     {
         "label": "Romanian Leu",
         "symbol": "lei",
-        "code": "RON"
+        "code": "RON",
+        "flag": "🇷🇴"
     },
     {
         "label": "Serbian Dinar",
         "symbol": "дин.",
-        "code": "RSD"
+        "code": "RSD",
+        "flag": "🇷🇸"
     },
     {
         "label": "Russian Ruble",
         "symbol": "₽",
-        "code": "RUB"
+        "code": "RUB",
+        "flag": "🇷🇺"
     },
     {
         "label": "Rwandan Franc",
         "symbol": "RWF Fr",
-        "code": "RWF"
+        "code": "RWF",
+        "flag": "🇷🇼"
     },
     {
         "label": "Saudi Riyal",
         "symbol": "ر.س",
-        "code": "SAR"
+        "code": "SAR",
+        "flag": "🇸🇦"
     },
     {
         "label": "Solomon Islands Dollar",
         "symbol": "SBD $",
-        "code": "SBD"
+        "code": "SBD",
+        "flag": "🇸🇧"
     },
     {
         "label": "Seychellois Rupee",
         "symbol": "SCR ₨",
-        "code": "SCR"
+        "code": "SCR",
+        "flag": "🇸🇨"
     },
     {
         "label": "Sudanese Pound",
         "symbol": "ج.س.",
-        "code": "SDG"
+        "code": "SDG",
+        "flag": "🇸🇩"
     },
     {
         "label": "Swedish Krona",
         "symbol": "SEK kr",
-        "code": "SEK"
+        "code": "SEK",
+        "flag": "🇸🇪"
     },
     {
         "label": "Singapore Dollar",
         "symbol": "SGD $",
-        "code": "SGD"
+        "code": "SGD",
+        "flag": "🇸🇬"
     },
     {
         "label": "Saint Helena Pound",
         "symbol": "SHP £",
-        "code": "SHP"
+        "code": "SHP",
+        "flag": "🇸🇭"
     },
     {
         "label": "Sierra Leonean Leone",
         "symbol": "Le",
-        "code": "SLL"
+        "code": "SLL",
+        "flag": "🇸🇱"
     },
     {
         "label": "Somali Shilling",
         "symbol": "Sh",
-        "code": "SOS"
+        "code": "SOS",
+        "flag": "🇸🇴"
     },
     {
         "label": "Surinamese Dollar",
         "symbol": "SRD $",
-        "code": "SRD"
+        "code": "SRD",
+        "flag": "🇸🇷"
     },
     {
         "label": "South Sudanese Pound",
         "symbol": "SSP £",
-        "code": "SSP"
+        "code": "SSP",
+        "flag": "🇸🇸"
     },
     {
         "label": "São Tomé and Príncipe Dobra",
         "symbol": "Db",
-        "code": "STD"
+        "code": "STD",
+        "flag": "🇸🇹"
     },
     {
         "label": "Syrian Pound",
         "symbol": "ل.س",
-        "code": "SYP"
+        "code": "SYP",
+        "flag": "🇸🇾"
     },
     {
         "label": "Swazi Lilangeni",
         "symbol": "SZL L",
-        "code": "SZL"
+        "code": "SZL",
+        "flag": "🇸🇿"
     },
     {
         "label": "Thai Baht",
         "symbol": "฿",
-        "code": "THB"
+        "code": "THB",
+        "flag": "🇹🇭"
     },
     {
         "label": "Tajikistani Somoni",
         "symbol": "ЅМ",
-        "code": "TJS"
+        "code": "TJS",
+        "flag": "🇹🇯"
     },
     {
         "label": "Turkmenistan Manat",
         "symbol": "m",
-        "code": "TMT"
+        "code": "TMT",
+        "flag": "🇹🇲"
     },
     {
         "label": "Tunisian Dinar",
         "symbol": "د.ت",
-        "code": "TND"
+        "code": "TND",
+        "flag": "🇹🇳"
     },
     {
         "label": "Tongan Paʻanga",
         "symbol": "T$",
-        "code": "TOP"
+        "code": "TOP",
+        "flag": "🇹🇴"
     },
     {
         "label": "Turkish Lira",
         "symbol": "₺",
-        "code": "TRY"
+        "code": "TRY",
+        "flag": "🇹🇷"
     },
     {
         "label": "Trinidad and Tobago Dollar",
         "symbol": "TTD $",
-        "code": "TTD"
+        "code": "TTD",
+        "flag": "🇹🇹"
     },
     {
         "label": "New Taiwan Dollar",
         "symbol": "NT$",
-        "code": "TWD"
+        "code": "TWD",
+        "flag": "🇹🇼"
     },
     {
         "label": "Tanzanian Shilling",
         "symbol": "TZS Sh",
-        "code": "TZS"
+        "code": "TZS",
+        "flag": "🇹🇿"
     },
     {
         "label": "Ukrainian Hryvnia",
         "symbol": "₴",
-        "code": "UAH"
+        "code": "UAH",
+        "flag": "🇺🇦"
     },
     {
         "label": "Ugandan Shilling",
         "symbol": "UGX",
-        "code": "UGX"
+        "code": "UGX",
+        "flag": "🇺🇬"
     },
     {
         "label": "United States (US) Dollar",
         "symbol": "USD $",
-        "code": "USD"
+        "code": "USD",
+        "flag": "🇺🇸"
     },
     {
         "label": "Uruguayan Peso",
         "symbol": "UYU $",
-        "code": "UYU"
+        "code": "UYU",
+        "flag": "🇺🇾"
     },
     {
         "label": "Uzbekistani Som",
         "symbol": "UZS",
-        "code": "UZS"
+        "code": "UZS",
+        "flag": "🇺🇿"
     },
     {
         "label": "Venezuelan Bolívar",
         "symbol": "Bs F",
-        "code": "VEF"
+        "code": "VEF",
+        "flag": "🇻🇪"
     },
     {
         "label": "Vietnamese Đồng",
         "symbol": "₫",
-        "code": "VND"
+        "code": "VND",
+        "flag": "🇻🇳"
     },
     {
         "label": "Vanuatu Vatu",
         "symbol": "Vt",
-        "code": "VUV"
+        "code": "VUV",
+        "flag": "🇻🇺"
     },
     {
         "label": "Samoan Tālā",
         "symbol": "T",
-        "code": "WST"
+        "code": "WST",
+        "flag": "🇼🇸"
     },
     {
         "label": "Central African CFA Franc",
         "symbol": "XAF CFA",
-        "code": "XAF"
+        "code": "XAF",
+        "flag": "🇨🇫"
     },
     {
         "label": "East Caribbean Dollar",
         "symbol": "XCD $",
-        "code": "XCD"
+        "code": "XCD",
+        "flag": "🇦🇬"
     },
     {
         "label": "West African CFA Franc",
         "symbol": "XOF CFA",
-        "code": "XOF"
+        "code": "XOF",
+        "flag": "🇧🇯"
     },
     {
         "label": "CFP Franc",
         "symbol": "XPF Fr",
-        "code": "XPF"
+        "code": "XPF",
+        "flag": "🇵🇫"
     },
     {
         "label": "Yemeni Rial",
         "symbol": "YER ﷼",
-        "code": "YER"
+        "code": "YER",
+        "flag": "🇾🇪"
     },
     {
         "label": "South African Rand",
         "symbol": "R",
-        "code": "ZAR"
+        "code": "ZAR",
+        "flag": "🇿🇦"
     },
     {
         "label": "Zambian Kwacha",
         "symbol": "ZK",
-        "code": "ZMW"
+        "code": "ZMW",
+        "flag": "🇿🇲"
     }
 ]
