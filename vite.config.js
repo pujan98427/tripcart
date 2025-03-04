@@ -5,7 +5,6 @@ import { defineConfig } from "vite";
 
 export default defineConfig((configEnv) => {
     const isServe = configEnv.command === "serve";
-
     return {
         plugins: [
             vue({
@@ -16,6 +15,7 @@ export default defineConfig((configEnv) => {
                     },
                 },
             }),
+          
             laravel({
                 input: [
                     "resources/scss/frontend.scss",
@@ -28,37 +28,24 @@ export default defineConfig((configEnv) => {
                     "resources/js/editor.js",
                     "resources/js/multi_editor.js",
                     "resources/js/instant.js"
+        
                 ],
                 refresh: true,
-                buildDirectory: 'build',
+                
             }),
         ],
-        build: {
-            modulePreload: {
-                polyfill: false, // Prevents unnecessary preload links
-            },
-            rollupOptions: {
-                output: {
-                    manualChunks: (id) => {
-                        if (id.includes('node_modules')) {
-                            return 'vendor'; // Groups node_modules dependencies into "vendor.js"
-                        }
-                    },
-                },
-            },
-        },
+       
         resolve: {
             alias: {
                 "@": path.resolve(__dirname, "resources/js/"),
                 "@scss": path.resolve(__dirname, "resources/scss/"),
             },
         },
-        server: isServe
-            ? {
-                  host: "127.0.0.1",
-                  port: 5173,
-                  cors: true,
-              }
-            : undefined,
-    };
+        
+        server: isServe ? {
+            host: "127.0.0.1",
+            port: 5173,
+            cors: true,
+        } : undefined
+    }
 });
