@@ -13,6 +13,7 @@ class AcceptedCurrencyService
             'cybersource' => ['ars', 'aud', 'cad', 'clp', 'cny', 'cop', 'eur', 'hkd', 'inr', 'eur', 'kwd', 'myr', 'mxn', 'nzd', 'pen', 'eur', 'qar', 'sar', 'sgd', 'zar', 'eur', 'uah', 'aed', 'gbp', 'usd'],
             'himalayan_bank' => array_filter(['usd', 'npr', (config('travel-sass.himalayan_bank_checkout_url') === 'https://core.demo-paco.2c2p.com/') ? 'thb' : null]),
             'xendit' => ['idr', 'php', 'usd', 'vnd', 'thb', 'myr', 'sgd'],
+            'global_ime' => ['npr'], //to be updated later after asking with the developers of Global IME
         ];
     }
 
