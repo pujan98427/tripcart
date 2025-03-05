@@ -191,6 +191,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
          */
         Route::middleware("can:manage_tours")->group(function () {
             Route::get('/all-trips', [TripController::class, 'allTrips']);
+            Route::get('/get-trip-filter-activities', [TripController::class, 'getTripFilterActivities']);
+            Route::get('/get-trip-filter-destinations', [TripController::class, 'getTripFilterDestinations']);
             Route::post('/{trip}/restore', [TripController::class, 'restore']);
             Route::post('/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
             Route::post('/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
@@ -402,6 +404,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
      * Post APIs
      */
     Route::get('/post-category/get-parent-post-categories', [PostCategoryController::class, 'getParentPostCategories'])->middleware('can:manage_posts');
+    Route::get('/post-category/get-post-category-list', [PostCategoryController::class, 'getPostCategoryList'])->middleware('can:manage_posts');
     Route::post('delete-selected-post-categories', [PostCategoryController::class, 'deleteSelectedPostCategories'])->middleware('can:manage_posts');
     Route::post('delete-post-category-image', [PostCategoryController::class, 'deleteImage'])->middleware('can:manage_posts');
     Route::apiResource('post-categories', PostCategoryController::class)->middleware('can:manage_posts');

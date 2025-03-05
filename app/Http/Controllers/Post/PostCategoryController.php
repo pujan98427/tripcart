@@ -112,4 +112,21 @@ class PostCategoryController extends Controller
         ApiResponse::noContent();
     }
 
+    public function getPostCategoryList(): JsonResponse
+    {
+        $categories = PostCategory::query()->where('agency_id', userAgency('id'))->get();
+        $categories = $categories->map(function ($category) {
+            return [
+                'value' => $category->id,
+                'label' => $category->title
+            ];
+        });
+        $categories->prepend([
+            'value' => null,
+            'label' => 'All'
+        ]);
+        return ApiResponse::success([
+            'postCategories' => $categories
+        ], 'Fetched successfully');
+    }
 }

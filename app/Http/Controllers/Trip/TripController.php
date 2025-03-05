@@ -551,4 +551,40 @@ class TripController extends Controller
         ]);
         return ApiResponse::success([], 'Deposit payment settings saved successfully.');
     }
+
+    public function getTripFilterActivities()
+    {
+        $activities = TripActivity::query()->where('agency_id', userAgency('id'))->get();
+        $activities = $activities->map(function ($activity) {
+            return [
+                'value' => $activity->id,
+                'label' => $activity->name,
+            ];
+        });
+        $activities->prepend([
+            'value' => null,
+            'label' => 'All',
+        ]);
+        return ApiResponse::success([
+            'activities' => $activities
+        ]);
+    }
+
+    public function getTripFilterDestinations()
+    {
+        $destinations = TripDestination::query()->where('agency_id', userAgency('id'))->get();
+        $destinations = $destinations->map(function ($destination) {
+            return [
+                'value' => $destination->id,
+                'label' => $destination->name,
+            ];
+        });
+        $destinations->prepend([
+            'value' => null,
+            'label' => 'All',
+        ]);
+        return ApiResponse::success([
+            'destinations' => $destinations
+        ]);
+    }
 }
