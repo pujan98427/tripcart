@@ -27,7 +27,7 @@ onMounted(() => {
             <p class="text-base-70 text-sm leading-6 max-w-[436px] mx-auto">
                 {{
                     importStore.importSuccess
-                        ? "Your content has been imported successfully. You can now review and manage it as needed."
+                        ? "The Import is successful! Your content is imported successfully. Please review the imported content before publishing."
                         : "We encountered an issue while importing your content. Please try again or check for errors."
                 }}
             </p>

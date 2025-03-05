@@ -154,18 +154,21 @@
     $priceRange = agencyPriceRange();
 @endphp
 
-@if (request()->route()->getName() === "trip.detail")
+@if (request()->route()->getName() === "trip.detail" )
     @php
+
         $galleryImages = isset($galleries) && count($galleries) > 0
             ? collect($galleries)
                 ->pluck("image")
                 ->toArray()
             : [];
+
         $slideGalleryImages = isset($slide_galleries) && count($slide_galleries) > 0
             ? collect($slide_galleries)
                 ->pluck("image")
                 ->toArray()
             : [];
+
         $itineraryImages = isset($itineraries) && count($itineraries) > 0
             ? collect(
                 flatten(
@@ -255,7 +258,7 @@
             },
             @if(isset($rating_schemas))
             "reviews": @json($rating_schemas)
-            @endif            
+            @endif
         }
     </script>
 
