@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
-
+use App\Services\Redis\Agency\RedisService;
 use function PHPUnit\Framework\isEmpty;
 
 class CustomFormService
@@ -115,6 +115,9 @@ class CustomFormService
             $form->settings()->delete();
             $form->settings()->create($data['form_settings']);
             DB::commit();
+            $redisService = new RedisService();
+            $redisService->delete("trip-inquiry-form");
+            $redisService->delete("trip-sold-out-form");
             return ApiResponse::success($data, "Form data saved successfully.", Response::HTTP_CREATED);
         } catch (\Exception $e) {
             DB::rollBack();
