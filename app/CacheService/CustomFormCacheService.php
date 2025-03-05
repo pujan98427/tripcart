@@ -24,7 +24,12 @@ class CustomFormCacheService extends BaseCacheService
      * @param $form
      * @return void
      */
-    public function updateCache($form): void {}
+    public function updateCache($form): void {
+        $this->resetCache($form);
+    }
 
-    public function resetCache($form): void {}
+    public function resetCache($form): void {
+        $this->redisService->delete("trip-inquiry-form");
+        $this->redisService->delete("trip-sold-out-form");
+    }
 }
