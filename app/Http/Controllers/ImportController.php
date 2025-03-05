@@ -315,13 +315,13 @@ class ImportController extends Controller
                             ]
                         ];
                     }
-                    // $description = $this->parseEditorJSBlocks($descriptionData);
-                    // if (!blank($highlights)) {
-                    //     $description['blocks'] = array_merge(
-                    //         $description['blocks'],
-                    //         [$highlightData]
-                    //     );
-                    // }
+                    $description = $this->parseEditorJSBlocks($descriptionData);
+                    if (!blank($highlights)) {
+                        $description['blocks'] = array_merge(
+                            $description['blocks'],
+                            [$highlightData]
+                        );
+                    }
 
                     $ageRange = data_get($meta, 'age_range', [10, 70]);
                     $excerpt = data_get($trip, 'excerpt', '');
@@ -339,7 +339,7 @@ class ImportController extends Controller
                     $tripData->is_published = 0;
                     $tripData->initial_factory = 0;
                     $tripData->excerpt = $excerpt;
-                    // $tripData->description = json_encode($description);
+                    $tripData->description = json_encode($description);
                     $tripData->save();
 
                     /**
@@ -518,7 +518,6 @@ class ImportController extends Controller
                                 $slug = $originalSlug . '-' . $counter;
                                 $counter++;
                             }
-                            // dd($description);
                             $itineraryData = TripItinerary::firstOrNew(['slug' => $slug, 'trip_id' => $tripData->id]);
 
                             $itineraryData->day = $key + 1;
@@ -736,7 +735,6 @@ class ImportController extends Controller
 
     private function parseNodes($nodes, $listType = 'nestedList')
     {
-        // dd($nodes);
         try {
             $blocks = [];
             foreach ($nodes as $node) {
@@ -758,7 +756,6 @@ class ImportController extends Controller
                             ];
                             break;
                         case 'p':
-                            // dd('paragraph');
                             $paragraphContent = '';
                             $paragraphContent = $this->parseContentWithLinks($node);
                             $blocks[] = [
@@ -836,7 +833,6 @@ class ImportController extends Controller
                             }
                             break;
                         case 'img':
-                            dd('image');
                             $blocks[] = [
                                 'id' => Str::random(10),
                                 'type' => 'image',
