@@ -8,6 +8,7 @@ use App\Http\Resources\SeoResource;
 use App\Models\Seo;
 use App\Models\SeoPageType;
 use App\Response\ApiResponse;
+use App\Services\Feature\BulkImportRedirectionService;
 use Illuminate\Http\JsonResponse;
 
 class SeoController extends Controller
@@ -30,6 +31,33 @@ class SeoController extends Controller
         if (!$validatedData) {
             return ApiResponse::error([], 'SEO not updated');
         }
+        
+        $seo = userAgency()->seo;
+
+        if ($seo) {
+            if($seo->trip != $request->trip){
+                BulkImportRedirectionService::addRedirectionForNewHost($seo->trip, $request->trip);
+                BulkImportRedirectionService::addNewRediretcion($seo->trip, $request->trip);
+            }
+            if($seo->destination != $request->destination){
+                BulkImportRedirectionService::addRedirectionForNewHost($seo->destination, $request->destination);
+                BulkImportRedirectionService::addNewRediretcion($seo->destination, $request->destination);
+            }
+            if($seo->activity != $request->activity){
+                BulkImportRedirectionService::addRedirectionForNewHost($seo->activity, $request->activity);
+                BulkImportRedirectionService::addNewRediretcion($seo->activity, $request->activity);
+            }
+            if($seo->post_category != $request->post_category){
+                BulkImportRedirectionService::addNewRediretcion($seo->post_category, $request->post_category);
+            }
+            if($seo->client_account != $request->client_account){
+                BulkImportRedirectionService::addNewRediretcion($seo->client_account, $request->client_account);
+            }
+            if($seo->post != $request->post){
+                BulkImportRedirectionService::addNewRediretcion($seo->post, $request->post);
+            }
+        }
+        
         Seo::updateOrCreate([
             'agency_id' => userAgency('id'),
         ], [

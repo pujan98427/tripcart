@@ -164,7 +164,6 @@
             : [];
 
         $slideGalleryImages = isset($slide_galleries) && count($slide_galleries) > 0
-
             ? collect($slide_galleries)
                 ->pluck("image")
                 ->toArray()
@@ -199,7 +198,6 @@
                 }
             }
         }
-
 
         $itineraryItems = isset($itineraries) && count($itineraries) > 0
             ? collect($itineraries)

@@ -188,7 +188,7 @@ class FeatureController extends Controller
             }
             $redirections = array_values($redirections); // Reindex the array
         }
-        return response()->json(['data' => $redirections, 'message' => 'Ready to import successfully.'], 200);
+        return response()->json(['data' => $redirections, 'allowSaving' => count($errorIndex) < 1,  'message' => 'Ready to import successfully.'], 200);
     }
 
     public function saveBulkImportedRedirections(Request $request)
