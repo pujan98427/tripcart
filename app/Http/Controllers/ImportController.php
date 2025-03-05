@@ -518,7 +518,6 @@ class ImportController extends Controller
                                 $slug = $originalSlug . '-' . $counter;
                                 $counter++;
                             }
-
                             $itineraryData = TripItinerary::firstOrNew(['slug' => $slug, 'trip_id' => $tripData->id]);
 
                             $itineraryData->day = $key + 1;
@@ -715,6 +714,9 @@ class ImportController extends Controller
                     $nextSibling = $child->nextSibling;
                     $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
                     $content .= ' <u>' . $this->parseContentWithLinks($child) . '</u>' . $trailingSpace;
+                    break;
+                case 'img':
+                    $content .= ' <img src="' . $child->getAttribute('src') . '" alt="' . $child->getAttribute('alt') . '">';
                     break;
                 case '#text':
                     $content .= trim($child->textContent);
