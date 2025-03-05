@@ -195,7 +195,7 @@
                 let datePrices = this.datePricesFlatMap.map((date) => {
                     return {
                         [date.start.start_at.split(' ')[0]]:
-                            `${currency}${date.price.selling}`,
+                            `${date.price.selling}`,
                     };
                 });
                 this.prices = Object.assign({}, ...datePrices);

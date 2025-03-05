@@ -9,7 +9,7 @@
                     for="first_name"
                     class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                 >
-                    First Name
+                    {{ $translations["First Name"] }}
                     <span class="text-alert-red">*</span>
                 </label>
             </div>
@@ -18,7 +18,7 @@
                     type="text"
                     id="first_name"
                     wire:model="first_name"
-                    placeholder="First Name"
+                    placeholder="{{ $translations["First Name"] }}"
                     class="rounded shadow-1 h-14 border border-[rgb(var(--base-color-20))] text-[rgb(var(--base-color-100))] placeholder-[rgb(var(--base-color-50))] text-sm py-2.5 px-4 w-full"
                 />
                 <x-validationErrorMessage props="first_name" />
@@ -32,7 +32,7 @@
                     for="last_name"
                     class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                 >
-                    Last Name
+                    {{ $translations["Last Name"] }}
                     <span class="text-alert-red">*</span>
                 </label>
             </div>
@@ -41,7 +41,7 @@
                     type="text"
                     id="last_name"
                     wire:model="last_name"
-                    placeholder="Last Name"
+                    placeholder="{{ $translations["Last Name"] }}"
                     class="rounded shadow-1 h-14 border border-[rgb(var(--base-color-20))] text-[rgb(var(--base-color-100))] placeholder-[rgb(var(--base-color-50))] text-sm py-2.5 px-4 w-full"
                 />
                 <x-validationErrorMessage props="last_name" />
@@ -55,7 +55,7 @@
                     for="email"
                     class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                 >
-                    Email
+                    {{ $translations["Email"] }}
                     <span class="text-alert-red">*</span>
                 </label>
             </div>
@@ -76,10 +76,10 @@
         <!-- Password Section -->
         <div>
             <h2 class="text-tc_lg text-[rgb(var(--base-color-100))]">
-                Change Password?
+                {{ $translations["Change Password"] }}?
             </h2>
             <p class="text-tc_sm mt-2">
-                Please enter your current password to change your password.
+                {{ $translations["Please enter your current password to change your password"] }}
             </p>
         </div>
 
@@ -90,7 +90,7 @@
                     for="current_password"
                     class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                 >
-                    Current Password
+                    {{ $translations["Current Password"] }}
                 </label>
             </div>
             <div class="sm:flex-1">
@@ -112,7 +112,7 @@
                     for="new_password"
                     class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                 >
-                    New Password
+                    {{ $translations["New Password"] }}
                 </label>
             </div>
             <div class="sm:flex-1">
@@ -134,7 +134,7 @@
                     for="new_password_confirmation"
                     class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                 >
-                    Confirm New Password
+                    {{ $translations["Confirm New Password"] }}
                 </label>
             </div>
             <div class="sm:flex-1">
@@ -155,7 +155,7 @@
                 type="submit"
                 class="px-6 py-2.5 text-tc_sm rounded-lg font-semibold"
             >
-                Save Details
+                {{ $translations["Save Details"] }}
             </x-button>
         </div>
     </form>
