@@ -470,7 +470,7 @@ class ImportController extends Controller
                      */
                     $faq = data_get($meta, 'faq', []);
                     $faqs = data_get($faq, 'faqs', []);
-                    $tripData->faq_section_title = $faq['section_title'] ?? '';
+                    $tripData->faq_section_title = $faq['section_title'] ?? 'FAQs';
                     $tripData->save();
                     if (!blank($faqs)) {
                         foreach ($faqs as $faq) {
@@ -499,7 +499,7 @@ class ImportController extends Controller
                      * Importing itinerary
                      */
                     $itinerary = data_get($meta, 'itinerary', []);
-                    $tripData->itinerary_title = $itinerary['itinerary_section_title'] ?? '';
+                    $tripData->itinerary_title = $itinerary['itinerary_section_title'] ?? 'Itineraries';
                     $tripData->save();
 
                     $itineraries = data_get($itinerary, 'itineraries', []);
@@ -518,7 +518,6 @@ class ImportController extends Controller
                                 $slug = $originalSlug . '-' . $counter;
                                 $counter++;
                             }
-
                             $itineraryData = TripItinerary::firstOrNew(['slug' => $slug, 'trip_id' => $tripData->id]);
 
                             $itineraryData->day = $key + 1;
@@ -702,7 +701,7 @@ class ImportController extends Controller
                 case 'strong':
                     $nextSibling = $child->nextSibling;
                     $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
-                    $content .= ' <strong>' . $this->parseContentWithLinks($child) . '</strong>' . $trailingSpace;
+                    $content .= ' <b>' . $this->parseContentWithLinks($child) . '</b>' . $trailingSpace;
                     break;
                 case 'i':
                 case 'em':
@@ -714,6 +713,9 @@ class ImportController extends Controller
                     $nextSibling = $child->nextSibling;
                     $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
                     $content .= ' <u>' . $this->parseContentWithLinks($child) . '</u>' . $trailingSpace;
+                    break;
+                case 'img':
+                    $content .= ' <img src="' . $child->getAttribute('src') . '" alt="' . $child->getAttribute('alt') . '">';
                     break;
                 case '#text':
                     $content .= trim($child->textContent);
