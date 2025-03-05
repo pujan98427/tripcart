@@ -164,6 +164,7 @@ class RatingReviewController extends Controller
         $review = RatingReview::where('id', $reviewId)->where('agency_id', userAgency('id'))->first();
         $review->disable_review = !$review->disable_review;
         $review->save();
+        $this->redisService->deleteMatching('review');
         return response()->json([
             'message' => 'Review disabled successfully'
         ]);
@@ -172,7 +173,7 @@ class RatingReviewController extends Controller
     public function syncPlatformReviews()
     {
         ReviewRetrivalService::syncRatingReviews(userAgency());
-        $this->redisService->flushAll();
+        $this->redisService->deleteMatching('review');
         return response()->json([
             'message' => 'Reviews synced successfully'
         ]);
