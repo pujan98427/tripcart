@@ -31,7 +31,7 @@ class CustomPaymentService
     public function filters($request)
     {
         $searchKey = $request->has('search_key') ? $request->search_key : '';
-        $payments = CustomPayment::filterByUserAgency()->with(['booking.leadTraveler', 'invoice.leadTraveler'])
+        $payments = CustomPayment::filterByUserAgency()->with(['booking.trip', 'booking.leadTraveler', 'invoice.leadTraveler'])
             ->where(function ($query) use ($searchKey) {
                 $query->when($searchKey, function ($query, $searchKey) {
                     $query->whereHas('booking.leadTraveler', function ($q) use ($searchKey) {

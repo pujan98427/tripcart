@@ -27,7 +27,8 @@
                 width="1920"
                 height="691"
                 title="Travel Image"
-                srcset=""
+                width="{{ \Agent::isMobile() ? 414  : 1440 }}" 
+                height="{{ \Agent::isMobile() ? 121 :  418 }}"
             />
         @endif
     @endif

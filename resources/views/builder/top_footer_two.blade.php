@@ -14,7 +14,8 @@
                 srcset="" 
             />
         @else
-            <img loading="lazy" src="{{ \Agent::isMobile() ? asset('images/footer/TopFooterTwoMobile.png') : asset('images/footer/TopFooterTwo.png') }}" class="w-full object-cover" alt="default footer image" srcset="" />
+            <img loading="lazy" src="{{ \Agent::isMobile() ? asset('images/footer/TopFooterTwoMobile.png') : asset('images/footer/TopFooterTwo.png') }}" class="w-full object-cover" alt="default footer image" width="{{ \Agent::isMobile() ? 414  : 1440 }}" 
+            height="{{ \Agent::isMobile() ? 121 :  418 }}" />
         @endif
     @endif
 </div>

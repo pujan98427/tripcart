@@ -2,8 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Enums\UserType;
-use App\Models\User;
+use App\Models\Agency;
 use Illuminate\Database\Seeder;
 
 class CustomBookingAdminTemplateSeeder extends Seeder
@@ -14,6 +13,7 @@ class CustomBookingAdminTemplateSeeder extends Seeder
     public function run(): void
     {
         $globalAdminTemplate = [
+            [
                 'type' => 'admin',
                 'name' => 'Custom Booking Confirmation',
                 'subject' => '{customer_full_name} made the payment for {booking_title}',
@@ -25,10 +25,30 @@ class CustomBookingAdminTemplateSeeder extends Seeder
                 'trigger_unit' => 'minute',
                 'is_active' => true,
                 'is_default' => true,
+            ],
+            [
+                'type' => 'customer',
+                'name' => 'Custom Booking Confirmation',
+                'subject' => 'This is your booking confirmation for {booking_title}!',
+                'body' => "<p>Dear {customer_first_name},</p><p><br></p><p>Congratulations! Your booking for {booking_title} is successful. We are excited to have you on this incredible adventure. Your full booking information is listed below:</p><p><br></p>{booking_details}<p><br></p><p>Please save this information into your records to be shown in the future. If you have any further questions or need assistance, feel free to reply to this email.</p><p><br></p><p>We look forward to providing you with an unforgettable experience.</p><p><br></p><p>See you soon,</p><p>{site_name} Team</p>",
+                'is_scheduled' => false,
+                'trigger' => 'booking',
+                'trigger_timing' => 'after',
+                'trigger_duration' => 1,
+                'trigger_unit' => 'minute',
+                'is_active' => true,
+                'is_default' => true,
+            ]
         ];
 
-        foreach (User::where('user_type', UserType::TRAVELADMIN->value)->get() as $user) {
-            $user->emailSequenceEmails()->updateOrCreate(['type' => $globalAdminTemplate['type'], 'name' => $globalAdminTemplate['name'], 'agency_id' => $user->agency_id], $globalAdminTemplate);
+        foreach (Agency::all() as $agency) {
+            foreach ($globalAdminTemplate as $template) {
+                $template['user_id'] = $agency->user_id;
+                $agency->emailSequenceEmails()->updateOrCreate(['type' => $template['type'], 'name' => $template['name'], 'agency_id' => $agency->id], $template);
+            }
         }
+        $this->call([
+            EmailSequenceSlugGeneratorSeeder::class,
+        ]);
     }
 }
