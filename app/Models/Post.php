@@ -4,6 +4,8 @@ namespace App\Models;
 
 use App\Enums\PageType;
 use App\QueryFilters\SearchPost;
+use App\QueryFilters\SearchStatus;
+use App\QueryFilters\SearchCategory;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -63,6 +65,8 @@ class Post extends Model
             ->send($posts)
             ->through([
                 SearchPost::class,
+                SearchStatus::class,
+                SearchCategory::class,
             ])
             ->thenReturn()
             ->paginate(request()->input('perPage', 10));

@@ -84,8 +84,12 @@ class Trip extends Model
             ->send($trips)
             ->through([
                 \App\QueryFilters\SearchTrip::class,
+                \App\QueryFilters\SearchPublished::class,
+                \App\QueryFilters\TourType::class,
+                \App\QueryFilters\SearchActivityId::class,
+                \App\QueryFilters\SearchDestinationId::class,
             ])
-            ->thenReturn()->paginate(request()->input('perpage', 10));
+            ->thenReturn()->paginate(request()->input('perPage', 10));
     }
 
     public function getAllTrips()

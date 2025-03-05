@@ -505,7 +505,7 @@ class ImportController extends Controller
                     $itineraries = data_get($itinerary, 'itineraries', []);
                     if (!blank($itineraries)) {
                         foreach ($itineraries as $key => $value) {
-                            $title = data_get($value, 'title', "");
+                            $title = Str::limit(data_get($value, 'title', ""), 255);
                             $slug = Str::slug(Str::limit($title, 200));
                             $description = data_get($value, 'description', [], "");
                             $originalSlug = $slug;
