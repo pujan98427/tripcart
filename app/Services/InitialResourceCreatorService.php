@@ -304,9 +304,8 @@ class InitialResourceCreatorService
             [
                 'type' => 'admin',
                 'name' => 'Custom Booking Confirmation',
-                'slug' => 'custom-booking-confirmation',
-                'subject' => 'Someone just booked your {booking_title} package!',
-                'body' => "<p>Dear Admin,</p><p><br></p><p>Hurray! A new booking has been made on your website from one of the custom payment links that you created. Please click the link below to access the full details of the booking:</p><p><br></p><p>{booking_details}</p><p><br></p><p>If you have any questions, please contact our customer support by creating a support ticket or email us at support@tripcart.com.</p><p><br></p><p>Thank You</p>",
+                'subject' => '{customer_full_name} made the payment for {booking_title}',
+                'body' => "<p>Dear {admin_name},</p><p><br></p><p>Hurray, a new payment has deposited for <strong>{booking_title}</strong>.</p><p><br></p><p>Here's the booking summary:</p>{booking_details}<p><br></p><a href={custom_booking_listing_link}>View Booking Details</a><p><br></p><p>Best regards,</p><p>Tripcart Team</p>",
                 'is_scheduled' => false,
                 'trigger' => 'booking',
                 'trigger_timing' => 'after',
