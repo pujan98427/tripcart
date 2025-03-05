@@ -164,7 +164,6 @@ class RatingReviewController extends Controller
         $review = RatingReview::where('id', $reviewId)->where('agency_id', userAgency('id'))->first();
         $review->disable_review = !$review->disable_review;
         $review->save();
-        $this->redisService->flushAll();
         return response()->json([
             'message' => 'Review disabled successfully'
         ]);
