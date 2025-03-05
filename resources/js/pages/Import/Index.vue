@@ -54,8 +54,12 @@ onMounted(() => {
                     <div class="space-y-1 pb-6 mb-6 border-b border-base-20">
                         <h2 class="text-3xl text-base-100 leading-9">Import</h2>
                         <p class="text-sm text-base-70 leading-7">
-                            Easily migrate all your post, page, or trip content
-                            to Tripcart using API endpoints.
+                            Easily migrate all your posts, pages or trips
+                            content to Tripcart.
+                            <a
+                                href="https://tripcart.com/wp-content/uploads/2025/03/wordpress-to-tripcart.zip"
+                                >Download Wordpress Plugin</a
+                            >
                         </p>
                     </div>
                     <div
