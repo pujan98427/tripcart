@@ -29,7 +29,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('send:usages-notifications')->dailyAt('01:30');
         $schedule->job(new ExpireClientRememberToken)->everyFiveMinutes()->withoutOverlapping();
         $schedule->command('reviews:sync')->dailyAt('06:00');
-        $schedule->command('app:site-password-cache')->everyTenMinutes();
+        // $schedule->command('app:site-password-cache')->everyTenMinutes();
     }
 
     /**
