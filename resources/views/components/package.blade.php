@@ -94,37 +94,36 @@ x-init="$store.packageStore.setSelectedPackage(@js($packages->first()))">
                 <input
                     type="radio"
                     name="package"
-                    class="peer hidden"
+                    class="peer sr-only"
                     id="package-{{ $package->id }}"
                     x-on:change="$store.packageStore.setSelectedPackage(@js($package))"
                     :checked="$store.packageStore.selectedPackage?.id === {{ $package->id }}"
                 >
                 <label for="package-{{ $package->id }}"
-                    class="border block border-[rgba(var(--primary-color-100),0.08)] transition-all duration-300 bg-[rgba(var(--primary-color-100),0.08)] package-label peer-checked:bg-[rgb(var(--primary-color-100))] rounded-lg peer-checked:border-[rgb(var(--primary-color-100))]"
+                    class="cursor-pointer border block border-[rgba(var(--primary-color-100),0.08)] transition-all duration-300 bg-[rgba(var(--primary-color-100),0.08)] package-label peer-checked:bg-[rgb(var(--primary-color-100))] rounded-xl peer-checked:border-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] focus-visible:border-[rgb(var(--primary-color-100))]"
                 >
-                    <div class="package-title-wrapper transition-all duration-300 p-3 relative">
+                    <div class="package-title-wrapper transition-all duration-300 px-4 py-3.5 relative">
                         <h3
-                                class="text-tc_sm  text-center font-semibold  package-title  "
-                            >
+                            class="text-tc_sm text-center font-semibold package-title"
+                        >
                                 {{ $package->name }}
-
-                                @if($package->label)
-                                    <span
-                                        class="bg-alert-yellow align-middle absolute text-white -top-[18px] left-2/4 -translate-x-2/4 uppercase text-[12px] px-3 py-0.5 rounded-full"
-                                    >
-                                        {{ $package->label }}
-                                    </span>
-                                @endif
-                            </h3>
-                            <span class="hidden checkIcon transition-all duration-300">
-                                <x-svgs.CheckCircleSvg />
+                        </h3>
+                        @if($package->label)
+                            <span
+                                class="bg-alert-yellow absolute -top-2.5 left-4 text-white text-[12px] font-semibold leading-5 px-3 rounded-[50px]"
+                            >
+                                {{ $package->label }}
                             </span>
+                        @endif
+                        <span class="hidden checkIcon transition-all duration-300">
+                            <x-svgs.CheckCircleSvg />
+                        </span>
                     </div>
 
-                    <div class="bg-white py-4 rounded-b-lg">
-                        <div class=" px-4">
+                    <div class="bg-white py-4 rounded-b-xl">
+                        <div class="px-4 space-y-1">
                             @foreach($package->tripPrices as $tripPrice)
-                                <div class="">
+                                <div class="flex items-center gap-1 leading-6 ">
                                     <span class="text-tc_xxs font-medium">From</span>
                                     @if($tripPrice->crossed_price)
                                         <del class="text-tc_sm text-alert-red">{{ $tripPrice->crossed_price }}</del>
@@ -139,7 +138,7 @@ x-init="$store.packageStore.setSelectedPackage(@js($packages->first()))">
                         </div>
                         @if($package->highlights?->blocks[0]->data->items)
                         <div
-                            class="border-t border-dashed border-[rgb(var(--base-color-20))] package-dash-border mt-4 mb-2"
+                            class="border-t border-dashed border-[rgba(var(--base-color-100),0.16)] package-dash-border mt-4 mb-2"
                         ></div>
                         @endif
                         <div class="editor-content package-content">
@@ -209,7 +208,7 @@ x-init="$store.packageStore.setSelectedPackage(@js($packages->first()))">
                         <textarea type="hidden" id="blocksPackage{{$package->id}}" class="hidden" name="blocks"
                                   hidden>{{ $package->description }}</textarea>
                     </div>
-                    <x-button link="true" href="#availability" class="mt-4 py-2.5 px-6">
+                    <x-button link="true" href="#availability" class="mt-4 py-2.5 px-6 inline-block">
                         Choose a date
                     </x-button>
                 </div>
