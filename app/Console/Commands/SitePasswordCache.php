@@ -117,7 +117,7 @@ class SitePasswordCache extends Command
         return Agency::select('id', 'site_password')
             ->where('id', '>=', $lastProcessedAgencyId)
             ->whereNotNull('site_password')
-            ->limit(200)
+            ->limit(50)
             ->get();
     }
 
