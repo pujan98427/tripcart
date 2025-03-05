@@ -57,6 +57,10 @@
                     ">{{ $pricing['discount_percentage'] }}% {{ $translations['Off'] }}</span>
             </div>
         @endif
+        <!-- Show currency switcher -->
+        @if(true)
+            @livewire("currency-switcher", ['fromBookingWidget' => true])
+        @endif
         @if($pricing['starting_price'])
             <div class="trip-price">
                 @if($pricing['starting_price'] > $pricing['discount_price'])

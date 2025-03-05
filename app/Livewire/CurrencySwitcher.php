@@ -8,6 +8,7 @@ class CurrencySwitcher extends Component
 {
     public $currencies;
     public $selectedCurrency;
+    public $fromBookingWidget = false;
 
     public function mount() {
         $this->currencies = [

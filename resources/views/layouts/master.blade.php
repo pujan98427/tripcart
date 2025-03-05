@@ -28,7 +28,9 @@
             @yield('content')
         </div>
         @livewire("scroll-to-top")
-        @livewire("currency-switcher")
+        @if(!isset($page) || $page !== "trip-detail")
+            @livewire("currency-switcher")
+        @endif
         @livewire("cookie-consent")
         <footer class="footer m-[var(--section-spacing)]">
             @livewire("top-footer")

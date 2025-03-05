@@ -1,5 +1,6 @@
 @extends("layouts.master", [
-"class" => "trip-detail-page " . "trip-id-" . ($tripId)
+"class" => "trip-detail-page " . "trip-id-" . ($tripId),
+"page" => "trip-detail"
 ])
 @php
 $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['duration_value_day'] .' '. $translations['Days'] )
