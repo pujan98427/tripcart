@@ -47,5 +47,8 @@ class CustomBookingAdminTemplateSeeder extends Seeder
                 $agency->emailSequenceEmails()->updateOrCreate(['type' => $template['type'], 'name' => $template['name'], 'agency_id' => $agency->id], $template);
             }
         }
+        $this->call([
+            EmailSequenceSlugGeneratorSeeder::class,
+        ]);
     }
 }
