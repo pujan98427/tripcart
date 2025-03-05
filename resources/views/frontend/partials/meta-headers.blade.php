@@ -183,7 +183,7 @@
         }
         
         $priceValidUntil = null;
-        if (is_array($dates) && count($dates) > 0) {
+        if (isset($dates) && is_array($dates) && count($dates) > 0) {
             $lastDates = last($dates); // Get the last element of $dates
 
             if (is_array($lastDates) && count($lastDates) > 0) {
