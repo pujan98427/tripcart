@@ -702,7 +702,7 @@ class ImportController extends Controller
                 case 'strong':
                     $nextSibling = $child->nextSibling;
                     $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
-                    $content .= ' <strong>' . $this->parseContentWithLinks($child) . '</strong>' . $trailingSpace;
+                    $content .= ' <b>' . $this->parseContentWithLinks($child) . '</b>' . $trailingSpace;
                     break;
                 case 'i':
                 case 'em':
