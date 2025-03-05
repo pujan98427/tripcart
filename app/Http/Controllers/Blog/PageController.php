@@ -8,6 +8,7 @@ use App\Http\Resources\Blog\PageResource;
 use App\Models\BlogPage;
 use App\Models\Galleryable;
 use App\Response\ApiResponse;
+use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
@@ -81,6 +82,10 @@ class PageController extends Controller
         $blogPage                   = BlogPage::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
         $validatedData              = $request->validated();
         $validatedData["agency_id"] = userAgency('id');
+        // Create redirection if the slug is changed
+        if ($blogPage && $blogPage->slug != $validatedData['slug']) {
+            BulkImportRedirectionService::addNewRediretcion($blogPage->slug, $validatedData['slug']);
+        }
         $blogPage->update($validatedData);
 
         $blogPage->parentSlug = $blogPage->parent?->slug;
