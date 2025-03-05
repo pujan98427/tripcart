@@ -196,7 +196,7 @@
             }
         }
 
-        $itineraryItems = $itineraries
+        $itineraryItems = isset($itineraries) && count($itineraries) > 0
             ? collect($itineraries)
                 ->map(function ($day, $index) {
                     return [
