@@ -53,7 +53,9 @@ class TripItineraryResource extends JsonResource
                     'transportation' => '',
             ],
             'altitude_chart' => $this->altitudeChart ? [
-                'locations' => $this->altitudeChart->locations,
+                'locations' => collect($this->altitudeChart->locations)->map(function($location, $index) {
+                    return array_merge($location, ['delete' => $index !== 0]);
+                })->toArray(),
             ] : [
                 'locations' => [
                     [

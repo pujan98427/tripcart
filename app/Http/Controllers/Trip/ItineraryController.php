@@ -58,7 +58,22 @@ class ItineraryController extends Controller
                 }
                 $tripItinerary = TripItinerary::create($data);
                 $tripItinerary->meals()->attach($data['meals']);
-                $tripItinerary->info()->create($data['info'] + ['agency_id' => userAgency('id')]);
+                if (isset($data['info']) && !empty($data['info']) && $data['info'] != null && ($data['info']['trek_distance'] || $data['info']['highest_altitude'] || $data['info']['trek_duration'] || $data['info']['transportation'])) {
+                    $tripItinerary->info()->create($data['info'] + ['agency_id' => userAgency('id')]);
+                }
+                if (isset($data['altitude_chart']) && !empty($data['altitude_chart']) && $data['altitude_chart'] != null && $data['altitude_chart']['locations']) {
+                    $altitudeChartLocations = collect($data['altitude_chart']['locations'])->map(function ($location) {
+                        return [
+                            'name' => $location['name'] ?? '',
+                            'altitude' => $location['altitude'] ?? '',
+                        ];
+                    })->toArray();
+                    $tripItinerary->altitudeChart()->create([
+                        'agency_id' => userAgency('id'),
+                        'trip_id' => $trip->id,
+                        'locations' => $altitudeChartLocations
+                    ]);
+                }
                 $selectedImageIds = array_map(function ($image) {
                     return $image['id'];
                 }, $data['selectedImages'] ?? []);
@@ -70,6 +85,7 @@ class ItineraryController extends Controller
                 }
             }
         } catch (\Exception $e) {
+            \Log::info($e->getMessage());
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
 

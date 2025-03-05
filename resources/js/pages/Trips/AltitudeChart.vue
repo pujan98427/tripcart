@@ -10,38 +10,13 @@ import AddSvg from "@/svgs/AddSvg.vue";
 const tripStore = useTripStore();
 const { generalTrip, itinerariesList } = storeToRefs(tripStore);
 
-const altitudePoints = ref([]);
-
 const addLocation = (index) => {
-    altitudePoints.value[index].locations.push({ name: "", altitude: "", delete: true });
+    itinerariesList.value[index].altitude_chart.locations.push({ name: "", altitude: "", delete: true });
+}
+const deleteLocation = (index, locationIndex) => {
+    itinerariesList.value[index].altitude_chart.locations.splice(locationIndex, 1);
 }
 
-const deleteLocation = (index, locationIndex) => {
-    altitudePoints.value[index].locations.splice(locationIndex, 1);
-}
-watch(
-    itinerariesList,
-    (newList) => {
-        if(newList?.length > 0){
-            altitudePoints.value = newList.map((item) => {
-                return {
-                    indicator: generalTrip.value?.type=='single day'?item.day:`Day ${item.day}`,
-                    locations: item?.altitude_chart?.locations ? 
-                        item.altitude_chart.locations.map((loc, index) => ({
-                            name: loc.name || "",
-                            altitude: loc.altitude || "",
-                            delete: index === 0 ? false : true
-                        })) : [
-                            { name: "", altitude: "", delete: false }
-                        ]
-                };
-            });
-        }else{
-            altitudePoints.value = [];
-        }
-    },
-    { deep: true, immediate: true }
-);
 </script>
 
 <template>
@@ -55,25 +30,25 @@ watch(
         </div>
         <div class="py-5 px-[19px]">
             <div
-                v-for="(altitudePoint, index) in altitudePoints"
-                :key="altitudePoint.indicator"
+                v-for="(altitudePoint, index) in itinerariesList"
+                :key="index"
             >
                 <div class="flex flex-col md:flex-row">
                     <div class="max-w-[280px] w-full gap-8">
                         <span class="text-sm text-base-100">
-                            {{ altitudePoint.indicator }}
+                            {{ generalTrip.type=='single day'?altitudePoint.day:`Day ${altitudePoint.day}` }}
                         </span>
                     </div>
                     <div class="flex-1">
                         <div class="space-y-4">
                             <div
-                                v-for="(location, locationIndex) in altitudePoint.locations"
-                                :key="location.name"
+                                v-for="(location, locationIndex) in altitudePoint.altitude_chart?.locations || []"
+                                :key="locationIndex"
                                 class="flex items-center flex-col md:flex-row gap-5"
                             >
                                 <div class="flex-1 space-y-1.5">
                                     <label
-                                        :for="`location${index}`"
+                                        :for="`location-${index}-${locationIndex}`"
                                         class="text-sm font-medium text-base-70"
                                     >
                                         Location</label
@@ -81,13 +56,12 @@ watch(
                                     <Input
                                         v-model="location.name"
                                         type="text"
-                                        min="1"
                                         placeholder="Enter Location"
                                     />
                                 </div>
                                 <div class="flex-1 space-y-1.5">
                                     <label
-                                        :for="`altitude${index}`"
+                                        :for="`altitude-${index}-${locationIndex}`"
                                         class="text-sm font-medium text-base-70"
                                     >
                                         Altitude</label
@@ -98,13 +72,12 @@ watch(
                                                 v-model="location.altitude"
                                                 v-numericOnly
                                                 type="text"
-                                                min="1"
                                                 placeholder="Enter Altitude"
                                                 class="pr-20"
                                             />
                                             <span class="absolute right-1 top-1/2 transform -translate-y-1/2 z-10 text-base-100 text-sm leading-6 bg-base-20 px-3 py-1.5">Meter</span>
                                         </div>
-                                        <button v-if="location.delete" @click="deleteLocation(index, locationIndex)"
+                                        <button v-if="location?.delete" @click="deleteLocation(index, locationIndex)"
                                             class="flex items-center justify-center relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                         >
                                             <DeleteSvg />
@@ -127,9 +100,7 @@ watch(
                         </div>
                     </div>
                 </div>
-                <div class="border-b border-base-20 my-5"></div>
             </div>
-            <Button>Save</Button>
         </div>
     </div>
 </template>

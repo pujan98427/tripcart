@@ -106,6 +106,10 @@ const fetchTripItineraries = async () => {
                         trek_duration: "",
                         transportation: "",
                     },
+                    altitude_chart: {
+                        indicator: "",
+                        locations: [{ name: "", altitude: "" }]
+                    },
                     meals: [],
                     selectedImages: [],
                 },
@@ -159,6 +163,10 @@ const addItinerary = (): void => {
             highest_altitude: "",
             trek_duration: "",
             transportation: "",
+        },
+        altitude_chart: {
+            indicator: "",
+            locations: [{ name: "", altitude: ""}]
         },
         meals: [],
         selectedImages: [],

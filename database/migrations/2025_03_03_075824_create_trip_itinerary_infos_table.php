@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('agency_id')->constrained('agencies')->cascadeOnDelete();
             $table->foreignId('trip_itinerary_id')->constrained('trip_itineraries')->cascadeOnDelete();
-            $table->string('trek_distance');
-            $table->string('highest_altitude');
-            $table->string('trek_duration');
-            $table->string('transportation');
+            $table->string('trek_distance')->nullable();
+            $table->string('highest_altitude')->nullable();
+            $table->string('trek_duration')->nullable();
+            $table->string('transportation')->nullable();
             $table->timestamps();
         });
     }

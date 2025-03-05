@@ -15,4 +15,8 @@ class TourAltitudeChart extends Model
         'trip_itinerary_id',
         'locations',
     ];
+
+    protected $casts = [
+        'locations' => 'array',
+    ];
 }
