@@ -470,7 +470,7 @@ class ImportController extends Controller
                      */
                     $faq = data_get($meta, 'faq', []);
                     $faqs = data_get($faq, 'faqs', []);
-                    $tripData->faq_section_title = $faq['section_title'] ?? '';
+                    $tripData->faq_section_title = $faq['section_title'] ?? 'FAQs';
                     $tripData->save();
                     if (!blank($faqs)) {
                         foreach ($faqs as $faq) {
@@ -499,7 +499,7 @@ class ImportController extends Controller
                      * Importing itinerary
                      */
                     $itinerary = data_get($meta, 'itinerary', []);
-                    $tripData->itinerary_title = $itinerary['itinerary_section_title'] ?? '';
+                    $tripData->itinerary_title = $itinerary['itinerary_section_title'] ?? 'Itineraries';
                     $tripData->save();
 
                     $itineraries = data_get($itinerary, 'itineraries', []);
