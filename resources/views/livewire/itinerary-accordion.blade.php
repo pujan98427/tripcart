@@ -142,9 +142,9 @@
                                                 </svg>
                                             </span>
                                         <span class="flex flex-wrap">
-                                            Includes standard meals (
+                                            {{ $translations["Includes standard meals"] }} (
                                             @foreach ($meals as $meal)
-                                                <span class="whitespace-normal">{{ $meal }}</span>
+                                                <span class="whitespace-normal">{{ $translations[$meal] }}</span>
                                                 @if (!$loop->last)
                                                     <span class="inline-block">,&nbsp;</span>
                                                 @endif
