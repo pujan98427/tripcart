@@ -6,7 +6,6 @@ import RawTool from "@editorjs/raw";
 import Quote from "@editorjs/quote";
 import Table from "@editorjs/table";
 import Checklist from "@editorjs/checklist";
-import NestedList from "@editorjs/nested-list";
 import Embed from "@editorjs/embed";
 import { onMounted, ref } from "vue";
 import Marker from "@editorjs/marker";
@@ -23,6 +22,7 @@ import CheckBox from "@/components/CheckBox.vue";
 import Button from "@/components/Button.vue";
 import Alert from "editorjs-alert";
 import Iframe from "@hammaadhrasheedh/editorjs-iframe";
+import EditorJsCustomList from "../editorjs/CustomEditorList";
 
 interface PropsInterface {
     note?: object;
@@ -37,7 +37,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 
 const emits = defineEmits(["saveNote"]);
 
-const notes = ref(props.note);
+const notes = ref(props.note || { blocks: [] });
 const customFormModal = ref(false);
 const customerReviewModal = ref(false);
 const customForms = ref([]);
@@ -49,13 +49,13 @@ const _addCustomerReview = ref(null);
 const editorId = props?.note?.time
     ? props.note.time
     : Math.floor(Math.random() * 10000);
-const tools = {
+const tools: any = {
     header: {
         class: Header,
         inlineToolbar: ["link"],
     },
     list: {
-        class: NestedList,
+        class: EditorJsCustomList,
         inlineToolbar: true,
         config: {
             defaultStyle: "unordered",
@@ -95,7 +95,8 @@ const tools = {
                 facebook: true,
                 instagram: {
                     regex: /^https:\/\/(?:www\.)?instagram\.com\/(?:reels|reel|p)\/(.*)/,
-                    embedUrl: 'https://www.instagram.com/p/<%= remote_id %>/embed',
+                    embedUrl:
+                        "https://www.instagram.com/p/<%= remote_id %>/embed",
                     html: '<iframe width="400" height="505" style="margin: 0 auto;" frameborder="0" scrolling="no" allowtransparency="true"></iframe>',
                     height: 505,
                     width: 400,
@@ -123,11 +124,20 @@ const tools = {
     alert: {
         class: Alert,
         inlineToolbar: true,
-        shortcut: 'CMD+SHIFT+A',
+        shortcut: "CMD+SHIFT+A",
         config: {
-            alertTypes: ['primary', 'secondary', 'info', 'success', 'warning', 'danger', 'light', 'dark'],
-            defaultType: 'primary',
-            messagePlaceholder: 'Enter something',
+            alertTypes: [
+                "primary",
+                "secondary",
+                "info",
+                "success",
+                "warning",
+                "danger",
+                "light",
+                "dark",
+            ],
+            defaultType: "primary",
+            messagePlaceholder: "Enter something",
         },
     },
     iframe: Iframe,
@@ -202,11 +212,18 @@ function autoSave(): void {
                 }
                 return block;
             })
-            .filter(function(block) {
-                if (block.type === "customForm" && block.data.customFormId === "") {
+            .filter(function (block) {
+                if (
+                    block.type === "customForm" &&
+                    block.data.customFormId === ""
+                ) {
                     return false;
                 }
-                if (block.type === "customerReview" && (!block.data.customerReviewIds || block.data.customerReviewIds.length === 0)) {
+                if (
+                    block.type === "customerReview" &&
+                    (!block.data.customerReviewIds ||
+                        block.data.customerReviewIds.length === 0)
+                ) {
                     return false;
                 }
                 if (block.type === "image" && block.data === undefined) {
@@ -227,7 +244,9 @@ const toggleImageModal = (args = null): void => {
 };
 
 function selectThisImage(image: Image, socialType = null) {
-    editorImage.showImage(image);
+    if (editorImage.value && typeof editorImage.value.showImage === 'function') {
+        editorImage.value.showImage(image);
+    }
 }
 
 const addForm = (args = null) => {
@@ -238,7 +257,7 @@ const addForm = (args = null) => {
 const addCustomerReview = (args = null) => {
     customerReviewModal.value = true;
     _addCustomerReview.value = args;
-    selectedCustomerReview.value = args?.selectedCustomerReview??[];
+    selectedCustomerReview.value = args?.selectedCustomerReview ?? [];
 };
 
 function closeModal() {
@@ -268,15 +287,20 @@ const selectCustomForm = async (form) => {
     addCustomForm.value.addCustomForm(customFormHtml, customFormId);
 };
 
-const selectCustomerReview = async () => {    
-    if (!selectedCustomerReview.value || selectedCustomerReview.value.length === 0) {
+const selectCustomerReview = async () => {
+    if (
+        !selectedCustomerReview.value ||
+        selectedCustomerReview.value.length === 0
+    ) {
         customerReviewModal.value = false;
         return;
     }
     customerReviewModal.value = false;
     let customerReviewHtml = [];
     await Api()
-        .post("blog-page/get-customer-review", { slugs: selectedCustomerReview.value })
+        .post("blog-page/get-customer-review", {
+            slugs: selectedCustomerReview.value,
+        })
         .then((response: AxiosResponse) => {
             customerReviewHtml = response.data.data.customerReviewHtml;
         })
@@ -284,12 +308,17 @@ const selectCustomerReview = async () => {
             // @ts-expect-error
             toast.error(error.response.data.message);
         });
-    _addCustomerReview.value.saveCustomerReview(customerReviewHtml, selectedCustomerReview.value);
+    _addCustomerReview.value.saveCustomerReview(
+        customerReviewHtml,
+        selectedCustomerReview.value,
+    );
 };
 
 const customerReviewToggle = (slug: string) => {
     if (selectedCustomerReview.value.includes(slug)) {
-        selectedCustomerReview.value = selectedCustomerReview.value.filter(review => review !== slug);
+        selectedCustomerReview.value = selectedCustomerReview.value.filter(
+            (review) => review !== slug,
+        );
     } else {
         selectedCustomerReview.value.push(slug);
     }
@@ -306,13 +335,14 @@ onMounted(() => {
                 toast.error(error.response.data.message);
             });
     }
-    
+
     if (props.customerReview) {
         Api()
             .get("reviews/customer-reviews")
             .then((response: AxiosResponse) => {
                 customerReviews.value = response.data.reviews;
-                selectedCustomerReview.value = response.data?.selectedReviews??[];                
+                selectedCustomerReview.value =
+                    response.data?.selectedReviews ?? [];
             })
             .catch((error: AxiosError) => {
                 // @ts-expect-error
@@ -358,7 +388,7 @@ onMounted(() => {
                         type="button"
                         class=""
                         @click="selectCustomForm(selectedCustomForm)"
-                        >Select
+                    >Select
                     </Button>
                 </div>
             </div>
@@ -381,8 +411,14 @@ onMounted(() => {
                         <CheckBox
                             name="customerReview[]"
                             :label="customerReview.title"
-                            :checked="selectedCustomerReview.includes(customerReview.slug)"
-                            @click.prevent="customerReviewToggle(customerReview.slug)"
+                            :checked="
+                                selectedCustomerReview.includes(
+                                    customerReview.slug,
+                                )
+                            "
+                            @click.prevent="
+                                customerReviewToggle(customerReview.slug)
+                            "
                         />
                     </div>
                 </div>
@@ -394,7 +430,7 @@ onMounted(() => {
                         type="button"
                         class=""
                         @click="selectCustomerReview()"
-                        >Select
+                    >Select
                     </Button>
                 </div>
             </div>
