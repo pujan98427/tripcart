@@ -164,43 +164,34 @@ x-init="$store.packageStore.setSelectedPackage(@js($packages->first()))">
                 x-cloak
                 class="flex border border-[rgb(var(--base-color-20))] p-2 rounded-2xl"
             >
-                <div class="max-w-[320px]">
-                    @if($package->galleries->count() > 0)
-                        <figure class="rounded-xl">
-                            <img
-                                class="rounded-xl h-[320px] w-full object-cover cursor-pointer gallery-image"
-                                src="{{ $package->galleries->first()['image'] }}"
-                                alt=""
-                                data-images="{{ json_encode($package->galleries->pluck('image')->toArray()) }}"
-                                data-image-detail="{{ json_encode($package->galleries->first()) }}"
-                            />
-                        </figure>
-                        @if($package->galleries->count() > 1)
-                            <div class="mt-2">
-                                <figure class="flex items-center space-x-2 overflow-x-auto small-scroll">
-                                    @foreach($package->galleries as $gallery)
-                                        <img
-                                            class="rounded-lg w-[74px] h-[74px] object-cover cursor-pointer gallery-image"
-                                            src="{{ $gallery['image'] }}"
-                                            alt=""
-                                            data-images="{{ json_encode($package->galleries->pluck('image')->toArray()) }}"
-                                            data-image-detail="{{ json_encode($gallery) }}"
-                                        />
-                                    @endforeach
-                                </figure>
-                            </div>
-                        @endif
-                    @else
-                        <figure class="rounded-xl">
-                            <img
-                                class="rounded-xl h-[320px] w-full object-cover"
-                                src="https://placehold.co/600x400"
-                                alt=""
-                            />
-                        </figure>
-                    @endif
-
-                </div>
+                @if($package->galleries->count() > 0)
+                    <div class="max-w-[320px]">
+                            <figure class="rounded-xl">
+                                <img
+                                    class="rounded-xl h-[320px] w-full object-cover cursor-pointer gallery-image"
+                                    src="{{ $package->galleries->first()['image'] }}"
+                                    alt=""
+                                    data-images="{{ json_encode($package->galleries->pluck('image')->toArray()) }}"
+                                    data-image-detail="{{ json_encode($package->galleries->first()) }}"
+                                />
+                            </figure>
+                            @if($package->galleries->count() > 1)
+                                <div class="mt-2">
+                                    <figure class="flex items-center space-x-2 overflow-x-auto small-scroll">
+                                        @foreach($package->galleries as $gallery)
+                                            <img
+                                                class="rounded-lg w-[74px] h-[74px] object-cover cursor-pointer gallery-image"
+                                                src="{{ $gallery['image'] }}"
+                                                alt=""
+                                                data-images="{{ json_encode($package->galleries->pluck('image')->toArray()) }}"
+                                                data-image-detail="{{ json_encode($gallery) }}"
+                                            />
+                                        @endforeach
+                                    </figure>
+                                </div>
+                            @endif
+                        </div>
+                @endif
                 <div class="flex-1 px-8 py-6">
                     <h3 class="text-tc_xl font-semibold" x-text="$store.packageStore.selectedPackage?.name">selected package title</h3>
                     <div class="mt-2">
