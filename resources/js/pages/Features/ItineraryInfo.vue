@@ -13,71 +13,46 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import Button from "@/components/Button.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import ValidationError from "@/components/ValidationError.vue";
-
+import { fetchItineraryInfo, storeItineraryInfo, destroyItineraryInfo } from "@/services/itinerary-info";
 import { ref, onMounted } from "vue";
-
+import { createToaster } from "@/toast";
+const toast = createToaster();
 interface ItineraryInfoInterface {
     name?: string;
     slug?: string;
-    order?: number;
     icon?: string;
+    placeholder?: string;
     status?: boolean;
 }
 
 interface ItineraryInfoError {
-    name?: Array<string>;
-    icon?: Array<string>;
+    [key: string]: Array<string>;
 }
 
 const loading = ref(true);
 const saveLoading = ref(false);
 
-onMounted(() => {
-    fetchItineraryInfo();
+onMounted(async () => {
+    await getItineraryInfo();
 });
 
-const itineraryInfo = ref<ItineraryInfoInterface[]>([
-    {
-        name: "Trek Distance",
-        slug: "trek-distance",
-        order: 1,
-        icon: "person-hiking",
-        status: false,
-    },
-    {
-        name: "Highest Altitude",
-        slug: "highest-altitude",
-        order: 2,
-        icon: "mountain-sun",
-        status: false,
-    },
-    {
-        name: "Trek Duration",
-        slug: "trek-duration",
-        order: 3,
-        icon: "clock",
-        status: false,
-    },
-    {
-        name: "Transportation",
-        slug: "transportation",
-        order: 4,
-        icon: "train",
-        status: false,
-    },
-]);
+const itineraryInfo = ref<ItineraryInfoInterface[]>([]);
 
-const defaultInfors = ref([
-    "trek-distance",
-    "highest-altitude",
-    "trek-duration",
-    "transportation",
-]);
-
-const fetchItineraryInfo = async () => {
-    setTimeout(() => {
+const getItineraryInfo = async () => {
+    try {
+        loading.value = true;
+        const response = await fetchItineraryInfo();
+        if (response.data.status=='success') {
+            const data = response.data.data;
+            itineraryInfo.value = data;
+        }else{
+            itineraryInfo.value = [];
+        }
+    } catch (error) {
+        console.error('Failed to fetch itinerary info:', error);
+    }finally{
         loading.value = false;
-    }, 1000);
+    }
 };
 
 const addItineraryInfo = (): void => {
@@ -85,6 +60,7 @@ const addItineraryInfo = (): void => {
         name: "",
         slug: "",
         icon: "",
+        placeholder: "",
         status: true,
     });
     setTimeout(() => {
@@ -103,27 +79,45 @@ const addItineraryInfo = (): void => {
 const saveItineraryInfo = async (): Promise<void> => {
     saveLoading.value = true;
     try {
-        console.log(itineraryInfo.value);
+        const response = await storeItineraryInfo({info:itineraryInfo.value});
+        if (response.data.status=='success') {
+            toast.success('Itinerary info saved successfully.');
+        }else{
+            toast.error(response.data.message || 'Failed to save itinerary info.');
+        }
     } catch (error) {
-        console.log(error);
+        if (error.response?.data?.errors) {
+            itineraryInfoError.value = error.response.data.errors;
+        }
+        toast.error(error.response.data.message || 'Failed to save itinerary info.');
     } finally {
         saveLoading.value = false;
     }
 };
 
-const deleteItineraryInfo = async (slug: string, index?: number): Promise<void> => {
-    itineraryInfo.value.splice(index, 1);
+const deleteItineraryInfo = async (slug: string, index: number): Promise<void> => {
+    try {
+        if(itineraryInfo.value[index]?.id){
+            const response = await destroyItineraryInfo(itineraryInfo.value[index].id);
+            if (response.data.status=='success') {
+                toast.success('Itinerary info deleted successfully.');
+            }else{
+                toast.error(response.data.message || 'Failed to delete itinerary info.');
+            }
+        }
+        itineraryInfo.value.splice(index, 1);
+    } catch (error) {
+        toast.error(error.response.data.message || 'Failed to delete itinerary info.');
+    }
 };
 
-const itineraryInfoError = ref<Array<ItineraryInfoError>>([]);
+const itineraryInfoError = ref<ItineraryInfoError>({});
 /**
  * Infos error method
  */
-function errorMessage(index: number, field: string): Array<string | null> {
-    if (itineraryInfoError.value[`infos.${index}.${field}`]) {
-        return itineraryInfoError.value[`infos.${index}.${field}`];
-    }
-    return [];
+function errorMessage(index: number, field: string): Array<string> {
+    const errorKey = `info.${index}.${field}`;
+    return itineraryInfoError.value[errorKey] || [];
 }
 </script>
 
@@ -175,7 +169,11 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             >
                                                 Icon
                                             </th>
-
+                                            <th
+                                                class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
+                                            >
+                                                Status
+                                            </th>
                                             <th
                                                 class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-[14px] text-right"
                                             >
@@ -185,7 +183,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     </thead>
                                     <tbody class="w-full">
                                         <TransitionGroup name="slide-up" appear>
-                                            <tr
+                                            <tr v-if="!itineraryInfo?.length">
+                                                <td colspan="4" class="text-center text-base-70 py-4">No itinerary information available</td>
+                                            </tr>
+                                            <tr v-else
                                                 v-for="(
                                                     info, index
                                                 ) in itineraryInfo"
@@ -224,27 +225,16 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                         "
                                                     />
                                                 </td>
-
+                                                <td
+                                                    class="px-6 py-4 whitespace-nowrap"
+                                                >
+                                                    <SwitchToggle v-model="info.status"/>
+                                                </td>
                                                 <td
                                                     class="px-6 py-4 text-right whitespace-nowrap"
                                                 >
                                                     <span
-                                                        class="space-x-6"
-                                                        v-if="
-                                                            defaultInfors.indexOf(
-                                                                info.slug,
-                                                            ) !== -1
-                                                        "
-                                                    >
-                                                        <SwitchToggle
-                                                            v-model="
-                                                                info.status
-                                                            "
-                                                        />
-                                                    </span>
-                                                    <span
                                                         class="space-x-6 min-w-[48px] mx-auto text-center inline-block"
-                                                        v-else
                                                     >
                                                         <button
                                                             class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"

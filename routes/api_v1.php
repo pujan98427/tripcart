@@ -47,6 +47,7 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
+use App\Http\Controllers\Tour\ItineraryInfoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
@@ -570,4 +571,12 @@ Route::prefix('altitude-chart')
         Route::post('/', [AltitudeChartController::class, 'store'])->name('store');
         Route::patch('/{id}', [AltitudeChartController::class, 'update'])->name('update');
         Route::put('/{id}', [AltitudeChartController::class, 'update'])->name('update');
+    });
+
+Route::prefix('itinerary-info')
+    ->as('itinerary-info.')
+    ->group(function () {
+        Route::get('/', [ItineraryInfoController::class, 'index'])->name('index');
+        Route::post('/', [ItineraryInfoController::class, 'store'])->name('store');
+        Route::delete('/{id}', [ItineraryInfoController::class, 'destroy'])->name('destroy');
     });
