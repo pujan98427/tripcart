@@ -270,7 +270,7 @@ function errorMessage(index: number, field: string): Array<string> {
                                 <span class="inline-flex">
                                     <AddSvg />
                                 </span>
-                                Add Info
+                                Add New
                             </ButtonOutline>
 
                             <div

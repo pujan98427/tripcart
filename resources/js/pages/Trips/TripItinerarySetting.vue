@@ -100,12 +100,7 @@ const fetchTripItineraries = async () => {
                     title: "",
                     description: "",
                     accommodation: "",
-                    info:{
-                        trek_distance: "",
-                        highest_altitude: "",
-                        trek_duration: "",
-                        transportation: "",
-                    },
+                    info:{},
                     altitude_chart: {
                         indicator: "",
                         locations: [{ name: "", altitude: "", altitude_unit: altitudeChartConfig.value?.altitude_unit??''}],
@@ -159,12 +154,7 @@ const addItinerary = (): void => {
         title: "",
         description: "",
         accommodation: "",
-        info:{
-            trek_distance: "",
-            highest_altitude: "",
-            trek_duration: "",
-            transportation: "",
-        },
+        info:{},
         altitude_chart: {
             indicator: "",
             locations: [{ name: "", altitude: "", altitude_unit: altitudeChartConfig.value?.altitude_unit??''}]            
@@ -659,60 +649,18 @@ const editorTools = {
                                         </div>
                                         <div class="flex-1">
                                             <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-5">
-                                                <div class="space-y-1.5">
+                                                <div v-for="(info, infoIndex) in itinerary.info" :key="infoIndex" class="space-y-1.5">
                                                     <label
                                                         for="trek_distance"
                                                         class="text-sm font-medium text-base-70"
                                                     >
-                                                        Trek Distance</label
-                                                    >
+                                                        {{ info.name }} 
+                                                    </label>
                                                     <Input
                                                         id="trek_distance"
                                                         type="text"
-                                                        placeholder="Enter Trek Distance"
-                                                        v-model="itinerary.info.trek_distance"
-                                                    />
-                                                </div>
-                                                <div class="space-y-1.5">
-                                                    <label
-                                                        for="highest_altitude"
-                                                        class="text-sm font-medium text-base-70"
-                                                    >
-                                                        Highest Altitude</label
-                                                    >
-                                                    <Input
-                                                        id="highest_altitude"
-                                                        type="text"
-                                                        placeholder="Enter Highest Altitude"
-                                                        v-model="itinerary.info.highest_altitude"
-                                                    />
-                                                </div>
-                                                <div class="space-y-1.5">
-                                                    <label
-                                                        for="trek_duration"
-                                                        class="text-sm font-medium text-base-70"
-                                                    >
-                                                        Trek Duration</label
-                                                    >
-                                                    <Input
-                                                        id="trek_duration"
-                                                        type="text"
-                                                        placeholder="Enter Trek Duration"
-                                                        v-model="itinerary.info.trek_duration"
-                                                    />
-                                                </div>
-                                                <div class="space-y-1.5">
-                                                    <label
-                                                        for="transportation"
-                                                        class="text-sm font-medium text-base-70"
-                                                    >
-                                                        Transportation</label
-                                                    >
-                                                    <Input
-                                                        id="transportation"
-                                                        type="text"
-                                                        placeholder="Enter Transportation"
-                                                        v-model="itinerary.info.transportation"
+                                                        :placeholder="info.name"
+                                                        v-model="info.value"
                                                     />
                                                 </div>
                                             </div>

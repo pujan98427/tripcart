@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Trip;
 
+use App\Models\Tour\ItineraryInfo;
 use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -21,7 +22,17 @@ class TripItineraryResource extends JsonResource
     {
         self::$index++;
         self::$incrementedKey++;
-
+        $itineraryInfos = ItineraryInfo::with(['infoValues'=>function($query){
+            $query->where('trip_itinerary_id', $this->id);
+        }])->where(['agency_id'=> userAgency('id'), 'status'=> true])->get();
+        $itineraryInfo = $itineraryInfos->map(function($info) {
+            return [
+                'itinerary_info_id' => $info->id,
+                'name' => $info->name,
+                'icon' => $info->icon,
+                'value' => optional($info->infoValues->first())->value ?? ''
+            ];
+        });
         return [
             'index' => self::$index,
             'key' => self::$incrementedKey,
@@ -41,17 +52,6 @@ class TripItineraryResource extends JsonResource
                     'thumbnail' => $image->thumbnail ? asset($image->thumbnail) : GalleryService::getFullStorageImagePath($image->full_path),
                 ];
             })),
-            'info' => $this->info ? [
-                    'trek_distance' => $this->info->trek_distance,
-                    'highest_altitude' => $this->info->highest_altitude,
-                    'trek_duration' => $this->info->trek_duration,
-                    'transportation' => $this->info->transportation,
-                ] : [
-                    'trek_distance' => '',
-                    'highest_altitude' => '',
-                    'trek_duration' => '',
-                    'transportation' => '',
-            ],
             'altitude_chart' => $this->altitudeChart ? [
                 'locations' => collect($this->altitudeChart->locations)->map(function($location, $index) {
                     return array_merge($location, ['delete' => $index !== 0]);
@@ -64,6 +64,8 @@ class TripItineraryResource extends JsonResource
                     ]
                 ],
             ],
+            'info' => $itineraryInfo,
+            'itineraryInfos' => $itineraryInfos
         ];
     }
 }

@@ -14,14 +14,17 @@ class TripItineraryInfo extends Model
     protected $fillable = [
         'agency_id',
         'trip_itinerary_id',
-        'trek_distance',
-        'highest_altitude',
-        'trek_duration',
-        'transportation',
+        'itinerary_info_id',
+        'value',
     ];
 
     public function tripItinerary(): BelongsTo
     {
         return $this->belongsTo(TripItinerary::class);
+    }
+
+    public function itineraryInfo(): BelongsTo
+    {
+        return $this->belongsTo(ItineraryInfo::class);
     }
 }

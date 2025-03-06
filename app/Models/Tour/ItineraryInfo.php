@@ -4,6 +4,7 @@ namespace App\Models\Tour;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ItineraryInfo extends Model
 {
@@ -16,4 +17,9 @@ class ItineraryInfo extends Model
         'status',
         'agency_id'
     ];
+
+    public function infoValues(): HasMany
+    {
+        return $this->hasMany(TripItineraryInfo::class);
+    }
 }

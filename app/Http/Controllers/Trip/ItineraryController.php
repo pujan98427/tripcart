@@ -7,7 +7,6 @@ use App\Http\Requests\Trip\ItineraryRequest;
 use App\Http\Requests\Trip\ItineraryTitleRequest;
 use App\Http\Resources\Trip\TripItineraryResource;
 use App\Models\Galleryable;
-use App\Models\Tour\ItineraryInfo;
 use App\Models\Trip;
 use App\Models\TripItinerary;
 use App\Models\TripMeal;
@@ -60,8 +59,15 @@ class ItineraryController extends Controller
                 }
                 $tripItinerary = TripItinerary::create($data);
                 $tripItinerary->meals()->attach($data['meals']);
-                if (isset($data['info']) && !empty($data['info']) && $data['info'] != null && ($data['info']['trek_distance'] || $data['info']['highest_altitude'] || $data['info']['trek_duration'] || $data['info']['transportation'])) {
-                    $tripItinerary->info()->create($data['info'] + ['agency_id' => userAgency('id')]);
+                if (isset($data['info']) && !empty($data['info']) && $data['info'] != null) {
+                    collect($data['info'])
+                        ->filter(fn($info) => !empty($info['value']))
+                        ->each(function($info) use ($tripItinerary) {
+                            $tripItinerary->info()->create($info + [
+                                'agency_id' => userAgency('id'),
+                                'trip_itinerary_id' => $tripItinerary->id
+                            ]);
+                        });
                 }
                 if (isset($data['altitude_chart']) && !empty($data['altitude_chart']) && $data['altitude_chart'] != null && $data['altitude_chart']['locations']) {
                     $altitudeChartConfig = AltitudeChartConfig::select('is_enabled','altitude_unit','theme_color')->where('agency_id', userAgency('id'))->first();
@@ -137,13 +143,11 @@ class ItineraryController extends Controller
 
     public function getTripItineraries(string $tripSlug): JsonResponse
     {
-        $trip = Trip::with('itineraries.altitudeChart')->whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
+        $trip = Trip::with(['itineraries.altitudeChart','itineraries.info.itineraryInfo'])->whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
         $altitudeChartConfig = AltitudeChartConfig::select('is_enabled','altitude_unit','theme_color')->where('agency_id', userAgency('id'))->first();
-        $itineraryInfo = ItineraryInfo::select('id','name','slug','icon','placeholder')->where(['agency_id'=> userAgency('id'), 'status'=> true])->get();
         return ApiResponse::success([
             'trip_itineraries' => TripItineraryResource::collection($trip->itineraries),
-            'altitude_chart_config' => $altitudeChartConfig,
-            'itinerary_info' => $itineraryInfo
+            'altitude_chart_config' => $altitudeChartConfig
         ]);
     }
 }
