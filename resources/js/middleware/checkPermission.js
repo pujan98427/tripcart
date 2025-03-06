@@ -4,10 +4,12 @@ const checkPermission = async (to, from, next) => {
     try {
         // Retrieve the user's permissions from the store
         const authStore = useAuthStore();
-        if (Object.keys(authStore.user).length === 0) {
+        const domainKey = window.location.origin.replaceAll('://', '').replaceAll('.', '');
+        const user = JSON.parse(localStorage.getItem(`${domainKey}-user`)) || {};
+        if (Object.keys(user).length === 0) {
             await authStore.fetchUser();
         }
-        const userPermissions = await authStore.user.permissions.permissions || [];
+        const userPermissions = await user.permissions.permissions || [];
         const requiredPermissions = to.meta.permissions || [];
 
         // If no specific permissions are required, allow access

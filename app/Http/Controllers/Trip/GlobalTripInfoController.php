@@ -28,23 +28,25 @@ class GlobalTripInfoController extends Controller
      */
     public function store(GlobalInfoRequest $request)
     {
-        $agencyTripIds = Trip::where('agency_id', userAgency('id'))->pluck('id');
+        $agencyID = userAgency('id');
+        $userID = auth()->id();
+        $agencyTripIds = Trip::where('agency_id', $agencyID)->pluck('id');
         $infos = $request->validated();
         foreach ($infos['infos'] as $key => $info) {
             $slug = $info['slug'] ?: Str::slug($info['name']);
             $info = CustomTripInfo::updateOrCreate([
                 'slug' => $slug,
-                'agency_id' => userAgency('id')
+                'agency_id' => $agencyID
             ], [
                 'name' => $info['name'],
                 'order' => $key,
                 'icon' => $info['icon'],
                 'status' => $info['status'],
-                'user_id' => auth()->id()
+                'user_id' => $userID
             ]);
             // Adding the trip info in the existing trips as well
             foreach ($agencyTripIds as $tripId) {
-                $userTripInfo = $info->tripinfo()->updateOrCreate([
+                $info->tripinfo()->updateOrCreate([
                     'infoable_id' => $info->id,
                     'infoable_type' => CustomTripInfo::class,
                     'trip_id' => $tripId
