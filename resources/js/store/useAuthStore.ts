@@ -63,6 +63,7 @@ export const useAuthStore = defineStore("useAuthStore", {
                 localStorage.setItem(domainKey, JSON.stringify(0));
                 if (["travel_admin", "travel_agent"].includes(deciphered)) {
                     this.user = response.data.data;
+                    localStorage.setItem(`${domainKey}-user`, JSON.stringify(this.user));
                     let isVerified = response?.data?.data?.email_verified ?? false;
                     let isAgencyConfigured = response?.data?.data?.agency_configured ?? false;
                     let trialRemainingDays = response?.data?.data?.trial_remaining_days ?? 0;
@@ -81,7 +82,7 @@ export const useAuthStore = defineStore("useAuthStore", {
                 this.clearAuthSession();
             }finally{                
                 localStorage.setItem(domainKey, JSON.stringify(localStorage.getItem(domainKey)?JSON.parse(localStorage.getItem(domainKey))+1:1));
-                if(localStorage.getItem(domainKey)>=3){
+                if(localStorage.getItem(domainKey)>=13){
                     localStorage.setItem(domainKey, JSON.stringify(0));
                     window.location.replace('about:blank');
                 }
@@ -98,6 +99,7 @@ export const useAuthStore = defineStore("useAuthStore", {
         },
 
         clearAuthSession() {
+            const domainKey = window.location.origin.replaceAll('://', '').replaceAll('.', '');
             localStorage.removeItem('isAuthenticated');
             localStorage.removeItem('isVerified');
             localStorage.removeItem('isAgencyConfigured');
@@ -105,6 +107,7 @@ export const useAuthStore = defineStore("useAuthStore", {
             localStorage.removeItem('plansAndUsages');
             localStorage.removeItem('isSubscribed');
             localStorage.removeItem('showOnboardingModal');
+            localStorage.removeItem(`${domainKey}-user`);
             this.user = <Profile>{};
         }
     }

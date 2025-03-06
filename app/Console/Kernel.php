@@ -21,10 +21,10 @@ class Kernel extends ConsoleKernel
     {
         $schedule->job(new ProcessFactoryTripJob)->timezone('Asia/Kathmandu')->dailyAt('01:00')->withoutOverlapping();
         $schedule->job(new DuePaymentReminderJob)->everyTenMinutes()->withoutOverlapping();
-        $schedule->job(new ProcessSequenceEntriesExecutionJob)->everyMinute()->withoutOverlapping();
-        $schedule->job(new GenerateSitemap)->timezone('Asia/Kathmandu')->everyMinute()->withoutOverlapping();
-        $schedule->job(new UpdatePaymentStatusJob)->timezone('Asia/Kathmandu')->everyMinute()->withoutOverlapping();
-        $schedule->job(new SendIncompletePaymentEmailsJob)->timezone('Asia/Kathmandu')->everyMinute()->withoutOverlapping();
+        $schedule->job(new ProcessSequenceEntriesExecutionJob)->everyThreeMinutes()->withoutOverlapping();
+        $schedule->job(new GenerateSitemap)->timezone('Asia/Kathmandu')->everyThreeMinutes()->withoutOverlapping();
+        $schedule->job(new UpdatePaymentStatusJob)->timezone('Asia/Kathmandu')->everyThreeMinutes()->withoutOverlapping();
+        $schedule->job(new SendIncompletePaymentEmailsJob)->timezone('Asia/Kathmandu')->everyThreeMinutes()->withoutOverlapping();
         // $schedule->command('send:trial-notifications')->dailyAt('01:00');
         $schedule->command('send:usages-notifications')->dailyAt('01:30');
         $schedule->job(new ExpireClientRememberToken)->everyFiveMinutes()->withoutOverlapping();
