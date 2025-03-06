@@ -713,6 +713,9 @@ class ImportController extends Controller
                     $trailingSpace = ($nextSibling && $nextSibling->textContent && substr(trim($nextSibling->textContent), 0, 1) === '.') ? '' : ' ';
                     $content .= ' <u>' . $this->parseContentWithLinks($child) . '</u>' . $trailingSpace;
                     break;
+                case 'img':
+                    $content .= '<img src="' . $child->getAttribute('src') . '" alt="' . $child->getAttribute('alt') . '">';
+                    break;
                 case '#text':
                     $content .= trim($child->textContent);
                     break;
@@ -767,6 +770,7 @@ class ImportController extends Controller
                                             'stretched' => false,
                                         ],
                                     ];
+
                                 }
                             }
                             $blocks[] = [
