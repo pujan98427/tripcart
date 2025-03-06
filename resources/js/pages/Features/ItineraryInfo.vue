@@ -79,6 +79,7 @@ const addItineraryInfo = (): void => {
 const saveItineraryInfo = async (): Promise<void> => {
     saveLoading.value = true;
     try {
+        itineraryInfoError.value = {};
         const response = await storeItineraryInfo({info:itineraryInfo.value});
         if (response.data.status=='success') {
             toast.success('Itinerary info saved successfully.');
