@@ -1,5 +1,5 @@
 <div>
     @if($customScriptFooter)
-        <script>{!! $customScriptFooter !!}</script>
+        <script defer>{!! $customScriptFooter !!}</script>
     @endif
 </div>

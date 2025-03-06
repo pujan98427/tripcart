@@ -1,5 +1,5 @@
 <div>
     @if($customScriptBody)
-        <script>{!! $customScriptBody !!}</script>
+        <script defer>{!! $customScriptBody !!}</script>
     @endif
 </div>

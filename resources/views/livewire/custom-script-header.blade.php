@@ -1,5 +1,5 @@
 <div>
     @if($customScriptHeader)
-        <script>{!! $customScriptHeader !!}</script>
+        <script defer>{!! $customScriptHeader !!}</script>
     @endif
 </div>
