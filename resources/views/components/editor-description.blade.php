@@ -61,6 +61,20 @@
                             @endforeach
                         </ul>
                     @endif
+                @elseif($block->type === 'nestedList')
+                    @if($block->data->style === 'ordered')
+                        <ol>
+                            @foreach($block->data->items as $item)
+                                <li>{!! $item->content !!}</li>
+                            @endforeach
+                        </ol>
+                    @elseif($block->data->style === 'unordered')
+                        <ul>
+                            @foreach($block->data->items as $item)
+                                <li>{!! $item->content !!}</li>
+                            @endforeach
+                        </ul>
+                    @endif
                 @endif
             @endforeach
         @endif
