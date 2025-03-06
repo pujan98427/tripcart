@@ -29,15 +29,18 @@ class ItineraryInfoController extends Controller
             return DB::transaction(function() use ($request) {
                 foreach ($request->info as $info) {
                     $slug = slug($info['name']);
-                    $duplicateSlug = ItineraryInfo::where('slug', $slug)
-                    ->where('agency_id', userAgency('id'))
-                    ->exists();
-                    if (!$duplicateSlug) {
-                        ItineraryInfo::updateOrCreate(
-                            ['id' => $info['id'] ?? null],
-                            ['agency_id' => userAgency('id'), 'slug' => $slug] + $info
-                        );
-                    }                    
+                    $itineraryInfo = ItineraryInfo::where('slug', $slug)
+                        ->where('agency_id', userAgency('id'))
+                        ->first();
+                        
+                    if ($itineraryInfo) {
+                        $itineraryInfo->update($info);
+                    } else {
+                        ItineraryInfo::create([
+                            'agency_id' => userAgency('id'),
+                            'slug' => $slug
+                        ] + $info);
+                    }
                 }                
                 return ApiResponse::success([], "Itinerary info saved successfully.", Response::HTTP_OK);
             });

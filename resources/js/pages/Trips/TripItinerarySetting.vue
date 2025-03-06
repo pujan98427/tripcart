@@ -618,7 +618,7 @@ const editorTools = {
                                     </div>
                                 </div>
                                 <!-- field -->
-                                <div v-if="altitudeChartConfig?.is_enabled">
+                                <div v-if="altitudeChartConfig?.is_enabled && itinerary?.info?.length">
                                     <div
                                         class="border-b border-base-20 my-6"
                                     ></div>
