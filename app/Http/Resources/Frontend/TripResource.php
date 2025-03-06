@@ -25,7 +25,7 @@ class TripResource extends JsonResource
         // } else {
         //     $title = $this->name.' - '.$this->duration_value_day.' '.$this->duration_type.($this->duration_value_day > 1 ? 's' : '');
         // }
-        $agency = userAgency() ?? agency();
+//        $agency = userAgency() ?? agency();
         $agency_path = $this->useAgencyHomePage();
         $pricing   = $this->prices->where('is_default', 1)->first();
         $galleries = $this->getGalleryImages($this, $agency_path);
@@ -67,6 +67,7 @@ class TripResource extends JsonResource
             'minutes'            => $this->minutes,
             'title'              => $this->name,
             'description'        => $this->description,
+            'excerpt'            => $this->excerpt,
             'age_range'          => $this->age_range,
             'itinerary_title'    => $this->itinerary_title,
             'itineraries'        => $this->itineraries->load("meals")->map(function ($item) {
@@ -110,7 +111,9 @@ class TripResource extends JsonResource
                 'title'     => $this->map->title,
                 'map_type'  => $this->map->map_type,
                 'iframe'    => $this->map->iframe,
-                'map_image' => $mapGallery ? GalleryService::getFullStorageImagePath($mapGallery->full_path) : null
+                'map_image' => $mapGallery ? GalleryService::getFullStorageImagePath($mapGallery->full_path) : null,
+                'map_image_width' => $mapGallery ? $mapGallery->width : null,
+                'map_image_height' => $mapGallery ? $mapGallery->height : null,
             ] : null,
             'other_info'         => $this->other_info,
             'galleries'          => $galleries,

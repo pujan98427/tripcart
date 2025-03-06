@@ -9,7 +9,7 @@ import { useEventBus } from "@/eventBus";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
 import { createToaster } from "@/toast";
-import { checkTripExists, fetchPackageType, saveMultiPackages, getDepositAmount, getCurrency } from "@/services/trip";
+import { checkTripExists,  saveMultiPackages, getDepositAmount } from "@/services/trip";
 import { useRouter } from "vue-router";
 import TripDepositAmout from "./TripDepositAmout.vue";
 import { useAccountStore } from "@/store/account.store";
@@ -19,7 +19,7 @@ const router = useRouter();
 const toast = createToaster();
 const packageStore = usePackageStore();
 const useTrip = useTripStore();
-const { tripCheckerStack, generalTrip, depositType, depositValue } = storeToRefs(useTrip);
+const { tripCheckerStack, generalTrip } = storeToRefs(useTrip);
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const store = useAccountStore();
 const useAuth = useAuthStore();
@@ -68,8 +68,13 @@ async function saveSinglePackage(payload: any = { is_toster: false }) {
         if (showToast && !isCatchError) {
             emitEvent("tripSavedEventHandler");
         }
+        // Clear any existing errors
+        priceError.value = {};
     } catch (error) {
-        toast.error("Error while saving price");
+        if (error.response?.data?.errors) {
+            priceError.value = error.response.data.errors;
+        }
+        toast.error("Error while saving price.");
     } finally {
         useTrip.$resetLoading();
     }
@@ -110,15 +115,23 @@ async function saveMultiPackage(payload: any = {}) {
             }
         );
 
+        await multiPackageRef.value?.fetchPackages();
+
         if (!is_updated) {
             await checkIfTripExists(generalTrip.value.slug);
         }
         if (response.status === 200 && showToast && !isCatchError) {
             emitEvent("tripSavedEventHandler");
         }
+        // Clear any existing errors
+        priceError.value = {};
     } catch (error) {
-        console.error('Error saving packages:', error);
-        toast.error('Failed to save packages');
+        if (error.response?.data?.errors) {
+            toast.error(error.response?.data?.message);
+            priceError.value = error.response.data.errors;
+        } else {
+            toast.error('Failed to save packages');
+        }
     } finally {
         useTrip.$resetLoading();
     }
@@ -167,6 +180,14 @@ watch(
         }
     },
 );
+
+// Add interface for price error
+interface PriceError {
+    [key: string]: string[];
+}
+
+// Add priceError ref
+const priceError = ref<PriceError>({});
 
 onMounted(async () => {
     await store.dispatchGetAgencyProfile();
@@ -233,7 +254,7 @@ onBeforeUnmount(() => {
                             Single
                         </label>
                     </span>
-                    <span class="block flex-1 group relative">
+                    <span class="block flex-1">
                         <input
                             id="package_type_multiple"
                             v-model="packageStore.packageType"
@@ -241,28 +262,30 @@ onBeforeUnmount(() => {
                             class="hidden peer"
                             type="radio"
                             value="multiple"
-                            disabled="disabled"
+                            disabled
                         />
                         <label
                             for="package_type_multiple"
-                            class="gap-2 py-2 inline-block rounded opacity-20 cursor-not-allowed text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                            class="gap-2 py-2 inline-block rounded text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4 cursor-not-allowed opacity-50 relative group"
                         >
                             Multiple
+                            <ToolTip class="!z-[99999]" :centerMode="true" :bottomMode="true">
+                                Upcoming feature
+                            </ToolTip>
                         </label>
-                        <ToolTip
-                            class="!z-[99999]"
-                            :centerMode="true"
-                            :bottomMode="true"
-                            >Upcoming Feature</ToolTip>
                     </span>
                 </fieldset>
             </div>
         </div>
 
-        <TripSinglePackage v-if="packageStore.packageType === 'single'" />
+        <TripSinglePackage
+            v-if="packageStore.packageType === 'single'"
+            :priceError="priceError"
+        />
         <TripMultiPackage
             v-if="packageStore.packageType === 'multiple'"
             ref="multiPackageRef"
+            :priceError="priceError"
         />
 
         <div class="border-b border-base-30 mt- my-6"></div>

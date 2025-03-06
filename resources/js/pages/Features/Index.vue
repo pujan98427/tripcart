@@ -23,6 +23,7 @@ import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import CookieSvg from "@/svgs/CookieSvg.vue";
 import LineChartUpSvg from "@/svgs/LineChartUpSvg.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
+import NoticeSvg from "@/svgs/NoticeSvg.vue";
 
 const toast = createToaster();
 const isLoading = ref(true);
@@ -35,6 +36,7 @@ const enabledFeatures = ref({
     cookie_consent: false,
     altitude_chart: false,
     itinerary_info: false,
+    notice_bar: false,
 });
 
 onMounted(() => {
@@ -180,6 +182,22 @@ const updateFeatureStatus = (section, value) => {
                                     <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
+                            <!-- Notice Bar -->
+                            <div class="border border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <NoticeSvg class="text-primary-100"/>
+                                    <h3 class="mt-2">Notice Bar</h3>
+                                    <p class="mt-2 text-sm text-base-70">This feature lets you add a notice bar at the top of your site.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+
+                                <div class="flex items-center justify-between p-4">
+                                    
+                                    <SwitchToggle v-model="enabledFeatures.notice_bar" @update:model-value="updateFeatureStatus('notice_bar', enabledFeatures.notice_bar)" />
+                                    <router-link v-if="enabledFeatures.notice_bar" :to="{ name: 'notice-bar' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
+                                </div>
+                            </div>
 
                             <!-- Altitude Chart -->
                             <div class="border border-base-30  rounded-lg">
@@ -196,6 +214,8 @@ const updateFeatureStatus = (section, value) => {
                                     <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
+
+                            
 
                             <!-- Itinerary Info -->
                             <div class="border border-base-30  rounded-lg">

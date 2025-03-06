@@ -119,7 +119,7 @@ class PaymentController extends Controller
         }
 
         $agency = agency();
-        $booking = Booking::with(['trip', 'travellers', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
+        $booking = Booking::with(['trip', 'travellers.category', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('id', $paymentDetail->booking_id)
             ->first();
         try {

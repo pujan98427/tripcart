@@ -36,7 +36,8 @@ class TripResource extends JsonResource
             'minutes' => $this->minutes,
             'duration_value_day' => $this->duration_value_day,
             'status' => $this->is_published ? 'Published' : 'Draft',
-            'created_at' => $this->created_at->format("d M, Y")
+            'created_at' => $this->created_at->format("d M, Y"),
+            'booked_count' => $this->bookings->count(),
         ];
     }
 }

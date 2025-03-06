@@ -23,6 +23,10 @@ class TripDetailNav extends Component
             'id' => 'includeExclude',
         ],
         [
+            'name' => 'Packages',
+            'id' => 'packages',
+        ],
+        [
             'name' => 'Booking',
             'id' => 'availability',
         ],

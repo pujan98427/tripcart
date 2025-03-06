@@ -20,6 +20,7 @@ import {
     updateExtraServiceStatus
 } from "@/services/trip";
 import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
+import YoutubeSvg from "@/svgs/YoutubeSvg.vue";
 
 const showModal = ref(false);
 const serviceIndex = ref([]);
@@ -120,15 +121,28 @@ const confirmDeleteSelected = () => {
                
                     <div class="flex items-center justify-between">
                         <h2 class="text-3xl text-base-90">Add-ons</h2>
-                        <Button
-                            class="py-[11px] gap-2 inline-flex px-6 text-sm"
-                            @click="handleNewExtraService"
-                        >
-                            <span>
-                                <AddSvg />
-                            </span>
-                            Add New Add-on
-                        </Button>
+                        <div class="flex items-center gap-6">
+                            <a
+                                href="https://www.youtube.com/watch?v=1XShSFohZB4"
+                                rel="noopener noreferrer nofollow"
+                                target="_blank"
+                                class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
+                            >
+                                <span class="text-alert-red">
+                                    <YoutubeSvg />
+                                </span>
+                                Video Tutorial
+                            </a>
+                            <Button
+                                class="py-[11px] gap-2 inline-flex px-6 text-sm"
+                                @click="handleNewExtraService"
+                            >
+                                <span>
+                                    <AddSvg />
+                                </span>
+                                Add New Add-on
+                            </Button>
+                        </div>
                     </div>
                     <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
                     <div class="" v-if="loading">

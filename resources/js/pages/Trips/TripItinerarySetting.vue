@@ -222,7 +222,7 @@ const saveItineraries = async (payload: any): void => {
         });
         if (!is_updated) {
             checkIfTripExists(generalTrip.value?.slug ?? "");
-        }        
+        }
     } catch (error) {
         isCatchError=true;
         toast.error("Unable to save itineraries");
@@ -407,6 +407,7 @@ const editorTools = {
                                         (data) => updateDescription(index, data)
                                     "
                                     :tools="editorTools"
+                                    :galleryImageTool="true"
                                 />
                             </div>
 

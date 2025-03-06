@@ -43,7 +43,8 @@ class TourService
             'defaultPrice',
             'customBookingLink',
             'ratingReviews',
-        ]);
+            'packages.tripPrices.TripPriceCategory',
+            ]);
     }
 
     public function pagable(Trip $tour)
@@ -74,9 +75,9 @@ class TourService
         if ($tour->faqs->count()) {
             foreach ($tour->faqs as $faq) {
                 if ($faq->faqable?->description) {
-                    $answer        = data_get((json_decode($faq->faqable->description, true) ?? [])["blocks"],
+                    $answer        = strip_tags(data_get((json_decode($faq->faqable->description, true) ?? [])["blocks"],
                         "0.data.text"
-                    );
+                    ));
                     $faq_schemas[] = [
                         '@type'          => "Question",
                         'name'           => $faq->faqable->title,
@@ -174,7 +175,8 @@ class TourService
     {
         switch (true) {
             case $type == 'Duration'     || $type_slug == 'duration':
-                return $trip['duration_value_day'] . ' ' . $trip['duration_type'] . ($trip['duration_value_day'] > 1 ? 's' : '');
+                return $trip['duration_value_day'] . ' ' . ($trip['duration_type'] == "Day" ? ($trip['duration_value_day'] > 1 ? translation('Days') : translation('Day')) : '');
+//                return $trip['duration_value_day'] . ' ' . $trip['duration_type'] . ($trip['duration_value_day'] > 1 ? 's' : '');
                 break;
             case $type == 'Age Range'   || $type_slug == 'age-range':
                 return $trip['age_range'];
@@ -195,7 +197,7 @@ class TourService
                 $prices = $this->redisService->get("$trip[slug]-prices");
                 return count($prices) ? [
                     $prices->first()->min_pax,
-                    $prices->first()->max_pax ?: 'Unlimited'
+                    $prices->first()->max_pax ?: translation('Unlimited')
                 ] : null;
                 break;
             default:

@@ -123,7 +123,7 @@ class TripFrontController extends Controller
                         ],
                         [
                             'url'   => "$home_page_url/$seo->trip/" ?? 'trip',
-                            'label' => $translations['Tour'] ?? 'Tour'
+                            'label' => $translations['tour'] ?? 'Tour'
                         ],
                         [
                             'url'   => null,
@@ -136,6 +136,7 @@ class TripFrontController extends Controller
                         $savedInfos = $this->redisService->get("$slug-custom-trip-info");
                     }
                     $related_trips = $this->redisService->get("$slug-related-tours");
+                    $packages = $this->redisService->get("$slug-packages");
                     // Get the data for the inquiry form and sold out form
                     $inquiryFormData = $this->redisService->get("trip-inquiry-form") ?? $this->tripInquiryForm();
                     $soldOutFormData = $this->redisService->get("trip-sold-out-form") ?? $this->soldOutForm();
@@ -195,7 +196,7 @@ class TripFrontController extends Controller
                         'tripType'            => $trip['type'],
                         'hours'               => $trip['hours'],
                         'minutes'             => $trip['minutes'],
-                        'trip'              => $trip,
+                        'trip'                => $trip,
                         'durationType'        => $trip['duration_type'],
                         'itinerary_title'     => $trip['itinerary_title'],
                         'tripDescription'     => $trip['description'],
@@ -238,6 +239,7 @@ class TripFrontController extends Controller
                         "contactNumbers"      => $contactNumbers,
                         "show_custom_booking_link" => $show_custom_booking_link,
                         "custom_booking_link" => $custom_booking_link,
+                        "packages"            => $packages,
                     ]);
                 }
             }

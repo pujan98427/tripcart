@@ -39,14 +39,14 @@
                         :class="{'tab': true, 'tab-active text-[rgb(var(--primary-color-100))]  border-[rgb(var(--primary-color-100))]': selectedBookingTab === 0,'border-transparent hover:border-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]  ': selectedBookingTab !== 0}"
                         @click="selectBookingTab(0)"
                     >
-                        Upcoming Tours
+                        {{ $translations["Upcoming Tours"] }}
                     </button>
                     <button
                         class="inline-flex items-center border-b px-1 py-3 text-xs font-semibold"
                         :class="{'tab': true, 'tab-active text-[rgb(var(--primary-color-100))]  border-[rgb(var(--primary-color-100))]': selectedBookingTab === 1,'border-transparent hover:border-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]  ': selectedBookingTab !== 1}"
                         @click="selectBookingTab(1)"
                     >
-                        Booking History
+                        {{ $translations["Booking History"] }}
                     </button>
                 </nav>
             </div>
@@ -113,7 +113,15 @@
                 // singleBooking: false,
                 selectedBooking: "",
                 selectedBookingTab: 0, // Default to the first tab
-
+                statusTranslations: {!! json_encode([
+                'Partial Paid' => $translations['Partial Paid'] ?? 'Partial Paid',
+                'Completed' => $translations['Completed'] ?? 'Completed',
+                'Pending' => $translations['Pending'] ?? 'Pending',
+                'Cancelled' => $translations['Cancelled'] ?? 'Cancelled'
+            ]) !!},
+                getTranslatedStatus(status) {
+                    return this.statusTranslations[status] || status;
+                },
                 // Select a tab based on the index
                 selectBookingTab(index) {
                     this.selectedBookingTab = index;

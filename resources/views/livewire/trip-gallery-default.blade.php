@@ -13,7 +13,7 @@
                     @if ($index > 0 && isset($gallery["thumbnail_image"]))
                         <img
                             @if(\Agent::isMobile()) loading="lazy" @endif
-                        class="w-full thumbnail max-[767px]:max-h-[414px]  cursor-pointer tour-image h-[280px]"
+                            class="w-full thumbnail max-[767px]:max-h-[414px] cursor-pointer tour-image h-[280px]"
                             src="{{ $gallery["thumbnail_image"] }}"
                             width="{{ $gallery["image_width"] }}"
                             height="{{ $gallery["image_height"] }}"
@@ -22,8 +22,8 @@
                         />
                     @else
                         <img
-                            class="w-full thumbnail max-[767px]:max-h-[414px]  cursor-pointer tour-image h-full object-cover"
-                            src="{{ \Agent::isMobile() && isset($gallery['mobile_thumbnail']) && $gallery['mobile_thumbnail'] ? $gallery["mobile_thumbnail"] : $gallery["image"] }}"
+                            class="w-full thumbnail max-[767px]:max-h-[414px] cursor-pointer tour-image h-full object-cover"
+                            src="{{ \Agent::isMobile() && isset($gallery["mobile_thumbnail"]) && $gallery["mobile_thumbnail"] ? $gallery["mobile_thumbnail"] : $gallery["image"] }}"
                             width="{{ $gallery["image_width"] }}"
                             height="{{ $gallery["image_height"] }}"
                             alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
@@ -77,15 +77,36 @@
                         />
                     </svg>
                 </span>
-                {{ $translations['Show all photos'] }}
+                {{ $translations["Show all photos"] }}
             </button>
         @endif
     </div>
 </div>
-<script src="{{ asset("js/fslightbox.js") }}" defer></script>
+<script>
+    let fsLightboxLoaded = false;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load on hover or touch
+        const targets = document.querySelectorAll('.image-link, .gallery-btn');
+        targets.forEach(target => {
+            target.addEventListener('mouseenter', loadFsLightbox, { once: true });
+            target.addEventListener('touchstart', loadFsLightbox, { once: true });
+        });
+
+        function loadFsLightbox() {
+            if (fsLightboxLoaded) return;
+            fsLightboxLoaded = true;
+
+            const script = document.createElement('script');
+            script.src = "{{ secure_asset('js/fslightbox.js') }}";
+            script.defer = true;
+            document.head.appendChild(script);
+        }
+    });
+</script>
 <script>
     // Preloading the featured image
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
         // Preloading the featured image
         const imagegalleries = @json($galleries);
         if (Object.keys(imagegalleries).length > 0) {
@@ -100,11 +121,11 @@
         const targets = document.querySelectorAll('.image-link');
         if (targets) {
             targets.forEach((target) => {
-                target.addEventListener('click', function () {
+                target.addEventListener('click', function() {
                     const images = JSON.parse(target.dataset.images);
-                    const imageDetail = target.dataset.imageDetail
-                        ? JSON.parse(target.dataset.imageDetail)
-                        : null;
+                    const imageDetail = target.dataset.imageDetail ?
+                        JSON.parse(target.dataset.imageDetail) :
+                        null;
                     openGallery(images, imageDetail);
                 });
             });
@@ -115,11 +136,11 @@
 
         if (showAllPhotosButtons) {
             showAllPhotosButtons.forEach((showAllPhotosButton) => {
-                showAllPhotosButton.addEventListener('click', function () {
+                showAllPhotosButton.addEventListener('click', function() {
                     const images = JSON.parse(showAllPhotosButton.dataset.images);
-                    const imageDetail = showAllPhotosButton.dataset.imageDetail
-                        ? JSON.parse(showAllPhotosButton.dataset.imageDetail)
-                        : null;
+                    const imageDetail = showAllPhotosButton.dataset.imageDetail ?
+                        JSON.parse(showAllPhotosButton.dataset.imageDetail) :
+                        null;
                     openGallery(images, imageDetail);
                 });
             });

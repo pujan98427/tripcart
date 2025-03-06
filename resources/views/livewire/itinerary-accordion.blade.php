@@ -71,10 +71,10 @@
                             </div>
                         @endif
                         <div class="editor-content">
-                            <x-editor-description :content="$description" />
-                            {{--                            <div id="editorJsItinerary{{$index}}"></div>--}}
-                            {{--                            <textarea type="hidden" id="blocksItinerary{{$index}}" class="hidden" name="blocks"--}}
-                            {{--                                      hidden>{{ $description }}</textarea>--}}
+{{--                            <x-editor-description :content="$description" />--}}
+                            <div id="editorJsItinerary{{$itinerary_index}}"></div>
+                            <textarea type="hidden" id="blocksItinerary{{$itinerary_index}}" class="hidden" name="blocks"
+                                      hidden>{{ $description }}</textarea>
                         </div>
                         <div>
                             <div class="relative ">
@@ -253,14 +253,12 @@
         }
     </style>
 </div>
-
-{{--@push("scripts")--}}
-{{--    <script>--}}
-{{--        push to window.editors if window.editors is defined and is array--}}
-{{--        window.editors = window.editors || [];--}}
-{{--        window.editors.push({--}}
-{{--            editorId: "editorJsItinerary{{$index}}",--}}
-{{--            blocksId: "blocksItinerary{{$index}}"--}}
-{{--        });--}}
-{{--    </script>--}}
-{{--@endpush--}}
+@push("scripts")
+    <script>
+        window.editors = window.editors || [];
+        //     push includes and excludes editor to window.editors
+        window.editors.push(
+            { editorId: "editorJsItinerary{{$itinerary_index}}", blocksId: "blocksItinerary{{$itinerary_index}}" },
+        );
+    </script>
+@endpush

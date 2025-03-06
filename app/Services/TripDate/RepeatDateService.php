@@ -4,6 +4,7 @@ namespace App\Services\TripDate;
 
 use App\Enums\DateRepeatInEnum;
 use App\Enums\GroupDiscountType;
+use App\Enums\TripPackageType;
 use App\Models\Agency;
 use App\Models\Trip;
 use App\Models\TripDate;
@@ -269,20 +270,25 @@ class RepeatDateService
      */
     public static function provisionDatePrice(int $id): static
     {
+        // Getting the trip date with prices and group discounts
+        $tripDate = TripDate::where('id', $id)->with([
+            'prices' => fn($query) => $query->with(['groupDiscounts', 'tripPackage:id,slug']),
+        ])->first();
+
+//        for multiple packages, get the default package id
+        $tripDefaultPackageId = $tripDate->trip->packages()->where('is_default', 1)->first()?->id ?? null;
+
         $tripDateDefaultPrice = TripDatePrice::with("groupDiscounts")
             ->where('trip_date_id', $id)
             ->where('trip_price_category_id', static::$defaultPriceCategoryId)
+            ->where('trip_package_id', $tripDefaultPackageId) // filter by default package id, for single package it will be null
             ->first();
 
         $tripDefaultPrice = TripPrice::with("groupDiscounts")
             ->where('trip_id', $tripDateDefaultPrice->tripDate->trip_id)
             ->where('trip_price_category_id', static::$defaultPriceCategoryId)
+            ->where('trip_package_id', $tripDefaultPackageId)
             ->first();
-
-        // Getting the trip date with prices and group discounts
-        $tripDate = TripDate::where('id', $tripDateDefaultPrice->trip_date_id)->with([
-            'prices' => fn($query) => $query->with('groupDiscounts')
-        ])->first();
 
         // Added the date group discounts in a single variable
         $groupDiscounts = $tripDate->prices->flatMap(function ($price) {
@@ -310,14 +316,34 @@ class RepeatDateService
         $crossedPrice               = (int) $tripDateDefaultPrice->crossed_price;
 //        assign group discount type and group size details for group size discount
         [$group_discount_type, $group_size_details] = static::getGroupSizeDetails($tripDateDefaultPrice, $tripDefaultPrice, $crossedPrice);
-        static::$datePrice = [
-            'selling'             => $sellingPrice,
-            'crossed'             => $crossedPrice,
-            'discount'            => $crossedPrice > $sellingPrice ? $crossedPrice - $sellingPrice : null,
-            'discount_percentage' => $crossedPrice !== 0 ? roundOff((($crossedPrice - $sellingPrice) / $crossedPrice) * 100) : null,
-            'group_discount_type' => $group_discount_type ?? $tripDateDefaultPrice->group_discount_type,
-            'group_size_details'  => $group_size_details,
-        ];
+
+        if ($tripDate->trip->package_type == TripPackageType::SINGLE->value) {
+            static::$datePrice = [
+                'selling'             => $sellingPrice,
+                'crossed'             => $crossedPrice,
+                'discount'            => $crossedPrice > $sellingPrice ? $crossedPrice - $sellingPrice : null,
+                'discount_percentage' => $crossedPrice !== 0 ? roundOff((($crossedPrice - $sellingPrice) / $crossedPrice) * 100) : null,
+                'group_discount_type' => $group_discount_type ?? $tripDateDefaultPrice->group_discount_type,
+                'group_size_details'  => $group_size_details,
+            ];
+        }else{
+//            map with package id filter by default price category id
+            static::$datePrice = $tripDate->prices->where('trip_price_category_id', static::$defaultPriceCategoryId)->mapWithKeys(function ($price) {
+                $packageSellingPrice = (int) $price->selling_price;
+                $packageCrossedPrice = (int) $price->crossed_price;
+                return [
+                    $price->tripPackage->slug => [
+                        'selling'             => $packageSellingPrice,
+                        'crossed'             => $packageCrossedPrice,
+                        'discount'            => $packageCrossedPrice > $packageSellingPrice ? $packageCrossedPrice - $packageSellingPrice : null,
+                        'discount_percentage' => $packageCrossedPrice !== 0 ? roundOff((($packageCrossedPrice - $packageSellingPrice) / $packageCrossedPrice) * 100) : null,
+                        'group_discount_type' => GroupDiscountType::GROUP_RANGE_DISCOUNT->value,//group discount type will group range discount for multiple packages
+                        'group_size_details'  => [], //group size details will be empty for multiple packages
+                    ]
+                ];
+            })->toArray();
+        }
+
 
         return new static;
     }

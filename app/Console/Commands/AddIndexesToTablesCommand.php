@@ -33,7 +33,7 @@ class AddIndexesToTablesCommand extends Command
         $indexes = [
             [
                 'table' => 'agencies',
-                'columns' => ['title', 'has_custom_domain', 'site_password', 'trial_ends_at']
+                'columns' => ['title', 'has_custom_domain', 'domain', 'currency', 'custom_domain', 'site_password', 'has_site_password', 'trial_ends_at', 'address1', 'address2', 'city', 'state', 'zipcode', 'phone_code', 'phone_code_id', 'phone_number', 'is_configured', 'setup_widget_complete', 'website_configured']
             ], [
                 'table' => 'agency_navigations',
                 'columns' => ['title', 'preview_items']
@@ -240,13 +240,19 @@ class AddIndexesToTablesCommand extends Command
                 'columns' => ['label', 'localized', 'is_default', 'is_system_populated', 'status']
             ], [
                 'table' => 'users',
-                'columns' => ['first_name', 'last_name', 'phone', 'email_verified_at', 'user_type', 'is_active', 'trial_ends_at', 'last_login_at']
+                'columns' => ['first_name', 'last_name', 'slug', 'avatar', 'email', 'new_user_email', 'new_user_email_verified_at', 'phone', 'email_verified_at', 'last_seen_at', 'user_type', 'last_login_at', 'is_active', 'trial_ends_at']
             ], [
                 'table' => 'user_trip_infos',
                 'columns' => ['order', 'value', 'infoable_id', 'infoable_type']
             ], [
                 'table' => 'trip_booking_status',
                 'columns' => ['booking_count', 'starts_at']
+            ], [
+                'table' => 'user_toggles',
+                'columns' => ['identifier', 'value','value_type']
+            ], [
+                'table' => 'timezones',
+                'columns' => ['text', 'value','abbr', 'offset', 'isdst']
             ]
         ];
         foreach ($indexes as $index) {

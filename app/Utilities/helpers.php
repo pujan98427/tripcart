@@ -8,9 +8,11 @@ use App\Models\Agency;
 use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
 use App\Models\PaymentGateway;
+use App\Models\PaymentLabel;
 use App\Models\PaymentPlan;
 use App\Models\SequenceEntry;
 use App\Models\Translation;
+use App\Models\TripPrice;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -22,6 +24,7 @@ use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use App\Services\Redis\Client\RedisService as ClientRedisService;
 use App\Services\Redis\Agency\RedisService as AgencyRedisService;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
 
 /**
@@ -41,6 +44,14 @@ if (!function_exists('trailSlash')) {
         return rtrim($url, '/') . '/';
     }
 }
+
+if (!function_exists('flatten')) {
+    function flatten($array)
+    {
+        return Arr::flatten($array, 1);
+    }
+}
+
 
 if (!function_exists('dataVal')) {
     /**
@@ -186,6 +197,8 @@ if (!function_exists('generateMonthlyArray')) {
         return $monthlyArray;
     }
 }
+
+//make a helper function to get translation for given string
 
 if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'gallery', $userID = '')
@@ -608,6 +621,33 @@ if (!function_exists('agency')) {
     }
 }
 
+if (!function_exists('acceptedPaymentGateways')) {
+    function acceptedPaymentGateways()
+    {
+        if (!app()->runningInConsole()) {
+            return PaymentLabel::where(['agency_id'=>agency('id'),'is_active'=>true])->select('payment_gateway_id', 'payment_label')->get();
+        }
+        return [];
+    }
+}
+
+if (!function_exists('agencyPriceRange')) {
+    function agencyPriceRange()
+    {
+        if (!app()->runningInConsole()) {
+            $agency = agency();
+            $minPrice = TripPrice::whereHas('Trip',function($query) use ($agency){
+                $query->where('agency_id', $agency->id);
+            })->min('selling_price');
+            $maxPrice = TripPrice::whereHas('Trip',function($query) use ($agency){
+                $query->where('agency_id', $agency->id);
+            })->max('selling_price');
+            return "$agency->currency$minPrice - $agency->currency$maxPrice";
+        }
+        return "";
+    }
+}
+
 if (!function_exists('agencyPaymentMethods')) {
     function agencyPaymentMethods()
     {
@@ -691,8 +731,7 @@ if (!function_exists('agencyDomainURL')) {
 if (!function_exists('isDevEnv')) {
     function isDevEnv()
     {
-//        return str_contains(hostOrigin(), '127.') || env('APP_DEBUG', false) == true || env('APP_ENV', 'local') == 'local';
-        return str_contains(hostOrigin(), '127.');
+        return str_contains(hostOrigin(), '127.0.0.1') || env('APP_LOCAL_SETUP', false);
     }
 }
 if (!function_exists('booleanValToNum')) {
@@ -833,5 +872,54 @@ if (!function_exists('currencyDetails')) {
         }
 
         return $currenciesCollection;
+    }
+}
+
+if (!function_exists('translation')) {
+    /**
+     * Get translation for a word or return all translations
+     * 
+     * @param string|null $word The word to translate
+     * @return string|array Returns translated value for the word or all translations
+     */
+    function translation($word = null)
+    {
+        $redisService = new ClientRedisService;
+        $translations = $redisService->get('translations');
+
+        if (empty($translations)) {
+            $agencyTranslations = [];
+            if ($agency = agency()) {
+                $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                    $query->where([
+                        'agency_id' => $agency->id, 
+                        'language_id' => $agency->language_id
+                    ]);
+                }])->get();
+
+                $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                    // Check if agencyTranslations exists and has a translated_value
+                    $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                    // Use translated_value if present, otherwise fallback to the keyword
+                    return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                })->toArray();
+            }
+
+            // If no agency translations found, use default English translations
+            if (empty($agencyTranslations)) {
+                $agencyTranslations = Translation::pluck('english', 'keywords')->toArray();
+            }
+
+            $redisService->set('translations', $agencyTranslations);
+            $translations = $redisService->get('translations');
+        }
+
+        // If word is provided, return its translation or the original word
+        if ($word !== null) {
+            return $translations[$word] ?? $word;
+        }
+
+        // Return all translations if no specific word requested
+        return $translations;
     }
 }

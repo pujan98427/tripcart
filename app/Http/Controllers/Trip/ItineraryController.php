@@ -125,7 +125,7 @@ class ItineraryController extends Controller
     public function getMealList(): JsonResponse
     {
         return ApiResponse::success([
-            'meals' => TripMeal::query()->select(['id', 'name'])->get()
+            'meals' => TripMeal::query()->select(['id', 'name'])->orderBy('created_at', 'asc')->get()
         ]);
     }
 
