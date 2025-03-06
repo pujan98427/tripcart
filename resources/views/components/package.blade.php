@@ -315,36 +315,13 @@
             }
 
             loadPromise = new Promise(resolve => {
-                const promises = [];
-
                 // Load livewire.js
-                const livewirePromise = new Promise(res => {
-                    const script = document.createElement('script');
-                    script.type = 'module';
-                    script.src = "{{ Vite::asset('resources/js/livewire.js') }}";
-                    script.async = true;
-                    script.onload = res;
-                    document.head.appendChild(script);
-                });
-                promises.push(livewirePromise);
-
-                // Check and load fslightbox.js if not already loaded
-                if (!window.fsLightboxLoaded && !window.FsLightbox) {
-                    const fslightboxPromise = new Promise(res => {
-                        const script = document.createElement('script');
-                        script.src = "{{ asset('js/fslightbox.js') }}";
-                        script.async = true;
-                        script.onload = () => {
-                            window.fsLightboxLoaded = true;
-                            res();
-                        };
-                        document.head.appendChild(script);
-                    });
-                    promises.push(fslightboxPromise);
-                }
-
-                // Resolve when all scripts are loaded
-                Promise.all(promises).then(resolve);
+                const script = document.createElement('script');
+                script.type = 'module';
+                script.src = "{{ Vite::asset('resources/js/livewire.js') }}";
+                script.async = true;
+                script.onload = resolve;
+                document.head.appendChild(script);
             });
 
             return loadPromise;
