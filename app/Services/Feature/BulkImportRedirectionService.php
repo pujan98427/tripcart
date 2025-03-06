@@ -44,11 +44,21 @@ class BulkImportRedirectionService
                 'required',
                 'url',
                 'max:150',
+                function ($attribute, $value, $fail) {
+                    if(substr_count($value, '//') > 1){
+                        $fail('The url must not contain more than one //');
+                    }
+                }
             ],
             'to' => [
                 'required',
                 'url',
                 'max:150',
+                function ($attribute, $value, $fail) {
+                    if(substr_count($value, '//') > 1){
+                        $fail('The url must not contain more than one //');
+                    }
+                }
             ],
         ];
 
