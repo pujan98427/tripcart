@@ -126,7 +126,7 @@ class DestinationFrontController extends Controller
     {
         $agency          = agency();
         $agencyDomainURL = agencyDomainURL();
-        $seo             = $agency->user->seo;
+        $seo             = $agency->seo ?? $agency->user->seo;
         //all destinations name in filter
         $destinations = TripDestination::query()
             ->where('agency_id', $agency->id)
@@ -181,7 +181,7 @@ class DestinationFrontController extends Controller
     {
         $agency          = agency();
         $agencyDomainURL = agencyDomainURL();
-        $seo             = $agency->user->seo;
+        $seo             = $agency->seo ?? $agency->user->seo;
         //all destinations name in filter
         $destinations = TripDestination::where('agency_id', $agency->id)->withCount('trips')->get()->sortByDesc('created_by')->groupBy('parent_id');
         if (count($destinations) > 0) {
