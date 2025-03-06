@@ -96,9 +96,8 @@
         function loadFsLightbox() {
             if (fsLightboxLoaded) return;
             fsLightboxLoaded = true;
-            console.log('gallery');
             const script = document.createElement('script');
-            script.src = "{{ asset('js/fslightbox.js') }}";
+            script.src = "{{ secure_asset('js/fslightbox.js') }}";
             script.defer = true;
             document.head.appendChild(script);
         }
