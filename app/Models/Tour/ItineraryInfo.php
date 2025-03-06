@@ -15,7 +15,8 @@ class ItineraryInfo extends Model
         'icon',
         'placeholder',
         'status',
-        'agency_id'
+        'agency_id',
+        'is_deletable'
     ];
 
     public function infoValues(): HasMany

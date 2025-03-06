@@ -13,6 +13,7 @@ use App\Models\GatewayMethodConset;
 use App\Models\Page;
 use App\Models\PaymentGateway;
 use App\Models\PaymentLabel;
+use App\Models\Tour\ItineraryInfo;
 use App\Models\TripInfo;
 use App\Repositories\PageLayoutRepository;
 use Carbon\Carbon;
@@ -34,6 +35,7 @@ class InitialResourceCreatorService
         $contactFormId = static::createContactForm($user, $agency);
         static::createTermsConditionPage($agency, $contactFormId);
         static::createDefaultHomePage($user, $agency);
+        static::createItineraryInfo($agency);
     }
 
     /*
@@ -617,4 +619,18 @@ class InitialResourceCreatorService
             $page->userPageBlocks()->createMany($userPageBlocksData);
         }
     }
+
+    public static function createItineraryInfo($agency): void
+    {
+        $itineryInfos = [
+            ['name' => 'Trek Distance', 'slug' => 'trek-distance', 'status' => false, 'is_deletable' => false],
+            ['name' => 'Highest Altitude', 'slug' => 'highest-altitude', 'status' => false, 'is_deletable' => false],
+            ['name' => 'Trek Duration', 'slug' => 'trek-duration', 'status' => false, 'is_deletable' => false],
+            ['name' => 'Transporation', 'slug' => 'transporation', 'status' => false, 'is_deletable' => false],
+        ];
+        foreach ($itineryInfos as $config) {
+            ItineraryInfo::updateOrCreate(['slug' => $config['slug'], 'agency_id' => $agency->id], $config);
+        }
+    }
+    
 }

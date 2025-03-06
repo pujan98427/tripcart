@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('placeholder')->nullable();
             $table->boolean('status')->default(true);
             $table->foreignId('agency_id')->constrained('agencies')->cascadeOnDelete();
+            $table->boolean('is_deletable')->default(true);
             $table->timestamps();
         });
     }

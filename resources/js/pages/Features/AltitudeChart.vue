@@ -68,7 +68,7 @@ onMounted(async () => {
         if (response.data.status=='success') {
             const data = response.data.data[0];
             Object.keys(data).forEach(key => {
-                altitudeChart.value[key] = data[key];
+                altitudeChart.value[key] = data[key]??altitudeChart.value[key];
             });
         }
     } catch (error) {

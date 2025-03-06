@@ -18,11 +18,13 @@ import { ref, onMounted } from "vue";
 import { createToaster } from "@/toast";
 const toast = createToaster();
 interface ItineraryInfoInterface {
+    id?: number;
     name?: string;
     slug?: string;
     icon?: string;
     placeholder?: string;
     status?: boolean;
+    is_deletable?:boolean;
 }
 
 interface ItineraryInfoError {
@@ -62,6 +64,7 @@ const addItineraryInfo = (): void => {
         icon: "",
         placeholder: "",
         status: true,
+        is_deletable: true
     });
     setTimeout(() => {
         const itineraryInfoTitle = document.querySelectorAll(
@@ -171,11 +174,6 @@ function errorMessage(index: number, field: string): Array<string> {
                                                 Icon
                                             </th>
                                             <th
-                                                class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
-                                            >
-                                                Status
-                                            </th>
-                                            <th
                                                 class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-[14px] text-right"
                                             >
                                                 Action
@@ -227,17 +225,14 @@ function errorMessage(index: number, field: string): Array<string> {
                                                     />
                                                 </td>
                                                 <td
-                                                    class="px-6 py-4 whitespace-nowrap"
-                                                >
-                                                    <SwitchToggle v-model="info.status"/>
-                                                </td>
-                                                <td
                                                     class="px-6 py-4 text-right whitespace-nowrap"
                                                 >
                                                     <span
                                                         class="space-x-6 min-w-[48px] mx-auto text-center inline-block"
                                                     >
+                                                        <SwitchToggle v-model="info.status"/>
                                                         <button
+                                                            v-if="info?.is_deletable"
                                                             class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                             @click="
                                                                 deleteItineraryInfo(
