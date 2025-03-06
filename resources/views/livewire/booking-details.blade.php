@@ -7,7 +7,7 @@
         </button>
         <strong
             class="text-[rgb(var(--base-color-100))] text-tc_sm font-semibold">
-            Back to Booking
+            {{ $translations["Back to Booking"] }}
         </strong>
     </div>
 
@@ -102,7 +102,7 @@
                     </div>
                     <div class="max-w-[156px]">
                         <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                            {{ $translations["Ends on"] }}:}:
+                            {{ $translations["Ends on"] }}:
                         </span>
                         <strong
                             class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] mt-2 block"

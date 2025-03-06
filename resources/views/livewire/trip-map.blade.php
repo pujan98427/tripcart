@@ -206,7 +206,7 @@
                         </script>
                     @else
                     <div class="iframe-container" lazy>
-                        <div 
+                        <div
                             class="lazy-iframe"
                             data-iframe='@json($map["iframe"])'
                         ></div>
@@ -215,7 +215,7 @@
                     <script>
                         document.addEventListener('DOMContentLoaded', function() {
                             const lazyIframes = document.querySelectorAll('.lazy-iframe');
-                            
+
                             const observer = new IntersectionObserver((entries) => {
                                 entries.forEach(entry => {
                                     if (entry.isIntersecting) {
@@ -232,12 +232,12 @@
                             }, {
                                 rootMargin: '50px' // Load when within 50px of viewport
                             });
-                        
+
                             lazyIframes.forEach(iframe => observer.observe(iframe));
                         });
                         </script>
 
-                      
+
                     @endif
                 @endif
             </div>
@@ -255,8 +255,8 @@
                         src="{{ $map["map_image"] }}"
                         alt="{{ $map["title"] }}"
                         title="{{ $map["title"] }}"
-                        width="{{ $map["map_image_width"] }}"
-                        height="{{ $map["map_image_height"] }}"
+                        width="{{ $map["map_image_width"] ?? '900' }}"
+                        height="{{ $map["map_image_height"] ?? '500' }}"
                     />
                 </template>
             @endif

@@ -49,6 +49,7 @@ onMounted(() => {
     fetchSeo();
 });
 const debounceFn = useDebounceFn(() => {
+    loading.value = true;
     fetchPages();
 }, 500);
 
