@@ -123,7 +123,7 @@ class PostCategoryController extends Controller
         });
         $categories->prepend([
             'value' => null,
-            'label' => 'All'
+            'label' => 'All Categories'
         ]);
         return ApiResponse::success([
             'postCategories' => $categories
