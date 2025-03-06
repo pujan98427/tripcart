@@ -37,7 +37,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 
 const emits = defineEmits(["saveNote"]);
 
-const notes = ref(props.note || { blocks: [] });
+const notes = ref(props.note);
 const customFormModal = ref(false);
 const customerReviewModal = ref(false);
 const customForms = ref([]);
@@ -49,7 +49,7 @@ const _addCustomerReview = ref(null);
 const editorId = props?.note?.time
     ? props.note.time
     : Math.floor(Math.random() * 10000);
-const tools: any = {
+const tools = {
     header: {
         class: Header,
         inlineToolbar: ["link"],
@@ -244,9 +244,7 @@ const toggleImageModal = (args = null): void => {
 };
 
 function selectThisImage(image: Image, socialType = null) {
-    if (editorImage.value && typeof editorImage.value.showImage === 'function') {
-        editorImage.value.showImage(image);
-    }
+    editorImage.showImage(image);
 }
 
 const addForm = (args = null) => {
