@@ -563,7 +563,7 @@ async function saveAllRedirections() {
                                                     </span>
                                                 </td>
 
-                                                <td class="px-6 py-4 text-sm">
+                                                <td class="px-6 py-4 text-sm break-word">
                                                     <a
                                                         :href="redirect.to"
                                                         target="_blank"
