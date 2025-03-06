@@ -718,7 +718,7 @@ onBeforeMount(() => {
                         </ul>
                     </li>
                 </template>
-                <li class="group relative">
+                <li class="group relative ">
                     <div
                         @click="agenciesToggler = !agenciesToggler"
                         class="fixed agency-toggle-button bottom-0 w-[240px] z-[9999999] bg-[#EEF4F9] border-t border-base-30 cursor-pointer font-semibold text-base-70 hyphen"
@@ -745,7 +745,7 @@ onBeforeMount(() => {
                     </div>
                     <ul
                         v-if="agenciesToggler"
-                        class="fixed agencies-toggler w-[250px] transition-all duration-300 ease-linear bottom-2 p-1 [box-shadow:_0px_8px_24px_0px_rgba(16,_24,_40,_0.10)] bg-white rounded-lg left-[260px]"
+                        class="fixed agencies-toggler w-[250px] max-h-[490px] small-scroll overflow-y-auto transition-all duration-300 ease-linear bottom-2 p-1 [box-shadow:_0px_8px_24px_0px_rgba(16,_24,_40,_0.10)] bg-white rounded-lg left-[260px]"
                     >
                         <li class="mb-1">
                             <span
