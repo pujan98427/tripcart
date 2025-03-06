@@ -222,7 +222,6 @@ const categories = ref([]);
 const fetchCategories = async (): void => {
     try {
         const response = await getPostCategoryList();
-        console.log(response.data.data.postCategories);
         categories.value = response.data.data.postCategories;
     } catch (e) {
         console.log(e.message);
