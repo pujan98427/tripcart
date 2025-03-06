@@ -10,6 +10,7 @@ use App\Models\Galleryable;
 use App\Models\Trip;
 use App\Models\TripItinerary;
 use App\Models\TripMeal;
+use App\Models\Widget\AltitudeChartConfig;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
@@ -62,10 +63,12 @@ class ItineraryController extends Controller
                     $tripItinerary->info()->create($data['info'] + ['agency_id' => userAgency('id')]);
                 }
                 if (isset($data['altitude_chart']) && !empty($data['altitude_chart']) && $data['altitude_chart'] != null && $data['altitude_chart']['locations']) {
-                    $altitudeChartLocations = collect($data['altitude_chart']['locations'])->map(function ($location) {
+                    $altitudeChartConfig = AltitudeChartConfig::select('is_enabled','altitude_unit','theme_color')->where('agency_id', userAgency('id'))->first();
+                    $altitudeChartLocations = collect($data['altitude_chart']['locations'])->map(function ($location) use ($altitudeChartConfig) {
                         return [
                             'name' => $location['name'] ?? '',
                             'altitude' => $location['altitude'] ?? '',
+                            'altitude_unit' => $location['altitude_unit'] ?? $altitudeChartConfig->altitude_unit ?? '',
                         ];
                     })->toArray();
                     $tripItinerary->altitudeChart()->create([
@@ -134,9 +137,10 @@ class ItineraryController extends Controller
     public function getTripItineraries(string $tripSlug): JsonResponse
     {
         $trip = Trip::with('itineraries.altitudeChart')->whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
-
+        $altitudeChartConfig = AltitudeChartConfig::select('is_enabled','altitude_unit','theme_color')->where('agency_id', userAgency('id'))->first();
         return ApiResponse::success([
-            'trip_itineraries' => TripItineraryResource::collection($trip->itineraries)
+            'trip_itineraries' => TripItineraryResource::collection($trip->itineraries),
+            'altitude_chart_config' => $altitudeChartConfig
         ]);
     }
 }

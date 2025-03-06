@@ -7,11 +7,19 @@ import Input from "@/components/Input.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 
+const props = defineProps({
+    altitudeChartConfig: {
+        type: Object,
+        required: true
+    }
+});
+
+
 const tripStore = useTripStore();
 const { generalTrip, itinerariesList } = storeToRefs(tripStore);
 
 const addLocation = (index) => {
-    itinerariesList.value[index].altitude_chart.locations.push({ name: "", altitude: "", delete: true });
+    itinerariesList.value[index].altitude_chart.locations.push({ name: "", altitude: "", altitude_unit: props.altitudeChartConfig?.altitude_unit??'', delete: true });
 }
 const deleteLocation = (index, locationIndex) => {
     itinerariesList.value[index].altitude_chart.locations.splice(locationIndex, 1);
@@ -75,7 +83,9 @@ const deleteLocation = (index, locationIndex) => {
                                                 placeholder="Enter Altitude"
                                                 class="pr-20"
                                             />
-                                            <span class="absolute right-1 top-1/2 transform -translate-y-1/2 z-10 text-base-100 text-sm leading-6 bg-base-20 px-3 py-1.5">Meter</span>
+                                            <span class="absolute right-1 top-1/2 transform -translate-y-1/2 z-10 text-base-100 text-sm leading-6 bg-base-20 px-3 py-1.5 capitalize">
+                                                {{ location?.altitude_unit || altitudeChartConfig?.altitude_unit || '' }}
+                                            </span>
                                         </div>
                                         <button v-if="location?.delete" @click="deleteLocation(index, locationIndex)"
                                             class="flex items-center justify-center relative group text-alert-red hover:text-alert-red/90 cursor-pointer"

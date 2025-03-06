@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\FeatureRequest;
 use App\Http\Resources\FeatureResource;
 use App\Models\Feature;
+use App\Models\Widget\AltitudeChartConfig;
 use Illuminate\Support\Facades\Crypt;
 use App\Response\ApiResponse;
 use App\Services\Feature\BulkImportRedirectionService;
@@ -151,6 +152,12 @@ class FeatureController extends Controller
                 'user_id' => auth()->id(),
                 $dbField => $request->value,
             ]);
+            if($dbField=='is_altitude_chart_enabled'){
+                AltitudeChartConfig::updateOrCreate(
+                    ['agency_id' => userAgency('id')],
+                    ['is_enabled' => $request->value]
+                );
+            }
         } else{
             return ApiResponse::error([], "Section not found");
         }

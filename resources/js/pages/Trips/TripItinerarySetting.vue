@@ -66,7 +66,7 @@ const showdescription = ref(false);
 const mealList = ref([]);
 const tempSelectedImages = ref([]);
 const itineraryImage = ref(null);
-
+const altitudeChartConfig = ref({});
 /**
  * Mounted hooks
  */
@@ -108,7 +108,7 @@ const fetchTripItineraries = async () => {
                     },
                     altitude_chart: {
                         indicator: "",
-                        locations: [{ name: "", altitude: "" }]
+                        locations: [{ name: "", altitude: "", altitude_unit: altitudeChartConfig.value?.altitude_unit??''}],
                     },
                     meals: [],
                     selectedImages: [],
@@ -117,6 +117,7 @@ const fetchTripItineraries = async () => {
         } else {
             itinerariesList.value = res;
         }
+        altitudeChartConfig.value = response.data.data?.altitude_chart_config??{};
     } catch (error) {}
 };
 
@@ -166,7 +167,7 @@ const addItinerary = (): void => {
         },
         altitude_chart: {
             indicator: "",
-            locations: [{ name: "", altitude: ""}]
+            locations: [{ name: "", altitude: "", altitude_unit: altitudeChartConfig.value?.altitude_unit??''}]            
         },
         meals: [],
         selectedImages: [],
@@ -627,7 +628,7 @@ const editorTools = {
                                     </div>
                                 </div>
                                 <!-- field -->
-                                <div v-if="true">
+                                <div v-if="altitudeChartConfig?.is_enabled">
                                     <div
                                         class="border-b border-base-20 my-6"
                                     ></div>
@@ -737,9 +738,9 @@ const editorTools = {
                     </span>
                     Add Itinerary
                 </ButtonOutline>
-                <div class="border-b border-base-20 mt-6 mb-8"></div>
-                <AltitudeChart 
-
+                <div class="border-b border-base-20 mt-6 mb-8" v-if="altitudeChartConfig?.is_enabled"></div>
+                <AltitudeChart v-if="altitudeChartConfig?.is_enabled"
+                    :altitude-chart-config="altitudeChartConfig"
                 />
             </div>
         </form>
