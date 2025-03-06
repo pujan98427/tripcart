@@ -715,7 +715,7 @@ class ImportController extends Controller
                     $content .= ' <u>' . $this->parseContentWithLinks($child) . '</u>' . $trailingSpace;
                     break;
                 case 'img':
-                    $content .= ' <img src="' . $child->getAttribute('src') . '" alt="' . $child->getAttribute('alt') . '">';
+                    $content .= '<img src="' . $child->getAttribute('src') . '" alt="' . $child->getAttribute('alt') . '">';
                     break;
                 case '#text':
                     $content .= trim($child->textContent);
@@ -758,6 +758,23 @@ class ImportController extends Controller
                         case 'p':
                             $paragraphContent = '';
                             $paragraphContent = $this->parseContentWithLinks($node);
+                            foreach ($node->childNodes as $child) {
+                                if ($child->nodeName === 'img') {
+                                    $blocks[] = [
+                                        'id' => Str::random(10),
+                                        'type' => 'image',
+                                        'data' => [
+                                            'url' => $this->get_image_url($child->getAttribute('src')),
+                                            'caption' => $child->getAttribute('alt'),
+                                            'withBorder' => false,
+                                            'withBackground' => false,
+                                            'stretched' => false,
+                                        ],
+                                    ];
+                                } else {
+                                    $paragraphContent .= $this->parseContentWithLinks($child);
+                                }
+                            }
                             $blocks[] = [
                                 'id' => Str::random(10),
                                 'type' => 'paragraph',
