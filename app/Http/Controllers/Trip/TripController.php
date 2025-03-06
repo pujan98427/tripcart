@@ -563,7 +563,7 @@ class TripController extends Controller
         });
         $activities->prepend([
             'value' => null,
-            'label' => 'All',
+            'label' => 'All Activities',
         ]);
         return ApiResponse::success([
             'activities' => $activities
@@ -581,7 +581,7 @@ class TripController extends Controller
         });
         $destinations->prepend([
             'value' => null,
-            'label' => 'All',
+            'label' => 'All Destinations',
         ]);
         return ApiResponse::success([
             'destinations' => $destinations

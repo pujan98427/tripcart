@@ -301,7 +301,7 @@ const fetchDestinations = async () => {
                                         :lists="[
                                             {
                                                 value: null,
-                                                label: 'All',
+                                                label: 'All Tour Types',
                                             },
                                             {
                                                 value: 'single day',

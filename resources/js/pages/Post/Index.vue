@@ -50,6 +50,7 @@ onMounted(() => {
     fetchCategories();
 });
 const debounceFn = useDebounceFn(() => {
+    loading.value = true;
     fetchPosts();
 }, 500);
 const fetchPosts = async () => {
