@@ -30,6 +30,7 @@ const toast = createToaster();
 const tripStore = useTripStore();
 const { itinerariesList, generalTrip, tripCheckerStack } =
     storeToRefs(tripStore);
+const itineraryInfos = ref([]);
 const tripSlug = tripStore.getOldSlug;
 const router = useRouter();
 const selectedItineraryIndex = ref(null);
@@ -91,6 +92,7 @@ const fetchTripItineraries = async () => {
     try {
         const response = await getTripItinerary(tripSlug);
         const res = response.data.data.trip_itineraries;
+        itineraryInfos.value = response.data.data?.itinerary_infos??[];
         if (res.length === 0) {
             itinerariesList.value = [
                 {
@@ -100,7 +102,7 @@ const fetchTripItineraries = async () => {
                     title: "",
                     description: "",
                     accommodation: "",
-                    info:{},
+                    info:itineraryInfos.value,
                     altitude_chart: {
                         indicator: "",
                         locations: [{ name: "", altitude: "", altitude_unit: altitudeChartConfig.value?.altitude_unit??''}],
@@ -154,7 +156,7 @@ const addItinerary = (): void => {
         title: "",
         description: "",
         accommodation: "",
-        info:{},
+        info:itineraryInfos.value,
         altitude_chart: {
             indicator: "",
             locations: [{ name: "", altitude: "", altitude_unit: altitudeChartConfig.value?.altitude_unit??''}]            

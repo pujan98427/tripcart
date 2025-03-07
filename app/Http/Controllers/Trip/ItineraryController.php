@@ -7,6 +7,7 @@ use App\Http\Requests\Trip\ItineraryRequest;
 use App\Http\Requests\Trip\ItineraryTitleRequest;
 use App\Http\Resources\Trip\TripItineraryResource;
 use App\Models\Galleryable;
+use App\Models\Tour\ItineraryInfo;
 use App\Models\Trip;
 use App\Models\TripItinerary;
 use App\Models\TripMeal;
@@ -145,9 +146,19 @@ class ItineraryController extends Controller
     {
         $trip = Trip::with(['itineraries.altitudeChart','itineraries.info.itineraryInfo'])->whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
         $altitudeChartConfig = AltitudeChartConfig::select('is_enabled','altitude_unit','theme_color')->where('agency_id', userAgency('id'))->first();
+        $itineraryInfos = ItineraryInfo::where(['agency_id'=> userAgency('id'), 'status'=> true])->get();
+        $itineraryInfo = $itineraryInfos->map(function($info) {
+            return [
+                'itinerary_info_id' => $info->id,
+                'name' => $info->name,
+                'icon' => $info->icon,
+                'value' => ''
+            ];
+        });
         return ApiResponse::success([
             'trip_itineraries' => TripItineraryResource::collection($trip->itineraries),
-            'altitude_chart_config' => $altitudeChartConfig
+            'altitude_chart_config' => $altitudeChartConfig,
+            'itinerary_infos' => $itineraryInfo
         ]);
     }
 }
