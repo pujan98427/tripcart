@@ -50,11 +50,9 @@
         color: white;
     }
 
-    /* @media(min-width:767px){
-           .package-content  ul li::before{
-               top:10px;
-           }
-       }  */
+    .packages .codex-editor__redactor {
+        margin-right: 0;
+    }
 
     [x-cloak] {
         display: none !important;
@@ -82,15 +80,14 @@
     }
 </style>
 @endpush
-
 <div x-data="{
     selectedPackage: $store.packageStore.selectedPackage
 }"
-    x-init="$store.packageStore.setSelectedPackage(@js($packages->first()))">
-    <h2 class="text-tc_4xl mb-8 package-main-title">Choose a Package</h2>
+    x-init="$store.packageStore.setSelectedPackage(@js($packages->where("is_default")->first() ?? $packages->first()))">
+    <h2 class="text-tc_4xl mb-8 package-main-title">{{ $translations["Choose a Package"] }}</h2>
 
     <div
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 package-container">
+        class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 package-container">
         @foreach ($packages as $package)
         <div class="package-item">
             <input
@@ -158,9 +155,9 @@
         <div
             x-show="$store.packageStore.selectedPackage?.id === {{ $package->id }}"
             x-cloak
-            class="flex border border-[rgb(var(--base-color-20))] p-2 rounded-2xl">
+            class="flex border border-[rgb(var(--base-color-20))] p-2 rounded-2xl flex-col md:flex-row">
             @if($package->galleries->count() > 0)
-            <div class="max-w-[320px]" x-data="initCarousel($el)" x-init="init()">
+            <div class="w-full md:max-w-[320px] lg:max-w-[250px] xl:max-w-[320px] " x-data="initCarousel($el)" x-init="init()">
                 <div
                     id="packageCarousel-{{$package->id}}"
                     class="relative w-full group z-[1] slider-wrapper"
@@ -203,10 +200,10 @@
                         @endforeach
                         @if ($package->galleries->count() > 1)
                         <!-- Show all images button -->
-                        <button class="absolute bottom-2 right-2 z-[1] gallery-btn bg-white text-[rgb(var(--base-color-100))] rounded-full px-3 py-0.5 font-semibold text-tc_xs leading-5"
+                        <button class="absolute bottom-2 right-2 z-[1] gallery-btn bg-white text-[rgb(var(--base-color-100))] rounded-full px-3 py-0.5 font-medium text-tc_xs leading-5"
                             data-images="{{ json_encode($package->galleries->pluck("image")->toArray()) }}"
                             aria-label="Show all photos">
-                            + {{ $package->galleries->count() }} photos
+                            + {{ $package->galleries->count() }} {{ $translations['Photos'] }}
                         </button>
                         @endif
                         @if ($package->galleries->count() > 1)
@@ -270,7 +267,7 @@
                 </div>
             </div>
             @endif
-            <div class="flex-1 px-8 py-6">
+            <div class="flex-1 md:px-8 py-6">
                 <h3 class="text-tc_xl font-semibold" x-text="$store.packageStore.selectedPackage?.name">selected package title</h3>
                 <div class="mt-2">
                     <div id="editorJsPackage{{$package->id}}"></div>
@@ -278,7 +275,7 @@
                         hidden>{{ $package->description }}</textarea>
                 </div>
                 <x-button link="true" href="#availability" class="mt-4 py-2.5 px-6 inline-block">
-                    Choose a date
+                    {{ $translations["Choose a Date"] }}
                 </x-button>
             </div>
         </div>
@@ -315,36 +312,13 @@
             }
 
             loadPromise = new Promise(resolve => {
-                const promises = [];
-
                 // Load livewire.js
-                const livewirePromise = new Promise(res => {
-                    const script = document.createElement('script');
-                    script.type = 'module';
-                    script.src = "{{ Vite::asset('resources/js/livewire.js') }}";
-                    script.async = true;
-                    script.onload = res;
-                    document.head.appendChild(script);
-                });
-                promises.push(livewirePromise);
-
-                // Check and load fslightbox.js if not already loaded
-                if (!window.fsLightboxLoaded && !window.FsLightbox) {
-                    const fslightboxPromise = new Promise(res => {
-                        const script = document.createElement('script');
-                        script.src = "{{ asset('js/fslightbox.js') }}";
-                        script.async = true;
-                        script.onload = () => {
-                            window.fsLightboxLoaded = true;
-                            res();
-                        };
-                        document.head.appendChild(script);
-                    });
-                    promises.push(fslightboxPromise);
-                }
-
-                // Resolve when all scripts are loaded
-                Promise.all(promises).then(resolve);
+                const script = document.createElement('script');
+                script.type = 'module';
+                script.src = "{{ Vite::asset('resources/js/livewire.js') }}";
+                script.async = true;
+                script.onload = resolve;
+                document.head.appendChild(script);
             });
 
             return loadPromise;

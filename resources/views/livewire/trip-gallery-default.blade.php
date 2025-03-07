@@ -96,7 +96,6 @@
         function loadFsLightbox() {
             if (fsLightboxLoaded) return;
             fsLightboxLoaded = true;
-
             const script = document.createElement('script');
             script.src = "{{ secure_asset('js/fslightbox.js') }}";
             script.defer = true;

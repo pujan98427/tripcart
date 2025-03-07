@@ -79,6 +79,7 @@ const handleClose = () => {
                     <p class="text-base-70 text-sm font-normal leading-7 mt-1">
                         Please ensure that you have installed and activated our
                         <a
+                            class="text-primary"
                             href="https://tripcart.com/wp-content/uploads/2025/03/wordpress-to-tripcart.zip"
                             >WordPress plugin</a
                         >.

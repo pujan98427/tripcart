@@ -170,7 +170,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                     </section>
                     @endif
 
-                    @if($packages && count($packages))
+                    @if($packages && count($packages) && $tripType != "single day")
                      <section
                      id="packages"
                      class="packages lg:mb-16 mb-8 scroll-mt-16"
