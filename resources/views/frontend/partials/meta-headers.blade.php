@@ -1,5 +1,6 @@
 @php
     $agency = agency();
+    $currency_code = isset($currency_code)?$currency_code:'';
     $countryCode = isset($agency->countryDetails) ? $agency->countryDetails->iso2 : "";
     $siteName = $creator = $agency ? $agency->title : env("APP_NAME", "Tripcart");
     $generator = env("APP_NAME", "Tripcart");
@@ -164,14 +165,12 @@
             ? collect($galleries)
                 ->pluck("image")
                 ->toArray()
-            : [];
-
+            : [$logo];
         $slideGalleryImages = isset($slide_galleries) && count($slide_galleries) > 0
             ? collect($slide_galleries)
                 ->pluck("image")
                 ->toArray()
-            : [];
-
+            : [$logo];
         $itineraryImages = isset($itineraries) && count($itineraries) > 0
             ? collect(
                 flatten(
@@ -182,7 +181,7 @@
             )
                 ->pluck("image")
                 ->toArray()
-            : [];
+            : [$logo];
         if($galleryImages || $slideGalleryImages || $itineraryImages){
             $galleryImages = array_merge($galleryImages, $slideGalleryImages, $itineraryImages);
             $galleryImages = array_unique($galleryImages);
