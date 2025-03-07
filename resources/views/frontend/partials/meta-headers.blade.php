@@ -155,7 +155,8 @@
     $priceRange = agencyPriceRange();
 
     $appUrl = str_replace(array("http://", "https://"), "", env("APP_URL"));
-    $logo = str_replace($appUrl, hostOrigin(), $logo);
+    $siteUrl = str_replace(array("http://", "https://"), "", hostOrigin());
+    $logo = str_replace($appUrl, $siteUrl, $logo);
 @endphp
 
 @if (request()->route()->getName() === "trip.detail")
@@ -164,12 +165,12 @@
             ? collect($galleries)
                 ->pluck("image")
                 ->toArray()
-            : [];
+            : [$logo];
         $slideGalleryImages = isset($slide_galleries) && count($slide_galleries) > 0
             ? collect($slide_galleries)
                 ->pluck("image")
                 ->toArray()
-            : [];
+            : [$logo];
         $itineraryImages = isset($itineraries) && count($itineraries) > 0
             ? collect(
                 flatten(
@@ -180,7 +181,7 @@
             )
                 ->pluck("image")
                 ->toArray()
-            : [];
+            : [$logo];
         if($galleryImages || $slideGalleryImages || $itineraryImages){
             $galleryImages = array_merge($galleryImages, $slideGalleryImages, $itineraryImages);
             $galleryImages = array_unique($galleryImages);
