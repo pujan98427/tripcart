@@ -57,7 +57,7 @@
         const chartContainer = document.querySelector('.altitude-chart-container');
         let chart = null;
         let loading = false;
-        let unit = 'meter';
+        let unit = '{{ $chartData["unit"] }}';
         let scriptsLoaded = false;
         
         // Create intersection observer
