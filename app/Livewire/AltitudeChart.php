@@ -10,7 +10,7 @@ class AltitudeChart extends Component
 
     public function mount($altitudeChart=[])
     {
-        $themeColor = $altitudeChart['config']['theme_color'] ?? '66, 66, 66, 1';
+        $themeColor = $altitudeChart['config']['theme_color'] ?? '66, 66, 66';
         // Extract just the numbers from rgba format if present
         if (preg_match('/rgba?\(([^)]+)\)/', $themeColor, $matches)) {
             $themeColor = $matches[1];
