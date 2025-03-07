@@ -1,5 +1,6 @@
 @php
     $agency = agency();
+    $currency_code = isset($currency_code)?$currency_code:'';
     $countryCode = isset($agency->countryDetails) ? $agency->countryDetails->iso2 : "";
     $siteName = $creator = $agency ? $agency->title : env("APP_NAME", "Tripcart");
     $generator = env("APP_NAME", "Tripcart");
