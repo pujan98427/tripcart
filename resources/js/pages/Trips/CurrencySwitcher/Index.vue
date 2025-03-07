@@ -25,7 +25,7 @@ function toggleHandler(tab: string) {
 }
 
 onMounted(() => {
-    currencyStore.dispatchGetCurrency();
+    // currencyStore.dispatchGetCurrency();
 });
 </script>
 

@@ -15,10 +15,7 @@ class CurrencyExchangeProviderSeeder extends Seeder
         $providers = [
             [
                 'provider_name' => 'ExchangeRate-API',
-                'provider_url' => 'https://v6.exchangerate-api.com/v6/6dd98a11246430697fbaa43f/latest/USD',
-                'api_key' => '6dd98a11246430697fbaa43f',
-                'exchange_rate' => null,
-                'base_currency' => 'USD'
+                'provider_url' => 'https://v6.exchangerate-api.com/v6/{API_KEY}/latest/USD',
             ]
         ];
 

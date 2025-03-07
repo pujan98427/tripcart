@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import VSelect from "vue-select";
-import { currencySwitcher } from "@/store/currencySwitcher";
+import { currencySwitcher } from "@/store/currencySwitcher.store";
 import Input from "@/components/Input.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -9,8 +9,10 @@ import Button from "@/components/Button.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import DropdownCard from "@/components/DropdownCard.vue";
 import { ref, onMounted, onUnmounted } from "vue";
+import { useCurrencyStore } from "@/store/currency.store";
 
 const currencySwitcherStore = currencySwitcher();
+const currencyStore = useCurrencyStore();
 const counter = ref<number>(1);
 const expandDropdown = ref<boolean>(false);
 const settingsButtonRef = ref<HTMLElement | null>(null);
@@ -21,13 +23,13 @@ const updateDropdownPosition = (button: HTMLElement) => {
     const rect = button.getBoundingClientRect();
     dropdownPosition.value = {
         x: rect.left,
-        y: rect.bottom + window.scrollY
+        y: rect.bottom + window.scrollY,
     };
 };
 
 const toggleDropdown = (event: Event) => {
     const button = event.currentTarget as HTMLElement;
-    
+
     if (!expandDropdown.value || activeButtonRef.value !== button) {
         // Opening dropdown or switching to different button
         activeButtonRef.value = button;
@@ -53,7 +55,7 @@ function outsideClicked() {
 }
 
 onMounted(() => {
-    window.addEventListener('resize', () => {
+    window.addEventListener("resize", () => {
         if (activeButtonRef.value) {
             updateDropdownPosition(activeButtonRef.value);
         }
@@ -61,7 +63,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-    window.removeEventListener('resize', () => {
+    window.removeEventListener("resize", () => {
         if (activeButtonRef.value) {
             updateDropdownPosition(activeButtonRef.value);
         }
@@ -99,16 +101,21 @@ onUnmounted(() => {
                 </tr>
             </thead>
             <tbody class="w-full">
-                <tr v-for="i in 3" :key="i" class="border-2xl border-b border-base-30 last:border-b-0">
+                <tr
+                    v-for="i in 3"
+                    :key="i"
+                    class="border-2xl border-b border-base-30 last:border-b-0"
+                >
                     <td class="px-6 py-3.5 w-[368px]">
                         <v-select
                             v-model="
                                 currencySwitcherStore.currencySwitcherField
                                     .provider
                             "
-                            :options="currencySwitcherStore.providers"
-                            label="name"
-                            :clearable="false"
+                            :options="currencyStore.currencies"
+                            label="label"
+                            :reduce="(currency) => currency.id"
+                            :clearable="true"
                             class="max-w-[320px] text-sm bg-white"
                             placeholder="Select"
                             required
@@ -283,7 +290,7 @@ onUnmounted(() => {
                         </label>
                         <Input placeholder="Enter Separator" />
                     </div>
-                <Button>Save Settings</Button>
+                    <Button>Save Settings</Button>
                 </div>
             </DropdownCard>
         </transition>

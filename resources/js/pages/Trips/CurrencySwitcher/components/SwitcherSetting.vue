@@ -6,10 +6,11 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import VSelect from "vue-select";
 import Input from "@/components/Input.vue";
 import { ref } from "vue";
-import { currencySwitcher } from "@/store/currencySwitcher";
+// import { currencySwitcher } from "@/store/currencySwitcher.store";
 import Button from "@/components/Button.vue";
 import RefreshSvg from "@/svgs/RefreshSvg.vue";
 import CurrenciesTable from "./CurrenciesTable.vue";
+import { useCurrencyStore } from "@/store/currency.store";
 
 const tooltips = ref({
     displayCurrencySwitcher: "Display the currency switcher on the trip page.",
@@ -22,38 +23,19 @@ const tooltips = ref({
     autoUpdateRates:
         "Automatically update the rates for the currency switcher.",
 });
-const displayCurrencySwitcher = ref(false);
-const currencySwitcherField = ref({
-    stickySwitcher: true,
-    provider: "",
-    apiKey: "",
-    decimalPlaces: 2,
-    decimalRound: true,
-    geolocate: true,
-    autoUpdateRates: true,
-});
-const providers = ref([
-    {
-        name: "ExchangeRate-API",
-        value: "exchangerate-api",
-    },
-    {
-        name: "CurrencyFreaks",
-        value: "currency-freaks",
-    },
-    {
-        name: "Exchangerates",
-        value: "exchangerates",
-    },
-    {
-        name: "Currency Converter",
-        value: "currency-converter",
-    },
-    {
-        name: "Currency Converter Pro",
-        value: "currency-converter-pro",
-    },
-]);
+
+const currencyStore = useCurrencyStore();
+const submitting = ref(false);
+const saveCurrencySwitcherSetting = async () => {
+    submitting.value = true;
+    try {
+        await currencyStore.dispatchUpdateCurrencySwitcher();
+    } catch (error) {
+        console.log(error);
+    } finally {
+        submitting.value = false;
+    }
+};
 </script>
 
 <template>
@@ -85,10 +67,14 @@ const providers = ref([
                 </label>
             </div>
             <div class="flex-1">
-                <switch-toggle v-model="displayCurrencySwitcher" />
+                <switch-toggle
+                    v-model="
+                        currencyStore.agencyCurrency.display_currency_switcher
+                    "
+                />
             </div>
         </div>
-        <div v-if="displayCurrencySwitcher">
+        <div v-if="currencyStore.agencyCurrency.display_currency_switcher">
             <div
                 class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg"
             >
@@ -118,7 +104,9 @@ const providers = ref([
                     </div>
                     <div class="flex-1">
                         <switch-toggle
-                            v-model="currencySwitcherField.stickySwitcher"
+                            v-model="
+                                currencyStore.agencyCurrency.sticky_switcher
+                            "
                         />
                     </div>
                 </div>
@@ -136,9 +124,13 @@ const providers = ref([
                     </div>
                     <div class="flex-1">
                         <v-select
-                            v-model="currencySwitcherField.provider"
-                            :options="providers"
-                            label="name"
+                            v-model="
+                                currencyStore.agencyCurrency
+                                    .exchange_provider_id
+                            "
+                            :options="currencyStore.providers"
+                            label="provider_name"
+                            :reduce="(provider) => provider.id"
                             :clearable="false"
                             class="max-w-[320px] text-sm bg-white"
                             placeholder="Select"
@@ -164,7 +156,10 @@ const providers = ref([
                     </div>
                     <div class="flex-1">
                         <Input
-                            v-model="currencySwitcherField.apiKey"
+                            v-model="
+                                currencyStore.agencyCurrency
+                                    .currency_exchange_provider_api_key
+                            "
                             placeholder="Enter API Key"
                         />
                         <span class="mt-1 text-sm text-base-70 leading-7"
@@ -205,7 +200,7 @@ const providers = ref([
                     </div>
                     <div class="flex-1">
                         <Input
-                            v-model="currencySwitcherField.decimalPlaces"
+                            v-model="currencyStore.agencyCurrency.decimal"
                             class="max-w-[152px] bg-white"
                             placeholder="Enter Decimal Places"
                         />
@@ -237,7 +232,7 @@ const providers = ref([
                     </div>
                     <div class="flex-1">
                         <switch-toggle
-                            v-model="currencySwitcherField.decimalRound"
+                            v-model="currencyStore.agencyCurrency.decimal_round"
                         />
                     </div>
                 </div>
@@ -260,21 +255,14 @@ const providers = ref([
                                     :centerMode="true"
                                     :bottomMode="true"
                                 >
-                                    <<<<<<< HEAD
                                     {{ tooltips.geolocate }}
-                                    =======
-                                    {{
-                                        currencySwitcherStore.tooltips.geolocate
-                                    }}
-                                    >>>>>>>
-                                    14e9147edb22c1c7055096de182f23eda240686b
                                 </ToolTip>
                             </span>
                         </label>
                     </div>
                     <div class="flex-1">
                         <switch-toggle
-                            v-model="currencySwitcherField.geolocate"
+                            v-model="currencyStore.agencyCurrency.geolocation"
                         />
                     </div>
                 </div>
@@ -304,7 +292,9 @@ const providers = ref([
                     </div>
                     <div class="flex-1">
                         <switch-toggle
-                            v-model="currencySwitcherField.autoUpdateRates"
+                            v-model="
+                                currencyStore.agencyCurrency.auto_update_rate
+                            "
                         />
                     </div>
                 </div>
@@ -322,7 +312,9 @@ const providers = ref([
                     >
                         <span class="text-sm text-base-100 leading-6"
                             ><b>Last Updated:</b>
-                            {{ currencySwitcherStore.lastUpdated }}</span
+                            {{
+                                currencyStore.agencyCurrency.last_updated_at
+                            }}</span
                         >
                         <Button class="flex items-center gap-2 leading-4">
                             <RefreshSvg class="w-4 h-4" />
@@ -335,7 +327,11 @@ const providers = ref([
             <div
                 class="border-t border-base-20 mt-7 mb-8 mx-[calc(50%_-_50vw)] w-screen"
             ></div>
-            <Button>Save</Button>
+            <Button
+                :loading="submitting"
+                @click.prevent="saveCurrencySwitcherSetting"
+                >Save</Button
+            >
         </div>
     </div>
 </template>

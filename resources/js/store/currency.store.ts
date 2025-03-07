@@ -1,11 +1,30 @@
 import { defineStore } from "pinia";
-import { getCurrency, updateAgencyCurrency } from "@/services/currency";
+import { getCurrency, updateAgencyCurrency, updateCurrencySwitcher } from "@/services/currency";
+import { AgencyCurrency } from "@/services/currency/type";
 
 export const useCurrencyStore = defineStore("useCurrencyStore", {
     state: () => ({
         apple: 'apple',
         currencies: [],
-        agencyCurrency: {},
+        agencyCurrency: {
+            id: 0,
+            agency_id: 0,
+            currency_id: 0,
+            exchange_provider_id: 0,
+            currency_exchange_provider_api_key: '',
+            exchange_rate: '',
+            base_currency: '',
+            display_format: '',
+            decimal_separator: '',
+            thousand_separator: '',
+            display_currency_switcher: false,
+            sticky_switcher: false,
+            decimal: 0,
+            decimal_round: false,
+            geolocation: false,
+            auto_update_rate: false,
+            last_updated_at: '',
+        } as AgencyCurrency,
         providers: [],
     }),
     getters: {
@@ -19,9 +38,15 @@ export const useCurrencyStore = defineStore("useCurrencyStore", {
             this.providers = response.data.providers;
         },
 
-        async dispatchUpdateAgencyCurrency(payload) {
-            const response = await updateAgencyCurrency(payload);
+        async dispatchUpdateAgencyCurrency() {
+            const response = await updateAgencyCurrency(this.agencyCurrency);
             this.agencyCurrency = response.data.agency_currency;
+            return true;
+        },
+
+        async dispatchUpdateCurrencySwitcher() {
+            const response = await updateCurrencySwitcher(this.agencyCurrency);
+            this.currencySwitcher = response.data.currency_switcher;
         }
     },
 });

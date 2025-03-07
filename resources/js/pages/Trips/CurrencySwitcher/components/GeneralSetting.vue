@@ -11,23 +11,17 @@ import { createToaster } from "@/toast";
 
 const toast = createToaster();
 const currencyStore = useCurrencyStore();
-const formData = ref({
-    currency: null,
-    display_format: "{currency_code} {currency_symbol}{amount}",
-    decimal_separator: ".",
-    thousand_separator: ",",
-});
 const submitting = ref(false);
 
 interface ValidationErrorsInterface {
-    currency: Array<string>;
+    currency_id: Array<string>;
     display_format: Array<string>;
     decimal_separator: Array<string>;
     thousand_separator: Array<string>;
 }
 
 const validationErrors = ref<ValidationErrorsInterface>({
-    currency: [],
+    currency_id: [],
     display_format: [],
     decimal_separator: [],
     thousand_separator: [],
@@ -36,9 +30,9 @@ const validationErrors = ref<ValidationErrorsInterface>({
 const saveCurrencySetting = async () => {
     try {
         submitting.value = true;
-        await currencyStore.dispatchUpdateAgencyCurrency(formData.value);
+        await currencyStore.dispatchUpdateAgencyCurrency();
         validationErrors.value = {
-            currency: [],
+            currency_id: [],
             display_format: [],
             decimal_separator: [],
             thousand_separator: [],
@@ -51,34 +45,30 @@ const saveCurrencySetting = async () => {
     }
 };
 
-onMounted(() => {
-    formData.value.currency = currencyStore.agencyCurrency.currency_id;
-    formData.value.display_format =
-        currencyStore.agencyCurrency.display_format ??
-        "{currency_code} {currency_symbol}{amount}";
-    formData.value.decimal_separator =
-        currencyStore.agencyCurrency.decimal_separator;
-    formData.value.thousand_separator =
-        currencyStore.agencyCurrency.thousand_separator;
+onMounted(async () => {
+    await currencyStore.dispatchGetCurrency();
 });
 </script>
 
 <template>
     <div class="space-y-5">
         <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
-            <div class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5">
+            <div
+                class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+            >
                 <label class="text-sm font-semibold text-base-100"
                     >Payment Currency</label
                 >
             </div>
             <div class="flex-1">
+                {{ currencyStore.agencyCurrency.currency_id }}
                 <v-select
                     :options="currencyStore.currencies"
                     clearable
-                    v-model="formData.currency"
+                    v-model="currencyStore.agencyCurrency.currency_id"
                     class="max-w-[320px] text-sm mt-1"
                     label="name"
-                    placeholder="Select country"
+                    placeholder="Select Currency"
                     :reduce="(currency) => currency.id"
                 >
                     <template #option="option">
@@ -90,11 +80,13 @@ onMounted(() => {
                         ><span>{{ option.label }}</span>
                     </template>
                 </v-select>
-                <ValidationError :errors="validationErrors.currency" />
+                <ValidationError :errors="validationErrors.currency_id" />
             </div>
         </div>
         <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
-            <div class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5">
+            <div
+                class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+            >
                 <label class="text-sm font-semibold text-base-100"
                     >Display Format</label
                 >
@@ -102,7 +94,7 @@ onMounted(() => {
             <div class="flex-1">
                 <div class="bg-base-20 rounded flex items-center">
                     <Input
-                        v-model="formData.display_format"
+                        v-model="currencyStore.agencyCurrency.display_format"
                         class="!rounded border-r-0 !rounded-r-[0]"
                         type="text"
                     />
@@ -118,7 +110,9 @@ onMounted(() => {
             </div>
         </div>
         <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
-            <div class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5">
+            <div
+                class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+            >
                 <label class="text-sm font-semibold text-base-100"
                     >Decimal Separator</label
                 >
@@ -127,13 +121,15 @@ onMounted(() => {
                 <Input
                     class="max-w-[152px]"
                     type="text"
-                    v-model="formData.decimal_separator"
+                    v-model="currencyStore.agencyCurrency.decimal_separator"
                 />
                 <ValidationError :errors="validationErrors.decimal_separator" />
             </div>
         </div>
         <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
-            <div class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5">
+            <div
+                class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+            >
                 <label class="text-sm font-semibold text-base-100"
                     >Thousands Separator</label
                 >
@@ -142,7 +138,7 @@ onMounted(() => {
                 <Input
                     class="max-w-[152px]"
                     type="text"
-                    v-model="formData.thousand_separator"
+                    v-model="currencyStore.agencyCurrency.thousand_separator"
                 />
                 <ValidationError
                     :errors="validationErrors.thousand_separator"

@@ -16,6 +16,9 @@ return new class extends Migration
             $table->foreignId('agency_id')->constrained()->onDelete('cascade');
             $table->foreignId('currency_id')->constrained()->onDelete('cascade');
             $table->foreignId('exchange_provider_id')->nullable()->constrained('currency_exchange_providers')->onDelete('set null');
+            $table->text('currency_exchange_provider_api_key')->nullable();
+            $table->json('exchange_rate')->nullable();
+            $table->string('base_currency')->nullable();
             $table->string('display_format', 100)->default('{currency_code} {currency_symbol}{amount}');
             $table->string('decimal_separator', 5)->default('.');
             $table->string('thousand_separator', 5)->default(',');

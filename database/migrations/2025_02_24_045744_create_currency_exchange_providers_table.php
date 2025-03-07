@@ -15,9 +15,6 @@ return new class extends Migration
             $table->id();
             $table->string('provider_name');
             $table->string('provider_url')->nullable();
-            $table->string('api_key')->nullable();
-            $table->json('exchange_rate')->nullable();
-            $table->string('base_currency')->nullable();
             $table->timestamps();
         });
     }
