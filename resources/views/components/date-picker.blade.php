@@ -242,6 +242,7 @@
                 const [day, month, year] = this.datepickerValue.split('-');
                 let generatedDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
                 const totalTravelers = Math.max(Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0), 1);
+                console.log(this.datePricesFlatMap);
                 let matchedDate = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers).find((item) => {
                     let startDate = item.start.start_at.split(' ')[0];
                     return startDate === generatedDate;
@@ -337,15 +338,28 @@
             handlePackageChange(package) {
                 if (package) {
                     this.selectedTripPackageSlug = package.slug;
-                    // console.log(this.datePricesFlatMap.map(item => ({
-                    //     ...item,
-                    //     price: item.price[package.slug] ? item.price[package.slug] : {},
-                    // })));
+
+                    // Update datePricesFlatMap with the new package pricing
                     this.datePricesFlatMap = dates.flatMap((date) => date).map(item => ({
                         ...item,
                         price: item.price[package.slug] ? item.price[package.slug] : {},
                     }));
-                    console.log(this.datePricesFlatMap);
+
+
+                    // Update the prices object based on the new datePricesFlatMap
+                    let datePrices = this.datePricesFlatMap.map((date) => {
+                        return {
+                            [date.start.start_at.split(' ')[0]]:
+                                `${date.price.selling || ''}`,
+                        };
+                    });
+                    this.prices = Object.assign({}, ...datePrices);
+                    console.log(this.prices);
+                    // Calculate availability based on current counter values
+                    this.validateAvailability(this.counterEvent);
+
+                    // Re-dispatch date data to ensure UI updates
+                    this.dispatchData();
                 }
             },
         };
