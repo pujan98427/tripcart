@@ -80,12 +80,11 @@
     }
 </style>
 @endpush
-
 <div x-data="{
     selectedPackage: $store.packageStore.selectedPackage
 }"
-    x-init="$store.packageStore.setSelectedPackage(@js($packages->first()))">
-    <h2 class="text-tc_4xl mb-8 package-main-title">Choose a Package</h2>
+    x-init="$store.packageStore.setSelectedPackage(@js($packages->where("is_default")->first() ?? $packages->first()))">
+    <h2 class="text-tc_4xl mb-8 package-main-title">{{ $translations["Choose a Package"] }}</h2>
 
     <div
         class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 package-container">
@@ -204,7 +203,7 @@
                         <button class="absolute bottom-2 right-2 z-[1] gallery-btn bg-white text-[rgb(var(--base-color-100))] rounded-full px-3 py-0.5 font-medium text-tc_xs leading-5"
                             data-images="{{ json_encode($package->galleries->pluck("image")->toArray()) }}"
                             aria-label="Show all photos">
-                            + {{ $package->galleries->count() }} photos
+                            + {{ $package->galleries->count() }} {{ $translations['Photos'] }}
                         </button>
                         @endif
                         @if ($package->galleries->count() > 1)
@@ -276,7 +275,7 @@
                         hidden>{{ $package->description }}</textarea>
                 </div>
                 <x-button link="true" href="#availability" class="mt-4 py-2.5 px-6 inline-block">
-                    Choose a date
+                    {{ $translations["Choose a Date"] }}
                 </x-button>
             </div>
         </div>
