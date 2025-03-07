@@ -8,18 +8,15 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import draggable from "vuedraggable";
-import { ref, watch, onMounted, onUnmounted } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
 import Editor from "@/components/Editor.vue";
 import { usePackageStore } from "@/store/usePackageStore.js";
-import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore.js";
 import { storeToRefs } from "pinia";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import {
     fetchMultiPackages,
-    saveMultiPackages,
 } from "@/services/trip";
-import { useEventBus } from "@/eventBus";
 import { createToaster } from "@/toast";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
@@ -38,6 +35,7 @@ interface PackageGeneral {
 }
 
 interface PriceCategory {
+    name: string;
     key: string;
     selling_price: number;
     crossed_price: number;
@@ -88,6 +86,9 @@ const navigation = ref([
     { label: "Details", key: "details" },
 ]);
 
+// Add new ref for active accordion
+const activeAccordionIndex = ref<number | null>(null);
+
 // Add function to fetch packages
 async function fetchPackages() {
     try {
@@ -131,6 +132,7 @@ onMounted(async () => {
                     is_default: true,
                 },
                 priceCategories: [...useTrip.priceCategories.map((category) => ({
+                    name: category.name,
                     key: category.slug,
                     selling_price: null,
                     crossed_price: null,
@@ -169,6 +171,7 @@ function addNewPackage() {
             is_default: false,
         },
         priceCategories: [...useTrip.priceCategories.map((category) => ({
+            name: category.name,
             key: category.slug,
             selling_price: null,
             crossed_price: null,
@@ -190,6 +193,9 @@ function addNewPackage() {
         label: "General",
         key: "general"
     });
+
+    // Set the new package as active
+    activeAccordionIndex.value = tourPackages.value.length - 1;
 }
 
 // Add ref for delete modal
@@ -198,6 +204,18 @@ const packageToDelete = ref(null);
 
 // Update removeTourPackage function
 function removeTourPackage(index) {
+    // Don't allow deleting if it's the last package
+    if (tourPackages.value.length <= 1) {
+        toast.error('Cannot delete the last package');
+        return;
+    }
+
+    // Don't allow deleting if it's the default package
+    if (tourPackages.value[index].general.is_default) {
+        toast.error('Cannot delete the default package');
+        return;
+    }
+
     if (tourPackages.value[index].details.confirm_while_delete) {
         packageToDelete.value = index;
         showDeleteModal.value = true;
@@ -211,6 +229,21 @@ function removeTourPackage(index) {
 // Add function to handle confirmed deletion
 function handleConfirmDelete() {
     if (packageToDelete.value !== null) {
+        // Double check the validations here too
+        if (tourPackages.value.length <= 1) {
+            toast.error('Cannot delete the last package');
+            showDeleteModal.value = false;
+            packageToDelete.value = null;
+            return;
+        }
+
+        if (tourPackages.value[packageToDelete.value].general.is_default) {
+            toast.error('Cannot delete the default package');
+            showDeleteModal.value = false;
+            packageToDelete.value = null;
+            return;
+        }
+
         tourPackages.value.splice(packageToDelete.value, 1);
         currentPackageCategories.value.splice(packageToDelete.value, 1);
         handleDefaultPackageChange();
@@ -367,7 +400,10 @@ defineExpose({
         <div class="space-y-5">
             <div v-for="(tourPackage, packageIndex) in tourPackages" :key="packageIndex" class="flex items-start gap-4">
                 <div class="border border-base-20 rounded-2xl p-1 flex-1">
-                    <Accordion :class="'py-4 rounded-2xl bg-base-20 px-6'">
+                    <Accordion
+                        :class="'py-4 rounded-2xl bg-base-20 px-6'"
+                        :is-active="activeAccordionIndex === packageIndex"
+                    >
                         <template #AccodionTitle>
                             <h4 class="text-xl">{{ tourPackage.general.name}}</h4>
                         </template>
@@ -430,7 +466,7 @@ defineExpose({
                                             placeholder="Budget Explorer"
                                             class="w-full"
                                         />
-                                        <ValidationError 
+                                        <ValidationError
                                             :errors="props.priceError[`packages.${packageIndex}.general.name`]"
                                         />
                                     </div>
@@ -555,7 +591,7 @@ defineExpose({
                                                     placeholder="250"
                                                 />
                                             </div>
-                                            <ValidationError 
+                                            <ValidationError
                                                 :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.selling_price`]"
                                             />
                                         </div>
@@ -598,7 +634,7 @@ defineExpose({
                                                     placeholder="320"
                                                 />
                                             </div>
-                                            <ValidationError 
+                                            <ValidationError
                                                 :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.crossed_price`]"
                                             />
                                         </div>
@@ -639,7 +675,7 @@ defineExpose({
                                                     placeholder="2"
                                                     class="max-w-[152px] mt-1.5"
                                                 />
-                                                <ValidationError 
+                                                <ValidationError
                                                     :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.min_pax`]"
                                                 />
                                             </div>
@@ -655,7 +691,7 @@ defineExpose({
                                                     placeholder="Unlimited"
                                                     class="max-w-[152px] mt-1.5"
                                                 />
-                                                <ValidationError 
+                                                <ValidationError
                                                     :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.max_pax`]"
                                                 />
                                             </div>
@@ -792,7 +828,7 @@ defineExpose({
                                                         >
                                                             <DeleteSvg />
                                                         </button>
-                                                        <ValidationError 
+                                                        <ValidationError
                                                             :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.group_discounts.${discountIndex}.price`]"
                                                         />
                                                     </div>
@@ -914,7 +950,7 @@ defineExpose({
                                         </div>
                                     </div>
                                 </div>
-                                <div class="flex-1">
+                                <div class="">
                                     <div
                                         class="basis-[280px] inline-flex items-center gap-1.5"
                                     >
@@ -942,7 +978,11 @@ defineExpose({
                                             :tools="selectedEditorTools"
                                         />
                                     </div>
+                                    <ValidationError
+                                        :errors="props.priceError[`packages.${packageIndex}.details.description`]"
+                                    />
                                 </div>
+
                             </div>
                         </div>
                     </Accordion>

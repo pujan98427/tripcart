@@ -198,7 +198,7 @@ class TranslationSeeder extends Seeder
                 array('string'=>'Blog', 'English' => 'Blog', 'Spanish' => 'Blog', 'German' => 'Der Blog', 'French' => 'Blog', 'Japanese' => 'ブログ'),
                 array('string'=>'Additional Notes', 'English' => 'Additional Notes', 'Spanish' => 'Notas Adicionales', 'German' => 'Zusätzliche Hinweise', 'French' => 'Notes Supplémentaires', 'Japanese' => '追加メモ'),
                 array('string'=>'Booked', 'English' => 'Booked', 'Spanish' => 'Reservado', 'German' => 'Gebucht', 'French' => 'Réservé', 'Japanese' => '予約済み'),
-                array('string' => 'seat','English' => 'seat','Spanish' => 'asiento','German' => 'Sitz','French' => 'siège','Japanese' => '席'),               
+                array('string' => 'seat','English' => 'seat','Spanish' => 'asiento','German' => 'Sitz','French' => 'siège','Japanese' => '席'),
                 array('string' => 'Lead Traveller', 'English' => 'Lead Traveller', 'Spanish' => 'Viajero Principal', 'German' => 'Hauptreisender', 'French' => 'Voyageur Principal', 'Japanese' => '主な旅行者'),
                 array('string' => 'Your booking has been successfully made!', 'English' => 'Your booking has been successfully made!', 'Spanish' => '¡Su reserva se ha realizado con éxito!', 'German' => 'Ihre Buchung wurde erfolgreich vorgenommen!', 'French' => 'Votre réservation a été effectuée avec succès !', 'Japanese' => 'ご予約が正常に完了しました！'),
                 array('string'=>'Overview', 'English' => 'Overview', 'Spanish' => 'Descripción general', 'German' => 'Übersicht', 'French' => 'Aperçu', 'Japanese' => '概要'),
@@ -230,6 +230,11 @@ class TranslationSeeder extends Seeder
                 array('string' => 'The link is no longer available for the payment. Please contact the website administrator.', 'English' => 'The link is no longer available for the payment. Please contact the website administrator.', 'Spanish' => 'El enlace ya no está disponible para el pago. Por favor, póngase en contacto con el administrador del sitio web.', 'German' => 'Der Link ist für die Zahlung nicht mehr verfügbar. Bitte kontaktieren Sie den Website-Administrator.', 'French' => 'Le lien n\'est plus disponible pour le paiement. Veuillez contacter l\'administrateur du site web.', 'Japanese' => 'お支払いのためのリンクは利用できなくなりました。ウェブサイト管理者に連絡してください。'),
                 array('string' => 'Link Expired!', 'English' => 'Link Expired!', 'Spanish' => '¡Enlace caducado!', 'German' => 'Link abgelaufen!', 'French' => 'Lien expiré!', 'Japanese' => 'リンクの有効期限が切れました！'),
                 array('string' => 'Share on', 'English' => 'Share on', 'Spanish' => 'Compartir en', 'German' => 'Teilen auf', 'French' => 'Partager sur', 'Japanese' => '共有する'),
+                array('string' => 'Choose a Package', 'English' => 'Choose a Package', 'Spanish' => 'Elige un paquete', 'German' => 'Wählen Sie ein Paket', 'French' => 'Choisissez un forfait', 'Japanese' => 'パッケージを選択'),
+                array('string' => 'Choose a Date', 'English' => 'Choose a Date', 'Spanish' => 'Elige una fecha', 'German' => 'Wählen Sie ein Datum', 'French' => 'Choisissez une date', 'Japanese' => '日付を選択'),
+                array('string' => 'Photos', 'English' => 'Photos', 'Spanish' => 'Fotos', 'German' => 'Fotos', 'French' => 'Photos', 'Japanese' => '写真'),
+                array('string' => 'Packages', 'English' => 'Packages', 'Spanish' => 'Paquetes', 'German' => 'Pakete', 'French' => 'Forfaits', 'Japanese' => 'パッケージ'),
+                array('string' => 'Package', 'English' => 'Package', 'Spanish' => 'Paquete', 'German' => 'Paket', 'French' => 'Forfait', 'Japanese' => 'パッケージ'),
             );
         foreach ($translations as $translation) {
             // check if the translation already exists on character by character basis

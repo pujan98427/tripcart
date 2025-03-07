@@ -1,7 +1,7 @@
 <div x-data="{enable_switch: @entangle('expandItinerary')}">
     <div class="flex items-center justify-between mb-10">
         <h2 class="text-tc_4xl itinerary-title ">{{ $tripItineraryTitle }}</h2>
- 
+
         @if($shouldShowItineraryButton)
         <div class="flex items-center gap-2 itinerary-btn" >
             <span class="[rgb(var(--base-color-80))] expand-btn text-tc_xs font-medium whitespace-nowrap">{{ $translations['Expand all'] }}</span>
@@ -17,13 +17,13 @@
                       class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[rgb(var(--white-color))] shadow ring-0 transition duration-200 ease-in-out"></span>
             </button>
         </div>
-         @endif 
+         @endif
     </div>
     <div
         class="space-y-4  itineraryAccordion [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-[12px] [&>*:not(:last-child)]:before:h-[calc(100%_+_10px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border-dashed [&>*:not(:last-child)]:before:border-[rgb(var(--base-color-30))] [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-[16px] sm:[&>*:not(:last-child)]:before:left-[24px]">
         @foreach($itineraries as $index => $itinerary)
         <div class="pl-14 sm:pl-16 relative single-accordion" wire:key="acc-{{$index}}">
-            <livewire:itinerary-accordion :index="$index" :total_itineraries="count($itineraries)" :activeAccordion="$expandItinerary" :durationType="$durationType" 
+            <livewire:itinerary-accordion :index="$index" :total_itineraries="count($itineraries)" :activeAccordion="$expandItinerary" :durationType="$durationType"
                 :title="$itinerary['title']" :description="$itinerary['description']" :day="$itinerary['day']"
                 :images="$itinerary['images']" :slide-images="$itinerary['images']" :images_count="$itinerary['images_count']" :meals="$itinerary['meals']"
                 :accommodation="$itinerary['accommodation']" :tripType="$tripType" :galleries="$galleries"/>

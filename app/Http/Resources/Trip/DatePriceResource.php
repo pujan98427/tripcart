@@ -3,7 +3,6 @@
 namespace App\Http\Resources\Trip;
 
 use App\Enums\GroupDiscountType;
-use App\Models\TripPriceCategory;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -20,7 +19,8 @@ class DatePriceResource extends JsonResource
         $isGroupSizeDiscountEnabled  = $this->group_discount_type == GroupDiscountType::GROUP_SIZE_DISCOUNT->value && count($this->groupDiscounts);
 
         return [
-            'for'                   => $this->provisionPriceCategory(),
+            'for'                   => $this->priceCategory?->slug,
+            'name'                  => $this->priceCategory?->label,
             'tripPackageId'         => $this->trip_package_id,
             'crossedPrice'          => $this->crossed_price,
             'sellingPrice'          => $this->selling_price,
@@ -30,10 +30,5 @@ class DatePriceResource extends JsonResource
             'discounts'             => $isGroupRangeDiscountEnabled ? GroupDiscountResource::collection($this->groupDiscounts) : [],
             'groupSizeDiscounts'    => $isGroupSizeDiscountEnabled ? GroupSizeDiscountResource::collection($this->groupDiscounts) : []
         ];
-    }
-
-    private function provisionPriceCategory(): string
-    {
-        return (TripPriceCategory::where('id', $this->trip_price_category_id)->first('slug'))->slug;
     }
 }

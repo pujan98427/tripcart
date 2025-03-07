@@ -43,7 +43,7 @@ class PostController extends Controller
             $agency = agency();
         }
         $domain              = $agency->domain;
-        $seo                 = $agency->user->seo;
+        $seo                 = $agency->seo ?? $agency->user->seo;
         $home_page_url       = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $translations        = $this->redisService->get('translations');

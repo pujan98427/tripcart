@@ -117,7 +117,7 @@ const submitForm = async () => {
                 <div class="max-w-[1139px] pt-8 px-8 bg-white mx-auto">
                     <h2 class="text-3xl text-base-90">Notice Bar</h2>
                     <Subdued>
-                        Add a notice bar at the top of your site to display important announcements.
+                        This feature lets you add a notice bar at the top of your site.
                     </Subdued>
                     <div class="border-t border-base-30 my-6"></div>
                 </div>

@@ -145,6 +145,7 @@ class EmailTemplateFormattingService
         $trip = $booking_details && isset($booking_details['trip'])?$booking_details['trip']:null;
         $travellers = $booking_details?$booking_details['travellers']:null;
         $agency = Agency::find($sequenceEntryInstance->agency_id);
+        $user = User::select(['id', 'first_name', 'last_name', 'email', 'agency_id'])->where('id', $sequenceEntryInstance->user_id)->first();
         $fillUpTable = [
             '{customer_first_name}' => $clientName['first_name'],
             '{customer_full_name}' => $clientName['full_name'],
@@ -159,6 +160,8 @@ class EmailTemplateFormattingService
             ),
             '{tour_booked_date}' => $bookedAt,
             '{site_name}' => $agency?$agency->title:'Tripcart',
+            '{custom_booking_listing_link}' => config('app.url') . "/bookings/custom-booking",
+            '{admin_name}' => $user ? $user->first_name : 'Admin',
         ];
 
         $keyWordsArray = [
@@ -169,6 +172,8 @@ class EmailTemplateFormattingService
             '{booking_details}',
             '{tour_booked_date}',
             '{site_name}',
+            '{custom_booking_listing_link}',
+            '{admin_name}',
         ];
 
         $keyWordsPlacementArray = [
@@ -179,6 +184,8 @@ class EmailTemplateFormattingService
             $fillUpTable['{booking_details}'] ?? 'Booking Details',
             $fillUpTable['{tour_booked_date}'],
             $fillUpTable['{site_name}']??'Tripcart',
+            $fillUpTable['{custom_booking_listing_link}'],
+            $fillUpTable['{admin_name}'],
         ];
 
         $email = EmailSequenceEmail::where('id', $sequenceEntryInstance->sequence_email_id)->first();
@@ -227,8 +234,9 @@ class EmailTemplateFormattingService
             $sender_information = [
                 'user_name' => 'Tripcart',
                 'to_email' => $user?->email,
-                'from_email' => 'support@tripcart.com',
-                'sender_address'=>'notifications@ontripcart.com',
+                'from_email' => 'notifications@ontripcart.com',
+                'reply_to' => 'support@tripcart.com',
+                'sender_address'=> 'notifications@ontripcart.com',
             ];
             $headerImage = 'https://app.tripcart.com/images/tripCartLogoPng.png';
             $footerNote = "This is an automated email from Tripcart. Please do not reply to this email.";
@@ -236,8 +244,8 @@ class EmailTemplateFormattingService
             $sender_information = [
                 'user_name' => $user_name,
                 'to_email' => $client?->email,
-                'from_email' => $user?->email,
-                'sender_address'=>'notifications@ontripcart.com',
+                'from_email' => 'notifications@ontripcart.com',
+                'reply_to' => $user?->email,
             ];
             $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
             $agency = Agency::where('id', $user->agency_id)->first();
@@ -261,7 +269,7 @@ class EmailTemplateFormattingService
             }
             if ($userIntegration && $userIntegration->integration_type == 'other') {
                 $smtpConfig = $user->smtp;
-                $sender_information['sender_address'] = $userIntegration->sender_email;
+                $sender_information['sender_address'] = $sender_information['sender_address'] ?? $client->email;
                 Config::set('mail.mailers.smtp', [
                     'transport' => 'smtp',
                     'host' => $smtpConfig->host,
@@ -271,6 +279,7 @@ class EmailTemplateFormattingService
                     'password' => $smtpConfig->password,
                 ]);
             }else{
+                $sender_information['sender_address'] = 'notifications@ontripcart.com'; 
                 $mail_config = config('travel-sass.secondary_smtp_config');
                 Config::set('mail.mailers.smtp', [
                     'transport' => $mail_config['transport'],
