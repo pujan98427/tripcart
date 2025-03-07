@@ -1,6 +1,6 @@
 @php
     $agency = agency();
-    $countryName = isset($agency->countryDetails) ? $agency->countryDetails->name : "";
+    $countryCode = isset($agency->countryDetails) ? $agency->countryDetails->iso2 : "";
     $siteName = $creator = $agency ? $agency->title : env("APP_NAME", "Tripcart");
     $generator = env("APP_NAME", "Tripcart");
     // Determine robots meta tag
@@ -236,7 +236,7 @@
             "offers": {
                 "@type": "Offer",
                 "url": "{{ trailSlash(secureURL($canonical_url)) }}",
-                "priceCurrency": "{{ $currency }}",
+                "priceCurrency": "{{ $currency_code }}",
                 "price": "{{ $pricing['discount_price'] ?? '0.00'}}",
                 "priceValidUntil": "{{ $priceValidUntil }}",
                 "availability": "https://schema.org/InStock",
@@ -244,7 +244,7 @@
                     "@type": "OfferShippingDetails",
                     "shippingRate": {
                         "@type": "MonetaryAmount",
-                        "currency": "{{ $currency }}",
+                        "currency": "{{ $currency_code }}",
                         "value": "{{ $pricing['discount_price'] ?? '0.00' }}"
                     }
                 },
@@ -272,7 +272,7 @@
             "offers": {
                 "@type": "Offer",
                 "url": "{{ trailSlash(secureURL($canonical_url)) }}",
-                "priceCurrency": "{{ $currency }}",
+                "priceCurrency": "{{ $currency_code }}",
                 "price": "{{ $pricing["discount_price"] }}",
                 "priceValidUntil": "{{ $priceValidUntil }}",
                 "availability": "https://schema.org/InStock"
@@ -335,7 +335,7 @@
             "addressLocality": "{{ $agency->city }}",
             "addressRegion": "{{ $agency->state }}",
             "postalCode": "{{ $agency->zipcode }}",
-            "addressCountry": "{{ $agency->countryDetails->name ?? "" }}"
+            "addressCountry": "{{ $countryCode }}"
         }
     }
 </script>
@@ -398,10 +398,10 @@
             "addressLocality": "{{ $agency->city }}",
             "addressRegion": "{{ $agency->state }}",
             "postalCode": "{{ $agency->zipcode }}",
-            "addressCountry": "{{ $agency->countryDetails->name ?? "" }}"
+            "addressCountry": "{{ $countryCode }}"
         },
         "priceRange": "{{ $priceRange }}",
-        "currenciesAccepted": "{{ $agency->currency }}",
+        "currenciesAccepted": "{{ $currency_code }}",
         "paymentAccepted": "{{ $paymentGateways }}"
     }
 </script>
