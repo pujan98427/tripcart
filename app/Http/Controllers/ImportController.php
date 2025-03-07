@@ -518,7 +518,6 @@ class ImportController extends Controller
                                 $slug = $originalSlug . '-' . $counter;
                                 $counter++;
                             }
-
                             $itineraryData = TripItinerary::firstOrNew(['slug' => $slug, 'trip_id' => $tripData->id]);
 
                             $itineraryData->day = $key + 1;
@@ -664,7 +663,6 @@ class ImportController extends Controller
 
     private function parseEditorJSBlocks($htmlContent, $listType = 'nestedList')
     {
-        // dd($htmlContent);
         if (empty($htmlContent)) {
             return ['time' => time(), 'blocks' => [], 'version' => '2.27.0'];
         }
@@ -757,11 +755,27 @@ class ImportController extends Controller
                         case 'p':
                             $paragraphContent = '';
                             $paragraphContent = $this->parseContentWithLinks($node);
+                            foreach ($node->childNodes as $child) {
+                                if ($child->nodeName === 'img') {
+                                    $blocks[] = [
+                                        'id' => Str::random(10),
+                                        'type' => 'image',
+                                        'data' => [
+                                            'url' => $this->get_image_url($child->getAttribute('src')),
+                                            'caption' => $child->getAttribute('alt'),
+                                            'withBorder' => false,
+                                            'withBackground' => false,
+                                            'stretched' => false,
+                                        ],
+                                    ];
+                                }
+                            }
                             $blocks[] = [
                                 'id' => Str::random(10),
                                 'type' => 'paragraph',
                                 'data' => ['text' => trim($paragraphContent)],
                             ];
+
                             break;
                         case 'blockquote':
                             $blocks[] = [
@@ -769,7 +783,7 @@ class ImportController extends Controller
                                 'type' => 'quote',
                                 'data' => [
                                     'text' => trim($this->parseContentWithLinks($node)),
-                                    'caption' => '',
+                                    'caption' => $node->getAttribute('cite') ?? ' ',
                                     'alignment' => 'left'
                                 ],
                             ];
@@ -844,6 +858,14 @@ class ImportController extends Controller
                                 ],
                             ];
                             break;
+                        case 'b':
+                        case 'strong':
+                            $blocks[] = [
+                                'id' => Str::random(10),
+                                'type' => 'paragraph',
+                                'data' => ['text' => '<b>' . trim($this->parseContentWithLinks($node)) . '</b>'],
+                            ];
+                            break;
                         default:
                             // Recursively process child nodes
                             $blocks = array_merge($blocks, $this->parseNodes($node->childNodes));
@@ -875,7 +897,7 @@ class ImportController extends Controller
             }
             return $blocks;
         } catch (\Exception $e) {
-            Log::alert('Error Message Apple: ' . $e->getMessage());
+            // Log::alert('Error Message Apple: ' . $e->getMessage());
         }
     }
 
@@ -938,7 +960,7 @@ class ImportController extends Controller
             $gallery->galleryable_type = $type;
             $gallery->save();
         } catch (\Exception $e) {
-            Log::alert('Error Message: ' . $e->getMessage() . ' ' . $e->getLine());
+            // Log::alert('Error Message: ' . $e->getMessage() . ' ' . $e->getLine());
         }
     }
 }

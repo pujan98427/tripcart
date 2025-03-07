@@ -1,271 +1,356 @@
 @push("styles")
-    <style>
-        .package-content ul {
-            list-style: none;
-        }
+<style>
+    .package-content ul {
+        list-style: none;
+    }
 
-        .package-content ul {
-            margin-left: 0;
-        }
+    .package-content ul {
+        margin-left: 0;
+    }
 
-        .package-content ul li {
-            position: relative;
-            padding-left: 24px;
-        }
+    .package-content ul li {
+        position: relative;
+        padding-left: 24px;
+    }
 
-        .package-content ul li::before {
-            background-color: #58c27d;
-            -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='18' height='14' viewBox='0 0 18 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M17 1.91577L6 12.9158L1 7.91577' stroke='%2358C27D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
-            mask-image: url("data:image/svg+xml,%3Csvg width='18' height='14' viewBox='0 0 18 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M17 1.91577L6 12.9158L1 7.91577' stroke='%2358C27D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
-        }
+    .package-content ul li::before {
+        background-color: #58c27d;
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='18' height='14' viewBox='0 0 18 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M17 1.91577L6 12.9158L1 7.91577' stroke='%2358C27D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+        mask-image: url("data:image/svg+xml,%3Csvg width='18' height='14' viewBox='0 0 18 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M17 1.91577L6 12.9158L1 7.91577' stroke='%2358C27D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+    }
 
-        .package-content ul li::before {
-            -webkit-mask-size: contain;
-            mask-size: contain;
-            -webkit-mask-repeat: no-repeat;
-            mask-repeat: no-repeat;
-            width: 14px;
-            height: 14px;
-            content: '';
-            position: absolute;
-            top: 16px;
-            left: 0;
-        }
-        .package-item input:checked + .package-label .package-title-wrapper{
-           display:flex;
-           justify-content: space-between;
-           align-items: center;
-        }
-        .package-item input:checked + .package-label .checkIcon{
-            display:block;
-        }
-        .package-item input:checked + .package-label .package-dash-border{
-            border-color:rgb(var(--base-color-100));
-        }
+    .package-content ul li::before {
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        width: 14px;
+        height: 14px;
+        content: '';
+        position: absolute;
+        top: 16px;
+        left: 0;
+    }
 
-        .package-item input:checked + .package-label :is(.checkIcon,.package-title)  {
-            color:white;
-        }
+    .package-item input:checked+.package-label .package-title-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
 
-        /* @media(min-width:767px){
-           .package-content  ul li::before{
-               top:10px;
-           }
-       }  */
+    .package-item input:checked+.package-label .checkIcon {
+        display: block;
+    }
 
-        [x-cloak] {
-            display: none !important;
-        }
+    .package-item input:checked+.package-label .package-dash-border {
+        border-color: rgb(var(--base-color-100));
+    }
 
-        .small-scroll {
-            scrollbar-width: thin;
-            scrollbar-color: rgb(var(--primary-color-100)) transparent;
-            -webkit-overflow-scrolling: touch;
-            scroll-behavior: smooth;
-            -ms-overflow-style: none;
-        }
+    .package-item input:checked+.package-label :is(.checkIcon, .package-title) {
+        color: white;
+    }
 
-        .small-scroll::-webkit-scrollbar {
-            height: 6px;
-        }
+    .packages .codex-editor__redactor {
+        margin-right: 0;
+    }
 
-        .small-scroll::-webkit-scrollbar-track {
-            background: transparent;
-        }
+    [x-cloak] {
+        display: none !important;
+    }
 
-        .small-scroll::-webkit-scrollbar-thumb {
-            background-color: rgb(var(--primary-color-100));
-            border-radius: 20px;
-        }
-    </style>
+    .small-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: rgb(var(--primary-color-100)) transparent;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+        -ms-overflow-style: none;
+    }
+
+    .small-scroll::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .small-scroll::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .small-scroll::-webkit-scrollbar-thumb {
+        background-color: rgb(var(--primary-color-100));
+        border-radius: 20px;
+    }
+</style>
 @endpush
-
 <div x-data="{
     selectedPackage: $store.packageStore.selectedPackage
 }"
-x-init="$store.packageStore.setSelectedPackage(@js($packages->first()))">
-    <h2 class="text-tc_4xl mb-8 package-main-title">Choose a Package</h2>
+    x-init="$store.packageStore.setSelectedPackage(@js($packages->where("is_default")->first() ?? $packages->first()))">
+    <h2 class="text-tc_4xl mb-8 package-main-title">{{ $translations["Choose a Package"] }}</h2>
 
     <div
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 package-container"
-    >
+        class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 package-container">
         @foreach ($packages as $package)
-            <div class="package-item">
-                <input
-                    type="radio"
-                    name="package"
-                    class="peer hidden"
-                    id="package-{{ $package->id }}"
-                    x-on:change="$store.packageStore.setSelectedPackage(@js($package))"
-                    :checked="$store.packageStore.selectedPackage?.id === {{ $package->id }}"
-                >
-                <label for="package-{{ $package->id }}"
-                    class="border block border-[rgba(var(--primary-color-100),0.08)] transition-all duration-300 bg-[rgba(var(--primary-color-100),0.08)] package-label peer-checked:bg-[rgb(var(--primary-color-100))] rounded-lg peer-checked:border-[rgb(var(--primary-color-100))]"
-                >
-                    <div class="package-title-wrapper transition-all duration-300 p-3 relative">
-                        <h3
-                                class="text-tc_sm  text-center font-semibold  package-title  "
-                            >
-                                {{ $package->name }}
+        <div class="package-item">
+            <input
+                type="radio"
+                name="package"
+                class="peer sr-only"
+                id="package-{{ $package->id }}"
+                x-on:change="$store.packageStore.setSelectedPackage(@js($package))"
+                :checked="$store.packageStore.selectedPackage?.id === {{ $package->id }}">
+            <label for="package-{{ $package->id }}"
+                class="cursor-pointer border block border-[rgba(var(--primary-color-100),0.08)] transition-all duration-300 bg-[rgba(var(--primary-color-100),0.08)] package-label peer-checked:bg-[rgb(var(--primary-color-100))] rounded-xl peer-checked:border-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] focus-visible:border-[rgb(var(--primary-color-100))]">
+                <div class="package-title-wrapper transition-all duration-300 px-4 py-3.5 relative">
+                    <h3
+                        class="text-tc_sm text-center font-semibold package-title">
+                        {{ $package->name }}
+                    </h3>
+                    @if($package->label)
+                    <span
+                        class="bg-alert-yellow absolute -top-2.5 left-4 text-white text-[12px] font-semibold leading-5 px-3 rounded-[50px]">
+                        {{ $package->label }}
+                    </span>
+                    @endif
+                    <span class="hidden checkIcon transition-all duration-300">
+                        <x-svgs.CheckCircleSvg />
+                    </span>
+                </div>
 
-                                @if($package->label)
-                                    <span
-                                        class="bg-alert-yellow align-middle absolute text-white -top-[18px] left-2/4 -translate-x-2/4 uppercase text-[12px] px-3 py-0.5 rounded-full"
-                                    >
-                                        {{ $package->label }}
-                                    </span>
-                                @endif
-                            </h3>
-                            <span class="hidden checkIcon transition-all duration-300">
-                                <x-svgs.CheckCircleSvg />
-                            </span>
+                <div class="bg-white py-4 rounded-b-xl">
+                    <div class="px-4 space-y-1">
+                        @foreach($package->tripPrices as $tripPrice)
+                        <div class="flex items-center gap-1 leading-6 ">
+                            <span class="text-tc_xxs font-medium">From</span>
+                            @if($tripPrice->crossed_price)
+                            <del class="text-tc_sm text-alert-red">{{ $tripPrice->crossed_price }}</del>
+                            @endif
+                            <strong
+                                class="text-tc_sm text-[rgb(var(--base-color-100))]">
+                                {{ $tripPrice->selling_price }} /{{ $tripPrice->TripPriceCategory?->label }}
+                            </strong>
+                        </div>
+                        @endforeach
                     </div>
-
-                    <div class="bg-white py-4 rounded-b-lg">
-                        <div class=" px-4">
-                            @foreach($package->tripPrices as $tripPrice)
-                                <div class="">
-                                    <span class="text-tc_xxs font-medium">From</span>
-                                    @if($tripPrice->crossed_price)
-                                        <del class="text-tc_sm text-alert-red">{{ $tripPrice->crossed_price }}</del>
-                                    @endif
-                                    <strong
-                                        class="text-tc_sm text-[rgb(var(--base-color-100))]"
-                                    >
-                                        {{ $tripPrice->selling_price }} /{{ $tripPrice->TripPriceCategory?->label }}
-                                    </strong>
-                                </div>
+                    @if($package->highlights?->blocks[0]->data->items)
+                    <div
+                        class="border-t border-dashed border-[rgba(var(--base-color-100),0.16)] package-dash-border mt-4 mb-2"></div>
+                    @endif
+                    <div class="editor-content package-content">
+                        <ul class="text-tc_xs px-4">
+                            @foreach(($package->highlights?->blocks[0]->data->items ?? []) as $item)
+                            <li class="leading-[1.7]">
+                                {{ $item }}
+                            </li>
                             @endforeach
-                        </div>
-                        @if($package->highlights?->blocks[0]->data->items)
-                        <div
-                            class="border-t border-dashed border-[rgb(var(--base-color-20))] package-dash-border mt-4 mb-2"
-                        ></div>
-                        @endif
-                        <div class="editor-content package-content">
-                            <ul class="text-tc_xs px-4">
-                                @foreach(($package->highlights?->blocks[0]->data->items ?? []) as $item)
-                                    <li class="leading-[1.7]">
-                                        {{ $item }}
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </div>
-
+                        </ul>
                     </div>
-                </label>
-            </div>
+
+                </div>
+            </label>
+        </div>
         @endforeach
     </div>
 
     @foreach($packages as $package)
-        <div class="mt-6">
-            <div
-                x-show="$store.packageStore.selectedPackage?.id === {{ $package->id }}"
-                x-cloak
-                class="flex border border-[rgb(var(--base-color-20))] p-2 rounded-2xl"
-            >
-                <div class="max-w-[320px]">
-                    @if($package->galleries->count() > 0)
-                        <figure class="rounded-xl">
-                            <img
-                                class="rounded-xl h-[320px] w-full object-cover cursor-pointer gallery-image"
-                                src="{{ $package->galleries->first()['image'] }}"
-                                alt=""
-                                data-images="{{ json_encode($package->galleries->pluck('image')->toArray()) }}"
-                                data-image-detail="{{ json_encode($package->galleries->first()) }}"
-                            />
-                        </figure>
-                        @if($package->galleries->count() > 1)
-                            <div class="mt-2">
-                                <figure class="flex items-center space-x-2 overflow-x-auto small-scroll">
-                                    @foreach($package->galleries as $gallery)
-                                        <img
-                                            class="rounded-lg w-[74px] h-[74px] object-cover cursor-pointer gallery-image"
-                                            src="{{ $gallery['image'] }}"
-                                            alt=""
-                                            data-images="{{ json_encode($package->galleries->pluck('image')->toArray()) }}"
-                                            data-image-detail="{{ json_encode($gallery) }}"
-                                        />
-                                    @endforeach
-                                </figure>
-                            </div>
-                        @endif
-                    @else
-                        <figure class="rounded-xl">
-                            <img
-                                class="rounded-xl h-[320px] w-full object-cover"
-                                src="https://placehold.co/600x400"
-                                alt=""
-                            />
-                        </figure>
-                    @endif
+    <div class="mt-6">
+        <div
+            x-show="$store.packageStore.selectedPackage?.id === {{ $package->id }}"
+            x-cloak
+            class="flex border border-[rgb(var(--base-color-20))] p-2 rounded-2xl flex-col md:flex-row">
+            @if($package->galleries->count() > 0)
+            <div class="w-full md:max-w-[320px] lg:max-w-[250px] xl:max-w-[320px] " x-data="initCarousel($el)" x-init="init()">
+                <div
+                    id="packageCarousel-{{$package->id}}"
+                    class="relative w-full group z-[1] slider-wrapper"
+                    data-te-carousel-init
+                    data-te-ride="false">
+                    <!-- Carousel items -->
+                    <div class="relative w-full after:clear-both after:block after:content-['']">
+                        @foreach($package->galleries as $gallery)
+                        <div class="relative rounded-2xl float-left -mr-[100%] w-full !transform-none {{ $loop->index > 0 ? 'opacity-0' : '' }} transition-opacity duration-[600ms] ease-in-out motion-reduce:transition-none after:content-[''] after:absolute after:w-full after:bg-gradient-to-t after:from-black/40 to-transparent after:rounded-b-2xl after:h-[68px] after:bottom-0"
+                            {{ $loop->index < 1 ? 'data-te-carousel-active' : '' }}
+                            data-te-carousel-fade data-te-carousel-item>
+                            <figure class="rounded-2xl pt-[100%] w-full h-full img-wrapper">
 
-                </div>
-                <div class="flex-1 px-8 py-6">
-                    <h3 class="text-tc_xl font-semibold" x-text="$store.packageStore.selectedPackage?.name">selected package title</h3>
-                    <div class="mt-2">
-                        <div  id="editorJsPackage{{$package->id}}"></div>
-                        <textarea type="hidden" id="blocksPackage{{$package->id}}" class="hidden" name="blocks"
-                                  hidden>{{ $package->description }}</textarea>
+                                @if ((\Agent::isMobile() && $loop->index > 0) || (\Agent::isDesktop() && $loop->index > 1))
+                                <img loading="lazy"
+                                    src="{{ $gallery['image'] }}"
+                                    class="rounded-2xl thumbnail top-0 left-0 absolute align-top object-cover h-full block w-full"
+                                    alt="{{ $gallery['image_title'] ?? '' }}"
+                                    width="{{ $gallery['image_width'] }}"
+                                    height="{{ $gallery['image_height'] }}" />
+                                @else
+                                <img src="{{ $gallery['image'] }}"
+                                    class="rounded-2xl thumbnail top-0 left-0 absolute align-top object-cover h-full block w-full"
+                                    alt="{{ $gallery['image_title'] ?? '' }}"
+                                    width="{{ $gallery['image_width'] }}"
+                                    height="{{ $gallery['image_height'] }}" />
+                                @endif
+                            </figure>
+
+                            <!-- Lightbox button -->
+
+                            <button class="absolute bottom-2 left-2 z-[10] image-link"
+                                data-images="{{ json_encode($package->galleries->pluck("image")->toArray()) }}"
+                                data-image-detail="{{ json_encode($gallery) }}">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.3333 6.66667L17.5 2.5M17.5 2.5H13.3333M17.5 2.5V6.66667M6.66667 6.66667L2.5 2.5M2.5 2.5L2.5 6.66667M2.5 2.5L6.66667 2.5M6.66667 13.3333L2.5 17.5M2.5 17.5H6.66667M2.5 17.5L2.5 13.3333M13.3333 13.3333L17.5 17.5M17.5 17.5V13.3333M17.5 17.5H13.3333" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                        </div>
+                        @endforeach
+                        @if ($package->galleries->count() > 1)
+                        <!-- Show all images button -->
+                        <button class="absolute bottom-2 right-2 z-[1] gallery-btn bg-white text-[rgb(var(--base-color-100))] rounded-full px-3 py-0.5 font-medium text-tc_xs leading-5"
+                            data-images="{{ json_encode($package->galleries->pluck("image")->toArray()) }}"
+                            aria-label="Show all photos">
+                            + {{ $package->galleries->count() }} {{ $translations['Photos'] }}
+                        </button>
+                        @endif
+                        @if ($package->galleries->count() > 1)
+                        <!--Carousel controls - prev item-->
+                        <button
+                            class="absolute outline-none btn-prev opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 left-0 top-1/2 -translate-y-1/2 z-[1] flex w-[15%] text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:outline-none focus:no-underline focus:outline-none motion-reduce:transition-none"
+                            type="button"
+                            data-te-target="#packageCarousel-{{$package->id}}"
+                            data-te-slide="prev">
+                            <span
+                                class="flex items-center justify-center h-[40px] w-[40px] backdrop-blur-md bg-white/90 rounded-full -rotate-90">
+                                <x-svgs.ChevronDownSvg />
+                            </span>
+                            <span
+                                class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
+                                {{ $translations['Previous'] }}
+                            </span>
+                        </button>
+                        <!--Carousel controls - next item-->
+                        <button
+                            class="absolute outline-none btn-next opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 right-0 text-[rgb(var(--base-color-100)] hover:text-[rgb(var(--primary-color-100))] top-1/2 -translate-y-1/2 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center !bg-transparent transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:opacity-90 hover:outline-none focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+                            type="button"
+                            data-te-target="#packageCarousel-{{$package->id}}"
+                            data-te-slide="next">
+                            <span
+                                class="flex items-center justify-center h-[40px] w-[40px] backdrop-blur-md bg-white/90 rounded-full rotate-90">
+                                <x-svgs.ChevronDownSvg />
+                            </span>
+                            <span
+                                class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
+                                {{ $translations['Next'] }}
+                            </span>
+                        </button>
+                        @endif
                     </div>
-                    <x-button link="true" href="#availability" class="mt-4 py-2.5 px-6">
-                        Choose a date
-                    </x-button>
+                    <!-- Carousel indicators -->
+                    @if($package->galleries->count() > 1)
+                    <div class="mt-2">
+                        <div class="flex items-center space-x-2 overflow-x-auto small-scroll">
+                            @foreach($package->galleries as $gallery)
+                            <button
+                                class="rounded-lg overflow-hidden cursor-pointer w-[74px] h-[74px] shrink-0"
+                                type="button"
+                                data-te-target="#packageCarousel-{{$package->id}}"
+                                data-te-slide-to="{{ $loop->index }}"
+                                data-te-carousel-active
+                                aria-current="{{ $loop->index < 1 ? 'true' : 'false' }}"
+                                aria-label="Slide {{ $loop->index + 1 }}">
+                                <img
+                                    loading="lazy"
+                                    class="object-cover w-full h-full aspect-square"
+                                    src="{{ $gallery['image'] }}"
+                                    alt="{{ $gallery['image_title'] ?? '' }}"
+                                    width="{{ $gallery['image_width'] }}"
+                                    height="{{ $gallery['image_height'] }}" />
+                            </button>
+                            @endforeach
+                        </div>
+                    </div>
+                    @endif
                 </div>
             </div>
+            @endif
+            <div class="flex-1 md:px-8 py-6">
+                <h3 class="text-tc_xl font-semibold" x-text="$store.packageStore.selectedPackage?.name">selected package title</h3>
+                <div class="mt-2">
+                    <div id="editorJsPackage{{$package->id}}"></div>
+                    <textarea type="hidden" id="blocksPackage{{$package->id}}" class="hidden" name="blocks"
+                        hidden>{{ $package->description }}</textarea>
+                </div>
+                <x-button link="true" href="#availability" class="mt-4 py-2.5 px-6 inline-block">
+                    {{ $translations["Choose a Date"] }}
+                </x-button>
+            </div>
         </div>
+    </div>
     @endforeach
 </div>
 
 @push("scripts")
-    <script src="{{ asset('js/fslightbox.js') }}" defer></script>
-    <script>
-        document.addEventListener('alpine:init', () => {
-            Alpine.store('packageStore', {
-                selectedPackage: null,
-                setSelectedPackage(package) {
-                    this.selectedPackage = package;
-                }
-            });
-        });
-
-        window.editors = window.editors || [];
-        //     push includes and excludes editor to window.editors
-        @foreach($packages as $package)
-        window.editors.push(
-            { editorId: "editorJsPackage{{$package->id}}", blocksId: "blocksPackage{{$package->id}}" },
-        );
-        @endforeach
-
-        // Add lightbox functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const galleryImages = document.querySelectorAll('.gallery-image');
-            galleryImages.forEach(image => {
-                image.addEventListener('click', function() {
-                    const images = JSON.parse(image.dataset.images);
-                    const imageDetail = JSON.parse(image.dataset.imageDetail);
-                    openGallery(images, imageDetail);
-                });
-            });
-
-            function openGallery(images, imageDetail = '') {
-                let startIndex = 0;
-
-                if (imageDetail) {
-                    const index = images.indexOf(imageDetail.image);
-                    if (index !== -1) {
-                        startIndex = index;
-                    }
-                }
-
-                var lightbox = new FsLightbox();
-                lightbox.props.sources = images;
-                lightbox.props.startIndex = startIndex;
-                lightbox.open(startIndex);
+<script>
+    document.addEventListener('alpine:init', () => {
+        Alpine.store('packageStore', {
+            selectedPackage: null,
+            setSelectedPackage(package) {
+                this.selectedPackage = package;
             }
         });
+    });
 
+    window.editors = window.editors || [];
+    //     push includes and excludes editor to window.editors
+    @foreach($packages as $package)
+    window.editors.push({
+        editorId: "editorJsPackage{{$package->id}}",
+        blocksId: "blocksPackage{{$package->id}}"
+    }, );
+    @endforeach
 
-    </script>
+    function initCarousel(carousel) {
+        let loadPromise = null;
+
+        function load() {
+            if (loadPromise) {
+                return loadPromise;
+            }
+
+            loadPromise = new Promise(resolve => {
+                // Load livewire.js
+                const script = document.createElement('script');
+                script.type = 'module';
+                script.src = "{{ Vite::asset('resources/js/livewire.js') }}";
+                script.async = true;
+                script.onload = resolve;
+                document.head.appendChild(script);
+            });
+
+            return loadPromise;
+        }
+
+        return {
+            init() {
+                const initExternalScript = () => {
+                    if (this.observer) {
+                        this.observer.disconnect();
+                        this.observer = null;
+                    }
+
+                    load();
+                }
+
+                // Create and setup IntersectionObserver
+                this.observer = new IntersectionObserver((entries) => {
+                    const [entry] = entries;
+                    if (entry.isIntersecting) {
+                        initExternalScript();
+                    }
+                }, {
+                    root: null,
+                    rootMargin: '0px',
+                    threshold: 0.1 // Trigger when 10% of element is visible
+                });
+
+                // Start observing the carousel
+                this.observer.observe(carousel);
+            },
+        }
+    }
+</script>
 @endpush
