@@ -114,7 +114,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                     </div>
                 </div>
 
-                <div class="relative lg:pl-14 laptop-xl:pl-0">
+                <div class="relative lg:pl-10 laptop-xl:pl-0 trip-detail-container">
                     @php
                     $hasTripDescription =
                     $tripDescription !== "" &&
@@ -242,8 +242,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                     </section>
                     @endif
 
-                    <livewire:social-media
-                        :trip="$trip" />
+                  
                 </div>
             </div>
 
@@ -269,7 +268,9 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
 
             </div>
         </div>
-        <livewire:social-media-mobile :trip="$trip" />
+        {{-- <livewire:social-media-mobile :trip="$trip" /> --}}
+        <livewire:social-media
+        :trip="$trip" />
     </div>
     @if ($dates && count($dates['dates']) > 0 || $pricing["discount_price"] || $pricing["starting_price"])
     <div
