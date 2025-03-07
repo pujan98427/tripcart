@@ -163,12 +163,12 @@
             ? collect($galleries)
                 ->pluck("image")
                 ->toArray()
-            : [];
+            : [$logo];
         $slideGalleryImages = isset($slide_galleries) && count($slide_galleries) > 0
             ? collect($slide_galleries)
                 ->pluck("image")
                 ->toArray()
-            : [];
+            : [$logo];
         $itineraryImages = isset($itineraries) && count($itineraries) > 0
             ? collect(
                 flatten(
@@ -179,7 +179,7 @@
             )
                 ->pluck("image")
                 ->toArray()
-            : [];
+            : [$logo];
         if($galleryImages || $slideGalleryImages || $itineraryImages){
             $galleryImages = array_merge($galleryImages, $slideGalleryImages, $itineraryImages);
             $galleryImages = array_unique($galleryImages);
