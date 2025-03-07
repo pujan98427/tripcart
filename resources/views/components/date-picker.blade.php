@@ -1,6 +1,7 @@
 <div
     x-data="app(@js($dates), @js($currency), counterEvent)"
     x-init="[initDate(), getNoOfDays()]"
+    x-effect="handlePackageChange($store.packageStore.selectedPackage)"
     @counter-event-updated.window="validateAvailability($event.detail)"
     x-cloak
 >
@@ -329,7 +330,24 @@
                 // Step 4: Merge the results into a single object
                 this.prices = Object.assign({}, ...datePricesByTravelers);
                 this.dispatchData();
-            }
+            },
+            // package related data
+            selectedTripPackageSlug: null,
+            // Method to handle package change
+            handlePackageChange(package) {
+                if (package) {
+                    this.selectedTripPackageSlug = package.slug;
+                    // console.log(this.datePricesFlatMap.map(item => ({
+                    //     ...item,
+                    //     price: item.price[package.slug] ? item.price[package.slug] : {},
+                    // })));
+                    this.datePricesFlatMap = dates.flatMap((date) => date).map(item => ({
+                        ...item,
+                        price: item.price[package.slug] ? item.price[package.slug] : {},
+                    }));
+                    console.log(this.datePricesFlatMap);
+                }
+            },
         };
     }
 </script>

@@ -300,7 +300,7 @@
     window.editors.push({
         editorId: "editorJsPackage{{$package->id}}",
         blocksId: "blocksPackage{{$package->id}}"
-    }, );
+    });
     @endforeach
 
     function initCarousel(carousel) {
