@@ -56,7 +56,6 @@ class TripResource extends JsonResource
 
         $trip_group_size_titles = $this->prices->first() ? $this->prices->first()->groupSizeTitles() : [];
         $mapGallery = ($this->map && $this->map->galleries && count($this->map->galleries)) ? $this->map->galleries[0] : null;
-        \Log::info(collect($this->itineraries)->pluck('altitudeChart'));
         return [
             'id'                 => $this->id,
             'name'               => $this->name,
@@ -101,7 +100,6 @@ class TripResource extends JsonResource
                     'images_count'  => $item->galleries->count(),
                     'accommodation' => $item->accommodation,
                     'meals'         => $item->meals ? $item->meals->pluck('name') : null,
-                    'altitude_chart' => $item->altitudeChart ? $item->altitudeChart->locations : null,
                     'infos' => $infos
                 ];
             }),

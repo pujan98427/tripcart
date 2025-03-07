@@ -2,6 +2,7 @@
 
 namespace App\Models\Tour;
 
+use App\Models\TripItinerary;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -19,4 +20,9 @@ class TourAltitudeChart extends Model
     protected $casts = [
         'locations' => 'array',
     ];
+
+    public function itinerary()
+    {
+        return $this->belongsTo(TripItinerary::class, 'trip_itinerary_id');
+    }
 }
