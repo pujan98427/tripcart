@@ -104,7 +104,7 @@ class TripSummary extends Component
                 }
             }
         } else {
-            $this->updateTravelerCount($categories[0]['id'],'update');
+            $this->updateTravelerCount($categories[0]['id'], 'update');
         }
         if ($oldData && isset($oldData['extra'])) {
             foreach ($oldData['extra'] as $extraservice) {
@@ -266,10 +266,10 @@ class TripSummary extends Component
     {
         $tempPrice = [];
         $datePrices = $this->dateWithPrice->prices;
-//        if multi package
-        if (isset($this->params['pkg'])){
+        //        if multi package
+        if (isset($this->params['pkg'])) {
             $tripPackage = $this->trip->packages->where('slug', $this->params['pkg'])->first();
-            if ($tripPackage){
+            if ($tripPackage) {
                 $datePrices = $datePrices->where('trip_package_id', $tripPackage->id);
                 $this->tripPackageName = $tripPackage->name;
             }
@@ -302,7 +302,7 @@ class TripSummary extends Component
             return;
         }
 
-//        if there is no price for the date
+        //        if there is no price for the date
         foreach ($this->trip->prices as $price) {
             $tempPrice[] = [
                 'category_id'   => $price->trip_price_category_id,
@@ -367,6 +367,16 @@ class TripSummary extends Component
         }
 
         $this->dispatch('update-deposit', $this->depositAmount);
+    }
+
+    #[On('update-full-payment-discount')]
+    public function updateFullPaymentDiscount($discountOnFullValue)
+    {
+        $agency = agency();
+        if ($agency->discount_on_full_payment) {
+            $discount = $this->travellerTotalPrice * ($discountOnFullValue / 100);
+            $this->travellerDiscount = $this->travellerDiscount + $discount;
+        }
     }
 
     public function togglePaymentOption()
