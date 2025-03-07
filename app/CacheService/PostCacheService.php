@@ -122,11 +122,12 @@ class PostCacheService extends BaseCacheService
      */
     public function cacheAllPosts(int $agencyId): void
     {
+        $blogUrl = (userAgency()??agency())->seo->post;
         $paginated_posts = Post::with(["galleries", "postCategories:id,parent_id,title,slug", "author"])
             ->where('agency_id', $agencyId)
             ->wherePublished(true)
             ->latest()
-            ->paginate(config('travel-sass.search_per_page'));
+            ->paginate(config('travel-sass.search_per_page'))->withPath($blogUrl);
 
         $this->redisService->set('paginated_posts_'.(request('page') ?? 1), $paginated_posts);
         $posts = collect($paginated_posts->items())->map(function ($post) {
