@@ -135,7 +135,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                             'map' => ($map && ($map['iframe'] || $map['map_image'])) ? true : false,
                             'other_infos' => $other_info != 'null' && $other_info && json_decode($other_info)->blocks ? true : false,
                             'reviews' => ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews) ? true : false,
-                            'packages' => $packages && count($packages) ? true : false,
+                            'packages' => $packages && count($packages) && ($tripType != 'single day') ? true : false,
                         ]" />
                     </div>
                     @if ($hasTripDescription)
@@ -546,7 +546,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                 <div class="border-b border-[rgb(var(--base-color-30))] mb-4"></div>
                 <div class="">
                     <label class="text-tc_sm px-8 font-semibold text-[rgb(var(--base-color-100))]">
-                        Select a Package:
+                        {{ $translations['Choose a Package'] }}:
                     </label>
                     <div class="px-8 space-y-2 mt-2">
 
