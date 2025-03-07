@@ -280,7 +280,7 @@ class TripFrontController extends Controller
     }
 
     public function getAltitudeChart($tripId, $agencyId){
-        $altitudeChartConfigs = AltitudeChartConfig::select('position','theme_color')->where(['agency_id'=> $agencyId, 'is_enabled'=> true])->first();
+        $altitudeChartConfigs = AltitudeChartConfig::select('position','theme_color','altitude_unit')->where(['agency_id'=> $agencyId, 'is_enabled'=> true])->first();
         if($altitudeChartConfigs){
             $altitudeCharts = TourAltitudeChart::with([
                 'itinerary:id,day',
