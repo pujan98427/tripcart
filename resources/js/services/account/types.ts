@@ -119,6 +119,9 @@ export type Agency = {
     accept_deposit_payment?: boolean | null;
     deposit_type?: string | null;
     deposit_value?: string | null;
+    discount_on_full_payment?: boolean | null;
+    discount_on_full_payment_value?: number | null;
+    discount_on_full_payment_description?: string | null;
 };
 
 export type WebsiteInfo = {

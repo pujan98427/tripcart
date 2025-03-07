@@ -22,7 +22,9 @@ const toast = createToaster();
 const depositType = ref("percentage");
 const depositValue = ref("");
 const duePaymentReminder = ref("7");
-const checkoutMessage = ref("Please ensure the remaining payment is made by {payment_due_date} to confirm your booking.");
+const checkoutMessage = ref(
+    "Please ensure the remaining payment is made by {payment_due_date} to confirm your booking.",
+);
 const acceptDepositPayment = ref(false);
 const depositForLateBookings = ref(false);
 const submitting = ref(false);
@@ -39,6 +41,10 @@ const storeDepositPayment = async () => {
             duePaymentReminder: duePaymentReminder.value,
             checkoutMessage: checkoutMessage.value,
             depositForLateBookings: depositForLateBookings.value,
+            discountOnFullPayment: discountOnFullPayment.value,
+            discountOnFullPaymentValue: discountOnFullPaymentValue.value,
+            discountOnFullPaymentDescription:
+                discountOnFullPaymentDescription.value,
         };
         const response = await saveDepositPayment(formData);
         if (response.status === 200) {
@@ -69,6 +75,12 @@ const oldDepositData = ref({
     checkoutMessage: "",
     depositForLateBookings: false,
 });
+
+//discount on full payment fields
+const discountOnFullPayment = ref(false);
+const discountOnFullPaymentValue = ref(null);
+const discountOnFullPaymentDescription = ref("");
+
 onMounted(async () => {
     // await store.dispatchGetAgencyProfile();
     if (
@@ -79,28 +91,50 @@ onMounted(async () => {
             store.companyProfile.accept_deposit_payment;
         depositType.value = store.companyProfile.deposit_type;
         depositValue.value = store.companyProfile.deposit_value;
-        duePaymentReminder.value = store.companyProfile.due_payment_reminder || "7";
-        checkoutMessage.value = store.companyProfile.checkout_message || "Please ensure the remaining payment is made by {payment_due_date} to confirm your booking.";
-        depositForLateBookings.value = store.companyProfile.deposit_for_late_bookings;
+        duePaymentReminder.value =
+            store.companyProfile.due_payment_reminder || "7";
+        checkoutMessage.value =
+            store.companyProfile.checkout_message ||
+            "Please ensure the remaining payment is made by {payment_due_date} to confirm your booking.";
+        depositForLateBookings.value =
+            store.companyProfile.deposit_for_late_bookings;
         setOldDepositData(
             store.companyProfile.accept_deposit_payment,
             store.companyProfile.deposit_type,
             store.companyProfile.deposit_value,
             store.companyProfile.due_payment_reminder,
-            store.companyProfile.checkout_message || "Please ensure the remaining payment is made by {payment_due_date} to confirm your booking.",
+            store.companyProfile.checkout_message ||
+                "Please ensure the remaining payment is made by {payment_due_date} to confirm your booking.",
             store.companyProfile.deposit_for_late_bookings,
         );
     }
     currency.value = store.companyProfile.currency;
+
+    // discount on full payment
+    discountOnFullPayment.value =
+        store.companyProfile.discount_on_full_payment || false;
+    discountOnFullPaymentValue.value =
+        store.companyProfile.discount_on_full_payment_value || "";
+    discountOnFullPaymentDescription.value =
+        store.companyProfile.discount_on_full_payment_description || "";
 });
 
-const setOldDepositData = (acceptDepositPayment, type, value, duePaymentReminder, checkoutMessage, depositForLateBookings) => {
+const setOldDepositData = (
+    acceptDepositPayment,
+    type,
+    value,
+    duePaymentReminder,
+    checkoutMessage,
+    depositForLateBookings,
+) => {
     oldDepositData.value = {
         acceptDepositPayment: acceptDepositPayment,
         type: type,
         value: value,
         duePaymentReminder: duePaymentReminder || "7",
-        checkoutMessage: checkoutMessage || "Please ensure the remaining payment is made by {payment_due_date} to confirm your booking.",
+        checkoutMessage:
+            checkoutMessage ||
+            "Please ensure the remaining payment is made by {payment_due_date} to confirm your booking.",
         depositForLateBookings: depositForLateBookings,
     };
 };
@@ -121,6 +155,7 @@ const validationErrors = ref<validationErrorsType>({
     duePaymentReminder: [],
     checkoutMessage: [],
     depositForLateBookings: [],
+    discountOnFullPaymentValue: [],
 });
 
 interface validationErrorsType {
@@ -129,6 +164,7 @@ interface validationErrorsType {
     duePaymentReminder?: string[];
     checkoutMessage?: string[];
     depositForLateBookings?: string[];
+    discountOnFullPaymentValue?: string[];
 }
 </script>
 <template>
@@ -271,7 +307,10 @@ interface validationErrorsType {
                             </div>
                         </div>
 
-                        <div class="flex flex-col tablet-md:flex-row gap-4" v-if="acceptDepositPayment">
+                        <div
+                            class="flex flex-col tablet-md:flex-row gap-4"
+                            v-if="acceptDepositPayment"
+                        >
                             <div
                                 class="basis-[250px] inline-flex items-center gap-1.5"
                             >
@@ -289,29 +328,40 @@ interface validationErrorsType {
                                             :centerMode="true"
                                             :bottomMode="true"
                                         >
-                                        This feature sets when automated reminders are sent before a payment is due. 
+                                            This feature sets when automated
+                                            reminders are sent before a payment
+                                            is due.
                                         </ToolTip>
                                     </span>
                                 </label>
                             </div>
                             <div class="w-full">
                                 <div class="flex max-w-[155px]">
-                                <div class="bg-base-20 rounded w-full">
-                                    <Input
-                                        v-model.number="duePaymentReminder"
-                                        class=" remove-spin-button max-w-[80px] !rounded border-r-0 !rounded-r-[0]"
-                                        type="number"
-                                    />
-                                    <label class="text-sm py-2.5 px-3.5" for="">Day(s)</label>
-                                </div>
+                                    <div class="bg-base-20 rounded w-full">
+                                        <Input
+                                            v-model.number="duePaymentReminder"
+                                            class="remove-spin-button max-w-[80px] !rounded border-r-0 !rounded-r-[0]"
+                                            type="number"
+                                        />
+                                        <label
+                                            class="text-sm py-2.5 px-3.5"
+                                            for=""
+                                            >Day(s)</label
+                                        >
+                                    </div>
                                 </div>
                                 <ValidationError
-                                    :errors="validationErrors.duePaymentReminder"
+                                    :errors="
+                                        validationErrors.duePaymentReminder
+                                    "
                                 />
                             </div>
                         </div>
-                        
-                        <div class="flex flex-col tablet-md:flex-row gap-4" v-if="acceptDepositPayment">
+
+                        <div
+                            class="flex flex-col tablet-md:flex-row gap-4"
+                            v-if="acceptDepositPayment"
+                        >
                             <div
                                 class="basis-[250px] inline-flex items-center gap-1.5"
                             >
@@ -334,7 +384,10 @@ interface validationErrorsType {
                             </div>
                         </div>
 
-                        <div class="flex flex-col tablet-md:flex-row gap-4" v-if="acceptDepositPayment">
+                        <div
+                            class="flex flex-col tablet-md:flex-row gap-4"
+                            v-if="acceptDepositPayment"
+                        >
                             <div
                                 class="basis-[250px] inline-flex items-center gap-1.5"
                             >
@@ -352,18 +405,179 @@ interface validationErrorsType {
                                             :centerMode="true"
                                             :bottomMode="true"
                                         >
-                                            This feature hides the deposit payment option for bookings made within the set due payment reminder days, ensuring full payment is required.
+                                            This feature hides the deposit
+                                            payment option for bookings made
+                                            within the set due payment reminder
+                                            days, ensuring full payment is
+                                            required.
                                         </ToolTip>
                                     </span>
                                 </label>
                             </div>
                             <div class="flex items-center w-full space-x-4">
-                                <switch-toggle v-model="depositForLateBookings" />
+                                <switch-toggle
+                                    v-model="depositForLateBookings"
+                                />
                             </div>
                         </div>
 
                         <div class="border-t border-base-20 mt-6 mb-8"></div>
 
+                        <div
+                            class="relative border border-base-20 rounded-2xl p-1"
+                        >
+                            <!--v-if-->
+                            <div class="space-y-5 px-6 pt-4 pb-6">
+                                <div
+                                    class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                >
+                                    <div class="basis-[280px]">
+                                        <label
+                                            class="text-sm font-medium text-base-100"
+                                            for="package_type"
+                                            >Discount on Full Payment
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="!z-[99999]"
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >
+                                                    This feature hides the
+                                                    deposit payment option for
+                                                    bookings made within the set
+                                                    due payment reminder days,
+                                                    ensuring full payment is
+                                                    required.
+                                                </ToolTip>
+                                            </span>
+                                        </label>
+                                    </div>
+                                    <div class="flex-1 space-x-4">
+                                        <SwitchToggle
+                                            v-model="discountOnFullPayment"
+                                        />
+                                    </div>
+                                </div>
+                                <div
+                                    class="bg-base-20 space-y-4 p-6 rounded-2xl"
+                                    v-if="discountOnFullPayment"
+                                >
+                                    <div
+                                        class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                    >
+                                        <div
+                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                for="currency"
+                                                class="text-sm font-medium text-base-100"
+                                            >
+                                                Discount
+                                                <span
+                                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                                >
+                                                    <HelpToolSvg />
+                                                    <ToolTip
+                                                        class="!z-[99999]"
+                                                        :centerMode="true"
+                                                        :bottomMode="true"
+                                                    >
+                                                        This feature hides the
+                                                        deposit payment option
+                                                        for bookings made within
+                                                        the set due payment
+                                                        reminder days, ensuring
+                                                        full payment is
+                                                        required.
+                                                    </ToolTip>
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div
+                                                class="flex items-center bg-white gap-1.5 max-w-[320px] px-1 rounded border border-base-30"
+                                            >
+                                                <span
+                                                    v-if="
+                                                        depositType !==
+                                                            'percentage' &&
+                                                        currency.length > 0
+                                                    "
+                                                    class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                                    >{{ currency }}</span
+                                                >
+                                                <Input
+                                                    id="full_payment_discount"
+                                                    class="w-full border-transparent h-[42px] remove-spin-button"
+                                                    type="number"
+                                                    v-model="
+                                                        discountOnFullPaymentValue
+                                                    "
+                                                />
+                                                <span
+                                                    class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                                    >%</span
+                                                >
+                                            </div>
+                                            <ValidationError
+                                                :errors="
+                                                    validationErrors.discountOnFullPaymentValue
+                                                "
+                                            />
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                    >
+                                        <div
+                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                for="currency"
+                                                class="text-sm font-medium text-base-100"
+                                            >
+                                                Description
+                                                <span
+                                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                                >
+                                                    <HelpToolSvg />
+                                                    <ToolTip
+                                                        class="!z-[99999]"
+                                                        :centerMode="true"
+                                                        :bottomMode="true"
+                                                    >
+                                                        This feature hides the
+                                                        deposit payment option
+                                                        for bookings made within
+                                                        the set due payment
+                                                        reminder days, ensuring
+                                                        full payment is
+                                                        required.
+                                                    </ToolTip>
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div
+                                                class="flex items-center bg-white gap-1.5 px-1 rounded border border-base-30"
+                                            >
+                                                <Input
+                                                    id="full_payment_discount"
+                                                    class="w-full border-transparent h-[42px] remove-spin-button"
+                                                    type="text"
+                                                    v-model="
+                                                        discountOnFullPaymentDescription
+                                                    "
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                         <Button
                             :loading="submitting"
                             type="submit"
