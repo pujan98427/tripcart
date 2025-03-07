@@ -296,10 +296,9 @@ class TripFrontController extends Controller
                 $trekInfos = collect($chart->itinerary->infos);
                 $trekDistance = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-distance')?->value ?? '';
                 $trekDuration = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-duration')?->value ?? '';
-                $isMultiLocation = count($chart->locations) > 1;
             
                 return collect($chart->locations)->map(fn($location) => [
-                    'x'        => "Day {$chart->itinerary->day} {$location['name']}" . ($isMultiLocation ? " ($trekDuration)" : ""),
+                    'x'        => "Day {$chart->itinerary->day} {$location['name']}",
                     'y'        => $location['altitude'],
                     'place'    => $location['name'],
                     'duration' => $trekDuration,
