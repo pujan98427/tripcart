@@ -369,6 +369,8 @@ const allMenuItems = [
             "redirection",
             "custom-css",
             "import",
+            "altitude-chart",
+            "itinerary-info",
         ],
         submenu: [
             {
@@ -389,6 +391,8 @@ const allMenuItems = [
                     "custom-scripts",
                     "redirection",
                     "custom-css",
+                    "altitude-chart",
+                    "itinerary-info",
                 ],
             },
             {

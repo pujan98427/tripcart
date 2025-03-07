@@ -32,6 +32,44 @@
                 x-transition:leave-end="opacity-0 scale-95" >
                 <div class="mt-6 md:pr-8">
                     <div class="space-y-6">
+                        <!-- Itinerary Info -->
+                        @if (true) 
+                            @php
+                                $trekInfo = [
+                                    [
+                                        'title' => 'Trek Distance',
+                                        'value' => '6.5km / 4.04 miles'
+                                    ],
+                                    [
+                                        'title' => 'Elevation Gain',
+                                        'value' => '850m / 2,789ft'
+                                    ],
+                                    [
+                                        'title' => 'Duration',
+                                        'value' => '5-6 hours'
+                                    ],
+                                    [
+                                        'title' => 'Difficulty',
+                                        'value' => 'Moderate'
+                                    ],
+                                    [
+                                        'title' => 'Transportation',
+                                        'value' => '40/20 minutes'
+                                    ],
+                                ];
+                            @endphp
+                            <div class="flex items-center flex-wrap gap-6 divide-x-[1px] divide-[rgb(var(--base-color-30))]">
+                                @foreach($trekInfo as $info)
+                                <div class="space-y-1 pl-6 first:pl-0">
+                                    <x-svgs.EasyIcon />
+                                    <div class="space-y-0.5">
+                                        <span class="block text-tc_xs leading-6">{{ $info['title'] }}</span>
+                                        <span class="block text-tc_sm leading-6 font-bold text-[rgb(var(--primary-color-100))]">{{ $info['value'] }}</span>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                        @endif
                         <div class="editor-content">
 {{--                            <x-editor-description :content="$description" />--}}
                             <div id="editorJsItinerary{{$itinerary_index}}"></div>

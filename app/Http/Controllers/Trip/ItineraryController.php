@@ -7,9 +7,11 @@ use App\Http\Requests\Trip\ItineraryRequest;
 use App\Http\Requests\Trip\ItineraryTitleRequest;
 use App\Http\Resources\Trip\TripItineraryResource;
 use App\Models\Galleryable;
+use App\Models\Tour\ItineraryInfo;
 use App\Models\Trip;
 use App\Models\TripItinerary;
 use App\Models\TripMeal;
+use App\Models\Widget\AltitudeChartConfig;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
@@ -58,7 +60,31 @@ class ItineraryController extends Controller
                 }
                 $tripItinerary = TripItinerary::create($data);
                 $tripItinerary->meals()->attach($data['meals']);
-
+                if (isset($data['info']) && !empty($data['info']) && $data['info'] != null) {
+                    collect($data['info'])
+                        ->filter(fn($info) => !empty($info['value']))
+                        ->each(function($info) use ($tripItinerary) {
+                            $tripItinerary->info()->create($info + [
+                                'agency_id' => userAgency('id'),
+                                'trip_itinerary_id' => $tripItinerary->id
+                            ]);
+                        });
+                }
+                if (isset($data['altitude_chart']) && !empty($data['altitude_chart']) && $data['altitude_chart'] != null && $data['altitude_chart']['locations']) {
+                    $altitudeChartConfig = AltitudeChartConfig::select('is_enabled','altitude_unit','theme_color')->where('agency_id', userAgency('id'))->first();
+                    $altitudeChartLocations = collect($data['altitude_chart']['locations'])->map(function ($location) use ($altitudeChartConfig) {
+                        return [
+                            'name' => $location['name'] ?? '',
+                            'altitude' => $location['altitude'] ?? '',
+                            'altitude_unit' => $location['altitude_unit'] ?? $altitudeChartConfig->altitude_unit ?? '',
+                        ];
+                    })->toArray();
+                    $tripItinerary->altitudeChart()->create([
+                        'agency_id' => userAgency('id'),
+                        'trip_id' => $trip->id,
+                        'locations' => $altitudeChartLocations
+                    ]);
+                }
                 $selectedImageIds = array_map(function ($image) {
                     return $image['id'];
                 }, $data['selectedImages'] ?? []);
@@ -70,6 +96,7 @@ class ItineraryController extends Controller
                 }
             }
         } catch (\Exception $e) {
+            \Log::info($e->getMessage());
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
 
@@ -117,10 +144,21 @@ class ItineraryController extends Controller
 
     public function getTripItineraries(string $tripSlug): JsonResponse
     {
-        $trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
-
+        $trip = Trip::with(['itineraries.altitudeChart','itineraries.info.itineraryInfo'])->whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
+        $altitudeChartConfig = AltitudeChartConfig::select('is_enabled','altitude_unit','theme_color')->where('agency_id', userAgency('id'))->first();
+        $itineraryInfos = ItineraryInfo::where(['agency_id'=> userAgency('id'), 'status'=> true])->get();
+        $itineraryInfo = $itineraryInfos->map(function($info) {
+            return [
+                'itinerary_info_id' => $info->id,
+                'name' => $info->name,
+                'icon' => $info->icon,
+                'value' => ''
+            ];
+        });
         return ApiResponse::success([
-            'trip_itineraries' => TripItineraryResource::collection($trip->itineraries()->get())
+            'trip_itineraries' => TripItineraryResource::collection($trip->itineraries),
+            'altitude_chart_config' => $altitudeChartConfig,
+            'itinerary_infos' => $itineraryInfo
         ]);
     }
 }
