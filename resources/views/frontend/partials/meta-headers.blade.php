@@ -152,6 +152,9 @@
     $paymentGateways = acceptedPaymentGateways() ?? "";
     $paymentGateways = $paymentGateways ? $paymentGateways->map(fn ($item) => $item->payment_label)->implode(", ") : "";
     $priceRange = agencyPriceRange();
+
+    $appUrl = str_replace(array("http://", "https://"), "", env("APP_URL"));
+    $logo = str_replace($appUrl, hostOrigin(), $logo);
 @endphp
 
 @if (request()->route()->getName() === "trip.detail")
