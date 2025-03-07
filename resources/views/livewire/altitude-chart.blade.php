@@ -29,7 +29,13 @@
             </span>
         </label>
     </div>
-    <div class="altitude-chart mx-auto">
+    <div class="altitude-chart mx-auto relative">
+        <div class="loading-spinner absolute inset-0 flex items-center justify-center bg-white/75 z-10" style="display: none;">
+            <svg class="mr-3 -ml-1 size-8 animate-spin text-[rgb(var(--primary-color-100))]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+        </div>
         <div class="min-w-[800px] laptop-xl:min-w-full mx-auto">
             <canvas id="altitudeChart" wire:ignore></canvas>
         </div>
@@ -55,16 +61,24 @@
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const chartContainer = document.querySelector('.altitude-chart-container');
+        const loadingSpinner = document.querySelector('.loading-spinner');
         let chart = null;
         let loading = false;
-        let unit = 'meter';
+        let unit = '{{ $chartData["unit"] }}';
         let scriptsLoaded = false;
-        
+
+        // Function to update loading state
+        function setLoading(isLoading) {
+            loading = isLoading;
+            loadingSpinner.style.display = isLoading ? 'flex' : 'none';
+        }
+
         // Create intersection observer
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting && !scriptsLoaded) {
                     scriptsLoaded = true;
+                    setLoading(true);
                     loadChartScripts().then(() => {
                         initializeChart();
                     });
@@ -75,10 +89,10 @@
         }, {
             threshold: 0.1 // 10% of the element visible
         });
-        
+
         // Start observing the chart container
         observer.observe(chartContainer);
-        
+
         // Function to load scripts dynamically
         function loadChartScripts() {
             return new Promise((resolve) => {
@@ -103,14 +117,14 @@
 
         async function initializeChart() {
             try {
-                loading = true;
+                setLoading(true);
 
                 // Ensure Chart.js is loaded
                 if (typeof Chart === 'undefined') {
                     console.error('Chart.js is not loaded');
                     return;
                 }
-                
+
                 // Check if ChartDataLabels is available
                 if (typeof Chart.plugins === 'undefined' || !Chart.plugins.getAll().some(p => p.id === 'datalabels')) {
                     console.warn('ChartDataLabels plugin not properly registered');
@@ -124,7 +138,7 @@
             } catch (error) {
                 console.error('Error initializing chart:', error);
             } finally {
-                loading = false;
+                setLoading(false);
             }
 
             // Set up radio button event listeners
@@ -132,11 +146,11 @@
                 radio.addEventListener('change', function() {
                     if (this.checked) {
                         unit = this.value;
-                        
+
                         // Convert data based on selected unit
-                        const conversionFactor = unit === 'feet' ? 3.28084 : 1/3.28084;
+                        const conversionFactor = unit === 'feet' ? 3.28084 : 1 / 3.28084;
                         const fromUnit = unit === 'feet' ? 'meter' : 'feet';
-                        
+
                         if (chart) {
                             // Convert all data points
                             chart.data.datasets.forEach(dataset => {
@@ -150,7 +164,7 @@
                                     }
                                 });
                             });
-                            
+
                             chart.update();
                         }
                     }
@@ -159,12 +173,11 @@
         }
 
         function createChart(ctx, data) {
+            setLoading(true);
+
             if (chart) {
                 chart.destroy();
             }
-
-            const maxAltitude = Math.max(...data.datasets.flatMap(dataset => dataset.data.map(point => point.y)));
-            const maxAltitudeInFeet = maxAltitude + 500;
 
             const baseColor30 = getComputedStyle(document.documentElement).getPropertyValue('--base-color-30');
             const baseColor100 = getComputedStyle(document.documentElement).getPropertyValue('--base-color-100');
@@ -195,16 +208,32 @@
             const annotationLine = {
                 id: 'annotationLine',
                 afterDatasetsDraw(chart, arg, plugins) {
-                    const {ctx, tooltip, data, chartArea: {left, right, top, bottom, width, height}, scales: {x,y}} = chart;
+                    const {
+                        ctx,
+                        tooltip,
+                        data,
+                        chartArea: {
+                            left,
+                            right,
+                            top,
+                            bottom,
+                            width,
+                            height
+                        },
+                        scales: {
+                            x,
+                            y
+                        }
+                    } = chart;
 
-                    if(tooltip._active.length > 0){
+                    if (tooltip._active.length > 0) {
                         const xCoor = tooltip._active[0].element.x;
                         const yCoor = tooltip._active[0].element.y;
 
                         ctx.strokeStyle = 'rgba(0, 0, 0, 1)';
                         ctx.lineWidth = 1;
                         ctx.setLineDash([6, 6]);
-                        
+
                         ctx.beginPath();
                         ctx.moveTo(xCoor, top);
                         ctx.lineTo(xCoor, bottom);
@@ -214,7 +243,7 @@
                     }
                 }
             }
-            
+
             // Check if ChartDataLabels is defined and use it safely
             const plugins = [];
             if (window.ChartDataLabels) {
@@ -223,7 +252,7 @@
                 console.warn('ChartDataLabels plugin not found');
             }
             plugins.push(annotationLine);
-            
+
             chart = new Chart(ctx, {
                 type: 'line',
                 data: {
@@ -265,12 +294,13 @@
                     responsive: true,
                     maintainAspectRatio: true,
                     layout: {
-                        padding: 0
+                        padding: {
+                            top: 60,
+                        }
                     },
                     scales: {
                         y: {
                             beginAtZero: true,
-                            suggestedMax: maxAltitudeInFeet,
                             title: {
                                 display: true,
                                 align: 'center',
@@ -386,17 +416,17 @@
                                     const data = context.raw;
                                     const unitSuffix = unit === 'feet' ? 'ft' : 'm';
                                     let lines = [`Altitude: ${data.y}${unitSuffix}`];
-                                    
+
                                     // Add distance if available
                                     if (data.distance) {
                                         lines.push(`Distance: ${data.distance}`);
                                     }
-                                    
+
                                     // Add duration if available
                                     if (data.duration) {
                                         lines.push(`Duration: ${data.duration}`);
                                     }
-                                    
+
                                     return lines;
                                 }
                             }
@@ -407,6 +437,8 @@
                     },
                 },
             });
+
+            setLoading(false);
         }
     });
 </script>

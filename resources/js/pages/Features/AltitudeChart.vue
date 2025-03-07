@@ -81,7 +81,8 @@ onUnmounted(() => {
 });
 
 const changeColor = (colorVal) => {
-    altitudeChart.value.theme_color = colorVal.hex;
+    const { r, g, b, a } = colorVal.rgba;
+    altitudeChart.value.theme_color = `rgba(${r}, ${g}, ${b}, ${a})`;
 };
 
 async function storeAltitudeChart() {
