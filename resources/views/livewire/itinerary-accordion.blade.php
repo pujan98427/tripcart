@@ -32,6 +32,20 @@
                 x-transition:leave-end="opacity-0 scale-95" >
                 <div class="mt-6 md:pr-8">
                     <div class="space-y-6">
+                        <!-- Itinerary Info -->
+                        @if ($itineraryInfos)                             
+                            <div class="flex items-center flex-wrap gap-6 divide-x-[1px] divide-[rgb(var(--base-color-30))]">
+                                @foreach($itineraryInfos as $info)
+                                <div class="space-y-1 pl-6 first:pl-0">
+                                    <x-svgs.EasyIcon />
+                                    <div class="space-y-0.5">
+                                        <span class="block text-tc_xs leading-6">{{ $info['name'] }}</span>
+                                        <span class="block text-tc_sm leading-6 font-bold text-[rgb(var(--primary-color-100))]">{{ $info['value'] }}</span>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                        @endif
                         <div class="editor-content">
 {{--                            <x-editor-description :content="$description" />--}}
                             <div id="editorJsItinerary{{$itinerary_index}}"></div>

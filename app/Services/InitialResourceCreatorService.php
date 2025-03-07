@@ -13,7 +13,9 @@ use App\Models\GatewayMethodConset;
 use App\Models\Page;
 use App\Models\PaymentGateway;
 use App\Models\PaymentLabel;
+use App\Models\Tour\ItineraryInfo;
 use App\Models\TripInfo;
+use App\Models\Widget\AltitudeChartConfig;
 use App\Repositories\PageLayoutRepository;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
@@ -34,6 +36,7 @@ class InitialResourceCreatorService
         $contactFormId = static::createContactForm($user, $agency);
         static::createTermsConditionPage($agency, $contactFormId);
         static::createDefaultHomePage($user, $agency);
+        static::createItineraryInfo($agency);
     }
 
     /*
@@ -626,4 +629,19 @@ class InitialResourceCreatorService
             $page->userPageBlocks()->createMany($userPageBlocksData);
         }
     }
+
+    public static function createItineraryInfo($agency): void
+    {
+        $itineryInfos = [
+            ['name' => 'Trek Distance', "icon" => "person-hiking", 'slug' => 'trek-distance', 'status' => false, 'is_deletable' => false],
+            ['name' => 'Highest Altitude', "icon" => "mountain-sun", 'slug' => 'highest-altitude', 'status' => false, 'is_deletable' => false],
+            ['name' => 'Trek Duration', "icon" => "hourglass", 'slug' => 'trek-duration', 'status' => false, 'is_deletable' => false],
+            ['name' => 'Transporation', "icon" => "bus-simple", 'slug' => 'transporation', 'status' => false, 'is_deletable' => false],
+        ];
+        foreach ($itineryInfos as $config) {
+            ItineraryInfo::updateOrCreate(['slug' => $config['slug'], 'agency_id' => $agency->id], $config);
+        }
+        AltitudeChartConfig::updateOrCreate(['agency_id' => $agency->id], ['is_enabled' => false, 'title' => 'Altitude Chart', 'description' => 'Configure the settings for the Altitude chart for your tours.', 'position' => 'above-itinerary', 'theme_color' => '#018BFF', 'altitude_unit' => 'meter']);
+    }
+    
 }
