@@ -52,317 +52,362 @@
 </style>
 @endpush
 @push("scripts")
-<script src="{{ asset("js/chart.min.js") }}"></script>
-<script src="{{ asset("js/chartjs-plugin-datalabels.min.js") }}"></script>
 <script>
-    let chart = null;
-    let loading = false;
-    let unit = 'meter';
-
-    async function initializeChart() {
-        try {
-            loading = true;
-
-            // Ensure Chart.js is loaded (if needed)
-            if (typeof Chart === 'undefined') {
-                console.error('Chart.js is not loaded');
-                return;
-            }
-
-            const ctx = document
-                .getElementById('altitudeChart')
-                .getContext('2d');
-            createChart(ctx, @json($chartData));
-        } catch (error) {
-            console.error('Error initializing chart:', error);
-        } finally {
-            loading = false;
-        }
-
-        // Set up radio button event listeners
-        document.querySelectorAll('input[name="altitude_unit"]').forEach(radio => {
-            radio.addEventListener('change', function() {
-                if (this.checked) {
-                    unit = this.value;
-                    
-                    // Convert data based on selected unit
-                    const conversionFactor = unit === 'feet' ? 3.28084 : 1/3.28084;
-                    const fromUnit = unit === 'feet' ? 'meter' : 'feet';
-                    
-                    if (chart) {
-                        // Convert all data points
-                        chart.data.datasets.forEach(dataset => {
-                            dataset.data.forEach(dataPoint => {
-                                if (fromUnit === 'meter') {
-                                    // Convert from meters to feet
-                                    dataPoint.y = Math.round(dataPoint.y * conversionFactor);
-                                } else {
-                                    // Convert from feet to meters
-                                    dataPoint.y = Math.round(dataPoint.y * conversionFactor);
-                                }
-                            });
-                        });
-                        
-                        chart.update();
-                    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const chartContainer = document.querySelector('.altitude-chart-container');
+        let chart = null;
+        let loading = false;
+        let unit = 'meter';
+        let scriptsLoaded = false;
+        
+        // Create intersection observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !scriptsLoaded) {
+                    scriptsLoaded = true;
+                    loadChartScripts().then(() => {
+                        initializeChart();
+                    });
+                    // Disconnect observer after loading
+                    observer.disconnect();
                 }
             });
+        }, {
+            threshold: 0.1 // 10% of the element visible
         });
-    }
-
-    function createChart(ctx, data) {
-        if (chart) {
-            chart.destroy();
+        
+        // Start observing the chart container
+        observer.observe(chartContainer);
+        
+        // Function to load scripts dynamically
+        function loadChartScripts() {
+            return new Promise((resolve) => {
+                // First load Chart.js
+                const chartScript = document.createElement('script');
+                chartScript.src = "{{ asset('js/chart.min.js') }}";
+                chartScript.async = true;
+                chartScript.onload = () => {
+                    // Then load DataLabels plugin after Chart.js is loaded
+                    const dataLabelsScript = document.createElement('script');
+                    dataLabelsScript.src = "{{ asset('js/chartjs-plugin-datalabels.min.js') }}";
+                    dataLabelsScript.async = true;
+                    dataLabelsScript.onload = () => {
+                        // Wait a moment to ensure plugins are registered
+                        setTimeout(resolve, 100);
+                    };
+                    document.head.appendChild(dataLabelsScript);
+                };
+                document.head.appendChild(chartScript);
+            });
         }
 
-        const maxAltitude = Math.max(...data.datasets.flatMap(dataset => dataset.data.map(point => point.y)));
-        const maxAltitudeInFeet = maxAltitude + 500;
+        async function initializeChart() {
+            try {
+                loading = true;
 
-        const baseColor30 = getComputedStyle(document.documentElement).getPropertyValue('--base-color-30');
-        const baseColor100 = getComputedStyle(document.documentElement).getPropertyValue('--base-color-100');
-        const baseColor50 = getComputedStyle(document.documentElement).getPropertyValue('--base-color-50');
-        const borderColor = baseColor30 || '15, 29, 35';
-        const labelColor = baseColor50 || '15, 29, 35';
-        const textColor = baseColor100 || '15, 29, 35';
+                // Ensure Chart.js is loaded
+                if (typeof Chart === 'undefined') {
+                    console.error('Chart.js is not loaded');
+                    return;
+                }
+                
+                // Check if ChartDataLabels is available
+                if (typeof Chart.plugins === 'undefined' || !Chart.plugins.getAll().some(p => p.id === 'datalabels')) {
+                    console.warn('ChartDataLabels plugin not properly registered');
+                }
 
-        let width, height, gradient;
-
-        function getGradient(ctx, chartArea) {
-            const chartWidth = chartArea.right - chartArea.left;
-            const chartHeight = chartArea.bottom - chartArea.top;
-            if (!gradient || width !== chartWidth || height !== chartHeight) {
-                // Create the gradient because this is either the first render
-                // or the size of the chart has changed
-                width = chartWidth;
-                height = chartHeight;
-                gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
-                gradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
-                gradient.addColorStop(0.5, `rgba(${data.bgColor}, 0.1)`);
-                gradient.addColorStop(1, `rgba(${data.bgColor}, 0.25)`);
+                const ctx = document
+                    .getElementById('altitudeChart')
+                    .getContext('2d');
+                const chartData = JSON.parse('{!! json_encode($chartData, JSON_HEX_TAG) !!}');
+                createChart(ctx, chartData);
+            } catch (error) {
+                console.error('Error initializing chart:', error);
+            } finally {
+                loading = false;
             }
 
-            return gradient;
+            // Set up radio button event listeners
+            document.querySelectorAll('input[name="altitude_unit"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    if (this.checked) {
+                        unit = this.value;
+                        
+                        // Convert data based on selected unit
+                        const conversionFactor = unit === 'feet' ? 3.28084 : 1/3.28084;
+                        const fromUnit = unit === 'feet' ? 'meter' : 'feet';
+                        
+                        if (chart) {
+                            // Convert all data points
+                            chart.data.datasets.forEach(dataset => {
+                                dataset.data.forEach(dataPoint => {
+                                    if (fromUnit === 'meter') {
+                                        // Convert from meters to feet
+                                        dataPoint.y = Math.round(dataPoint.y * conversionFactor);
+                                    } else {
+                                        // Convert from feet to meters
+                                        dataPoint.y = Math.round(dataPoint.y * conversionFactor);
+                                    }
+                                });
+                            });
+                            
+                            chart.update();
+                        }
+                    }
+                });
+            });
         }
 
-        const annotationLine = {
-            id: 'annotationLine',
-            afterDatasetsDraw(chart, arg, plugins) {
-                const {ctx, tooltip, data, chartArea: {left, right, top, bottom, width, height}, scales: {x,y}} = chart;
+        function createChart(ctx, data) {
+            if (chart) {
+                chart.destroy();
+            }
 
-                if(tooltip._active.length > 0){
-                    const xCoor = tooltip._active[0].element.x;
-                    const yCoor = tooltip._active[0].element.y;
+            const maxAltitude = Math.max(...data.datasets.flatMap(dataset => dataset.data.map(point => point.y)));
+            const maxAltitudeInFeet = maxAltitude + 500;
 
-                    ctx.strokeStyle = 'rgba(0, 0, 0, 1)';
-                    ctx.lineWidth = 1;
-                    ctx.setLineDash([6, 6]);
-                    
-                    ctx.beginPath();
-                    ctx.moveTo(xCoor, top);
-                    ctx.lineTo(xCoor, bottom);
-                    ctx.stroke();
+            const baseColor30 = getComputedStyle(document.documentElement).getPropertyValue('--base-color-30');
+            const baseColor100 = getComputedStyle(document.documentElement).getPropertyValue('--base-color-100');
+            const baseColor50 = getComputedStyle(document.documentElement).getPropertyValue('--base-color-50');
+            const borderColor = baseColor30 || '15, 29, 35';
+            const labelColor = baseColor50 || '15, 29, 35';
+            const textColor = baseColor100 || '15, 29, 35';
 
-                    ctx.setLineDash([]);
+            let width, height, gradient;
+
+            function getGradient(ctx, chartArea) {
+                const chartWidth = chartArea.right - chartArea.left;
+                const chartHeight = chartArea.bottom - chartArea.top;
+                if (!gradient || width !== chartWidth || height !== chartHeight) {
+                    // Create the gradient because this is either the first render
+                    // or the size of the chart has changed
+                    width = chartWidth;
+                    height = chartHeight;
+                    gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+                    gradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                    gradient.addColorStop(0.5, `rgba(${data.bgColor}, 0.1)`);
+                    gradient.addColorStop(1, `rgba(${data.bgColor}, 0.25)`);
+                }
+
+                return gradient;
+            }
+
+            const annotationLine = {
+                id: 'annotationLine',
+                afterDatasetsDraw(chart, arg, plugins) {
+                    const {ctx, tooltip, data, chartArea: {left, right, top, bottom, width, height}, scales: {x,y}} = chart;
+
+                    if(tooltip._active.length > 0){
+                        const xCoor = tooltip._active[0].element.x;
+                        const yCoor = tooltip._active[0].element.y;
+
+                        ctx.strokeStyle = 'rgba(0, 0, 0, 1)';
+                        ctx.lineWidth = 1;
+                        ctx.setLineDash([6, 6]);
+                        
+                        ctx.beginPath();
+                        ctx.moveTo(xCoor, top);
+                        ctx.lineTo(xCoor, bottom);
+                        ctx.stroke();
+
+                        ctx.setLineDash([]);
+                    }
                 }
             }
-        }
-        
-        chart = new Chart(ctx, {
-            type: 'line',
-            data: {
-                ...data,
-                datasets: data.datasets.map(dataset => ({
-                    ...dataset,
-                    backgroundColor: function(context) {
-                        const chart = context.chart;
-                        const {
-                            ctx,
-                            chartArea
-                        } = chart;
+            
+            // Check if ChartDataLabels is defined and use it safely
+            const plugins = [];
+            if (window.ChartDataLabels) {
+                plugins.push(window.ChartDataLabels);
+            } else {
+                console.warn('ChartDataLabels plugin not found');
+            }
+            plugins.push(annotationLine);
+            
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    ...data,
+                    datasets: data.datasets.map(dataset => ({
+                        ...dataset,
+                        backgroundColor: function(context) {
+                            const chart = context.chart;
+                            const {
+                                ctx,
+                                chartArea
+                            } = chart;
 
-                        if (!chartArea) {
-                            // This case happens on initial chart load
-                            return;
-                        }
-                        return getGradient(ctx, chartArea);
-                    },
-                    parsing: {
-                        yAxisKey: 'y',
-                        xAxisKey: 'x',
-                    },
-                    borderWidth: 3,
-                    borderColor: `rgb(${data.bgColor})`,
-                    pointBackgroundColor: '#fff',
-                    pointBorderColor: `rgb(${data.bgColor})`,
-                    pointStyle: 'circle',
-                    pointRadius: 6,
-                    pointHoverRadius: 8,
-                    pointHoverBackgroundColor: '#fff',
-                    tension: 0.4,
-                    fill: true,
-                })),
-            },
-            plugins: [ChartDataLabels, annotationLine],
-            options: {
-                showAllTooltips: true,
-                responsive: true,
-                maintainAspectRatio: true,
-                layout: {
-                    padding: 0
+                            if (!chartArea) {
+                                // This case happens on initial chart load
+                                return;
+                            }
+                            return getGradient(ctx, chartArea);
+                        },
+                        parsing: {
+                            yAxisKey: 'y',
+                            xAxisKey: 'x',
+                        },
+                        borderWidth: 3,
+                        borderColor: `rgb(${data.bgColor})`,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: `rgb(${data.bgColor})`,
+                        pointStyle: 'circle',
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        pointHoverBackgroundColor: '#fff',
+                        tension: 0.4,
+                        fill: true,
+                    })),
                 },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        suggestedMax: maxAltitudeInFeet,
-                        title: {
-                            display: true,
-                            align: 'center',
-                            text: "Altitude",
-                            color: `rgb(${textColor})`,
-                            font: {
-                                size: 14
-                            },
-                            padding: 0,
-                        },
-                        border: {
-                            color: `rgb(${borderColor})`,
-                        },
-                        grid: {
-                            color: `rgb(${borderColor})`,
-                        },
-                        ticks: {
-                            color: `rgb(${labelColor})`,
-                            font: {
-                                size: 14
-                            },
-                            beginAtZero: true,
-                            padding: 20,
-                            autoSkip: false,
-                            maxRotation: 0,
-                            minRotation: 0,
-
-                        }
+                plugins: plugins,
+                options: {
+                    showAllTooltips: true,
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    layout: {
+                        padding: 0
                     },
-                    x: {
-                        border: {
-                            dash: [6, 6],
-                            color: `rgb(${borderColor})`,
-                        },
-                        grid: {
-                            color: `rgb(${borderColor})`,
-                        },
-                        ticks: {
-                            color: `rgb(${labelColor})`,
-                            font: {
-                                size: 14
-                            },
-                            callback: function(val, index) {
-                                const label = this.getLabelForValue(val);
-                                const parts = label.split(' ');
-                                if (parts.length <= 2) {
-                                    return label;
-                                }
-                                return [parts[0] + ' ' + parts[1], parts[2]];
-                            },
+                    scales: {
+                        y: {
                             beginAtZero: true,
-                            padding: 20,
-                            autoSkip: false,
-                            maxRotation: 0,
-                            minRotation: 0
-                        }
-                    },
-
-                },
-                plugins: {
-                    datalabels: {
-                        labels: {
-                            name: {
+                            suggestedMax: maxAltitudeInFeet,
+                            title: {
+                                display: true,
+                                align: 'center',
+                                text: "Altitude",
                                 color: `rgb(${textColor})`,
-                                align: "top",
-                                offset: 28,
                                 font: {
-                                    size: 14,
-                                    lineHeight: 1.7
+                                    size: 14
                                 },
-                                formatter: function(value, context) {
-                                    const data = context.chart.data.datasets[context.datasetIndex].data[context.dataIndex];
-                                    return `${data.place}`;
-                                }
+                                padding: 0,
                             },
-                            value: {
-                                color: `rgb(${textColor})`,
-                                align: "top",
-                                offset: 4,
+                            border: {
+                                color: `rgb(${borderColor})`,
+                            },
+                            grid: {
+                                color: `rgb(${borderColor})`,
+                            },
+                            ticks: {
+                                color: `rgb(${labelColor})`,
                                 font: {
-                                    size: 14,
-                                    weight: "bold",
-                                    lineHeight: 1.7
+                                    size: 14
                                 },
-                                padding: 4,
-                                formatter: function(value, context) {
-                                    const data = context.chart.data.datasets[context.datasetIndex].data[context.dataIndex];
+                                beginAtZero: true,
+                                padding: 20,
+                                autoSkip: false,
+                                maxRotation: 0,
+                                minRotation: 0,
+
+                            }
+                        },
+                        x: {
+                            border: {
+                                dash: [6, 6],
+                                color: `rgb(${borderColor})`,
+                            },
+                            grid: {
+                                color: `rgb(${borderColor})`,
+                            },
+                            ticks: {
+                                color: `rgb(${labelColor})`,
+                                font: {
+                                    size: 14
+                                },
+                                callback: function(val, index) {
+                                    const label = this.getLabelForValue(val);
+                                    const parts = label.split(' ');
+                                    if (parts.length <= 2) {
+                                        return label;
+                                    }
+                                    return [parts[0] + ' ' + parts[1], parts[2]];
+                                },
+                                beginAtZero: true,
+                                padding: 20,
+                                autoSkip: false,
+                                maxRotation: 0,
+                                minRotation: 0
+                            }
+                        },
+
+                    },
+                    plugins: {
+                        datalabels: {
+                            labels: {
+                                name: {
+                                    color: `rgb(${textColor})`,
+                                    align: "top",
+                                    offset: 28,
+                                    font: {
+                                        size: 14,
+                                        lineHeight: 1.7
+                                    },
+                                    formatter: function(value, context) {
+                                        const data = context.chart.data.datasets[context.datasetIndex].data[context.dataIndex];
+                                        return `${data.place}`;
+                                    }
+                                },
+                                value: {
+                                    color: `rgb(${textColor})`,
+                                    align: "top",
+                                    offset: 4,
+                                    font: {
+                                        size: 14,
+                                        weight: "bold",
+                                        lineHeight: 1.7
+                                    },
+                                    padding: 4,
+                                    formatter: function(value, context) {
+                                        const data = context.chart.data.datasets[context.datasetIndex].data[context.dataIndex];
+                                        const unitSuffix = unit === 'feet' ? 'ft' : 'm';
+                                        return `${data.y}${unitSuffix} `;
+                                    }
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#0F1D23',
+                            titleColor: '#fff',
+                            titleFont: {
+                                size: 16,
+                                weight: 'bold',
+                            },
+                            titleMarginBottom: 16,
+                            bodyFont: {
+                                size: 14,
+                            },
+                            bodyColor: '#fff',
+                            bodySpacing: 10,
+                            padding: 12,
+                            cornerRadius: 6,
+                            caretSize: 8,
+                            displayColors: false,
+                            callbacks: {
+                                label: function(context) {
+                                    const data = context.raw;
                                     const unitSuffix = unit === 'feet' ? 'ft' : 'm';
-                                    return `${data.y}${unitSuffix} `;
+                                    let lines = [`Altitude: ${data.y}${unitSuffix}`];
+                                    
+                                    // Add distance if available
+                                    if (data.distance) {
+                                        lines.push(`Distance: ${data.distance}`);
+                                    }
+                                    
+                                    // Add duration if available
+                                    if (data.duration) {
+                                        lines.push(`Duration: ${data.duration}`);
+                                    }
+                                    
+                                    return lines;
                                 }
                             }
-                        }
-                    },
-                    tooltip: {
-                        backgroundColor: '#0F1D23',
-                        titleColor: '#fff',
-                        titleFont: {
-                            size: 16,
-                            weight: 'bold',
                         },
-                        titleMarginBottom: 16,
-                        bodyFont: {
-                            size: 14,
+                        legend: {
+                            display: false
                         },
-                        bodyColor: '#fff',
-                        bodySpacing: 10,
-                        padding: 12,
-                        cornerRadius: 6,
-                        caretSize: 8,
-                        displayColors: false,
-                        callbacks: {
-                            label: function(context) {
-                                const data = context.raw;
-                                const unitSuffix = unit === 'feet' ? 'ft' : 'm';
-                                let lines = [`Altitude: ${data.y}${unitSuffix}`];
-                                
-                                // Add distance if available
-                                if (data.distance) {
-                                    lines.push(`Distance: ${data.distance}`);
-                                }
-                                
-                                // Add duration if available
-                                if (data.duration) {
-                                    lines.push(`Duration: ${data.duration}`);
-                                }
-                                
-                                return lines;
-                            }
-                        }
-                    },
-                    legend: {
-                        display: false
                     },
                 },
-            },
-        });
-    }
-
-    function updateChartData(data) {
-        if (chart) {
-            chart.destroy();
+            });
         }
-        createChart(
-            document.getElementById('altitudeChart').getContext('2d'),
-            data,
-        );
-    }
-
-    // Initialize chart when DOM is loaded
-    document.addEventListener('DOMContentLoaded', initializeChart);
+    });
 </script>
 @endpush
