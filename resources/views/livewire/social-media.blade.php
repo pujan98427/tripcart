@@ -31,8 +31,8 @@ checkVisibility() {
     }
 }"
    
-    class="social-media fixed transition-all duration-200 ease-in-out lg:absolute right-[var(--scroll-to-top-right-offset)] bottom-[calc(var(--scroll-to-top-bottom-offset)_+_50px)] lg:right-[unset] lg:bottom-[unset]  lg:my-0  lg:h-full lg:top-0 lg:left-0 lg:z-[9998]  "
-    :class="{ 'translate-y-0 opacity-100': isVisible, 'translate-y-20 opacity-0': !isVisible }"
+    class="social-media fixed transition-all duration-300 ease-in-out lg:absolute right-[var(--scroll-to-top-right-offset)] bottom-[calc(var(--scroll-to-top-bottom-offset)_+_50px)] lg:right-[unset] lg:bottom-[unset]  lg:my-0  lg:h-full lg:top-0 lg:left-0 lg:z-[9998]  "
+    :class="{ 'translate-x-0 opacity-100': isVisible, 'translate-x-20 opacity-0': !isVisible }"
       x-show="isVisible"
       x-cloak
       @click.outside="isOpen = false"
@@ -57,15 +57,15 @@ checkVisibility() {
                     target="_blank"
                     class="lg:translate-x-0 lg:translate-y-0 last:lg:border-b lg:border-t lg:border-x  lg:border-[rgb(var(--base-color-30))] lg:hover:translate-x-1 lg:focus-visible:translate-x-1 transition-all duration-200 ease-in-out cursor-pointer text-[rgb(var(--base-color-100))] group absolute top-0 lg:relative max-lg:scale-[0.8] "
                     title="{{ $translations["Share on"] }} {{ ucfirst($platform) }}"
-                    x-bind:style="isOpen ? `transform: translateY(-${55 * {{ $loop->iteration }}}px) scale(1)` : ''"
+                    x-bind:style="isOpen ? `transform: translateY(-${45 * {{ $loop->iteration }}}px) scale(1)` : ''"
                 >
                     <div
-                        class="flex items-center justify-center  aspect-square bg-[rgb(var(--white-color))] h-10 w-10  transition-shadow rounded-full lg:rounded-none {{ ucfirst($platform) }}"
+                        class="flex items-center justify-center  aspect-square bg-[rgb(var(--white-color))] h-10 w-10 lg:max-laptop-xl:h-8  lg:max-laptop-xl:w-8  lg:max-laptop-xl:scale-[0.8] transition-shadow rounded-full lg:rounded-none {{ ucfirst($platform) }}"
                        :class="{ 'shadow-[0px_4px_8px_0px_#0000001A]': isOpen }"
                         >
                         @switch($platform)
                             @case("facebook")
-                                <x-svgs.FacebookColorSvg />
+                                <x-svgs.FacebookColorSvg class="" />
 
                                 @break
                             @case("twitter")

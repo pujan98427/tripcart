@@ -111,7 +111,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                     </div>
                 </div>
 
-                <div class="relative lg:pl-14 laptop-xl:pl-0 trip-detail-container">
+                <div class="relative lg:pl-10 laptop-xl:pl-0 trip-detail-container">
                     @php
                     $hasTripDescription =
                     $tripDescription !== "" &&
