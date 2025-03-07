@@ -4,6 +4,7 @@
 @endsection
 @push('styles')
     @vite('resources/js/editor.js')
+    <script defer="defer" src="https://minio.finpos.global/getpay-cdn/webcheckout/v5/bundle.js"></script>
     <style>
         .page-loader {
             width: 50px;
@@ -241,7 +242,7 @@
                                                                 alt="nabil bank image" />
                                                         @endif
 
-                                                        @if ($paymentGateway->name == 'Cybersource')
+                                                        @if ($paymentGateway->name == 'Cybersource' || $paymentGateway->name == 'Global IME')
                                                             <img loading="lazy" width="85" height="28"
                                                                 class="max-h-[28px] object-contain"
                                                                 src="{{ asset('images/payment/visa&master.png') }}"
@@ -262,7 +263,8 @@
                                                                 $paymentGateway->name != 'Authorize.Net' &&
                                                                 $paymentGateway->name != 'Himalayan Bank' &&
                                                                 $paymentGateway->name != 'Xendit' &&
-                                                                $paymentGateway->name != 'Cybersource')
+                                                                $paymentGateway->name != 'Cybersource' &&
+                                                                $paymentGateway->name != 'Global IME')
                                                             <img loading="lazy" width="32" height="32"
                                                                 class="max-h-32" src="{{ asset($paymentGateway['icon']) }}"
                                                                 alt="payment image" />
@@ -332,6 +334,7 @@
                                     @endif
                             </form>
                             <x-button class="py-3 w-full px-4" id="Authorize-net" style="display: none;">{{ $translations['Book Now'] }}</x-button>
+                            <x-button class="py-3 w-full px-4" id="Global-ime" style="display: none;">{{ $translations['Book Now'] }}</x-button>
                         </div>
                     </div>
                 </div>
@@ -349,6 +352,16 @@
             x-transition:leave-start="transform opacity-100 scale-100"
             x-transition:leave-end="transform opacity-0 scale-95">
             <div class="page-loader"></div>
+
+        </div>
+        <div id="global-ime-payment" class="fixed z-[99999] bg-base-100/50   inset-0  items-center justify-center hidden loader"
+            x-transition:enter="transition ease-out duration-200" x-transition:enter-start="transform opacity-0 scale-95"
+            x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75"
+            x-transition:leave-start="transform opacity-100 scale-100"
+            x-transition:leave-end="transform opacity-0 scale-95">
+            <div id="checkout">
+                <h1>Global IME</h1>
+            </div>
 
         </div>
     </div>
@@ -570,6 +583,15 @@
                         document.querySelector('#paymentButton').style.display = 'none';
                         document.querySelector('#Authorize-net').style.display = 'block';
                     }
+                } else if (type=='global_ime') {
+                    if (!validationCheck()) {
+                        document.querySelector('#paymentButton').style.display = 'none';
+                        document.querySelector('#Global-ime').style.display = 'block';
+                    }else{
+                        clearFormData();
+                        document.querySelector('#paymentButton').style.display = 'none';
+                        document.querySelector('#Global-ime').style.display = 'block';
+                    }
                 } else {
                     document.querySelector('#Authorize-net').style.display = 'none';
                     document.querySelector('#paymentButton').style.display = 'block';
@@ -583,6 +605,12 @@
             if (!validationCheck()) {
 
                 document.querySelector('#AcceptUI').click();
+            }
+        });
+        document.querySelector('#Global-ime').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (!validationCheck()) {
+                // do the necessary work here
             }
         });
     </script>
