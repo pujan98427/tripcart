@@ -3,7 +3,7 @@
     class="altitude-chart-container before:!content-[none]  rounded-lg border border-[rgb(var(--base-color-20))] px-4 pt-5 pb-3  {{$class}}">
     <div class="flex justify-center items-center gap-4">
         <span class="text-tc_sm text-[rgb(var(--base-color-100))]">
-            Altitude Unit
+            {{ $translations['Altitude Unit'] }}
         </span>
         <label for="meter" class="flex items-center gap-2 cursor-pointer">
             <input
@@ -135,7 +135,6 @@
                     .getElementById('altitudeChart')
                     .getContext('2d');
                 const chartData = JSON.parse('{!! json_encode($chartData, JSON_HEX_TAG) !!}');
-                console.log(chartData);
                 createChart(ctx, chartData);
             } catch (error) {
                 console.error('Error initializing chart:', error);
