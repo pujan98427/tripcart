@@ -96,7 +96,7 @@ class TripFrontController extends Controller
                 $trip = Trip::where('agency_id', $agency->id)->whereSlug($slug)->first();
                 if ($trip){
                     $this->tourCacheService->updateCache($trip);
-//                    $trip = $this->redisService->get($slug);
+                    $trip = $this->redisService->get($slug);
                 }else{
                     abort(404, 'Tour does not exist');
                 }
