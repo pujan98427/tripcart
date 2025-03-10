@@ -180,7 +180,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                      id="packages"
                      class="packages lg:mb-16 mb-8 scroll-mt-16"
                      >
-                     <x-package :packages="$packages"/>
+                     <x-package :packages="$packages" :currency="$currency"/>
                      </section>
                      @endif
 
@@ -459,7 +459,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
     </div>
     @endif
 
-
+@if($packages && count($packages) && $tripType == "single day")
     <div
         class="fixed z-[999999] top-0 left-0 bottom-0 right-0"
         x-transition:enter="transition ease-out duration-100"
@@ -493,7 +493,6 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                         class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
 
                     @foreach($packages as $package)
-
                             <div
                                 x-show="$store.packageStore.selectedPackageForDetail?.id === {{ $package->id }}"
                                 x-cloak
@@ -623,8 +622,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
             </div>
         </div>
     </div>
-
-
+@endif
     @if ($related_trips && count($related_trips) > 0)
     <div class="container-1320 mx-auto mt-8 lg:mt-14">
         <section id="related_trips" class="lg:mb-16 mb-8 scroll-mt-16">
@@ -1023,14 +1021,16 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
         });
     });
 
-    window.editors = window.editors || [];
-    //     push includes and excludes editor to window.editors
-    @foreach($packages as $package)
-    window.editors.push({
-        editorId: "editorJsPackage{{$package->id}}",
-        blocksId: "blocksPackage{{$package->id}}"
-    }, );
-    @endforeach
+    @if($packages && count($packages) && $tripType == "single day")
+        window.editors = window.editors || [];
+        //     push includes and excludes editor to window.editors
+        @foreach($packages as $package)
+        window.editors.push({
+            editorId: "editorJsPackage{{$package->id}}",
+            blocksId: "blocksPackage{{$package->id}}"
+        }, );
+        @endforeach
+    @endif
 
 
     function initCarousel(carousel) {
