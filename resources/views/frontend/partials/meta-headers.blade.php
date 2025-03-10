@@ -161,6 +161,8 @@
 
 @if (request()->route()->getName() === "trip.detail" )
     @php
+        $tripName = $trip['name'] ?? $trip['title'] ?? '';
+        $tripExcerpt = $trip['excerpt'] ?? $description ?? '';
 
         $galleryImages = isset($galleries) && count($galleries) > 0
             ? collect($galleries)
@@ -223,12 +225,12 @@
         {
             "@context": "https://schema.org/",
             "@type": "Product",
-            "name": "{{ $trip['name'] }}",
+            "name": "{{ $tripName }}",
             "image": @json($galleryImages),
-            "description": "{{ $trip['excerpt']??$description }}",
+            "description": "{{ $tripExcerpt }}",
             "brand": {
                 "@type": "Brand",
-                "name": "{{ $trip['name'] }}"
+                "name": "{{ $tripName }}"
             },
             @if(isset($review_count))
             "aggregateRating": {
@@ -269,8 +271,8 @@
         {
             "@context": "https://schema.org",
             "@type": "Trip",
-            "name": "{{ $trip["name"] }}",
-            "description": "{{ $trip["excerpt"] ?? $description }}",
+            "name": "{{ $tripName }}",
+            "description": "{{ $tripExcerpt }}",
             "itinerary": {
                 "@type": "ItemList",
                 "itemListElement": @json($itineraryItems)
