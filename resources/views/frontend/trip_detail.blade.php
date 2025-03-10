@@ -244,7 +244,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                     </section>
                     @endif
 
-                    <livewire:social-media 
+                    <livewire:social-media
                     :trip="$trip"
                 />
                 </div>
@@ -274,7 +274,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
         </div>
         <livewire:social-media-mobile :trip="$trip" />
 
-   
+
     </div>
     @if ($dates && count($dates['dates']) > 0 || $pricing["discount_price"] || $pricing["starting_price"])
     <div
@@ -481,7 +481,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                 class="w-full small-scroll max-w-[832px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
                 <div
                     class="bg-white relative rounded-xl p-4 min-h-[440px]">
-                    <h3 class="text-tc_lg" x-text="$store.packageStore.selectedPackage?.name">
+                    <h3 class="text-tc_lg" x-text="$store.packageStore.selectedPackageForDetail?.name">
                         Budget Adventure
                     </h3>
                     <button
@@ -495,7 +495,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                     @foreach($packages as $package)
 
                             <div
-                                x-show="$store.packageStore.selectedPackage?.id === {{ $package->id }}"
+                                x-show="$store.packageStore.selectedPackageForDetail?.id === {{ $package->id }}"
                                 x-cloak
                                 class="flex  flex-col md:flex-row">
                                 @if($package->galleries->count() > 0)
@@ -610,7 +610,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                                     </div>
                                 @endif
                                 <div class="flex-1 md:px-8 py-6">
-                                    <h3 class="text-tc_xl font-semibold" x-text="$store.packageStore.selectedPackage?.name">selected package title</h3>
+                                    <h3 class="text-tc_xl font-semibold" x-text="$store.packageStore.selectedPackageForDetail?.name">selected package title</h3>
                                     <div class="mt-2">
                                         <div id="editorJsPackage{{$package->id}}"></div>
                                         <textarea type="hidden" id="blocksPackage{{$package->id}}" class="hidden" name="blocks"
@@ -701,7 +701,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                                             {{ $package->name }}
                                         </label>
                                     </div>
-                                    <button aria-label="button" x-on:click="togglePackageDetail = !togglePackageDetail" class="text-tc_xs text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out">{{ $translations["View Details"] }}</button>
+                                    <button aria-label="button" x-on:click="togglePackageDetail = !togglePackageDetail; $store.packageStore.selectedPackageForDetail = @js($package)" class="text-tc_xs text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out">{{ $translations["View Details"] }}</button>
 
                                 </label>
                             @endforeach
@@ -1016,6 +1016,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
     document.addEventListener('alpine:init', () => {
         Alpine.store('packageStore', {
             selectedPackage: @js($packages->where("is_default")->first() ?? $packages->first()),
+            selectedPackageForDetail: null,
             setSelectedPackage(package) {
                 this.selectedPackage = package;
             }
