@@ -984,7 +984,15 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
             getBookingLink() {
                 if (this.booking && (!this.timeSlots.length || (this.timeSlots.length && this.bookingTime !== 'Time'))) {
                     const counterEventQuery = encodeURIComponent(JSON.stringify(this.counterEvent));
-                    return `${this.booking}${this.bookingTime !== 'Time' ? `&time=${this.bookingTime}` : ''}&counters=${counterEventQuery}`;
+                    let url = `${this.booking}${this.bookingTime !== 'Time' ? `&time=${this.bookingTime}` : ''}&counters=${counterEventQuery}`;
+
+                    // Access the selectedPackage from Alpine store
+                    const selectedPackage = Alpine.store('packageStore').selectedPackage;
+                    if (selectedPackage) {
+                        url += `&pkg=${selectedPackage.slug}`;
+                    }
+
+                    return url;
                 }
                 return 'javascript:void(0)';
             },

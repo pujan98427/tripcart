@@ -119,22 +119,18 @@
                 >
                     {{-- text-base-40 --}}
                     <div
-                        @click="prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`]?getDateValue(date):null"
+                        @click="getFormattedPrice(year, month + 1, date) ? getDateValue(date) : null"
                         class="w-10 sm:w-[45px] h-10 flex items-center flex-col justify-center text-center text-sm font-semibold leading-none rounded transition ease-in-out duration-100"
                         :class="{
-
-                        'text-[rgb(var(--base-color-100))] cursor-pointer hover:bg-[rgb(var(--primary-color-100))] hover:text-white': isSelectedDate(date) == false && prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`],
-                        'text-[rgb(var(--base-color-40))] pointer-event-none': !prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`],
-                        'bg-[rgb(var(--primary-color-100))] text-white pointer-event-none': isSelectedDate(date) == true
-                      }"
+                            'text-[rgb(var(--base-color-100))] cursor-pointer hover:bg-[rgb(var(--primary-color-100))] hover:text-white': isSelectedDate(date) == false && getFormattedPrice(year, month + 1, date),
+                            'text-[rgb(var(--base-color-40))] pointer-event-none': !getFormattedPrice(year, month + 1, date),
+                            'bg-[rgb(var(--primary-color-100))] text-white pointer-event-none': isSelectedDate(date) == true
+                        }"
                     >
                         <p x-text="date"></p>
                         <div
                             class="text-[12px] font-normal"
-                            x-text="
-                                prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`] ||
-                                    ''
-                            "
+                            x-text="getFormattedPrice(year, month + 1, date) || ''"
                         ></div>
                     </div>
                 </template>
@@ -182,6 +178,12 @@
             blankdays: [],
             prices: {},
             datePricesFlatMap: [],
+            getFormattedPrice(year, month, day) {
+                const formattedMonth = ('0' + month).slice(-2);
+                const formattedDay = ('0' + day).slice(-2);
+                const dateKey = `${year}-${formattedMonth}-${formattedDay}`;
+                return this.prices[dateKey];
+            },
             initDate() {
                 let today;
                 if (this.selectedDate) {
@@ -192,6 +194,7 @@
                 this.month = today.getMonth();
                 this.year = today.getFullYear();
                 this.datepickerValue = this.formatDateForDisplay(today);
+
                 this.datePricesFlatMap = dates.flatMap((date) => date);
                 let datePrices = this.datePricesFlatMap.map((date) => {
                     return {
@@ -199,9 +202,12 @@
                             `${date.price.selling}`,
                     };
                 });
+
                 this.prices = Object.assign({}, ...datePrices);
+                this.handlePackageChange(this.$store.packageStore.selectedPackage);
+
                 const [day, month, year] = this.datepickerValue.split('-');
-                this.price = this.prices[`${year}-${month}-${day}`] ?? '';
+                this.price = this.getFormattedPrice(year, month, day) ?? '';
                 this.dispatchData();
             },
             formatDateForDisplay(date) {
@@ -235,14 +241,13 @@
                 this.datepickerValue = this.formatDateForDisplay(selectedDate);
                 this.showDatepicker = false;
                 const [day, month, year] = this.datepickerValue.split('-');
-                this.price = this.prices[`${year}-${month}-${day}`] ?? '';
+                this.price = this.getFormattedPrice(year, month, day) ?? '';
                 this.dispatchData();
             },
             dispatchData() {
                 const [day, month, year] = this.datepickerValue.split('-');
                 let generatedDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
                 const totalTravelers = Math.max(Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0), 1);
-                console.log(this.datePricesFlatMap);
                 let matchedDate = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers).find((item) => {
                     let startDate = item.start.start_at.split(' ')[0];
                     return startDate === generatedDate;
@@ -338,11 +343,11 @@
             handlePackageChange(package) {
                 if (package) {
                     this.selectedTripPackageSlug = package.slug;
-
                     // Update datePricesFlatMap with the new package pricing
                     this.datePricesFlatMap = dates.flatMap((date) => date).map(item => ({
                         ...item,
                         price: item.price[package.slug] ? item.price[package.slug] : {},
+                        priceCategories: item.priceCategories[package.slug] ? item.priceCategories[package.slug] : {},
                     }));
 
 
@@ -354,9 +359,8 @@
                         };
                     });
                     this.prices = Object.assign({}, ...datePrices);
-                    console.log(this.prices);
                     // Calculate availability based on current counter values
-                    this.validateAvailability(this.counterEvent);
+                    // this.validateAvailability(this.counterEvent);
 
                     // Re-dispatch date data to ensure UI updates
                     this.dispatchData();
