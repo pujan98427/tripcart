@@ -290,21 +290,52 @@ class TripFrontController extends Controller
             ->where(['trip_id' => $tripId, 'agency_id' => $agencyId])
             ->get();
             
-            $mappedAltitudeChart = $altitudeCharts->flatMap(function ($chart) {
-                if (empty($chart->locations)) return [];
-            
+            // Group altitude chart locations by day
+            $dayGroups = [];
+            foreach ($altitudeCharts as $chart) {
+                if (empty($chart->locations)) continue;
+                
+                $day = $chart->itinerary->day;
+                if (!isset($dayGroups[$day])) {
+                    $dayGroups[$day] = [];
+                }
+                
                 $trekInfos = collect($chart->itinerary->infos);
                 $trekDistance = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-distance')?->value ?? '';
                 $trekDuration = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-duration')?->value ?? '';
+                
+                foreach ($chart->locations as $location) {
+                    $dayGroups[$day][] = [
+                        'location' => $location,
+                        'trekDistance' => $trekDistance,
+                        'trekDuration' => $trekDuration
+                    ];
+                }
+            }
             
-                return collect($chart->locations)->map(fn($location) => [
-                    'x'        => "Day {$chart->itinerary->day} {$location['name']}",
-                    'y'        => $location['altitude'],
-                    'place'    => $location['name'],
-                    'duration' => $trekDuration,
-                    'distance' => $trekDistance,
-                ]);
-            })->all();
+            $mappedAltitudeChart = [];
+            foreach ($dayGroups as $day => $locations) {
+                // If there's only one location for this day, don't add location name
+                $singleLocation = count($locations) === 1;
+                
+                foreach ($locations as $item) {
+                    $location = $item['location'];
+                    
+                    // Add location name only if there are multiple locations for this day
+                    $xLabel = $singleLocation 
+                        ? "Day {$day}" 
+                        : "Day {$day} {$location['name']}";
+                    
+                    $mappedAltitudeChart[] = [
+                        'x'        => $xLabel,
+                        'y'        => $location['altitude'],
+                        'place'    => $location['name'],
+                        'duration' => $item['trekDuration'],
+                        'distance' => $item['trekDistance'],
+                    ];
+                }
+            }
+            
             return [
                 'config' => $altitudeChartConfigs,
                 'altitudeChart' => $mappedAltitudeChart
