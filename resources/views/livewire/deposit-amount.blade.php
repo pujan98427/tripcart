@@ -47,10 +47,25 @@
             x-transition:enter-end="opacity-100 transform scale-100"
             x-transition:leave="transition ease-in duration-300"
             x-transition:leave-start="opacity-100 transform scale-100"
-            x-transition:leave-end="opacity-0 transform scale-90"
-        >   
-            <div class="mt-3 py-3 px-4 border border-alert-yellow bg-alert-yellow/5 rounded-lg w-fit leading-6 text-tc_sm text-[rgb(var(--base-color-80))]">
+            x-transition:leave-end="opacity-0 transform scale-90">
+            <div
+                class="mt-3 py-3 px-4 border border-alert-yellow bg-alert-yellow/5 rounded-lg w-fit leading-6 text-tc_sm text-[rgb(var(--base-color-80))]">
                 {!! $checkoutMessage !!}
+            </div>
+        </div>
+
+        {{-- description for full payment --}}
+        <div class="relative" x-data="{ paymentOption: @entangle('paymentOption'), discountOnFullDescription: @entangle('discountOnFullDescription') }" x-show="paymentOption !== 'partial' && discountOnFullDescription"
+            x-cloak x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 transform scale-90"
+            x-transition:enter-end="opacity-100 transform scale-100"
+            x-transition:leave="transition ease-in duration-300"
+            x-transition:leave-start="opacity-100 transform scale-100"
+            x-transition:leave-end="opacity-0 transform scale-90">
+            <input type="hidden" value="{{ $discountOnFullValue }}" name="discountOnFullPayment">
+            <div
+                class="mt-3 py-3 px-4 border border-alert-yellow bg-alert-yellow/5 rounded-lg w-fit leading-6 text-tc_sm text-[rgb(var(--base-color-80))]">
+                {!! $discountOnFullDescription !!}
             </div>
         </div>
     @endif

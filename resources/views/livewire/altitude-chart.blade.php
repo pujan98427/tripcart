@@ -1,5 +1,6 @@
+@props(["class" => ""])
 <div
-    class="altitude-chart-container before:!content-[none] rounded-lg border border-[rgb(var(--base-color-20))] px-4 pt-5 pb-3 mb-8">
+    class="altitude-chart-container before:!content-[none]  rounded-lg border border-[rgb(var(--base-color-20))] px-4 pt-5 pb-3  {{$class}}">
     <div class="flex justify-center items-center gap-4">
         <span class="text-tc_sm text-[rgb(var(--base-color-100))]">
             Altitude Unit

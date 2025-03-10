@@ -119,13 +119,13 @@
                     <div class="px-4 space-y-1">
                         @foreach($package->tripPrices as $tripPrice)
                         <div class="flex items-center gap-1 leading-6 ">
-                            <span class="text-tc_xxs font-medium">From</span>
+                            <span class="text-tc_xxs font-medium">{{ $translations["From"] }}</span>
                             @if($tripPrice->crossed_price)
-                            <del class="text-tc_sm text-alert-red">{{ $tripPrice->crossed_price }}</del>
+                            <del class="text-tc_sm text-alert-red">{{ $currency . $tripPrice->crossed_price }}</del>
                             @endif
                             <strong
                                 class="text-tc_sm text-[rgb(var(--base-color-100))]">
-                                {{ $tripPrice->selling_price }} /{{ $tripPrice->TripPriceCategory?->label }}
+                                {{$currency. $tripPrice->selling_price }} /{{ $tripPrice->TripPriceCategory?->label }}
                             </strong>
                         </div>
                         @endforeach

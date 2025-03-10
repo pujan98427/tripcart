@@ -41,6 +41,9 @@ class Agency extends Model
         'due_payment_reminder',
         'checkout_message',
         'deposit_for_late_bookings',
+        'discount_on_full_payment',
+        'discount_on_full_payment_value',
+        'discount_on_full_payment_description'
     ];
 
     public function seo(): HasOne

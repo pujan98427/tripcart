@@ -25,7 +25,7 @@ class ItineraryInfoSeeder extends Seeder
             foreach ($itineryInfos as $config) {
                 ItineraryInfo::updateOrCreate(['slug' => $config['slug'], 'agency_id' => $agencyID], $config);
             }
-            AltitudeChartConfig::updateOrCreate(['agency_id' => $agencyID], ['is_enabled' => false, 'title' => 'Altitude Chart', 'description' => 'Configure the settings for the Altitude chart for your tours.', 'position' => 'above-itinerary', 'theme_color' => '#018BFF', 'altitude_unit' => 'meter']);
+            AltitudeChartConfig::updateOrCreate(['agency_id' => $agencyID], ['is_enabled' => false, 'title' => 'Altitude Chart', 'description' => 'Configure the settings for the Altitude chart for your tours.', 'position' => 'above-itinerary', 'theme_color' => 'rgba(1, 139, 255, 1)', 'altitude_unit' => 'meter']);
         }
     }
 }

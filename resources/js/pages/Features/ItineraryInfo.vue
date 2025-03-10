@@ -130,7 +130,7 @@ function errorMessage(index: number, field: string): Array<string> {
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[282px]">
+            <section class="pl-[282px] overflow-hidden">
                 <div class="max-w-[1139px] px-8 py-4 bg-white mx-auto">
                     <div class="flex items-center text-base-90 font-medium">
                         <router-link

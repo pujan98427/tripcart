@@ -56,6 +56,9 @@ class AgencyResource extends JsonResource
             "due_payment_reminder"    => $this->due_payment_reminder,
             "checkout_message"        => $this->checkout_message,
             "deposit_for_late_bookings" => $this->deposit_for_late_bookings,
+            "discount_on_full_payment" => $this->discount_on_full_payment,
+            "discount_on_full_payment_value" => $this->discount_on_full_payment_value,
+            "discount_on_full_payment_description" => $this->discount_on_full_payment_description,
         ];
     }
 }
