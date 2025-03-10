@@ -135,9 +135,11 @@ class TripSummary extends Component
         }
 
         $defaultPaymentGateway = GatewayMethodConset::with('paymentGateway')->where('agency_id', agency('id'))->where('is_default', 1)->first();
-        $defaultPaymentGatewayType = $defaultPaymentGateway->paymentGateway->type;
-        if ($defaultPaymentGatewayType->name !== 'BOOK_NOW_AND_PAY_LATER') {
-            $this->dispatch('update-full-payment-discount', 'full');
+        if ($defaultPaymentGateway) {
+            $defaultPaymentGatewayType = $defaultPaymentGateway->paymentGateway->type;
+            if ($defaultPaymentGatewayType->name !== 'BOOK_NOW_AND_PAY_LATER') {
+                $this->dispatch('update-full-payment-discount', 'full');
+            }
         }
     }
 
