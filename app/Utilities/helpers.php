@@ -642,7 +642,7 @@ if (!function_exists('agencyPriceRange')) {
             $maxPrice = TripPrice::whereHas('Trip',function($query) use ($agency){
                 $query->where('agency_id', $agency->id);
             })->max('selling_price');
-            return "$agency->currency$minPrice - $agency->currency$maxPrice";
+            return $minPrice>$maxPrice?"$maxPrice-$minPrice":"$minPrice-$maxPrice";
         }
         return "";
     }

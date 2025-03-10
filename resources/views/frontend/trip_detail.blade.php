@@ -160,7 +160,9 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                             :itineraries="$itineraries"
                             :durationType="$durationType"
                             :galleries="$galleries"
-                            :agency="$agency"   />
+                            :agency="$agency"
+                            :altitudeChart="$altitudeChart"
+                            />
                     </section>
                     @endif
 

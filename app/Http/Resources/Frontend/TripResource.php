@@ -71,6 +71,17 @@ class TripResource extends JsonResource
             'age_range'          => $this->age_range,
             'itinerary_title'    => $this->itinerary_title,
             'itineraries'        => $this->itineraries->load("meals")->map(function ($item) {
+                $infos = null;
+                if($item->infos){
+                    $infos = $item->infos->map(function($info){
+                        return [
+                            'name' => $info->itineraryInfo->name,
+                            'slug' => $info->itineraryInfo->slug,
+                            'icon' => $info->itineraryInfo->icon,
+                            'value' => $info->value
+                        ];
+                    });
+                }
                 return [
                     'id'            => $item->id,
                     'title'         => $item->title,
@@ -88,7 +99,8 @@ class TripResource extends JsonResource
                     }) : null,
                     'images_count'  => $item->galleries->count(),
                     'accommodation' => $item->accommodation,
-                    'meals'         => $item->meals ? $item->meals->pluck('name') : null
+                    'meals'         => $item->meals ? $item->meals->pluck('name') : null,
+                    'infos' => $infos
                 ];
             }),
             'pricing'            => [

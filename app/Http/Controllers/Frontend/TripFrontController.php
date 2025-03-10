@@ -12,6 +12,7 @@ use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Models\ContactNumber;
 use App\Models\PaymentGateway;
+use App\Models\Tour\TourAltitudeChart;
 use App\Services\Redis\Client\RedisService;
 use App\Models\Trip;
 use App\Models\TripDate;
@@ -20,6 +21,7 @@ use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\TripPriceCategory;
 use App\Models\TripSoldOutForm;
+use App\Models\Widget\AltitudeChartConfig;
 use App\Services\Form\CustomFormService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
@@ -185,6 +187,7 @@ class TripFrontController extends Controller
                             $custom_booking_link = $show_custom_booking_link ? $trip['custom_booking_link'] : null;
                         }
                     }
+                    $altitudeChart = $this->getAltitudeChart($trip['id'],$agency->id);
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
                         'pageable'            => $pagable,
@@ -240,6 +243,7 @@ class TripFrontController extends Controller
                         "show_custom_booking_link" => $show_custom_booking_link,
                         "custom_booking_link" => $custom_booking_link,
                         "packages"            => $packages,
+                        "altitudeChart"       => $altitudeChart,
                     ]);
                 }
             }
@@ -273,5 +277,39 @@ class TripFrontController extends Controller
 
         $this->redisService->set("contact-numbers", $contactNumbers);
         return $contactNumbers;
+    }
+
+    public function getAltitudeChart($tripId, $agencyId){
+        $altitudeChartConfigs = AltitudeChartConfig::select('position','theme_color','altitude_unit')->where(['agency_id'=> $agencyId, 'is_enabled'=> true])->first();
+        if($altitudeChartConfigs){
+            $altitudeCharts = TourAltitudeChart::with([
+                'itinerary:id,day',
+                'itinerary.infos.itineraryInfo' => fn($query) => $query->whereIn('slug', ['trek-distance', 'trek-duration'])->where('status', true)
+            ])
+            ->select('trip_itinerary_id', 'locations')
+            ->where(['trip_id' => $tripId, 'agency_id' => $agencyId])
+            ->get();
+            
+            $mappedAltitudeChart = $altitudeCharts->flatMap(function ($chart) {
+                if (empty($chart->locations)) return [];
+            
+                $trekInfos = collect($chart->itinerary->infos);
+                $trekDistance = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-distance')?->value ?? '';
+                $trekDuration = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-duration')?->value ?? '';
+            
+                return collect($chart->locations)->map(fn($location) => [
+                    'x'        => "Day {$chart->itinerary->day} {$location['name']}",
+                    'y'        => $location['altitude'],
+                    'place'    => $location['name'],
+                    'duration' => $trekDuration,
+                    'distance' => $trekDistance,
+                ]);
+            })->all();
+            return [
+                'config' => $altitudeChartConfigs,
+                'altitudeChart' => $mappedAltitudeChart
+            ];
+        }
+        return [];
     }
 }
