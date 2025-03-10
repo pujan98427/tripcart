@@ -398,6 +398,9 @@
                 if ($couponDiscount) {
                     $subtotal += $couponDiscount;
                 }
+                if ($fullPaymentDiscountValue) {
+                    $subtotal += $fullPaymentDiscountValue;
+                }
                 ?>
                 <div class="border-b border-[rgb(var(--base-color-30))] my-2"></div>
                 <div class="space-y-1">
