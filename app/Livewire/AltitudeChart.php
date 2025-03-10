@@ -7,9 +7,11 @@ use Livewire\Component;
 class AltitudeChart extends Component
 {
     public $chartData;
+    public $class;
 
-    public function mount($altitudeChart=[])
+    public function mount($altitudeChart=[],$class = '')
     {
+        $this->class = $class;
         $themeColor = $altitudeChart['config']['theme_color'] ?? '66, 66, 66';
         // Extract just the numbers from rgba format if present
         if (preg_match('/rgba?\(([^)]+)\)/', $themeColor, $matches)) {
