@@ -394,7 +394,7 @@
             {{-- Discount Coupon --}}
             @if ($couponDiscount or $fullPaymentDiscountApplied)
                 <?php
-                $subtotal = $this->travellerTotalGrandPrice;
+                $subtotal = $this->travellerTotalGrandPrice();
                 if ($couponDiscount) {
                     $subtotal += $couponDiscount;
                 }
@@ -441,25 +441,6 @@
                 </div>
             @endif
 
-            {{-- @if ($fullPaymentDiscountValue)
-                <div class="border-b border-[rgb(var(--base-color-30))] my-2"></div>
-                <div class="space-y-1">
-                    <div class="flex items-center justify-between">
-                        <span class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">Subtotal</span>
-                        <span
-                            class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">{{ $currency }}{{ $this->travellerTotalGrandPrice ?? '' }}</span>
-                    </div>
-                    <div class="flex justify-between items-center gap-4 text-tc_xs leading-6 text-alert-green">
-                        <span>
-                            {{ $translations['Discount'] }}
-                            ({{ $fullPaymentDiscountPercent ?? '' }}%)
-                        </span>
-                        <span class="font-semibold">
-                            -{{ $currency }}{{ $fullPaymentDiscountValue }}
-                        </span>
-                    </div>
-                </div>
-            @endif --}}
 
             <div class="flex  justify-between gap-4 bg-base-10 rounded-[60px] py-2.5 px-3 mt-3 mx-[-12px]">
                 <label
@@ -484,13 +465,13 @@
                         <label class="text-tc_xs font-semibold text-[rgb(var(--base-color-100))]"
                             for="">{{ $translations['Deposit Today'] }}:</label>
                         <span class="font-semibold text-tc_base text-[rgb(var(--base-color-100))]">
-                            {{ $currency }}{{ $depositAmount }}
+                            {{ $currency }}{{ $this->depositAmount() }}
                         </span>
                     </div>
                     <div class="flex items-center justify-between gap-4 mt-1">
                         <label class="text-tc_xs" for="">{{ $translations['Amount Due'] }}:</label>
                         <span class="font-semibold text-sm text-[rgb(var(--base-color-100))]">
-                            {{ $currency }}{{ $this->travellerTotalGrandPrice - $depositAmount }}
+                            {{ $currency }}{{ $this->travellerTotalGrandPrice() - $this->depositAmount() }}
                         </span>
                     </div>
                 </div>

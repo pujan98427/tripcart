@@ -20,11 +20,13 @@ class TotalVerificationService
         public Collection $datePrice,
         public Collection $tripPrice,
         public $appliedCoupon = null,
-        public $trip = null
+        public $trip = null,
+        public $fullPaymentDiscount = 0
     ) {}
 
     public function startProcess(): void
     {
+        // dd($this->fullPaymentDiscount);
         $this->couponDiscountValue = $this->appliedCoupon?->value ?? 0;
         $this->couponDiscountType = $this->appliedCoupon?->value_type;
 
@@ -44,6 +46,12 @@ class TotalVerificationService
         // Apply coupon discount
         if ($this->appliedCoupon) {
             $this->applyCouponDiscount();
+        }
+
+        // Full payment discount
+        if ($this->fullPaymentDiscount) {
+            $this->total -= $this->fullPaymentDiscount;
+            $this->discount += $this->fullPaymentDiscount;
         }
     }
 
@@ -89,7 +97,7 @@ class TotalVerificationService
         $crossedPrice = $filteredDatePrice->crossed_price;
 
         foreach ($groupDiscounts as $discount) {
-//            for group range discount where group name is null
+            //            for group range discount where group name is null
             if (is_null($discount->group_name) && $travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
                 $this->total += (int) $discount->price * $travelers['quantity'];
                 if ($crossedPrice) {
@@ -98,7 +106,7 @@ class TotalVerificationService
                 }
                 return;
             }
-//            for group size discount where group name is not null
+            //            for group size discount where group name is not null
             if (!is_null($discount->group_name) && !is_null(request()->query('group_size_title')) && ($discount->group_name == request()->query('group_size_title'))) {
                 $this->total    += (int) $discount->price * $travelers['quantity'];
                 if ($crossedPrice) {
