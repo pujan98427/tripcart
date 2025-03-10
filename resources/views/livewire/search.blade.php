@@ -1336,7 +1336,7 @@
     
             // First load noUiSlider script
             const script = document.createElement('script');
-            script.src = "{{ asset('noUiSlider/dist/nouislider.min.js') }}";
+            script.src = "{{ isDevEnv() ? asset('noUiSlider/dist/nouislider.min.js') :  secure_asset('noUiSlider/dist/nouislider.min.js') }}";
             
             script.onload = function() {
                 isInitialized = true;

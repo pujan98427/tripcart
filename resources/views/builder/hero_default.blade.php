@@ -489,7 +489,7 @@ async function loadNoUiSlider() {
 
         // Load JS
         const script = document.createElement('script');
-        script.src = "{{ asset('noUiSlider/dist/nouislider.min.js') }}";
+        script.src = "{{ isDevEnv() ? asset('noUiSlider/dist/nouislider.min.js') :  secure_asset('noUiSlider/dist/nouislider.min.js') }}";
         script.onload = () => {
             noUiSliderLoaded = true;
             resolve();
