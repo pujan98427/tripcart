@@ -34,16 +34,16 @@
                     <div class="space-y-6">
                         <!-- Itinerary Info -->
                         @if ($itineraryInfos)                             
-                            <div class="flex items-center flex-wrap gap-6 md:divide-x-[1px] md:divide-[rgb(var(--base-color-30))]">
+                            <div class="flex items-center flex-wrap gap-6 itinerary-infos">
                                 @foreach($itineraryInfos as $info)
-                                <div class="space-y-1 md:pl-6 md:first:pl-0">
-                                <div class="text-[rgb(var(--base-color-60))]">
-                                @if ($info["icon"] || $info["icon"] === "0")
-                                <svg width="18" height="18" viewBox="{{$info['viewBox']}}" fill="currentcolor">
-                                    <path d="{{$info['path']}}" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                </svg>
-                                @endif
-                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-[rgb(var(--base-color-60))]">
+                                    @if ($info["icon"] || $info["icon"] === "0")
+                                    <svg width="18" height="18" viewBox="{{$info['viewBox']}}" fill="currentcolor">
+                                        <path d="{{$info['path']}}" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                    @endif
+                                    </div>
                                     <div class="space-y-0.5">
                                         <span class="block text-tc_xs leading-6">{{ $info['name'] }}</span>
                                         <span class="block text-tc_sm leading-6 font-bold text-[rgb(var(--primary-color-100))]">{{ $info['value'] }}</span>
@@ -232,6 +232,16 @@
                 height: 48px;
                 left: -63px;
             }
+        }
+        @media (min-width: 768px) {
+            .itinerary-infos {
+            & > div {
+                &:not(:last-child) {
+                    padding-right: 24px;
+                    border-right: 1px solid rgb(var(--base-color-30));
+                }
+            }
+        }
         }
     </style>
 </div>
