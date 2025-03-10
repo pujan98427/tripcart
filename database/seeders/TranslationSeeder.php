@@ -274,6 +274,11 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Save Address', 'English' => 'Save Address', 'Spanish' => 'Guardar dirección', 'German' => 'Adresse speichern', 'French' => 'Enregistrer l\'adresse', 'Japanese' => '住所を保存'),
                 array('string' => 'Save Details', 'English' => 'Save Details', 'Spanish' => 'Guardar detalles', 'German' => 'Details speichern', 'French' => 'Enregistrer les détails', 'Japanese' => '詳細を保存'),
                 array('string' => 'Altitude Unit', 'English' => 'Altitude Unit', 'Spanish' => 'Unidad de altitud', 'German' => 'Höhenmaßeinheit', 'French' => 'Unité de hauteur', 'Japanese' => '高度単位'),
+                array('string' => 'Includes standard meals', 'English' => 'Includes standard meals', 'Spanish' => 'Incluye comidas estándar', 'German' => 'Beinhaltet Standardmahlzeiten', 'French' => 'Comprend des repas standard', 'Japanese' => '標準食事が含まれています'),
+                array('string' => 'Breakfast', 'English' => 'Breakfast', 'Spanish' => 'Desayuno', 'German' => 'Frühstück', 'French' => 'Petit déjeuner', 'Japanese' => '朝食'),
+                array('string' => 'Lunch', 'English' => 'Lunch', 'Spanish' => 'Almuerzo', 'German' => 'Mittagessen', 'French' => 'Déjeuner', 'Japanese' => '昼食'),
+                array('string' => 'Dinner', 'English' => 'Dinner', 'Spanish' => 'Cena', 'German' => 'Abendessen', 'French' => 'Dîner', 'Japanese' => '夕食'),
+                array('string' => 'Back to Booking', 'English' => 'Back to Booking', 'Spanish' => 'Volver a la reserva', 'German' => 'Zurück zur Buchung', 'French' => 'Retour à la réservation', 'Japanese' => '予約に戻る'),
             );
         foreach ($translations as $translation) {
             // check if the translation already exists on character by character basis

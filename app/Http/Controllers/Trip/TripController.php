@@ -95,7 +95,7 @@ class TripController extends Controller
         $validatedData = $request->validated();
 
         // Create redirection if the slug is changed
-        if($trip && !$trip->initial_factory && $trip->slug != $validatedData['slug']){
+        if ($trip && !$trip->initial_factory && $trip->slug != $validatedData['slug']) {
             $seo = userAgency()->seo;
 
             BulkImportRedirectionService::addNewRediretcion($trip->slug, $validatedData['slug'], $seo->trip);
@@ -545,6 +545,15 @@ class TripController extends Controller
                     }
                 },
             ],
+            'discountOnFullPayment' => ['nullable', 'boolean'],
+            'discountOnFullPaymentValue' => [
+                'required_if:discountOnFullPayment,true',
+                'nullable',
+                'numeric'
+            ],
+            'discountOnFullPaymentDescription' => ['nullable', 'string'],
+        ], [
+            'discountOnFullPaymentValue.required_if' => 'The discount value is required.',
         ]);
 
         $agency = auth()->user()->agency;
@@ -555,6 +564,9 @@ class TripController extends Controller
             'due_payment_reminder' => (int)$request->duePaymentReminder,
             'checkout_message' => $request->checkoutMessage,
             'deposit_for_late_bookings' => $request->depositForLateBookings,
+            'discount_on_full_payment' => $request->discountOnFullPayment,
+            'discount_on_full_payment_value' => $request->discountOnFullPaymentValue,
+            'discount_on_full_payment_description' => $request->discountOnFullPaymentDescription,
         ]);
         return ApiResponse::success([], 'Deposit payment settings saved successfully.');
     }
@@ -570,7 +582,7 @@ class TripController extends Controller
         });
         $activities->prepend([
             'value' => null,
-            'label' => 'All',
+            'label' => 'All Activities',
         ]);
         return ApiResponse::success([
             'activities' => $activities
@@ -588,7 +600,7 @@ class TripController extends Controller
         });
         $destinations->prepend([
             'value' => null,
-            'label' => 'All',
+            'label' => 'All Destinations',
         ]);
         return ApiResponse::success([
             'destinations' => $destinations

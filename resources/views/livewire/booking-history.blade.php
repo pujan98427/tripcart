@@ -100,7 +100,7 @@
                                     <div
                                         class="flex tablet-md:gap-8 max-tablet-md:justify-between tablet-md:items-baseline dest-list text-tc_sm"
                                     >
-                                        <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">Amount Due:</span>
+                                        <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">{{ $translations["Amount Due"] }}:</span>
                                         <span
                                             class="font-semibold text-[rgb(var(--base-color-100))] leading-6"
                                             x-text="booking.due"
