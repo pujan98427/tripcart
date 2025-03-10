@@ -62,7 +62,7 @@
             x-transition:leave="transition ease-in duration-300"
             x-transition:leave-start="opacity-100 transform scale-100"
             x-transition:leave-end="opacity-0 transform scale-90">
-            <input type="hidden" value="{{ $discountOnFullValue }}" name="discountOnFullPayment">
+            <input type="hidden" value="{{ $discountOnFullValue ?? 0 }}" name="discount_on_full_value">
             <div
                 class="mt-3 py-3 px-4 border border-alert-yellow bg-alert-yellow/5 rounded-lg w-fit leading-6 text-tc_sm text-[rgb(var(--base-color-80))]">
                 {!! $discountOnFullDescription !!}
