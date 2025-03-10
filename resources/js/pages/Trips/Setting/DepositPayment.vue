@@ -475,7 +475,7 @@ interface validationErrorsType {
                                                 class="text-sm font-medium text-base-100"
                                             >
                                                 Discount
-                                                <span
+                                                <!-- <span
                                                     class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                                 >
                                                     <HelpToolSvg />
@@ -485,7 +485,7 @@ interface validationErrorsType {
                                                         :bottomMode="true"
                                                     >
                                                     </ToolTip>
-                                                </span>
+                                                </span> -->
                                             </label>
                                         </div>
                                         <div class="flex-1">
@@ -532,7 +532,7 @@ interface validationErrorsType {
                                                 class="text-sm font-medium text-base-100"
                                             >
                                                 Description
-                                                <span
+                                                <!-- <span
                                                     class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                                 >
                                                     <HelpToolSvg />
@@ -542,7 +542,7 @@ interface validationErrorsType {
                                                         :bottomMode="true"
                                                     >
                                                     </ToolTip>
-                                                </span>
+                                                </span> -->
                                             </label>
                                         </div>
                                         <div class="flex-1">
