@@ -29,9 +29,9 @@ class BookingService extends SetterService
      * @param   $trip
      * @return boolean
      */
-    public static function verifyDetails(string $total, ?string $discount, ?string $booking_fee, $appliedCoupon = null, $trip = null): bool
+    public static function verifyDetails(string $total, ?string $discount, ?string $booking_fee, $appliedCoupon = null, $trip = null, $fullPaymentDiscount = 0): bool
     {
-        $verification = new TotalVerificationService(static::$bookingAccounting, static::$tripDatePrice, static::$tripPrice, $appliedCoupon, $trip);
+        $verification = new TotalVerificationService(static::$bookingAccounting, static::$tripDatePrice, static::$tripPrice, $appliedCoupon, $trip, $fullPaymentDiscount);
         $verification->startProcess();
 
         [$generatedSubtotal, $generatedDiscount] = $verification->get();
@@ -184,7 +184,7 @@ class BookingService extends SetterService
     private static function travellers(Booking $booking): void
     {
         foreach (static::$travellers as $traveller) {
-            $tripPriceCategory = TripPriceCategory::select('id')->where(['label'=> $traveller['category'], 'agency_id' => $booking->agency_id])->first();
+            $tripPriceCategory = TripPriceCategory::select('id')->where(['label' => $traveller['category'], 'agency_id' => $booking->agency_id])->first();
             BookingTraveller::create([
                 'booking_id'  => $booking->id,
                 'honorific'   => $traveller['honorific'],
@@ -199,12 +199,12 @@ class BookingService extends SetterService
     }
     private static function duePaymentReminder(Booking $booking): void
     {
-        if(!$booking->is_payment_settled && $booking->deposit_amount > 0){
-            if($booking->agency->accept_deposit_payment){
+        if (!$booking->is_payment_settled && $booking->deposit_amount > 0) {
+            if ($booking->agency->accept_deposit_payment) {
                 $remaining_days = $booking->starts_at->diffInDays(now());
                 $due_payment_reminder = $booking->agency->due_payment_reminder;
                 $isMailSendable = $remaining_days <= $due_payment_reminder && $remaining_days > 0;
-                if($isMailSendable){
+                if ($isMailSendable) {
                     DB::table('email_status')->insert([
                         'mailable_id' => $booking->id,
                         'mailable_type' => 'due_payment_reminder',

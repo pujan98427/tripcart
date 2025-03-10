@@ -97,6 +97,12 @@ class DepositAmount extends Component
         $this->depositAmount = $amount;
     }
 
+    #[On('update-discount-on-full-payment')]
+    public function updateDiscountOnFullPayment($amount)
+    {
+        $this->discountOnFullValue = $amount;
+    }
+
     public function render()
     {
         return view('livewire.deposit-amount');
