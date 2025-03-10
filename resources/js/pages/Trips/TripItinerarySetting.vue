@@ -645,7 +645,8 @@ const editorTools = {
                                                         :centerMode="true"
                                                         :bottomMode="true"
                                                     >
-                                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                                                        Showcase essential data for every section of your itinerary. These can include further info about transportation, altitude, duration of activity, difficulty of activity, etc.<br><br>
+                                                        <b>Go to Apps>Tools>Itinerary Info>Configure</b> to configure the itinerary info title and icon settings.
                                                     </ToolTip>
                                                 </span>
                                             </label>

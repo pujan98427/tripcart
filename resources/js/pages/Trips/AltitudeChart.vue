@@ -40,6 +40,7 @@ const deleteLocation = (index, locationIndex) => {
             <div
                 v-for="(altitudePoint, index) in itinerariesList"
                 :key="index"
+                class="border-b border-base-20 pb-5 mb-5"
             >
                 <div class="flex flex-col md:flex-row">
                     <div class="max-w-[280px] w-full gap-8">
