@@ -44,6 +44,14 @@ class MultiPackagePriceStoreRequest extends FormRequest
                         // Check if default price category exists and has price set
                         $hasDefaultCategory = false;
                         foreach ($package['priceCategories'] as $category) {
+                            // if crossed price is set check if it is valid and greater than selling price
+                            if (isset($category['crossed_price']) && $category['crossed_price'] <= 0) {
+                                $fail("The crossed price must be greater than 0.");
+                            }
+                            if (isset($category['crossed_price']) && $category['selling_price'] >= $category['crossed_price']) {
+                                $fail("The crossed price must be greater than the selling price.");
+                            }
+
                             if (isset($category['key']) && $category['key'] === $defaultPriceCategory->slug ?? '') {
                                 $hasDefaultCategory = true;
                                 // Check if selling price is set and valid for default category

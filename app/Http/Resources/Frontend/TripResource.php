@@ -263,6 +263,7 @@ class TripResource extends JsonResource
     private function listHasItems($excludes_list): bool
     {
         $list = json_decode($excludes_list);
-        return $list && count($list->blocks[0]->data->items) > 0;
+//        return $list && count($list->blocks[0]->data->items) > 0;
+        return $list && count(array_filter($list->blocks[0]->data->items, fn($item) => $item !== null)) > 0;
     }
 }

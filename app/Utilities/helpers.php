@@ -878,7 +878,7 @@ if (!function_exists('currencyDetails')) {
 if (!function_exists('translation')) {
     /**
      * Get translation for a word or return all translations
-     * 
+     *
      * @param string|null $word The word to translate
      * @return string|array Returns translated value for the word or all translations
      */
@@ -892,7 +892,7 @@ if (!function_exists('translation')) {
             if ($agency = agency()) {
                 $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
                     $query->where([
-                        'agency_id' => $agency->id, 
+                        'agency_id' => $agency->id,
                         'language_id' => $agency->language_id
                     ]);
                 }])->get();
