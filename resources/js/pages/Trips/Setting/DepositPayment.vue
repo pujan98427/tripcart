@@ -446,9 +446,8 @@ interface validationErrorsType {
                                                     :bottomMode="true"
                                                 >
                                                     This feature hides the
-                                                    deposit payment option for
-                                                    bookings made within the set
-                                                    due payment reminder days,
+                                                    discount on full payment
+                                                    option for bookings,
                                                     ensuring full payment is
                                                     required.
                                                 </ToolTip>
@@ -485,13 +484,6 @@ interface validationErrorsType {
                                                         :centerMode="true"
                                                         :bottomMode="true"
                                                     >
-                                                        This feature hides the
-                                                        deposit payment option
-                                                        for bookings made within
-                                                        the set due payment
-                                                        reminder days, ensuring
-                                                        full payment is
-                                                        required.
                                                     </ToolTip>
                                                 </span>
                                             </label>
@@ -549,13 +541,6 @@ interface validationErrorsType {
                                                         :centerMode="true"
                                                         :bottomMode="true"
                                                     >
-                                                        This feature hides the
-                                                        deposit payment option
-                                                        for bookings made within
-                                                        the set due payment
-                                                        reminder days, ensuring
-                                                        full payment is
-                                                        required.
                                                     </ToolTip>
                                                 </span>
                                             </label>
