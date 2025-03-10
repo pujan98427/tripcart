@@ -10,6 +10,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
 [
 "section_title" => ucwords($tripTitle),
 "dates" => isset($dates["dates"]) ? $dates["dates"] : [],
+"trip" => $trip,
 ]
 )
 @endsection
