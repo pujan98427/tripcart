@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\CacheService\TranslationCacheService;
 use App\Enums\UserType;
 use App\Http\Requests\Account\UpdateAgencyProfileRequest;
 use App\Http\Requests\Account\UpdateProfileRequest;
@@ -888,16 +889,24 @@ class AuthController extends Controller
     public function storeCurrentTranslation(Request $request)
     {
         $agency = userAgency();
-        $translation = $request->translation;
         $translation = Translation::whereRaw('BINARY keywords = ?', $request->keyword)->first();
         if ($translation) {
-            $agency->translations()->updateOrCreate([
-                'agency_id' => $agency->id,
-                'language_id' => $agency->language_id,
-                'translation_id' => $translation->id,
-            ], [
-                'translated_value' => $request->translated_value,
-            ]);
+            try {
+                DB::beginTransaction();
+                $agency->translations()->updateOrCreate([
+                    'agency_id' => $agency->id,
+                    'language_id' => $agency->language_id,
+                    'translation_id' => $translation->id,
+                ], [
+                    'translated_value' => $request->translated_value,
+                ]);
+                $translationCacheService = new TranslationCacheService();
+                $translationCacheService->updateCache($translation);
+                DB::commit();
+            }catch (\Exception $exception) {
+                DB::rollBack();
+                return ApiResponse::error([], $exception->getMessage(), 200);
+            }
         }
         return ApiResponse::success([], 'Saved!', 200);
     }
