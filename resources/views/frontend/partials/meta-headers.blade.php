@@ -155,7 +155,8 @@
     $priceRange = agencyPriceRange();
 
     $appUrl = str_replace(array("http://", "https://"), "", env("APP_URL"));
-    $logo = str_replace($appUrl, hostOrigin(), $logo);
+    $siteUrl = str_replace(array("http://", "https://"), "", hostOrigin());
+    $logo = str_replace($appUrl, $siteUrl, $logo);
 @endphp
 
 @if (request()->route()->getName() === "trip.detail" )
