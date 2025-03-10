@@ -194,25 +194,26 @@ class CheckoutController extends Controller
             ->where('trip_room_settings.status', 1)
             ->get();
         BookingService::getCodeBasedOnSymbol($request->currency);
-        $coupon_count = Coupon::where('agency_id', $agency->id)->where('status', 1)->where(function($query){
+        $coupon_count = Coupon::where('agency_id', $agency->id)->where('status', 1)->where(function ($query) {
             $query->whereNull('end_date')->orWhere('end_date', '>', Carbon::now());
         })->count();
 
         $checkoutMessage = null;
-        $isDepositBooking = (boolean)$agency->deposit_for_late_bookings;
-        if($agency->accept_deposit_payment){
+        $isDepositBooking = (bool)$agency->deposit_for_late_bookings;
+        if ($agency->accept_deposit_payment) {
             $duePaymentDay = Carbon::createFromFormat('d M, Y (D)', $tripDates['start'])->subDays($agency->due_payment_reminder);
-            if(!$duePaymentDay->isPast()){
+            if (!$duePaymentDay->isPast()) {
                 $duePaymentDate = Carbon::createFromFormat('d M, Y (D)', $tripDates['start'])->subDays($agency->due_payment_reminder)->format('F d, Y');
-                $checkoutMessage = str_replace('{due_date}', "<b>{$duePaymentDate}</b>", $agency->checkout_message);
+                $checkoutMessage = str_replace('{payment_due_date}', "<b>{$duePaymentDate}</b>", $agency->checkout_message);
                 $isDepositBooking = true;
             }
         }
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys','checkoutMessage','isDepositBooking','coupon_count'));
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count'));
     }
 
     public function store(StoreBookingRequest $request)
     {
+        // dd($request->all());
         $agency = agency();
         $navigations = agency()->navigationMenuProvider();
 
@@ -328,10 +329,20 @@ class CheckoutController extends Controller
                 }
             }
         }
+
+        /**
+         * Discount on Full Payment
+         */
+        $fullPaymentDiscount = 0;
+        if ($request->discount_on_full_value) {
+            $fullPaymentDiscount = $request->discount_on_full_value;
+        }
+        // dd($fullPaymentDiscount);
+
         /**
          * Verification
          */
-        if (!BookingService::verifyDetails($amount, $discount, $request->booking_fee, $appliedCoupon)) {
+        if (!BookingService::verifyDetails($amount, $discount, $request->booking_fee, $appliedCoupon, $trip, $fullPaymentDiscount)) {
             return view('frontend.payment.fail', [
                 'error' => 'Verification of the tour price failed or is altered while requesting.',
                 'checkout' => $checkoutRoute,
@@ -353,6 +364,13 @@ class CheckoutController extends Controller
             ]);
         }
 
+        //        if query string has pkg then save package name in booking table
+        if ($request->query('pkg')) {
+            $pkg = $trip->packages->where('slug', $request->query('pkg'))->first()?->name;
+        } else {
+            $pkg = null;
+        }
+
         $booking = BookingService::save(
             $amount,
             $discount,
@@ -369,6 +387,7 @@ class CheckoutController extends Controller
             $request->customerNote ?? null,
             $request->applied_coupon_value ?? null,
             $request->query('group_size_title') ?? null,
+            $pkg
         );
 
         if ($appliedCoupon) {

@@ -44,9 +44,7 @@ const restartImport = () => {
 };
 
 const handleClose = () => {
-    if (
-        importStore.step !== 3
-    ) {
+    if (importStore.step !== 3) {
         importStore.step = 1; // Reset step when modal closes
         emit("close");
     }
@@ -67,7 +65,11 @@ const handleClose = () => {
                 :max-height="'max-height-auto'"
                 :overflow-true="'overflow-y-hidden'"
                 :max-width="'max-w-[760px]'"
-                :title="importStore.step === 1 || importStore.step === 2 ? importStore.importType?.title : ''"
+                :title="
+                    importStore.step === 1 || importStore.step === 2
+                        ? importStore.importType?.title
+                        : ''
+                "
                 @close-modal="handleClose"
             >
                 <div
@@ -75,7 +77,12 @@ const handleClose = () => {
                     class="border-b border-base-20 pb-6 mb-6"
                 >
                     <p class="text-base-70 text-sm font-normal leading-7 mt-1">
-                        {{ importStore.importType?.description }}
+                        Please ensure that you have installed and activated our
+                        <a
+                            class="text-primary"
+                            href="https://tripcart.com/wp-content/uploads/2025/03/wordpress-to-tripcart.zip"
+                            >WordPress plugin</a
+                        >.
                     </p>
                 </div>
                 <component

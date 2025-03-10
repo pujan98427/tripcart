@@ -16,6 +16,7 @@ class RatingReviewResource extends JsonResource
             'rating' => $this->rating,
             'title' => $this->title,
             'description' => $this->description,
+            'disable_review' => $this->disable_review,
             'user_avatar' => $this->user_avatar,
             'review_time' => $this->review_time->format('Y-m-d H:i:s'),
             'review_time_formatted' => $this->review_time->format('M d, Y'),

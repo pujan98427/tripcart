@@ -101,6 +101,7 @@ let routes = [
             auth: true,
         },
     },
+    
     {
         path: "/app/tools/redirection",
         name: "redirection",
@@ -134,6 +135,33 @@ let routes = [
         component: importPageFromDir("Features", "ReCaptcha"),
         meta: {
             title: "reCaptcha",
+            auth: true,
+        },
+    },
+    {
+        path: "/app/tools/altitude-chart",
+        name: "altitude-chart",
+        component: importPageFromDir("Features", "AltitudeChart"),
+        meta: {
+            title: "Altitude Chart",
+            auth: true,
+        },
+    },
+    {
+        path: "/app/tools/itinerary-info",
+        name: "itinerary-info",
+        component: importPageFromDir("Features", "ItineraryInfo"),
+        meta: {
+            title: "Itinerary Info",
+            auth: true,
+        },
+    },
+    {
+        path: "/app/tools/notice-bar",
+        name: "notice-bar",
+        component: importPageFromDir("Features", "NoticeBar"),
+        meta: {
+            title: "Notice Bar",
             auth: true,
         },
     },

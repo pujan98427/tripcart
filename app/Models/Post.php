@@ -4,6 +4,8 @@ namespace App\Models;
 
 use App\Enums\PageType;
 use App\QueryFilters\SearchPost;
+use App\QueryFilters\SearchStatus;
+use App\QueryFilters\SearchCategory;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -56,12 +58,15 @@ class Post extends Model
             ->with('galleries')
             ->select(['id', 'title', 'published_on', 'published', 'slug', 'status', 'description', 'created_at'])
             ->where('agency_id', userAgency('id'))
+            ->orderBy('id', 'desc')
             ->latest();
 
         return app(Pipeline::class)
             ->send($posts)
             ->through([
                 SearchPost::class,
+                SearchStatus::class,
+                SearchCategory::class,
             ])
             ->thenReturn()
             ->paginate(request()->input('perPage', 10));
@@ -104,4 +109,3 @@ class Post extends Model
         return $query->where('agency_id', userAgency('id'));
     }
 }
-

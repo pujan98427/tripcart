@@ -13,7 +13,6 @@ use App\Models\TripGroupDiscount;
 use App\Models\TripPriceCategory;
 use App\Models\TripTimeSlot;
 use App\Response\ApiResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -24,7 +23,16 @@ class DateController extends Controller
      */
     public function index(string $slug)
     {
-        $trip = Trip::with(['dates.prices.groupDiscounts', 'dates.timeSlot'])->where('slug', $slug)->where('agency_id', userAgency('id'))->where('initial_factory', 0)->first('id');
+        $trip = Trip::with([
+            'dates.prices.groupDiscounts',
+            'dates.timeSlot',
+            'dates.prices.priceCategory'
+        ])
+            ->where('slug', $slug)
+            ->where('agency_id', userAgency('id'))
+            ->where('initial_factory', 0)
+            ->first('id');
+
         if (!$trip) {
             return ApiResponse::error(message: 'Tour not found');
         }
@@ -32,6 +40,15 @@ class DateController extends Controller
         return DateResource::collection($trip->dates);
     }
 
+    public function getPackages($slug)
+    {
+        $trip = Trip::where('slug', $slug)->where('agency_id', userAgency('id'))->first('id');
+        if (!$trip) {
+            return ApiResponse::error(message: 'Tour not found');
+        }
+
+        return response()->json($trip->packages()->select('id', 'name')->get());
+    }
     public function store(string $slug, DateStoreRequest $request)
     {
         try {
@@ -93,12 +110,13 @@ class DateController extends Controller
                         [
                             'trip_date_id'           => $tripDate->id,
                             'trip_price_category_id' => $categoryArray[$price['for']],
+                            'trip_package_id'     => $price['tripPackageId'],
                         ],
                         [
                             'selling_price'       => $price['sellingPrice'],
                             'selling_type'        => $price['sellingType'],
                             'group_discount_type' => $price['groupDiscountType'],
-                            'crossed_price'       => $price['crossedPrice'],
+                            'crossed_price'       => $price['crossedPrice'] ?? null,
                             'has_group_discount'  => $price['isSellingPriceChanged'],
                         ]
                     );

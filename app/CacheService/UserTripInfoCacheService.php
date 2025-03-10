@@ -24,25 +24,26 @@ class UserTripInfoCacheService extends BaseCacheService
     /**
      * Update the Redis cache for a given UserTripInfo.
      *
-     * @param  $model
+     * @param  $userTripInfo
      * @return void
      */
-    public function updateCache($model): void
+    public function updateCache($userTripInfo): void
     {
-        $tripInfo = $model->load(['trip']);
-        if($trip = $tripInfo->trip){
-            $this->tripCacheService->resetCache($trip);
-        }
+        $this->redisService->flushAll();
+        // $tripInfo = $userTripInfo->load(['trip']);
+        // if($trip = $tripInfo->trip){
+        //     $this->tripCacheService->resetCache($trip);
+        // }
     }
 
     /**
      * Reset the cache for a given UserTripInfo.
      *
-     * @param  $model
+     * @param  $userTripInfo
      * @return void
      */
-    public function resetCache($model): void
+    public function resetCache($userTripInfo): void
     {
-        $this->updateCache($model);
+        $this->updateCache($userTripInfo);
     }
 }

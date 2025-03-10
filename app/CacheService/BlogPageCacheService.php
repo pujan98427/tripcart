@@ -23,25 +23,25 @@ class BlogPageCacheService extends BaseCacheService
     /**
      * Update the Redis cache for a given post.
      *
-     * @param  $model
+     * @param  $blogPage
      * @return void
      */
-    public function updateCache($model): void
+    public function updateCache($blogPage): void
     {
-        $this->cacheSingleBlogPage($model);
+        $this->cacheSingleBlogPage($blogPage);
     }
 
     /**
      * Cache a single post.
      *
-     * @param  $model
+     * @param  $blogPage
      * @return void
      */
-    public function cacheSingleBlogPage($model): void
+    public function cacheSingleBlogPage($blogPage): void
     {
-        $model                 = $this->loadRelations($model);
-        $model->seoMetaHeaders = $this->seoMetaHeader($model);
-        $this->redisService->set($model->slug, $model);
+        $blogPage                 = $this->loadRelations($blogPage);
+        $blogPage->seoMetaHeaders = $this->seoMetaHeader($blogPage);
+        $this->redisService->set($blogPage->slug, $blogPage);
     }
 
     public function loadRelations(BlogPage $page): BlogPage
@@ -65,11 +65,11 @@ class BlogPageCacheService extends BaseCacheService
     /**
      * Reset the cache for a given post.
      *
-     * @param  $model
+     * @param  $blogPage
      * @return void
      */
-    public function resetCache($model): void
+    public function resetCache($blogPage): void
     {
-        $this->redisService->delete($model->slug);
+        $this->redisService->delete($blogPage->slug);
     }
 }

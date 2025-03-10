@@ -31,24 +31,25 @@ class CustomTripInfoCacheService extends BaseCacheService
      */
     public function updateCache($customInfo): void
     {
-        // Retrieve the trip IDs associated with the given customInfo
-        $tripIDs = UserTripInfo::query()
-            ->where([
-                'infoable_type' => $this->model,
-                'infoable_id' => $customInfo->id,
-            ])
-            ->pluck('trip_id')
-            ->toArray();
+        $this->redisService->flushAll();
+        // // Retrieve the trip IDs associated with the given customInfo
+        // $tripIDs = UserTripInfo::query()
+        //     ->where([
+        //         'infoable_type' => $this->model,
+        //         'infoable_id' => $customInfo->id,
+        //     ])
+        //     ->pluck('trip_id')
+        //     ->toArray();
 
-        // Fetch the trips for the retrieved IDs, filtered by the current agency
-        $trips = Trip::query()
-            ->select('slug')
-            ->whereIn('id', $tripIDs)
-            ->where('agency_id', userAgency('id'))
-            ->get();
+        // // Fetch the trips for the retrieved IDs, filtered by the current agency
+        // $trips = Trip::query()
+        //     ->select('slug')
+        //     ->whereIn('id', $tripIDs)
+        //     ->where('agency_id', userAgency('id'))
+        //     ->get();
 
-        // Reset cache for each retrieved trip
-        $trips->each(fn($trip) => $this->tripCacheService->resetCache($trip));
+        // // Reset cache for each retrieved trip
+        // $trips->each(fn($trip) => $this->tripCacheService->resetCache($trip));
     }
 
 

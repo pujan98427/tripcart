@@ -9,7 +9,6 @@ class TravellerDetail extends Component
 {
     public $_nationalities;
     public $primary_category;
-    public $show_category = false;
     public $group_travellers = [];
     public $errors;
     public $oldData = [];
@@ -17,14 +16,60 @@ class TravellerDetail extends Component
 
     public array $travellers = [];
 
-    public function mount($primary_category, $_nationalities, $show_category, $errors, $oldData)
+    public function mount($primary_category, $_nationalities, $errors, $oldData)
     {
         $this->_nationalities = $_nationalities;
         $this->primary_category = $primary_category;
-        $this->show_category = $show_category;
         $this->errors = $errors;
         $this->oldData = $oldData;
         $this->currentyear = date('Y');
+//        if authClientUser() is not null set the details of lead traveller
+        if (authClientUser()) {
+            $clientUser = authClientUser();
+            $this->setLeadEmail($clientUser->email);
+//            set the old data first index to the lead traveller details
+            [$this->oldData['person'][0]['firstName'], $this->oldData['person'][0]['lastName']]  = $this->splitName($clientUser->name);
+            $this->oldData['person'][0]['email'] = $clientUser->email;
+            $this->oldData['person'][0]['phone'] = $clientUser->phone;
+            [$this->oldData['person'][0]['dob_day'], $this->oldData['person'][0]['dob_month'], $this->oldData['person'][0]['dob_year']] = $this->splitDOB($clientUser->bookingTraveller->dob->format('Y-m-d'));
+            $this->oldData['person'][0]['nationality'] = $clientUser->bookingTraveller->nationality;
+//            set the old data first index to the lead traveller details
+            $this->oldData['person'][0]['honorific'] = $clientUser->bookingTraveller->honorific;
+        }
+    }
+
+    public function splitName($fullName)
+    {
+        $name = explode(' ', $fullName);
+        $firstName = $name[0];
+        $lastName = '';
+        if (count($name) > 1) {
+            $lastName = $name[1];
+        }
+        return [
+            $firstName,
+            $lastName
+        ];
+    }
+
+    public function splitDOB($dob)
+    {
+        if (!$dob) {
+            return [
+                '',
+                '',
+                ''
+            ];
+        }
+        $dob = explode('-', $dob);
+        $dob_day = $dob[2];
+        $dob_month = $dob[1];
+        $dob_year = $dob[0];
+        return [
+            $dob_day,
+            $dob_month,
+            $dob_year
+        ];
     }
 
     public function render()

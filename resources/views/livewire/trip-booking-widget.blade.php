@@ -47,7 +47,7 @@
 <div class="h-full ">
     {{-- x-data="{ widgetSticky: false }" :class="{ 'sticky top-6': widgetSticky }" --}}
     <div
-        class=" rounded-[32px]  px-6  pb-6 border bg-[rgb(var(--white-color))] relative transition-all duration-300 ease-in-out border-[rgb(var(--base-color-30))] z-[1] shadow-6  booking-widget {{ !($rating_value && $review_count) || !$whatsapp_info  ? 'sticky top-6' : ''}} {{ ($pricing['starting_price'] > $pricing['discount_price']) ? 'pt-8' : 'pt-6' }}">
+        class=" rounded-[32px]  px-6  pb-6 border bg-[rgb(var(--white-color))] relative transition-all duration-300 ease-in-out border-[rgb(var(--base-color-30))] z-[1] shadow-6  booking-widget {{ !($rating_value && $review_count) && !$whatsapp_info  ? 'sticky top-6' : ''}} {{ ($pricing['starting_price'] > $pricing['discount_price']) ? 'pt-8' : 'pt-6' }}">
         @if ($pricing['discount_percentage'] > 0)
             <div class="  trip-discount-badge absolute h-[150px] w-[150px] overflow-hidden -right-[10px] -top-[10px]
                 before:top-0 before:left-[33px] before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
@@ -67,7 +67,7 @@
             </div>
         @endif
         @if ($rating_value && $review_count)
-            <a href="#tripcart-review" class="flex gap-2  group items-center flex-wrap flex-row {{ $pricing['starting_price'] ? 'mt-2' : ''}} ">
+            <a href="#review" class="flex gap-2  group items-center flex-wrap flex-row {{ $pricing['starting_price'] ? 'mt-2' : ''}} ">
                 <span class="relative">
                     <span class="whitespace-nowrap text-base-30 -space-x-[4px]">
                         @for ($i = 0; $i < 5 ; $i++) <span class="inline-block align-middle">
@@ -166,6 +166,8 @@
                 loading="lazy"
                 src="/{{ $whatsapp_info->galleryable->image->full_path }}"
                 class="block rounded-full h-14 w-14 aspect-square object-cover mx-auto"
+                width="{{ $whatsapp_info->galleryable->image->width }}"
+                height="{{ $whatsapp_info->galleryable->image->height }}"
             />
             @endif
             @if ($whatsapp_info->name)
@@ -215,7 +217,7 @@
                     </span>
                     </span>
                     <span>
-                        <a href="#tripcart-tripadvisor-review"
+                        <a href="#tripadvisor-review"
                             class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
                             {{ $tripadvisor_reviews["review_count"] }}
                             {{ $tripadvisor_reviews["review_count"] > 1 ? $translations['reviews'] : $translations['review'] }}
@@ -256,7 +258,7 @@
                     </span>
                     </span>
                     <span>
-                        <a href="#tripcart-google-review"
+                        <a href="#google-review"
                             class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
                             {{ $google_reviews["review_count"] }}
                             {{ $google_reviews["review_count"] > 1 ? $translations['reviews'] : $translations['review'] }}
@@ -296,7 +298,7 @@
                     @endfor
                     </span>
                     </span>
-                    <a href="#tripcart-trustpilot-review"
+                    <a href="#trustpilot-review"
                         class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
                         {{ $trustpilot_reviews["review_count"] }}
                         {{ $trustpilot_reviews["review_count"] > 1 ? $translations['reviews'] : $translations['review'] }}

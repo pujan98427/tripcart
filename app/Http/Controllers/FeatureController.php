@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\FeatureRequest;
 use App\Http\Resources\FeatureResource;
 use App\Models\Feature;
+use App\Models\Widget\AltitudeChartConfig;
 use Illuminate\Support\Facades\Crypt;
 use App\Response\ApiResponse;
 use App\Services\Feature\BulkImportRedirectionService;
@@ -138,6 +139,9 @@ class FeatureController extends Controller
             'reCaptcha' => 'is_reCaptcha_enabled',
             'group_size' => 'is_group_size_enabled',
             'cookie_consent' => 'is_cookie_consent_enabled',
+            'altitude_chart' => 'is_altitude_chart_enabled',
+            'itinerary_info' => 'is_itinerary_info_enabled',
+            'notice_bar' => 'is_notice_bar_enabled',
         ];
 
         $dbField = $sections[$request->section] ?? null;
@@ -149,6 +153,12 @@ class FeatureController extends Controller
                 'user_id' => auth()->id(),
                 $dbField => $request->value,
             ]);
+            if($dbField=='is_altitude_chart_enabled'){
+                AltitudeChartConfig::updateOrCreate(
+                    ['agency_id' => userAgency('id')],
+                    ['is_enabled' => $request->value]
+                );
+            }
         } else{
             return ApiResponse::error([], "Section not found");
         }
@@ -187,7 +197,7 @@ class FeatureController extends Controller
             }
             $redirections = array_values($redirections); // Reindex the array
         }
-        return response()->json(['data' => $redirections, 'message' => 'Ready to import successfully.'], 200);
+        return response()->json(['data' => $redirections, 'allowSaving' => count($errorIndex) < 1,  'message' => 'Ready to import successfully.'], 200);
     }
 
     public function saveBulkImportedRedirections(Request $request)

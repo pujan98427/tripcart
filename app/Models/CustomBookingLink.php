@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class CustomBookingLink extends Model
 {
-    use HasFactory;
+    use HasFactory, Cacheable;
     protected $fillable = [
         'trip_id',
         'enabled',

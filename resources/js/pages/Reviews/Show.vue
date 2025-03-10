@@ -13,16 +13,19 @@ import TripAdvisorFullSvg from "@/svgs/TripAdvisorFullSvg.vue";
 import TrustPilotFullSvg from "@/svgs/TrustPilotFullSvg.vue";
 import GoogleFullSvg from "@/svgs/GoogleFullSvg.vue";
 import { fetchBasicTours } from "@/services/trip";
-import { fetchPlatformReviews, storeTripsByReviewId } from "@/services/review";
+import { fetchPlatformReviews, storeTripsByReviewId, disableReview, syncPlatformReviews } from "@/services/review";
 import { formToJSON } from "axios";
 import { useDebounceFn } from "@vueuse/core";
 import EmptyCase from "@/components/EmptyCase.vue";
 import TripadvisorRating from "./components/TripadvisorRating.vue";
 import TrustpilotRating from "./components/TrustpilotRating.vue";
 import GoogleRating from "./components/GoogleRating.vue";
+import { createToaster } from "@/toast";
+import SwitchToggle from "@/components/SwitchToggle.vue";
 // import TripadvisorFullSvg from '@/components/svgs/TripadvisorFullSvg.vue';
 const showDropdown = ref<number | null>(null); 
-
+const toast = createToaster();
+const isLoading = ref(false);
 interface Reviews {
     data: any[];
     meta: {
@@ -129,6 +132,7 @@ const closeDropdown = async (event: Event) => {
             rating_review_id: review.id
         });
         showDropdown.value = null;
+        toast.success("Saved");
         document.removeEventListener("click", closeDropdown);
     }
 };
@@ -150,16 +154,21 @@ watch(
         if(filters.value.search_review){
             filters.value.page = 1;
         }
+        isLoading.value = true
         debounceFn();
     },
     {
         deep: true,
     },
 );
-const debounceFn = useDebounceFn(() => {
-    fetchReviews();
-}, 500);
 
+const debounceFn = useDebounceFn(async () => {
+    try {
+        await fetchReviews();
+    } finally {
+        isLoading.value = false; // Reset loading state after fetch completes
+    }
+}, 500);
 function paginationData(pagination_param, page_no) {
     switch (pagination_param) {
         case "prev":
@@ -183,9 +192,36 @@ const sortedTripList = (selectedTours, trips) => {
         return aSelected ? -1 : 1;
     });
 };
+
+const disableRatingReview = async (reviewSlug) => {
+    const response = await disableReview(reviewSlug);
+    if (response.status) {
+        reviews.value.data.find((review) => review.slug === reviewSlug).disable_review = true;
+    }
+}
+
+const syncReviews = async () => {
+    try {
+        loading.value = true;
+        const response = await syncPlatformReviews();
+        if (response.status) {
+            toast.success("Sync in progress");
+            await fetchReviews();
+        }
+    } catch (error) {
+        console.log(error);
+        
+    } finally {
+        loading.value = false;
+    }
+};
+defineExpose({
+    syncReviews,
+});
 </script>
 <template>
     <div class="">
+       
         <div
             class="border flex divide-x-[1px] divide-solid divide-base-20 border-base-20 rounded-lg"
         >
@@ -234,7 +270,7 @@ const sortedTripList = (selectedTours, trips) => {
                         :lists="[
                             {
                                 value: null,
-                                label: 'Select Platform',
+                                label: 'All Platforms',
                             },
                             {
                                 value: 'google',
@@ -242,7 +278,7 @@ const sortedTripList = (selectedTours, trips) => {
                             },
                             {
                                 value: 'tripadvisor',
-                                label: 'TripAdvisor Reviews',
+                                label: 'Tripadvisor Reviews',
                             },
                             {
                                 value: 'trustpilot',
@@ -296,7 +332,7 @@ const sortedTripList = (selectedTours, trips) => {
                 </fieldset>
             </form>
         </div>
-        <div class="-mt-6" v-if="loading">
+        <div class="-mt-6" v-if="loading || isLoading">
             <TableLoader />
         </div>
 
@@ -334,7 +370,7 @@ const sortedTripList = (selectedTours, trips) => {
                                         <div
                                             class="text-tc_sm inline-flex text-[rgb(var(--base-color-70))] pl-2"
                                         >
-                                            {{ review.review_time }}
+                                            {{ review.review_time_formatted }}
                                         </div>
                                     </div>
                                 </figcaption>
@@ -373,7 +409,7 @@ const sortedTripList = (selectedTours, trips) => {
                                     >
                                         <div
                                            v-if="showDropdown === review.id"
-                                            class="overflow-y-auto toursDropdown max-w-[480px]  overflow-x-hidden shadow-[0px_3px_6px_0px_rgba(0,_0,_0,_.15)] select-dropdown small-scroll absolute top-full right-0 max-h-[332px] bg-white mt-1 w-max rounded-lg z-[9999]"
+                                            class="overflow-y-auto toursDropdown max-w-[480px]  overflow-x-hidden shadow-[0px_3px_6px_0px_rgba(0,_0,_0,_.15)] select-dropdown small-scroll absolute top-full right-0 max-h-[332px] bg-white mt-1 w-max rounded-lg z-[9998]"
                                         >
                                             <div v-for="(trip, index) in sortedTripList(review.selectedTours, tripList)" :key="index" class="">
                                                 <label
@@ -425,6 +461,10 @@ const sortedTripList = (selectedTours, trips) => {
                                 {{ review.description }}
                             </p>
                         </blockquote>
+                        <div class="flex items-center gap-2 mt-4 border-t border-base-20 pt-4">
+                            <SwitchToggle :model-value="review.disable_review" @update:model-value="disableRatingReview(review.id)"/>
+                            <span class="text-sm text-base-70">Hide Review</span>
+                        </div>
                     </div>
                 </div>
             </div>

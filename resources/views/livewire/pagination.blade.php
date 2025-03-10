@@ -22,7 +22,7 @@ $scrollIntoViewJsSnippet = ($scrollTo !== false)
                           stroke="currentcolor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
             </span>
-                    <span class=""> Previous </span>
+                    <span class=""> {{ $translations["Previous"] ?? "Previous" }} </span>
                 </a>
             @else
                 <a wire:click="previousPage"
@@ -35,7 +35,7 @@ $scrollIntoViewJsSnippet = ($scrollTo !== false)
                           stroke="currentcolor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
             </span>
-                    <span class=""> Previous </span>
+                    <span class=""> {{ $translations["Previous"] ?? "Previous" }} </span>
                 </a>
             @endif
             <div class=" hidden gap-1 md:flex justify-center items-center ">
@@ -75,7 +75,7 @@ $scrollIntoViewJsSnippet = ($scrollTo !== false)
                 <a
                     aria-label="link"
                     class="bg-base-20 shadow-1 text-tc_xs font-semibold rounded px-3.5 py-2 inline-flex flex-nowrap items-center text-[rgb(var(--base-color-100))] opacity-50" disabled>
-                    <span class="">Next</span>
+                    <span class="">{{ $translations["Next"] ?? "Next" }}</span>
 
                     <span class="inline-block ml-3">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -91,7 +91,7 @@ $scrollIntoViewJsSnippet = ($scrollTo !== false)
                     aria-label="link"
                     @click="{{ $scrollIntoViewJsSnippet }}"
                     class="bg-base-20 shadow-1 text-tc_xs font-semibold cursor-pointer rounded px-3.5 py-2 inline-flex flex-nowrap items-center text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] ">
-                    <span class="">Next</span>
+                    <span class="">{{ $translations["Next"] ?? "Next" }}</span>
 
                     <span class="inline-block ml-3">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">

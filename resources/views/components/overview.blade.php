@@ -46,7 +46,7 @@
 @if($title)
 <h2 class="text-tc_4xl mb-4 overview-title">{{ $title }}</h2>
 @endif
-<div class="space-y-4 overview editor-content">
+<div class="space-y-4 overview editor-content" >
 
    <div id="editorJsOverview{{$page}}"></div>
    <textarea type="hidden" id="blocksOverview{{$page}}" class="hidden" name="blocks"

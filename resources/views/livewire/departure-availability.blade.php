@@ -1,5 +1,5 @@
 <div>
-    <div x-data="bookingComponent()" x-init="init">
+    <div x-data="bookingComponent()" x-init="init" x-effect="handlePackageChange($store.packageStore.selectedPackage)">
         <div>
             <h2 class="text-tc_4xl title">{{ $translations["Booking"] }}</h2>
 
@@ -48,6 +48,7 @@
                     </template>
                 </select>
 
+{{--                group size selector--}}
                 <template x-if="groupSizeTitles.length > 1">
                     <div
                         class="lg:mt-9 mb-7 py-1 sticky px-1 top-[46px] space-y-2 z-10 bg-white space-x-2"
@@ -72,6 +73,7 @@
                         </template>
                     </div>
                 </template>
+{{--                end group size selector--}}
 
                 <div class="flex flex-col gap-7 lg:gap-10 booking-container">
                     <template
@@ -79,6 +81,7 @@
                         :key="index"
                         class="hidden"
                     >
+
                         <template
                             x-if="
                                 (date.available == null || date.available >= 0) &&
@@ -87,7 +90,10 @@
                         >
                             <div
                                 class="booking-item"
-                                x-data="{ startDate: date.start.start_at, diffInDays: 0 }"
+                                x-data="{
+                                    startDate: date.start.start_at,
+                                    diffInDays: 0,
+                                }"
                                 x-init="calculateDiffInDays(startDate)"
                                 x-show="diffInDays >= cutOfTime"
                             >
@@ -98,9 +104,9 @@
                                         x-if="
                                             (date.datePriceDiscount.length > 0 ||
                                                 (groupDiscounts.length > 0 &&
-                                                    pricing.discount_price == date.price.selling)) &&
+                                                    pricing.discount_price == getDatePrice(date).selling)) &&
                                                 date.available != 0 &&
-                                                date.price.group_discount_type == 'group_range_discount'
+                                                getDatePrice(date).group_discount_type == 'group_range_discount'
                                         "
                                     >
                                         <div
@@ -205,14 +211,14 @@
                                         </div>
                                     </template>
                                     <template
-                                        x-if="date.price.discount && date.available != 0"
+                                        x-if="getDatePrice(date).discount && date.available != 0"
                                     >
                                         <span
                                             class="absolute text-tc_xxs sm:text-tc_xs -top-[10px] right-[24px] inline-block text-[14px] font-bold px-3 py-[5px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
                                             x-text="
-                                                date.price.group_discount_type == 'group_range_discount'
-                                                    ? date.price.discount_percentage + '%' + ' {{ $translations["Off"] }}'
-                                                    : date?.price?.group_size_details[
+                                                getDatePrice(date).group_discount_type == 'group_range_discount'
+                                                    ? getDatePrice(date).discount_percentage + '%' + ' {{ $translations["Off"] }}'
+                                                    : getDatePrice(date)?.group_size_details[
                                                           groupSizeTitles[selectedGroupSizeIndex]?.group_name
                                                       ]?.discount_percentage +
                                                       '%' +
@@ -221,15 +227,15 @@
                                         ></span>
                                     </template>
                                     <div
-                                        class="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-12"
+                                        class="flex flex-col xl:flex-row xl:items-center xl:justify-between xl:gap-12"
                                     >
                                         <div
-                                            class="flex justify-between lg:items-center gap-8"
+                                            class="flex justify-between xl:items-center gap-8"
                                         >
                                             <div class="relative">
                                                 <div class="space-y-1">
                                                     <span
-                                                        class="block text-tc_sm font-semibold start-day"
+                                                        class="block text-tc_sm font-semibold start-day break-normal"
                                                         x-text="date.translated_start_day"
                                                     ></span>
                                                     <strong
@@ -241,13 +247,12 @@
                                             <span
                                                 class="text-[rgb(var(--base-color-40))]"
                                             >
-                                                <!-- Replace with your SVG component -->
                                                 <x-svgs.ArrowCircleRightSvg />
                                             </span>
                                             <div class="relative">
                                                 <div class="space-y-1">
                                                     <span
-                                                        class="block text-tc_sm font-semibold end-day"
+                                                        class="block text-tc_sm font-semibold end-day break-normal"
                                                         x-text="date.translated_end_day"
                                                     ></span>
                                                     <strong
@@ -258,27 +263,28 @@
                                             </div>
                                         </div>
                                         <div
-                                            class="flex max-[1024px]:border-t max-[1024px]:border-[rgb(var(--base-color-30))] max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12"
+                                            class="flex border-t border-[rgb(var(--base-color-30))] xl:border-none mt-4 xl:mt-0 pt-4 xl:pt-0 xl:items-center flex-row-reverse justify-between xl:flex-row gap-12"
                                         >
                                             <div class="space-y-1 text-center">
                                                 <strong
                                                     class="text-tc_2xl text-[rgb(var(--base-color-100))] block selling-rpice"
                                                 >
                                                     <span
+                                                        class="break-normal"
                                                         x-text="
-                                                            currency +
-                                                                (date.price.group_discount_type == 'group_range_discount'
-                                                                    ? date.price.selling
-                                                                    : date?.price?.group_size_details[
-                                                                          groupSizeTitles[selectedGroupSizeIndex]?.group_name
-                                                                      ]?.price)
-                                                        "
+                                                        currency +
+                                                            (getDatePrice(date).group_discount_type == 'group_range_discount'
+                                                                ? getDatePrice(date).selling
+                                                                : getDatePrice(date)?.group_size_details[
+                                                                      groupSizeTitles[selectedGroupSizeIndex]?.group_name
+                                                                  ]?.price)
+                                                    "
                                                     ></span>
                                                 </strong>
                                                 <span
-                                                    x-show="date.price.crossed != 0"
+                                                    x-show="getDatePrice(date).crossed != 0"
                                                     class="inline-block text-[rgb(var(--base-color-100))] lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
-                                                    x-text="currency + date.price.crossed"
+                                                    x-text="currency + getDatePrice(date).crossed"
                                                 ></span>
                                             </div>
                                             <div
@@ -293,7 +299,7 @@
                                                             x-text="date.available"
                                                         ></span>
                                                         <span
-                                                            class="block text-[rgb(var(--base-color-100))]"
+                                                            class="block text-[rgb(var(--base-color-100))] break-normal"
                                                         >
                                                             {{ $translations["available"] }}
                                                         </span>
@@ -324,6 +330,7 @@
                                                 </template>
                                             </div>
                                         </div>
+
                                         <div>
                                             <template
                                                 x-if="date.available == 0"
@@ -333,7 +340,7 @@
                                                         type="button"
                                                         outline="true"
                                                         x-on:click="loadRecaptcha(); soldOutModal = !soldOutModal"
-                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]"
+                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap w-full xl:w-auto mt-5 xl:mt-0 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]"
                                                     >
                                                         {{ isset($soldOutFormInfo["button_label"]) ? $soldOutFormInfo["button_label"] : "Ask a Question" }}
                                                     </x-button>
@@ -342,13 +349,13 @@
                                                         type="button"
                                                         outline="true"
                                                         x-on:click="loadRecaptcha(); modal = !modal"
-                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]"
+                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap w-full xl:w-auto mt-5 xl:mt-0 book-btn group border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]"
                                                     >
                                                         {{ isset($inquiryFormInfo["button_label"]) ? $inquiryFormInfo["button_label"] : "Ask a Question" }}
                                                     </x-button>
                                                 @else
                                                     <a
-                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 sold-out-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgba(var(--primary-color-100),0.4)] border-none cursor-not-allowed"
+                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap w-full xl:w-auto mt-5 xl:mt-0 sold-out-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgba(var(--primary-color-100),0.4)] border-none cursor-not-allowed"
                                                         aria-disabled="true"
                                                         aria-label="link"
                                                     >
@@ -362,28 +369,30 @@
                                                 @if (! $show_custom_booking_link)
                                                     @if ($isPreview)
                                                         <a
-                                                            class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                                            class="px-6 py-2.5 inline-block text-center whitespace-nowrap w-full xl:w-auto mt-5 xl:mt-0 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                                                             aria-label="link"
                                                         >
                                                             {{ $translations["Book Now"] }}
                                                         </a>
                                                     @else
                                                         <a
-                                                            :href="groupSizeTitles.length > 0 ? `${date.booking}&group_size_title=${groupSizeTitles[selectedGroupSizeIndex].group_name}` : date.booking"
-                                                            class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                                            :href="groupSizeTitles.length > 0 ? `${date.booking}&group_size_title=${groupSizeTitles[selectedGroupSizeIndex].group_name}${selectedTripPackageSlug ? `&pkg=${selectedTripPackageSlug}` : ''}` : `${date.booking}${selectedTripPackageSlug ? `&pkg=${selectedTripPackageSlug}` : ''}`"
+                                                            class="px-6 py-2.5 inline-block text-center whitespace-nowrap w-full xl:w-auto mt-5 xl:mt-0 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                                                             aria-label="link"
                                                         >
                                                             {{ $translations["Book Now"] }}
                                                         </a>
                                                     @endif
                                                 @else
-                                                    @if ($show_custom_booking_link)
+                                                    <template
+                                                        x-if="shouldShowCustomBooking"
+                                                    >
                                                         <livewire:custom-booking-link
                                                             :custom_booking_link="$custom_booking_link"
                                                             :translations="$translations"
                                                             :show_custom_booking_link="$show_custom_booking_link"
                                                         />
-                                                    @endif
+                                                    </template>
                                                 @endif
                                             </template>
                                         </div>
@@ -405,45 +414,48 @@
             dates: @json($dates),
             groupSizeTitles: @json($groupSizeTitles),
             groupDiscounts: @json($groupDiscounts),
+            tripPackages: @json($tripPackages),
             currency: @json($currency),
             // bookingButtonSelfClass: 'block',
             selectedIndex: 0,
             selectedGroupSizeIndex: 0,
+            selectedTripPackageSlug: null,
             cutOfTime: @json($cutOfTime) || 0,
+            datePrice: null,
             prevIndex: null,
             showConfirmationBox: false,
+            shouldShowCustomBooking: @json($show_custom_booking_link),
             init() {
                 this.dates.selectors[this.selectedIndex].current = true;
             },
             toggleHandler(index) {
                 //for desktop
+                this.shouldShowCustomBooking = true;
                 this.dates.selectors[this.selectedIndex].current = false;
                 this.dates.selectors[index].current = true;
                 this.prevIndex = this.selectedIndex;
                 this.selectedIndex = index;
             },
             toggleGroupSizeHandler(index) {
-                //for desktop
-                this.groupSizeTitles[this.selectedGroupSizeIndex].current =
-                    false;
+                // Deselect the currently selected group size
+                this.groupSizeTitles[this.selectedGroupSizeIndex].current = false;
+                // Select the new group size
                 this.groupSizeTitles[index].current = true;
+                // Update the selected group size index
                 this.selectedGroupSizeIndex = index;
             },
             matchesSelectedGroupSize(date) {
-                if (this.groupSizeTitles.length > 1) {
-                    let groupSizeTitles = Object.keys(
-                        date?.price?.group_size_details,
-                    );
-                    if (
-                        groupSizeTitles.includes(
-                            this.groupSizeTitles[this.selectedGroupSizeIndex]
-                                .group_name,
-                        )
-                    ) {
+                // Check if there are multiple group sizes available
+                if (this.groupSizeTitles.length > 0) {
+                    // Get the group size titles from the date's price details
+                    let groupSizeTitles = Object.keys(date?.price?.group_size_details);
+                    // Check if the selected group size is included in the date's group size titles
+                    if (groupSizeTitles.includes(this.groupSizeTitles[this.selectedGroupSizeIndex].group_name)) {
                         return true;
                     }
                     return false;
                 }
+                // If there is no group size available, return true
                 return true;
             },
             selectHandler() {
@@ -458,6 +470,18 @@
                 let start = new Date(startDate).getTime();
                 this.diffInDays =
                     Math.floor((start - now) / (1000 * 60 * 60 * 24)) + 1;
+            },
+            handlePackageChange(package) {
+                if (package) {
+                    this.selectedTripPackageSlug = package.slug;
+                }
+            },
+            // Method to compute the current datePrice
+            getDatePrice(date) {
+                if (@json($isTripMultiPackage)) {
+                    return date.price[this.selectedTripPackageSlug];
+                }
+                return date.price;
             },
         };
     }

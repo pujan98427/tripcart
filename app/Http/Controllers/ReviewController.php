@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ReviewType;
 use App\Http\Resources\ReviewResource;
+use App\Models\RatingReview;
 use App\Models\Review;
 use Illuminate\Http\Request;
 use App\Response\ApiResponse;
@@ -15,9 +17,17 @@ use Illuminate\Validation\ValidationException;
 
 class ReviewController extends Controller
 {
-    public function __construct(
-        private readonly RedisService $redisService,
-    ) {}
+    protected $redisService;
+
+    /**
+     * TripFrontController constructor.
+     *
+     * @param RedisService $redisService
+     */
+    public function __construct()
+    {
+        $this->redisService = new RedisService;
+    }
 
     public function index(): JsonResponse
     {
@@ -35,24 +45,30 @@ class ReviewController extends Controller
 
     public function customerReviews(): JsonResponse
     {
-        $reviews = [
-            [
-                'title' => 'TripAdvisor',
-                'slug' => 'tripadvisor',
-            ],
-            [
-                'title' => 'Google',
-                'slug' => 'google',
-            ],
-            [
-                'title' => 'Trustpilot',
-                'slug' => 'trustpilot',
-            ]
-        ];
-        $trustpilot = ['tripadvisor','trustpilot'];
+        $review = userAgency()->review;
+        $reviews = [];
+        if($review){
+            if((bool)$review->show_tripadvisor_review){
+                $reviews[] = [
+                    'title' => 'Tripadvisor',
+                    'slug' => 'tripadvisor',
+                ];
+            }
+            if((bool)$review->show_google_review){
+                $reviews[] = [
+                    'title' => 'Google',
+                    'slug' => 'google',
+                ];
+            }
+            if((bool)$review->show_trustpilot_review){
+                $reviews[] = [
+                    'title' => 'Trustpilot',
+                    'slug' => 'trustpilot',
+                ];
+            }
+        }
         return response()->json([
             'reviews' => $reviews,
-            // 'selectedReviews' => $selectedReviews,
         ]);
     }
 
@@ -68,7 +84,8 @@ class ReviewController extends Controller
         if ($request->show_tripadvisor_review) {
             if (!$review || ($review && $review->tripadvisor_business_url != $request->tripadvisor_business_url)) {
                 try {
-                    ReviewRetrivalService::fetchTripadvisorReviews($request->tripadvisor_business_url, $request->rapid_api_key);
+                    ReviewRetrivalService::fetchTripadvisorReviews($request->tripadvisor_business_url, $request->rapid_api_key, userAgency());
+                    RatingReview::where('agency_id', userAgency('id'))->where('type', ReviewType::TRIPADVISOR)->delete();
                 } catch (\Throwable $th) {
                     $validator->errors()->add('tripadvisor_business_url', "We can't find tripadvisor account.");
                 }
@@ -78,7 +95,8 @@ class ReviewController extends Controller
         if ($request->show_google_review) {
             if (!$review || ($review && $review->google_place_id != $request->google_place_id)) {
                 try {
-                    ReviewRetrivalService::fetchGoogleReviews($request->google_place_id, $request->rapid_api_key);
+                    ReviewRetrivalService::fetchGoogleReviews($request->google_place_id, $request->rapid_api_key, userAgency());
+                    RatingReview::where('agency_id', userAgency('id'))->where('type', ReviewType::GOOGLE)->delete();
                 } catch (\Throwable $th) {
                     $validator->errors()->add('google_place_id', "We can't find google place.");
                 }
@@ -88,7 +106,8 @@ class ReviewController extends Controller
         if ($request->show_trustpilot_review) {
             if (!$review || ($review && $review->trustpilot_business_url != $request->trustpilot_business_url)) {
                 try {
-                    ReviewRetrivalService::fetchTrustPilotReviews($request->trustpilot_business_url, $request->rapid_api_key);
+                    ReviewRetrivalService::fetchTrustPilotReviews($request->trustpilot_business_url, $request->rapid_api_key, userAgency());
+                    RatingReview::where('agency_id', userAgency('id'))->where('type', ReviewType::TRUSTPILOT)->delete();
                 } catch (\Throwable $th) {
                     $validator->errors()->add('trustpilot_business_url', "We can't find trustpilot business account.");
                 }
@@ -98,7 +117,6 @@ class ReviewController extends Controller
         if ($validator->errors()->isNotEmpty()) {
             throw new ValidationException($validator);
         }
-        $this->redisService->delete('reviews');
 
         $review = Review::updateOrCreate([
             'agency_id' => userAgency('id'),
@@ -114,6 +132,7 @@ class ReviewController extends Controller
             'trustpilot_business_url' => $request->trustpilot_business_url,
         ]);
         ReviewRetrivalService::syncRatingReviews(userAgency());
+        $this->redisService->deleteMatching('review');
         return response()->json([
             'message' => "Saved successfully"
         ], 200);
@@ -127,6 +146,7 @@ class ReviewController extends Controller
             'html' => $html,
             'next_page' => $reviews['next_page'],
             'has_more_pages' => $reviews['has_more_pages'],
+            'selectedReview' => $reviews['selectedReview'],
         ], 200);
     }
 }

@@ -17,6 +17,7 @@ use App\Models\ContactNumber;
 use App\Models\CustomForm;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
+use App\Models\TripPriceCategory;
 use App\Models\TripSoldOutForm;
 use App\Models\UserAgency;
 use App\Models\Gallery;
@@ -58,7 +59,7 @@ class AgencyController extends Controller
 
             $agency->title         = $request->name;
             $agency->domain        = $request->subdomain;
-            $agency->currency      = '$';
+            $agency->currency      = 'USD $';
             $agency->site_password = Str::random(6);
             $agency->save();
 
@@ -79,7 +80,16 @@ class AgencyController extends Controller
 
             // Adding default price categories
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
-                ProcessTripPriceCategoryJob::dispatch($authUser->id, $agency->id);
+                $categories = ['Adult', 'Child'];
+                foreach ($categories as $category) {
+                    TripPriceCategory::updateOrCreate(['agency_id' => $agency->id, 'slug' => strtolower($category)],[
+                        'user_id'             => $authUser->id,
+                        'label'               => $category,
+                        'is_default'          => $category === 'Adult',
+                        'is_system_populated' => 1,
+                        'status'              => $category === 'Adult' ? 1 : 0,
+                    ]);
+                }
             }
             DB::commit();
 
@@ -184,7 +194,7 @@ class AgencyController extends Controller
     public function saveCurrency(Request $request)
     {
         $validated = $request->validate([
-            'currency' => 'string|min:1|max:7|nullable',
+            'currency' => 'required|string|min:1|max:7',
         ]);
 
         $isSymbolFromTheCurrencyList = $this->getCurrenciesOrCheckSymbol('booleanValue', $request->symbol);
@@ -388,7 +398,7 @@ class AgencyController extends Controller
         $soldOutForm = $this->getForm(TripSoldOutForm::class);
         $customForms = CustomForm::select('title', 'slug')->where(['agency_id' => userAgency('id'), 'is_active' => true])->get();
         $agencyValues = AgencyValue::where('agency_id', userAgency('id'))->get();
-        $itineraryToggle = $agencyValues->where('key', 'itinerary_toggle')->first()->value ?? false;
+        $itineraryToggle = $agencyValues->where('key', 'itinerary_toggle')->first()->value ?? 0;
         $roundOffDiscount = $agencyValues->where('key', 'round_off_discount')->first()->value ?? 1;
         $whatsAppInfo = ContactNumber::where('agency_id', userAgency('id'))->where(
             'type',

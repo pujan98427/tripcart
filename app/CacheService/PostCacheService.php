@@ -27,48 +27,48 @@ class PostCacheService extends BaseCacheService
     /**
      * Update the Redis cache for a given post.
      *
-     * @param  $model
+     * @param  $post
      * @return void
      */
-    public function updateCache($model): void
+    public function updateCache($post): void
     {
-        if($model){
-            $this->resetCache($model);
-            $this->cacheSinglePost($model);
-            $this->cacheAllPosts($model->agency_id);
+        if($post){
+            $this->resetCache($post);
+            $this->cacheSinglePost($post);
+            $this->cacheAllPosts($post->agency_id);
         }
     }
 
     /**
      * Cache a single post.
      *
-     * @param  $model
+     * @param  $post
      * @return void
      */
-    public function cacheSinglePost($model): void
+    public function cacheSinglePost($post): void
     {
-        if($model){
-            $model                 = $this->postService->loadRelations($model);
-            $model->previousPost   = $this->getPreviousPost($model);
-            $model->nextPost       = $this->getNextPost($model);
-            $model->relatedPosts   = $this->getRelatedPosts($model);
-            $model->seoMetaHeaders = $this->postService->seoMetaHeader($model);
-            $this->redisService->set($model->slug, $model);
+        if($post){
+            $post                 = $this->postService->loadRelations($post);
+            $post->previousPost   = $this->getPreviousPost($post);
+            $post->nextPost       = $this->getNextPost($post);
+            $post->relatedPosts   = $this->getRelatedPosts($post);
+            $post->seoMetaHeaders = $this->postService->seoMetaHeader($post);
+            $this->redisService->set($post->slug, $post);
         }
     }
 
     /**
      * Get the previous post.
      *
-     * @param  $model
+     * @param  $post
      * @return Post|null
      */
-    protected function getPreviousPost($model): ?Post
+    protected function getPreviousPost($post): ?Post
     {
         return Post::query()
             ->wherePublished(true)
-            ->where('agency_id', $model->agency_id)
-            ->where("created_at", "<", $model->created_at)
+            ->where('agency_id', $post->agency_id)
+            ->where("created_at", "<", $post->created_at)
             ->latest("created_at")
             ->first();
     }
@@ -76,15 +76,15 @@ class PostCacheService extends BaseCacheService
     /**
      * Get the next post.
      *
-     * @param  $model
+     * @param  $post
      * @return Post|null
      */
-    protected function getNextPost($model): ?Post
+    protected function getNextPost($post): ?Post
     {
         return Post::query()
             ->wherePublished(true)
-            ->where('agency_id', $model->agency_id)
-            ->where("created_at", ">", $model->created_at)
+            ->where('agency_id', $post->agency_id)
+            ->where("created_at", ">", $post->created_at)
             ->oldest("created_at")
             ->first();
     }
@@ -92,18 +92,18 @@ class PostCacheService extends BaseCacheService
     /**
      * Get related posts.
      *
-     * @param  $model
+     * @param  $post
      * @return \Illuminate\Support\Collection
      */
-    protected function getRelatedPosts($model)
+    protected function getRelatedPosts($post)
     {
         return Post::query()
             ->wherePublished(true)
-            ->where('agency_id', $model->agency_id)
-            ->withWhereHas('postCategories', function ($q) use ($model) {
-                $q->whereIn('post_categories.id', $model->postCategories->pluck('id'));
+            ->where('agency_id', $post->agency_id)
+            ->withWhereHas('postCategories', function ($q) use ($post) {
+                $q->whereIn('post_categories.id', $post->postCategories->pluck('id'));
             })
-            ->where('posts.id', '!=', $model->id)
+            ->where('posts.id', '!=', $post->id)
             ->latest('created_at')
             ->limit(6)
             ->get()
@@ -122,11 +122,12 @@ class PostCacheService extends BaseCacheService
      */
     public function cacheAllPosts(int $agencyId): void
     {
+        $blogUrl = (userAgency()??agency())->seo->post;
         $paginated_posts = Post::with(["galleries", "postCategories:id,parent_id,title,slug", "author"])
             ->where('agency_id', $agencyId)
             ->wherePublished(true)
             ->latest()
-            ->paginate(config('travel-sass.search_per_page'));
+            ->paginate(config('travel-sass.search_per_page'))->withPath($blogUrl);
 
         $this->redisService->set('paginated_posts_'.(request('page') ?? 1), $paginated_posts);
         $posts = collect($paginated_posts->items())->map(function ($post) {
@@ -144,17 +145,17 @@ class PostCacheService extends BaseCacheService
     /**
      * Reset the cache for a given post.
      *
-     * @param  $model
+     * @param  $post
      * @return void
      */
-    public function resetCache($model): void
+    public function resetCache($post): void
     {
-        if($model){
-            $this->redisService->delete($model->slug);
+        if($post){
+            $this->redisService->delete($post->slug);
             $this->redisService->flushAll('paginated_posts');
             $this->redisService->flushAll('posts');
             $this->redisService->flushAll('homepage-post-list');
-            $this->cacheAllPosts($model->agency_id);
+            $this->cacheAllPosts($post->agency_id);
         }
     }
 }

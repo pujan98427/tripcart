@@ -1,12 +1,12 @@
-<div class="review-wrapper scroll-mt-16" id="tripcart-review">
+<div class="review-wrapper scroll-mt-16" id="review">
     <h2 class="text-tc_4xl review-title">
         {{ $review_label ?: "Travellers' Reviews" }}
     </h2>
-    <div class="space-y-10 mt-8 md:space-y-[76px]">
+    <div class="space-y-10 mt-8 md:space-y-[76px]" >
         {{-- trip advisor --}}
         @if ($tripadvisor_reviews)
-            <div class="space-y-6 scroll-mt-16" id="tripcart-tripadvisor-review">
-                <div class="flex items-center gap-4">
+            <div class="space-y-6 scroll-mt-16" id="tripadvisor-review">
+                <div class="flex items-center gap-4" lazy >
                     <div
                         class="w-16 h-16 flex items-center justify-center rounded-full text-white bg-[#00AA6C]"
                     >
@@ -57,17 +57,19 @@
                 </div>
 
                 <div
-                    class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6"
+                    class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6" lazy
                 >
                     @foreach ($tripadvisorData as $tripadvisor_review)
-                        <div class="">
+                        <div class="" >
                             <div class="flex gap-4 items-center">
                                 <img
+                                    loading="lazy"
                                     class="rounded-full w-16 h-16"
                                     src="{{ $tripadvisor_review['user_avatar'] }}"
                                     alt="avatar"
-                                    widht="64"
-                                    height="64"
+                                    width="120"
+                                    height="120"
+                                    
                                 />
                                 <div class="">
                                     <div
@@ -76,7 +78,7 @@
                                         <strong
                                             class="font-semibold text-[rgb(var(--base-color-100))]"
                                         >
-                                            {{ $tripadvisor_review['user_name']}}
+                                            {{ $tripadvisor_review['username']}}
                                         </strong>
                                         <span class="relative">
                                             <span class="whitespace-nowrap -space-x-[2px]">
@@ -104,7 +106,8 @@
                                     <div class="mt-3 grid grid-cols-4 md:grid-cols-6 gap-2">
                                         @foreach ($tripadvisor_review["images"] as $image)
                                             <figure>
-                                                <img src="{{ $image["image_path"] }}" alt="image" class="w-full rounded h-full object-cover">
+                                                <img loading="lazy" src="{{ $image["image_path"] }}" alt="image" class="w-full rounded h-full object-cover aspect-square"  width="550"
+                                                height="414" >
                                             </figure>
                                         @endforeach
                                     </div>
@@ -144,8 +147,8 @@
 
         {{-- google review --}}
         @if ($google_reviews)
-            <div class="space-y-6 scroll-mt-16" id="tripcart-google-review">
-                <div class="flex items-center gap-4">
+            <div class="space-y-6 scroll-mt-16" id="google-review">
+                <div class="flex items-center gap-4" lazy >
                     <div
                         class="w-16 h-16 flex items-center justify-center rounded-full bg-[#FBBC05]"
                     >
@@ -203,17 +206,19 @@
                 </div>
 
                 <div
-                    class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6"
+                    class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6" lazy
                 >
                     @foreach ($googleData as $google_review)
-                        <div class="">
+                        <div class="" >
                             <div class="flex items-center gap-4">
                                 <img
+                                    loading="lazy"
                                     class="rounded-full w-16 h-16"
                                     src="{{ $google_review["user_avatar"] }}"
                                     alt="avatar"
-                                    widht="64"
-                                    height="64"
+                                     width="120"
+                                    height="120"
+                                    
                                 />
                                 <div class="">
                                     <div
@@ -222,7 +227,7 @@
                                         <strong
                                             class="font-semibold text-[rgb(var(--base-color-100))]"
                                         >
-                                            {{ $google_review["user_name"] }}
+                                            {{ $google_review["username"] }}
                                         </strong>
                                         <span class="relative">
                                             <span
@@ -252,7 +257,8 @@
                                     <div class="image-wrapper mt-3 grid grid-cols-4 md:grid-cols-6 gap-2">
                                         @foreach ($google_review["images"] as $image)
                                             <figure>
-                                                <img src="{{ $image["image_path"] }}" alt="image" class="w-full h-full rounded object-cover">
+                                                <img loading="lazy" src="{{ $image["image_path"] }}" alt="image" class="w-full h-full rounded object-cover aspect-square"  width="550"
+                                                height="414"> 
                                             </figure>
                                         @endforeach
                                     </div>
@@ -266,7 +272,8 @@
                     >
                         <x-button
                             link="true"
-                            href="{{ $google_reviews['review_link'] }}"
+                            aria-label="link"
+                            :href="$google_reviews['review_link']"
                             target="_blank"
                             rel="noopener noreferrer nofollow"
                             class="flex !rounded-[50px] items-center gap-2.5 !border-[#FBBC05] !bg-[#FBBC05] !text-base-100 hover:opacity-90 py-3.5 px-6 font-semibold"
@@ -291,8 +298,8 @@
 
         {{-- trust pilot --}}
         @if ($trustpilot_reviews)
-            <div class="space-y-6 scroll-mt-16" id="tripcart-trustpilot-review">
-                <div class="flex items-center gap-4">
+            <div class="space-y-6 scroll-mt-16" id="trustpilot-review">
+                <div class="flex items-center gap-4" lazy >
                     <div
                         class="w-16 h-16 flex items-center justify-center rounded-full bg-[#29B062]"
                     >
@@ -345,18 +352,19 @@
                 </div>
 
                 <div
-                    class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6"
+                    class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6" lazy
                 >
                     @foreach ($trustpilotData as $trustpilot_review)
                         <div class="">
                             <div class="flex items-center gap-4">
                                 
                                 <img
+                                    loading="lazy"
                                     class="rounded-full w-16 h-16"
                                     src="{{ $trustpilot_review["user_avatar"] }}"
                                     alt="avatar"
-                                    widht="64"
-                                    height="64"
+                                    width="120"
+                                    height="120"
                                 />
                                 <div class="">
                                     <div
@@ -365,7 +373,7 @@
                                         <strong
                                             class="font-semibold text-[rgb(var(--base-color-100))]"
                                         >
-                                            {{ $trustpilot_review["user_name"] }}
+                                            {{ $trustpilot_review["username"] }}
                                         </strong>
                                         <span class="relative">
                                             <span
@@ -396,10 +404,13 @@
                                     </p>
                                 </div>
                                 @if ($trustpilot_review["images"])
+                              
                                     <div class="mt-3 grid grid-cols-4 md:grid-cols-6 gap-2">
                                         @foreach ($trustpilot_review["images"] as $image)
+                                        
                                         <figure>
-                                            <img src="{{ $image["image_path"] }}" alt="image" class="w-full rounded h-full object-cover">
+                                            <img loading="lazy" src="{{ $image["image_path"] }}" alt="image" class="w-full rounded h-full object-cover aspect-square"   width="550"
+                                            height="414">
 
                                         </figure>
                                         @endforeach

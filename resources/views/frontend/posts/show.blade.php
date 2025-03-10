@@ -78,7 +78,7 @@
                 class="mt-4 inline-flex text-tc_sm items-center flex-col md:flex-row gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-80),0.4)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2 post-author">
                 @if ($post->author)
                     <span>
-                Written by: <a
+                {{ $translations["Written by"] }}: <a
                             aria-label="link"
                             class="author text-[rgba(var(--base-color-80),1)] hover:text-[rgba(var(--primary-color-100),1)]"
                             href="{{ route("author.index", ["username" => $post->author->slug ??
@@ -86,7 +86,7 @@
             </span>
                 @endif
                 <span>
-                Updated on {{ $post->updated_at->format("M d, Y") }}
+                {{ $translations["Updated on"] }} {{ $post->updated_at->format("M d, Y") }}
             </span>
 
             </div>
@@ -105,7 +105,7 @@
         @endif
 
     </div>
-    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-12">
+    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-12 editor-content-wrapper">
         @if($post->description)
             <div class="editor-content  description">
                 <div id="editorjs"></div>
@@ -140,7 +140,7 @@
                             aria-label="link"
                             class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded py-2 px-3.5 inline-flex items-center gap-2 btn">
                             <x-svgs.ArrowLeftSvg />
-                            Previous
+                            {{ $translations["Previous"] }}
                         </a>
 
                             <a aria-label="link" class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg max-w-[356px] mt-6 block title" href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
@@ -155,7 +155,7 @@
                         <a href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
                             aria-label="link"
                             class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded py-2 px-3.5 inline-flex items-center gap-2 ml-auto btn">
-                            Next
+                            {{ $translations["Next"] }}
                             <span class="rotate-180">
                                 <x-svgs.ArrowLeftSvg />
                             </span>
@@ -259,7 +259,7 @@
     @if ($related_posts->count())
         <div class="container-1320 mx-auto mt-10 md:mt-24 related-posts">
             {{-- related posts --}}
-            <h2 class="text-center text-tc_5xl mb-10 md:mb-16 title">Related Posts</h2>
+            <h2 class="text-center text-tc_5xl mb-10 md:mb-16 title">{{ $translations["Related Posts"] }}</h2>
             <div
                 class="flex justify-center max-lg:flex-wrap gap-5 md:gap-[22px] posts"
             >
@@ -322,7 +322,7 @@
                                 aria-label="link"
                                 class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] group post-btn"
                             >
-                                Read more
+                                {{ $translations["Read More"] }}
                                 <span
                                     class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1"
                                 >
@@ -353,7 +353,52 @@
     @endif
 
 @endsection
+
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+    let page = 2;
+    let hasMorePages = true;
+    let isLoading = false;
+    function loadMoreReviews() {
+        if (!hasMorePages || isLoading) {
+            return;
+        }
+        isLoading = true;
+        const url = `{{ secureURL(route('reviews.loadmore')) }}`;
+        let loadMoreBtn = document.getElementById("load-more-btn");
+        let reviewsContainer = document.getElementById("reviews-container");
+        reviewsContainer.classList.add("animate-pulse");
+        loadMoreBtn.textContent = "Loading...";
+        loadMoreBtn.disabled = true;
+        axios.get(url, {
+                params: {
+                    type: loadMoreBtn.getAttribute("data-selected-review"),
+                    page: page
+                }
+            })
+            .then(response => {
+                if (response.data.html) {
+                    reviewsContainer.insertAdjacentHTML('beforeend', response.data.html);
+                }
+                hasMorePages = response.data.has_more_pages;
+                if (!hasMorePages) {
+                    loadMoreBtn.style.display = "none";
+                }
+                if (hasMorePages && response.data.next_page) {
+                    page = response.data.next_page;
+                }
+            })
+            .catch(error => {
+                console.error("Error loading reviews:", error);
+            }).finally(() => {
+                reviewsContainer.classList.remove("animate-pulse");
+                loadMoreBtn.textContent = "Load More...";
+                loadMoreBtn.disabled = false;
+                isLoading = false;
+            });
+    }
+</script>
     <script src="https://www.google.com/recaptcha/api.js" defer></script>
     <script>
         @foreach($customFormIds as $customFormId)

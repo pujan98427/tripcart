@@ -16,6 +16,7 @@ class TripDatePrice extends Model
     protected $fillable = [
         'trip_date_id',
         'trip_price_category_id',
+        'trip_package_id',
         'selling_price',
         'selling_type',
         'group_discount_type',
@@ -36,5 +37,14 @@ class TripDatePrice extends Model
     public function tripDate(): BelongsTo
     {
         return $this->belongsTo(TripDate::class);
+    }
+
+    public function packages(){
+        return $this->belongsToMany(TripPackage::class);
+    }
+
+    public function tripPackage(): BelongsTo
+    {
+        return $this->belongsTo(TripPackage::class);
     }
 }

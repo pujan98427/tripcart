@@ -25,7 +25,7 @@ class TripResource extends JsonResource
         // } else {
         //     $title = $this->name.' - '.$this->duration_value_day.' '.$this->duration_type.($this->duration_value_day > 1 ? 's' : '');
         // }
-        $agency = userAgency() ?? agency();
+//        $agency = userAgency() ?? agency();
         $agency_path = $this->useAgencyHomePage();
         $pricing   = $this->prices->where('is_default', 1)->first();
         $galleries = $this->getGalleryImages($this, $agency_path);
@@ -67,9 +67,21 @@ class TripResource extends JsonResource
             'minutes'            => $this->minutes,
             'title'              => $this->name,
             'description'        => $this->description,
+            'excerpt'            => $this->excerpt,
             'age_range'          => $this->age_range,
             'itinerary_title'    => $this->itinerary_title,
             'itineraries'        => $this->itineraries->load("meals")->map(function ($item) {
+                $infos = null;
+                if($item->infos){
+                    $infos = $item->infos->map(function($info){
+                        return [
+                            'name' => $info->itineraryInfo->name,
+                            'slug' => $info->itineraryInfo->slug,
+                            'icon' => $info->itineraryInfo->icon,
+                            'value' => $info->value
+                        ];
+                    });
+                }
                 return [
                     'id'            => $item->id,
                     'title'         => $item->title,
@@ -87,7 +99,8 @@ class TripResource extends JsonResource
                     }) : null,
                     'images_count'  => $item->galleries->count(),
                     'accommodation' => $item->accommodation,
-                    'meals'         => $item->meals ? $item->meals->pluck('name') : null
+                    'meals'         => $item->meals ? $item->meals->pluck('name') : null,
+                    'infos' => $infos
                 ];
             }),
             'pricing'            => [
@@ -110,7 +123,9 @@ class TripResource extends JsonResource
                 'title'     => $this->map->title,
                 'map_type'  => $this->map->map_type,
                 'iframe'    => $this->map->iframe,
-                'map_image' => $mapGallery ? GalleryService::getFullStorageImagePath($mapGallery->full_path) : null
+                'map_image' => $mapGallery ? GalleryService::getFullStorageImagePath($mapGallery->full_path) : null,
+                'map_image_width' => $mapGallery ? $mapGallery->width : null,
+                'map_image_height' => $mapGallery ? $mapGallery->height : null,
             ] : null,
             'other_info'         => $this->other_info,
             'galleries'          => $galleries,
@@ -122,6 +137,8 @@ class TripResource extends JsonResource
             'is_published'       => $this->is_published,
             'group_size_titles'  => $trip_group_size_titles,
             'custom_booking_link' => $this->customBookingLink,
+            'rating_reviews'     => $this->ratingReviews,
+            'show_review'        => $this->show_review,
         ];
     }
 
@@ -246,6 +263,7 @@ class TripResource extends JsonResource
     private function listHasItems($excludes_list): bool
     {
         $list = json_decode($excludes_list);
-        return $list && count($list->blocks[0]->data->items) > 0;
+//        return $list && count($list->blocks[0]->data->items) > 0;
+        return $list && count(array_filter($list->blocks[0]->data->items, fn($item) => $item !== null)) > 0;
     }
 }

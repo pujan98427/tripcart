@@ -23,7 +23,7 @@ import { useEventBus } from "@/eventBus";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import draggable from "vuedraggable";
 import DragSvg from "@/svgs/DragSvg.vue";
-
+import YoutubeSvg from "@/svgs/YoutubeSvg.vue";
 const serviceIndex = ref("");
 
 import {
@@ -97,12 +97,14 @@ interface extraServiceItemInterface {
     title?: string;
     price?: number;
     description?: string;
+    gallery_id?: number;
 }
 
 interface extraServiceItemValidationError {
     title: Array<string>;
     price: Array<string>;
     description: Array<string>;
+    gallery_id: Array<string>;
 }
 
 const extraServiceItemValidationErrors = ref<extraServiceItemValidationError>({
@@ -309,8 +311,10 @@ const addExtraService = (): void => {
     });
 };
 function selectThisImage(image, socialType = null) {
-    formData.value[serviceIndex.value].gallery_id = image?.id;
-    formData.value[serviceIndex.value].image = image?.path;
+    // formData.value[serviceIndex.value].gallery_id = image?.id;
+    // formData.value[serviceIndex.value].image = image?.path;
+    singleExtraService.value.extra_service_items[serviceIndex.value].gallery_id = image?.id;
+    singleExtraService.value.extra_service_items[serviceIndex.value].image = image?.path;
 }
 const deleteImage = async (index, image_id = ""): void => {
     try {
@@ -417,7 +421,7 @@ const createTripExtraService = (payload: any) => {
             .then((response: AxiosResponse) => {
                 if (!is_updated) {
                     checkIfTripExists(generalTrip.value.slug);
-                }                
+                }
             })
             .catch((error: AxiosError) => {
                 isCatchError = true;
@@ -445,7 +449,7 @@ const createTripExtraService = (payload: any) => {
                     emitEvent("tripSavedEventHandler");
                 }
             });
-    }    
+    }
 };
 
 /*
@@ -483,10 +487,24 @@ const arrangeItemServices = async (event: any): void => {
 </script>
 <template>
     <div>
-        <h2 class="text-3xl text-base-90">Add-ons</h2>
+        <div class="flex items-center justify-between">
+            <h2 class="text-3xl text-base-90">Add-ons</h2>
+            <a
+                href="https://www.youtube.com/watch?v=1XShSFohZB4"
+                rel="noopener noreferrer nofollow"
+                target="_blank"
+                class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
+            >
+                <span class="text-alert-red">
+                    <YoutubeSvg />
+                </span>
+                Video Tutorial
+            </a>
+        </div>
+        <div class="border-t border-base-30 my-2"></div>
         <Subdued>
-            Offer extra services and experiences to enhance your tour. 
-            Add options like guided activities or airport pickup that guests 
+            Offer extra services and experiences to enhance your tour.
+            Add options like guided activities or airport pickup that guests
             can choose at checkout—boosting value and increasing revenue.
         </Subdued>
         <form @submit.prevent="createTripExtraService" class="mt-6">

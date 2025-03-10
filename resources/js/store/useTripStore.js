@@ -14,6 +14,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     const initialTrip = ref(true);
     const tripCheckerStack = ref({
         slug: "",
+        current_slug: "",
         is_back: false,
         is_published: false,
         draft_loading:false,
@@ -98,6 +99,11 @@ export const useTripStore = defineStore("useTripStore", () => {
             title: "",
             description: "",
             accommodation: "",
+            info:{},
+            altitude_chart: {
+                indicator: "",
+                locations: [{ name: "", altitude: "", altitude_unit: ""}]
+            },
             meals: [],
             selectedImages: [],
         },
@@ -169,7 +175,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     function savePricing() {
         return new Promise((resolve, reject) => {
             const formData = {
-                pricing: pricing.value.filter((p) => p.sellingPrice),
+                pricing: pricing.value.filter((p) => (p.sellingPrice)),
                 is_published: tripCheckerStack.value.is_published,
                 deposit_type: depositType.value,
                 deposit_value: depositValue.value,
@@ -217,7 +223,7 @@ export const useTripStore = defineStore("useTripStore", () => {
             is_published: tripCheckerStack.value.is_published
         });
     }
-    
+
 
     /**
      * Trip dates
@@ -263,6 +269,11 @@ export const useTripStore = defineStore("useTripStore", () => {
                 title: "",
                 description: "",
                 accommodation: "",
+                info:{},
+                altitude_chart: {
+                    indicator: "",
+                    locations: [{ name: "", altitude: "", altitude_unit: ""}]
+                },
                 meals: [],
                 selectedImages: [],
             },
@@ -327,6 +338,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     watch(() => generalTrip.value, (trip) => {
         if (trip?.slug) {
             tripCheckerStack.value.slug = trip.slug;
+            tripCheckerStack.value.current_slug = trip.slug;
             tripCheckerStack.value.is_published = trip.is_published;
         }
     });

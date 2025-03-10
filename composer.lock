@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8d6bd2117475506ad64048b8251615eb",
+    "content-hash": "b2065032fd7a465183fcb2dc78788b7d",
     "packages": [
         {
             "name": "ahmedsaoud31/laravel-permission-to-vuejs",

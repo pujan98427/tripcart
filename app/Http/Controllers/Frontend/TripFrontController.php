@@ -12,6 +12,7 @@ use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Models\ContactNumber;
 use App\Models\PaymentGateway;
+use App\Models\Tour\TourAltitudeChart;
 use App\Services\Redis\Client\RedisService;
 use App\Models\Trip;
 use App\Models\TripDate;
@@ -20,6 +21,7 @@ use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\TripPriceCategory;
 use App\Models\TripSoldOutForm;
+use App\Models\Widget\AltitudeChartConfig;
 use App\Services\Form\CustomFormService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
@@ -123,7 +125,7 @@ class TripFrontController extends Controller
                         ],
                         [
                             'url'   => "$home_page_url/$seo->trip/" ?? 'trip',
-                            'label' => $translations['Tour'] ?? 'Tour'
+                            'label' => $translations['tour'] ?? 'Tour'
                         ],
                         [
                             'url'   => null,
@@ -136,6 +138,7 @@ class TripFrontController extends Controller
                         $savedInfos = $this->redisService->get("$slug-custom-trip-info");
                     }
                     $related_trips = $this->redisService->get("$slug-related-tours");
+                    $packages = $this->redisService->get("$slug-packages");
                     // Get the data for the inquiry form and sold out form
                     $inquiryFormData = $this->redisService->get("trip-inquiry-form") ?? $this->tripInquiryForm();
                     $soldOutFormData = $this->redisService->get("trip-sold-out-form") ?? $this->soldOutForm();
@@ -174,20 +177,17 @@ class TripFrontController extends Controller
                         ])
                         ->get();
                     }
-
+                    $agencyUsages = agencyUsages($agency->id);
                     $show_custom_booking_link = false;
                     $custom_booking_link = null;
-                    $custom_booking_feature = PaymentGateway::query()
-                    ->with('label')
-                    ->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)
-                    ->orderBy('sort_order')
-                    ->first();
-                    if($custom_booking_feature && $custom_booking_feature->label->is_active){
-                        if ($trip['custom_booking_link']->enabled) {
-                            $show_custom_booking_link = true;
-                            $custom_booking_link = $trip['custom_booking_link'];
+                    if(PaymentGateway::with('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->exists()){
+                        $gatewayStatus = PaymentGateway::with('label')->whereHas('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->first();
+                        if($gatewayStatus){
+                            $show_custom_booking_link = (bool) $gatewayStatus->label->is_active && ($agencyUsages['custom_booking_link']?(bool)$agencyUsages['custom_booking_link']:false) && ($trip['custom_booking_link']->enabled??false);
+                            $custom_booking_link = $show_custom_booking_link ? $trip['custom_booking_link'] : null;
                         }
                     }
+                    $altitudeChart = $this->getAltitudeChart($trip['id'],$agency->id);
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
                         'pageable'            => $pagable,
@@ -199,7 +199,7 @@ class TripFrontController extends Controller
                         'tripType'            => $trip['type'],
                         'hours'               => $trip['hours'],
                         'minutes'             => $trip['minutes'],
-                        'trip'              => $trip,
+                        'trip'                => $trip,
                         'durationType'        => $trip['duration_type'],
                         'itinerary_title'     => $trip['itinerary_title'],
                         'tripDescription'     => $trip['description'],
@@ -242,6 +242,8 @@ class TripFrontController extends Controller
                         "contactNumbers"      => $contactNumbers,
                         "show_custom_booking_link" => $show_custom_booking_link,
                         "custom_booking_link" => $custom_booking_link,
+                        "packages"            => $packages,
+                        "altitudeChart"       => $altitudeChart,
                     ]);
                 }
             }
@@ -275,5 +277,70 @@ class TripFrontController extends Controller
 
         $this->redisService->set("contact-numbers", $contactNumbers);
         return $contactNumbers;
+    }
+
+    public function getAltitudeChart($tripId, $agencyId){
+        $altitudeChartConfigs = AltitudeChartConfig::select('position','theme_color','altitude_unit')->where(['agency_id'=> $agencyId, 'is_enabled'=> true])->first();
+        if($altitudeChartConfigs){
+            $altitudeCharts = TourAltitudeChart::with([
+                'itinerary:id,day',
+                'itinerary.infos.itineraryInfo' => fn($query) => $query->whereIn('slug', ['trek-distance', 'trek-duration'])->where('status', true)
+            ])
+            ->select('trip_itinerary_id', 'locations')
+            ->where(['trip_id' => $tripId, 'agency_id' => $agencyId])
+            ->get();
+
+            // Group altitude chart locations by day
+            $dayGroups = [];
+            foreach ($altitudeCharts as $chart) {
+                if (empty($chart->locations)) continue;
+
+                $day = $chart->itinerary->day;
+                if (!isset($dayGroups[$day])) {
+                    $dayGroups[$day] = [];
+                }
+
+                $trekInfos = collect($chart->itinerary->infos);
+                $trekDistance = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-distance')?->value ?? '';
+                $trekDuration = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-duration')?->value ?? '';
+
+                foreach ($chart->locations as $location) {
+                    $dayGroups[$day][] = [
+                        'location' => $location,
+                        'trekDistance' => $trekDistance,
+                        'trekDuration' => $trekDuration
+                    ];
+                }
+            }
+
+            $mappedAltitudeChart = [];
+            foreach ($dayGroups as $day => $locations) {
+                // If there's only one location for this day, don't add location name
+                $singleLocation = count($locations) === 1;
+
+                foreach ($locations as $item) {
+                    $location = $item['location'];
+
+                    // Add location name only if there are multiple locations for this day
+                    $xLabel = $singleLocation
+                        ? "Day {$day}"
+                        : "Day {$day} {$location['name']}";
+
+                    $mappedAltitudeChart[] = [
+                        'x'        => $xLabel,
+                        'y'        => $location['altitude'],
+                        'place'    => $location['name'],
+                        'duration' => $item['trekDuration'],
+                        'distance' => $item['trekDistance'],
+                    ];
+                }
+            }
+
+            return [
+                'config' => $altitudeChartConfigs,
+                'altitudeChart' => $mappedAltitudeChart
+            ];
+        }
+        return [];
     }
 }

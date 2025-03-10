@@ -4,7 +4,6 @@ namespace App\Services\Feature;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 
 class BulkImportRedirectionService
 {
@@ -15,23 +14,19 @@ class BulkImportRedirectionService
         $handle = fopen($file->getPathname(), "r");
         if ($handle !== false) {
             $header = fgetcsv($handle); // Read the first row as header
-            if (is_string($header[0])) { // Check if the first element is a string
-                $header = explode(',', $header[0]); // Split the string into an array
-            }
-            if ($header === ['from', 'to']) { // Ensure valid CSV format
-                while (($row = fgetcsv($handle)) !== false) {
-                    if (is_string($row[0])) { // Handle when $row is a string
-                        $row = explode(',', $row[0]); // Split the string into an array
-                    }
-                    if(count($row) === 2){
-                        $data[] = [
-                            'from' => !str_ends_with($row[0], '/') ? $row[0] . '/' : $row[0],
-                            'to' => !str_ends_with($row[1], '/') ? $row[1] . '/' : $row[1],
-                        'type' => [
-                            'name'=> "301 - Permanent Redirect",
-                            'value'=> "301" 
-                            ]
-                        ];
+            foreach($header as $headValue){
+                if (in_array($headValue, ['from', 'to'])) { // Ensure valid CSV format
+                    while (($row = fgetcsv($handle)) !== false) {
+                        if(count($row) >= 2){
+                            $data[] = [
+                                'from' => !str_ends_with($row[0], '/') ? $row[0] . '/' : $row[0],
+                                'to' => !str_ends_with($row[1], '/') ? $row[1] . '/' : $row[1],
+                            'type' => [
+                                'name'=> "301 - Permanent Redirect",
+                                'value'=> "301" 
+                                ]
+                            ];
+                        }
                     }
                 }
             }
@@ -42,18 +37,28 @@ class BulkImportRedirectionService
     }
 
     // Validate a single redirection
-    public static function validateSingleRedirection(array $redirection, $agency, $allFromUrls, $allToUrls): bool
+    public static function validateSingleRedirection(array $redirection): bool
     {
         $rules = [
             'from' => [
                 'required',
                 'url',
                 'max:150',
+                function ($attribute, $value, $fail) {
+                    if(substr_count($value, '//') > 1){
+                        $fail('The url must not contain more than one //');
+                    }
+                }
             ],
             'to' => [
                 'required',
                 'url',
                 'max:150',
+                function ($attribute, $value, $fail) {
+                    if(substr_count($value, '//') > 1){
+                        $fail('The url must not contain more than one //');
+                    }
+                }
             ],
         ];
 
@@ -118,5 +123,92 @@ class BulkImportRedirectionService
             'errorIndex' => $errorIndex,
             'redirections' => $redirections
         ];
+    }
+
+    private static function getFullUrl($seoSlug, $slug)
+    {
+        if($seoSlug){
+            return userDomain() . '/' . $seoSlug . '/' . $slug . '/';
+        }else {
+            return userDomain() . '/' . $slug . '/';
+        }
+    }
+    
+
+    public static function addNewRediretcion($oldSlug, $newSlug, $seoSlug = null) 
+    {
+        // Get the formatted url for redirection
+        $oldUrl = self::getFullUrl($seoSlug, $oldSlug);
+        $newUrl = self::getFullUrl($seoSlug, $newSlug);
+
+        // Create the redirection array
+        $redirection = [
+            'from' => $oldUrl,
+            'to' => $newUrl,
+            'type' => [
+                'name'=> "301 - Permanent Redirect",
+                'value'=> "301" 
+            ]
+        ];
+
+        $agency = userAgency();
+        $feature = $agency->feature;
+        // Validate the redirection with the rules
+        $validatedRedirection = self::validateAllRedirections([$redirection]);
+
+        // Checking if an existing redirection with same from or to url exists
+        if(count($validatedRedirection['errorIndex']) > 0){
+            $existingRedirection = $feature->redirections()->where('from', $redirection['from'])->orWhere('from', $redirection['to'])->get();
+            if(count($existingRedirection) > 0){
+                foreach($existingRedirection as $existedRedirection){
+                    $existedRedirection->delete();
+                }
+            }
+        }
+
+        // Create the redirection
+        $feature->redirections()->create([
+            'agency_id' => $agency->id,
+            'feature_id' => $feature->id,
+            'from' => $redirection['from'],
+            'to' => $redirection['to'],
+            'type' => json_encode([
+                'name' => $redirection['type']['name'],
+                'value' => $redirection['type']['value'],
+            ]),
+        ]);
+    }
+
+    public static function addRedirectionForNewHost($oldHost, $newHost)
+    {
+        $agency = userAgency();
+        $feature = $agency->feature;
+        $oldHostRedirections = $feature->redirections()
+            ->where('agency_id', $agency->id)
+            ->where(function($query) use ($oldHost) {
+                $query->where('from', 'like', '%' . "/$oldHost/" . '%')
+                      ->orWhere('to', 'like', '%' . "/$oldHost/" . '%');
+            })->get();
+        foreach($oldHostRedirections as $redirection){
+            $toUrl = $redirection['to'];
+            $newToUrl = null;
+            if($toUrl && str_contains($toUrl, $oldHost)){
+                $newToUrl = str_replace($oldHost, $newHost, $toUrl);
+            }
+
+            if($newToUrl){
+                $feature->redirections()->create([
+                    'agency_id' => $agency->id,
+                    'feature_id' => $feature->id,
+                    'from' => $toUrl,
+                    'to' => $newToUrl,
+                    'type' => json_encode([
+                        'name' => "301 - Permanent Redirect",
+                        'value' => "301" 
+                    ]),
+                ]);
+                
+            }
+        }
     }
 }

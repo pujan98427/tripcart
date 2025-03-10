@@ -9,12 +9,13 @@ use App\Models\TripPrice;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\Tour\TourService;
 use App\Services\TripDate\NextDepartureService;
+use App\Traits\AgencyHomePage;
 use App\Traits\ValidatesClassName;
 use Illuminate\Support\Facades\Log;
 
 class TripCacheService extends BaseCacheService
 {
-    use ValidatesClassName;
+    use ValidatesClassName, AgencyHomePage;
     protected $redisService;
     protected $tourService;
     protected $model = Trip::class;
@@ -52,11 +53,48 @@ class TripCacheService extends BaseCacheService
                 $this->durationValueDay($tour->agency_id);
                 $this->agencyTripPrice($tour->agency_id);
                 $this->updateReviewCache($tour, $tour->agency);
+                $this->updatePackageCache($tour);
             }
         } catch (\Exception $e) {
-            dd($e);
+            Log::error($e->getMessage());
             $this->resetCache($tour);
         }
+    }
+    private function updatePackageCache(Trip $tour)
+    {
+        $agency_path = $this->useAgencyHomePage();
+
+        $tour->packages = $tour->packages->map(function ($package) use ($agency_path) {
+            $package->highlights = $package->highlights ? json_decode($package->highlights, false, 512, JSON_THROW_ON_ERROR) : null;
+//            $package->description = $package->description ? json_decode($package->description, false, 512, JSON_THROW_ON_ERROR) : null;
+
+            $package->galleries = $package->galleries?->map(function ($gallery) use ($agency_path) {
+                $thumbnail_image = null;
+                if (data_get($gallery, 'pivot.thumbnail_path')) {
+                    $thumbnail_image = $agency_path.'/'.($gallery->pivot->thumbnail_path);
+                } else {
+                    if ($gallery->image) {
+                        $thumbnail_image = $agency_path.'/'.$gallery->full_path;
+                    }
+                }
+                $mobileThumbnail = null;
+                if ($gallery->mobile_thumbnail) {
+                    $mobileThumbnail = $agency_path.'/'.$gallery->mobile_thumbnail;
+                }
+                return [
+                    'id'               => $gallery->id,
+                    'image'            => $gallery->image ? $agency_path.'/'.$gallery->full_path : null,
+                    'image_title'      => $gallery->title,
+                    'image_caption'    => $gallery->caption,
+                    'image_width'      => $gallery->width,
+                    'image_height'     => $gallery->height,
+                    'thumbnail_image'  => $thumbnail_image,
+                    'mobile_thumbnail' => $mobileThumbnail,
+                ];
+            });
+            return $package;
+        });
+        $this->redisService->set("$tour->slug-packages", $tour->packages);
     }
     public function agencyTripPrice($agencyID = '')
     {
@@ -77,12 +115,14 @@ class TripCacheService extends BaseCacheService
     public function nextDepartures($tour): void
     {
         $pricing   = $tour->prices->where('is_default', 1)->first();
+
         $dates = $pricing ? NextDepartureService::setDuration($tour->duration_value_day, $tour->duration_type)
             ->setBufferTime($tour->buffer_time)
             ->setTripSlug($tour->slug)
             ->queryDomain($tour->agency_id)
             ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
             ->dates($tour->id, 3) : '';
+
         $this->redisService->set("$tour->slug-next-departures", $dates);
     }
     public function separateRelations($tour): void
@@ -101,6 +141,7 @@ class TripCacheService extends BaseCacheService
         $this->redisService->set("$tour->slug-difficulty-level", $tour->difficultyLevel);
         $this->redisService->set("$tour->slug-default-image", $tour->defaultImage);
         $this->redisService->set("$tour->slug-default-price", $tour->defaultPrice);
+        $this->redisService->set("$tour->slug-review", $tour->ratingReviews);
     }
 
     public function pagable($tour): void
@@ -181,31 +222,115 @@ class TripCacheService extends BaseCacheService
         $worst_rating   = null;
         $review_count   = null;
         $rating_value   = null;
+        $trip_slug = $tour['slug'] ?? $tour->slug;
         if ($review = $agency->review) {
-            $review_label = $review->review_label;
-            if ($tour->ratingReviews->count() > 0) {
-                $tripadvisor_reviews = $tour->ratingReviews()->where('type', 'tripadvisor')->with('images')->get();
-                $google_reviews = $tour->ratingReviews()->where('type', 'google')->with('images')->get();
-                $trustpilot_reviews = $tour->ratingReviews()->where('type', 'trustpilot')->with('images')->get();
-            }else{
-                $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->with('images')->where('type', 'tripadvisor')->get();
-                $google_reviews = RatingReview::where('agency_id', $agency->id)->with('images')->where('type', 'google')->get();
-                $trustpilot_reviews = RatingReview::where('agency_id', $agency->id)->with('images')->where('type', 'trustpilot')->get();
+            $reviewTypes = [];
+            if ((bool) $review->show_tripadvisor_review) {
+                $reviewTypes[] = 'tripadvisor';
             }
-            
-            if ($tripadvisor_reviews) {
-                $average_rating = 0;
-                $best_tripadvisor_rating  = $tripadvisor_reviews->max('rating');
-                $worst_tripadvisor_rating = $tripadvisor_reviews->min('rating');
-                $average_rating = $tripadvisor_reviews->avg('rating');
-                $rating_schemas_tripadvisor = [];
-                foreach ($tripadvisor_reviews as $reviewdata) {
-                    $rating                       = (int) $reviewdata->rating;
-                    $rating_schemas_tripadvisor[] = [
-                        '@type'         => "Review",
+            if ((bool) $review->show_google_review) {
+                $reviewTypes[] = 'google';
+            }
+            if ((bool) $review->show_trustpilot_review) {
+                $reviewTypes[] = 'trustpilot';
+            }
+            $review_label = $review->review_label;
+            $trip_id = $tour['id'] ?? $tour->id;
+            $show_review = $tour['show_review'] ?? $tour->show_review;
+            $tripReviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
+                $query->where('trip_id', $trip_id);
+            })->whereIn('type', $reviewTypes)->get();
+            $show_google_review = $review->show_google_review;
+            $show_tripadvisor_review = $review->show_tripadvisor_review;
+            $show_trustpilot_review = $review->show_trustpilot_review;
+            if ($show_review) {
+                if ($tripReviews->count() > 0) {
+                    if ((bool) $review->show_tripadvisor_review) {
+                        $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
+                            $query->where('trip_id', $trip_id);
+                        })->where('type', 'tripadvisor')->get();
+                    }
+                    if ((bool) $review->show_google_review) {
+                        $google_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
+                            $query->where('trip_id', $trip_id);
+                        })->where('type', 'google')->get();
+                    }
+                    if ((bool) $review->show_trustpilot_review) {
+                        $trustpilot_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
+                            $query->where('trip_id', $trip_id);
+                        })->where('type', 'trustpilot')->get();
+                    }
+                }else{
+                    if ((bool) $review->show_tripadvisor_review) {
+                        $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'tripadvisor')->get();
+                    }
+                    if ((bool) $review->show_google_review) {
+                        $google_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'google')->get();
+                    }
+                    if ((bool) $review->show_trustpilot_review) {
+                        $trustpilot_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'trustpilot')->get();
+                    }
+                }
+
+                if ($tripadvisor_reviews && $tripadvisor_reviews->count()) {
+                    $average_rating = 0;
+                    $best_tripadvisor_rating  = $tripadvisor_reviews->max('rating');
+                    $worst_tripadvisor_rating = $tripadvisor_reviews->min('rating');
+                    $average_rating = $tripadvisor_reviews->avg('rating');
+                    $rating_schemas_tripadvisor = [];
+                    foreach ($tripadvisor_reviews as $reviewdata) {
+                        $rating                       = (int) $reviewdata->rating;
+                        $rating_schemas_tripadvisor[] = [
+                            '@type'         => "Review",
+                            "reviewBody"    => $reviewdata->description,
                             'author'        => [
                                 '@type' => "Person",
                                 'name'  => $reviewdata->username,
+                            ],
+                            'datePublished' => $reviewdata->review_time->format("Y-m-d"),
+                            'reviewRating'  => [
+                                '@type'       => "Rating",
+                                'ratingValue' => $rating,
+                            ],
+                            "publisher"=> [
+                                "@type" => "Organization",
+                                "name"  => $agency->title
+                            ]
+                        ];
+                    }
+                    $tripadvisor_reviews = [
+                        'reviews'        => $tripadvisor_reviews,
+                        'best_rating'    => $best_tripadvisor_rating,
+                        'worst_rating'   => $worst_tripadvisor_rating,
+                        'review_count'   => $tripadvisor_reviews->count(),
+                        'review_link'    => $review->tripadvisor_business_url,
+                        'average_rating' => round($average_rating, 1),
+                        'rating_schemas' => $rating_schemas_tripadvisor
+                    ];
+                    if ($tripadvisor_reviews) {
+                        $review_count   += $tripadvisor_reviews['review_count'];
+                        $best_rating    = $tripadvisor_reviews['best_rating'];
+                        $worst_rating   = $tripadvisor_reviews['worst_rating'];
+                        $rating_value   += ($tripadvisor_reviews['average_rating'] * $tripadvisor_reviews['review_count']);
+                        $rating_schemas = array_merge($rating_schemas, $tripadvisor_reviews['rating_schemas']);
+                    }
+
+                }else{
+                    $tripadvisor_reviews = null;
+                }
+
+                if ($google_reviews && $google_reviews->count() > 0) {
+                    $average_rating = $google_reviews->avg('rating');
+                    $best_google_rating  = $google_reviews->max('rating');
+                    $worst_google_rating = $google_reviews->min('rating');
+                    $rating_schemas_google = [];
+                    foreach ($google_reviews as $reviewdata) {
+                        $rating = (int) $reviewdata->rating;
+                        $rating_schemas_google[] = [
+                            '@type'         => "Review",
+                            'author'        => [
+                                '@type' => "Person",
+                                'name'  => $reviewdata->username
                             ],
                             'datePublished' => $reviewdata->review_time->format("Y-m-d"),
                             "reviewBody"    => $reviewdata->description,
@@ -215,105 +340,71 @@ class TripCacheService extends BaseCacheService
                                 'ratingValue' => $rating,
                             ],
                         ];
-                }
-                $tripadvisor_reviews = [
-                    'reviews'        => $tripadvisor_reviews,
-                    'best_rating'    => $best_tripadvisor_rating,
-                    'worst_rating'   => $worst_tripadvisor_rating,
-                    'review_count'   => $tripadvisor_reviews->count(),
-                    'review_link'    => $review->tripadvisor_business_url,
-                    'average_rating' => round($average_rating, 1),
-                    'rating_schemas' => $rating_schemas_tripadvisor
-                ];
-                if ($tripadvisor_reviews) {
-                    $review_count   += $tripadvisor_reviews['review_count'];
-                    $best_rating    = $tripadvisor_reviews['best_rating'];
-                    $worst_rating   = $tripadvisor_reviews['worst_rating'];
-                    $rating_value   += ($tripadvisor_reviews['average_rating'] * $tripadvisor_reviews['review_count']);
-                    $rating_schemas = array_merge($rating_schemas, $tripadvisor_reviews['rating_schemas']);
-                }
-            }
-            if ($google_reviews) {
-                $average_rating = $google_reviews->avg('rating');
-                $best_google_rating  = $google_reviews->max('rating');
-                $worst_google_rating = $google_reviews->min('rating');
-                $rating_schemas_google = [];
-                foreach ($google_reviews as $reviewdata) {
-                    $rating = (int) $reviewdata->rating;
-                    $rating_schemas_google[] = [
-                        '@type'         => "Review",
-                        'author'        => [
-                            '@type' => "Person",
-                            'name'  => $reviewdata->username
-                        ],
-                        'datePublished' => $reviewdata->review_time->format("Y-m-d"),
-                        "reviewBody"    => $reviewdata->description,
-                        "name"          => $reviewdata->title,
-                        'reviewRating'  => [
-                            '@type'       => "Rating",
-                            'ratingValue' => $rating,
-                        ],
+                    }
+                    $google_reviews = [
+                        'reviews'        => $google_reviews,
+                        'best_rating'    => $best_google_rating,
+                        'worst_rating'   => $worst_google_rating,
+                        'review_count'   => $google_reviews->count(),
+                        'review_link'    => "https://www.google.com/maps/search/?api=1&query=Google&query_place_id=$review->google_place_id",
+                        'average_rating' => round($average_rating, 1),
+                        'rating_schemas' => $rating_schemas_google
                     ];
+                    if ($google_reviews) {
+                        $review_count   += $google_reviews['review_count'];
+                        $best_rating    = $google_reviews['best_rating'] > $best_rating ? $google_reviews['best_rating'] : $best_rating;
+                        $worst_rating   = $google_reviews['worst_rating'] < $worst_rating ? $google_reviews['worst_rating'] : $worst_rating;
+                        $rating_value   += ($google_reviews['average_rating'] * $google_reviews['review_count']);
+                        $rating_schemas = array_merge($rating_schemas, $google_reviews['rating_schemas']);
+                    }
+                }else{
+                    $google_reviews = null;
                 }
-                $google_reviews = [
-                    'reviews'        => $google_reviews,
-                    'best_rating'    => $best_google_rating,
-                    'worst_rating'   => $worst_google_rating,
-                    'review_count'   => $google_reviews->count(),
-                    'review_link'    => "https://www.google.com/maps/search/?api=1&query=Google&query_place_id=$review->google_place_id",
-                    'average_rating' => round($average_rating, 1),
-                    'rating_schemas' => $rating_schemas_google
-                ];
-                if ($google_reviews) {
-                    $review_count   += $google_reviews['review_count'];
-                    $best_rating    = $google_reviews['best_rating'] > $best_rating ? $google_reviews['best_rating'] : $best_rating;
-                    $worst_rating   = $google_reviews['worst_rating'] < $worst_rating ? $google_reviews['worst_rating'] : $worst_rating;
-                    $rating_value   += ($google_reviews['average_rating'] * $google_reviews['review_count']);
-                    $rating_schemas = array_merge($rating_schemas, $google_reviews['rating_schemas']);
-                }
-            }
-            if ($trustpilot_reviews) {
-                $average_rating = $trustpilot_reviews->avg('rating');
-                $best_trustpilot_rating  = $trustpilot_reviews->max('rating');
-                $worst_trustpilot_rating = $trustpilot_reviews->min('rating');
-                $rating_schemas_trustpilot = [];
-                foreach ($trustpilot_reviews as $reviewdata) {
-                    $rating = (int) $reviewdata->rating;
-                    $rating_schemas_trustpilot[] = [
-                        '@type'         => "Review",
-                        'author'        => [
-                            '@type' => "Person",
-                            'name'  => $reviewdata->username
-                        ],
-                        'datePublished' => $reviewdata->review_time->format("Y-m-d"),
-                        "reviewBody"    => $reviewdata->description,
-                        "name"          => $reviewdata->title,
-                        'reviewRating'  => [
-                            '@type'       => "Rating",
-                            'ratingValue' => $rating,
-                        ],
+                if ($trustpilot_reviews && $trustpilot_reviews->count() > 0) {
+                    $average_rating = $trustpilot_reviews->avg('rating');
+                    $best_trustpilot_rating  = $trustpilot_reviews->max('rating');
+                    $worst_trustpilot_rating = $trustpilot_reviews->min('rating');
+                    $rating_schemas_trustpilot = [];
+                    foreach ($trustpilot_reviews as $reviewdata) {
+                        $rating = (int) $reviewdata->rating;
+                        $rating_schemas_trustpilot[] = [
+                            '@type'         => "Review",
+                            'author'        => [
+                                '@type' => "Person",
+                                'name'  => $reviewdata->username
+                            ],
+                            'datePublished' => $reviewdata->review_time->format("Y-m-d"),
+                            "reviewBody"    => $reviewdata->description,
+                            "name"          => $reviewdata->title,
+                            'reviewRating'  => [
+                                '@type'       => "Rating",
+                                'ratingValue' => $rating,
+                            ],
+                        ];
+                    }
+                    $trustpilot_reviews = [
+                        'reviews'        => $trustpilot_reviews,
+                        'best_rating'    => $best_trustpilot_rating,
+                        'worst_rating'   => $worst_trustpilot_rating,
+                        'review_count'   => $trustpilot_reviews->count(),
+                        'review_link'    => $review->trustpilot_business_url,
+                        'average_rating' => round($average_rating, 1),
+                        'rating_schemas' => $rating_schemas_trustpilot
                     ];
-                }
-                $trustpilot_reviews = [
-                    'reviews'        => $trustpilot_reviews,
-                    'best_rating'    => $best_trustpilot_rating,
-                    'worst_rating'   => $worst_trustpilot_rating,
-                    'review_count'   => $trustpilot_reviews->count(),
-                    'review_link'    => $review->trustpilot_business_url,
-                    'average_rating' => round($average_rating, 1),
-                    'rating_schemas' => $rating_schemas_trustpilot
-                ];
-                if ($trustpilot_reviews) {
-                    $review_count   += $trustpilot_reviews['review_count'];
-                    $best_rating    = $trustpilot_reviews['best_rating'] > $best_rating ? $trustpilot_reviews['best_rating'] : $best_rating;
-                    $worst_rating   = $trustpilot_reviews['worst_rating'] < $worst_rating ? $trustpilot_reviews['worst_rating'] : $worst_rating;
-                    $rating_value   += ($trustpilot_reviews['average_rating'] * $trustpilot_reviews['review_count']);
-                    $rating_schemas = array_merge($rating_schemas, $trustpilot_reviews['rating_schemas']);
+                    if ($trustpilot_reviews) {
+                        $review_count   += $trustpilot_reviews['review_count'];
+                        $best_rating    = $trustpilot_reviews['best_rating'] > $best_rating ? $trustpilot_reviews['best_rating'] : $best_rating;
+                        $worst_rating   = $trustpilot_reviews['worst_rating'] < $worst_rating ? $trustpilot_reviews['worst_rating'] : $worst_rating;
+                        $rating_value   += ($trustpilot_reviews['average_rating'] * $trustpilot_reviews['review_count']);
+                        $rating_schemas = array_merge($rating_schemas, $trustpilot_reviews['rating_schemas']);
+                    }
+                }else{
+                    $trustpilot_reviews = null;
                 }
             }
         }
         $this->redisService->set(
-            "$tour->slug-review",
+            "$trip_slug-review",
             [
                 "review_label"        => $review_label,
                 "tripadvisor_reviews" => $tripadvisor_reviews,

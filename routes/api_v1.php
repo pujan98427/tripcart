@@ -42,11 +42,13 @@ use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayMethodsController;
 use App\Http\Controllers\GlobalRoomSettingController;
+use App\Http\Controllers\NoticeBarController;
 use App\Http\Controllers\RatingReviewController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
+use App\Http\Controllers\Tour\ItineraryInfoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
@@ -67,6 +69,7 @@ use App\Http\Controllers\Trip\{
 use App\Http\Controllers\UserPageBlock\UserPageBlockController;
 use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
+use App\Http\Controllers\Widget\AltitudeChartController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -190,6 +193,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
          */
         Route::middleware("can:manage_tours")->group(function () {
             Route::get('/all-trips', [TripController::class, 'allTrips']);
+            Route::get('/get-trip-filter-activities', [TripController::class, 'getTripFilterActivities']);
+            Route::get('/get-trip-filter-destinations', [TripController::class, 'getTripFilterDestinations']);
             Route::post('/{trip}/restore', [TripController::class, 'restore']);
             Route::post('/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
             Route::post('/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
@@ -251,6 +256,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::apiResource('dates', TripDateController::class);
         Route::post('packages', [PriceController::class, 'storePackages']);
         Route::get('packages', [PriceController::class, 'getPackages']);
+        Route::get('get-packages', [TripDateController::class, 'getPackages']);
         Route::get('get-package-type', [PriceController::class, 'getPackageType']);
     });
 
@@ -315,6 +321,15 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('/', [CookieConsentController::class, 'store']);
         Route::put('/{id}', [CookieConsentController::class, 'update']);
         Route::get('/get-create-meta', [CookieConsentController::class, 'getCreateMeta']);
+    });
+
+    /**
+     * Notice Bar APIs
+     */
+    Route::prefix('notice-bar')->group(function () {
+        Route::get('/', [NoticeBarController::class, 'index']);
+        Route::post('/', [NoticeBarController::class, 'store']);
+        Route::put('/{id}', [NoticeBarController::class, 'update']);
     });
 
     /**
@@ -391,6 +406,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
      * Post APIs
      */
     Route::get('/post-category/get-parent-post-categories', [PostCategoryController::class, 'getParentPostCategories'])->middleware('can:manage_posts');
+    Route::get('/post-category/get-post-category-list', [PostCategoryController::class, 'getPostCategoryList'])->middleware('can:manage_posts');
     Route::post('delete-selected-post-categories', [PostCategoryController::class, 'deleteSelectedPostCategories'])->middleware('can:manage_posts');
     Route::post('delete-post-category-image', [PostCategoryController::class, 'deleteImage'])->middleware('can:manage_posts');
     Route::apiResource('post-categories', PostCategoryController::class)->middleware('can:manage_posts');
@@ -500,6 +516,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('/assign-to-trip', [RatingReviewController::class, 'assignToTrip']);
         Route::post('/remove-from-trip', [RatingReviewController::class, 'removeFromTrip']);
         Route::post('/assign-trips-to-review', [RatingReviewController::class, 'storeTripsByReviewId']);
+        Route::post('/sync-platform-reviews', [RatingReviewController::class, 'syncPlatformReviews']);
+        Route::post('/{reviewSlug}/disable-review', [RatingReviewController::class, 'disableReview']);
         Route::get('/{tripSlug}', [RatingReviewController::class, 'getTripReviews']);
         Route::post('/{tripSlug}/store', [RatingReviewController::class, 'storeTripReviews']);
         Route::delete('/{tripSlug}/{id}', [RatingReviewController::class, 'deleteTripReview']);
@@ -553,6 +571,25 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
 Route::post('/import/posts', [\App\Http\Controllers\ImportController::class, 'importPosts']);
 Route::post('/import/pages', [\App\Http\Controllers\ImportController::class, 'importPages']);
 Route::post('/import/trips', [\App\Http\Controllers\ImportController::class, 'importTrips']);
+Route::post('/fetch-data', [\App\Http\Controllers\ImportController::class, 'fetchPostPageData']);
+Route::post('/fetch-tour-data', [\App\Http\Controllers\ImportController::class, 'fetchTourData']);
 Route::prefix('reviews')->group(function () {
     Route::get('/loadmore', [ReviewController::class, 'loadMoreReviews'])->name('reviews.loadmore');
 });
+
+Route::prefix('altitude-chart')
+    ->as('altitude-chart.')
+    ->group(function () {
+        Route::get('/', [AltitudeChartController::class, 'index'])->name('index');
+        Route::post('/', [AltitudeChartController::class, 'store'])->name('store');
+        Route::patch('/{id}', [AltitudeChartController::class, 'update'])->name('update');
+        Route::put('/{id}', [AltitudeChartController::class, 'update'])->name('update');
+    });
+
+Route::prefix('itinerary-info')
+    ->as('itinerary-info.')
+    ->group(function () {
+        Route::get('/', [ItineraryInfoController::class, 'index'])->name('index');
+        Route::post('/', [ItineraryInfoController::class, 'store'])->name('store');
+        Route::delete('/{id}', [ItineraryInfoController::class, 'destroy'])->name('destroy');
+    });

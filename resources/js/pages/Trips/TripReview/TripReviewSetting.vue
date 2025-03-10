@@ -72,6 +72,8 @@ async function storeReviews(payload:any){
 function catchStoreReview(reviewSelected:any){
     reviews.value.selected_reviews = reviewSelected;
     storeReviews({is_toster:false});
+    loading.value = true;
+    fetchReviews();
 }
 
 async function catchDeleteReview(id:string){

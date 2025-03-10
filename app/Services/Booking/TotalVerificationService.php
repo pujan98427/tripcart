@@ -14,16 +14,19 @@ class TotalVerificationService
     public int $discount = 0;
     public int $couponDiscountValue = 0;
     public $couponDiscountType = null;
-
+    private $tripPackageId;
     public function __construct(
         public Collection $accounting,
         public Collection $datePrice,
         public Collection $tripPrice,
-        public $appliedCoupon = null
+        public $appliedCoupon = null,
+        public $trip = null,
+        public $fullPaymentDiscount = 0
     ) {}
 
     public function startProcess(): void
     {
+        // dd($this->fullPaymentDiscount);
         $this->couponDiscountValue = $this->appliedCoupon?->value ?? 0;
         $this->couponDiscountType = $this->appliedCoupon?->value_type;
 
@@ -43,6 +46,12 @@ class TotalVerificationService
         // Apply coupon discount
         if ($this->appliedCoupon) {
             $this->applyCouponDiscount();
+        }
+
+        // Full payment discount
+        if ($this->fullPaymentDiscount) {
+            $this->total -= $this->fullPaymentDiscount;
+            $this->discount += $this->fullPaymentDiscount;
         }
     }
 
@@ -79,11 +88,8 @@ class TotalVerificationService
 
     private function tripPriceVerificationService(array $travelers): void
     {
-        $filteredDatePrice = $this->datePrice
-            ->firstWhere('trip_price_category_id', $travelers['accountable_id']);
-
-        $filteredTripPrice = $this->tripPrice
-            ->firstWhere('trip_price_category_id', $travelers['accountable_id']);
+        $filteredDatePrice = $this->getFilteredDatePrice($travelers['accountable_id']);
+        $filteredTripPrice = $this->getFilteredTripPrice($travelers['accountable_id']);
 
         $groupDiscounts = $filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->groupDiscounts : (($filteredDatePrice->selling_price == $filteredTripPrice->selling_price) ? $filteredTripPrice->groupDiscounts : []);
         //        $sellingPrice   = (int) ($filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->selling_price : ($filteredDatePrice->selling_price ?? $filteredTripPrice->selling_price));
@@ -91,7 +97,7 @@ class TotalVerificationService
         $crossedPrice = $filteredDatePrice->crossed_price;
 
         foreach ($groupDiscounts as $discount) {
-//            for group range discount where group name is null
+            //            for group range discount where group name is null
             if (is_null($discount->group_name) && $travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
                 $this->total += (int) $discount->price * $travelers['quantity'];
                 if ($crossedPrice) {
@@ -100,7 +106,7 @@ class TotalVerificationService
                 }
                 return;
             }
-//            for group size discount where group name is not null
+            //            for group size discount where group name is not null
             if (!is_null($discount->group_name) && !is_null(request()->query('group_size_title')) && ($discount->group_name == request()->query('group_size_title'))) {
                 $this->total    += (int) $discount->price * $travelers['quantity'];
                 if ($crossedPrice) {
@@ -116,5 +122,41 @@ class TotalVerificationService
             $discountAmount = ($crossedPrice - $sellingPrice) * $travelers['quantity'];
             $this->discount += $discountAmount;
         }
+    }
+
+    private function getFilteredDatePrice(int $accountableId)
+    {
+        if ($this->shouldFilterByPackage()) {
+            return $this->datePrice->where('trip_price_category_id', $accountableId)
+                ->where('trip_package_id', $this->getPackageId())
+                ->first();
+        }
+        return $this->datePrice->firstWhere('trip_price_category_id', $accountableId);
+    }
+
+    private function getFilteredTripPrice(int $accountableId)
+    {
+        if ($this->shouldFilterByPackage()) {
+            return $this->tripPrice->where('trip_price_category_id', $accountableId)
+                ->where('trip_package_id', $this->getPackageId())
+                ->first();
+        }
+        return $this->tripPrice->firstWhere('trip_price_category_id', $accountableId);
+    }
+
+    private function shouldFilterByPackage(): bool
+    {
+        return !is_null(request()->query('pkg'));
+    }
+
+    private function getPackageId(): ?int
+    {
+        if (!isset($this->tripPackageId)) {
+            $this->tripPackageId = $this->trip->packages
+                ->where('slug', request()->query('pkg'))
+                ->first()
+                ?->id;
+        }
+        return $this->tripPackageId;
     }
 }

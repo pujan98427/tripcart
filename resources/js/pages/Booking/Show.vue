@@ -47,6 +47,7 @@ const price_categories = ref<PriceCategories[]>([]);
 
 const booking = ref<Booking>({
     booking_id: 0,
+    package_name: "",
     trip: {
         name: "",
         slug: "",
@@ -144,6 +145,7 @@ interface PriceCategories {
 
 interface Booking {
     booking_id: number;
+    package_name: string;
     deposit_amount: number;
     trip: {
         name: string;
@@ -412,7 +414,7 @@ const markAsComplete = (): void => {
             <section class=" pl-[282px] ">
                 <div class="bg-white pb-6">
                     <div class="pt-6 bg-white sticky top-[60px] z-20">
-                        <div class=" max-w-[1139px] mx-auto flex items-center justify-between gap-4">
+                        <div class=" max-w-[1139px] px-8 mx-auto flex items-center justify-between gap-4">
                             <div class="flex items-center">
                                 <router-link
                                     :to="{ name: 'booking-report' }"
@@ -598,7 +600,7 @@ const markAsComplete = (): void => {
                                                 Traveller {{ index + 1 }}
                                                 <template
                                                     v-if="!traveller.is_newly_added"
-                                                >({{ index == 0 ? "Lead Traveller" : traveller.child ? "Child" : "Adult" }})</template>
+                                                >({{ index == 0 ? "Lead Traveller" : traveller.category }})</template>
                                             </h4>
                                             <div class="">
                                                 <label class="font-semibold">
@@ -1134,110 +1136,126 @@ const markAsComplete = (): void => {
                                             Booking Summary
                                         </h4>
                                         <div class="my-4 border-base-30 border-b"></div>
+
                                         <div
                                             class="space-y-1.5"
-                                            v-if="booking.trip?.type == 'single day'"
                                         >
                                             <div
                                                 class="flex text-sm justify-between gap-3"
-                                                v-if="booking.trip?.hours || booking.trip?.minutes"
+                                                v-if="booking.package_name"
                                             >
                                                 <label class="basis-[135px] text-base-70 "
-                                                >Duration:</label
+                                                >Package:</label
                                                 >
                                                 <strong class="flex-1">
                                                     {{
-                                                        booking.trip.hours
-                                                            ? `${booking.trip.hours} hrs`
-                                                            : ""
-                                                    }}
-                                                    {{
-                                                        booking.trip.minutes
-                                                            ? `${booking.trip.minutes} mins`
-                                                            : ""
+                                                        booking.package_name
                                                     }}
                                                 </strong>
                                             </div>
-                                            <div
-                                                class="flex text-sm justify-between gap-3"
-                                            >
-                                                <label class="basis-[135px] text-base-70">
-                                                    Date:
-                                                </label>
-                                                <strong class="flex-1">
-                                                    {{
-                                                        booking?.bookingDate?.date ??
-                                                        booking.date.start
-                                                    }}
-                                                </strong>
-                                            </div>
-                                            <div v-if="booking?.bookingDate?.time"
-                                                class="flex text-sm justify-between gap-3"
-                                            >
-                                                <label class="basis-[135px] text-base-70">
-                                                    Time:
-                                                </label>
-                                                <strong class="flex-1">
-                                                    {{ booking.bookingDate.time }}
-                                                </strong>
-                                            </div>
-                                            <div
-                                                class="flex text-sm justify-between gap-3"
-                                            >
-                                                <label class="basis-[135px] text-base-70">
-                                                    No. of Travellers:
-                                                </label>
-                                                <strong class="flex-1">
-                                                    {{
-                                                        booking.travelers.total
-                                                    }}</strong
+                                            <div  class="space-y-1.5"  v-if="booking.trip?.type == 'single day'">
+                                                <div
+                                                    class="flex text-sm justify-between gap-3"
+                                                    v-if="booking.trip?.hours || booking.trip?.minutes"
                                                 >
+                                                    <label class="basis-[135px] text-base-70 "
+                                                    >Duration:</label
+                                                    >
+                                                    <strong class="flex-1">
+                                                        {{
+                                                            booking.trip.hours
+                                                                ? `${booking.trip.hours} hrs`
+                                                                : ""
+                                                        }}
+                                                        {{
+                                                            booking.trip.minutes
+                                                                ? `${booking.trip.minutes} mins`
+                                                                : ""
+                                                        }}
+                                                    </strong>
+                                                </div>
+                                                <div
+                                                    class="flex text-sm justify-between gap-3"
+                                                >
+                                                    <label class="basis-[135px] text-base-70">
+                                                        Date:
+                                                    </label>
+                                                    <strong class="flex-1">
+                                                        {{
+                                                            booking?.bookingDate?.date ??
+                                                            booking.date.start
+                                                        }}
+                                                    </strong>
+                                                </div>
+                                                <div v-if="booking?.bookingDate?.time"
+                                                     class="flex text-sm justify-between gap-3"
+                                                >
+                                                    <label class="basis-[135px] text-base-70">
+                                                        Time:
+                                                    </label>
+                                                    <strong class="flex-1">
+                                                        {{ booking.bookingDate.time }}
+                                                    </strong>
+                                                </div>
+                                                <div
+                                                    class="flex text-sm justify-between gap-3"
+                                                >
+                                                    <label class="basis-[135px] text-base-70">
+                                                        No. of Travellers:
+                                                    </label>
+                                                    <strong class="flex-1">
+                                                        {{
+                                                            booking.travelers.total
+                                                        }}</strong
+                                                    >
+                                                </div>
+                                            </div>
+                                            <div v-else class="space-y-1.5">
+                                                <div
+                                                    class="flex text-sm justify-between gap-3"
+                                                >
+                                                    <label class="basis-[135px] text-base-70 "
+                                                    >Duration: </label
+                                                    >
+                                                    <strong class="flex-1">
+                                                        {{ booking.trip.duration }}</strong
+                                                    >
+                                                </div>
+                                                <div
+                                                    class="flex text-sm justify-between gap-3"
+                                                >
+                                                    <label class="basis-[135px] text-base-70"
+                                                    >Starts on:</label
+                                                    >
+                                                    <strong class="flex-1">
+                                                        {{ booking.date.start }}
+                                                    </strong>
+                                                </div>
+                                                <div
+                                                    class="flex text-sm justify-between gap-3"
+                                                >
+                                                    <label class="basis-[135px] text-base-70"
+                                                    >Ends on:</label
+                                                    >
+                                                    <strong class="flex-1">
+                                                        {{ booking.date.end }}
+                                                    </strong>
+                                                </div>
+                                                <div
+                                                    class="flex text-sm justify-between gap-3"
+                                                >
+                                                    <label class="basis-[135px] text-base-70"
+                                                    >No. of Travellers:</label
+                                                    >
+                                                    <strong class="flex-1">
+                                                        {{
+                                                            booking.travelers.total
+                                                        }}</strong
+                                                    >
+                                                </div>
                                             </div>
                                         </div>
-                                        <div v-else class="space-y-1.5">
-                                            <div
-                                                class="flex text-sm justify-between gap-3"
-                                            >
-                                                <label class="basis-[135px] text-base-70 "
-                                                >Duration: </label
-                                                >
-                                                <strong class="flex-1">
-                                                    {{ booking.trip.duration }}</strong
-                                                >
-                                            </div>
-                                            <div
-                                                class="flex text-sm justify-between gap-3"
-                                            >
-                                                <label class="basis-[135px] text-base-70"
-                                                >Starts on:</label
-                                                >
-                                                <strong class="flex-1">
-                                                    {{ booking.date.start }}
-                                                </strong>
-                                            </div>
-                                            <div
-                                                class="flex text-sm justify-between gap-3"
-                                            >
-                                                <label class="basis-[135px] text-base-70"
-                                                >Ends on:</label
-                                                >
-                                                <strong class="flex-1">
-                                                    {{ booking.date.end }}
-                                                </strong>
-                                            </div>
-                                            <div
-                                                class="flex text-sm justify-between gap-3"
-                                            >
-                                                <label class="basis-[135px] text-base-70"
-                                                >No. of Travellers:</label
-                                                >
-                                                <strong class="flex-1">
-                                                    {{
-                                                        booking.travelers.total
-                                                    }}</strong
-                                                >
-                                            </div>
-                                        </div>
+
                                         <div class="my-3 border-base-30 border-b"></div>
                                         <h4 class="text-lg text-base-90">
                                             Price Details
@@ -1252,13 +1270,13 @@ const markAsComplete = (): void => {
                                                     </label>
                                                     <div v-for="(price_detail, index) in price_details" :key="index"
                                                         class="flex justify-between items-center gap-4">
-                                                        <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
+                                                        <span class="block mt-1 flex-1 text-sm text-[rgb(var(--base-color-70))]">
                                                         {{ price_detail.label }}: {{ price_detail.quantity }} x
                                                         {{ currency }}
                                                         {{ price_detail.price}}
                                                         <span
                                                             v-if="price_detail.discount > 0"
-                                                            class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
+                                                            class="bg-alert-green py-[1px] inline-block px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
                                                         >
                                                             <span v-if="roundOffDiscount == 0">
                                                                 {{ parseFloat(Number((price_detail.discount / price_detail.base_price) * 100).toFixed(2)) }}% Off
@@ -1282,7 +1300,7 @@ const markAsComplete = (): void => {
                                                 </label>
                                                 <p v-for="(room, index) in rooms" :key="index"
                                                 class="flex justify-between  text-base-100">
-                                                    <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
+                                                    <span class="block mt-1 flex-1 text-sm text-[rgb(var(--base-color-70))]">
                                                     {{ room.quantity }}
                                                     {{ room.title }} x
                                                     {{ currency }}{{ room.base_price }}
@@ -1302,7 +1320,7 @@ const markAsComplete = (): void => {
                                                         </label>
                                                         <div v-for="(add_on, index) in add_ons" :key="index"
                                                             class="flex justify-between items-center gap-4">
-                                                            <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
+                                                            <span class="block mt-1 flex-1 text-sm text-[rgb(var(--base-color-70))]">
                                                             {{ add_on.title }}: {{ add_on.quantity }} x
                                                             {{ currency }}{{ add_on.base_price }}
                                                             </span>

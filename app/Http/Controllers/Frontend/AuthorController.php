@@ -39,7 +39,7 @@ class AuthorController extends Controller
             abort(404);
         }
         $agency = agency();
-        $seo = $agency->user->seo;
+        $seo = $agency->seo ?? $agency->user->seo;
         $home_page_url = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $translations = $this->redisService->get('translations');
@@ -62,7 +62,8 @@ class AuthorController extends Controller
             ],
         ];
 
-        $paginated_posts = $this->redisService->get("paginated_posts_author_{$author->id}_{$agency->id}");
+        $page = $request->get('page', 1);
+        $paginated_posts = $this->redisService->get("paginated_posts_author_{$author->id}_{$agency->id}_{$page}");
         if (!$paginated_posts) {
             $paginated_posts = Post::with(["galleries", "postCategories:id,parent_id,title,slug"])
                 ->where("author_id", $author->id)
@@ -70,7 +71,7 @@ class AuthorController extends Controller
                 ->where('agency_id', $agency->id)
                 ->orderBy('created_at', 'desc')
                 ->paginate(config('travel-sass.search_per_page'));
-            $this->redisService->set("paginated_posts_author_{$author->id}_{$agency->id}", $paginated_posts);
+            $this->redisService->set("paginated_posts_author_{$author->id}_{$agency->id}_{$page}", $paginated_posts);
         }
 
         $posts = collect($paginated_posts->items())->map(function ($post) use ($agency) {

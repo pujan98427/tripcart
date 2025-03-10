@@ -33,7 +33,7 @@
                 {{ $layout_settings[1]->value }}
             </p>
         @endif
-
+        @if (isset($trips) && $trips)
         <div
             class="container-1320 mx-auto flex flex-wrap trip-post-wrapper justify-center gap-5 sm:gap-x-[22px] smd:gap-y-16 mt-8 sm:mt-14"
         >
@@ -254,6 +254,7 @@
                 </div>
             @endforeach
         </div>
+        @endif
         <div class="mt-8 md:mt-14 text-center cta-button-wrapper max-w-[326px] w-full mx-auto">
             @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                 <x-button

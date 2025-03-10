@@ -81,7 +81,7 @@ const importData = async () => {
                 <p class="text-base-100 text-base leading-6 flex">
                     <SpinnerSvg1
                         class="mt-1 mr-1"
-                        v-if="!importStore.importTime"
+                        v-if="importStore.importTime == null"
                     />
                     <span v-else class="font-semibold mr-1"
                         >~{{ importStore.importTime?.toFixed(1) }}</span
@@ -90,9 +90,9 @@ const importData = async () => {
                 </p>
             </div>
         </div>
-        <p class="" v-if="importStore.fetchError">
+        <!-- <p class="" v-if="importStore.fetchError">
             {{ importStore.fetchError }}
-        </p>
+        </p> -->
     </div>
     <div class="w-full flex justify-center">
         <Button

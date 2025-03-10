@@ -29,11 +29,13 @@ import { useAccountStore } from "@/store/account.store";
 import { getFeature } from "@/services/features";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { usePackageStore } from "@/store/usePackageStore.js";
+import AddSvg from "@/svgs/AddSvg.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
 
 const toast = createToaster();
 const packageStore = usePackageStore();
 const useTrip = useTripStore();
-const { generalTrip, tripCheckerStack, pricing, dates } = storeToRefs(useTrip);
+const { generalTrip, pricing } = storeToRefs(useTrip);
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
@@ -97,23 +99,6 @@ interface PriceErrorInterface {
 
 const priceError = ref<PriceErrorInterface>({});
 
-const getCurrencies = async () => {
-    try {
-        const response = await getCurrency();
-        let currencies = response.data;
-
-        if (useAuth.user.currency != null) {
-            currencies.map((data) => {
-                if (data.symbol === useAuth.user.currency) {
-                    currency.value = data.code.toUpperCase() + " " + data.symbol;
-                    packageStore.currency = currency.value;
-                }
-            });
-        }
-    } catch (error) {
-        console.log(error);
-    }
-};
 const checkIfTripExists = async (slug = "") => {
     try {
         const response = await checkTripExists(slug);
@@ -155,6 +140,11 @@ async function fetchPriceCategory(): void {
         // removing the index of pricing categories which are not active
         pricing.value = pricing.value.filter(
             (obj) => Object.keys(obj).length > 0,
+        );
+
+        // removing the pricing from multi package
+        pricing.value = pricing.value.filter(
+            (obj) => obj.tripPackageId === null,
         );
 
         // To add empty fields in of the active categories which may have been added or made active after creating specific tour pricing.value
@@ -199,24 +189,20 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
     }
 }
 
-const store = useAccountStore();
-
-async function getFeatures() {
-    try {
-        const response = await getFeature();
-        packageStore.groupSizeDiscountEnabled =
-            response.data.is_feature_enabled.group_size;
-    } catch (error) {
-        console.log(error);
-    }
-}
+// const store = useAccountStore();
+//
+// async function getFeatures() {
+//     try {
+//         const response = await getFeature();
+//         packageStore.groupSizeDiscountEnabled =
+//             response.data.is_feature_enabled.group_size;
+//     } catch (error) {
+//         console.log(error);
+//     }
+// }
 
 onMounted(async () => {
-    await store.dispatchGetAgencyProfile();
     fetchPriceCategoryAndCheckIfItIsEditPage();
-    await getCurrencies();
-    await packageStore.fetchCurrency(useAuth.user.currency);
-    await packageStore.fetchFeatures();
 });
 
 onUnmounted(() => {
@@ -348,6 +334,17 @@ function errorMessage(
     return [];
 }
 const currentPackageCategory = ref(0);
+
+// Add to component props
+interface Props {
+  priceError?: {
+    [key: string]: string[];
+  };
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  priceError: () => ({})
+});
 </script>
 
 <template>
@@ -415,9 +412,9 @@ const currentPackageCategory = ref(0);
                                                 class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
                                             >
                                                 <span
-                                                    v-if="currency.length > 0"
+                                                    v-if="packageStore.currency.length > 0"
                                                     class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                                    >({{ currency }})</span
+                                                    >({{ packageStore.currency }})</span
                                                 >
                                                 <Input
                                                     class="w-full border-transparent"
@@ -428,25 +425,9 @@ const currentPackageCategory = ref(0);
                                                     v-optimistic
                                                     v-numericOnly
                                                 />
-                                                <!-- <div>
-                                                    <SelectField
-                                                        :lists="sellingTypes"
-                                                        valueKey="slug"
-                                                        nameKey="title"
-                                                        class="w-full"
-                                                        v-model="
-                                                            price.sellingType
-                                                        "
-                                                    />
-                                                </div> -->
                                             </div>
                                             <ValidationError
-                                                :errors="
-                                                    errorMessage(
-                                                        index,
-                                                        'sellingPrice',
-                                                    )
-                                                "
+                                                :errors="props.priceError[`pricing.${index}.sellingPrice`]"
                                             />
                                         </div>
                                     </div>
@@ -489,9 +470,9 @@ const currentPackageCategory = ref(0);
                                                 class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
                                             >
                                                 <span
-                                                    v-if="currency.length > 0"
+                                                    v-if="packageStore.currency.length > 0"
                                                     class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                                    >({{ currency }})</span
+                                                    >({{ packageStore.currency }})</span
                                                 >
                                                 <Input
                                                     class="w-full border-transparent"
@@ -506,12 +487,7 @@ const currentPackageCategory = ref(0);
                                             </div>
 
                                         <ValidationError
-                                            :errors="
-                                                errorMessage(
-                                                    index,
-                                                    'crossedPrice',
-                                                )
-                                            "
+                                            :errors="props.priceError[`pricing.${index}.crossedPrice`]"
                                         />
                                     </div>
                                 </div>
@@ -586,7 +562,6 @@ const currentPackageCategory = ref(0);
                                             <span
                                                 class="inline-block text-base-50 hoverElement relative cursor-pointer"
                                             >
-                                                <!-- <HelpToolSvg /> -->
                                                 <ToolTip>{{
                                                     t("group_discount_info")
                                                 }}</ToolTip>
@@ -858,7 +833,7 @@ const currentPackageCategory = ref(0);
                                                         />
                                                         <ValidationError
                                                             :errors="
-                                                                priceError[
+                                                                props.priceError[
                                                                     `pricing.${index}.groupSizeDiscounts.${discountIndex}.group_name`
                                                                 ]
                                                             "
@@ -876,7 +851,7 @@ const currentPackageCategory = ref(0);
                                                         />
                                                         <ValidationError
                                                             :errors="
-                                                                priceError[
+                                                                props.priceError[
                                                                     `pricing.${index}.groupSizeDiscounts.${discountIndex}.group_size`
                                                                 ]
                                                             "
@@ -896,7 +871,7 @@ const currentPackageCategory = ref(0);
                                                         />
                                                         <ValidationError
                                                             :errors="
-                                                                priceError[
+                                                                props.priceError[
                                                                     `pricing.${index}.groupSizeDiscounts.${discountIndex}.amount`
                                                                 ]
                                                             "

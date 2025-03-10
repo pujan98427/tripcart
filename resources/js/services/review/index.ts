@@ -19,3 +19,13 @@ export async function storeTripsByReviewId(payload)
 {
     return await Api().post("/rating-reviews/assign-trips-to-review", payload);
 }
+
+export async function disableReview(reviewSlug)
+{
+    return await Api().post(`/rating-reviews/${reviewSlug}/disable-review`);
+}
+
+export async function syncPlatformReviews()
+{
+    return await Api().post("/rating-reviews/sync-platform-reviews");
+}

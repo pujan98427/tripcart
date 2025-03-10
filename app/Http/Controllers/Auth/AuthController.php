@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\CacheService\TranslationCacheService;
 use App\Enums\UserType;
 use App\Http\Requests\Account\UpdateAgencyProfileRequest;
 use App\Http\Requests\Account\UpdateProfileRequest;
@@ -426,6 +427,12 @@ class AuthController extends Controller
                 $reset->token = $token;
                 $reset->save();
                 $user->notify(new UserAddedNotification($authUser, $user, $agency, $url));
+                if(!$newUser){
+                    $permissions = $user->getPermissionNames()->toArray();
+                    $permissionName = $this->resolvePermissionName($permissions);
+                    $permissionName = array_unique($permissionName);
+                    $authUser->notify(new UserJoinedNotification($authUser, $user, $permissionName));
+                }
             }
             return ApiResponse::successObject($userData, $returnMessage, 200);
         } catch (ModelNotFoundException | \Exception $exception) {
@@ -478,6 +485,7 @@ class AuthController extends Controller
              */
             $permissions = $user->getPermissionNames()->toArray();
             $permissionName = $this->resolvePermissionName($permissions);
+            $permissionName = array_unique($permissionName);
             $roles = '';
             if ($permissionName) {
                 $roles = implode(', ', $permissionName);
@@ -516,6 +524,9 @@ class AuthController extends Controller
         $permission = [];
         foreach ($permissionName as $name) {
             switch ($name) {
+                case 'admin_access':
+                    $name = 'Admin Access';
+                    break;
                 case 'manage_tours':
                     $name = 'Manage Tours';
                     break;
@@ -878,16 +889,24 @@ class AuthController extends Controller
     public function storeCurrentTranslation(Request $request)
     {
         $agency = userAgency();
-        $translation = $request->translation;
         $translation = Translation::whereRaw('BINARY keywords = ?', $request->keyword)->first();
         if ($translation) {
-            $agency->translations()->updateOrCreate([
-                'agency_id' => $agency->id,
-                'language_id' => $agency->language_id,
-                'translation_id' => $translation->id,
-            ], [
-                'translated_value' => $request->translated_value,
-            ]);
+            try {
+                DB::beginTransaction();
+                $agency->translations()->updateOrCreate([
+                    'agency_id' => $agency->id,
+                    'language_id' => $agency->language_id,
+                    'translation_id' => $translation->id,
+                ], [
+                    'translated_value' => $request->translated_value,
+                ]);
+                $translationCacheService = new TranslationCacheService();
+                $translationCacheService->updateCache($translation);
+                DB::commit();
+            }catch (\Exception $exception) {
+                DB::rollBack();
+                return ApiResponse::error([], $exception->getMessage(), 200);
+            }
         }
         return ApiResponse::success([], 'Saved!', 200);
     }

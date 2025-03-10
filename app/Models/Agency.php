@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\CustomPayment\CustomPayment;
 use App\Services\AgencyNavigationLinksService;
 use App\Traits\AgencyHomePage;
 use App\Traits\Cacheable;
@@ -40,6 +41,9 @@ class Agency extends Model
         'due_payment_reminder',
         'checkout_message',
         'deposit_for_late_bookings',
+        'discount_on_full_payment',
+        'discount_on_full_payment_value',
+        'discount_on_full_payment_description'
     ];
 
     public function seo(): HasOne
@@ -120,14 +124,12 @@ class Agency extends Model
     // Define the scope to handle both cases
     public function scopeFilterByDomain($query)
     {
-        if (!isDevEnv()) {
-            $domain = domainName();
-            return $query->when(isDomain(), function ($query) use ($domain) {
-                return $query->whenDomainPresent($domain);
-            }, function ($query) use ($domain) {
-                return $query->whenDomainNotPresent($domain);
-            });
-        }
+        $domain = domainName();
+        return $query->when(isDomain(), function ($query) use ($domain) {
+            return $query->whenDomainPresent($domain);
+        }, function ($query) use ($domain) {
+            return $query->whenDomainNotPresent($domain);
+        });
     }
 
     // Define the query scope for when domain is present
@@ -301,5 +303,10 @@ class Agency extends Model
     public function cookieConsent(): HasOne
     {
         return $this->hasOne(CookieConsent::class);
+    }
+
+    public function customPayments(): HasMany
+    {
+        return $this->hasMany(CustomPayment::class);
     }
 }

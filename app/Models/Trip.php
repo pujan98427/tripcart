@@ -58,7 +58,8 @@ class Trip extends Model
         'type',
         'link',
         'open_in_new_tab',
-        'html_code'
+        'html_code',
+        'package_type',
     ];
 
     protected $hidden = [
@@ -83,8 +84,12 @@ class Trip extends Model
             ->send($trips)
             ->through([
                 \App\QueryFilters\SearchTrip::class,
+                \App\QueryFilters\SearchPublished::class,
+                \App\QueryFilters\TourType::class,
+                \App\QueryFilters\SearchActivityId::class,
+                \App\QueryFilters\SearchDestinationId::class,
             ])
-            ->thenReturn()->paginate(request()->input('perpage', 10));
+            ->thenReturn()->paginate(request()->input('perPage', 10));
     }
 
     public function getAllTrips()

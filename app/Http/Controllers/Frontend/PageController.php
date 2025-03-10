@@ -32,7 +32,9 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
-
+use Illuminate\Support\Facades\Config;
+use App\Models\EmailIntegration;
+use App\Services\Redis\Client\RedisService as ClientRedisService;
 class PageController extends Controller
 {
     use AgencyHomePage;
@@ -131,8 +133,14 @@ class PageController extends Controller
         $slug                = $request->route('slug');
         $parentSlug          = $request->route('parentSlug');
         $agency              = agency();
-        $domain              = $agency->domain;
         $seo                 = data_get($agency, "seo");
+        if(!isset($seo->page) || !$seo->page){
+            $redisService = new ClientRedisService;
+            $redisService->delete('agency');
+            $agency              = agency();
+            $seo                 = data_get($agency, "seo");
+        }
+        $domain              = $agency->domain;
         $agencyDomainURL     = agencyDomainURL();
         $site_url            = "$agencyDomainURL/$seo->page";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
@@ -308,7 +316,36 @@ class PageController extends Controller
                 EmailContentFormattingService::sendMail($customFormSetting,
                     $request->except(['pageable_id', 'pageable_type']), $agency,
                     $customFormFields);
-                Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting,
+
+                    $user            = $agency->user;
+                    $userIntegration = EmailIntegration::select([
+                        'integration_type', 'sender_name', 'sender_email'
+                    ])->where('agency_id', $agency->id)->first();
+                    if ($userIntegration) {
+                        if ($userIntegration && $userIntegration->integration_type == 'other') {
+                            $smtpConfig                           = $user->smtp;
+                            $sender_information['sender_address'] = $userIntegration->sender_email;
+                            Config::set('mail.mailers.smtp', [
+                                'transport'  => 'smtp',
+                                'host'       => $smtpConfig->host,
+                                'port'       => $smtpConfig->port,
+                                'encryption' => 'tls',
+                                'username'   => $smtpConfig->username,
+                                'password'   => $smtpConfig->password,
+                            ]);
+                        } else {
+                            $mail_config = config('travel-sass.secondary_smtp_config');
+                            Config::set('mail.mailers.smtp', [
+                                'transport'  => $mail_config['transport'],
+                                'host'       => $mail_config['host'],
+                                'port'       => $mail_config['port'],
+                                'encryption' => $mail_config['encryption'],
+                                'username'   => $mail_config['username'],
+                                'password'   => $mail_config['password'],
+                            ]);
+                        }
+                    }
+                Mail::to($customFormSetting->admin_notification_to_address)->send(new CustomFormAdmin($customFormSetting,
                     $request->except(['pageable_id', 'pageable_type']), $agency, $customFormFields));
             }
         } catch (\Exception $exception) {
