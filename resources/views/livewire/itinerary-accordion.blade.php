@@ -33,7 +33,7 @@
                 <div class="mt-6 md:pr-8">
                     <div class="space-y-6">
                         <!-- Itinerary Info -->
-                        @if ($itineraryInfos)                             
+                        @if (isset($itineraryInfos) && !empty($itineraryInfos) && count($itineraryInfos) > 0)                             
                             <div class="flex items-center flex-wrap gap-6 itinerary-infos">
                                 @foreach($itineraryInfos as $info)
                                 <div class="space-y-1">
