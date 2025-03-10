@@ -21,7 +21,8 @@
     </div>
     <div
         class="space-y-4  itineraryAccordion [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-[12px] [&>*:not(:last-child)]:before:h-[calc(100%_+_10px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border-dashed [&>*:not(:last-child)]:before:border-[rgb(var(--base-color-30))] [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-[16px] sm:[&>*:not(:last-child)]:before:left-[24px]">
-        @if($altitudeChart && isset($altitudeChart['altitudeChart']) && !empty($altitudeChart['altitudeChart']) && $altitudeChart['config'] && $altitudeChart['config']['position'] == "above-itinerary")
+        
+        @if($altitudeChart && isset($altitudeChart['altitudeChart']) && !empty($altitudeChart['altitudeChart']) && $altitudeChart['config'] && $altitudeChart['config']['position'] == "above-itinerary" && !empty(array_filter($altitudeChart['altitudeChart'], function($point) { return !empty($point['place']) && !empty($point['y']); })))
         <livewire:altitude-chart :altitudeChart="$altitudeChart" class="mb-8"/>
         @endif
         @foreach($itineraries as $index => $itinerary)
@@ -37,7 +38,7 @@
         @endforeach
        
     </div>
-    @if($altitudeChart && isset($altitudeChart['altitudeChart']) && !empty($altitudeChart['altitudeChart']) && $altitudeChart['config'] && $altitudeChart['config']['position'] == "below-itinerary")
+    @if($altitudeChart && isset($altitudeChart['altitudeChart']) && !empty($altitudeChart['altitudeChart']) && $altitudeChart['config'] && $altitudeChart['config']['position'] == "below-itinerary" && !empty(array_filter($altitudeChart['altitudeChart'], function($point) { return !empty($point['place']) && !empty($point['y']); })))
     <livewire:altitude-chart :altitudeChart="$altitudeChart" class="mt-8"/>
     @endif
 </div>

@@ -149,6 +149,10 @@ onUnmounted(() => {
 const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;
     const newKey = itinerariesListLength + 1;
+    const freshInfo = itineraryInfos.value.map(info => ({
+        ...info,
+        value: '' // Reset value while keeping the name and other properties
+    }));
     itinerariesList.value.push({
         key: newKey,
         index: itinerariesListLength,
@@ -156,7 +160,7 @@ const addItinerary = (): void => {
         title: "",
         description: "",
         accommodation: "",
-        info:itineraryInfos.value,
+        info: freshInfo,
         altitude_chart: {
             indicator: "",
             locations: [{ name: "", altitude: "", altitude_unit: altitudeChartConfig.value?.altitude_unit??''}]            
