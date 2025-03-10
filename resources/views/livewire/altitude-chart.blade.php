@@ -135,6 +135,7 @@
                     .getElementById('altitudeChart')
                     .getContext('2d');
                 const chartData = JSON.parse('{!! json_encode($chartData, JSON_HEX_TAG) !!}');
+                console.log(chartData);
                 createChart(ctx, chartData);
             } catch (error) {
                 console.error('Error initializing chart:', error);
