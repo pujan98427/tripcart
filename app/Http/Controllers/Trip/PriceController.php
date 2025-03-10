@@ -12,17 +12,15 @@ use App\Http\Resources\Trip\TripMultiPackageResource;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripDatePrice;
+use App\Models\TripGroupDiscount;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
-use Illuminate\Http\JsonResponse;
-use App\Models\TripGroupDiscount;
 use App\Services\Redis\Agency\RedisService;
-use Illuminate\Http\Request;
+use App\Services\Tour\TripPackageService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Str;
-use App\Services\Tour\TripPackageService;
 
 class PriceController extends Controller
 {
