@@ -492,8 +492,6 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                     <div
                         class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
 
-
-
                     @foreach($packages as $package)
 
                             <div
@@ -710,6 +708,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                         </div>
                     </div>
                 @endif
+
 
                 <div class="border-b border-[rgb(var(--base-color-30))] mx-8 mt-4 mb-2"></div>
                 <div class="px-8 space-y-2">
