@@ -82,7 +82,7 @@ const discountOnFullPaymentValue = ref(null);
 const discountOnFullPaymentDescription = ref("");
 
 onMounted(async () => {
-    // await store.dispatchGetAgencyProfile();
+    await store.dispatchGetAgencyProfile();
     if (
         store.companyProfile.deposit_type &&
         store.companyProfile.deposit_value

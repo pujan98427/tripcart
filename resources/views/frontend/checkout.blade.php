@@ -563,7 +563,6 @@
             let type = document.querySelector(
                 'input[name="payment_type"]:checked',
             ).value;
-            // if (!validationCheck()) {
             if (type == 'authorize_net') {
                 if (!validationCheck()) {
                     document.querySelector('#paymentButton').style.display = 'none';

@@ -7,9 +7,11 @@ use App\Http\Resources\Coupon\CouponResource;
 use App\Models\BookingFee;
 use App\Models\Coupon;
 use App\Models\CouponUseLog;
+use App\Models\GatewayMethodConset;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Services\Booking\BookingService;
+use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -19,6 +21,7 @@ use Livewire\Attributes\On;
 use Livewire\Attributes\Computed;
 use App\Traits\Checkout\CheckoutTraits;
 use DateTime;
+use Illuminate\Auth\Access\Gate;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Session;
 
@@ -59,6 +62,11 @@ class TripSummary extends Component
     public $couponDiscount = 0;
     public $couponAlertMessage = null;
     public $tripPackageName = '';
+    // Full payment Discount
+    public $fullPaymentDiscountValue = 0;
+    public $fullPaymentDiscountPercent = 0;
+    public $fullPaymentDiscountApplied = false;
+
     public function mount(
         Trip $trip,
         $params,
@@ -71,7 +79,7 @@ class TripSummary extends Component
         $oldData,
         $bookingFee,
         $tripRooms,
-        $coupon_count
+        $coupon_count,
     ): void {
         $this->trip          = $trip;
         $this->params          = $params;
@@ -124,6 +132,12 @@ class TripSummary extends Component
         if (request()->has('discount')) {
             $this->couponCode = request()->discount;
             $this->applyDiscountCoupon();
+        }
+
+        $defaultPaymentGateway = GatewayMethodConset::with('paymentGateway')->where('agency_id', agency('id'))->where('is_default', 1)->first();
+        $defaultPaymentGatewayType = $defaultPaymentGateway->paymentGateway->type;
+        if ($defaultPaymentGatewayType->name !== 'BOOK_NOW_AND_PAY_LATER') {
+            $this->dispatch('update-full-payment-discount', 'full');
         }
     }
 
@@ -370,13 +384,44 @@ class TripSummary extends Component
     }
 
     #[On('update-full-payment-discount')]
-    public function updateFullPaymentDiscount($discountOnFullValue)
+    public function updateFullPaymentDiscount($paymentOption = 'full', $paymentMethod = null)
     {
+
         $agency = agency();
-        if ($agency->discount_on_full_payment) {
-            $discount = $this->travellerTotalPrice * ($discountOnFullValue / 100);
-            $this->travellerDiscount = $this->travellerDiscount + $discount;
+        $discountOnFullValue = $agency->discount_on_full_payment_value;
+        $discount = $this->travellerTotalPrice * ($discountOnFullValue / 100);
+
+        if (!$agency->discount_on_full_payment) {
+            return;
         }
+
+        if ($paymentMethod === 'book_now_and_pay_later') {
+            if ($this->fullPaymentDiscountApplied) {
+                $this->travellerDiscount = $this->travellerDiscount - $this->fullPaymentDiscountValue;
+                $this->fullPaymentDiscountApplied = false;
+            }
+            return;
+        }
+
+        if ($paymentOption === 'partial') {
+            if ($this->fullPaymentDiscountApplied) {
+                $this->travellerDiscount = $this->travellerDiscount - $this->fullPaymentDiscountValue;
+                $this->fullPaymentDiscountApplied = false;
+            }
+        }
+        if ($paymentOption === 'full') {
+            if ($this->fullPaymentDiscountApplied) {
+                return;
+            }
+            $this->fullPaymentDiscountValue = $discount;
+            $this->fullPaymentDiscountPercent = $discountOnFullValue;
+            $this->travellerDiscount = $this->travellerDiscount + $discount;
+            $this->fullPaymentDiscountApplied = true;
+        }
+        // elseif ($paymentOption === 'partial' or $paymentMethod === 'book_now_and_pay_later') {
+        //     $this->travellerDiscount = $this->travellerDiscount - $this->fullPaymentDiscountValue;
+        //     $this->fullPaymentDiscountApplied = false;
+        // }
     }
 
     public function togglePaymentOption()
@@ -481,5 +526,14 @@ class TripSummary extends Component
 
         // Recalculate total values to ensure no discrepancy
         $this->generateSubtotalAndDiscount();
+    }
+
+    public function calculateFullPaymentDiscount()
+    {
+        $agency = agency();
+        $fullPaymentDiscount = $agency->discount_on_full_payment_value;
+        if ($agency->discount_on_full_payment) {
+            $this->fullPaymentDiscountValue = $this->travellerTotalPrice * ($fullPaymentDiscount / 100);
+        }
     }
 }

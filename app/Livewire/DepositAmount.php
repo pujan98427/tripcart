@@ -76,9 +76,7 @@ class DepositAmount extends Component
         Session::put('paymentOption', $type);
         $this->paymentOption = $type;
         $this->dispatch('update-deposit-amount');
-        if ($type == 'full') {
-            $this->dispatch('update-full-payment-discount', $this->discountOnFullValue);
-        }
+        $this->dispatch('update-full-payment-discount', $this->paymentOption);
     }
 
     #[On('change-payment-method')]
@@ -90,6 +88,7 @@ class DepositAmount extends Component
             $this->paymentOption = 'full';
             $this->dispatch('update-deposit-amount', 'full');
         }
+        $this->dispatch('update-full-payment-discount', $this->paymentOption ?? 'full', $this->paymentMethod);
     }
 
     #[On('update-deposit')]
