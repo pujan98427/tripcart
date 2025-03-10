@@ -112,6 +112,13 @@ function handleDefaultPackageChange() {
 }
 
 onMounted(async () => {
+    if(packageStore.multiplePackageLoaded){
+        console.log(tourPackages.value);
+        console.log(navigation.value);
+        console.log(currentPackageCategories.value);
+        
+        return;
+    }
     await fetchPackages();
     //     mutate navigation(adult and child categories) with priceCategories
     navigation.value = [
@@ -156,6 +163,7 @@ onMounted(async () => {
         label: "General",
         key: "general"
     }));
+    packageStore.multiplePackageLoaded = true;
 });
 
 onUnmounted(() => {

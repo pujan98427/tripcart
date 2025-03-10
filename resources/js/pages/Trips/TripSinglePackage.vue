@@ -202,7 +202,10 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
 // }
 
 onMounted(async () => {
-    fetchPriceCategoryAndCheckIfItIsEditPage();
+    if(!packageStore.singlePackageLoaded){
+        fetchPriceCategoryAndCheckIfItIsEditPage();
+        packageStore.singlePackageLoaded = true;
+    }
 });
 
 onUnmounted(() => {
