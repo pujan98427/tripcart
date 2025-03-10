@@ -34,9 +34,9 @@
                     <div class="space-y-6">
                         <!-- Itinerary Info -->
                         @if ($itineraryInfos)                             
-                            <div class="flex items-center flex-wrap gap-6 divide-x-[1px] divide-[rgb(var(--base-color-30))]">
+                            <div class="flex items-center flex-wrap gap-6 md:divide-x-[1px] md:divide-[rgb(var(--base-color-30))]">
                                 @foreach($itineraryInfos as $info)
-                                <div class="space-y-1 pl-6 first:pl-0">
+                                <div class="space-y-1 md:pl-6 md:first:pl-0">
                                     <x-svgs.EasyIcon />
                                     <div class="space-y-0.5">
                                         <span class="block text-tc_xs leading-6">{{ $info['name'] }}</span>
