@@ -22,18 +22,35 @@ class DepositAmount extends Component
     public $trip;
     public $paymentOption;
     public $paymentMethod;
-    public $checkoutMessage=null;
-    public function mount(Trip $trip, $currency, $defaultConsent, $checkoutMessage=null)
+    public $checkoutMessage = null;
+
+    // Discount On Full Payment
+    public $discountOnFullPayment = false;
+    public $discountOnFullValue = 0;
+    public $discountOnFullDescription = '';
+
+    public function mount(Trip $trip, $currency, $defaultConsent, $checkoutMessage = null)
     {
         $this->trip = $trip;
         $this->currency = $currency;
         $this->checkoutMessage = $checkoutMessage;
         $this->setDepositValue();
+        $this->setDiscountOnFullPayment();
         $defaultGateway = null;
         if ($defaultConsent && $defaultConsent->payment_gateway_id) {
             $defaultGateway = PaymentGateway::find($defaultConsent->payment_gateway_id)->type;
         }
         $this->paymentMethod = $defaultGateway ? $defaultGateway->value : null;
+    }
+
+    public function setDiscountOnFullPayment()
+    {
+        $agency = agency();
+        if ($agency->discount_on_full_payment) {
+            $this->discountOnFullPayment = $agency->discount_on_full_payment;
+            $this->discountOnFullValue = $agency->discount_on_full_payment_value;
+            $this->discountOnFullDescription = $agency->discount_on_full_payment_description;
+        }
     }
 
     public function setDepositValue()
@@ -53,18 +70,13 @@ class DepositAmount extends Component
         }
     }
 
-    // #[Computed('paymentType')]
-    // public function paymentOption()
-    // {
-    //     return Session::get('paymentOption');
-    // }
-
     #[On('change-payment-type')]
     public function changePaymentType($type)
     {
         Session::put('paymentOption', $type);
         $this->paymentOption = $type;
         $this->dispatch('update-deposit-amount');
+        $this->dispatch('update-full-payment-discount', $this->paymentOption);
     }
 
     #[On('change-payment-method')]
@@ -76,6 +88,7 @@ class DepositAmount extends Component
             $this->paymentOption = 'full';
             $this->dispatch('update-deposit-amount', 'full');
         }
+        $this->dispatch('update-full-payment-discount', $this->paymentOption ?? 'full', $this->paymentMethod);
     }
 
     #[On('update-deposit')]

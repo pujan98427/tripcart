@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class GatewayMethodConset extends Model
 {
     use HasFactory;
-    protected $fillable = ['agency_id','default_payment_gateway_id', 'gateway_methods', 'privacy_consent', 'terms_condition_page_id','privacy_policy_page_id', 'is_default'];
+    protected $fillable = ['agency_id', 'default_payment_gateway_id', 'gateway_methods', 'privacy_consent', 'terms_condition_page_id', 'privacy_policy_page_id', 'is_default'];
     protected $casts = [
         'gateway_methods' => 'array',
     ];
@@ -20,6 +20,11 @@ class GatewayMethodConset extends Model
     public function privacyPolicyPage(): HasOne
     {
         return $this->hasOne(BlogPage::class, 'id', 'privacy_policy_page_id');
+    }
+
+    public function paymentGateway()
+    {
+        return $this->belongsTo(PaymentGateway::class, 'default_payment_gateway_id');
     }
 
     // Define the scope to handle both cases

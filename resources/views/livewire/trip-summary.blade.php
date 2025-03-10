@@ -1,27 +1,27 @@
-<div
-x-data="{tripType: @entangle('type')}"
-class="space-y-6"
-:class="{
-    '  md:flex-[0_0_380px] md:h-full  hidden lg:block ':  tripType === 'desktop',
-    '': !(tripType === 'desktop')  }"
-    >
-     <div class="bg-[rgb(var(--white-color))] shadow-6 py-4  border border-[rgb(var(--base-color-30))] rounded-2xl" x-data="{ tourInfo: true }" x-cloak>
-        <div class="flex px-6 items-center justify-between filter-toggle cursor-pointer" x-on:click="tourInfo = !tourInfo">
+<div x-data="{ tripType: @entangle('type') }" class="space-y-6"
+    :class="{
+        '  md:flex-[0_0_380px] md:h-full  hidden lg:block ': tripType === 'desktop',
+        '': !(tripType === 'desktop')
+    }">
+    <div class="bg-[rgb(var(--white-color))] shadow-6 py-4  border border-[rgb(var(--base-color-30))] rounded-2xl"
+        x-data="{ tourInfo: true }" x-cloak>
+        <div class="flex px-6 items-center justify-between filter-toggle cursor-pointer"
+            x-on:click="tourInfo = !tourInfo">
             <strong class="font-semibold text-[rgb(var(--base-color-100))]">Tour Details</strong>
-            <span
-            class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
-            :class="tourInfo ? 'rotate-0' : 'rotate-180'">
-            <x-svgs.ChevronDownSvg />
-        </span>
+            <span class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
+                :class="tourInfo ? 'rotate-0' : 'rotate-180'">
+                <x-svgs.ChevronDownSvg />
+            </span>
         </div>
         <div class="overflow-hidden bg-base-10 mt-4 py-4 px-3 mx-3 rounded-xl transition-all  filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-        x-show="tourInfo" >
+            x-show="tourInfo">
             <h3 class="text-tc_sm">{{ $trip->name }}</h3>
             <div class="space-y-1.5 mt-4">
                 @if ($tripPackageName)
                     <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
                         <label class="max-w-[130px] w-full" for="">{{ $translations['Package'] }}:</label>
-                        <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">{{ $tripPackageName }}</span>
+                        <span
+                            class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">{{ $tripPackageName }}</span>
                     </div>
                 @endif
 
@@ -135,88 +135,90 @@ class="space-y-6"
             this.divHeight = this.$refs.tripDetails.offsetHeight;
             this.isSticky = this.divHeight + 100 < this.windowHeight;
         },
-
-    }" x-init="updateSticky()" x-resize.window="updateSticky()" x-ref="tripDetails" :class="{
-        ' sticky top-8 ': isSticky && tripType === 'desktop',
-        '': !(isSticky && tripType === 'desktop')  }">
-        <div class="bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl"
-
-        >
-            <div class="space-y-2" x-data="{coupon:false}">
-            @if ($coupon_count > 0)
-                {{-- Coupon discount --}}
-                @if ($selectedCoupon)
-                    <?php $selectedCoupon = json_decode($selectedCoupon); ?>
-                    <div x-show="@entangle('$selectedCoupon')" x-cloak
-                        class="applied-discount-wrapper text-alert-green bg-alert-green/5 text-tc_sm flex items-center justify-between py-2 pl-2 pr-1 gap-4 border border-alert-green rounded"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-90"
-                        x-transition:enter-end="opacity-100 transform scale-100"
-                        x-transition:leave="transition ease-in duration-300"
-                        x-transition:leave-start="opacity-100 transform scale-100"
-                        x-transition:leave-end="opacity-0 transform scale-90"
-                        >
-                        <div class="flex items-center gap-2 discount-content">
-                            <span class="inline-flex tick text-white bg-alert-green rounded-full w-8 h-8 items-center justify-center ">
-                                <x-svgs.CheckedSmallSvg />
-                            </span>
-                            <div class="space-y-0.5">
-                                <span
-                                    class="block text-tc_sm coupon-code leading-4 font-semibold text-[rgb(var(--base-color-100))]">{{ $selectedCoupon->code ?? '' }}</span>
-                                <span class="block text-[13px] discount-value leading-4 text-[rgb(var(--base-color-70))]">
-                                    @if ($selectedCoupon->value_type == 'fixed')
-                                        -{{ $selectedCoupon->currency }}{{ $selectedCoupon->value ?? '' }}
-                                    @elseif($selectedCoupon->value_type == 'percentage')
-                                        {{ $selectedCoupon->value ?? '' }}% discount
-                                        (-{{ $selectedCoupon->currency }}{{ $couponDiscount }})
-                                    @endif
-                                </span>
-                            </div>
-                        </div>
-                        <button class="text-alert-red hover:opacity-80 p-1 close-btn" href="#" wire:click="removeCoupon,coupon=false ">
-                            <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path d="M17 7.41583L7 17.4158M7 7.41583L17 17.4158" stroke="#F04438" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                        </button>
-                    </div>
-                @else
-                    <div class="discount-field-wrapper" x-show="@entangle('$selectedCoupon')" >
-                        <span
-                            class="text-tc_xs leading-6 cursor-pointer text-[rgb(var(--primary-color-100))] font-medium underline underline-offset-4 mb-2" x-show="!coupon" @click="coupon = !coupon" >
-                            {{ $translations['Have a discount coupon?'] }}</span>
-                        <div class="relative" x-show="coupon" x-cloak
+    
+    }" x-init="updateSticky()" x-resize.window="updateSticky()" x-ref="tripDetails"
+        :class="{
+            ' sticky top-8 ': isSticky && tripType === 'desktop',
+            '': !(isSticky && tripType === 'desktop')
+        }">
+        <div class="bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
+            <div class="space-y-2" x-data="{ coupon: false }">
+                @if ($coupon_count > 0)
+                    {{-- Coupon discount --}}
+                    @if ($selectedCoupon)
+                        <?php $selectedCoupon = json_decode($selectedCoupon); ?>
+                        <div x-show="@entangle('$selectedCoupon')" x-cloak
+                            class="applied-discount-wrapper text-alert-green bg-alert-green/5 text-tc_sm flex items-center justify-between py-2 pl-2 pr-1 gap-4 border border-alert-green rounded"
                             x-transition:enter="transition ease-out duration-300"
                             x-transition:enter-start="opacity-0 transform scale-90"
                             x-transition:enter-end="opacity-100 transform scale-100"
                             x-transition:leave="transition ease-in duration-300"
                             x-transition:leave-start="opacity-100 transform scale-100"
-                            x-transition:leave-end="opacity-0 transform scale-90"
-                        >
-                            <input value="" type="text" name="" id=""
-                                placeholder="Add discount code"
-                                class="text-tc_sm coupon-input leading-6 bg-[rgb(var(--base-color-10))] border border-[rgb(var(--base-color-20)] rounded w-full py-3 pl-3.5 pr-16"
-                                wire:model="couponCode" />
-                            <button
-                                class="text-tc_sm coupon-btn text-[rgb(var(--primary-color-100))] leading-6 font-medium px-3.5 py-3 absolute right-0 top-1/2 transform -translate-y-1/2 underline-offset-2 hover:underline hover:underline-offset-4 transition-all duration-300"
-                                wire:click="applyDiscountCoupon" x-click>Apply</button>
+                            x-transition:leave-end="opacity-0 transform scale-90">
+                            <div class="flex items-center gap-2 discount-content">
+                                <span
+                                    class="inline-flex tick text-white bg-alert-green rounded-full w-8 h-8 items-center justify-center ">
+                                    <x-svgs.CheckedSmallSvg />
+                                </span>
+                                <div class="space-y-0.5">
+                                    <span
+                                        class="block text-tc_sm coupon-code leading-4 font-semibold text-[rgb(var(--base-color-100))]">{{ $selectedCoupon->code ?? '' }}</span>
+                                    <span
+                                        class="block text-[13px] discount-value leading-4 text-[rgb(var(--base-color-70))]">
+                                        @if ($selectedCoupon->value_type == 'fixed')
+                                            -{{ $selectedCoupon->currency }}{{ $selectedCoupon->value ?? '' }}
+                                        @elseif($selectedCoupon->value_type == 'percentage')
+                                            {{ $selectedCoupon->value ?? '' }}% discount
+                                            (-{{ $selectedCoupon->currency }}{{ $couponDiscount }})
+                                        @endif
+                                    </span>
+                                </div>
+                            </div>
+                            <button class="text-alert-red hover:opacity-80 p-1 close-btn" href="#"
+                                wire:click="removeCoupon,coupon=false ">
+                                <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M17 7.41583L7 17.4158M7 7.41583L17 17.4158" stroke="#F04438"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
                         </div>
+                    @else
+                        <div class="discount-field-wrapper" x-show="@entangle('$selectedCoupon')">
+                            <span
+                                class="text-tc_xs leading-6 cursor-pointer text-[rgb(var(--primary-color-100))] font-medium underline underline-offset-4 mb-2"
+                                x-show="!coupon" @click="coupon = !coupon">
+                                {{ $translations['Have a discount coupon?'] }}</span>
+                            <div class="relative" x-show="coupon" x-cloak
+                                x-transition:enter="transition ease-out duration-300"
+                                x-transition:enter-start="opacity-0 transform scale-90"
+                                x-transition:enter-end="opacity-100 transform scale-100"
+                                x-transition:leave="transition ease-in duration-300"
+                                x-transition:leave-start="opacity-100 transform scale-100"
+                                x-transition:leave-end="opacity-0 transform scale-90">
+                                <input value="" type="text" name="" id=""
+                                    placeholder="Add discount code"
+                                    class="text-tc_sm coupon-input leading-6 bg-[rgb(var(--base-color-10))] border border-[rgb(var(--base-color-20)] rounded w-full py-3 pl-3.5 pr-16"
+                                    wire:model="couponCode" />
+                                <button
+                                    class="text-tc_sm coupon-btn text-[rgb(var(--primary-color-100))] leading-6 font-medium px-3.5 py-3 absolute right-0 top-1/2 transform -translate-y-1/2 underline-offset-2 hover:underline hover:underline-offset-4 transition-all duration-300"
+                                    wire:click="applyDiscountCoupon" x-click>Apply</button>
+                            </div>
 
-                    </div>
-                @endif
+                        </div>
+                    @endif
 
                     <div x-show="@entangle('$couponAlertMessage')" x-transition:enter="transition ease-out duration-300"
-                    x-transition:enter-start="opacity-0 transform scale-90"
-                    x-transition:enter-end="opacity-100 transform scale-100"
-                    x-transition:leave="transition ease-in duration-300"
-                    x-transition:leave-start="opacity-100 transform scale-100"
-                    x-transition:leave-end="opacity-0 transform scale-90">
+                        x-transition:enter-start="opacity-0 transform scale-90"
+                        x-transition:enter-end="opacity-100 transform scale-100"
+                        x-transition:leave="transition ease-in duration-300"
+                        x-transition:leave-start="opacity-100 transform scale-100"
+                        x-transition:leave-end="opacity-0 transform scale-90">
                         <p class="text-alert-red text-tc_xs my-2">{{ $couponAlertMessage }}</p>
                     </div>
 
-                {{-- Coupon discount end --}}
-            @endif
+                    {{-- Coupon discount end --}}
+                @endif
 
                 <h4 class="text-tc_base">{{ $translations['Price Details'] }}</h4>
                 <div class="border-t border-base-30 "></div>
@@ -329,7 +331,8 @@ class="space-y-6"
                                                     {{ $currency }}{{ $service['price'] }}
                                                 </span>
                                                 <input type="hidden" name="extra[{{ $loop->index }}][extra]"
-                                                    form="checkout-form" value="{{ $service['service_item_slug'] }}" />
+                                                    form="checkout-form"
+                                                    value="{{ $service['service_item_slug'] }}" />
                                                 <input type="hidden" name="extra[{{ $loop->index }}][price]"
                                                     form="checkout-form" value="{{ $service['price'] }}" />
                                                 <input type="hidden" name="extra[{{ $loop->index }}][quantity]"
@@ -389,85 +392,125 @@ class="space-y-6"
             </div>
 
             {{-- Discount Coupon --}}
-            @if ($couponDiscount)
+            @if ($couponDiscount or $fullPaymentDiscountApplied)
+                <?php
+                $subtotal = $this->travellerTotalGrandPrice;
+                if ($couponDiscount) {
+                    $subtotal += $couponDiscount;
+                }
+                if ($fullPaymentDiscountValue) {
+                    $subtotal += $fullPaymentDiscountValue;
+                }
+                ?>
+                <div class="border-b border-[rgb(var(--base-color-30))] my-2"></div>
+                <div class="space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">Subtotal</span>
+                        <span class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">
+                            {{ $currency }}{{ $subtotal }}
+                        </span>
+                    </div>
+                    @if ($couponDiscount)
+                        <div class="flex justify-between items-center gap-4 text-tc_xs leading-6 text-alert-green">
+                            <span>
+                                {{ $translations['Discount'] }}
+                                @if ($selectedCoupon->value_type == 'percentage')
+                                    ({{ $selectedCoupon->value ?? '' }}%)
+                                @endif
+                            </span>
+                            <span class="font-semibold">
+                                @if ($selectedCoupon->value_type == 'fixed')
+                                    - {{ $selectedCoupon->currency }}{{ $selectedCoupon->value ?? '' }}
+                                @elseif($selectedCoupon->value_type == 'percentage')
+                                    - {{ $selectedCoupon->currency }}{{ $couponDiscount }}
+                                @endif
+                            </span>
+                        </div>
+                    @endif
+                    @if ($fullPaymentDiscountApplied)
+                        <div class="flex justify-between items-center gap-4 text-tc_xs leading-6 text-alert-green">
+                            <span>
+                                {{ $translations['Discount'] }}
+                                ({{ $fullPaymentDiscountPercent ?? '' }}%)
+                            </span>
+                            <span class="font-semibold">
+                                - {{ $currency }}{{ $fullPaymentDiscountValue }}
+                            </span>
+                        </div>
+                    @endif
+                </div>
+            @endif
+
+            {{-- @if ($fullPaymentDiscountValue)
                 <div class="border-b border-[rgb(var(--base-color-30))] my-2"></div>
                 <div class="space-y-1">
                     <div class="flex items-center justify-between">
                         <span class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">Subtotal</span>
                         <span
-                            class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">{{ $currency }}{{ $this->travellerTotalGrandPrice + $couponDiscount ?? '' }}</span>
+                            class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">{{ $currency }}{{ $this->travellerTotalGrandPrice ?? '' }}</span>
                     </div>
                     <div class="flex justify-between items-center gap-4 text-tc_xs leading-6 text-alert-green">
                         <span>
                             {{ $translations['Discount'] }}
-                            @if ($selectedCoupon->value_type == 'percentage')
-                                ({{ $selectedCoupon->value ?? '' }}%)
-                            @endif
+                            ({{ $fullPaymentDiscountPercent ?? '' }}%)
                         </span>
                         <span class="font-semibold">
-                            @if ($selectedCoupon->value_type == 'fixed')
-                                - {{ $selectedCoupon->currency }}{{ $selectedCoupon->value ?? '' }}
-                            @elseif($selectedCoupon->value_type == 'percentage')
-                                - {{ $selectedCoupon->currency }}{{ $couponDiscount }}
-                            @endif
+                            -{{ $currency }}{{ $fullPaymentDiscountValue }}
                         </span>
                     </div>
                 </div>
-
-            @endif
+            @endif --}}
 
             <div class="flex  justify-between gap-4 bg-base-10 rounded-[60px] py-2.5 px-3 mt-3 mx-[-12px]">
-            <label class=" text-[rgb(var(--base-color-100))] font-semibold {{ !$partialPayment ? 'text-tc_base' : 'text-tc_sm' }}"
+                <label
+                    class=" text-[rgb(var(--base-color-100))] font-semibold {{ !$partialPayment ? 'text-tc_base' : 'text-tc_sm' }}"
                     for="">{{ $translations['Total'] }}: </label>
                 <span
                     class="font-semibold  text-[rgb(var(--base-color-100))] {{ !$partialPayment ? 'text-tc_base' : 'text-tc_sm' }}">
-                    {{ $currency }}{{ $this->travellerTotalGrandPrice }}
+                    {{ $currency }}{{ $this->travellerTotalGrandPrice() }}
                 </span>
-                <input type="hidden" name="amount" value="{{ $this->travellerTotalGrandPrice }}"
+                <input type="hidden" name="amount" value="{{ $this->travellerTotalGrandPrice() }}"
                     form="checkout-form" />
             </div>
 
             @if ($partialPayment)
-            <div class="" x-show="@entangle('partialPayment')" x-transition:enter-start="opacity-0 transform scale-90"
-            x-transition:enter-end="opacity-100 transform scale-100"
-            x-transition:leave="transition ease-in duration-300"
-            x-transition:leave-start="opacity-100 transform scale-100"
-            x-transition:leave-end="opacity-0 transform scale-90">
-                <div class="flex items-center justify-between gap-4 mt-3">
-                    <label class="text-tc_xs font-semibold text-[rgb(var(--base-color-100))]" for="">{{ $translations['Deposit Today'] }}:</label>
-                    <span class="font-semibold text-tc_base text-[rgb(var(--base-color-100))]">
-                        {{ $currency }}{{ $depositAmount }}
-                    </span>
+                <div class="" x-show="@entangle('partialPayment')"
+                    x-transition:enter-start="opacity-0 transform scale-90"
+                    x-transition:enter-end="opacity-100 transform scale-100"
+                    x-transition:leave="transition ease-in duration-300"
+                    x-transition:leave-start="opacity-100 transform scale-100"
+                    x-transition:leave-end="opacity-0 transform scale-90">
+                    <div class="flex items-center justify-between gap-4 mt-3">
+                        <label class="text-tc_xs font-semibold text-[rgb(var(--base-color-100))]"
+                            for="">{{ $translations['Deposit Today'] }}:</label>
+                        <span class="font-semibold text-tc_base text-[rgb(var(--base-color-100))]">
+                            {{ $currency }}{{ $depositAmount }}
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between gap-4 mt-1">
+                        <label class="text-tc_xs" for="">{{ $translations['Amount Due'] }}:</label>
+                        <span class="font-semibold text-sm text-[rgb(var(--base-color-100))]">
+                            {{ $currency }}{{ $this->travellerTotalGrandPrice - $depositAmount }}
+                        </span>
+                    </div>
                 </div>
-                <div class="flex items-center justify-between gap-4 mt-1">
-                    <label class="text-tc_xs" for="">{{ $translations['Amount Due'] }}:</label>
-                    <span class="font-semibold text-sm text-[rgb(var(--base-color-100))]">
-                        {{ $currency }}{{ $this->travellerTotalGrandPrice - $depositAmount }}
-                    </span>
-                </div>
-            </div>
             @endif
         </div>
 
     </div>
 
     <div x-data="{ showToast: false }"
-     @max-pax-reached.window="showToast = true;  setTimeout(() => { showToast = false }, 5000)"
-     x-cloak>
-    <div x-show="showToast"
-    x-transition:enter="transition transform ease-out duration-1000"
-    x-transition:enter-start="translate-x-full opacity-0"
-    x-transition:enter-end="translate-x-0 opacity-100"
-    x-transition:leave="transition transform ease-in duration-1000"
-    x-transition:leave-start="translate-x-0 opacity-100"
-    x-transition:leave-end="translate-x-full opacity-0"
-         class="toast-counter-summary fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]">
-        <div class="rounded py-4 px-6 font-medium text-tc_xs bg-alert-red/10 border border-alert-red">
-            <p>{{ $translations['You have reached the maximum capacity for selected date'] ?? 'You have reached the maximum capacity for selected date' }}.</p>
+        @max-pax-reached.window="showToast = true;  setTimeout(() => { showToast = false }, 5000)" x-cloak>
+        <div x-show="showToast" x-transition:enter="transition transform ease-out duration-1000"
+            x-transition:enter-start="translate-x-full opacity-0" x-transition:enter-end="translate-x-0 opacity-100"
+            x-transition:leave="transition transform ease-in duration-1000"
+            x-transition:leave-start="translate-x-0 opacity-100" x-transition:leave-end="translate-x-full opacity-0"
+            class="toast-counter-summary fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]">
+            <div class="rounded py-4 px-6 font-medium text-tc_xs bg-alert-red/10 border border-alert-red">
+                <p>{{ $translations['You have reached the maximum capacity for selected date'] ?? 'You have reached the maximum capacity for selected date' }}.
+                </p>
+            </div>
         </div>
     </div>
-</div>
 
 </div>
-
-
