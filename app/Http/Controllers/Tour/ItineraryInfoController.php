@@ -28,18 +28,23 @@ class ItineraryInfoController extends Controller
         try {
             return DB::transaction(function() use ($request) {
                 foreach ($request->info as $info) {
-                    $slug = slug($info['name']);
-                    $itineraryInfo = ItineraryInfo::where('slug', $slug)
-                        ->where('agency_id', userAgency('id'))
-                        ->first();
-                        
-                    if ($itineraryInfo) {
+                    if(isset($info['id']) && $info['id']){
+                        $itineraryInfo = ItineraryInfo::find($info['id']);
                         $itineraryInfo->update($info);
-                    } else {
-                        ItineraryInfo::create([
-                            'agency_id' => userAgency('id'),
-                            'slug' => $slug
-                        ] + $info);
+                    }else{
+                        $slug = slug($info['name']);
+                        $itineraryInfo = ItineraryInfo::where('slug', $slug)
+                            ->where('agency_id', userAgency('id'))
+                            ->first();
+                        
+                        if ($itineraryInfo) {
+                            $itineraryInfo->update($info);
+                        } else {
+                            ItineraryInfo::create([
+                                'agency_id' => userAgency('id'),
+                                'slug' => $slug
+                            ] + $info);
+                        }
                     }
                 }                
                 return ApiResponse::success([], "Itinerary info saved successfully.", Response::HTTP_OK);
