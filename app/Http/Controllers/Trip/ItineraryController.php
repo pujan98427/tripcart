@@ -60,6 +60,7 @@ class ItineraryController extends Controller
                 }
                 $tripItinerary = TripItinerary::create($data);
                 $tripItinerary->meals()->attach($data['meals']);
+                $tripItinerary->info()->delete();
                 if (isset($data['info']) && !empty($data['info']) && $data['info'] != null) {
                     collect($data['info'])
                         ->filter(fn($info) => !empty($info['value']))
@@ -70,6 +71,7 @@ class ItineraryController extends Controller
                             ]);
                         });
                 }
+                $tripItinerary->altitudeChart()->delete();
                 if (isset($data['altitude_chart']) && !empty($data['altitude_chart']) && $data['altitude_chart'] != null && $data['altitude_chart']['locations']) {
                     $altitudeChartConfig = AltitudeChartConfig::select('is_enabled','altitude_unit','theme_color')->where('agency_id', userAgency('id'))->first();
                     $altitudeChartLocations = collect($data['altitude_chart']['locations'])->map(function ($location) use ($altitudeChartConfig) {
