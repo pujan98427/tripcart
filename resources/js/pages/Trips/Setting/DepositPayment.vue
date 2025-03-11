@@ -357,7 +357,7 @@ interface validationErrorsType {
                                 />
                             </div>
                         </div>
-
+                        <div class="border-t border-base-20 mt-6 mb-8"></div>
                         <div
                             class="flex flex-col tablet-md:flex-row gap-4"
                             v-if="acceptDepositPayment"
