@@ -173,7 +173,6 @@ function closeModal() {
                         ></span>
                         has been expired.</span
                     >
-                    Get first 3 months for just $1/month.
                 </p>
             </div>
         </div>
@@ -358,8 +357,8 @@ function closeModal() {
                             >
                                 {{
                                     isYearlyPlan
-                                        ? `$1/month for the first 3 months in your first year, then $${plan.annual_charge}/month. Billed annually.`
-                                        : `$1/month for the first 3 months in your first year, then $${plan.monthly_charge}/month.`
+                                        ? `The price is $${plan.annual_charge}/month. Billed annually.`
+                                        : `The price is $${plan.monthly_charge}/month.`
                                 }}
                             </p>
                         </template>
