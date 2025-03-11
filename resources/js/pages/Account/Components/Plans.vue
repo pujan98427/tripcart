@@ -24,7 +24,6 @@ let plans = ref([]);
 const isYearlyPlan = ref(true);
 const cancellationModalToggle = ref(false);
 const changePlan = ref("");
-const agencySubscriptionTime = ref("");
 const router = useRouter();
 onMounted(getPlans);
 
@@ -32,7 +31,6 @@ async function getPlans() {
     let response = await getPlan();
     plans.value = response.data.plans;
     activePlan.value = response.data.active_plan;
-    agencySubscriptionTime.value = response.data.agency_subscription_time;
 }
 
 const upgradablePlans = computed(() => {
@@ -113,7 +111,7 @@ function closeModal() {
         <div
             class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"
         ></div>
-
+<!-- <pre>{{ plans }}</pre> -->
         <div
             class="flex justify-between items-center gap-4 mt-8 border border-primary-100 rounded-lg py-4 px-6"
             v-if="activePlan?.is_canceled"
@@ -302,38 +300,21 @@ function closeModal() {
                         </p>
 
                         <p
-                            v-if="isYearlyPlan || agencySubscriptionTime <= 3"
+                            v-if="isYearlyPlan"
                             class="mt-4 text-lg relative font-semibold before:content-[''] before:absolute before:left-0 before:right-0 before:w-11 before:top-[12px] before:-translate-x-[3px] before:h-0.5 before:bg-alert-red"
                             :class="
                                 plans.length - 2 === index ? '' : 'text-base-70'
                             "
                         >
-                            <template v-if="agencySubscriptionTime <= 3">
-                                <template v-if="isYearlyPlan">
-                                    ${{ plan.annual_charge }}
-                                </template>
-                                <template v-else>
-                                    ${{ plan.monthly_charge }}
-                                </template>
-                            </template>
-                            <template v-else>
-                                <template v-if="isYearlyPlan">
-                                    ${{ plan.monthly_charge }}
-                                </template>
-                            </template>
+                            ${{ plan.monthly_charge }}
                         </p>
                         <div class="inline-flex items-stretch mt-4">
                             <strong class="text-[64px] leading-[64px]">
-                                <template v-if="agencySubscriptionTime <= 3">
-                                    $1
-                                </template>
-                                <template v-else>
                                     ${{
                                         isYearlyPlan
                                             ? plan.annual_charge
                                             : plan.monthly_charge
                                     }}
-                                </template>
                             </strong>
                             <span
                                 class="text-sm ml-2 self-end"
@@ -345,23 +326,6 @@ function closeModal() {
                                 >/ month</span
                             >
                         </div>
-
-                        <template v-if="agencySubscriptionTime <= 3">
-                            <p
-                                class="mt-4 text-sm"
-                                :class="
-                                    plans.length - 2 === index
-                                        ? ''
-                                        : 'text-base-80'
-                                "
-                            >
-                                {{
-                                    isYearlyPlan
-                                        ? `The price is $${plan.annual_charge}/month. Billed annually.`
-                                        : `The price is $${plan.monthly_charge}/month.`
-                                }}
-                            </p>
-                        </template>
                         <div class="mt-4">
                             <a
                                 v-if="
