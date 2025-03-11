@@ -42,6 +42,9 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
         Route::get('cybersource-payment/{session_id}', function () {
             return view('cybersource-pay');
         })->name('cybersource-pay');
+        Route::get('global-ime-payment/{session_id}', function () {
+            return view('global-ime-pay');
+        })->name('global-ime-pay');
     });
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
     $agency = agency();
