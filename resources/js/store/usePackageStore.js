@@ -6,8 +6,6 @@ import { getFeature } from "@/services/features";
 export const usePackageStore = defineStore("package", () => {
     // State
     const packageType = ref("");
-    const singlePackageLoaded = ref(false);
-    const multiplePackageLoaded = ref(false);
     const currency = ref([]);
     const packages = ref([]);
     const groupSizeDiscountEnabled = ref(false);
@@ -97,8 +95,6 @@ export const usePackageStore = defineStore("package", () => {
         depositValue,
         globalDepositValue,
         oldDepositData,
-        singlePackageLoaded,
-        multiplePackageLoaded,
 
         // Actions
         fetchCurrency,

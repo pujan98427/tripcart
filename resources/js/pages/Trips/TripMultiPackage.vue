@@ -112,9 +112,6 @@ function handleDefaultPackageChange() {
 }
 
 onMounted(async () => {
-    if(packageStore.multiplePackageLoaded){
-        return;
-    }
     await fetchPackages();
     //     mutate navigation(adult and child categories) with priceCategories
     navigation.value = [
@@ -159,12 +156,10 @@ onMounted(async () => {
         label: "General",
         key: "general"
     }));
-    packageStore.multiplePackageLoaded = true;
 });
 
 onUnmounted(() => {
     // Keep any cleanup code that's not related to saving
-    packageStore.multiplePackageLoaded = false;
 });
 
 function addNewPackage() {

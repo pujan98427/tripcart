@@ -202,14 +202,11 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
 // }
 
 onMounted(async () => {
-    if(!packageStore.singlePackageLoaded){
-        fetchPriceCategoryAndCheckIfItIsEditPage();
-        packageStore.singlePackageLoaded = true;
-    }
+    fetchPriceCategoryAndCheckIfItIsEditPage();
 });
 
 onUnmounted(() => {
-    packageStore.singlePackageLoaded = false;
+//     any cleanup
 });
 
 const emits = defineEmits<{
