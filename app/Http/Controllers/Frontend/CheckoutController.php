@@ -387,7 +387,8 @@ class CheckoutController extends Controller
             $request->customerNote ?? null,
             $request->applied_coupon_value ?? null,
             $request->query('group_size_title') ?? null,
-            $pkg
+            $pkg,
+            $fullPaymentDiscount
         );
 
         if ($appliedCoupon) {
