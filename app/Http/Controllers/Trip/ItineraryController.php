@@ -63,7 +63,7 @@ class ItineraryController extends Controller
                 $tripItinerary->info()->delete();
                 if (isset($data['info']) && !empty($data['info']) && $data['info'] != null) {
                     collect($data['info'])
-                        ->filter(fn($info) => !empty($info['value']))
+                        ->filter(fn($info) => !empty($info['value']) && $info['value'] != null)
                         ->each(function($info) use ($tripItinerary) {
                             $tripItinerary->info()->create($info + [
                                 'agency_id' => userAgency('id'),
