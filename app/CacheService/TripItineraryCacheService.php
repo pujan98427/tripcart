@@ -31,7 +31,7 @@ class TripItineraryCacheService extends BaseCacheService
     {
         $tripItinerary = $tripItinerary->load('trip');
         if ($tripItinerary->trip) {
-            $this->tripCacheService->updateCache($tripItinerary->trip);
+            $this->tripCacheService->resetCache($tripItinerary->trip);
         }
     }
 
@@ -43,6 +43,6 @@ class TripItineraryCacheService extends BaseCacheService
      */
     public function resetCache($tripItinerary): void
     {
-        $this->updateCache($tripItinerary);
+        $this->resetCache($tripItinerary);
     }
 }
