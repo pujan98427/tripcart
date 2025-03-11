@@ -209,7 +209,7 @@ onMounted(async () => {
 });
 
 onUnmounted(() => {
-    // Keep any cleanup code that's not related to saving
+    packageStore.singlePackageLoaded = false;
 });
 
 const emits = defineEmits<{

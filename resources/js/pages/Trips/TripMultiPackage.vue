@@ -113,10 +113,6 @@ function handleDefaultPackageChange() {
 
 onMounted(async () => {
     if(packageStore.multiplePackageLoaded){
-        console.log(tourPackages.value);
-        console.log(navigation.value);
-        console.log(currentPackageCategories.value);
-        
         return;
     }
     await fetchPackages();
@@ -168,6 +164,7 @@ onMounted(async () => {
 
 onUnmounted(() => {
     // Keep any cleanup code that's not related to saving
+    packageStore.multiplePackageLoaded = false;
 });
 
 function addNewPackage() {
@@ -845,7 +842,7 @@ defineExpose({
                                         </div>
                                     </div>
 
-                                    
+
                                 </div>
                             </template>
 
