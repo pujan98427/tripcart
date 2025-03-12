@@ -150,8 +150,7 @@
             <div x-show="$store.packageStore.selectedPackage?.id === {{ $package->id }}" x-cloak
                 class="flex border border-[rgb(var(--base-color-20))] p-2 rounded-2xl flex-col md:flex-row">
                 @if ($package->galleries->count() > 0)
-                    <div class="w-full md:max-w-[320px] lg:max-w-[250px] xl:max-w-[320px] " x-data="initCarousel($el)"
-                        x-init="init()">
+                    <div class="w-full md:max-w-[320px] lg:max-w-[250px] xl:max-w-[320px] ">
                         <div id="packageCarousel-{{ $package->id }}"
                             class="relative w-full group z-[1] slider-wrapper" data-te-carousel-init
                             data-te-ride="false">
@@ -293,54 +292,6 @@
             });
         @endforeach
 
-        function initCarousel(carousel) {
-            let loadPromise = null;
-
-            function load() {
-                if (loadPromise) {
-                    return loadPromise;
-                }
-
-                loadPromise = new Promise(resolve => {
-                    // Load livewire.js
-                    const script = document.createElement('script');
-                    script.type = 'module';
-                    script.src = "{{ isDevEnv() ? Vite::asset('resources/js/livewire.js') : secure_asset(Vite::manifestPath('resources/js/livewire.js'), true) }}";
-                    script.async = true;
-                    script.onload = resolve;
-                    document.head.appendChild(script);
-                });
-
-                return loadPromise;
-            }
-
-            return {
-                init() {
-                    const initExternalScript = () => {
-                        if (this.observer) {
-                            this.observer.disconnect();
-                            this.observer = null;
-                        }
-
-                        load();
-                    }
-
-                    // Create and setup IntersectionObserver
-                    this.observer = new IntersectionObserver((entries) => {
-                        const [entry] = entries;
-                        if (entry.isIntersecting) {
-                            initExternalScript();
-                        }
-                    }, {
-                        root: null,
-                        rootMargin: '0px',
-                        threshold: 0.1 // Trigger when 10% of element is visible
-                    });
-
-                    // Start observing the carousel
-                    this.observer.observe(carousel);
-                },
-            }
-        }
     </script>
+    @vite('resources/js/livewire.js')
 @endpush
