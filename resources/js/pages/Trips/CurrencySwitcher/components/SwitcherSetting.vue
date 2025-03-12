@@ -6,13 +6,14 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import VSelect from "vue-select";
 import Input from "@/components/Input.vue";
 import { ref } from "vue";
-// import { currencySwitcher } from "@/store/currencySwitcher.store";
 import Button from "@/components/Button.vue";
 import RefreshSvg from "@/svgs/RefreshSvg.vue";
 import CurrenciesTable from "./CurrenciesTable.vue";
 import { useCurrencyStore } from "@/store/currency.store";
 import { createToaster } from "@/toast";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
+const updatingRatesLoading = ref(false);
 const toast = createToaster();
 const tooltips = ref({
     displayCurrencySwitcher: "Display the currency switcher on the trip page.",
@@ -41,8 +42,10 @@ const saveCurrencySwitcherSetting = async () => {
 };
 
 const updateRates = async () => {
+    updatingRatesLoading.value = true;
     const response = await currencyStore.dispatchUpdateRates();
     toast.success(response.message);
+    updatingRatesLoading.value = false;
 }
 </script>
 
@@ -325,7 +328,8 @@ const updateRates = async () => {
                             }}</span
                         >
                         <Button class="flex items-center gap-2 leading-4" @click="updateRates">
-                            <RefreshSvg class="w-4 h-4" />
+                            <SpinnerSvg1 class="w-4 h-4" v-if="updatingRatesLoading"/>
+                            <RefreshSvg class="w-4 h-4" v-else/>
                             Update Rates
                         </Button>
                     </div>

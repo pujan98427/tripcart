@@ -71,6 +71,10 @@ class CurrencyController extends Controller
             'exchange_provider_id' => 'required|integer',
         ]);
 
+        /**
+         * Remove duplicate exchange rates
+         * Remove null currency_id and exchange_rate
+         */
         $uniqueCurrencies = [];
         $request->exchange_rate = array_filter($request->exchange_rate, function($rate) use (&$uniqueCurrencies) {
             if (!is_null($rate['currency_id']) && !is_null($rate['exchange_rate'])) {
@@ -82,6 +86,9 @@ class CurrencyController extends Controller
             return false;
         });
 
+        /**
+         * Update agency currency
+         */
         $agency = userAgency();
         $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
         $agencyCurrency->display_currency_switcher = $request->display_currency_switcher;
@@ -100,10 +107,6 @@ class CurrencyController extends Controller
 
     public function updateRates(Request $request)
     {
-        $request->validate([
-            'exchange_rate' => 'required|array',
-        ]);
-
         $agency = userAgency();
         $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
         
