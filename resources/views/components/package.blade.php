@@ -305,7 +305,7 @@
                     // Load livewire.js
                     const script = document.createElement('script');
                     script.type = 'module';
-                    script.src ="{{ isDevEnv() ? asset('js/livewire.js') : secure_asset('js/livewire.js') }}";
+                    script.src = "{{ isDevEnv() ? Vite::asset('resources/js/livewire.js') : secure_asset(Vite::manifestPath('resources/js/livewire.js'), true) }}";
                     script.async = true;
                     script.onload = resolve;
                     document.head.appendChild(script);
