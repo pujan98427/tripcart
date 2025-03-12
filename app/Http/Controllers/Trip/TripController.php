@@ -79,7 +79,7 @@ class TripController extends Controller
 
     public function checkIfTripExists(string $slug)
     {
-        $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
+        $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->exists();
 
         if (!$trip) {
             return ApiResponse::error([], "Trip Not Found");
