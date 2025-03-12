@@ -13,6 +13,7 @@ use App\Models\TripMeal;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -31,9 +32,10 @@ class ItineraryController extends Controller
 
     public function store(string $tripSlug, ItineraryRequest $request): JsonResponse
     {
+        DB::beginTransaction();
         try {
             $trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
-            $trip->itineraries()->delete();
+            // $trip->itineraries()->delete();
             if (!$trip) {
                 ApiResponse::error([], 'Tour not found');
             }
@@ -56,7 +58,11 @@ class ItineraryController extends Controller
                 if (gettype($data['description']) == 'array') {
                     $data['description'] = json_encode($data['description']);
                 }
-                $tripItinerary = TripItinerary::create($data);
+                // $tripItinerary = TripItinerary::create($data);
+                $tripItinerary = TripItinerary::updateOrCreate(
+                    ['id' => $data['id'] ?? null],
+                    $data
+                );
                 $tripItinerary->meals()->attach($data['meals']);
 
                 $selectedImageIds = array_map(function ($image) {
@@ -69,7 +75,9 @@ class ItineraryController extends Controller
                     }
                 }
             }
+            DB::commit();
         } catch (\Exception $e) {
+            DB::rollBack();
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
 

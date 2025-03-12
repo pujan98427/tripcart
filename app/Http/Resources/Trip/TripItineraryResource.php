@@ -23,6 +23,7 @@ class TripItineraryResource extends JsonResource
         self::$incrementedKey++;
 
         return [
+            'id' => $this->id,
             'index' => self::$index,
             'key' => self::$incrementedKey,
             'day' => $this->day,
