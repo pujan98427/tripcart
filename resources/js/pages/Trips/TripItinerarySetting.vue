@@ -96,6 +96,7 @@ const fetchTripItineraries = async () => {
         if (res.length === 0) {
             itinerariesList.value = [
                 {
+                    id: "",
                     key: 0,
                     index: 0,
                     day: "",
@@ -154,6 +155,7 @@ const addItinerary = (): void => {
         value: '' // Reset value while keeping the name and other properties
     }));
     itinerariesList.value.push({
+        id: null,
         key: newKey,
         index: itinerariesListLength,
         day: "",
