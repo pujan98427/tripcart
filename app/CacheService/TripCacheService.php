@@ -52,7 +52,11 @@ class TripCacheService extends BaseCacheService
                 $this->customTripInfo($tour);
                 $this->durationValueDay($tour->agency_id);
                 $this->agencyTripPrice($tour->agency_id);
-                $this->updateReviewCache($tour, $tour->agency);
+                try{
+                    $this->updateReviewCache($tour, $tour->agency);
+                }catch(\Exception $e){
+                    Log::error($e->getMessage());
+                }
                 $this->updatePackageCache($tour);
             }
         } catch (\Exception $e) {

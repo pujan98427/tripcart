@@ -66,9 +66,10 @@ class ItineraryController extends Controller
                     $data
                 );
                 $tripItinerary->meals()->attach($data['meals']);
+                $tripItinerary->info()->delete();
                 if (isset($data['info']) && !empty($data['info']) && $data['info'] != null) {
                     collect($data['info'])
-                        ->filter(fn($info) => !empty($info['value']))
+                        ->filter(fn($info) => !empty($info['value']) && $info['value'] != null)
                         ->each(function($info) use ($tripItinerary) {
                             $tripItinerary->info()->create($info + [
                                 'agency_id' => userAgency('id'),
@@ -76,6 +77,7 @@ class ItineraryController extends Controller
                             ]);
                         });
                 }
+                $tripItinerary->altitudeChart()->delete();
                 if (isset($data['altitude_chart']) && !empty($data['altitude_chart']) && $data['altitude_chart'] != null && $data['altitude_chart']['locations']) {
                     $altitudeChartConfig = AltitudeChartConfig::select('is_enabled','altitude_unit','theme_color')->where('agency_id', userAgency('id'))->first();
                     $altitudeChartLocations = collect($data['altitude_chart']['locations'])->map(function ($location) use ($altitudeChartConfig) {
@@ -105,6 +107,7 @@ class ItineraryController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
             \Log::info($e->getMessage());
+            DB::rollBack();
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
 
