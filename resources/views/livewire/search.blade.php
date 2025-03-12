@@ -1,4 +1,4 @@
-@section('meta')
+    @section('meta')
     @include('frontend.partials.meta-headers', ['section_title' => ucwords($title)])
 @endsection
 
@@ -141,6 +141,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                </ul>
                             </div>
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
@@ -277,7 +278,7 @@
                                             <div class="flex items-center justify-between">
                                                 <div class="inline-flex items-center">
                                                     <span class="inline-flex items-center">
-                                                        <input wire:model.live="parentFilterDestinations" 
+                                                        <input wire:model.live="parentFilterDestinations"
                                                             value="{{ $destination->id }}"
                                                             class="hidden simple-checkbox" type="checkbox"
                                                             id="{{ $destination->slug }}" />
@@ -299,7 +300,7 @@
                                                         <div class="flex items-center justify-between">
                                                             <div class="inline-flex items-center">
                                                                 <span class="inline-flex items-center">
-                                                                    <input wire:model.live="filterDestinations" 
+                                                                    <input wire:model.live="filterDestinations"
                                                                         value="{{ $childDestination->id }}"
                                                                         class="hidden simple-checkbox" type="checkbox"
                                                                         id="{{ $childDestination->slug }}" />
@@ -368,7 +369,7 @@
                                             <div class="inline-flex items-center">
                                                 <span class="inline-flex items-center">
                                                     <input class="hidden simple-checkbox" type="checkbox"
-                                                        wire:model.live="filterActivities" 
+                                                        wire:model.live="filterActivities"
                                                         value="{{ $activity->id }}" id="{{ $activity->slug }}" />
                                                     <label for="{{ $activity->slug }}"
                                                         class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
@@ -390,7 +391,7 @@
                                                 <div class="inline-flex items-center">
                                                     <span class="inline-flex items-center">
                                                         <input class="hidden simple-checkbox" type="checkbox"
-                                                            wire:model.live="filterActivities" 
+                                                            wire:model.live="filterActivities"
                                                             value="{{ $activity->id }}"
                                                             id="{{ $activity->slug }}" />
                                                         <label for="{{ $activity->slug }}"
@@ -449,7 +450,7 @@
                                         <div class="flex items-center justify-between">
                                             <div class="inline-flex items-center">
                                                 <span class="inline-flex items-center">
-                                                    <input wire:model.live="filterDifficultyLevels" 
+                                                    <input wire:model.live="filterDifficultyLevels"
                                                         value="{{ $difficultyLevel->id }}"
                                                         class="hidden simple-checkbox" type="checkbox"
                                                         {{ $difficultyLevel->slug == ($params['difficulty'] ?? null) ? 'checked' : '' }}"
@@ -476,11 +477,11 @@
                 <div class="w-full mb-8 md:mb-12">
                     <div class="max-[1200px]:px-4">
                         <div class="flex items-center gap-6 justify-between">
-                          
-                            
+
+
                             <div class="relative flex-1">
-                                <input type="text" wire:change="searchByKey($event.target.value)" placeholder="Search..." class=" rounded-full bg-[rgb(var(--base-color-20))] text-tc_xs border border-transparent placeholder:text-[rgb(var(--base-color-50))] pr-3.5 pl-[42px] py-3  w-full ">
-                                <button
+                                <input type="text" wire:change="searchByKey($event.target.value)" placeholder="{{$translations["Search"]}}..." class=" rounded-full bg-[rgb(var(--base-color-20))] text-tc_xs border border-transparent placeholder:text-[rgb(var(--base-color-50))] pr-3.5 pl-[42px] py-3  w-full ">
+                                <button aria-label="Search"
                                 type="button"
                                 class="admin absolute top-[14px]  left-4 text-base-100 hover:text-primary-100"
                                wire:click="searchByKey($event.target.value)"
@@ -501,10 +502,10 @@
                                         Z-A
                                     </option>
                                 </select>
-                           
+
                         </div>
                         <h1 class="text-tc_4xl mt-4 page-title">
-                            {{ issetVal(isset($seoMataHeaders["title"]) && $seoMataHeaders["title"] ? $seoMataHeaders["title"]: $title) }}
+                            {{ $title }}
                         </h1>
                         <div class="mt-4 description">
                             {{--                            <x-single-editor-description :content="$description" /> --}}
@@ -693,7 +694,7 @@
                                                                     <div class="inline-flex items-center">
                                                                         <span class="inline-flex items-center">
                                                                             <input class="hidden simple-checkbox"
-                                                                                wire:model.live="parentFilterDestinations" 
+                                                                                wire:model.live="parentFilterDestinations"
                                                                                 value="{{ $destination->id }}"
                                                                                 type="checkbox"
                                                                                 id="{{ $destination->slug }}-mobile" />
@@ -720,7 +721,7 @@
                                                                                     <span
                                                                                         class="inline-flex items-center">
                                                                                         <input
-                                                                                            wire:model.live="filterDestinations" 
+                                                                                            wire:model.live="filterDestinations"
                                                                                             value="{{ $childDestination->id }}"
                                                                                             class="hidden simple-checkbox"
                                                                                             type="checkbox"
@@ -787,7 +788,7 @@
                                                                 <div class="inline-flex items-center">
                                                                     <span class="inline-flex items-center">
                                                                         <input class="hidden simple-checkbox"
-                                                                            wire:model.live="filterActivities" 
+                                                                            wire:model.live="filterActivities"
                                                                             value="{{ $activity->id }}"
                                                                             type="checkbox"
                                                                             id="{{ $activity->slug }}-mobile" />
@@ -965,7 +966,7 @@
                     <div class="max-[1200px]:bg-primary-10 max-[1200px]:px-5 max-[1200px]:py-4" wire:loading.remove  >
                         <p class="text-center lg:text-left text-tc_sm lg:mt-6 mt-4 tour-found">
                             {{ $trips->total() }}
-                            {{ $trips->total() > 1 ? $translations['tours'] : $translations['Tour'] }}
+                            {{ $trips->total() > 1 ? $translations['tours'] : $translations['tour'] }}
                         </p>
                         @if ($trips->total() > 0)
                             <div
@@ -1303,161 +1304,204 @@
     </div>
 </div>
 @push('scripts')
-    <script src="{{ asset('noUiSlider/dist/nouislider.min.js') }}"></script>
-    <script>
-        const filter = {
-            init: function() {
-                const mobileFilterToggle = document.querySelector(
-                    '.mobile-filter-toggle',
-                );
-                const removemMobileFilter = document.querySelector(
-                    '.remove-mobile-filter',
-                );
-                mobileFilterToggle.addEventListener('click', () => {
-                    this.showMobileFilter(mobileFilterToggle);
-                });
-                removemMobileFilter.addEventListener('click', () => {
-                    this.removeMobileFilter(removemMobileFilter);
-                });
-            },
-            showMobileFilter: function(mobileFilterToggle) {
-                const mobileFilterContent =
-                    mobileFilterToggle.nextElementSibling;
-                mobileFilterContent.classList.remove('translate-x-full');
-                mobileFilterContent.classList.add('translate-x-0');
-            },
-            removeMobileFilter: function(removemMobileFilter) {
-                const mobileFilterContent =
-                    removemMobileFilter.parentElement.closest(
-                        '.mobile-filter-content',
-                    );
-                mobileFilterContent.classList.remove('translate-x-0');
-                mobileFilterContent.classList.add('translate-x-full');
-            },
-            handleFilter: function() {
-                setTimeout(() => {
-                    function isFilterTab(parent, child) {
-                        let node = child.parentNode;
-                        while (node != null) {
-                            if (node === parent) {
-                                return true;
-                            }
-                            node = node.parentNode;
-                        }
-                        return false;
+
+
+<script>
+    (function() {
+        let isInitialized = false;
+        const roundOffDiscount = parseInt("{{ $roundOffDiscount }}");
+    
+        // Function to check URL parameters
+        function hasFilterParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.has('minPrice') || 
+                   urlParams.has('maxPrice') || 
+                   urlParams.has('startDuration') || 
+                   urlParams.has('endDuration');
+        }
+    
+        // Function to get URL parameter values with defaults
+        function getUrlParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return {
+                minPrice: parseInt(urlParams.get('minPrice')) || 0,
+                maxPrice: parseInt(urlParams.get('maxPrice')) || {{ $maxPrice }},
+                startDuration: parseInt(urlParams.get('startDuration')) || 0,
+                endDuration: parseInt(urlParams.get('endDuration')) || {{ $durations->last() }}
+            };
+        }
+    
+        function initializeFilters() {
+            if (isInitialized) return;
+    
+            // First load noUiSlider script
+            const script = document.createElement('script');
+            script.src = "{{ isDevEnv() ? asset('noUiSlider/dist/nouislider.min.js') :  secure_asset('noUiSlider/dist/nouislider.min.js') }}";
+            
+            script.onload = function() {
+                isInitialized = true;
+                initializeFilterComponents();
+            };
+    
+            script.onerror = function() {
+                console.error('Failed to load noUiSlider');
+                isInitialized = false;
+            };
+    
+            document.head.appendChild(script);
+        }
+    
+        function initializeFilterComponents() {
+            // Get URL parameters if they exist
+            const params = getUrlParams();
+    
+            // Mobile filter functionality
+            const filter = {
+                init: function() {
+                    const mobileFilterToggle = document.querySelector('.mobile-filter-toggle');
+                    const removemMobileFilter = document.querySelector('.remove-mobile-filter');
+                    
+                    if (mobileFilterToggle) {
+                        mobileFilterToggle.addEventListener('click', () => {
+                            this.showMobileFilter(mobileFilterToggle);
+                        });
                     }
-                }, 1000);
-            },
-        };
-
-        filter.init();
-        filter.handleFilter();
-
-        // Duration noUiSlider
-        const durationSliders = document.querySelectorAll('.durationSlider');
-        durationSliders.forEach(function(durationSlider) {
-            const parentElement = durationSlider.closest('.duration-section');
-            const leastDurationElement = parentElement.querySelector('.least-duration');
-            const maxDurationElement = parentElement.querySelector('.max-duration');
-
-            noUiSlider.create(durationSlider, {
-                start: [0, {{ $durations->last() }}],
-                step: 1,
-                connect: true,
-
-                range: {
-                    min: 0,
-                    max: {{ $durations->last() }},
+                    if (removemMobileFilter) {
+                        removemMobileFilter.addEventListener('click', () => {
+                            this.removeMobileFilter(removemMobileFilter);
+                        });
+                    }
                 },
-            });
-            // Update UI immediately when the slider value changes
-            durationSlider.noUiSlider.on('update', function(values) {
-                leastDurationElement.textContent = Math.round(values[0]);
-                maxDurationElement.textContent = Math.round(values[1]);
-            });
-            durationSlider.noUiSlider.on('set', setFilterDurations);
-        });
-
-        function setFilterDurations(
-            values,
-            handle,
-            unencoded,
-            tap,
-            positions,
-            noUiSlider,
-        ) {
-            Livewire.dispatch('set-filter-durations', {
-                filterDurations: values,
-            });
-        }
-
-        // Price noUiSlider
-        const priceSliders = document.querySelectorAll('.priceSlider');
-        priceSliders.forEach(function(priceSlider) {
-            const parentElement = priceSlider.closest('.price-section');
-            const leastPriceElement = parentElement.querySelector('.least-price');
-            const maxPriceElement = parentElement.querySelector('.max-price');
-
-            noUiSlider.create(priceSlider, {
-                start: [0, {{ $maxPrice }}],
-                step: 50,
-                connect: true,
-                range: {
-                    min: 0,
-                    max: {{ $maxPrice ?? 0 }},
+                showMobileFilter: function(mobileFilterToggle) {
+                    const mobileFilterContent = mobileFilterToggle.nextElementSibling;
+                    mobileFilterContent.classList.remove('translate-x-full');
+                    mobileFilterContent.classList.add('translate-x-0');
                 },
-            });
-            // Update UI immediately when the slider value changes
-            priceSlider.noUiSlider.on('update', function(values) {
-                leastPriceElement.textContent = Math.round(values[0]);
-                maxPriceElement.textContent = Math.round(values[1]);
-            });
-            priceSlider.noUiSlider.on('set', setFilterPrices);
-        });
-
-        function setFilterPrices(
-            values,
-            handle,
-            unencoded,
-            tap,
-            positions,
-            noUiSlider,
-        ) {
-            Livewire.dispatch('set-filter-prices', {
-                filterPrices: values,
-            });
-        }
-
-        function calculateSavingPercentage(firstPrice, SecondPrice) {
-            if (firstPrice && SecondPrice) {
-                let roundOffDiscount = parseInt("{{ $roundOffDiscount }}");
-                if (roundOffDiscount === 1) {
-                    return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
+                removeMobileFilter: function(removemMobileFilter) {
+                    const mobileFilterContent = removemMobileFilter.parentElement.closest('.mobile-filter-content');
+                    mobileFilterContent.classList.remove('translate-x-0');
+                    mobileFilterContent.classList.add('translate-x-full');
                 }
-                return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
+            };
+    
+            filter.init();
+    
+            try {
+                // Initialize Duration Sliders
+                const durationSliders = document.querySelectorAll('.durationSlider');
+                window.durationSliders = [];
+    
+                durationSliders.forEach(function(durationSlider) {
+                    const parentElement = durationSlider.closest('.duration-section');
+                    const leastDurationElement = parentElement.querySelector('.least-duration');
+                    const maxDurationElement = parentElement.querySelector('.max-duration');
+                    const maxDuration = {{ $durations->last() }};
+    
+                    noUiSlider.create(durationSlider, {
+                        start: [params.startDuration, params.endDuration], // Use URL params if available
+                        step: 1,
+                        connect: true,
+                        range: {
+                            min: 0,
+                            max: maxDuration
+                        }
+                    });
+    
+                    window.durationSliders.push(durationSlider);
+    
+                    durationSlider.noUiSlider.on('update', function(values) {
+                        if (leastDurationElement) leastDurationElement.textContent = Math.round(values[0]);
+                        if (maxDurationElement) maxDurationElement.textContent = Math.round(values[1]);
+                    });
+    
+                    durationSlider.noUiSlider.on('set', function(values) {
+                        Livewire.dispatch('set-filter-durations', { filterDurations: values });
+                    });
+                });
+    
+                // Initialize Price Sliders
+                const priceSliders = document.querySelectorAll('.priceSlider');
+                window.priceSliders = [];
+    
+                priceSliders.forEach(function(priceSlider) {
+                    const parentElement = priceSlider.closest('.price-section');
+                    const leastPriceElement = parentElement.querySelector('.least-price');
+                    const maxPriceElement = parentElement.querySelector('.max-price');
+                    const maxPrice = {{ $maxPrice }};
+    
+                    noUiSlider.create(priceSlider, {
+                        start: [params.minPrice, params.maxPrice], // Use URL params if available
+                        step: 50,
+                        connect: true,
+                        range: {
+                            min: 0,
+                            max: maxPrice
+                        }
+                    });
+    
+                    window.priceSliders.push(priceSlider);
+    
+                    priceSlider.noUiSlider.on('update', function(values) {
+                        if (leastPriceElement) leastPriceElement.textContent = Math.round(values[0]);
+                        if (maxPriceElement) maxPriceElement.textContent = Math.round(values[1]);
+                    });
+    
+                    priceSlider.noUiSlider.on('set', function(values) {
+                        Livewire.dispatch('set-filter-prices', { filterPrices: values });
+                    });
+                });
+            } catch (error) {
+                console.error('Error initializing sliders:', error);
             }
-            return 0;
-        }
-
-        function clearFilters() {
-            durationSliders.forEach(function(durationSlider) {
-                durationSlider.noUiSlider.reset();
-            });
-            priceSliders.forEach(function(priceSlider) {
-                priceSlider.noUiSlider.reset();
-            });
-            Livewire.dispatch('clear-filters');
-        }
-
-        document.addEventListener('DOMContentLoaded', function () {
+    
+            // Global functions
+            window.clearFilters = function() {
+                if (window.durationSliders) {
+                    window.durationSliders.forEach(slider => slider.noUiSlider.reset());
+                }
+                if (window.priceSliders) {
+                    window.priceSliders.forEach(slider => slider.noUiSlider.reset());
+                }
+                Livewire.dispatch('clear-filters');
+            };
+    
+            window.calculateSavingPercentage = function(firstPrice, SecondPrice) {
+                if (firstPrice && SecondPrice) {
+                    if (roundOffDiscount === 1) {
+                        return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
+                    }
+                    return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
+                }
+                return 0;
+            };
+    
+            // Scroll to top functionality
             Livewire.on('scroll-to-top', () => {
                 window.scrollTo({
                     top: 0,
                     behavior: 'smooth'
                 });
             });
-        });
-
-
+        }
+    
+        // Check if we should initialize immediately
+        if (hasFilterParams()) {
+            initializeFilters(); // Initialize immediately if URL has filter parameters
+        } else {
+            // Initialize on first interaction only if no URL parameters
+            const handleInteraction = () => {
+                initializeFilters();
+                // Remove listeners after first initialization
+                ['mousemove', 'click', 'scroll', 'touchstart'].forEach(event => {
+                    document.removeEventListener(event, handleInteraction);
+                });
+            };
+    
+            // Add interaction listeners
+            ['mousemove', 'click', 'scroll', 'touchstart'].forEach(event => {
+                document.addEventListener(event, handleInteraction, { once: true });
+            });
+        }
+    })();
     </script>
 @endpush

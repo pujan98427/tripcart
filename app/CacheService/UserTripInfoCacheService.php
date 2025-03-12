@@ -29,10 +29,11 @@ class UserTripInfoCacheService extends BaseCacheService
      */
     public function updateCache($userTripInfo): void
     {
-        $tripInfo = $userTripInfo->load(['trip']);
-        if($trip = $tripInfo->trip){
-            $this->tripCacheService->resetCache($trip);
-        }
+        $this->redisService->flushAll();
+        // $tripInfo = $userTripInfo->load(['trip']);
+        // if($trip = $tripInfo->trip){
+        //     $this->tripCacheService->resetCache($trip);
+        // }
     }
 
     /**

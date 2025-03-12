@@ -33,9 +33,13 @@ class FeatureRequest extends FormRequest
                     // Custom validation for checking if the URL may cause a redirect loop
                     $urlExists = FeatureRedirection::where('agency_id', $agency->id)
                                     ->where(function ($query) use ($value) {
-                                        $query->where('from', $this->input('redirection.to'))
-                                              ->orWhere('to', $value); // Check for potential redirect loops
+                                        $query->where('from', $this->input('redirection.to'));
                                     })->exists();
+
+                    if(substr_count($value, '//') > 1 || substr_count($this->input('redirection.to'), '//') > 1){
+                        $fail('The url must not contain more than one //');
+                    }
+                    
                     if ($urlExists) {
                         $fail('The url already exists or causes a redirect loop.');
                     }

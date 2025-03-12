@@ -197,7 +197,7 @@ class AgencyController extends Controller
     public function saveCurrency(Request $request)
     {
         $validated = $request->validate([
-            'currency' => 'string|min:1|max:7|nullable',
+            'currency' => 'required|string|min:1|max:7',
         ]);
 
         $isSymbolFromTheCurrencyList = $this->getCurrenciesOrCheckSymbol('booleanValue', $request->symbol);

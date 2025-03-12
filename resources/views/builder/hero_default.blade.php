@@ -1,7 +1,7 @@
-<link
+{{-- <link
     rel="stylesheet"
     href="{{ asset("noUiSlider/dist/nouislider.min.css") }}"
-/>
+/> --}}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
@@ -471,8 +471,35 @@
     @endif
 </section>
 
-<script src="{{ asset("noUiSlider/dist/nouislider.min.js") }}" defer></script>
+{{-- <script src="{{ asset("noUiSlider/dist/nouislider.min.js") }}" defer></script> --}}
 <script>
+   let noUiSliderLoaded = false;
+
+async function loadNoUiSlider() {
+    if (noUiSliderLoaded) {
+        return Promise.resolve();
+    }
+
+    return new Promise((resolve, reject) => {
+        // Load CSS
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = "{{ asset('noUiSlider/dist/nouislider.min.css') }}";
+        document.head.appendChild(link);
+
+        // Load JS
+        const script = document.createElement('script');
+        script.src = "{{ isDevEnv() ? asset('noUiSlider/dist/nouislider.min.js') :  secure_asset('noUiSlider/dist/nouislider.min.js') }}";
+        script.onload = () => {
+            noUiSliderLoaded = true;
+            resolve();
+        };
+        script.onerror = () => {
+            reject(new Error('Failed to load noUiSlider'));
+        };
+        document.head.appendChild(script);
+    });
+}
     // Preloading the banner image
     document.addEventListener('DOMContentLoaded', function () {
         if ('{{ $thumbnail }}') {
@@ -490,6 +517,8 @@
     let startDuration = null;
     let endDuration = null;
     let date = null;
+   
+
 
     function budgetComponent() {
         return {
@@ -497,15 +526,24 @@
             budgetLable: "{{ $translations['Budget'] }}",
             minPrice: 0,
             maxPrice: 4000,
-            toggle() {
+            scriptLoaded: false,
+            async toggle() {
+            try {
                 this.open = !this.open;
                 if (this.open) {
                     this.$refs.button.focus();
+                    if (!this.scriptLoaded) {
+                        await loadNoUiSlider();
+                        this.scriptLoaded = true;
+                    }
                     this.initSlider();
                 } else {
                     this.close();
                 }
-            },
+            } catch (error) {
+                console.error('Failed to load noUiSlider:', error);
+            }
+        },
             close(focusAfter = null) {
                 this.open = false;
             },
@@ -550,15 +588,24 @@
             durationLable: "{{ $translations['Duration'] }}",
             startDuration: 0,
             endDuration: 15,
-            toggle() {
+            scriptLoaded: false,
+            async toggle() {
+            try {
                 this.open = !this.open;
                 if (this.open) {
                     this.$refs.button1.focus();
+                    if (!this.scriptLoaded) {
+                        await loadNoUiSlider();
+                        this.scriptLoaded = true;
+                    }
                     this.initSlider();
                 } else {
                     this.close();
                 }
-            },
+            } catch (error) {
+                console.error('Failed to load noUiSlider:', error);
+            }
+        },
             close(focusAfter = null) {
                 this.open = false;
             },

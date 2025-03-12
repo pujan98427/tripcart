@@ -20,6 +20,7 @@ import { createToaster } from "@/toast";
 import { computed } from "@vue/reactivity";
 import { useRouter } from "vue-router";
 import EmptyCase from "@/components/EmptyCase.vue";
+import SelectField from "@/components/SelectField.vue";
 import Api from "@/services/Api.ts";
 import PreviewLink from "@/components/PreviewLink.vue";
 import {
@@ -27,6 +28,7 @@ import {
     deleteMultiplePost,
     deleteSinglePost,
     getAllPosts,
+    getPostCategoryList,
 } from "@/services/post";
 import { getSeoData } from "@/services/seo";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
@@ -45,8 +47,10 @@ const seoData = ref<Array<any>>([]);
 onMounted(() => {
     fetchPosts();
     fetchSeo();
+    fetchCategories();
 });
 const debounceFn = useDebounceFn(() => {
+    loading.value = true;
     fetchPosts();
 }, 500);
 const fetchPosts = async () => {
@@ -161,6 +165,8 @@ function addPost() {
 const filters = ref({
     perPage: 10,
     page: 1,
+    search_status: null,
+    search_category: null,
     search_post: "",
 });
 watch(
@@ -172,6 +178,21 @@ watch(
         deep: true,
     },
 );
+
+const statusOptions = [
+    {
+        value: null,
+        label: "All",
+    },
+    {
+        value: "published",
+        label: "Published",
+    },
+    {
+        value: "draft",
+        label: "Draft",
+    },
+];
 
 function paginationData(pagination_param, page_no) {
     switch (pagination_param) {
@@ -196,19 +217,37 @@ const fetchSeo = async (): void => {
         console.log(e.message);
     }
 };
+
+const categories = ref([]);
+
+const fetchCategories = async (): void => {
+    try {
+        const response = await getPostCategoryList();
+        categories.value = response.data.data.postCategories;
+    } catch (e) {
+        console.log(e.message);
+    }
+};
 </script>
 <template>
     <Layout>
         <Heading />
         <aside-menu />
-        <main class="pl-[282px] bg-white min-h-full overflow-hidden">
+        <main class="pl-[282px] bg-white min-h-full">
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-3xl text-base-90">Posts</h2>
-
+                    <h2
+                        class="inline-flex text-3xl text-base-90 items-center gap-2"
+                    >
+                        Posts
+                        <span
+                            class="text-[12px] inline-block text-white bg-alert-green font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
+                        >
+                            {{ posts.meta?.total }}
+                        </span>
+                    </h2>
                     <div class="flex justify-center items-center gap-3">
                         <SearchField
-                            v-if="posts.data?.length >= 1"
                             class="max-w-[320px]"
                             v-model="filters.search_post"
                         />
@@ -224,9 +263,44 @@ const fetchSeo = async (): void => {
                         </router-link>
                     </div>
                 </div>
-                <div
-                    class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
-                ></div>
+                <div class="border-t border-base-30 my-6"></div>
+                <div class="flex items-center justify-between flex-wrap">
+                    <div
+                        class="flex items-center rounded border border-base-30 overflow-hidden"
+                    >
+                        <label
+                            v-for="(option, index) in statusOptions"
+                            :key="option.value"
+                            class="flex-1 cursor-pointer border-r border-base-30 last:border-r-0"
+                        >
+                            <input
+                                type="radio"
+                                :value="option.value"
+                                name="upcoming-tours-filter"
+                                :checked="index === 0"
+                                class="sr-only peer"
+                                v-model="filters.search_status"
+                            />
+                            <span
+                                class="flex items-center text-center min-h-11 py-2.5 px-4 text-sm font-semibold whitespace-nowrap text-base-70 bg-white peer-checked:bg-base-20 peer-checked:text-base-100 peer-hover:bg-base-20 peer-hover:text-base-100 peer-focus:ring-2 peer-focus-visible:ring-primary-100 transition-colors"
+                            >
+                                {{ option.label }}
+                            </span>
+                        </label>
+                    </div>
+
+                    <fieldset class="grow max-w-[192px]">
+                        <label class="sr-only">Category</label>
+                        <SelectField
+                            :lists="categories"
+                            v-model="filters.search_category"
+                            valueKey="value"
+                            nameKey="label"
+                            class="font-medium"
+                            listClass="font-medium"
+                        />
+                    </fieldset>
+                </div>
 
                 <div class="-mt-6" v-if="loading">
                     <TableLoader />
@@ -238,7 +312,7 @@ const fetchSeo = async (): void => {
                     >
                     </EmptyCase>
                     <div
-                        class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
+                        class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden mt-4"
                         v-else
                     >
                         <table class="w-full rounded-lg">
@@ -265,7 +339,7 @@ const fetchSeo = async (): void => {
                                         <span class="">Title </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
                                     >
                                         Status
                                     </th>
@@ -275,7 +349,7 @@ const fetchSeo = async (): void => {
                                         Date Added
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-sm"
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                                     >
                                         Actions
                                     </th>
@@ -287,10 +361,10 @@ const fetchSeo = async (): void => {
                                     :key="index"
                                 >
                                     <tr
-                                        class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
+                                        class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0 even:bg-base-10"
                                     >
                                         <td
-                                            class="px-6 py-4 tablet-md:min-w-[300px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                            class="px-6 py-4 tablet-md:min-w-[600px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
                                         >
                                             <span
                                                 class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
@@ -327,7 +401,7 @@ const fetchSeo = async (): void => {
                                             </span>
                                         </td>
 
-                                        <td class="px-6 py-4">
+                                        <td class="px-6 py-4 text-center">
                                             <span
                                                 v-if="post.published"
                                                 class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
@@ -339,14 +413,14 @@ const fetchSeo = async (): void => {
                                                 >Draft</span
                                             >
                                         </td>
-                                        <td class="px-6 py-4 text-sm">
+                                        <td class="px-6 py-4 text-sm text-base-70">
                                             <span class="whitespace-nowrap">
                                                 {{ post.created_at }}
                                             </span>
                                         </td>
 
                                         <td
-                                            class="px-6 py-4 text-center whitespace-nowrap"
+                                            class="px-6 py-4 whitespace-nowrap"
                                         >
                                             <span class="space-x-4">
                                                 <PreviewLink
@@ -427,7 +501,48 @@ const fetchSeo = async (): void => {
                         </table>
                     </div>
                 </template>
-                <div class="mt-8">
+                <div class="flex items-center justify-between flex-wrap">
+                    <fieldset
+                        class="flex items-center gap-2 pt-5 flex-shrink-0"
+                        v-if="posts.data?.length >= 1 && !loading"
+                    >
+                        <label class="text-sm block text-base-100 font-medium"
+                            >Rows per page</label
+                        >
+                        <SelectField
+                            :lists="[
+                                {
+                                    value: 10,
+                                    label: '10',
+                                },
+                                {
+                                    value: 20,
+                                    label: '20',
+                                },
+                                {
+                                    value: 50,
+                                    label: '50',
+                                },
+                                {
+                                    value: 100,
+                                    label: '100',
+                                },
+                            ]"
+                            :top="true"
+                            v-model="filters.perPage"
+                            valueKey="value"
+                            nameKey="label"
+                            class="min-w-[88px]"
+                            buttonClass="flex items-center h-[40px] bg-white border border-dark text-base-100 sm:text-sm pl-4 pr-10"
+                        />
+                        <span class="text-base-100 text-sm font-medium ml-2">
+                            <span class="font-bold">
+                                {{ posts.meta?.from }} -
+                                {{ posts.meta?.to }}
+                            </span>
+                            of {{ posts.meta?.total }}
+                        </span>
+                    </fieldset>
                     <Pagination
                         v-if="posts.meta && posts.meta.total > filters.perPage"
                         :meta="posts.meta"

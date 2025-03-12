@@ -10,6 +10,7 @@ use App\Models\BookingDate;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
 use App\Models\Coupon;
+use App\Models\Trip;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use Carbon\Carbon;
@@ -21,13 +22,16 @@ class BookingService extends SetterService
     /**
      * Verify the tour total price from the client matches the server-side resource amounts.
      *
-     * @param string $total
-     * @param string|null $discount
+     * @param  string  $total
+     * @param  string|null  $discount
+     * @param  string|null  $booking_fee
+     * @param  null  $appliedCoupon
+     * @param   $trip
      * @return boolean
      */
-    public static function verifyDetails(string $total, ?string $discount, ?string $booking_fee, $appliedCoupon = null): bool
+    public static function verifyDetails(string $total, ?string $discount, ?string $booking_fee, $appliedCoupon = null, $trip = null, $fullPaymentDiscount = 0): bool
     {
-        $verification = new TotalVerificationService(static::$bookingAccounting, static::$tripDatePrice, static::$tripPrice, $appliedCoupon);
+        $verification = new TotalVerificationService(static::$bookingAccounting, static::$tripDatePrice, static::$tripPrice, $appliedCoupon, $trip, $fullPaymentDiscount);
         $verification->startProcess();
 
         [$generatedSubtotal, $generatedDiscount] = $verification->get();
@@ -46,14 +50,23 @@ class BookingService extends SetterService
     /**
      * Stores the booking data to the database.
      *
-     * @param int|float $total
-     * @param int|float|null $discount
-     * @param string $startDate
-     * @param string|int $tripId
+     * @param  int|float  $total
+     * @param  int|float|null  $discount
+     * @param  string  $startDate
+     * @param $endDate
+     * @param  string|int  $tripId
+     * @param $paymentType
+     * @param $booking_fee
+     * @param  int  $depositAmount
+     * @param $dateId
+     * @param $customerNote
+     * @param $coupon_discount
+     * @param  null  $group_size
+     * @param  null  $package_name
      * @return Booking
      */
 
-    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId, $customerNote, $coupon_discount, $group_size = null): Booking
+    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId, $customerNote, $coupon_discount, $group_size = null, $package_name = null, $fullPaymentDiscount = 0): Booking
     {
         $booking = Booking::create([
             'user_id'            => static::$userId,
@@ -74,6 +87,8 @@ class BookingService extends SetterService
             'coupon_discount'    => $coupon_discount,
             'customer_note'      => $customerNote,
             'group_size'         => $group_size,
+            'package_name'       => $package_name,
+            'discount_on_full_payment' => $fullPaymentDiscount
         ]);
         static::bookingDate($booking, $dateId);
         static::bookkeeping($booking);
@@ -170,6 +185,7 @@ class BookingService extends SetterService
     private static function travellers(Booking $booking): void
     {
         foreach (static::$travellers as $traveller) {
+            $tripPriceCategory = TripPriceCategory::select('id')->where(['label' => $traveller['category'], 'agency_id' => $booking->agency_id])->first();
             BookingTraveller::create([
                 'booking_id'  => $booking->id,
                 'honorific'   => $traveller['honorific'],
@@ -177,18 +193,19 @@ class BookingService extends SetterService
                 'email'       => array_key_exists('email', $traveller) ? $traveller['email'] : null,
                 'phone'       => array_key_exists('phone', $traveller) ? $traveller['phone'] : null,
                 'dob'         => $traveller['dob_year'] . '-' . $traveller['dob_month'] . '-' . $traveller['dob_day'],
-                'nationality' => $traveller['nationality']
+                'nationality' => $traveller['nationality'],
+                'trip_price_category_id' => $tripPriceCategory->id ?? null
             ]);
         }
     }
     private static function duePaymentReminder(Booking $booking): void
     {
-        if(!$booking->is_payment_settled && $booking->deposit_amount > 0){
-            if($booking->agency->accept_deposit_payment){
+        if (!$booking->is_payment_settled && $booking->deposit_amount > 0) {
+            if ($booking->agency->accept_deposit_payment) {
                 $remaining_days = $booking->starts_at->diffInDays(now());
                 $due_payment_reminder = $booking->agency->due_payment_reminder;
                 $isMailSendable = $remaining_days <= $due_payment_reminder && $remaining_days > 0;
-                if($isMailSendable){
+                if ($isMailSendable) {
                     DB::table('email_status')->insert([
                         'mailable_id' => $booking->id,
                         'mailable_type' => 'due_payment_reminder',

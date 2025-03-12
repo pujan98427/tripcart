@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
-
+use App\Services\Redis\Agency\RedisService;
 use function PHPUnit\Framework\isEmpty;
 
 class CustomFormService
@@ -115,6 +115,9 @@ class CustomFormService
             $form->settings()->delete();
             $form->settings()->create($data['form_settings']);
             DB::commit();
+            $redisService = new RedisService();
+            $redisService->delete("trip-inquiry-form");
+            $redisService->delete("trip-sold-out-form");
             return ApiResponse::success($data, "Form data saved successfully.", Response::HTTP_CREATED);
         } catch (\Exception $e) {
             DB::rollBack();
@@ -218,7 +221,24 @@ class CustomFormService
             }
             if ($block->type === "customerReview") {
                 $selectedReviews = $block->data?->customerReviewIds??[];
-                $block->data->html = $this->getCustomerReview($selectedReviews);
+                if(request()->route()->getName()=="blog-pages.show"){
+                    $review = userAgency()->review;
+                }else{
+                    $review = agency()->review;
+                }
+                $reviewTypes = [];
+                if($review){
+                    if ((bool) $review->show_tripadvisor_review && in_array('tripadvisor', $selectedReviews)) {
+                        $reviewTypes[] = 'tripadvisor';
+                    }
+                    if ((bool) $review->show_google_review && in_array('google', $selectedReviews)) {
+                        $reviewTypes[] = 'google';
+                    }
+                    if ((bool) $review->show_trustpilot_review && in_array('trustpilot', $selectedReviews)) {
+                        $reviewTypes[] = 'trustpilot';
+                    }
+                }
+                $block->data->html = $this->getCustomerReview($reviewTypes);
             }
             return $block;
         });

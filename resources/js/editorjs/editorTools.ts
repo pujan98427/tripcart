@@ -4,11 +4,11 @@ import RawTool from "@editorjs/raw";
 import Quote from "@editorjs/quote";
 import Table from "@editorjs/table";
 import Checklist from "@editorjs/checklist";
-import NestedList from "@editorjs/nested-list";
 import Embed from "@editorjs/embed";
 import Marker from "@editorjs/marker";
 import Alert from "editorjs-alert";
 import Iframe from "@hammaadhrasheedh/editorjs-iframe";
+import EditorJsCustomList from "../editorjs/CustomEditorList";
 
 export const editorTools = {
     header: {
@@ -16,7 +16,7 @@ export const editorTools = {
         inlineToolbar: ["link"]
     },
     nestedList: {
-        class: NestedList,
+        class: EditorJsCustomList,
         inlineToolbar: true,
         config: {
             defaultStyle: "unordered",

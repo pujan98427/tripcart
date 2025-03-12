@@ -46,7 +46,7 @@ class PostCategoryController extends Controller
 
         $category->featured_image = $category->galleries->count() ? GalleryService::getFullStorageImagePath($category->galleries->first()->full_path) : null;
 
-        $seo                 = $agency->user->seo;
+        $seo                 = $agency->seo ?? $agency->user->seo;
         $home_page_url       = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $breadcrumbs         = [
@@ -72,7 +72,8 @@ class PostCategoryController extends Controller
             ];
         }
 
-        $paginated_posts = $this->redisService->get("paginated_posts_post_category_{$category->id}_{$agency->id}");
+        $page = $request->get('page', 1);
+        $paginated_posts = $this->redisService->get("paginated_posts_post_category_{$category->id}_{$agency->id}_{$page}");
         if (!$paginated_posts) {
             $paginated_posts = Post::with(["galleries", "postCategories:id,parent_id,title,slug"])
                 ->whereHas("postCategories", function ($q) use ($category) {
@@ -82,7 +83,7 @@ class PostCategoryController extends Controller
                 ->where('agency_id', $agency->id)
                 ->paginate(config('travel-sass.search_per_page'));
 
-            $this->redisService->set("paginated_posts_post_category_{$category->id}_{$agency->id}", $paginated_posts);
+            $this->redisService->set("paginated_posts_post_category_{$category->id}_{$agency->id}_{$page}", $paginated_posts);
         }
 
         $posts = collect($paginated_posts->items())->map(function ($post) use ($agency) {

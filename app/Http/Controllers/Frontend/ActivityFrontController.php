@@ -12,7 +12,7 @@ class ActivityFrontController extends Controller
     public function index(Request $request,$activity_url)
     {
         $agency = agency();
-        $seo = $agency->user->seo;
+        $seo = $agency->seo ?? $agency->user->seo;
         if ($activity_url === $seo->activity) {
             $activities = TripActivity::where('agency_id', $agency->id)->with('galleries', 'trips')->get();
             $activities = ActivityIndexResource::collection($activities);
@@ -30,7 +30,7 @@ class ActivityFrontController extends Controller
     public function show(Request $request, $activity_url, $activity_slug)
     {
         $agency = agency();
-        $seo = $agency->user->seo;
+        $seo = $agency->seo ?? $agency->user->seo;
         if ($activity_url === $seo->activity) {
             if ($activity = TripActivity::whereSlug($activity_slug)->where('agency_id', $agency->id)->first()) {
                 return view('frontend.activities.show', compact('activity'));

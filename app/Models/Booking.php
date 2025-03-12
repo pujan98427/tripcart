@@ -37,7 +37,9 @@ class Booking extends Model
         'manually_completed_at',
         'coupon_discount',
         'customer_note',
-        'group_size'
+        'group_size',
+        'package_name',
+        'discount_on_full_payment'
     ];
 
     protected $casts = [
