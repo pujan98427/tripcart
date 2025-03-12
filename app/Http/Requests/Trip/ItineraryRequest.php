@@ -25,6 +25,9 @@ class ItineraryRequest extends FormRequest
             $rules["itineraries.{$key}.accommodation"] = 'nullable|string';
             $rules["itineraries.{$key}.meals"] = 'nullable|array';
             $rules["itineraries.{$key}.selectedImages"] = 'nullable|array';
+            $rules["itineraries.{$key}.info"] = 'nullable|array';
+            $rules["itineraries.{$key}.altitude_chart"] = 'nullable|array';
+            $rules["itineraries.{$key}.altitude_chart.locations"] = 'nullable|array';
         }
 
         return $rules;

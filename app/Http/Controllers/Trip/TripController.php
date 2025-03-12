@@ -23,6 +23,7 @@ use App\Models\TripExtraService;
 use App\Models\TripRoomSetting;
 use App\Repositories\TripRepository;
 use App\Response\ApiResponse;
+use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
@@ -93,6 +94,12 @@ class TripController extends Controller
 
         $validatedData = $request->validated();
 
+        // Create redirection if the slug is changed
+        if ($trip && !$trip->initial_factory && $trip->slug != $validatedData['slug']) {
+            $seo = userAgency()->seo;
+
+            BulkImportRedirectionService::addNewRediretcion($trip->slug, $validatedData['slug'], $seo->trip);
+        }
         try {
             //            if ($request->filled('slug')) {
             //                $userTripSlugs = Trip::where('user_id', auth()->id())->where('initial_factory', 0)->whereNot('slug', $trip->slug)->pluck('slug')->toArray();
@@ -538,6 +545,15 @@ class TripController extends Controller
                     }
                 },
             ],
+            'discountOnFullPayment' => ['nullable', 'boolean'],
+            'discountOnFullPaymentValue' => [
+                'required_if:discountOnFullPayment,true',
+                'nullable',
+                'numeric'
+            ],
+            'discountOnFullPaymentDescription' => ['nullable', 'string'],
+        ], [
+            'discountOnFullPaymentValue.required_if' => 'The discount value is required.',
         ]);
 
         $agency = auth()->user()->agency;
@@ -548,7 +564,46 @@ class TripController extends Controller
             'due_payment_reminder' => (int)$request->duePaymentReminder,
             'checkout_message' => $request->checkoutMessage,
             'deposit_for_late_bookings' => $request->depositForLateBookings,
+            'discount_on_full_payment' => $request->discountOnFullPayment,
+            'discount_on_full_payment_value' => $request->discountOnFullPaymentValue,
+            'discount_on_full_payment_description' => $request->discountOnFullPaymentDescription,
         ]);
         return ApiResponse::success([], 'Deposit payment settings saved successfully.');
+    }
+
+    public function getTripFilterActivities()
+    {
+        $activities = TripActivity::query()->where('agency_id', userAgency('id'))->get();
+        $activities = $activities->map(function ($activity) {
+            return [
+                'value' => $activity->id,
+                'label' => $activity->name,
+            ];
+        });
+        $activities->prepend([
+            'value' => null,
+            'label' => 'All Activities',
+        ]);
+        return ApiResponse::success([
+            'activities' => $activities
+        ]);
+    }
+
+    public function getTripFilterDestinations()
+    {
+        $destinations = TripDestination::query()->where('agency_id', userAgency('id'))->get();
+        $destinations = $destinations->map(function ($destination) {
+            return [
+                'value' => $destination->id,
+                'label' => $destination->name,
+            ];
+        });
+        $destinations->prepend([
+            'value' => null,
+            'label' => 'All Destinations',
+        ]);
+        return ApiResponse::success([
+            'destinations' => $destinations
+        ]);
     }
 }

@@ -37,7 +37,7 @@ class AccountCreationNotification extends Notification
     {
         $emailService = new AccountEmailTemplateFormattingService();
         $emailTemplate = $emailService->getTemplate('new-account', $this->agency->id);
-        if ($emailTemplate) {
+        // if ($emailTemplate) {
             $url = route('client.verify.email',$notifiable->slug);
             $formatedTemplate = $emailService->replaceEmailKeyWords($emailTemplate, $notifiable, $url);
             return (new MailMessage)
@@ -45,7 +45,7 @@ class AccountCreationNotification extends Notification
             ->markdown('mail.client.account-creation', [
                 'content' => $formatedTemplate['formattedBody'],
             ]);
-        }        
+        // }        
     }
 
     /**

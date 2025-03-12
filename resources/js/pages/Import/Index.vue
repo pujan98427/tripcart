@@ -57,8 +57,9 @@ onMounted(() => {
                             Easily migrate all your posts, pages or trips
                             content to Tripcart.
                             <a
+                                class="text-primary"
                                 href="https://tripcart.com/wp-content/uploads/2025/03/wordpress-to-tripcart.zip"
-                                >Download Wordpress Plugin</a
+                                >Download WordPress Plugin</a
                             >
                         </p>
                     </div>

@@ -2,12 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Tour\TourAltitudeChart;
+use App\Models\Tour\TripItineraryInfo;
 use App\Traits\Cacheable;
 use App\Traits\Sluggable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class TripItinerary extends Model
@@ -43,5 +47,19 @@ class TripItinerary extends Model
     public function galleries(): MorphToMany
     {
         return $this->morphToMany(Gallery::class, 'galleryable')->withPivot('thumbnail_path');
+    }
+
+    public function info(): HasOne
+    {
+        return $this->hasOne(TripItineraryInfo::class);
+    }
+    public function infos(): HasMany
+    {
+        return $this->hasMany(TripItineraryInfo::class);
+    }
+
+    public function altitudeChart(): HasOne
+    {
+        return $this->hasOne(TourAltitudeChart::class);
     }
 }

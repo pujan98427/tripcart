@@ -115,6 +115,8 @@ async function saveMultiPackage(payload: any = {}) {
             }
         );
 
+        await multiPackageRef.value?.fetchPackages();
+
         if (!is_updated) {
             await checkIfTripExists(generalTrip.value.slug);
         }
@@ -125,7 +127,7 @@ async function saveMultiPackage(payload: any = {}) {
         priceError.value = {};
     } catch (error) {
         if (error.response?.data?.errors) {
-            toast.error("Please fix all the errors before saving.");
+            toast.error(error.response?.data?.message);
             priceError.value = error.response.data.errors;
         } else {
             toast.error('Failed to save packages');
@@ -253,35 +255,31 @@ onBeforeUnmount(() => {
                         </label>
                     </span>
                     <span class="block flex-1">
-                        <input
-                            id="package_type_multiple"
-                            v-model="packageStore.packageType"
-                            name="package_type"
-                            class="hidden peer"
-                            type="radio"
-                            value="multiple"
-                            disabled
-                        />
-                        <label
-                            for="package_type_multiple"
-                            class="gap-2 py-2 inline-block rounded text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4 cursor-not-allowed opacity-50 relative group"
-                        >
-                            Multiple
-                            <ToolTip class="!z-[99999]" :centerMode="true" :bottomMode="true">
-                                Upcoming feature
-                            </ToolTip>
-                        </label>
-                    </span>
+                    <input
+                        id="package_type_multiple"
+                        v-model="packageStore.packageType"
+                        name="package_type"
+                        class="hidden peer"
+                        type="radio"
+                        value="multiple"
+                    />
+                    <label
+                        for="package_type_multiple"
+                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                    >
+                        Multiple
+                    </label>
+                </span>
                 </fieldset>
             </div>
         </div>
 
         <TripSinglePackage
-            v-if="packageStore.packageType === 'single'"
+            v-show="packageStore.packageType === 'single'"
             :priceError="priceError"
         />
         <TripMultiPackage
-            v-if="packageStore.packageType === 'multiple'"
+            v-show="packageStore.packageType === 'multiple'"
             ref="multiPackageRef"
             :priceError="priceError"
         />

@@ -159,8 +159,11 @@
     $logo = str_replace($appUrl, $siteUrl, $logo);
 @endphp
 
-@if (request()->route()->getName() === "trip.detail")
+@if (request()->route()->getName() === "trip.detail" )
     @php
+        $tripName = $trip['name'] ?? $trip['title'] ?? '';
+        $tripExcerpt = $trip['excerpt'] ?? $description ?? '';
+
         $galleryImages = isset($galleries) && count($galleries) > 0
             ? collect($galleries)
                 ->pluck("image")
@@ -222,12 +225,12 @@
         {
             "@context": "https://schema.org/",
             "@type": "Product",
-            "name": "{{ $trip['name'] }}",
+            "name": "{{ $tripName }}",
             "image": @json($galleryImages),
-            "description": "{{ $trip['excerpt']??$description }}",
+            "description": "{{ $tripExcerpt }}",
             "brand": {
                 "@type": "Brand",
-                "name": "{{ $trip['name'] }}"
+                "name": "{{ $tripName }}"
             },
             @if(isset($review_count))
             "aggregateRating": {
@@ -260,7 +263,7 @@
             },
             @if(isset($rating_schemas))
             "reviews": @json($rating_schemas)
-            @endif            
+            @endif
         }
     </script>
 
@@ -268,8 +271,8 @@
         {
             "@context": "https://schema.org",
             "@type": "Trip",
-            "name": "{{ $trip["name"] }}",
-            "description": "{{ $trip["excerpt"] ?? $description }}",
+            "name": "{{ $tripName }}",
+            "description": "{{ $tripExcerpt }}",
             "itinerary": {
                 "@type": "ItemList",
                 "itemListElement": @json($itineraryItems)

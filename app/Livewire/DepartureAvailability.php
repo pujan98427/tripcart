@@ -41,7 +41,7 @@ class DepartureAvailability extends Component
         $this->soldOutFormInfo = $soldOutFormInfo;
         $this->groupSizeTitles = $groupSizeTitles;
         $this->tripPackages    = $tripPackages ? $tripPackages->select('id', 'name', 'is_default')->toArray() : [];
-        $this->isTripMultiPackage = count($this->tripPackages) > 1;
+        $this->isTripMultiPackage = count($this->tripPackages) > 0;
         $redisService = new RedisService();
         $translations = $redisService->get('translations');
         if (empty($translations)) {

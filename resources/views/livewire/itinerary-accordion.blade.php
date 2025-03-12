@@ -32,6 +32,26 @@
                 x-transition:leave-end="opacity-0 scale-95" >
                 <div class="mt-6 md:pr-8">
                     <div class="space-y-6">
+                        <!-- Itinerary Info -->
+                        @if (isset($itineraryInfos) && !empty($itineraryInfos) && count($itineraryInfos) > 0)                             
+                            <div class="flex items-center flex-wrap gap-6 itinerary-infos">
+                                @foreach($itineraryInfos as $info)
+                                <div class="space-y-1">
+                                    <div class="text-[rgb(var(--base-color-60))]">
+                                    @if ($info["icon"] || $info["icon"] === "0")
+                                    <svg width="18" height="18" viewBox="{{$info['viewBox']}}" fill="currentcolor">
+                                        <path d="{{$info['path']}}" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                    @endif
+                                    </div>
+                                    <div class="space-y-0.5">
+                                        <span class="block text-tc_xs leading-6">{{ $info['name'] }}</span>
+                                        <span class="block text-tc_sm leading-6 font-bold text-[rgb(var(--primary-color-100))]">{{ $info['value'] }}</span>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                        @endif
                         <div class="editor-content">
 {{--                            <x-editor-description :content="$description" />--}}
                             <div id="editorJsItinerary{{$itinerary_index}}"></div>
@@ -142,9 +162,9 @@
                                                 </svg>
                                             </span>
                                         <span class="flex flex-wrap">
-                                            Includes standard meals (
+                                            {{ $translations["Includes standard meals"] }} (
                                             @foreach ($meals as $meal)
-                                                <span class="whitespace-normal">{{ $meal }}</span>
+                                                <span class="whitespace-normal">{{ $translations[$meal] }}</span>
                                                 @if (!$loop->last)
                                                     <span class="inline-block">,&nbsp;</span>
                                                 @endif
@@ -212,6 +232,16 @@
                 height: 48px;
                 left: -63px;
             }
+        }
+        @media (min-width: 768px) {
+            .itinerary-infos {
+            & > div {
+                &:not(:last-child) {
+                    padding-right: 24px;
+                    border-right: 1px solid rgb(var(--base-color-30));
+                }
+            }
+        }
         }
     </style>
 </div>

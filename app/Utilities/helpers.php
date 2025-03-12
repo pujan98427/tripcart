@@ -198,6 +198,8 @@ if (!function_exists('generateMonthlyArray')) {
     }
 }
 
+//make a helper function to get translation for given string
+
 if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'gallery', $userID = '')
     {
@@ -870,5 +872,54 @@ if (!function_exists('currencyDetails')) {
         }
 
         return $currenciesCollection;
+    }
+}
+
+if (!function_exists('translation')) {
+    /**
+     * Get translation for a word or return all translations
+     *
+     * @param string|null $word The word to translate
+     * @return string|array Returns translated value for the word or all translations
+     */
+    function translation($word = null)
+    {
+        $redisService = new ClientRedisService;
+        $translations = $redisService->get('translations');
+
+        if (empty($translations)) {
+            $agencyTranslations = [];
+            if ($agency = agency()) {
+                $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                    $query->where([
+                        'agency_id' => $agency->id,
+                        'language_id' => $agency->language_id
+                    ]);
+                }])->get();
+
+                $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                    // Check if agencyTranslations exists and has a translated_value
+                    $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                    // Use translated_value if present, otherwise fallback to the keyword
+                    return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                })->toArray();
+            }
+
+            // If no agency translations found, use default English translations
+            if (empty($agencyTranslations)) {
+                $agencyTranslations = Translation::pluck('english', 'keywords')->toArray();
+            }
+
+            $redisService->set('translations', $agencyTranslations);
+            $translations = $redisService->get('translations');
+        }
+
+        // If word is provided, return its translation or the original word
+        if ($word !== null) {
+            return $translations[$word] ?? $word;
+        }
+
+        // Return all translations if no specific word requested
+        return $translations;
     }
 }

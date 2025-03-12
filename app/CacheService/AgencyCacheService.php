@@ -44,6 +44,7 @@ class AgencyCacheService extends BaseCacheService
             ]);
             $this->redisService->set('home-page-url', $this->useAgencyHomePage($agency));
             $this->redisService->set('feature', $agency->feature);
+            $this->redisService->delete('translations');
             Artisan::call('app:site-password-cache', ['agency_id' => $agency->id]);
         }
     }

@@ -100,6 +100,11 @@ export const useTripStore = defineStore("useTripStore", () => {
             title: "",
             description: "",
             accommodation: "",
+            info:{},
+            altitude_chart: {
+                indicator: "",
+                locations: [{ name: "", altitude: "", altitude_unit: ""}]
+            },
             meals: [],
             selectedImages: [],
         },
@@ -266,6 +271,11 @@ export const useTripStore = defineStore("useTripStore", () => {
                 title: "",
                 description: "",
                 accommodation: "",
+                info:{},
+                altitude_chart: {
+                    indicator: "",
+                    locations: [{ name: "", altitude: "", altitude_unit: ""}]
+                },
                 meals: [],
                 selectedImages: [],
             },

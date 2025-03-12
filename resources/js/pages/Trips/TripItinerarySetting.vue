@@ -21,13 +21,16 @@ import {
     updateItinerary,
     updateItineraryTitle,
 } from "@/services/trip";
-
+import ToolTip from "@/components/ToolTip.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import AltitudeChart from "@/pages/Trips/AltitudeChart.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 
 const toast = createToaster();
 const tripStore = useTripStore();
 const { itinerariesList, generalTrip, tripCheckerStack } =
     storeToRefs(tripStore);
+const itineraryInfos = ref([]);
 const tripSlug = tripStore.getOldSlug;
 const router = useRouter();
 const selectedItineraryIndex = ref(null);
@@ -37,6 +40,7 @@ interface validationErrorInterface {
     title: Array<string>;
     day: Array<string>;
     accommodation: Array<string>;
+    info: Array<string>;
     description: Array<string>;
     meals: Array<string>;
     images: Array<string>;
@@ -47,6 +51,7 @@ const validationErrors = ref<validationErrorInterface>({
     day: [],
     accommodation: [],
     description: [],
+    info: [],
     meals: [],
     images: [],
 });
@@ -62,7 +67,7 @@ const showdescription = ref(false);
 const mealList = ref([]);
 const tempSelectedImages = ref([]);
 const itineraryImage = ref(null);
-
+const altitudeChartConfig = ref({});
 /**
  * Mounted hooks
  */
@@ -87,6 +92,7 @@ const fetchTripItineraries = async () => {
     try {
         const response = await getTripItinerary(tripSlug);
         const res = response.data.data.trip_itineraries;
+        itineraryInfos.value = response.data.data?.itinerary_infos??[];
         if (res.length === 0) {
             itinerariesList.value = [
                 {
@@ -97,6 +103,11 @@ const fetchTripItineraries = async () => {
                     title: "",
                     description: "",
                     accommodation: "",
+                    info:itineraryInfos.value,
+                    altitude_chart: {
+                        indicator: "",
+                        locations: [{ name: "", altitude: "", altitude_unit: altitudeChartConfig.value?.altitude_unit??''}],
+                    },
                     meals: [],
                     selectedImages: [],
                 },
@@ -104,6 +115,7 @@ const fetchTripItineraries = async () => {
         } else {
             itinerariesList.value = res;
         }
+        altitudeChartConfig.value = response.data.data?.altitude_chart_config??{};
     } catch (error) {}
 };
 
@@ -138,6 +150,10 @@ onUnmounted(() => {
 const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;
     const newKey = itinerariesListLength + 1;
+    const freshInfo = itineraryInfos.value.map(info => ({
+        ...info,
+        value: '' // Reset value while keeping the name and other properties
+    }));
     itinerariesList.value.push({
         id: null,
         key: newKey,
@@ -146,6 +162,11 @@ const addItinerary = (): void => {
         title: "",
         description: "",
         accommodation: "",
+        info: freshInfo,
+        altitude_chart: {
+            indicator: "",
+            locations: [{ name: "", altitude: "", altitude_unit: altitudeChartConfig.value?.altitude_unit??''}]            
+        },
         meals: [],
         selectedImages: [],
     });
@@ -605,6 +626,57 @@ const editorTools = {
                                         </div>
                                     </div>
                                 </div>
+                                <!-- field -->
+                                <div v-if="altitudeChartConfig?.is_enabled && itinerary?.info?.length">
+                                    <div
+                                        class="border-b border-base-20 my-6"
+                                    ></div>
+                                    <div
+                                        class="flex items-start flex-col tablet-md:flex-row gap-4"
+                                    >
+                                        <div
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                for="email_address"
+                                                class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
+                                            >
+                                                Itinerary Info
+                                                <span
+                                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                                >
+                                                    <HelpToolSvg />
+                                                    <ToolTip
+                                                        class="!z-[99999]"
+                                                        :centerMode="true"
+                                                        :bottomMode="true"
+                                                    >
+                                                        Showcase essential data for every section of your itinerary. These can include further info about transportation, altitude, duration of activity, difficulty of activity, etc.<br><br>
+                                                        <b>Go to Apps>Tools>Itinerary Info>Configure</b> to configure the itinerary info title and icon settings.
+                                                    </ToolTip>
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-5">
+                                                <div v-for="(info, infoIndex) in itinerary.info" :key="infoIndex" class="space-y-1.5">
+                                                    <label
+                                                        for="trek_distance"
+                                                        class="text-sm font-medium text-base-70"
+                                                    >
+                                                        {{ info.name }} 
+                                                    </label>
+                                                    <Input
+                                                        id="trek_distance"
+                                                        type="text"
+                                                        :placeholder="info.name"
+                                                        v-model="info.value"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -624,7 +696,10 @@ const editorTools = {
                     </span>
                     Add Itinerary
                 </ButtonOutline>
-                <div class="border-b border-base-20 mt-6 mb-8"></div>
+                <div class="border-b border-base-20 mt-6 mb-8" v-if="altitudeChartConfig?.is_enabled"></div>
+                <AltitudeChart v-if="altitudeChartConfig?.is_enabled"
+                    :altitude-chart-config="altitudeChartConfig"
+                />
             </div>
         </form>
     </div>
@@ -634,7 +709,6 @@ const editorTools = {
 .pulse-primary {
     -webkit-animation: pulse-shadow-primary 1.5s infinite;
 }
-
 
 @keyframes pulse-shadow-primary {
     0% {
