@@ -396,7 +396,7 @@ class TripSummary extends Component
 
         $agency = agency();
         $discountOnFullValue = $agency->discount_on_full_payment_value;
-        $discount = $this->travellerTotalPrice * ($discountOnFullValue / 100);
+        $discount = ceil($this->travellerTotalPrice * ($discountOnFullValue / 100));
 
         if (!$agency->discount_on_full_payment) {
             return;

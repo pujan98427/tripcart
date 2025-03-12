@@ -1,5 +1,6 @@
 <div
     class="bg-base-10 trip-info border border-[rgb(var(--base-color-30))]  py-6 px-6 lg:px-8 lg:py-10 rounded-3xl grid grid-cols-2 md:grid-cols-3 gap-10 mt-8 {{ isset($tripInfos) && $tripInfos && count($tripInfos) > 0 ? "" : "hidden" }}"
+    x-data="{ showAll: false }"
 >
     @foreach ($tripInfos as $tripInfo)
         @if ($tripInfo["value"])

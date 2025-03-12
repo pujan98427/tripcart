@@ -275,11 +275,11 @@ onBeforeUnmount(() => {
         </div>
 
         <TripSinglePackage
-            v-if="packageStore.packageType === 'single'"
+            v-show="packageStore.packageType === 'single'"
             :priceError="priceError"
         />
         <TripMultiPackage
-            v-if="packageStore.packageType === 'multiple'"
+            v-show="packageStore.packageType === 'multiple'"
             ref="multiPackageRef"
             :priceError="priceError"
         />
