@@ -18,6 +18,7 @@ class ItineraryRequest extends FormRequest
         $rules = [];
 
         foreach ($itineraries as $key => $itinerary) {
+            $rules["itineraries.{$key}.id"] = 'nullable|numeric';
             $rules["itineraries.{$key}.day"] = 'nullable|string|max:255';
             $rules["itineraries.{$key}.title"] = 'nullable|string|max:255';
             $rules["itineraries.{$key}.description"] = ['nullable'];

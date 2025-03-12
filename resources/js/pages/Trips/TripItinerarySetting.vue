@@ -90,6 +90,7 @@ const fetchTripItineraries = async () => {
         if (res.length === 0) {
             itinerariesList.value = [
                 {
+                    id: "",
                     key: 0,
                     index: 0,
                     day: "",
@@ -138,6 +139,7 @@ const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;
     const newKey = itinerariesListLength + 1;
     itinerariesList.value.push({
+        id: null,
         key: newKey,
         index: itinerariesListLength,
         day: "",

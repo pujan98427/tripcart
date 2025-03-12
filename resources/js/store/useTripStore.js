@@ -93,6 +93,7 @@ export const useTripStore = defineStore("useTripStore", () => {
      */
     const itinerariesList = ref([
         {
+            id: "",
             key: 1,
             index: 0,
             day: "",
@@ -258,6 +259,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         };
         itinerariesList.value = [
             {
+                id: "",
                 key: 1,
                 index: 0,
                 day: "",
