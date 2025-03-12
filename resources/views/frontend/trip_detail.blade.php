@@ -4,7 +4,7 @@
 @php
     $tripTitle =
         $trip['title'] .
-        ($trip['type'] == 'single day' ? '' : ' - ' . $trip['duration_value_day'] . ' ' . $translations['Days']);
+        ($trip['type'] == 'single day' ? '' : ' - ' . $trip['duration_value_day'] . ' ' . $translations['Days'])
 @endphp
 @section('meta')
     @include('frontend.partials.meta-headers', [
@@ -900,7 +900,7 @@
             }, {});
         }
     </script>
-    // multi package
+{{--    multi package--}}
     <script>
         document.addEventListener('alpine:init', () => {
             Alpine.store('packageStore', {
