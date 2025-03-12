@@ -38,6 +38,7 @@ const saveCurrencySetting = async () => {
             thousand_separator: [],
         };
         toast.success("Success");
+        await currencyStore.dispatchGetCurrency();
     } catch (error) {
         validationErrors.value = error.response.data.errors;
     } finally {

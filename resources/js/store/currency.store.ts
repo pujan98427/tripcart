@@ -9,7 +9,7 @@ export const useCurrencyStore = defineStore("useCurrencyStore", {
         agencyCurrency: {
             id: 0,
             agency_id: 0,
-            currency_id: 0,
+            currency_id: null,
             exchange_provider_id: 0,
             currency_exchange_provider_api_key: '',
             exchange_rate: [
