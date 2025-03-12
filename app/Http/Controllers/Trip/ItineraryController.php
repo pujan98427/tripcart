@@ -105,6 +105,7 @@ class ItineraryController extends Controller
             }
             DB::commit();
         } catch (\Exception $e) {
+            DB::rollBack();
             \Log::info($e->getMessage());
             DB::rollBack();
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);

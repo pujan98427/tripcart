@@ -66,7 +66,7 @@ class BookingService extends SetterService
      * @return Booking
      */
 
-    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId, $customerNote, $coupon_discount, $group_size = null, $package_name = null): Booking
+    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId, $customerNote, $coupon_discount, $group_size = null, $package_name = null, $fullPaymentDiscount = 0): Booking
     {
         $booking = Booking::create([
             'user_id'            => static::$userId,
@@ -88,6 +88,7 @@ class BookingService extends SetterService
             'customer_note'      => $customerNote,
             'group_size'         => $group_size,
             'package_name'       => $package_name,
+            'discount_on_full_payment' => $fullPaymentDiscount
         ]);
         static::bookingDate($booking, $dateId);
         static::bookkeeping($booking);

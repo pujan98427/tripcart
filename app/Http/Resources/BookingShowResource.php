@@ -22,7 +22,7 @@ class BookingShowResource extends JsonResource
         if ($this->bookingDate) {
             $bookingDate = [
                 'date' => Carbon::parse($this->bookingDate->date)->format('d M, Y (D)'),
-                'time' => $this->bookingDate->time?Carbon::parse($this->bookingDate->time)->format('h:i A'):null,
+                'time' => $this->bookingDate->time ? Carbon::parse($this->bookingDate->time)->format('h:i A') : null,
             ];
         }
         return [
@@ -94,6 +94,7 @@ class BookingShowResource extends JsonResource
             'manually_completed_by_user' => $this->manuallyCompletedByUser ? $this->manuallyCompletedByUser->full_name : null,
             'manually_completed_at'      => $this->manually_completed_at ? $this->manually_completed_at->format('F d, Y') : null,
             'coupon_discount'            => $this->coupon_discount,
+            'discount_on_full_payment'   => $this->discount_on_full_payment,
         ];
     }
 
