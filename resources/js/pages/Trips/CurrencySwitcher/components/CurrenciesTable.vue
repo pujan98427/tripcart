@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import VSelect from "vue-select";
-import { currencySwitcher } from "@/store/currencySwitcher.store";
 import Input from "@/components/Input.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -12,7 +11,6 @@ import { ref, onMounted, onUnmounted } from "vue";
 import { useCurrencyStore } from "@/store/currency.store";
 import { ExchangeRate } from "@/services/currency/type";
 
-const currencySwitcherStore = currencySwitcher();
 const currencyStore = useCurrencyStore();
 const counter = ref<number>(1);
 const expandDropdown = ref<boolean>(false);
@@ -49,7 +47,7 @@ const symbolPositions = [
         },
     ];
 
-const addFlag = (column: ExchangeRate) => {
+const updateCurrency = (column: ExchangeRate) => {
     if(column.currency_id) {
         const currency = currencyStore.currencies.find(currency => currency.id === column.currency_id);
         if (currency) {
@@ -158,7 +156,7 @@ onUnmounted(() => {
                             label="label"
                             :reduce="(currency) => currency.id"
                             :clearable="true"
-                            @update:model-value="addFlag(column)"
+                            @update:model-value="updateCurrency(column)"
                             class="max-w-[320px] text-sm bg-white"
                             placeholder="Select"
                             required

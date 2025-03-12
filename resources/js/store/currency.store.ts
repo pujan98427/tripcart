@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { getCurrency, updateAgencyCurrency, updateCurrencySwitcher } from "@/services/currency";
+import { getCurrency, updateAgencyCurrency, updateCurrencySwitcher, updateRates } from "@/services/currency";
 import { AgencyCurrency } from "@/services/currency/type";
 
 export const useCurrencyStore = defineStore("useCurrencyStore", {
@@ -81,6 +81,12 @@ export const useCurrencyStore = defineStore("useCurrencyStore", {
 
         async removeExchangeRate(index: number) {
             this.agencyCurrency.exchange_rate.splice(index, 1);
+        },
+
+        async dispatchUpdateRates() {
+            const response = await updateRates(this.agencyCurrency);
+            this.agencyCurrency = response.data.agency_currency;
+            return response.data;
         },
     },
 });

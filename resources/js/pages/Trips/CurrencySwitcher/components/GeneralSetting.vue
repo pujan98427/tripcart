@@ -61,7 +61,6 @@ onMounted(async () => {
                 >
             </div>
             <div class="flex-1">
-                {{ currencyStore.agencyCurrency.currency_id }}
                 <v-select
                     :options="currencyStore.currencies"
                     clearable

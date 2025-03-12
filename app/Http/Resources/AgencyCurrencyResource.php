@@ -31,7 +31,7 @@ class AgencyCurrencyResource extends JsonResource
             'decimal_round' => $this->decimal_round,
             'geolocation' => $this->geolocation,
             'auto_update_rate' => $this->auto_update_rate,
-            'last_updated_at' => $this->last_updated_at,
+            'last_updated_at' => $this->updated_at?->format('F d, Y \a\t H:i'),
         ];
     }
 }

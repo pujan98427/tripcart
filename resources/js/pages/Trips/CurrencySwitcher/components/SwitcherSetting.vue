@@ -39,6 +39,11 @@ const saveCurrencySwitcherSetting = async () => {
         submitting.value = false;
     }
 };
+
+const updateRates = async () => {
+    const response = await currencyStore.dispatchUpdateRates();
+    toast.success(response.message);
+}
 </script>
 
 <template>
@@ -319,7 +324,7 @@ const saveCurrencySwitcherSetting = async () => {
                                 currencyStore.agencyCurrency.last_updated_at
                             }}</span
                         >
-                        <Button class="flex items-center gap-2 leading-4">
+                        <Button class="flex items-center gap-2 leading-4" @click="updateRates">
                             <RefreshSvg class="w-4 h-4" />
                             Update Rates
                         </Button>

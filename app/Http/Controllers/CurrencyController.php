@@ -71,8 +71,15 @@ class CurrencyController extends Controller
             'exchange_provider_id' => 'required|integer',
         ]);
 
-        $request->exchange_rate = array_filter($request->exchange_rate, function($rate) {
-            return !is_null($rate['currency_id']) && !is_null($rate['exchange_rate']);
+        $uniqueCurrencies = [];
+        $request->exchange_rate = array_filter($request->exchange_rate, function($rate) use (&$uniqueCurrencies) {
+            if (!is_null($rate['currency_id']) && !is_null($rate['exchange_rate'])) {
+                if (!in_array($rate['currency_id'], $uniqueCurrencies)) {
+                    $uniqueCurrencies[] = $rate['currency_id'];
+                    return true;
+                }
+            }
+            return false;
         });
 
         $agency = userAgency();
@@ -87,6 +94,19 @@ class CurrencyController extends Controller
         $agencyCurrency->currency_exchange_provider_api_key = $request->currency_exchange_provider_api_key;
         $agencyCurrency->exchange_rate = json_encode($request->exchange_rate);
         $agencyCurrency->save();
+
+        return response()->json(['message' => 'Success']);
+    }
+
+    public function updateRates(Request $request)
+    {
+        $request->validate([
+            'exchange_rate' => 'required|array',
+        ]);
+
+        $agency = userAgency();
+        $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
+        
 
         return response()->json(['message' => 'Success']);
     }

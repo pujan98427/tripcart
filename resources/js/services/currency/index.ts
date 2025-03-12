@@ -11,3 +11,7 @@ export async function updateAgencyCurrency(payload) {
 export async function updateCurrencySwitcher(payload) {
     return await Api().post(`/update-currency-switcher`, payload);
 }
+
+export async function updateRates(payload) {
+    return await Api().post(`/update-rates`, payload);
+}
