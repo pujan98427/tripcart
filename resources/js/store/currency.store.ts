@@ -12,7 +12,16 @@ export const useCurrencyStore = defineStore("useCurrencyStore", {
             currency_id: 0,
             exchange_provider_id: 0,
             currency_exchange_provider_api_key: '',
-            exchange_rate: '',
+            exchange_rate: [
+                {
+                    currency_id: null,
+                    flag: null,
+                    exchange_rate: null,
+                    position: null,
+                    decimal_separator: null,
+                    thousand_separator: null,
+                },
+            ],
             base_currency: '',
             display_format: '',
             decimal_separator: '',
@@ -36,6 +45,18 @@ export const useCurrencyStore = defineStore("useCurrencyStore", {
             this.currencies = response.data.currencies;
             this.agencyCurrency = response.data.agency_currency;
             this.providers = response.data.providers;
+            if (this.agencyCurrency.exchange_rate === null || this.agencyCurrency.exchange_rate.length === 0) {
+                this.agencyCurrency.exchange_rate = [
+                    {
+                        currency_id: null,
+                        flag: null,
+                        exchange_rate: null,
+                        position: null,
+                        decimal_separator: null,
+                        thousand_separator: null,
+                    }
+                ]
+            }
         },
 
         async dispatchUpdateAgencyCurrency() {
@@ -47,6 +68,19 @@ export const useCurrencyStore = defineStore("useCurrencyStore", {
         async dispatchUpdateCurrencySwitcher() {
             const response = await updateCurrencySwitcher(this.agencyCurrency);
             this.currencySwitcher = response.data.currency_switcher;
-        }
+            this.dispatchGetCurrency();
+            return response.data;
+        },
+
+        async addExchangeRate() {
+            this.agencyCurrency.exchange_rate.push({
+                currency_id: null,
+                exchange_rate: null,
+            });
+        },
+
+        async removeExchangeRate(index: number) {
+            this.agencyCurrency.exchange_rate.splice(index, 1);
+        },
     },
 });

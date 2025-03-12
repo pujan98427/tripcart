@@ -45,24 +45,24 @@ export const currencySwitcher = defineStore("currencySwitcher", () => {
         },
     ];
 
-    const symbolPositions = [
-        {
-            name: "Left",
-            value: "left",
-        },
-        {
-            name: "Right",
-            value: "right",
-        },
-        {
-            name: "Left with space",
-            value: "left-space",
-        },
-        {
-            name: "Right with space",
-            value: "right-space",
-        },
-    ];
+    // const symbolPositions = [
+    //     {
+    //         name: "Left",
+    //         value: "left",
+    //     },
+    //     {
+    //         name: "Right",
+    //         value: "right",
+    //     },
+    //     {
+    //         name: "Left with space",
+    //         value: "left-space",
+    //     },
+    //     {
+    //         name: "Right with space",
+    //         value: "right-space",
+    //     },
+    // ];
 
     const currentTab = ref(tabs[0].current);
     const displayCurrencySwitcher = ref(false);
@@ -92,6 +92,6 @@ export const currencySwitcher = defineStore("currencySwitcher", () => {
         providers,
         currencySwitcherField,
         lastUpdated,
-        symbolPositions,
+        // symbolPositions,
     };
 });

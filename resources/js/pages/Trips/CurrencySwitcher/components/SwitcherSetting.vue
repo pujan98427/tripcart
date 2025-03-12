@@ -11,17 +11,19 @@ import Button from "@/components/Button.vue";
 import RefreshSvg from "@/svgs/RefreshSvg.vue";
 import CurrenciesTable from "./CurrenciesTable.vue";
 import { useCurrencyStore } from "@/store/currency.store";
+import { createToaster } from "@/toast";
 
+const toast = createToaster();
 const tooltips = ref({
     displayCurrencySwitcher: "Display the currency switcher on the trip page.",
     stickySwitcher: "Make the currency switcher sticky on the trip page.",
     decimalPlaces:
-        "Set the number of decimal places for the currency switcher.",
+        "Choose how many decimal places to show in prices (e.g., 999 or 999.99).",
     decimalRound: "Round the currency switcher to the nearest whole number.",
     geolocate:
-        "Geolocate the user's location to get the currency of the user's location.",
+        "Show prices in the visitor’s local currency (e.g., USD for Americans, EUR for Europeans).",
     autoUpdateRates:
-        "Automatically update the rates for the currency switcher.",
+        "Keep exchange rates accurate with automatic daily updates.",
 });
 
 const currencyStore = useCurrencyStore();
@@ -29,7 +31,8 @@ const submitting = ref(false);
 const saveCurrencySwitcherSetting = async () => {
     submitting.value = true;
     try {
-        await currencyStore.dispatchUpdateCurrencySwitcher();
+        const response = await currencyStore.dispatchUpdateCurrencySwitcher();
+        toast.success(response.message);
     } catch (error) {
         console.log(error);
     } finally {

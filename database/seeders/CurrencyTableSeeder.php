@@ -15,6 +15,8 @@ class CurrencyTableSeeder extends Seeder
     {
         $json = file_get_contents(public_path('js/currencies.json'));
         $currencies = json_decode($json, true);
+        \DB::statement('SET FOREIGN_KEY_CHECKS=0');
+        Currency::truncate();
         foreach ($currencies as $currency) {
             Currency::insert([
                 'code' => $currency['code'],
@@ -23,5 +25,6 @@ class CurrencyTableSeeder extends Seeder
                 'flag' => $currency['flag'] ?? null,
             ]);
         }
+        \DB::statement('SET FOREIGN_KEY_CHECKS=1');
     }
 }

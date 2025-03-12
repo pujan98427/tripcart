@@ -70,6 +70,11 @@ class CurrencyController extends Controller
             'sticky_switcher' => 'required|boolean',
             'exchange_provider_id' => 'required|integer',
         ]);
+
+        $request->exchange_rate = array_filter($request->exchange_rate, function($rate) {
+            return !is_null($rate['currency_id']) && !is_null($rate['exchange_rate']);
+        });
+
         $agency = userAgency();
         $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
         $agencyCurrency->display_currency_switcher = $request->display_currency_switcher;
@@ -80,7 +85,7 @@ class CurrencyController extends Controller
         $agencyCurrency->decimal_round = $request->decimal_round;
         $agencyCurrency->auto_update_rate = $request->auto_update_rate;
         $agencyCurrency->currency_exchange_provider_api_key = $request->currency_exchange_provider_api_key;
-        $agencyCurrency->exchange_rate = null;
+        $agencyCurrency->exchange_rate = json_encode($request->exchange_rate);
         $agencyCurrency->save();
 
         return response()->json(['message' => 'Success']);
