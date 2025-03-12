@@ -326,6 +326,17 @@ function closeModal() {
                                 >/ month</span
                             >
                         </div>
+                        <div class="items-stretch mt-4">
+                            <span
+                                class="text-sm ml-2 self-end">
+                                {{
+                                        isYearlyPlan
+                                            ? "Billed annually."
+                                            : "Billed monthly."
+                                    }}
+                                </span
+                            >
+                        </div>
                         <div class="mt-4">
                             <a
                                 v-if="
