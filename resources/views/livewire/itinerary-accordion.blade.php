@@ -14,7 +14,7 @@
                 @endif
                 {{ $title }}
             </h3>
-            @if($description || $images_count > 0 || $accommodation || $meals->count() > 0)
+            @if($description || (isset($itineraryInfos) && count($itineraryInfos) > 0) || $images_count > 0 || $accommodation || $meals->count() > 0)
             <span
                 class="text-[rgb(var(--base-color-50))] transition-all duration-300 ease-in-out"
                 :class="{ 'rotate-0': open, 'rotate-180': !open }"
@@ -23,7 +23,7 @@
             </span>
             @endif
         </div>
-        @if($description || $images_count > 0 || $accommodation || $meals->count() > 0)
+        @if($description || (isset($itineraryInfos) && count($itineraryInfos) > 0) || $images_count > 0 || $accommodation || $meals->count() > 0)
             <div class="transition-all ease-in-out itinerary-accordion-content" x-show="open" x-transition:enter="transition ease-out duration-300 transform opacity-0 scale-95"
                 x-transition:enter-start="opacity-0 scale-95"
                 x-transition:enter-end="opacity-100 scale-100"
@@ -32,6 +32,26 @@
                 x-transition:leave-end="opacity-0 scale-95" >
                 <div class="mt-6 md:pr-8">
                     <div class="space-y-6">
+                        <!-- Itinerary Info -->
+                        @if (isset($itineraryInfos) && !empty($itineraryInfos) && count($itineraryInfos) > 0)                             
+                            <div class="flex items-center flex-wrap gap-6 itinerary-infos">
+                                @foreach($itineraryInfos as $info)
+                                <div class="space-y-1">
+                                    <div class="text-[rgb(var(--base-color-60))]">
+                                    @if ($info["icon"] || $info["icon"] === "0")
+                                    <svg width="18" height="18" viewBox="{{$info['viewBox']}}" fill="currentcolor">
+                                        <path d="{{$info['path']}}" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                    @endif
+                                    </div>
+                                    <div class="space-y-0.5">
+                                        <span class="block text-tc_xs leading-6">{{ $info['name'] }}</span>
+                                        <span class="block text-tc_sm leading-6 font-bold text-[rgb(var(--primary-color-100))]">{{ $info['value'] }}</span>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                        @endif
                         <div class="editor-content">
 {{--                            <x-editor-description :content="$description" />--}}
                             <div id="editorJsItinerary{{$itinerary_index}}"></div>
@@ -212,6 +232,16 @@
                 height: 48px;
                 left: -63px;
             }
+        }
+        @media (min-width: 768px) {
+            .itinerary-infos {
+            & > div {
+                &:not(:last-child) {
+                    padding-right: 24px;
+                    border-right: 1px solid rgb(var(--base-color-30));
+                }
+            }
+        }
         }
     </style>
 </div>

@@ -44,6 +44,14 @@ class MultiPackagePriceStoreRequest extends FormRequest
                         // Check if default price category exists and has price set
                         $hasDefaultCategory = false;
                         foreach ($package['priceCategories'] as $category) {
+                            // if crossed price is set check if it is valid and greater than selling price
+                            if (isset($category['crossed_price']) && $category['crossed_price'] <= 0) {
+                                $fail("The crossed price must be greater than 0.");
+                            }
+                            if (isset($category['crossed_price']) && $category['selling_price'] >= $category['crossed_price']) {
+                                $fail("The crossed price must be greater than the selling price.");
+                            }
+
                             if (isset($category['key']) && $category['key'] === $defaultPriceCategory->slug ?? '') {
                                 $hasDefaultCategory = true;
                                 // Check if selling price is set and valid for default category
@@ -91,7 +99,16 @@ class MultiPackagePriceStoreRequest extends FormRequest
             'packages.*.details'                      => ['required', 'array'],
             'packages.*.details.gallery'              => ['nullable', 'array'],
             'packages.*.details.highlights'           => ['nullable'],
-            'packages.*.details.description'          => ['required'],
+//            'packages.*.details.description'          => ['required'],
+            'packages.*.details.description'          => [
+                'required',
+                'array',
+                function ($attribute, $value, $fail) {
+                    if (empty($value['blocks'])) {
+                        $fail('The description is required.');
+                    }
+                },
+            ],
             'packages.*.details.confirm_while_delete' => ['nullable', 'boolean'],
 
             'is_published'  => ['required', 'boolean'],

@@ -7,25 +7,25 @@
     <div class="">
         <strong class="font-medium">Base Price</strong>
         @if ($booking->bookkeepings)
-        @foreach ($booking->bookkeepings as $keeping)
-            @if ($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
-                <p class="flex">
-                    <span class="block text-base-70 text-sm mt-1 w-2/4">
-                        {{ $keeping->accountable->label }}: {{ $keeping->quantity }} x
-                        {{ $currency }}{{ $keeping->base_price }}
-                        @if ($booking->discount > 0)
-                            <span class="text-alert-green block">
-                                {{ roundOff(($keeping->discount_amount / ($keeping->base_price + $keeping->discount_amount)) * 100, $booking->agency) }}%
-                                Off
-                            </span>
-                        @endif
-                    </span>
-                    <strong class="text-base-100 w-2/4 text-right">
-                        {{ $currency }}{{ $keeping->base_price * $keeping->quantity }}
-                    </strong>
-                </p>
-            @endif
-        @endforeach
+            @foreach ($booking->bookkeepings as $keeping)
+                @if ($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
+                    <p class="flex">
+                        <span class="block text-base-70 text-sm mt-1 w-2/4">
+                            {{ $keeping->accountable->label }}: {{ $keeping->quantity }} x
+                            {{ $currency }}{{ $keeping->base_price }}
+                            @if ($booking->discount > 0)
+                                <span class="text-alert-green block">
+                                    {{ roundOff(($keeping->discount_amount / ($keeping->base_price + $keeping->discount_amount)) * 100, $booking->agency) }}%
+                                    Off
+                                </span>
+                            @endif
+                        </span>
+                        <strong class="text-base-100 w-2/4 text-right">
+                            {{ $currency }}{{ $keeping->base_price * $keeping->quantity }}
+                        </strong>
+                    </p>
+                @endif
+            @endforeach
         @endif
     </div>
     @if ($extraServiceSum > 0)
@@ -86,6 +86,16 @@
             </strong>
         </div>
     @endif
+    @if (!blank($booking->discount_on_full_payment))
+        <div class="flex justify-between">
+            <p class=" text-sm w-2/4">
+                Discount
+            </p>
+            <strong class="text-base-100 w-2/4 text-right">
+                -{{ $currency }}{{ $booking->discount_on_full_payment }}
+            </strong>
+        </div>
+    @endif
     <div class="flex   ">
         <strong class="w-2/4">Total Price</strong>
         <strong class="w-2/4 text-right">
@@ -141,12 +151,12 @@
             </p>
             <p class=" text-base-100 w-2/4 text-right">{{ $paymentProcessor }}</p>
         </div>
-        @if($booking->group_size)
+        @if ($booking->group_size)
             <div class="flex justify-between">
                 <p class="text-base-70 w-2/4 leading-[1.5] flex">
-                <span class="mr-3">
-                    <img src='{{ asset('images/users.png') }}' alt="" srcset="">
-                </span>
+                    <span class="mr-3">
+                        <img src='{{ asset('images/users.png') }}' alt="" srcset="">
+                    </span>
                     Group Size:
                 </p>
                 <p class=" text-base-100 w-2/4 text-right">{{ $booking->group_size }}</p>
@@ -166,7 +176,7 @@
                 @if ($booking->bookingDate)
                     {{ \Carbon\Carbon::parse($booking->bookingDate->date)->format('d M, Y (D)') }}
                 @else
-                    {{ $booking->starts_at?$booking->starts_at->format('j M, Y (D)'):$booking->start_at }}
+                    {{ $booking->starts_at ? $booking->starts_at->format('j M, Y (D)') : $booking->start_at }}
                 @endif
             </strong>
         </div>
@@ -200,7 +210,7 @@
         <div class="w-2/4">
             <span class="text-base-70">Starts on:</span>
             <strong class="mt-2 font-semibold block">
-                {{ $booking->starts_at?$booking->starts_at->format('j M, Y (D)'):$booking->start_at }}
+                {{ $booking->starts_at ? $booking->starts_at->format('j M, Y (D)') : $booking->start_at }}
             </strong>
         </div>
         <div class="text-right">

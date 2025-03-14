@@ -93,12 +93,18 @@ export const useTripStore = defineStore("useTripStore", () => {
      */
     const itinerariesList = ref([
         {
+            id: "",
             key: 1,
             index: 0,
             day: "",
             title: "",
             description: "",
             accommodation: "",
+            info:{},
+            altitude_chart: {
+                indicator: "",
+                locations: [{ name: "", altitude: "", altitude_unit: ""}]
+            },
             meals: [],
             selectedImages: [],
         },
@@ -258,12 +264,18 @@ export const useTripStore = defineStore("useTripStore", () => {
         };
         itinerariesList.value = [
             {
+                id: "",
                 key: 1,
                 index: 0,
                 day: "",
                 title: "",
                 description: "",
                 accommodation: "",
+                info:{},
+                altitude_chart: {
+                    indicator: "",
+                    locations: [{ name: "", altitude: "", altitude_unit: ""}]
+                },
                 meals: [],
                 selectedImages: [],
             },

@@ -393,7 +393,7 @@ body .footer-credit + a{
         width: min(calc(100% - 32px), 1322px);
     }
 }
-
+@media(min-width: 1024px) {
 .social-media {
     svg {
         filter: brightness(0) saturate(100%);
@@ -405,8 +405,9 @@ body .footer-credit + a{
         }
     }
 }
+}
 
-:is(.social-media, .social-media-mobile) {
+:is(.social-media) {
     svg {
         @apply w-[20px] h-[20px];
     }

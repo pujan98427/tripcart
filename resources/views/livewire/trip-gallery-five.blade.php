@@ -10,7 +10,7 @@
                     data-images="{{ json_encode($galleries->pluck("image")->toArray()) }}"
                     data-image-detail="{{ json_encode($gallery) }}"
                 >
-                  
+
                         <img
                             class=" thumbnail  max-h-[640px] mx-auto object-cover cursor-pointer tour-image "
                             src="{{ \Agent::isMobile() && isset($gallery['mobile_thumbnail']) && $gallery['mobile_thumbnail'] ? $gallery["mobile_thumbnail"] : $gallery["image"] }}"
@@ -87,7 +87,7 @@
             fsLightboxLoaded = true;
 
             const script = document.createElement('script');
-            script.src = "{{ secure_asset('js/fslightbox.js') }}";
+            script.src = "{{ isDevEnv() ? asset('js/fslightbox.js') :  secure_asset('js/fslightbox.js') }}";
             script.defer = true;
             document.head.appendChild(script);
         }

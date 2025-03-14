@@ -98,7 +98,7 @@
             fsLightboxLoaded = true;
 
             const script = document.createElement('script');
-            script.src = "{{ secure_asset('js/fslightbox.js') }}";
+            script.src = "{{ isDevEnv() ? asset('js/fslightbox.js') :  secure_asset('js/fslightbox.js') }}";
             script.defer = true;
             document.head.appendChild(script);
         }

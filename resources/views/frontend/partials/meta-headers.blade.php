@@ -1,6 +1,7 @@
 @php
     $agency = agency();
-    $countryName = isset($agency->countryDetails) ? $agency->countryDetails->name : "";
+    $currency_code = isset($currency_code)?$currency_code:'';
+    $countryCode = isset($agency->countryDetails) ? $agency->countryDetails->iso2 : "";
     $siteName = $creator = $agency ? $agency->title : env("APP_NAME", "Tripcart");
     $generator = env("APP_NAME", "Tripcart");
     // Determine robots meta tag
@@ -152,23 +153,27 @@
     $paymentGateways = acceptedPaymentGateways() ?? "";
     $paymentGateways = $paymentGateways ? $paymentGateways->map(fn ($item) => $item->payment_label)->implode(", ") : "";
     $priceRange = agencyPriceRange();
+
+    $appUrl = str_replace(array("http://", "https://"), "", env("APP_URL"));
+    $siteUrl = str_replace(array("http://", "https://"), "", hostOrigin());
+    $logo = str_replace($appUrl, $siteUrl, $logo);
 @endphp
 
 @if (request()->route()->getName() === "trip.detail" )
     @php
+        $tripName = $trip['name'] ?? $trip['title'] ?? '';
+        $tripExcerpt = $trip['excerpt'] ?? $description ?? '';
 
         $galleryImages = isset($galleries) && count($galleries) > 0
             ? collect($galleries)
                 ->pluck("image")
                 ->toArray()
-            : [];
-
+            : [$logo];
         $slideGalleryImages = isset($slide_galleries) && count($slide_galleries) > 0
             ? collect($slide_galleries)
                 ->pluck("image")
                 ->toArray()
-            : [];
-
+            : [$logo];
         $itineraryImages = isset($itineraries) && count($itineraries) > 0
             ? collect(
                 flatten(
@@ -179,7 +184,7 @@
             )
                 ->pluck("image")
                 ->toArray()
-            : [];
+            : [$logo];
         if($galleryImages || $slideGalleryImages || $itineraryImages){
             $galleryImages = array_merge($galleryImages, $slideGalleryImages, $itineraryImages);
             $galleryImages = array_unique($galleryImages);
@@ -220,12 +225,12 @@
         {
             "@context": "https://schema.org/",
             "@type": "Product",
-            "name": "{{ $trip['name'] }}",
+            "name": "{{ $tripName }}",
             "image": @json($galleryImages),
-            "description": "{{ $trip['excerpt']??$description }}",
+            "description": "{{ $tripExcerpt }}",
             "brand": {
                 "@type": "Brand",
-                "name": "{{ $trip['name'] }}"
+                "name": "{{ $tripName }}"
             },
             @if(isset($review_count))
             "aggregateRating": {
@@ -239,7 +244,7 @@
             "offers": {
                 "@type": "Offer",
                 "url": "{{ trailSlash(secureURL($canonical_url)) }}",
-                "priceCurrency": "{{ $currency }}",
+                "priceCurrency": "{{ $currency_code }}",
                 "price": "{{ $pricing['discount_price'] ?? '0.00'}}",
                 "priceValidUntil": "{{ $priceValidUntil }}",
                 "availability": "https://schema.org/InStock",
@@ -247,7 +252,7 @@
                     "@type": "OfferShippingDetails",
                     "shippingRate": {
                         "@type": "MonetaryAmount",
-                        "currency": "{{ $currency }}",
+                        "currency": "{{ $currency_code }}",
                         "value": "{{ $pricing['discount_price'] ?? '0.00' }}"
                     }
                 },
@@ -266,8 +271,8 @@
         {
             "@context": "https://schema.org",
             "@type": "Trip",
-            "name": "{{ $trip["name"] }}",
-            "description": "{{ $trip["excerpt"] ?? $description }}",
+            "name": "{{ $tripName }}",
+            "description": "{{ $tripExcerpt }}",
             "itinerary": {
                 "@type": "ItemList",
                 "itemListElement": @json($itineraryItems)
@@ -275,7 +280,7 @@
             "offers": {
                 "@type": "Offer",
                 "url": "{{ trailSlash(secureURL($canonical_url)) }}",
-                "priceCurrency": "{{ $currency }}",
+                "priceCurrency": "{{ $currency_code }}",
                 "price": "{{ $pricing["discount_price"] }}",
                 "priceValidUntil": "{{ $priceValidUntil }}",
                 "availability": "https://schema.org/InStock"
@@ -338,7 +343,7 @@
             "addressLocality": "{{ $agency->city }}",
             "addressRegion": "{{ $agency->state }}",
             "postalCode": "{{ $agency->zipcode }}",
-            "addressCountry": "{{ $agency->countryDetails->name ?? "" }}"
+            "addressCountry": "{{ $countryCode }}"
         }
     }
 </script>
@@ -401,10 +406,10 @@
             "addressLocality": "{{ $agency->city }}",
             "addressRegion": "{{ $agency->state }}",
             "postalCode": "{{ $agency->zipcode }}",
-            "addressCountry": "{{ $agency->countryDetails->name ?? "" }}"
+            "addressCountry": "{{ $countryCode }}"
         },
         "priceRange": "{{ $priceRange }}",
-        "currenciesAccepted": "{{ $agency->currency }}",
+        "currenciesAccepted": "{{ $currency_code }}",
         "paymentAccepted": "{{ $paymentGateways }}"
     }
 </script>

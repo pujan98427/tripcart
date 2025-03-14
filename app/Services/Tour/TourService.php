@@ -29,7 +29,9 @@ class TourService
             'faqs.faq',
             'galleries',
             'map.galleries',
-            'itineraries',
+            'itineraries.infos.itineraryInfo'=>function($query){
+                $query->where('status',true);
+            },
             'itineraries.galleries',
             'include_excludes',
             'prices' => function ($query) {
