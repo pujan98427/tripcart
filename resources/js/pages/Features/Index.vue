@@ -37,6 +37,7 @@ const enabledFeatures = ref({
     altitude_chart: false,
     itinerary_info: false,
     notice_bar: false,
+    white_label: false,
 });
 
 onMounted(() => {
@@ -230,6 +231,21 @@ const updateFeatureStatus = (section, value) => {
                                     <SwitchToggle v-model="enabledFeatures.itinerary_info" @update:model-value="updateFeatureStatus('itinerary_info', enabledFeatures.itinerary_info)" />
                                     <router-link v-if="enabledFeatures.itinerary_info" :to="{ name: 'itinerary-info' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
                                     <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
+                                </div>
+                            </div>
+
+                             <!-- white Label -->
+                             <div class="border border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <TripSvg class="text-primary-100"/>
+                                    <h3 class="mt-2">White Label</h3>
+                                    <p class="mt-2 text-sm text-base-70">This feature removes the "Powered by Tripcart" text from your site's footer.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle v-model="enabledFeatures.white_label" @update:model-value="updateFeatureStatus('white_label', enabledFeatures.white_label)" />
+                                   
                                 </div>
                             </div>
                         </div>

@@ -142,6 +142,7 @@ class FeatureController extends Controller
             'altitude_chart' => 'is_altitude_chart_enabled',
             'itinerary_info' => 'is_itinerary_info_enabled',
             'notice_bar' => 'is_notice_bar_enabled',
+            'white_label' => 'is_white_label_enabled',
         ];
 
         $dbField = $sections[$request->section] ?? null;
