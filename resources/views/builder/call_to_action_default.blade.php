@@ -57,7 +57,7 @@
                             @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
                             
                                 <p
-                                    class="description  mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-[rgb(var(--white-color))]"
+                                    class="description  textarea-content mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-[rgb(var(--white-color))]"
                                 >
                                     {!! nl2br(e($layout_settings[3]->value)) !!}
                                 </p>

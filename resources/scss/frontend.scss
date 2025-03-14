@@ -416,6 +416,8 @@ body .footer-credit + a{
     br + br {
         content: '';
         display: block;
-        margin-bottom: 20px;
+        height: 16px;
+        margin: 0; 
+        padding: 0;
     }
 }
