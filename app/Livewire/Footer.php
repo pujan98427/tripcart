@@ -42,7 +42,7 @@ class Footer extends Component
         //convert background color from hex to rgb
         $this->textColor = $this->style_settings ? $this->hexToRgb($this->style_settings[0]->value) : '74, 85, 120';
         $this->location = $agency->title;
-        $this->is_white_label_enabled = $feature?$feature->is_white_label_enabled:false;
+        $this->is_white_label_enabled = is_object($feature) && isset($feature->is_white_label_enabled) ? $feature->is_white_label_enabled : false;
     }
 
     public function render()
