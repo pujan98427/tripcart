@@ -69,11 +69,11 @@
                     @endif
 
                     @if ($feature[3] && $feature[3]->value)
-                        <p
-                            class="mt-2 feature-description text-[clamp(16px,5vw,_var(--descriptionFontSize))]"
-                        >
-                            {{ $feature[3]->value }}
-                        </p>
+                    <div
+                        class="mt-2 text-[clamp(16px,5vw,_var(--descriptionFontSize))] feature-description"
+                    >
+                        <p>{{ $feature[3]->value }}</p>
+                    </div>
                     @endif
                 </div>
             @endforeach
