@@ -6,6 +6,7 @@ import GeneralSetting from "./components/GeneralSetting.vue";
 import SwitcherSetting from "./components/SwitcherSetting.vue";
 import { onMounted, ref } from "vue";
 import { useCurrencyStore } from "@/store/currency.store.ts";
+import { AgencyCurrency } from "@/services/currency/type";
 
 const currencyStore = useCurrencyStore();
 
@@ -23,9 +24,10 @@ const currentTab = ref(tabs[0].current);
 function toggleHandler(tab: string) {
     currentTab.value = tab;
 }
-
-onMounted(() => {
-    // currencyStore.dispatchGetCurrency();
+const agencyCurrency = ref<AgencyCurrency>(<AgencyCurrency>{});
+onMounted(async () => {
+    await currencyStore.dispatchGetCurrency();
+    agencyCurrency.value = currencyStore.agencyCurrency;
 });
 </script>
 
@@ -58,8 +60,14 @@ onMounted(() => {
                     </div>
                 </div>
                 <div>
-                    <GeneralSetting v-if="currentTab === 'general'" />
-                    <SwitcherSetting v-if="currentTab === 'switcher'" />
+                    <GeneralSetting
+                        v-if="currentTab === 'general'"
+                        :agencyCurrency="agencyCurrency"
+                    />
+                    <SwitcherSetting
+                        v-if="currentTab === 'switcher'"
+                        :agencyCurrency="agencyCurrency"
+                    />
                 </div>
             </section>
         </main>

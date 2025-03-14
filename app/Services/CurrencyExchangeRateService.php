@@ -2,46 +2,31 @@
 
 namespace App\Services;
 
+use App\Models\AgencyCurrencySetting;
+use App\Models\Currency;
 use App\Models\CurrencyExchangeProvider;
-use Exception;
-use Illuminate\Support\Facades\Http;
+use App\Repositories\CurrencyExchange\CurrencyExchange;
 
 class CurrencyExchangeRateService
 {
-    /**
-     * Get the exchange rate for the given currency code.
-     *
-     * @param string $currencyCode
-     * @return float
-     */
-    public function updateExchangeRate(CurrencyExchangeProvider $provider, string $currencyCode)
+    public $currencyExchange;
+    public function __construct(CurrencyExchange $currencyExchange)
     {
-        $exchangeRate = $this->fetchExchangeRate($provider, $currencyCode);
-
-        $this->updateRate($provider, $exchangeRate);
-
-        return $exchangeRate;
+        $this->currencyExchange = $currencyExchange;
     }
 
     /**
-     * Fetch the exchange rate for the given currency code.
-     *
+     * Get the exchange rate for the given currency code.
      * @param string $currencyCode
      * @return float
      */
-    private function fetchExchangeRate(CurrencyExchangeProvider $provider, string $currencyCode)
+    public function updateExchangeRate(AgencyCurrencySetting $agencyCurrency)
     {
-        $url = $provider->provider_url;
-        $response = Http::get($url);
+        $currencyExchange = CurrencyExchange::create($agencyCurrency);
+        $provider = $currencyExchange->create($agencyCurrency);
+        $exchangeRate = $provider->fetchExchangeRate($agencyCurrency);
 
-        if ($response->failed()) {
-            throw new Exception('Failed to fetch exchange rate.');
-        }
-
-        $exchangeRate = $response->json('conversion_rates');
-        if (!$exchangeRate) {
-            throw new Exception('Invalid exchange rate.');
-        }
+        $this->updateRate($agencyCurrency, $exchangeRate);
 
         return $exchangeRate;
     }
@@ -53,10 +38,49 @@ class CurrencyExchangeRateService
      * @param float $exchangeRate
      * @return void
      */
-    private function updateRate(CurrencyExchangeProvider $provider, $exchangeRate): void
+    private function updateRate(AgencyCurrencySetting $agencyCurrency, $exchangeRate): void
     {
-        $provider->update([
-            'exchange_rate' => json_encode($exchangeRate),
-        ]);
+        $currencies = Currency::all();
+
+        $currentRates = json_decode($agencyCurrency->exchange_rate, true) ?? [];
+        $updatedRates = [];
+
+        foreach ($currencies as $currency) {
+            // Find the currency in the current rates
+            $currentRate = collect($currentRates)->first(function ($rate) use ($currency) {
+                return isset($rate['currency_id']) && $rate['currency_id'] == $currency->id;
+            });
+
+            $currencyCode = $currency->code;
+
+            if ($currentRate) {
+                // Update the exchange rate if it exists in the new exchange rates
+                if (isset($exchangeRate[$currencyCode])) {
+                    $currentRate['exchange_rate'] = (string) $exchangeRate[$currencyCode];
+                }
+                $updatedRates[] = $currentRate;
+            } else if (isset($exchangeRate[$currencyCode])) {
+                /**
+                 * If currency doesn't exist in current rates but exists in new rates, add it to the updated rates
+                 */
+                $updatedRates[] = [
+                    'flag' => $currency->flag,
+                    'currency_id' => $currency->id,
+                    'exchange_rate' => (string) $exchangeRate[$currencyCode]
+                ];
+            }
+        }
+
+        /**
+         * Keep any other exchange rates that might not be in the currencies table
+         */
+        foreach ($currentRates as $rate) {
+            if (!collect($updatedRates)->contains('currency_id', $rate['currency_id'])) {
+                $updatedRates[] = $rate;
+            }
+        }
+
+        $agencyCurrency->exchange_rate = json_encode($updatedRates);
+        $agencyCurrency->save();
     }
 }

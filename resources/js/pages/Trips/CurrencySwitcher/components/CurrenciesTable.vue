@@ -7,57 +7,52 @@ import RefreshSvg from "@/svgs/RefreshSvg.vue";
 import Button from "@/components/Button.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import DropdownCard from "@/components/DropdownCard.vue";
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref, onMounted, onUnmounted, computed } from "vue";
 import { useCurrencyStore } from "@/store/currency.store";
 import { ExchangeRate } from "@/services/currency/type";
 
+const props = defineProps<{
+    exchangeRate: ExchangeRate[];
+}>();
 const currencyStore = useCurrencyStore();
 const counter = ref<number>(1);
 const expandDropdown = ref<boolean>(false);
 const settingsButtonRef = ref<HTMLElement | null>(null);
 const activeButtonRef = ref<HTMLElement | null>(null);
 const dropdownPosition = ref({ x: 0, y: 0 });
-
-const exchangeRate = ref<ExchangeRate>({
-        currency_id: null,
-        flag: null,
-        exchange_rate: null,
-        position: null,
-        decimal_separator: null,
-        thousand_separator: null,
-    },
-);
+const selectedColumn = ref<ExchangeRate | null>(null);
 
 const symbolPositions = [
-        {
-            name: "Left",
-            value: "left",
-        },
-        {
-            name: "Right",
-            value: "right",
-        },
-        {
-            name: "Left with space",
-            value: "left-space",
-        },
-        {
-            name: "Right with space",
-            value: "right-space",
-        },
-    ];
+    {
+        name: "Left",
+        value: "left",
+    },
+    {
+        name: "Right",
+        value: "right",
+    },
+    {
+        name: "Left with space",
+        value: "left-space",
+    },
+    {
+        name: "Right with space",
+        value: "right-space",
+    },
+];
 
 const updateCurrency = (column: ExchangeRate) => {
-    if(column.currency_id) {
-        const currency = currencyStore.currencies.find(currency => currency.id === column.currency_id);
+    if (column.currency_id) {
+        const currency = currencyStore.currencies.find(
+            (currency) => currency.id === column.currency_id,
+        );
         if (currency) {
             column.flag = currency.flag;
         }
-    }
-    else {
+    } else {
         column.flag = null;
     }
-}
+};
 
 const updateDropdownPosition = (button: HTMLElement) => {
     const rect = button.getBoundingClientRect();
@@ -67,7 +62,6 @@ const updateDropdownPosition = (button: HTMLElement) => {
     };
 };
 
-const selectedColumn = ref<ExchangeRate | null>(null);
 const toggleDropdown = (event: Event, index: number, column: ExchangeRate) => {
     const button = event.currentTarget as HTMLElement;
     selectedColumn.value = column;
@@ -110,13 +104,34 @@ onUnmounted(() => {
         }
     });
 });
+// const currentPage = ref(1);
+// const pageSize = ref(10);
+// const paginatedExchangeRates = computed(() => {
+//     const start = (currentPage.value - 1) * pageSize.value;
+//     const end = start + pageSize.value;
+//     return currencyStore.agencyCurrency.exchange_rate.slice(start, end);
+// });
+// const totalPages = computed(() =>
+//     Math.ceil(
+//         currencyStore.agencyCurrency.exchange_rate.length / pageSize.value,
+//     ),
+// );
+
+// const changePage = (page: number) => {
+//     if (page >= 1 && page <= totalPages.value) {
+//         currentPage.value = page;
+//     }
+// };
 </script>
 
 <template>
     <div
         class="text-left bg-white mt-8 border border-base-30 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
     >
-        <table class="w-full rounded-lg min-w-[900px]">
+        <table
+            class="w-full rounded-lg min-w-[900px]"
+            v-if="props.exchangeRate"
+        >
             <thead class="w-full">
                 <tr class="rounded-t-2xl bg-base-10 overflow-hidden">
                     <th
@@ -143,15 +158,13 @@ onUnmounted(() => {
             </thead>
             <tbody class="w-full">
                 <tr
-                    v-for="(column, index) in currencyStore.agencyCurrency.exchange_rate"
+                    v-for="(column, index) in props.exchangeRate"
                     :key="index"
                     class="border-2xl border-b border-base-30 last:border-b-0"
                 >
                     <td class="px-6 py-3.5 w-[368px]">
                         <v-select
-                            v-model="
-                                column.currency_id
-                            "
+                            v-model="column.currency_id"
                             :options="currencyStore.currencies"
                             label="label"
                             :reduce="(currency) => currency.id"
@@ -170,7 +183,7 @@ onUnmounted(() => {
                         <div
                             class="rounded border border-base-30 px-3.5 py-2.5 flex items-center justify-center"
                         >
-                            {{ column.flag ?? '-' }}
+                            {{ column.flag ?? "-" }}
                         </div>
                     </td>
                     <td class="px-6 py-3 5 w-[500px]">
@@ -242,6 +255,25 @@ onUnmounted(() => {
                 </tr>
             </tbody>
         </table>
+        <!-- <div class="flex justify-between items-center mt-4">
+            <button
+                @click="changePage(currentPage - 1)"
+                :disabled="currentPage === 1"
+                class="px-4 py-2 border rounded"
+            >
+                Prev
+            </button>
+
+            <span>Page {{ currentPage }} of {{ totalPages }}</span>
+
+            <button
+                @click="changePage(currentPage + 1)"
+                :disabled="currentPage === totalPages"
+                class="px-4 py-2 border rounded"
+            >
+                Next
+            </button>
+        </div> -->
         <transition
             enter-active-class="transition ease-out duration-100"
             enter-from-class="transform opacity-0 scale-95"
@@ -277,6 +309,7 @@ onUnmounted(() => {
                         <v-select
                             v-model="selectedColumn.position"
                             :options="symbolPositions"
+                            :reduce="(option) => option.value"
                             label="name"
                             :clearable="false"
                             class="max-w-[320px] text-sm bg-white"
@@ -292,13 +325,19 @@ onUnmounted(() => {
                         <label class="text-base-100 text-sm font-medium">
                             Decimal Separator
                         </label>
-                        <Input placeholder="Enter Decimal Separator" v-model="selectedColumn.decimal_separator" />
+                        <Input
+                            placeholder="Enter Decimal Separator"
+                            v-model="selectedColumn.decimal_separator"
+                        />
                     </div>
                     <div class="space-y-1.5">
                         <label class="text-base-100 text-sm font-medium">
                             Thousand Separator
                         </label>
-                        <Input placeholder="Enter Separator" v-model="selectedColumn.thousand_separator" />
+                        <Input
+                            placeholder="Enter Separator"
+                            v-model="selectedColumn.thousand_separator"
+                        />
                     </div>
                     <Button>Save Settings</Button>
                 </div>
@@ -306,12 +345,15 @@ onUnmounted(() => {
         </transition>
     </div>
 
-    <Button class="flex items-center gap-2 pl-4" :outline="true" @click="currencyStore.addExchangeRate">
+    <Button
+        class="flex items-center gap-2 pl-4"
+        :outline="true"
+        @click="currencyStore.addExchangeRate"
+    >
         <AddSvg />
         Add Currency
     </Button>
 
     <!-- <pre>{{ selectedColumn }}</pre>
     <pre>{{ currencyStore.agencyCurrency.exchange_rate }}</pre> -->
-
 </template>

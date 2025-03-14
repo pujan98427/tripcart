@@ -5,14 +5,18 @@ import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import VSelect from "vue-select";
 import Input from "@/components/Input.vue";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import Button from "@/components/Button.vue";
 import RefreshSvg from "@/svgs/RefreshSvg.vue";
 import CurrenciesTable from "./CurrenciesTable.vue";
 import { useCurrencyStore } from "@/store/currency.store";
 import { createToaster } from "@/toast";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { AgencyCurrency } from "@/services/currency/type";
 
+const props = defineProps<{
+    agencyCurrency: AgencyCurrency;
+}>();
 const updatingRatesLoading = ref(false);
 const toast = createToaster();
 const tooltips = ref({
@@ -44,9 +48,35 @@ const saveCurrencySwitcherSetting = async () => {
 const updateRates = async () => {
     updatingRatesLoading.value = true;
     const response = await currencyStore.dispatchUpdateRates();
+    await currencyStore.dispatchGetCurrency();
     toast.success(response.message);
     updatingRatesLoading.value = false;
-}
+};
+
+const toggleDisplayCurrencySwitcher = async () => {
+    props.agencyCurrency.display_currency_switcher =
+        !props.agencyCurrency.display_currency_switcher;
+    const response = await currencyStore.dispatchToggleDisplayCurrencySwitcher({
+        display_currency_switcher:
+            props.agencyCurrency.display_currency_switcher,
+    });
+    toast.success(response.message);
+};
+const updateProvider = async () => {
+    if (oldProviderId.value !== props.agencyCurrency.exchange_provider_id) {
+        props.agencyCurrency.currency_exchange_provider_api_key = "";
+    } else {
+        props.agencyCurrency.currency_exchange_provider_api_key =
+            oldProviderApiKey.value;
+    }
+};
+const oldProviderId = ref(null);
+const oldProviderApiKey = ref(null);
+onMounted(() => {
+    oldProviderId.value = props.agencyCurrency.exchange_provider_id;
+    oldProviderApiKey.value =
+        props.agencyCurrency.currency_exchange_provider_api_key;
+});
 </script>
 
 <template>
@@ -79,13 +109,12 @@ const updateRates = async () => {
             </div>
             <div class="flex-1">
                 <switch-toggle
-                    v-model="
-                        currencyStore.agencyCurrency.display_currency_switcher
-                    "
+                    @click.prevent="toggleDisplayCurrencySwitcher"
+                    v-model="props.agencyCurrency.display_currency_switcher"
                 />
             </div>
         </div>
-        <div v-if="currencyStore.agencyCurrency.display_currency_switcher">
+        <div v-if="props.agencyCurrency.display_currency_switcher">
             <div
                 class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg"
             >
@@ -115,9 +144,7 @@ const updateRates = async () => {
                     </div>
                     <div class="flex-1">
                         <switch-toggle
-                            v-model="
-                                currencyStore.agencyCurrency.sticky_switcher
-                            "
+                            v-model="props.agencyCurrency.sticky_switcher"
                         />
                     </div>
                 </div>
@@ -135,16 +162,14 @@ const updateRates = async () => {
                     </div>
                     <div class="flex-1">
                         <v-select
-                            v-model="
-                                currencyStore.agencyCurrency
-                                    .exchange_provider_id
-                            "
+                            v-model="props.agencyCurrency.exchange_provider_id"
                             :options="currencyStore.providers"
                             label="provider_name"
                             :reduce="(provider) => provider.id"
                             :clearable="false"
                             class="max-w-[320px] text-sm bg-white"
                             placeholder="Select"
+                            @update:model-value="updateProvider"
                             required
                         >
                             <template #no-options>
@@ -168,7 +193,7 @@ const updateRates = async () => {
                     <div class="flex-1">
                         <Input
                             v-model="
-                                currencyStore.agencyCurrency
+                                props.agencyCurrency
                                     .currency_exchange_provider_api_key
                             "
                             placeholder="Enter API Key"
@@ -211,7 +236,7 @@ const updateRates = async () => {
                     </div>
                     <div class="flex-1">
                         <Input
-                            v-model="currencyStore.agencyCurrency.decimal"
+                            v-model="props.agencyCurrency.decimal"
                             class="max-w-[152px] bg-white"
                             placeholder="Enter Decimal Places"
                         />
@@ -243,7 +268,7 @@ const updateRates = async () => {
                     </div>
                     <div class="flex-1">
                         <switch-toggle
-                            v-model="currencyStore.agencyCurrency.decimal_round"
+                            v-model="props.agencyCurrency.decimal_round"
                         />
                     </div>
                 </div>
@@ -273,7 +298,7 @@ const updateRates = async () => {
                     </div>
                     <div class="flex-1">
                         <switch-toggle
-                            v-model="currencyStore.agencyCurrency.geolocation"
+                            v-model="props.agencyCurrency.geolocation"
                         />
                     </div>
                 </div>
@@ -303,9 +328,7 @@ const updateRates = async () => {
                     </div>
                     <div class="flex-1">
                         <switch-toggle
-                            v-model="
-                                currencyStore.agencyCurrency.auto_update_rate
-                            "
+                            v-model="props.agencyCurrency.auto_update_rate"
                         />
                     </div>
                 </div>
@@ -323,18 +346,24 @@ const updateRates = async () => {
                     >
                         <span class="text-sm text-base-100 leading-6"
                             ><b>Last Updated:</b>
-                            {{
-                                currencyStore.agencyCurrency.last_updated_at
-                            }}</span
+                            {{ props.agencyCurrency.last_updated_at }}</span
                         >
-                        <Button class="flex items-center gap-2 leading-4" @click="updateRates">
-                            <SpinnerSvg1 class="w-4 h-4" v-if="updatingRatesLoading"/>
-                            <RefreshSvg class="w-4 h-4" v-else/>
+                        <Button
+                            class="flex items-center gap-2 leading-4"
+                            @click="updateRates"
+                        >
+                            <SpinnerSvg1
+                                class="w-4 h-4"
+                                v-if="updatingRatesLoading"
+                            />
+                            <RefreshSvg class="w-4 h-4" v-else />
                             Update Rates
                         </Button>
                     </div>
                 </div>
-                <CurrenciesTable />
+                <CurrenciesTable
+                    :exchangeRate="props.agencyCurrency.exchange_rate"
+                />
             </div>
             <div
                 class="border-t border-base-20 mt-7 mb-8 mx-[calc(50%_-_50vw)] w-screen"

@@ -8,7 +8,11 @@ import { useCurrencyStore } from "@/store/currency.store";
 import { onMounted, ref } from "vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { createToaster } from "@/toast";
+import { AgencyCurrency } from "@/services/currency/type";
 
+const props = defineProps<{
+    agencyCurrency: AgencyCurrency;
+}>();
 const toast = createToaster();
 const currencyStore = useCurrencyStore();
 const submitting = ref(false);
@@ -30,7 +34,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
 const saveCurrencySetting = async () => {
     try {
         submitting.value = true;
-        await currencyStore.dispatchUpdateAgencyCurrency();
+        await currencyStore.dispatchUpdateAgencyCurrency(props.agencyCurrency);
         validationErrors.value = {
             currency_id: [],
             display_format: [],
@@ -45,10 +49,6 @@ const saveCurrencySetting = async () => {
         submitting.value = false;
     }
 };
-
-onMounted(async () => {
-    await currencyStore.dispatchGetCurrency();
-});
 </script>
 
 <template>
@@ -65,7 +65,7 @@ onMounted(async () => {
                 <v-select
                     :options="currencyStore.currencies"
                     clearable
-                    v-model="currencyStore.agencyCurrency.currency_id"
+                    v-model="props.agencyCurrency.currency_id"
                     class="max-w-[320px] text-sm mt-1"
                     label="name"
                     placeholder="Select Currency"
@@ -94,7 +94,7 @@ onMounted(async () => {
             <div class="flex-1">
                 <div class="bg-base-20 rounded flex items-center">
                     <Input
-                        v-model="currencyStore.agencyCurrency.display_format"
+                        v-model="props.agencyCurrency.display_format"
                         class="!rounded border-r-0 !rounded-r-[0]"
                         type="text"
                     />
@@ -121,7 +121,7 @@ onMounted(async () => {
                 <Input
                     class="max-w-[152px]"
                     type="text"
-                    v-model="currencyStore.agencyCurrency.decimal_separator"
+                    v-model="props.agencyCurrency.decimal_separator"
                 />
                 <ValidationError :errors="validationErrors.decimal_separator" />
             </div>
@@ -138,7 +138,7 @@ onMounted(async () => {
                 <Input
                     class="max-w-[152px]"
                     type="text"
-                    v-model="currencyStore.agencyCurrency.thousand_separator"
+                    v-model="props.agencyCurrency.thousand_separator"
                 />
                 <ValidationError
                     :errors="validationErrors.thousand_separator"

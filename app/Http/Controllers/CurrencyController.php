@@ -6,12 +6,18 @@ use App\Http\Resources\AgencyCurrencyResource;
 use App\Models\AgencyCurrencySetting;
 use App\Models\Currency;
 use App\Models\CurrencyExchangeProvider;
-use App\Response\ApiResponse;
 use App\Services\CurrencyExchangeRateService;
 use Illuminate\Http\Request;
 
 class CurrencyController extends Controller
 {
+    private $currencyExchangeRateService;
+
+    public function __construct(CurrencyExchangeRateService $currencyExchangeRateService)
+    {
+        $this->currencyExchangeRateService = $currencyExchangeRateService;
+    }
+
     public function index()
     {
         $agency = userAgency();
@@ -44,20 +50,6 @@ class CurrencyController extends Controller
         return response()->json(['message' => 'Agency currency updated successfully.']);
     }
 
-    public function updateRate()
-    {
-        // Fetch all currency exchange providers
-        $providers = \App\Models\CurrencyExchangeProvider::all();
-
-        // Update the exchange rate for each provider
-        $providers->each(function ($provider) {
-            $service = new CurrencyExchangeRateService();
-            $service->updateExchangeRate($provider, $provider->base_currency);
-        });
-
-        return response()->json(['message' => 'Exchange rate updated successfully.']);
-    }
-
     public function updateCurrencySwitcher(Request $request)
     {
         $request->validate([
@@ -76,7 +68,7 @@ class CurrencyController extends Controller
          * Remove null currency_id and exchange_rate
          */
         $uniqueCurrencies = [];
-        $request->exchange_rate = array_filter($request->exchange_rate, function($rate) use (&$uniqueCurrencies) {
+        $request->exchange_rate = array_filter($request->exchange_rate, function ($rate) use (&$uniqueCurrencies) {
             if (!is_null($rate['currency_id']) && !is_null($rate['exchange_rate'])) {
                 if (!in_array($rate['currency_id'], $uniqueCurrencies)) {
                     $uniqueCurrencies[] = $rate['currency_id'];
@@ -105,12 +97,23 @@ class CurrencyController extends Controller
         return response()->json(['message' => 'Success']);
     }
 
-    public function updateRates(Request $request)
+    public function updateRates()
     {
         $agency = userAgency();
-        $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
-        
+        $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->with('provider')->first();
+        $this->currencyExchangeRateService->updateExchangeRate($agencyCurrency);
+        return response()->json(['message' => 'Success']);
+    }
 
+    public function toggleDisplayCurrencySwitcher(Request $request)
+    {
+        $request->validate([
+            'display_currency_switcher' => 'required|boolean',
+        ]);
+        $agency = userAgency();
+        $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
+        $agencyCurrency->display_currency_switcher = (bool)$request->display_currency_switcher;
+        $agencyCurrency->save();
         return response()->json(['message' => 'Success']);
     }
 }
