@@ -16,6 +16,7 @@ class CustomForm extends Model
         'agency_id',
         'title',
         'slug',
+        'button_label',
         'is_active',
     ];
 

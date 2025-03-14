@@ -11,7 +11,7 @@
         <div class=" {{$showPaymentGateways ? ' flex-1 ':''}}">
             @if ($copyrightMessage)
                 <span class="footer-credit max-sm:block text-tc_sm copyright-msg text-[rgb(var(--footer-text-color))]">
-                    {{ $copyrightMessage }}
+                    {!! nl2br(e($copyrightMessage)) !!}
                 </span>
             @endif
             <a href="https://tripcart.com/?utm_source=powered_by_tripcart&utm_medium=footer&utm_campaign=tripcart_promo&utm_term={{ $location }}" target="_blank" class="text-[15px] text-[#4A5578] hover:text-secondary-100 group !inline-flex whitespace-nowrap  gap-1 {{$copyrightMessage ? 'max-sm:mt-1 sm:pl-4 sm:ml-3 sm:border-l sm:border-base-30':''}}" rel="no-follow">

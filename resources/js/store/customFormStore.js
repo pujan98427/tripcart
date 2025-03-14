@@ -162,6 +162,7 @@ export const customFormStore = defineStore("customFormStore", () => {
     };
 
     const formSettingTabs = ref([
+        { label: "General Settings", current: "general_settings" },
         { label: "Email Notifications", current: "email_notifications" },
         { label: "Confirmation", current: "confirmation" },
     ]);
@@ -196,6 +197,7 @@ export const customFormStore = defineStore("customFormStore", () => {
             is_active: true,
         };
         customForm.value = {
+            button_label: "Submit",
             title: "",
             slug: "",
             is_active: true,

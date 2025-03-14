@@ -22,7 +22,7 @@
                 <p
                     class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))] section-description max-w-[870px] mx-auto"
                 >
-                    {{ $layout_settings[1]->value }}
+                    {!! nl2br(e($layout_settings[1]->value)) !!}
                 </p>
             @endif
         </div>
