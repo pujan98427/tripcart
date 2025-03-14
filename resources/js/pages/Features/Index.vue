@@ -24,6 +24,7 @@ import CookieSvg from "@/svgs/CookieSvg.vue";
 import LineChartUpSvg from "@/svgs/LineChartUpSvg.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
 import NoticeSvg from "@/svgs/NoticeSvg.vue";
+import WhiteLabelSvg from "@/svgs/WhiteLabelSvg.vue";
 
 const authStore = useAuthStore();
 const toast = createToaster();
@@ -238,9 +239,10 @@ const updateFeatureStatus = (section, value) => {
                             </div>
 
                              <!-- white Label -->
-                             <div class="border border-base-30  rounded-lg">
+                             <div class="border relative border-base-30  rounded-lg">
+                                <span class=" font-medium absolute right-0 top-0 text-xs bg-[#F5DF3A] px-2 py-1 rounded-r-md rounded-l-md ">Available in Scale Plan</span>
                                 <div class="p-4">
-                                    <TripSvg class="text-primary-100"/>
+                                    <WhiteLabelSvg class="text-primary-100"/>
                                     <h3 class="mt-2">White Label</h3>
                                     <p class="mt-2 text-sm text-base-70">This feature removes the "Powered by Tripcart" text from your site's footer.</p>
                                 </div>
