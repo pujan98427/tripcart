@@ -14,8 +14,6 @@ class GlobalIme extends Payment
 {
     protected string $url;
 
-    static private string $insKey;
-
     public function processPayment() : string
     {
         $this->url = env('GLOBAL_IME_API_URL', 'https://uat-bank-getpay.nchl.com.np/ecom-web-checkout/v1/secure-merchant/transactions');
@@ -41,15 +39,17 @@ class GlobalIme extends Payment
 
     public function getOptionsForPayload($booking, $redirectUrls): array
     {
-        $leadTraveller = $booking->leadTraveller;
         $agency = agency();
+        $websiteDomain = env('APP_ENV') === "local" ?  "http://localhost:8000" : userDomain();
         $currency = BookingService::getCurrencyCode($this->booking, true);
+        $amount = (int) ($booking->deposit_amount ?: $booking->amount);
+        $agencyImage = $this->getAgencyImage() ?? '';
         $options = [
             "userInfo" => [
-                "name" => $leadTraveller->full_name,
-                "email" => $leadTraveller->email,
+                "name" => "",
+                "email" => "",
                 "state" => "",
-                "country" => $leadTraveller->nationality,
+                "country" => "",
                 "zipcode" => "",
                 "city" => "",
                 "address" => "",
@@ -58,10 +58,10 @@ class GlobalIme extends Payment
             "papInfo" => $this->config['pap_info'],
             "oprKey" => $this->config['opr_key'],
             "insKey" => "",
-            "websiteDomain" =>  "http://localhost:8000", //update this with certain agency for testing
-            "price" => (int) ($booking->deposit_amount ?: $booking->amount),
+            "websiteDomain" =>  rtrim($websiteDomain, '/'),
+            "price" => $amount,
             "businessName" => $agency->title,
-            "imageUrl" => "https://dev-tripcart.codewingsaas.com/images/tripCartLogoMain.svg", // need to update this
+            "imageUrl" => $agencyImage,
             "currency" => $currency,
             "prefill" => [
                 "name" => true,
@@ -78,12 +78,12 @@ class GlobalIme extends Payment
             ],
             "themeColor" => "#5662FF",
             "orderInformationUI" => '<div>
-                    <h3>'. $agency->title .'</h3>
+                    <h3>' . $agency->title . '</h3>
                     <div class="item" style="margin-bottom: 20px;">
                         <div class="item">
-                            
-                            <p>'. $booking->trip->name .'</p>
-                            <span>' . $currency . (int) ($booking->deposit_amount ?: $booking->amount) .'</span>
+                            ' . ($agencyImage ? '<img style="max-width: 50px; margin-right: 10px;" src="' . $agencyImage . '" alt="logo">' : '') . '
+                            <p>' . $booking->trip->name . '</p>
+                            <span>' . $currency . ' ' . $amount . '</span>
                         </div>
                     </div>
                 </div>',
@@ -106,5 +106,19 @@ class GlobalIme extends Payment
             'success_url' => secureURL(route('payments.success', ['paymentId' => $encryptedOrderId])),
             'fail_url' => secureURL(route('payments.declined', ['paymentId' => $encryptedOrderId])),
         ];
+    }
+
+    private function getAgencyImage() : string|null
+    {
+        $ls = layoutSettings();
+        $logo = null;
+        if (
+            $siteLogo = collect($ls)
+            ->where("slug", "site_logo")
+            ->first()
+        ) {
+            $logo = $siteLogo["options"]["path"];
+        }
+        return $logo;
     }
 }

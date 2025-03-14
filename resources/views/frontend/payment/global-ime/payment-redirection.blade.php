@@ -4,7 +4,10 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no" />
-    <title>Your Business Title</title>
+    <title>Global IME Payment</title>
+     @livewireStyles
+    @vite("resources/scss/app.scss")
+    @vite("resources/scss/frontend.scss")   
     <script defer="defer" src="https://minio.finpos.global/getpay-cdn/webcheckout/v5/bundle.js"></script>
     <style>
         .page-loader {
@@ -48,14 +51,14 @@
     $options = Session::get("global_ime_payment_options_$sessionId");
     $endpoint_url = request('endpoint_url');
 ?>
-<div class="fixed z-[99999] bg-base-100/50   inset-0  items-center justify-center loader"
-            x-transition:enter="transition ease-out duration-200" x-transition:enter-start="transform opacity-0 scale-95"
-            x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75"
-            x-transition:leave-start="transform opacity-100 scale-100"
-            x-transition:leave-end="transform opacity-0 scale-95">
-            <div class="page-loader"></div>
-
-        </div>
+<div class="fixed z-[99999] bg-base-100/50   inset-0  items-center justify-center flex loader"
+    x-transition:enter="transition ease-out duration-200" x-transition:enter-start="transform opacity-0 scale-95"
+    x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75"
+    x-transition:leave-start="transform opacity-100 scale-100"
+    x-transition:leave-end="transform opacity-0 scale-95">
+    <div class="page-loader"></div>
+    
+</div>
 
 </body>
 
@@ -66,7 +69,7 @@
         function initializeGetPay(){
             console.log(options);
             options.onSuccess = function(options) {
-                window.location.href = "{{ route('global-ime-payment-success') }}";
+                window.location.href = "{{ route('global-ime-payment-page', ['session_id' => $sessionId]) }}";
             }
             options.onError = function(error) {
                 console.log(error);

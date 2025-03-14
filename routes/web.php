@@ -13,10 +13,6 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::get('payment', function () {
-    return view('payment');
-})->name('global-ime-payment-success');
-
 Route::get('/example', [RedisController::class, 'example'])->name('password.page');
 Route::get('/guest-password', [\App\Http\Controllers\Auth\AuthController::class, 'getGuestPassword'])->name('password.page');
 Route::post('/guest-password', [\App\Http\Controllers\Auth\AuthController::class, 'setGuestPassword'])->name('guest.password');
