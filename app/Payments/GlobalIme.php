@@ -24,7 +24,7 @@ class GlobalIme extends Payment
         $options = $this->getOptionsForPayload($this->booking, $redirectUrls);
 
         Session::put("global_ime_payment_options_$paymentId", $options);
-        return route('global-ime-pay', ['session_id' => $paymentId, 'endpoint_url' => $this->url]);
+        return route('global-ime-initialize', ['session_id' => $paymentId, 'endpoint_url' => $this->url]);
     }
 
     public function setConfig(): void
@@ -41,7 +41,7 @@ class GlobalIme extends Payment
     {
         $agency = agency();
         $websiteDomain = env('APP_ENV') === "local" ?  "http://localhost:8000" : userDomain();
-        $currency = BookingService::getCurrencyCode($this->booking, true);
+        $currency = BookingService::getCurrencyCode($booking, true);
         $amount = (int) ($booking->deposit_amount ?: $booking->amount);
         $agencyImage = $this->getAgencyImage() ?? '';
         $options = [

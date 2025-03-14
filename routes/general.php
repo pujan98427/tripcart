@@ -42,12 +42,17 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
         Route::get('cybersource-payment/{session_id}', function () {
             return view('cybersource-pay');
         })->name('cybersource-pay');
-        Route::get('global-ime-payment/{session_id}', function () {
-            return view('frontend.payment.global-ime.payment-redirection');
-        })->name('global-ime-pay');
-        Route::get('global-ime-pay/{session_id}', function(){
-            return view('frontend.payment.global-ime.payment');
-        })->name('global-ime-payment-page');
+        Route::prefix('global-ime')->group(function () {
+            Route::get('initialize/{session_id}', function () {
+                return view('frontend.payment.global-ime.payment-redirection');
+            })->name('global-ime-initialize');
+            Route::get('pay/{session_id}', function(){
+                return view('frontend.payment.global-ime.payment');
+            })->name('global-ime-payment-page');
+            Route::get('fail/{session_id}', function() {
+                return view('frontend.payment.fail', ['home' => route('agency.home')]);
+            })->name('global-ime-no-route');
+        });
     });
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
     $agency = agency();

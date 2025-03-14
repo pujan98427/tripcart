@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\CustomPayment\PaymentRequest;
 use App\Models\CustomPayment\CustomPayment;
 use App\Response\ApiResponse;
+use App\Services\Booking\AcceptedCurrencyService;
 use App\Services\CustomPayment\CustomBookingService;
 use App\Services\CustomPayment\CustomPaymentService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
@@ -119,8 +120,8 @@ class CustomPaymentController extends Controller
     {
         $agency = agency();
         $navigations = agency()->navigationMenuProvider();
-        $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
-        $checkCurrencyValidation = $this->isCurrencyAccepted(strtolower($currencyCode), $request->get('payment_type'));
+        $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol($agency->currency));
+        $checkCurrencyValidation = AcceptedCurrencyService::isCurrencyAccepted($currencyCode, $request->get('payment_type'));
         if (!$checkCurrencyValidation) {
             return view('frontend.payment.fail', [
                 'error' => 'Currency is not accepted by the payment gateway.',
@@ -289,7 +290,14 @@ class CustomPaymentController extends Controller
             ]);
 
             return in_array($currencyCode, $himalayanBankAcceptingPaymentCodes);
-        } else {
+        }else if($paymentType === 'global_ime') {
+            $globalImeBankAcceptingPaymentCodes = [
+                'npr',
+                'inr',
+                'usd'
+            ];
+            return in_array($currencyCode, $globalImeBankAcceptingPaymentCodes);
+        }else {
             return true;
         }
     }

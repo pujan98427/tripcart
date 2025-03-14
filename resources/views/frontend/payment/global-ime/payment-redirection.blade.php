@@ -72,7 +72,7 @@
                 window.location.href = "{{ route('global-ime-payment-page', ['session_id' => $sessionId]) }}";
             }
             options.onError = function(error) {
-                console.log(error);
+                window.location.href = "{{ route('global-ime-no-route', ['session_id' => $sessionId]) }}";
             }
             const getpay = new GetPay(options)
             if (!crypto.randomUUID) {

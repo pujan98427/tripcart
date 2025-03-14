@@ -333,7 +333,6 @@
                                     @endif
                             </form>
                             <x-button class="py-3 w-full px-4" id="Authorize-net" style="display: none;">{{ $translations['Book Now'] }}</x-button>
-                            <x-button class="py-3 w-full px-4" id="Global-ime" style="display: none;">{{ $translations['Book Now'] }}</x-button>
                         </div>
                     </div>
                 </div>
