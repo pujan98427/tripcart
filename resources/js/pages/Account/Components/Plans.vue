@@ -299,15 +299,6 @@ function closeModal() {
                             {{ plan?.description }}
                         </p>
 
-                        <p
-                            v-if="isYearlyPlan"
-                            class="mt-4 text-lg relative font-semibold before:content-[''] before:absolute before:left-0 before:right-0 before:w-11 before:top-[12px] before:-translate-x-[3px] before:h-0.5 before:bg-alert-red"
-                            :class="
-                                plans.length - 2 === index ? '' : 'text-base-70'
-                            "
-                        >
-                            ${{ plan.monthly_charge }}
-                        </p>
                         <div class="inline-flex items-stretch mt-4">
                             <strong class="text-[64px] leading-[64px]">
                                     ${{
@@ -332,7 +323,7 @@ function closeModal() {
                                 {{
                                         isYearlyPlan
                                             ? "Billed annually."
-                                            : "Billed monthly."
+                                            : ""
                                     }}
                                 </span
                             >
