@@ -49,7 +49,7 @@
 
              
                     @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-                        <p class="mt-6 about-description ">
+                        <p class="mt-6 about-description textarea-content">
                             {!! nl2br(e($layout_settings[4]->value)) !!}
                         </p>
                     @endif

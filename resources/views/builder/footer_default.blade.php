@@ -10,7 +10,7 @@
         >
         <div class=" {{$showPaymentGateways ? ' flex-1 ':''}}">
             @if ($copyrightMessage)
-                <span class="footer-credit max-sm:block text-tc_sm copyright-msg text-[rgb(var(--footer-text-color))]">
+                <span class="footer-credit max-sm:block text-tc_sm textarea-content copyright-msg text-[rgb(var(--footer-text-color))]">
                     {!! nl2br(e($copyrightMessage)) !!}
                 </span>
             @endif

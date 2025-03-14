@@ -231,7 +231,7 @@
                     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
                    
                         <p
-                            class=" description  text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white "
+                            class=" description textarea-content text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white "
                         >
                             {!! nl2br(e($layout_settings[2]->value))     !!}
                         </p>
