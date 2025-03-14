@@ -9,6 +9,7 @@
                 --siteTaglineFontSize:{{$siteTaglineFont}};
                 --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
                 --siteNavigationSubMenuWidth:{{$siteNavigationSubMenuWidth}};
+                --siteNavigationStickyLogoWidth:{{$siteNavigationStickyLogoWidth}};
                 --siteTitleColor:{{ $siteTitleColor }};
                 --siteTaglineColor:{{ $siteTaglineColor }};
                 --navigationMenuColor:{{ $navigationMenuColor }};
@@ -23,6 +24,9 @@
                 --header-nav-text-color:{{ $navigationMenuColor }};
                 --headerButtonBackgroundColor:{{ $buttonBackgroundColor }};
                 --headerButtonTextColor:{{ $buttonTextColor }};
+            }
+            .sticky-menu{
+                --siteNavigationStickyLogoWidth:{{$siteNavigationStickyLogoWidth}};
             }
     </style>
     @if ($customcss && $customcss->value)
