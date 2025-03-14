@@ -20,8 +20,8 @@ class AddStickyLogoWidthInHeader extends Seeder
 
         $stickyLogoWidth = (object) array(
             'text'=>'Sticky Logo Width',
-            'value'=>'50',
-            'default'=>'50',
+            'value'=>'100',
+            'default'=>'100',
             "max"=>300,
             'name'=>'sticky_logo_width',
         );
