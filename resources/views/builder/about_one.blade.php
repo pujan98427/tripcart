@@ -88,7 +88,7 @@
             @endif
             @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
            
-                <p class=" mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description ">
+                <p class=" mt-6 textarea-content text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description ">
                     {!! nl2br(e($layout_settings[4]->value)) !!}
                 </p>
            

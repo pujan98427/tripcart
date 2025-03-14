@@ -411,3 +411,11 @@ body .footer-credit + a{
         @apply w-[20px] h-[20px];
     }
 }
+
+.textarea-content {
+    br + br {
+        content: '';
+        display: block;
+        margin-bottom: 20px;
+    }
+}
