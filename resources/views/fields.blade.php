@@ -152,7 +152,7 @@
                     @click="spinner=true"
                     class="{{ $recaptchaVersion ? "g-recaptcha" : "" }} py-3 px-6 tour-btn inline-flex items-center gap-3 text-center leading-4 group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                 >
-                    {{ in_array(Route::currentRouteName(), ["trip.detail"]) ? "Send the Question" : "Submit" }}
+                    {{ $button_label??'Submit' }}
                     <span x-show="spinner">
                         <x-svgs.SpinnerSvg />
                     </span>

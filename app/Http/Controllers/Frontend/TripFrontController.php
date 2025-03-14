@@ -143,8 +143,10 @@ class TripFrontController extends Controller
                     $contactNumbers = $this->redisService->get("contact-numbers") ?? $this->ContactNumbers();
                     $formId          = $inquiryFormData['formId'];
                     $inquiryFormInfo = $inquiryFormData['formInfo'];
+                    $inquiryButtonLabel = $inquiryFormData['button_label'];
                     $soldOutFormId   = $soldOutFormData['formId'];
                     $soldOutFormInfo = $soldOutFormData['formInfo'];
+                    $soldOutButtonLabel = $soldOutFormData['button_label'];
 
                     // Getting the site key of recaptcha
                     $feature = $this->redisService->get("feature");
@@ -219,6 +221,7 @@ class TripFrontController extends Controller
                         'highlight'           => $highlight,
                         "seoMataHeaders"      => $seoMetaHeaders,
                         "inquiryFormInfo"     => $inquiryFormInfo,
+                        "inquiryButtonLabel"  => $inquiryButtonLabel,
                         "related_trips"       => $related_trips,
                         "formId"              => $formId,
                         "tripadvisor_reviews" => $reviews['tripadvisor_reviews'],
@@ -232,6 +235,7 @@ class TripFrontController extends Controller
                         "rating_schemas"      => $reviews['rating_schemas'],
                         "soldOutFormInfo"     => $soldOutFormInfo,
                         "soldOutFormId"       => $soldOutFormId,
+                        "soldOutButtonLabel"  => $soldOutButtonLabel,
                         "siteKey"             => $siteKey,
                         "preview"             => $isPreview,
                         "priceCategories"     => $priceCategories,

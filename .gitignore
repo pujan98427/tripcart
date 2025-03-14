@@ -12,6 +12,9 @@
 .env
 .env.backup
 .env.production
+.env.live
+.env.staging
+.env.development
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml
