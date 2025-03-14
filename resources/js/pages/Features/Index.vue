@@ -11,7 +11,7 @@ import reCaptchaSvg from "@/svgs/reCaptchaSvg.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
-
+import { useAuthStore } from "@/store/useAuthStore";
 import {
     getFeature,
     updateStatus,
@@ -25,6 +25,7 @@ import LineChartUpSvg from "@/svgs/LineChartUpSvg.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
 import NoticeSvg from "@/svgs/NoticeSvg.vue";
 
+const authStore = useAuthStore();
 const toast = createToaster();
 const isLoading = ref(true);
 const enabledFeatures = ref({
@@ -42,7 +43,9 @@ const enabledFeatures = ref({
 
 onMounted(() => {
     getFeaturesStatus();
+
 });
+
 
 async function getFeaturesStatus() {
     try {
@@ -244,8 +247,7 @@ const updateFeatureStatus = (section, value) => {
                                 <div class="border-t border-base-30 "></div>
 
                                 <div class="flex items-center justify-between p-4">
-                                    <SwitchToggle v-model="enabledFeatures.white_label" @update:model-value="updateFeatureStatus('white_label', enabledFeatures.white_label)" />
-                                   
+                                    <SwitchToggle :isDefault="!authStore.user.plansAndUsages.white_label" v-model="enabledFeatures.white_label" @update:model-value="updateFeatureStatus('white_label', enabledFeatures.white_label)" />
                                 </div>
                             </div>
                         </div>

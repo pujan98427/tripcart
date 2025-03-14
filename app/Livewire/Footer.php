@@ -29,7 +29,7 @@ class Footer extends Component
 
         $feature = Feature::filterByAgency()
             ->where('is_white_label_enabled', true)
-            ->first();
+            ->exists();
         $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'footer_default';
         $settings = $userPageBlock && $userPageBlock->settings?json_decode($userPageBlock->settings):null;
         $layout_settings = $settings?$settings[0]->layout_settings:null;
