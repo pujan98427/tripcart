@@ -304,16 +304,16 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?'' : ' - '. $trip['
                 @if($preview==true)
 
                 <x-button class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                    Choose your date
+                    {{ $translations['Choose your date'] }}
                 </x-button>
                 @else
                 <x-button x-on:click="toggleDate = !toggleDate" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                    Choose your date
+                    {{ $translations['Choose your date'] }}
                 </x-button>
                 @endif
                 @else
                 <x-button link="true" href="#availability" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                    Choose your date
+                    {{ $translations['Choose your date'] }}
                 </x-button>
                 @endif
 

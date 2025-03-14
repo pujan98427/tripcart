@@ -26,11 +26,14 @@
             @endif
 
             @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
+            <div class="mt-2 md:mt-4  text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto">
                 <p
-                    class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+                    class="whitespace-pre-line"
                 >
                     {{ $layout_settings[1]->value }}
                 </p>
+
+            </div>
             @endif
         </div>
     @endif
@@ -69,11 +72,11 @@
                     @endif
 
                     @if ($feature[3] && $feature[3]->value)
-                        <p
-                            class="mt-2 feature-description text-[clamp(16px,5vw,_var(--descriptionFontSize))]"
-                        >
-                            {{ $feature[3]->value }}
-                        </p>
+                    <div
+                        class="mt-2 text-[clamp(16px,5vw,_var(--descriptionFontSize))] feature-description"
+                    >
+                        <p class="whitespace-pre-line">{{ $feature[3]->value }}</p>
+                    </div>
                     @endif
                 </div>
             @endforeach

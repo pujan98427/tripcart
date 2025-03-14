@@ -40,7 +40,7 @@
                                     </a>
                                 </figure>
                                 @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
-                                    <p class="mt-2 logo-description">{{ $layout_settings[3]->value }}</p>
+                                    <p class="mt-2 logo-description">{!! nl2br(e($layout_settings[3]->value)) !!}</p>
                                 @endif
                             </div>
                         @endif
