@@ -413,10 +413,10 @@ body .footer-credit + a{
 }
 
 .textarea-content {
-    br + br {
+     br {
         content: '';
         display: block;
-        height: 16px;
+        height: 8px;
         margin: 0; 
         padding: 0;
     }
