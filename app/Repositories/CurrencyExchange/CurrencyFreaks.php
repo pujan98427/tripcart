@@ -7,6 +7,7 @@ use App\Models\CurrencyExchangeProvider;
 
 class CurrencyFreaks extends CurrencyExchange
 {
+
     public function fetchExchangeRate(AgencyCurrencySetting $agencyCurrency)
     {
         $apiKey = $agencyCurrency->currency_exchange_provider_api_key;

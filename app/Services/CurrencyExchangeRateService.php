@@ -16,9 +16,9 @@ class CurrencyExchangeRateService
     }
 
     /**
-     * Get the exchange rate for the given currency code.
-     * @param string $currencyCode
-     * @return float
+     * Update the exchange rates for the given agency currency setting.
+     * @param AgencyCurrencySetting $agencyCurrency
+     * @return array The fetched exchange rates
      */
     public function updateExchangeRate(AgencyCurrencySetting $agencyCurrency)
     {
@@ -32,10 +32,10 @@ class CurrencyExchangeRateService
     }
 
     /**
-     * Update the exchange rate for the given provider.
+     * Update the exchange rates for the agency currency setting.
      *
-     * @param CurrencyExchangeProvider $provider
-     * @param float $exchangeRate
+     * @param AgencyCurrencySetting $agencyCurrency
+     * @param array $exchangeRate
      * @return void
      */
     private function updateRate(AgencyCurrencySetting $agencyCurrency, $exchangeRate): void

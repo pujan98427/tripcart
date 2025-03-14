@@ -14,6 +14,11 @@ abstract class CurrencyExchange
     //     $this->setConfig();
     // }
 
+    /**
+     * Create a new instance of the currency exchange provider.
+     * @param AgencyCurrencySetting $agencyCurrency
+     * @return CurrencyExchange The created currency exchange provider
+     */
     public static function create(AgencyCurrencySetting $agencyCurrency): CurrencyExchange
     {
 
@@ -36,5 +41,10 @@ abstract class CurrencyExchange
     //     ];
     // }
 
+    /**
+     * Fetch the exchange rate for the given agency currency setting.
+     * @param AgencyCurrencySetting $agencyCurrency
+     * @return array The fetched exchange rates
+     */
     abstract public function fetchExchangeRate(AgencyCurrencySetting $agencyCurrency);
 }
