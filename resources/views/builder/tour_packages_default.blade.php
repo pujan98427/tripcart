@@ -29,7 +29,7 @@
 
             @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
                 <p
-                    class="mt-2 md:mt-4 lg:text-tc_lg  section-description text-center font-medium max-w-[870px] mx-auto px-4"
+                    class="mt-2 md:mt-4 lg:text-tc_lg textarea-content section-description text-center font-medium max-w-[870px] mx-auto px-4"
                 >
                     {!! nl2br(e($layout_settings[1]->value)) !!}
                 </p>
