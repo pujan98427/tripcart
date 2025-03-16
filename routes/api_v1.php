@@ -440,7 +440,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         });
         Route::get('/notifications', [EmailNotificationController::class, 'index']);
         Route::post('/notifications', [EmailNotificationController::class, 'store']);
-        Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail']);
+        Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail'])->middleware('throttle:1,1');
         Route::delete('/notifications/{notification_id}', [EmailNotificationController::class, 'destroy']);
         Route::get('/logs', [EmailLogController::class, 'index']);
         Route::get('/logs/{email_log_id}/resend', [EmailLogController::class, 'resendEmail']);
