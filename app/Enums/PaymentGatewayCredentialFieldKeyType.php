@@ -16,4 +16,5 @@ enum PaymentGatewayCredentialFieldKeyType: string
     case PACO_ENCRYPTION_PUBLIC_KEY = 'paco_encryption_public_key';
     case PAP_INFO = 'pap_info';
     case OPR_KEY = 'opr_key';
+    case KEY_ID = 'key_id';
 }
