@@ -95,8 +95,9 @@ class GlobalIme extends Payment
 
     public function success(array $request, PaymentModel $payment): PaymentModel|null
     {
-        $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, $this->booking->user_id);
-        return $payment;
+        $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+        parent::incrementBookingCounter($payment);
+        return $payment->refresh();
     }
 
     private function getPaymentUrls($payment): array
