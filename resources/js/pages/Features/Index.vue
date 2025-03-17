@@ -240,7 +240,7 @@ const updateFeatureStatus = (section, value) => {
 
                              <!-- white Label -->
                              <div class="border relative border-base-30  rounded-lg">
-                                <span class=" font-medium absolute right-0 top-0 text-xs bg-[#F5DF3A] px-2 py-1 rounded-tr-md rounded-bl-md ">Available in Scale Plan</span>
+                                <span class=" font-medium absolute right-0 top-0 text-xs border-b border-l border-black/[0.08] bg-[#F5DF3A] px-2 py-1 rounded-tr-md rounded-bl-md ">Available in Scale Plan</span>
                                 <div class="p-4">
                                     <WhiteLabelSvg class="text-primary-100"/>
                                     <h3 class="mt-2">White Label</h3>
