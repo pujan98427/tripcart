@@ -1,24 +1,34 @@
 @push('styles')
     <style>
+        .package-content ol ,
         .package-content ul {
             list-style: none;
         }
-
+        .package-content ol ,
         .package-content ul {
             margin-left: 0;
+            padding-left:0;
+            list-style: none;
         }
 
+        .package-content ol li ,
         .package-content ul li {
             position: relative;
-            padding-left: 24px;
+            padding: 0 0  0 24px;
+
+        }
+        .package-content ul li:not(:first-child) ,
+        .package-content ol li:not(:first-child) {
+            margin-top: 4px;
         }
 
+        .package-content ol li::before ,
         .package-content ul li::before {
             background-color: #58c27d;
-            -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='18' height='14' viewBox='0 0 18 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M17 1.91577L6 12.9158L1 7.91577' stroke='%2358C27D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
-            mask-image: url("data:image/svg+xml,%3Csvg width='18' height='14' viewBox='0 0 18 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M17 1.91577L6 12.9158L1 7.91577' stroke='%2358C27D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='12' height='9' viewBox='0 0 12 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.6667 1.5L4.25004 7.91667L1.33337 5' stroke='%2312B76A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+            mask-image: url("data:image/svg+xml,%3Csvg width='12' height='9' viewBox='0 0 12 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.6667 1.5L4.25004 7.91667L1.33337 5' stroke='%2312B76A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
         }
-
+        .package-content ol li::before ,
         .package-content ul li::before {
             -webkit-mask-size: contain;
             mask-size: contain;
@@ -28,7 +38,7 @@
             height: 14px;
             content: '';
             position: absolute;
-            top: 16px;
+            top: 6px;
             left: 0;
         }
 
@@ -124,19 +134,21 @@
                                 </div>
                             @endforeach
                         </div>
-                        @if ($package->highlights?->blocks[0]->data->items)
+{{--                        @if ($package->highlights?->blocks[0]->data->items)--}}
                             <div
                                 class="border-t border-dashed border-[rgba(var(--base-color-100),0.16)] package-dash-border mt-4 mb-2">
                             </div>
-                        @endif
-                        <div class="editor-content package-content">
-                            <ul class="text-tc_xs px-4">
-                                @foreach ($package->highlights?->blocks[0]->data->items ?? [] as $item)
-                                    <li class="leading-[1.7]">
-                                        {{ $item }}
-                                    </li>
-                                @endforeach
-                            </ul>
+{{--                        @endif--}}
+                        <div class="editor-content package-content px-4 text-tc_xs">
+{{--                            <ul class="text-tc_xs px-4">--}}
+{{--                                @foreach ($package->highlights?->blocks[0]->data->items ?? [] as $item)--}}
+{{--                                    <li class="leading-[1.7]">--}}
+{{--                                        {{ $item }}--}}
+{{--                                    </li>--}}
+{{--                                @endforeach--}}
+{{--                            </ul>--}}
+                            <div id="editorJsPackageHighlight{{ $package->id }}"></div>
+                            <textarea type="hidden" id="blocksPackageHighlight{{ $package->id }}" class="hidden" name="blocks" hidden>{{ $package->highlights }}</textarea>
                         </div>
 
                     </div>
@@ -150,8 +162,7 @@
             <div x-show="$store.packageStore.selectedPackage?.id === {{ $package->id }}" x-cloak
                 class="flex border border-[rgb(var(--base-color-20))] p-2 rounded-2xl flex-col md:flex-row">
                 @if ($package->galleries->count() > 0)
-                    <div class="w-full md:max-w-[320px] lg:max-w-[250px] xl:max-w-[320px] " x-data="initCarousel($el)"
-                        x-init="init()">
+                    <div class="w-full md:max-w-[320px] lg:max-w-[250px] xl:max-w-[320px] ">
                         <div id="packageCarousel-{{ $package->id }}"
                             class="relative w-full group z-[1] slider-wrapper" data-te-carousel-init
                             data-te-ride="false">
@@ -291,56 +302,12 @@
                 editorId: "editorJsPackage{{ $package->id }}",
                 blocksId: "blocksPackage{{ $package->id }}"
             });
+        window.editors.push({
+            editorId: "editorJsPackageHighlight{{ $package->id }}",
+            blocksId: "blocksPackageHighlight{{ $package->id }}"
+        });
         @endforeach
 
-        function initCarousel(carousel) {
-            let loadPromise = null;
-
-            function load() {
-                if (loadPromise) {
-                    return loadPromise;
-                }
-
-                loadPromise = new Promise(resolve => {
-                    // Load livewire.js
-                    const script = document.createElement('script');
-                    script.type = 'module';
-                    script.src ="{{ isDevEnv() ? asset('js/livewire.js') : secure_asset('js/livewire.js') }}";
-                    script.async = true;
-                    script.onload = resolve;
-                    document.head.appendChild(script);
-                });
-
-                return loadPromise;
-            }
-
-            return {
-                init() {
-                    const initExternalScript = () => {
-                        if (this.observer) {
-                            this.observer.disconnect();
-                            this.observer = null;
-                        }
-
-                        load();
-                    }
-
-                    // Create and setup IntersectionObserver
-                    this.observer = new IntersectionObserver((entries) => {
-                        const [entry] = entries;
-                        if (entry.isIntersecting) {
-                            initExternalScript();
-                        }
-                    }, {
-                        root: null,
-                        rootMargin: '0px',
-                        threshold: 0.1 // Trigger when 10% of element is visible
-                    });
-
-                    // Start observing the carousel
-                    this.observer.observe(carousel);
-                },
-            }
-        }
     </script>
+    @vite('resources/js/livewire.js')
 @endpush

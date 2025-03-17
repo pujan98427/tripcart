@@ -320,19 +320,20 @@ class TripFrontController extends Controller
 
                 foreach ($locations as $item) {
                     $location = $item['location'];
+                    if(isset($location['name']) && $location['name']){
+                        // Add location name only if there are multiple locations for this day
+                        $xLabel = $singleLocation
+                            ? "Day {$day}"
+                            : "Day {$day} {$location['name']}";
 
-                    // Add location name only if there are multiple locations for this day
-                    $xLabel = $singleLocation
-                        ? "Day {$day}"
-                        : "Day {$day} {$location['name']}";
-
-                    $mappedAltitudeChart[] = [
-                        'x'        => $xLabel,
-                        'y'        => $location['altitude'],
-                        'place'    => $location['name'],
-                        'duration' => $item['trekDuration'],
-                        'distance' => $item['trekDistance'],
-                    ];
+                        $mappedAltitudeChart[] = [
+                            'x'        => $xLabel,
+                            'y'        => $location['altitude'],
+                            'place'    => $location['name'],
+                            'duration' => $item['trekDuration'],
+                            'distance' => $item['trekDistance'],
+                        ];
+                    }
                 }
             }
 
