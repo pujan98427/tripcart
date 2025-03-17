@@ -281,7 +281,7 @@
                 "@type": "Offer",
                 "url": "{{ trailSlash(secureURL($canonical_url)) }}",
                 "priceCurrency": "{{ $currency_code }}",
-                "price": "{{ $pricing["discount_price"] }}",
+                "price": "{{ $pricing["discount_price"]??'0.00' }}",
                 "priceValidUntil": "{{ $priceValidUntil }}",
                 "availability": "https://schema.org/InStock"
             },
