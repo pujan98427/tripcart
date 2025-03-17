@@ -184,7 +184,7 @@
                             </section>
                         @endif
 
-                        <livewire:social-media :trip="$trip" />
+                        {{-- <livewire:social-media :trip="$trip" /> --}}
                     </div>
                 </div>
 
