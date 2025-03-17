@@ -243,12 +243,12 @@
                                                             alt="nabil bank image" />
                                                     @endif
 
-                                                    @if ($paymentGateway->name == 'Cybersource')
-                                                        <img loading="lazy" width="85" height="28"
-                                                            class="max-h-[28px] object-contain"
-                                                            src="{{ asset('images/payment/visa&master.png') }}"
-                                                            alt="cybersource image" />
-                                                    @endif
+                                                        @if ($paymentGateway->name == 'Cybersource' || $paymentGateway->name == 'Global IME')
+                                                            <img loading="lazy" width="85" height="28"
+                                                                class="max-h-[28px] object-contain"
+                                                                src="{{ asset('images/payment/visa&master.png') }}"
+                                                                alt="cybersource image" />
+                                                        @endif
 
 
                                                     @if ($paymentGateway->name == 'Xendit')
@@ -258,30 +258,31 @@
                                                             alt="xendit image" />
                                                     @endif
 
-                                                    @if (
-                                                        $paymentGateway->name != 'Stripe' &&
-                                                            $paymentGateway->name != 'Nabil Bank' &&
-                                                            $paymentGateway->name != 'Authorize.Net' &&
-                                                            $paymentGateway->name != 'Himalayan Bank' &&
-                                                            $paymentGateway->name != 'Xendit' &&
-                                                            $paymentGateway->name != 'Cybersource')
-                                                        <img loading="lazy" width="32" height="32" class="max-h-32"
-                                                            src="{{ asset($paymentGateway['icon']) }}"
-                                                            alt="payment image" />
-                                                    @endif
-                                                </span>
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                    @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
-                                        <div class="mt-6">
-                                            <div class="inline-flex items-center">
-                                                <span class="inline-flex items-center">
-                                                    <input type="hidden" name="consent" value="0">
-                                                    <input class="hidden simple-checkbox" type="checkbox" value="1"
-                                                        name="consent" id="consent" />
-                                                    <label for="consent"
-                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
+                                                        @if (
+                                                            $paymentGateway->name != 'Stripe' &&
+                                                                $paymentGateway->name != 'Nabil Bank' &&
+                                                                $paymentGateway->name != 'Authorize.Net' &&
+                                                                $paymentGateway->name != 'Himalayan Bank' &&
+                                                                $paymentGateway->name != 'Xendit' &&
+                                                                $paymentGateway->name != 'Cybersource' &&
+                                                                $paymentGateway->name != 'Global IME')
+                                                            <img loading="lazy" width="32" height="32"
+                                                                class="max-h-32" src="{{ asset($paymentGateway['icon']) }}"
+                                                                alt="payment image" />
+                                                        @endif
+                                                    </span>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                        @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
+                                            <div class="mt-6">
+                                                <div class="inline-flex items-center">
+                                                    <span class="inline-flex items-center">
+                                                        <input type="hidden" name="consent" value="0">
+                                                        <input class="hidden simple-checkbox" type="checkbox"
+                                                            value="1" name="consent" id="consent" />
+                                                        <label for="consent"
+                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
 
                                                 </span>
                                                 <label
