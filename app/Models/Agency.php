@@ -309,4 +309,9 @@ class Agency extends Model
     {
         return $this->hasMany(CustomPayment::class);
     }
+
+    public function currencySetting(): HasOne
+    {
+        return $this->hasOne(AgencyCurrencySetting::class);
+    }
 }

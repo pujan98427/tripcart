@@ -6,6 +6,7 @@ use App\Http\Resources\AgencySubscriptionResource;
 use App\Http\Resources\layoutSettingMapper;
 use App\Models\Agency;
 use App\Models\AgencySubscription;
+use App\Models\Currency;
 use App\Models\GatewayMethod;
 use App\Models\PaymentGateway;
 use App\Models\PaymentLabel;
@@ -16,7 +17,6 @@ use App\Models\TripPrice;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -26,7 +26,6 @@ use App\Services\Redis\Client\RedisService as ClientRedisService;
 use App\Services\Redis\Agency\RedisService as AgencyRedisService;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Log;
 
 /**
  * Generate the throttle key.
@@ -421,9 +420,9 @@ if (!function_exists('planUsagesMapper')) {
             $storage_used_unit = 'Bytes';
         }
         $bookingLink = false;
-        if(PaymentGateway::with('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->exists()){
+        if (PaymentGateway::with('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->exists()) {
             $gatewayStatus = PaymentGateway::with('label')->whereHas('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->first();
-            if($gatewayStatus){
+            if ($gatewayStatus) {
                 $bookingLink = (bool) $gatewayStatus->label->is_active && (bool)$customBookingLink;
             }
         }
@@ -630,7 +629,7 @@ if (!function_exists('acceptedPaymentGateways')) {
     function acceptedPaymentGateways()
     {
         if (!app()->runningInConsole()) {
-            return PaymentLabel::where(['agency_id'=>agency('id'),'is_active'=>true])->select('payment_gateway_id', 'payment_label')->get();
+            return PaymentLabel::where(['agency_id' => agency('id'), 'is_active' => true])->select('payment_gateway_id', 'payment_label')->get();
         }
         return [];
     }
@@ -641,13 +640,13 @@ if (!function_exists('agencyPriceRange')) {
     {
         if (!app()->runningInConsole()) {
             $agency = agency();
-            $minPrice = TripPrice::whereHas('Trip',function($query) use ($agency){
+            $minPrice = TripPrice::whereHas('Trip', function ($query) use ($agency) {
                 $query->where('agency_id', $agency->id);
             })->min('selling_price');
-            $maxPrice = TripPrice::whereHas('Trip',function($query) use ($agency){
+            $maxPrice = TripPrice::whereHas('Trip', function ($query) use ($agency) {
                 $query->where('agency_id', $agency->id);
             })->max('selling_price');
-            return $minPrice>$maxPrice?"$maxPrice-$minPrice":"$minPrice-$maxPrice";
+            return $minPrice > $maxPrice ? "$maxPrice-$minPrice" : "$minPrice-$maxPrice";
         }
         return "";
     }
@@ -926,5 +925,73 @@ if (!function_exists('translation')) {
 
         // Return all translations if no specific word requested
         return $translations;
+    }
+
+    if (!function_exists('formatCurrency')) {
+        function formatCurrency($amount = null, $currencyCode = null)
+        {
+            $agency = userAgency() ?: agency();
+            $currencySetting = $agency->currencySetting;
+
+            if ($currencySetting) {
+                if (session('selectedCurrency')) {
+                    $currency = session('selectedCurrency');
+                } else {
+                    $currency = $currencySetting->currency;
+                }
+                // Get the display format from currency settings
+                $displayFormat = $currencySetting->display_format ?? '{currency_symbol}{amount}';
+                // If amount is null, only return currency
+                if ($amount === null) {
+                    return str_replace(
+                        ['{amount}', '{currency_code}', '{currency_symbol}'],
+                        ['', $currency->code ?? '', $currency->symbol ?? ''],
+                        $displayFormat
+                    );
+                }
+
+                if ($currencySetting->currency_id != $currency->id) {
+                    $exchangeRates = json_decode($currencySetting->exchange_rate, true);
+                    // Find the exchange rate for the selected currency
+                    $exchangeRate = 1; // Default to 1 if no exchange rate found
+                    if (is_array($exchangeRates) && !empty($exchangeRates)) {
+                        foreach ($exchangeRates as $rateData) {
+                            if (isset($rateData['currency_id']) && $rateData['currency_id'] == $currency->id && isset($rateData['exchange_rate'])) {
+                                $exchangeRate = (float)$rateData['exchange_rate'];
+                                break;
+                            }
+                        }
+                    }
+                    $amount = $amount * $exchangeRate;
+                }
+
+                // Format the amount with proper separators if settings exist
+                if ($currencySetting->decimal_separator && $currencySetting->thousand_separator) {
+                    $decimalSeparator = $currencySetting->decimal_separator;
+                    $thousandSeparator = $currencySetting->thousand_separator;
+                    $decimal = $currencySetting->decimal ?? 2;
+
+                    // Format the number with specified separators and decimals
+                    $formattedAmount = number_format(
+                        (float)$amount,
+                        $decimal,
+                        $decimalSeparator,
+                        $thousandSeparator
+                    );
+                } else {
+                    // Default formatting if no specific separators defined
+                    $formattedAmount = number_format((float)$amount, 2);
+                }
+
+                // Replace placeholders in the display format
+                $formatted = str_replace(
+                    ['{amount}', '{currency_code}', '{currency_symbol}'],
+                    [$formattedAmount, $currency->code ?? '', $currency->symbol ?? ''],
+                    $displayFormat
+                );
+
+                return $formatted;
+            }
+        }
     }
 }

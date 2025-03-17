@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Currency\AgencyCurrencyRequest;
+use App\Http\Requests\Currency\CurrencySwitcherRequest;
 use App\Http\Resources\AgencyCurrencyResource;
 use App\Models\AgencyCurrencySetting;
 use App\Models\Currency;
@@ -31,14 +33,8 @@ class CurrencyController extends Controller
         ]);
     }
 
-    public function updateAgencyCurrency(Request $request)
+    public function updateAgencyCurrency(AgencyCurrencyRequest $request)
     {
-        $request->validate([
-            'currency_id' => 'required|exists:currencies,id',
-            'display_format' => 'required|string',
-            'decimal_separator' => 'required',
-            'thousand_separator' => 'required',
-        ]);
         $agency = userAgency();
         $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->firstOrNew();
         $agencyCurrency->agency_id = $agency->id;
@@ -50,19 +46,8 @@ class CurrencyController extends Controller
         return response()->json(['message' => 'Agency currency updated successfully.']);
     }
 
-    public function updateCurrencySwitcher(Request $request)
+    public function updateCurrencySwitcher(CurrencySwitcherRequest $request)
     {
-        $request->validate([
-            'currency_exchange_provider_api_key' => 'required',
-            'auto_update_rate' => 'required|boolean',
-            'decimal' => 'required|integer',
-            'decimal_round' => 'required|boolean',
-            'display_currency_switcher' => 'required|boolean',
-            'geolocation' => 'required|boolean',
-            'sticky_switcher' => 'required|boolean',
-            'exchange_provider_id' => 'required|integer',
-        ]);
-
         /**
          * Remove duplicate exchange rates
          * Remove null currency_id and exchange_rate

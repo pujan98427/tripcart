@@ -13,4 +13,14 @@ class AgencyCurrencySetting extends Model
     {
         return $this->belongsTo(CurrencyExchangeProvider::class, 'exchange_provider_id');
     }
+
+    public function agency()
+    {
+        return $this->belongsTo(Agency::class);
+    }
+
+    public function currency()
+    {
+        return $this->belongsTo(Currency::class);
+    }
 }

@@ -65,9 +65,15 @@
             <div class="trip-price">
                 @if($pricing['starting_price'] > $pricing['discount_price'])
                 <span class="text-tc_sm font-semibold mb-1"> {{ $translations['From'] }} <del
-                        class="text-[rgba(var(--base-color-70),0.4)] crossed-price">{{$currency}}{{$pricing['starting_price']}}</del></span>
+                        class="text-[rgba(var(--base-color-70),0.4)] crossed-price">
+                        {{-- {{$currency}}{{$pricing['starting_price']}} --}}
+                        {{ formatCurrency($pricing['starting_price']) }}
+                    </del></span>
                 @endif
-                <strong class="{{($pricing['starting_price'] > $pricing['discount_price']) ? 'text-tc_2xl' : 'text-tc_4xl' }} text-[rgb(var(--base-color-100))] block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
+                <strong class="{{($pricing['starting_price'] > $pricing['discount_price']) ? 'text-tc_2xl' : 'text-tc_4xl' }} text-[rgb(var(--base-color-100))] block discount-price">
+                    {{-- {{$currency}}{{$pricing['discount_price']}} <br/> --}}
+                    {{ formatCurrency($pricing['discount_price']) }}
+                </strong>
             </div>
         @endif
         @if ($rating_value && $review_count)
