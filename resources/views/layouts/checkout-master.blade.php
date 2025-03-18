@@ -28,6 +28,7 @@
             @yield('content')
         </div>
         @livewire("scroll-to-top")
+        @livewire("google-translate")
         <footer class="footer m-[var(--section-spacing)]">
             @livewire("footer")
         </footer>

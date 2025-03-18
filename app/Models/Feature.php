@@ -24,6 +24,7 @@ class Feature extends Model
         'is_altitude_chart_enabled',
         'is_itinerary_info_enabled',
         'is_notice_bar_enabled',
+        'is_google_translate_enabled',
         'custom_scripts_header',
         'custom_scripts_body',
         'custom_scripts_footer',

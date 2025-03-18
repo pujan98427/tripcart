@@ -31,6 +31,7 @@
             {{ $slot }}
         </div>
         @livewire("scroll-to-top")
+        @livewire("google-translate")
         <footer class="footer m-[var(--section-spacing)]">
             @livewire("top-footer")
             @livewire("mid-footer")
