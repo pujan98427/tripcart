@@ -484,10 +484,8 @@
 
         document.querySelector('#rzp-button1').addEventListener('click', function(e) {
             e.preventDefault();
-            console.log('rzp-button1');
             if (validationCheck()) {
                 // sending the total price to the razor pay in smallest units as per the documentation
-                console.log('validation checked');
                 const currencyExponents = {
                     "AED": 2, "ALL": 2, "AMD": 2, "ARS": 2, "AUD": 2, "AWG": 2, "AZN": 2,
                     "BAM": 2, "BBD": 2, "BDT": 2, "BGN": 2, "BHD": 3, "BIF": 0, "BMD": 2,
