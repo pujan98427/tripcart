@@ -215,7 +215,7 @@ class CheckoutController extends Controller
             }
         }
 
-        $agencyImage = $this->getAgencyImage() ?? '';
+        $agencyImage = getAgencyLogo() ?? '';
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'razor_pay_keys', 'currencySymbol', 'agencyImage'));
     }
 
@@ -411,22 +411,5 @@ class CheckoutController extends Controller
         }
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
-    }
-
-    /*
-    * Agency logo
-    */
-    private function getAgencyImage(): string|null
-    {
-        $ls = layoutSettings();
-        $logo = null;
-        if (
-            $siteLogo = collect($ls)
-            ->where("slug", "site_logo")
-            ->first()
-        ) {
-            $logo = $siteLogo["options"]["path"];
-        }
-        return $logo;
     }
 }

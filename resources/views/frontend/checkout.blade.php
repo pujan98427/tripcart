@@ -258,6 +258,13 @@
                                                             alt="xendit image" />
                                                     @endif
 
+                                                    @if ($paymentGateway->name == 'Razor Pay')
+                                                        <img loading="lazy" width="185" height="28"
+                                                            class="max-h-[28px] object-contain"
+                                                            src="{{ asset('images/payment/payWithRazorPay.png') }}"
+                                                            alt="razor pay image" />
+                                                    @endif
+
                                                         @if (
                                                             $paymentGateway->name != 'Stripe' &&
                                                                 $paymentGateway->name != 'Nabil Bank' &&
@@ -265,7 +272,8 @@
                                                                 $paymentGateway->name != 'Himalayan Bank' &&
                                                                 $paymentGateway->name != 'Xendit' &&
                                                                 $paymentGateway->name != 'Cybersource' &&
-                                                                $paymentGateway->name != 'Global IME')
+                                                                $paymentGateway->name != 'Global IME' &&
+                                                                $paymentGateway->name != 'Razor Pay')
                                                             <img loading="lazy" width="32" height="32"
                                                                 class="max-h-32" src="{{ asset($paymentGateway['icon']) }}"
                                                                 alt="payment image" />
@@ -371,7 +379,7 @@
         <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" charset="utf-8" id="authorizenet-acceptui-js">
         </script>
     @endif
-        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script>
         let totalPrice = null;
         Livewire.on('totalPriceCalculated', function(total) {
@@ -639,13 +647,13 @@
                     "currency": "{{ $currencySymbol }}",
                     "name": "{{ $trip->name }}",
                     "description": "Booking for {{ $trip->name }}",
-                    "image": "{{ $agencyImage }}",
+                    "image": "{{ getAgencyLogo() ?? '' }}",
                     "handler": function (response){
                         // sending the payment id for verification of payment
                         const hiddenInput = document.createElement('input');
                         hiddenInput.type = 'hidden';
-                        hiddenInput.name = 'razorpay_payment_id'; // Change this to your desired field name
-                        hiddenInput.value = response.razorpay_payment_id; // Change this to your desired value
+                        hiddenInput.name = 'razorpay_payment_id';
+                        hiddenInput.value = response.razorpay_payment_id;
                         document.getElementById('checkout-form').appendChild(hiddenInput);
                         if(response && response.razorpay_payment_id){
                             checkoutLoader.style.display = "flex";

@@ -281,6 +281,22 @@ if (!function_exists('layoutSettings')) {
     }
 }
 
+if (!function_exists('getAgencyLogo')) {
+    function getAgencyLogo()
+    {
+        $ls = layoutSettings();
+        $logo = null;
+        if (
+            $siteLogo = collect($ls)
+            ->where("slug", "site_logo")
+            ->first()
+        ) {
+            $logo = $siteLogo["options"]["path"];
+        }
+        return $logo;
+    }
+}
+
 if (!function_exists('isExceeded')) {
     function isExceeded($feature = '', $agencyID = null)
     {
