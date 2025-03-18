@@ -17,7 +17,6 @@
                                 width="{{ property_exists($affiliation[0]->value,'width')? $affiliation[0]->value->width : '188' }}"
                                 height="{{ property_exists($affiliation[0]->value,'height')? $affiliation[0]->value->height : '27' }}"
                                 title="{{ $affiliation[1]->value }}"
-                                crossOrigin ="anonymous"
                             />
                         </a>
                     </figure>
