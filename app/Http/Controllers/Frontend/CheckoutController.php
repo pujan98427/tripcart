@@ -221,7 +221,6 @@ class CheckoutController extends Controller
 
     public function store(StoreBookingRequest $request)
     {
-        // dd($request->all());
         $agency = agency();
         $navigations = agency()->navigationMenuProvider();
 
@@ -399,6 +398,9 @@ class CheckoutController extends Controller
             $fullPaymentDiscount
         );
 
+        if($request->razorpay_payment_id){
+            Session::put("booking_razor_pay_$booking->id", $request->razorpay_payment_id);
+        }
         if ($appliedCoupon) {
             CouponUseLog::create([
                 'coupon_id' => $appliedCoupon->id,
