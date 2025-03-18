@@ -17,12 +17,15 @@ class RazorPay extends Payment
     public function processPayment(): string
     {
         $paymentId = Session::get("booking_razor_pay_{$this->booking->id}");
-        $this->url = env('RAZOR_PAY_API_URL', "https://api.razorpay.com/v1/payments/$paymentId");
         $this->setConfig();
+        $payment = $this->createPayment(PaymentStatusType::STARTED);
+        if(!$paymentId){
+            return route('payments.cancel', ['paymentId' => encrypt($payment->id)]);
+        }
+        $this->url = env('RAZOR_PAY_API_URL', "https://api.razorpay.com/v1/payments/$paymentId");
 
         $response = Http::withBasicAuth($this->config['key_id'], $this->config['secret_key'])
             ->get($this->url);
-        $payment = $this->createPayment(PaymentStatusType::PENDING);
 
         $responseData= $response->json();
 
