@@ -464,7 +464,8 @@ class AgencyController extends Controller
                 $agency->id,
                 "inquiryForm",
                 TripInquiryForm::class,
-                'button_label'
+                'button_label',
+                'button_label_mobile'
             );
             $this->saveFormData(
                 $request,
@@ -472,6 +473,7 @@ class AgencyController extends Controller
                 "soldOutForm",
                 TripSoldOutForm::class,
                 'sold_out_button_label'
+
             );
 
             //store whatsapp number
@@ -547,15 +549,16 @@ class AgencyController extends Controller
             return ApiResponse::error([], $e->getMessage());
         }
     }
-    public function saveFormData($request, $agencyId, $formType, $className, $btnLabel)
+    public function saveFormData($request, $agencyId, $formType, $className, $btnLabel, $btnLabelMobile=null)
     {
+
         if ($request->has($formType) && !empty($request->$formType) && $customForm = CustomForm::where([
             'agency_id' => $agencyId,
             'slug' => $request->$formType['slug']
         ])->first()) {
             $className::updateOrCreate(
                 ['agency_id' => $agencyId],
-                ['custom_form_id' => $customForm->id, 'button_label' => $request->$btnLabel ?? 'Ask a Question']
+                ['custom_form_id' => $customForm->id, 'button_label' => $request->$btnLabel ?? 'Ask a Question', 'button_label_mobile' => $request[$btnLabelMobile] ?? 'Need help with booking?']
             );
         } else {
             $form = $className::where('agency_id', $agencyId)->first();

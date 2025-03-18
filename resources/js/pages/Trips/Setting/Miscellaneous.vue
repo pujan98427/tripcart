@@ -36,6 +36,7 @@ const roundOffDiscount = ref(1);
 const itineraryToggle = ref(0);
 const soldOutButtonLabel = ref("Sold Out");
 const buttonLabel = ref("Ask a Question");
+const inquiryFormLabelMobile = ref("Need help with booking?");
 const displayWhatsAppInfo = ref(false);
 const whatsAppInfo = ref({
     name: "",
@@ -94,6 +95,7 @@ async function fetchInquiryForm() {
                     slug: inquiryData.slug
                 };
                 buttonLabel.value = inquiryData.button_label;
+                inquiryFormLabelMobile.value = inquiryData.button_label_mobile;
             } else {
                 inquiryForm.value = customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {};
             }
@@ -122,6 +124,7 @@ async function submitForm() {
             description: description.value,
             inquiryForm: inquiryForm.value,
             button_label: buttonLabel.value,
+            button_label_mobile: inquiryFormLabelMobile.value,
             soldOutForm: soldOutForm.value,
             sold_out_button_label: soldOutButtonLabel.value,
             roundOffDiscount: roundOffDiscount.value,
@@ -252,7 +255,25 @@ onBeforeMount(async () => {
                                 />
                             </div>
                         </div>
-
+                        <div
+                            class="flex flex-col items-center tablet-md:flex-row gap-4"
+                        >
+                            <div class="basis-[248px]">
+                                <label
+                                    class="text-sm font-semibold text-base-100 block"
+                                    for="email_address"
+                                >
+                                Inquiry Form Label (Mobile)
+                                </label>
+                            </div>
+                            <div class=" w-full">
+                                <Input
+                                    v-model="inquiryFormLabelMobile"
+                                    type="text"
+                                    placeholder="Enter Inquiry Form Label (Mobile)"
+                                />
+                            </div>
+                        </div>
                         <!-- sold out form-->
                         <div class="border-t border-base-30"></div>
                         <div class="">

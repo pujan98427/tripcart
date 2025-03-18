@@ -215,17 +215,34 @@
 
                     @if ($pricing['discount_price'] || $pricing['starting_price'])
                         <div class="">
-                            @if ($pricing['starting_price'] > $pricing['discount_price'])
-                                <span class="text-tc_xs font-semibold mb-1">
-                                    {{ $translations['From'] }}
-                                    <del class="text-[rgb(var(--base-color-40))]">
-                                        {{ $currency }}{{ $pricing['starting_price'] }}
-                                    </del>
-                                </span>
-                            @endif
-                            <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
-                                {{ $currency }}{{ $pricing['discount_price'] }}
-                            </strong>
+                            <div class="">
+                                @if ($pricing['starting_price'] > $pricing['discount_price'])
+                                    <span class="text-tc_xs font-semibold mb-1">
+                                        {{ $translations['From'] }}
+                                        <del class="text-[rgb(var(--base-color-40))]">
+                                            {{ $currency }}{{ $pricing['starting_price'] }}
+                                        </del>
+                                    </span>
+                                @endif
+                                <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
+                                    {{ $currency }}{{ $pricing['discount_price'] }}
+                                </strong>
+
+                            </div>
+                            <div class="">
+                                @if ($pricing['starting_price'] > $pricing['discount_price'])
+                                    <span class="text-tc_xs font-semibold mb-1">
+                                        {{ $translations['From'] }}
+                                        <del class="text-[rgb(var(--base-color-40))]">
+                                            {{ $currency }}{{ $pricing['starting_price'] }}
+                                        </del>
+                                    </span>
+                                @endif
+                                <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
+                                    {{ $currency }}{{ $pricing['discount_price'] }}
+                                </strong>
+
+                            </div>
                         </div>
                     @endif
                     @if (!$show_custom_booking_link)
@@ -255,26 +272,7 @@
                                     </x-button>
                                 @endif
 
-                                {{--
-                                        @if ($isChooseDateButtonEnabled)
-                                        @if ($tripType == 'single day')
-                                        <x-button
-                                        x-on:click="toggleDate = !toggleDate"
-                                        class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
-                                        >
-                                        Choose your date
-                                        </x-button>
-                                        @else
-                                        <x-button
-                                        link="true"
-                                        href="#availability"
-                                        class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
-                                        >
-                                        Choose your date
-                                        </x-button>
-                                        @endif
-                                        @endif
-                                    --}}
+                                
                             </div>
                         @endif
                     @else
@@ -282,6 +280,17 @@
                             :custom_booking_link="$custom_booking_link" />
 
                     @endif
+                </div>
+                <div class=" text-center">
+                    <p>
+                        <span class="text-tc_sm text-[rgb(var(--base-color-100))]">
+                            {{$inquiryFormInfo['button_label_mobile']??'Need help with booking?'}}
+                        </span>
+                        <button type="button" id="ask-qstn-btn" x-on:click="loadRecaptcha(); modal = !modal" outline="true"
+                                class=" inquire-btn-mobile  text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out ">
+                                    {{$inquiryFormInfo['button_label']??'Ask a Question'}}
+                                </button>
+                    </p>
                 </div>
             </div>
         @endif
