@@ -76,6 +76,7 @@
                 </strong>
             </div>
         @endif
+
         @if ($rating_value && $review_count)
             <a href="#review" class="flex gap-2  group items-center flex-wrap flex-row {{ $pricing['starting_price'] ? 'mt-2' : ''}} ">
                 <span class="relative">

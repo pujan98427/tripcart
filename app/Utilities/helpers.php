@@ -937,7 +937,7 @@ if (!function_exists('translation')) {
                 $response = Http::get("http://ip-api.com/json");
                 if ($response->successful()) {
                     $data = $response->json();
-                    dd($data);
+                    // dd($data);
                     $currencyInfo = null;
                     if (isset($data['currency'])) {
                         $currencyInfo = Currency::where('code', $data['currency'])->first();
