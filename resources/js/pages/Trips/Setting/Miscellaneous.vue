@@ -23,6 +23,8 @@ import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import ValidationError from "@/components/ValidationError.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
 
 const toast = createToaster();
 const submitting = ref(false);
@@ -546,9 +548,21 @@ onBeforeMount(async () => {
                             >
                                 <div class="basis-[248px]">
                                     <label
-                                        class="text-sm font-semibold text-base-100 block"
+                                        class="flex items-center gap-1 text-sm font-semibold text-base-100"
                                     >
-                                        Make Sticky 
+                                        Make Sticky
+                                        <span
+                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                        >
+                                            <HelpToolSvg />
+                                            <ToolTip
+                                                class="!z-[99999]"
+                                                :centerMode="true"
+                                                :bottomMode="true"
+                                            >
+                                            This feature makes the WhatsApp section sticky along with the pricing widget on your tour page.
+                                            </ToolTip>
+                                        </span>
                                     </label>
                                 </div>
                                 <div class=" w-full">
