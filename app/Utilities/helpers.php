@@ -965,6 +965,11 @@ if (!function_exists('translation')) {
                     $amount = $amount * $exchangeRate;
                 }
 
+                // Apply decimal rounding if enabled
+                if (isset($currencySetting->decimal_round) && $currencySetting->decimal_round) {
+                    $amount = round($amount);
+                }
+
                 // Format the amount with proper separators if settings exist
                 if ($currencySetting->decimal_separator && $currencySetting->thousand_separator) {
                     $decimalSeparator = $currencySetting->decimal_separator;

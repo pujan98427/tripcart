@@ -1175,7 +1175,9 @@
                                                                     <strong
                                                                         class="text-tc_sm actual-price text-[rgb(var(--base-color-100))] mb-2">
                                                                         @if ($trip->defaultPrice !== null && $trip->duration_value_day)
-                                                                            {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
+                                                                        @php $pricePerDay = ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) @endphp
+                                                                        {{ formatCurrency($pricePerDay) }}
+                                                                            {{-- {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }} --}}
                                                                         @endif
                                                                     </strong>
                                                                 @endif
@@ -1210,7 +1212,8 @@
                                                                         {{ $translations['From'] }}
                                                                         <del class="text-[#DE2D2D]">
                                                                             @if ($trip->defaultPrice !== null)
-                                                                                {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
+                                                                            {{ formatCurrency($trip->defaultPrice->crossed_price) }}
+                                                                                {{-- {{ $currency }}{{ $trip->defaultPrice->crossed_price }} --}}
                                                                             @endif
                                                                         </del>
                                                                     </p>
@@ -1218,7 +1221,8 @@
                                                                 <strong
                                                                     class="text-tc_lg price text-[rgb(var(--base-color-100))]">
                                                                     @if ($trip->defaultPrice !== null)
-                                                                        {{ $currency }}{{ $trip->defaultPrice->selling_price }}
+                                                                        {{ formatCurrency($trip->defaultPrice->selling_price) }}
+                                                                        {{-- {{ $currency }}{{ $trip->defaultPrice->selling_price }} --}}
                                                                     @endif
                                                                 </strong>
                                                                 @if ($trip->defaultPrice->crossed_price)
@@ -1226,7 +1230,8 @@
                                                                         class="text-tc_xxs cross-price font-medium text-[rgb(var(--base-color-100))]">
                                                                         {{ $translations['You save'] }}
                                                                         @if ($trip->defaultPrice !== null)
-                                                                            {{ $currency }}{{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }}
+                                                                        {{ formatCurrency($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) }}
+                                                                            {{-- {{ $currency }}{{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }} --}}
                                                                         @endif
                                                                     </p>
                                                                 @endif

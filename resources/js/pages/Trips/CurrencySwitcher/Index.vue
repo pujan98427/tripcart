@@ -35,28 +35,31 @@ onMounted(async () => {
     <Layout>
         <Header />
         <AsideMenu />
-        <main
-            class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
-        >
-            <section class="max-w-[1139px] p-8 bg-white mx-auto">
-                <h2 class="text-3xl text-base-90">Currency Setting</h2>
-                <div class="mt-6">
-                    <div class="border-b border-base-30 mb-6">
-                        <nav aria-label="Tabs" class="-mb-px flex space-x-3">
-                            <button
-                                v-for="(item, index) in tabs"
-                                :key="index"
-                                :class="[
-                                    currentTab === item.current
-                                        ? 'border-primary-100 text-primary-100'
-                                        : ' border-base-30 hover:border-primary-100 hover:text-primary-100 text-base-50',
-                                    'inline-flex items-center border-b text-sm px-1 pb-2.5 text-This is whatsm font-medium',
-                                ]"
-                                @click.prevent="toggleHandler(item.current)"
+        <main class="pl-[282px] bg-white">
+            <section class="bg-white">
+                <div class="max-w-[1139px] mx-auto px-8 pt-8">
+                    <h2 class="text-3xl text-base-90">Currency Setting</h2>
+                    <div class="mt-6">
+                        <div class="border-b border-base-30 mb-6">
+                            <nav
+                                aria-label="Tabs"
+                                class="-mb-px flex space-x-3"
                             >
-                                {{ item.label }}
-                            </button>
-                        </nav>
+                                <button
+                                    v-for="(item, index) in tabs"
+                                    :key="index"
+                                    :class="[
+                                        currentTab === item.current
+                                            ? 'border-primary-100 text-primary-100'
+                                            : ' border-base-30 hover:border-primary-100 hover:text-primary-100 text-base-50',
+                                        'inline-flex items-center border-b text-sm px-1 pb-2.5 text-This is whatsm font-medium',
+                                    ]"
+                                    @click.prevent="toggleHandler(item.current)"
+                                >
+                                    {{ item.label }}
+                                </button>
+                            </nav>
+                        </div>
                     </div>
                 </div>
                 <div>

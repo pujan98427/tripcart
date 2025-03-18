@@ -52,7 +52,7 @@ const saveCurrencySetting = async () => {
 </script>
 
 <template>
-    <div class="space-y-5">
+    <div class="space-y-5 max-w-[1139px] mx-auto px-8">
         <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
             <div
                 class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
@@ -146,15 +146,15 @@ const saveCurrencySetting = async () => {
             </div>
         </div>
     </div>
-    <div
-        class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
-    ></div>
-    <Button
-        class="px-6 py-2"
-        type="submit"
-        :loading="submitting"
-        @click.prevent="saveCurrencySetting"
-    >
-        Save</Button
-    >
+    <div class="border-t border-base-30 my-6"></div>
+    <div class="max-w-[1139px] mx-auto px-8">
+        <Button
+            class="px-6 py-2"
+            type="submit"
+            :loading="submitting"
+            @click.prevent="saveCurrencySetting"
+        >
+            Save</Button
+        >
+    </div>
 </template>

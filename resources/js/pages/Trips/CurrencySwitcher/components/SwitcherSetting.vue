@@ -81,262 +81,266 @@ onMounted(() => {
 
 <template>
     <div class="space-y-5">
-        <AlertBox class="mb-5">
-            Set up multiple currency options so customers can view prices in
-            their local currency.
-        </AlertBox>
-        <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
-            <div
-                class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
-            >
-                <label
-                    class="flex items-center gap-1 text-sm font-semibold text-base-100"
+        <div class="max-w-[1139px] mx-auto px-8">
+            <AlertBox class="mb-5">
+                Set up multiple currency options so customers can view prices in
+                their local currency.
+            </AlertBox>
+            <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
+                <div
+                    class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
                 >
-                    Display Currency Switcher
-                    <span
-                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                    <label
+                        class="flex items-center gap-1 text-sm font-semibold text-base-100"
                     >
-                        <HelpToolSvg />
-                        <ToolTip
-                            class="!z-[99999]"
-                            :centerMode="true"
-                            :bottomMode="true"
+                        Display Currency Switcher
+                        <span
+                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                         >
-                            {{ tooltips.displayCurrencySwitcher }}
-                        </ToolTip>
-                    </span>
-                </label>
-            </div>
-            <div class="flex-1">
-                <switch-toggle
-                    @click.prevent="toggleDisplayCurrencySwitcher"
-                    v-model="props.agencyCurrency.display_currency_switcher"
-                />
+                            <HelpToolSvg />
+                            <ToolTip
+                                class="!z-[99999]"
+                                :centerMode="true"
+                                :bottomMode="true"
+                            >
+                                {{ tooltips.displayCurrencySwitcher }}
+                            </ToolTip>
+                        </span>
+                    </label>
+                </div>
+                <div class="flex-1">
+                    <switch-toggle
+                        @click.prevent="toggleDisplayCurrencySwitcher"
+                        v-model="props.agencyCurrency.display_currency_switcher"
+                    />
+                </div>
             </div>
         </div>
         <div v-if="props.agencyCurrency.display_currency_switcher">
-            <div
-                class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg"
-            >
+            <div class="px-8 max-w-[1139px] mx-auto">
                 <div
-                    class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
+                    class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg"
                 >
                     <div
-                        class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+                        class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
                     >
-                        <label
-                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                        <div
+                            class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
                         >
-                            Sticky Switcher
-                            <span
-                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                            <label
+                                class="flex items-center gap-1 text-sm font-semibold text-base-100"
                             >
-                                <HelpToolSvg />
-                                <ToolTip
-                                    class="!z-[99999]"
-                                    :centerMode="true"
-                                    :bottomMode="true"
+                                Sticky Switcher
+                                <span
+                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                 >
-                                    {{ tooltips.stickySwitcher }}
-                                </ToolTip>
-                            </span>
-                        </label>
+                                    <HelpToolSvg />
+                                    <ToolTip
+                                        class="!z-[99999]"
+                                        :centerMode="true"
+                                        :bottomMode="true"
+                                    >
+                                        {{ tooltips.stickySwitcher }}
+                                    </ToolTip>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="flex-1">
+                            <switch-toggle
+                                v-model="props.agencyCurrency.sticky_switcher"
+                            />
+                        </div>
                     </div>
-                    <div class="flex-1">
-                        <switch-toggle
-                            v-model="props.agencyCurrency.sticky_switcher"
-                        />
-                    </div>
-                </div>
-                <div
-                    class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
-                >
                     <div
-                        class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+                        class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
                     >
-                        <label
-                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                        <div
+                            class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
                         >
-                            Choose Provider
-                        </label>
-                    </div>
-                    <div class="flex-1">
-                        <v-select
-                            v-model="props.agencyCurrency.exchange_provider_id"
-                            :options="currencyStore.providers"
-                            label="provider_name"
-                            :reduce="(provider) => provider.id"
-                            :clearable="false"
-                            class="max-w-[320px] text-sm bg-white"
-                            placeholder="Select"
-                            @update:model-value="updateProvider"
-                            required
-                        >
-                            <template #no-options>
-                                <span></span>
-                            </template>
-                        </v-select>
-                    </div>
-                </div>
-                <div
-                    class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
-                >
-                    <div
-                        class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
-                    >
-                        <label
-                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
-                        >
-                            API Key
-                        </label>
-                    </div>
-                    <div class="flex-1">
-                        <Input
-                            v-model="
-                                props.agencyCurrency
-                                    .currency_exchange_provider_api_key
-                            "
-                            placeholder="Enter API Key"
-                        />
-                        <span class="mt-1 text-sm text-base-70 leading-7"
-                            >Get an API key
-                            <a
-                                href="#"
-                                target="_blank"
-                                class="text-primary-100 underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
+                            <label
+                                class="flex items-center gap-1 text-sm font-semibold text-base-100"
                             >
-                                from here
-                            </a>
-                        </span>
-                    </div>
-                </div>
-                <div
-                    class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
-                >
-                    <div
-                        class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
-                    >
-                        <label
-                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
-                        >
-                            Decimals
-                            <span
-                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                Choose Provider
+                            </label>
+                        </div>
+                        <div class="flex-1">
+                            <v-select
+                                v-model="
+                                    props.agencyCurrency.exchange_provider_id
+                                "
+                                :options="currencyStore.providers"
+                                label="provider_name"
+                                :reduce="(provider) => provider.id"
+                                :clearable="false"
+                                class="max-w-[320px] text-sm bg-white"
+                                placeholder="Select"
+                                @update:model-value="updateProvider"
+                                required
                             >
-                                <HelpToolSvg />
-                                <ToolTip
-                                    class="!z-[99999]"
-                                    :centerMode="true"
-                                    :bottomMode="true"
+                                <template #no-options>
+                                    <span></span>
+                                </template>
+                            </v-select>
+                        </div>
+                    </div>
+                    <div
+                        class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
+                    >
+                        <div
+                            class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                            >
+                                API Key
+                            </label>
+                        </div>
+                        <div class="flex-1">
+                            <Input
+                                v-model="
+                                    props.agencyCurrency
+                                        .currency_exchange_provider_api_key
+                                "
+                                placeholder="Enter API Key"
+                            />
+                            <span class="mt-1 text-sm text-base-70 leading-7"
+                                >Get an API key
+                                <a
+                                    href="#"
+                                    target="_blank"
+                                    class="text-primary-100 underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
                                 >
-                                    {{ tooltips.decimalPlaces }}
-                                </ToolTip>
+                                    from here
+                                </a>
                             </span>
-                        </label>
+                        </div>
                     </div>
-                    <div class="flex-1">
-                        <Input
-                            v-model="props.agencyCurrency.decimal"
-                            class="max-w-[152px] bg-white"
-                            placeholder="Enter Decimal Places"
-                        />
-                    </div>
-                </div>
-                <div
-                    class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
-                >
                     <div
-                        class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+                        class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
                     >
-                        <label
-                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                        <div
+                            class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
                         >
-                            Decimal Round
-                            <span
-                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                            <label
+                                class="flex items-center gap-1 text-sm font-semibold text-base-100"
                             >
-                                <HelpToolSvg />
-                                <ToolTip
-                                    class="!z-[99999]"
-                                    :centerMode="true"
-                                    :bottomMode="true"
+                                Decimals
+                                <span
+                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                 >
-                                    {{ tooltips.decimalRound }}
-                                </ToolTip>
-                            </span>
-                        </label>
+                                    <HelpToolSvg />
+                                    <ToolTip
+                                        class="!z-[99999]"
+                                        :centerMode="true"
+                                        :bottomMode="true"
+                                    >
+                                        {{ tooltips.decimalPlaces }}
+                                    </ToolTip>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="flex-1">
+                            <Input
+                                v-model="props.agencyCurrency.decimal"
+                                class="max-w-[152px] bg-white"
+                                placeholder="Enter Decimal Places"
+                            />
+                        </div>
                     </div>
-                    <div class="flex-1">
-                        <switch-toggle
-                            v-model="props.agencyCurrency.decimal_round"
-                        />
-                    </div>
-                </div>
-                <div
-                    class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
-                >
                     <div
-                        class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+                        class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
                     >
-                        <label
-                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                        <div
+                            class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
                         >
-                            Geolocate
-                            <span
-                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                            <label
+                                class="flex items-center gap-1 text-sm font-semibold text-base-100"
                             >
-                                <HelpToolSvg />
-                                <ToolTip
-                                    class="!z-[99999]"
-                                    :centerMode="true"
-                                    :bottomMode="true"
+                                Decimal Round
+                                <span
+                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                 >
-                                    {{ tooltips.geolocate }}
-                                </ToolTip>
-                            </span>
-                        </label>
+                                    <HelpToolSvg />
+                                    <ToolTip
+                                        class="!z-[99999]"
+                                        :centerMode="true"
+                                        :bottomMode="true"
+                                    >
+                                        {{ tooltips.decimalRound }}
+                                    </ToolTip>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="flex-1">
+                            <switch-toggle
+                                v-model="props.agencyCurrency.decimal_round"
+                            />
+                        </div>
                     </div>
-                    <div class="flex-1">
-                        <switch-toggle
-                            v-model="props.agencyCurrency.geolocation"
-                        />
-                    </div>
-                </div>
-                <div
-                    class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
-                >
                     <div
-                        class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+                        class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
                     >
-                        <label
-                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                        <div
+                            class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
                         >
-                            Auto Update Rates
-                            <span
-                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                            <label
+                                class="flex items-center gap-1 text-sm font-semibold text-base-100"
                             >
-                                <HelpToolSvg />
-                                <ToolTip
-                                    class="!z-[99999]"
-                                    :centerMode="true"
-                                    :bottomMode="true"
+                                Geolocate
+                                <span
+                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                 >
-                                    {{ tooltips.autoUpdateRates }}
-                                </ToolTip>
-                            </span>
-                        </label>
+                                    <HelpToolSvg />
+                                    <ToolTip
+                                        class="!z-[99999]"
+                                        :centerMode="true"
+                                        :bottomMode="true"
+                                    >
+                                        {{ tooltips.geolocate }}
+                                    </ToolTip>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="flex-1">
+                            <switch-toggle
+                                v-model="props.agencyCurrency.geolocation"
+                            />
+                        </div>
                     </div>
-                    <div class="flex-1">
-                        <switch-toggle
-                            v-model="props.agencyCurrency.auto_update_rate"
-                        />
+                    <div
+                        class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8"
+                    >
+                        <div
+                            class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                            >
+                                Auto Update Rates
+                                <span
+                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                >
+                                    <HelpToolSvg />
+                                    <ToolTip
+                                        class="!z-[99999]"
+                                        :centerMode="true"
+                                        :bottomMode="true"
+                                    >
+                                        {{ tooltips.autoUpdateRates }}
+                                    </ToolTip>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="flex-1">
+                            <switch-toggle
+                                v-model="props.agencyCurrency.auto_update_rate"
+                            />
+                        </div>
                     </div>
                 </div>
             </div>
-            <div
-                class="border-t border-base-20 mt-7 mb-8 mx-[calc(50%_-_50vw)] w-screen"
-            ></div>
-            <div class="space-y-5">
+            <div class="border-t border-base-20 mt-7 mb-8"></div>
+            <div class="space-y-5 max-w-[1139px] mx-auto px-8">
                 <div class="flex items-center justify-between flex-wrap gap-4">
                     <h3 class="text-base-100 font-semibold">
                         Manage Currencies
@@ -366,13 +370,17 @@ onMounted(() => {
                 />
             </div>
             <div
-                class="border-t border-base-20 mt-7 mb-8 mx-[calc(50%_-_50vw)] w-screen"
-            ></div>
-            <Button
-                :loading="submitting"
-                @click.prevent="saveCurrencySwitcherSetting"
-                >Save</Button
+                class="mt-7 sticky bottom-0 left-0 z-[9999] bg-white shadow-[0px_-18px_54px_-30px_#0000001A]"
             >
+                <div class="border-t border-base-20 mb-8"></div>
+                <div class="max-w-[1139px] mx-auto px-8 pb-8">
+                    <Button
+                        :loading="submitting"
+                        @click.prevent="saveCurrencySwitcherSetting"
+                        >Save</Button
+                    >
+                </div>
+            </div>
         </div>
     </div>
 </template>

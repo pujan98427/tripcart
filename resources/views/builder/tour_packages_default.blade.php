@@ -142,7 +142,8 @@
                                                         <del
                                                             class="text-tc_xs text-alert-red block crossed-price"
                                                         >
-                                                            {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
+                                                        {{ formatCurrency($trip->defaultPrice->crossed_price) }}
+                                                            {{-- {{ $currency }}{{ $trip->defaultPrice->crossed_price }} --}}
                                                         </del>
                                                     @endif
 
@@ -150,7 +151,8 @@
                                                         <strong
                                                             class="text-tc_xl block selling-price"
                                                         >
-                                                            {{ $currency }}{{ $trip->defaultPrice->selling_price }}
+                                                        {{ formatCurrency($trip->defaultPrice->selling_price) }}
+                                                            {{-- {{ $currency }}{{ $trip->defaultPrice->selling_price }} --}}
                                                         </strong>
                                                     @endif
                                                 </span>
