@@ -188,6 +188,8 @@ class TripFrontController extends Controller
                         }
                     }
                     $altitudeChart = $this->getAltitudeChart($trip['id'],$agency->id);
+                    $whatsapp_info = $contactNumbers->where('type', 'whatsapp')->first();
+
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
                         'pageable'            => $pagable,
@@ -244,6 +246,7 @@ class TripFrontController extends Controller
                         "custom_booking_link" => $custom_booking_link,
                         "packages"            => $packages,
                         "altitudeChart"       => $altitudeChart,
+                        "whatsapp_info"       => $whatsapp_info,
                     ]);
                 }
             }
