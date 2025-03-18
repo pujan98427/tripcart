@@ -143,6 +143,7 @@ class FeatureController extends Controller
             'itinerary_info' => 'is_itinerary_info_enabled',
             'notice_bar' => 'is_notice_bar_enabled',
             'white_label' => 'is_white_label_enabled',
+            'social_sharing' => 'is_social_sharing_enabled',
         ];
 
         $dbField = $sections[$request->section] ?? null;
