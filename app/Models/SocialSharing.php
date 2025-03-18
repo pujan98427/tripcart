@@ -17,6 +17,7 @@ class SocialSharing extends Model
     protected $casts = [
         'enabled' => 'boolean',
     ];
+    protected $table = 'social_sharing';
 
     public function agency()
     {

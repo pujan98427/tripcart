@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('social_sharing', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('agency_id')->constrained('agencies');
             $table->string('name');
             $table->boolean('enabled');
             $table->integer('order');
-            $table->foreignId('agency_id')->constrained('agencies');
+            $table->timestamps();
         });
     }
 
