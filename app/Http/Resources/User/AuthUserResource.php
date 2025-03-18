@@ -65,7 +65,7 @@ class AuthUserResource extends JsonResource
             }
         }
         $hasSubscription = $this->agencySubscriptions()->count() > 0;
-        $currencDetails = $agency && $agency->currency ? currencyDetails($agency->currency):[];
+        $currencDetails = $agency && $agency->currency ? currencyDetails($agency->currency) : [];
         return [
             'id' => $this->id,
             '_agency_key' => sha1($this->agency_id),
@@ -83,7 +83,7 @@ class AuthUserResource extends JsonResource
             'domain' => $agency ? $agency->domain : '',
             'has_custom_domain' => $agency ? $agency->has_custom_domain : 0,
             'custom_domain' => $agency ? $agency->custom_domain : '',
-            'currency' => $agency ? $agency->currency : '',
+            'currency' => $agency ? formatCurrency() : '',
             'currencDetails' => $currencDetails,
             'agency_domain' => $this->useAgencyHomePage($agency),
             'subdomain_url' => $agency?->getSubDomainAttribute(),

@@ -26,6 +26,7 @@ use App\Services\Redis\Client\RedisService as ClientRedisService;
 use App\Services\Redis\Agency\RedisService as AgencyRedisService;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Http;
 
 /**
  * Generate the throttle key.
@@ -926,12 +927,43 @@ if (!function_exists('translation')) {
         // Return all translations if no specific word requested
         return $translations;
     }
+    if (!function_exists('setGeoLocation')) {
+        function setGeoLocation()
+        {
+            $ip = request()->ip();
+            $ip = '124.41.240.156';
+            // Use a geolocation API to get location data based on IP
+            try {
+                $response = Http::get("http://ip-api.com/json");
+                if ($response->successful()) {
+                    $data = $response->json();
+                    dd($data);
+                    $currencyInfo = null;
+                    if (isset($data['currency'])) {
+                        $currencyInfo = Currency::where('code', $data['currency'])->first();
+                    }
+                    session(['selectedCurrency' => $currencyInfo]);
+                    return $currencyInfo;
+                }
+            } catch (\Exception $e) {
+                // Silently fail and return empty array if API call fails
+                \Log::error('Geolocation API error: ' . $e->getMessage());
+            }
+
+            // Return empty array if geolocation failed
+            return [];
+        }
+    }
 
     if (!function_exists('formatCurrency')) {
         function formatCurrency($amount = null, $currencyCode = null)
         {
             $agency = userAgency() ?: agency();
             $currencySetting = $agency->currencySetting;
+
+            if ($currencySetting && $currencySetting->geolocation && blank(session('selectedCurrency'))) {
+                setGeoLocation();
+            }
 
             if ($currencySetting) {
                 if (session('selectedCurrency')) {

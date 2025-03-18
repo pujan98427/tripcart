@@ -1,3 +1,4 @@
+
 <div
     x-data="{
         options: {{ json_encode($currencies) }},
@@ -28,7 +29,8 @@
     }"
     class="text-tc_xs font-normal text-[rgba(var(--base-color-100),1)] {{ $fromBookingWidget ? '' : 'fixed right-0 top-2/4 z-[9999] -translate-y-2/4' }}"
     x-on:keydown="hightlightFirstMatchingOption($event.key)"
-    x-on:keydown.esc.window="isOpen = false, openedWithKeyboard = false">
+    x-on:keydown.esc.window="isOpen = false, openedWithKeyboard = false"
+    x-show="{{ $displayCurrencySwitcher }}">
     <div class="relative">
         <!-- Trigger Button -->
         <button type="button" role="combobox" class="inline-flex min-w-[102px] items-center justify-between gap-2 whitespace-nowrap bg-white transition-colors duration-200 border border-solid border-[rgba(var(--base-color-30),1)] hover:border-[rgba(var(--primary-color-100),1)] focus:border-[rgba(var(--primary-color-100),1)] {{ $fromBookingWidget ? 'px-2 py-1 w-fit rounded-[60px] mb-2.5 leading-[26px]' : 'shadow-2 w-full rounded-s-[50px] pl-2.5 pr-3.5 py-2.5' }}" aria-haspopup="listbox" aria-controls="currenciesList" x-on:click="isOpen = ! isOpen" x-on:keydown.down.prevent="openedWithKeyboard = true" x-on:keydown.enter.prevent="openedWithKeyboard = true" x-on:keydown.space.prevent="openedWithKeyboard = true" x-bind:aria-label="selectedOption ? selectedOption.code : 'Please Select a Currency'" x-bind:aria-expanded="isOpen || openedWithKeyboard">
@@ -62,5 +64,4 @@
             </template>
         </ul>
     </div>
-
 </div>

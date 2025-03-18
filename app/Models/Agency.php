@@ -46,6 +46,11 @@ class Agency extends Model
         'discount_on_full_payment_description'
     ];
 
+    public function getCurrencyAttribute()
+    {
+        return formatCurrency();
+    }
+
     public function seo(): HasOne
     {
         return $this->hasOne(Seo::class);

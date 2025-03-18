@@ -565,7 +565,7 @@ class TripController extends Controller
             'checkout_message' => $request->checkoutMessage,
             'deposit_for_late_bookings' => $request->depositForLateBookings,
             'discount_on_full_payment' => $request->discountOnFullPayment,
-            'discount_on_full_payment_value' => $request->discountOnFullPaymentValue,
+            'discount_on_full_payment_value' => $request->discountOnFullPaymentValue ?? 0,
             'discount_on_full_payment_description' => $request->discountOnFullPaymentDescription,
         ]);
         return ApiResponse::success([], 'Deposit payment settings saved successfully.');
