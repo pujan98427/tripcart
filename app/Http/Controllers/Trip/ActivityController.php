@@ -59,6 +59,7 @@ class ActivityController extends Controller
             GalleryService::storeGalleryAssociations($request->gallery_id, $activity->id, TripActivity::class);
         }
         $this->redisService->flushAll('homepage-activities-list');
+        $this->redisService->flushAll('activities_listing');
         return ApiResponse::success([
             'id' => $activity->id,
             'label' => $activity->name,
@@ -110,6 +111,7 @@ class ActivityController extends Controller
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $activity->id, 'galleryable_type' => TripActivity::class]);
         }
         $this->redisService->flushAll('homepage-activities-list');
+        $this->redisService->flushAll('activities_listing');
         return ApiResponse::created('Activity updated successfully', Response::HTTP_OK);
     }
 

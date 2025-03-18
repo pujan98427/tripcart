@@ -121,16 +121,16 @@
                     <div class="bg-white py-4 rounded-b-xl">
                         <div class="px-4 space-y-1">
                             @foreach ($package->tripPrices as $tripPrice)
-                                <div class="flex items-center gap-1 leading-6 ">
-                                    <span class="text-tc_xxs font-medium">{{ $translations['From'] }}</span>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-tc_xxs font-medium whitespace-nowrap leading-6">{{ $translations['From'] }}</span>
                                     @if ($tripPrice->crossed_price)
                                         <del
-                                            class="text-tc_sm text-alert-red">{{ $currency . $tripPrice->crossed_price }}</del>
+                                            class="text-tc_xs text-alert-red leading-6">{{ $currency . $tripPrice->crossed_price }}</del>
                                     @endif
-                                    <strong class="text-tc_sm text-[rgb(var(--base-color-100))]">
+                                    <span class="text-tc_xs font-bold text-[rgb(var(--base-color-100))] leading-6">
                                         {{ $currency . $tripPrice->selling_price }}
                                         /{{ $tripPrice->TripPriceCategory?->label }}
-                                    </strong>
+                                    </span>
                                 </div>
                             @endforeach
                         </div>
