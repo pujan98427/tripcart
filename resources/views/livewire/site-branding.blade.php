@@ -24,6 +24,7 @@
                         alt="Site Logo"
                         width="{{ $site_logo_width }}px;"
                         height="40px"
+                        crossOrigin ="anonymous"
                     />
                 </a>
             @endif

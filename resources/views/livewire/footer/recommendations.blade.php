@@ -18,6 +18,7 @@
                             width="{{ $recommendation[0]->value->width ?? '188' }}"
                             height="{{ $recommendation[0]->value->height ?? '40' }}"
                             title="{{ $recommendation[1]->value }}"
+                            crossOrigin ="anonymous"
                         />
                     </a>
                 </figure>
