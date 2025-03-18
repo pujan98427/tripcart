@@ -211,37 +211,38 @@
                 x-transition:leave-start="opacity-100 transform translate-y-0"
                 x-transition:leave-end="opacity-0 transform translate-y-full" x-cloak>
                 <div
-                    class="flex py-4 px-5 items-center  {{ $pricing['discount_price'] || $pricing['starting_price'] ? 'justify-between' : 'justify-center' }}">
-
+                    class="flex pt-5 pb-3 px-5 items-center  {{ $pricing['discount_price'] || $pricing['starting_price'] ? 'justify-between' : 'justify-center' }}">
                     @if ($pricing['discount_price'] || $pricing['starting_price'])
-                        <div class="">
-                            <div class="">
+                        <div class="flex items-center gap-3">
+                            <div class="space-y-0.5">
                                 @if ($pricing['starting_price'] > $pricing['discount_price'])
-                                    <span class="text-tc_xs font-semibold mb-1">
-                                        {{ $translations['From'] }}
-                                        <del class="text-[rgb(var(--base-color-40))]">
+                                    <span class="text-tc_xxs text-red-500 font-medium leading-5 inline-block">
+                                        <del>
                                             {{ $currency }}{{ $pricing['starting_price'] }}
                                         </del>
                                     </span>
                                 @endif
-                                <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
+                                <span class="text-tc_sm inline-block font-bold text-[rgb(var(--base-color-100))]">
                                     {{ $currency }}{{ $pricing['discount_price'] }}
-                                </strong>
-
+                                </span>
+                                <span class="text-tc_xxs text-[rgb(var(--base-color-70))] font-medium leading-5 inline-block">
+                                    Per Adult
+                                </span>
                             </div>
-                            <div class="">
+                            <div class="pl-3 relative space-y-0.5 before:absolute before:content-[''] before:w-[1px] before:h-1/2 before:bg-[rgb(var(--base-color-30))] before:left-0 before:top-1/2 before:-translate-y-1/2">
                                 @if ($pricing['starting_price'] > $pricing['discount_price'])
-                                    <span class="text-tc_xs font-semibold mb-1">
-                                        {{ $translations['From'] }}
-                                        <del class="text-[rgb(var(--base-color-40))]">
+                                    <span class="text-tc_xxs text-red-500 font-medium leading-5 inline-block">
+                                        <del>
                                             {{ $currency }}{{ $pricing['starting_price'] }}
                                         </del>
                                     </span>
                                 @endif
-                                <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
+                                <span class="text-tc_sm inline-block font-bold text-[rgb(var(--base-color-100))]">
                                     {{ $currency }}{{ $pricing['discount_price'] }}
-                                </strong>
-
+                                </span>
+                                <span class="text-tc_xxs text-[rgb(var(--base-color-70))] font-medium leading-5 inline-block">
+                                    Per Child
+                                </span>
                             </div>
                         </div>
                     @endif
@@ -281,16 +282,14 @@
 
                     @endif
                 </div>
-                <div class=" text-center">
-                    <p>
-                        <span class="text-tc_sm text-[rgb(var(--base-color-100))]">
-                            {{$inquiryFormInfo['button_label_mobile']??'Need help with booking?'}}
-                        </span>
-                        <button type="button" id="ask-qstn-btn" x-on:click="loadRecaptcha(); modal = !modal" outline="true"
-                                class=" inquire-btn-mobile  text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out ">
-                                    {{$inquiryFormInfo['button_label']??'Ask a Question'}}
-                                </button>
-                    </p>
+                <div class="text-center mb-3 font-medium leading-3">
+                    <span class="text-tc_xxs text-[rgba(var(--base-color-100),0.64)]">
+                        {{$inquiryFormInfo['button_label_mobile']??'Need help with booking?'}}
+                    </span>
+                    <button type="button" id="ask-qstn-btn" x-on:click="loadRecaptcha(); modal = !modal" outline="true"
+                            class="inquire-btn-mobile text-tc_xxs font-medium text-[rgb(var(--primary-color-100))] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out ">
+                                {{$inquiryFormInfo['button_label']??'Ask a Question'}}
+                    </button>
                 </div>
             </div>
         @endif
