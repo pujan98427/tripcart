@@ -948,8 +948,19 @@ if (!function_exists('translation')) {
         }
     }
 
+    /**
+     * Format the given amount according to the agency's currency settings.
+     *
+     * This function retrieves the agency's currency settings and formats the given amount
+     * based on the selected currency, exchange rates, and display format. If no amount is provided,
+     * it returns the currency code and symbol. It also handles geolocation-based currency selection
+     * if enabled in the settings.
+     *
+     * @param float|null $amount The amount to be formatted. If null, only the currency code and symbol are returned.
+     * @return string The formatted currency string.
+     */
     if (!function_exists('formatCurrency')) {
-        function formatCurrency($amount = null, $currencyCode = null)
+        function formatCurrency($amount = null)
         {
             $agency = userAgency() ?: agency();
             $currencySetting = $agency->currencySetting;

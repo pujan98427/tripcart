@@ -64,10 +64,9 @@ const saveCurrencySetting = async () => {
             <div class="flex-1">
                 <v-select
                     :options="currencyStore.currencies"
-                    clearable
                     v-model="props.agencyCurrency.currency_id"
                     class="max-w-[320px] text-sm mt-1"
-                    label="name"
+                    label="label"
                     placeholder="Select Currency"
                     :reduce="(currency) => currency.id"
                 >

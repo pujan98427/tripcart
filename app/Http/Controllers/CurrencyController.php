@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Currency\AgencyCurrencyRequest;
 use App\Http\Requests\Currency\CurrencySwitcherRequest;
 use App\Http\Resources\AgencyCurrencyResource;
+use App\Models\Agency;
 use App\Models\AgencyCurrencySetting;
 use App\Models\Currency;
 use App\Models\CurrencyExchangeProvider;
@@ -23,7 +24,15 @@ class CurrencyController extends Controller
     public function index()
     {
         $agency = userAgency();
+
         $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
+        if (!$agencyCurrency) {
+            $agencyCurrency = new AgencyCurrencySetting();
+            $agencyCurrency->agency_id = $agency->id;
+            $agencyCurrency->currency_id = 149; // USD
+            $agencyCurrency->display_format = '{currency_code} {currency_symbol}{amount}';
+            $agencyCurrency->save();
+        }
         $providers = CurrencyExchangeProvider::all();
         $currencies = Currency::all();
         return response()->json([

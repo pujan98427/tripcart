@@ -171,7 +171,7 @@ onUnmounted(() => {
                             :clearable="true"
                             @update:model-value="updateCurrency(column)"
                             class="max-w-[320px] text-sm bg-white"
-                            placeholder="Select"
+                            placeholder="Select Currency"
                             required
                         >
                             <template #no-options>

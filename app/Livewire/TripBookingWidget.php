@@ -19,6 +19,7 @@ class TripBookingWidget extends Component
     public $review_count;
     public $rating_value;
     public $whatsapp_info;
+    public $priceCategories;
     public $show_custom_booking_link = false;
     public $custom_booking_link;
 
@@ -39,6 +40,7 @@ class TripBookingWidget extends Component
         $rating_value,
         $preview = false,
         $contact_numbers,
+        $priceCategories,
         $customBookingLink = null,
     ): void {
         $this->isChooseDateButtonEnabled      = $isChooseDateButtonEnabled;
@@ -54,6 +56,7 @@ class TripBookingWidget extends Component
         $this->review_count                   = $review_count;
         $this->preview                        = $preview;
         $this->rating_value                   = $rating_value ? round($rating_value, 1) : 0;
+        $this->priceCategories                = $priceCategories;
         if (($this->pricing['starting_price']) ?? false) {
             $this->pricing['discount_percentage'] = roundOff(($this->pricing['starting_price'] - $this->pricing['discount_price']) / $this->pricing['starting_price'] * 100);
         }

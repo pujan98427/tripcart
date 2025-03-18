@@ -158,7 +158,7 @@ class TripFrontController extends Controller
                         $reviews = $this->redisService->get("$slug-review");
                     }
                     $priceCategories=[];
-                    if($trip['type']=='single day'){
+                    // if($trip['type']=='single day'){
                         $dateIDs = TripDate::where('trip_id', $trip['id'])->pluck('id');
                         $priceCategories = TripPriceCategory::whereIn('id', function ($query) use ($dateIDs) {
                             $query->select('trip_price_category_id')
@@ -176,7 +176,7 @@ class TripFrontController extends Controller
                             DB::raw('CASE WHEN ROW_NUMBER() OVER (ORDER BY is_default DESC) = 1 THEN 1 ELSE 0 END as counter')
                         ])
                         ->get();
-                    }
+                    // }
                     $agencyUsages = agencyUsages($agency->id);
                     $show_custom_booking_link = false;
                     $custom_booking_link = null;
