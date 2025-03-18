@@ -6,6 +6,7 @@ use App\Http\Resources\AgencySubscriptionResource;
 use App\Http\Resources\layoutSettingMapper;
 use App\Models\Agency;
 use App\Models\AgencySubscription;
+use App\Models\Country;
 use App\Models\Currency;
 use App\Models\GatewayMethod;
 use App\Models\PaymentGateway;
@@ -931,27 +932,19 @@ if (!function_exists('translation')) {
         function setGeoLocation()
         {
             $ip = request()->ip();
-            $ip = '124.41.240.156';
-            // Use a geolocation API to get location data based on IP
-            try {
-                $response = Http::get("http://ip-api.com/json");
-                if ($response->successful()) {
-                    $data = $response->json();
-                    dd($data);
-                    $currencyInfo = null;
-                    if (isset($data['currency'])) {
-                        $currencyInfo = Currency::where('code', $data['currency'])->first();
-                    }
-                    session(['selectedCurrency' => $currencyInfo]);
-                    return $currencyInfo;
-                }
-            } catch (\Exception $e) {
-                // Silently fail and return empty array if API call fails
-                \Log::error('Geolocation API error: ' . $e->getMessage());
-            }
 
-            // Return empty array if geolocation failed
-            return [];
+            $response = Http::get('https://api.country.is/' . $ip);
+            if ($response->successful()) {
+                $currencyInfo = null;
+                $data = $response->json();
+                if (isset($data['country'])) {
+                    $country = Country::where('iso2', $data['country'])->first();
+                    $currencyInfo = Currency::where('code', $country->currency)->first();
+                }
+                session(['selectedCurrency' => $currencyInfo]);
+                return true;
+            }
+            return false;
         }
     }
 
@@ -964,7 +957,6 @@ if (!function_exists('translation')) {
             if ($currencySetting && $currencySetting->geolocation && blank(session('selectedCurrency'))) {
                 setGeoLocation();
             }
-
             if ($currencySetting) {
                 if (session('selectedCurrency')) {
                     $currency = session('selectedCurrency');

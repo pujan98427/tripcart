@@ -36,7 +36,7 @@ class CurrencySwitcher extends Component
         if ($this->currencies->isEmpty()) {
             $this->currencies = Currency::all()->take(1);
         }
-        $this->selectedCurrency = session('selectedCurrency') ?? $this->currencies[0];
+        $this->selectedCurrency = session('selectedCurrency') ?? $agencyCurrency->currency;
     }
 
     public function render()

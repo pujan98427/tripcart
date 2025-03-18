@@ -23,6 +23,7 @@ class CurrencyTableSeeder extends Seeder
                 'label' => $currency['label'],
                 'symbol' => $currency['symbol'],
                 'flag' => $currency['flag'] ?? null,
+                'country_code' => $currency['country_code'] ?? null,
             ]);
         }
         \DB::statement('SET FOREIGN_KEY_CHECKS=1');
