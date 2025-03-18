@@ -43,6 +43,7 @@ const whatsAppInfo = ref({
     tagline: "Need help? Talk to an expert.",
     initial_message: "Hello, how can I help you?",
     number: "",
+    sticky: false,
 });
 
 const validationErrors = ref({
@@ -50,6 +51,7 @@ const validationErrors = ref({
     "whatsAppInfo.initial_message": [],
     "whatsAppInfo.number": [],
     "whatsAppInfo.tagline": [],
+    "whatsAppInfo.sticky": [],
 });
 
 const selectedImage = ref(null);
@@ -537,6 +539,22 @@ onBeforeMount(async () => {
                                     Please add the phone number with country code like +1-2345679081
                                     </span>
                                     <ValidationError :errors="validationErrors['whatsAppInfo.number']" />
+                                </div>
+                            </div>
+                            <div
+                            class="flex flex-col items-center tablet-md:flex-row gap-4"
+                            >
+                                <div class="basis-[248px]">
+                                    <label
+                                        class="text-sm font-semibold text-base-100 block"
+                                    >
+                                        Make Sticky 
+                                    </label>
+                                </div>
+                                <div class=" w-full">
+                                    <switch-toggle
+                                        v-model="whatsAppInfo.sticky"/>
+                                    <ValidationError :errors="validationErrors['whatsAppInfo.sticky']" />
                                 </div>
                             </div>
 
