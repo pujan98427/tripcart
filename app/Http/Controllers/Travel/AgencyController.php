@@ -509,6 +509,7 @@ class AgencyController extends Controller
                         'number'  => $info['number'] ?? '',
                         'tagline' => $info['tagline'] ?? '',
                         'initial_message' => $info['initial_message'] ?? '',
+                        'sticky' => $info['sticky'] ?? false,
                     ]
                 );
             $contactNumber->galleryable?->delete();
