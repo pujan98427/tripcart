@@ -11,6 +11,7 @@ use App\CacheService\TripSoldOutFormCacheService;
 use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Models\ContactNumber;
+use App\Models\Feature;
 use App\Models\PaymentGateway;
 use App\Models\Tour\TourAltitudeChart;
 use App\Services\Redis\Client\RedisService;
@@ -145,8 +146,10 @@ class TripFrontController extends Controller
                     $contactNumbers = $this->redisService->get("contact-numbers") ?? $this->ContactNumbers();
                     $formId          = $inquiryFormData['formId'];
                     $inquiryFormInfo = $inquiryFormData['formInfo'];
+                    $inquiryButtonLabel = $inquiryFormData['button_label'];
                     $soldOutFormId   = $soldOutFormData['formId'];
                     $soldOutFormInfo = $soldOutFormData['formInfo'];
+                    $soldOutButtonLabel = $soldOutFormData['button_label'];
 
                     // Getting the site key of recaptcha
                     $feature = $this->redisService->get("feature");
@@ -188,6 +191,8 @@ class TripFrontController extends Controller
                         }
                     }
                     $altitudeChart = $this->getAltitudeChart($trip['id'],$agency->id);
+                    $whatsapp_info = $contactNumbers->where('type', 'whatsapp')->first();
+                    $isItineraryInfoEnabled  = Feature::where(['agency_id'=> $agency->id, 'is_itinerary_info_enabled'=> true])->exists();
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
                         'pageable'            => $pagable,
@@ -222,6 +227,7 @@ class TripFrontController extends Controller
                         'highlight'           => $highlight,
                         "seoMataHeaders"      => $seoMetaHeaders,
                         "inquiryFormInfo"     => $inquiryFormInfo,
+                        "inquiryButtonLabel"  => $inquiryButtonLabel,
                         "related_trips"       => $related_trips,
                         "formId"              => $formId,
                         "tripadvisor_reviews" => $reviews['tripadvisor_reviews'],
@@ -235,6 +241,7 @@ class TripFrontController extends Controller
                         "rating_schemas"      => $reviews['rating_schemas'],
                         "soldOutFormInfo"     => $soldOutFormInfo,
                         "soldOutFormId"       => $soldOutFormId,
+                        "soldOutButtonLabel"  => $soldOutButtonLabel,
                         "siteKey"             => $siteKey,
                         "preview"             => $isPreview,
                         "priceCategories"     => $priceCategories,
@@ -244,6 +251,8 @@ class TripFrontController extends Controller
                         "custom_booking_link" => $custom_booking_link,
                         "packages"            => $packages,
                         "altitudeChart"       => $altitudeChart,
+                        "whatsapp_info"       => $whatsapp_info,
+                        "is_itinerary_info_enabled" => $isItineraryInfoEnabled,
                     ]);
                 }
             }

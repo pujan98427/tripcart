@@ -105,7 +105,7 @@ class PostCacheService extends BaseCacheService
             })
             ->where('posts.id', '!=', $post->id)
             ->latest('created_at')
-            ->limit(6)
+            ->limit(3)
             ->get()
             ->map(function ($post) {
                 $post->featured_image = $post->galleries->count() ? GalleryService::getFullStorageImagePath($post->galleries->first()->full_path) : null;

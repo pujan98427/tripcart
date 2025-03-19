@@ -28,6 +28,7 @@ class CustomFormRequest extends FormRequest
                 'required', 'string', 'max:255', Rule::unique("custom_forms")->ignore($this->slug, 'slug')
             ],
             'is_active'           => ['required'],
+            'button_label'        => ['required', 'string', 'max:255'],
             'form_fields'         => ['required'],
             'form_fields.*.label' => ['required', 'string', 'max:255'],
             'form_settings'       => ['required'],
@@ -41,6 +42,7 @@ class CustomFormRequest extends FormRequest
             'slug'                => 'link',
             'is_active'           => 'status',
             'form_fields.*.label' => 'label',
+            'button_label'        => 'button label',
         ];
     }
 
@@ -55,6 +57,7 @@ class CustomFormRequest extends FormRequest
             'form_settings.from_address.required'                  => 'From Address is required',
             'form_settings.from_name.required'                     => 'From Name is required',
             'form_settings.reply_to.required'                      => 'Reply To is required',
+            'button_label.required'                                => 'Button Label is required',
         ];
     }
 }

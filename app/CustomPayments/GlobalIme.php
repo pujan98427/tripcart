@@ -19,7 +19,7 @@ class GlobalIme extends Payment
         $this->url = env('GLOBAL_IME_API_URL', 'https://uat-bank-getpay.nchl.com.np/ecom-web-checkout/v1/secure-merchant/transactions');
         $this->setConfig();
         $payment  = $this->createPayment(PaymentStatusType::STARTED);
-        $redirectUrls = $this->getPaymentUrls($payment->id);
+        $redirectUrls = $this->getPaymentUrls($payment);
         $paymentId = $payment->id;
         $options = $this->getOptionsForPayload($this->booking, $redirectUrls);
 
@@ -95,16 +95,16 @@ class GlobalIme extends Payment
 
     public function success(array $request, PaymentModel $payment): PaymentModel|null
     {
-        $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, $this->booking->user_id);
-        return $payment;
+        $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+        parent::incrementBookingCounter($payment);
+        return $payment->refresh();
     }
 
-    private function getPaymentUrls($orderId): array
+    private function getPaymentUrls($payment): array
     {
-        $encryptedOrderId = encrypt($orderId);
         return [
-            'success_url' => secureURL(route('payments.success', ['paymentId' => $encryptedOrderId])),
-            'fail_url' => secureURL(route('payments.declined', ['paymentId' => $encryptedOrderId])),
+            'success_url' => secureURL(route('payments.custom.success', ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag])),
+            'fail_url' => secureURL(route('payments.custom.declined', ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag])),
         ];
     }
 

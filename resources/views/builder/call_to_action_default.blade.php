@@ -53,17 +53,17 @@
                                 {{ $layout_settings[2]->value }}
                             </h2>
                         @endif
-                        <div
-                            class="space-y-6 mt-6 text-[rgb(var(--white-color))]  "
-                        >
+                       
                             @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
+                            
                                 <p
-                                    class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] cta-description"
+                                    class="description  textarea-content mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-[rgb(var(--white-color))]"
                                 >
-                                    {{ $layout_settings[3]->value }}
+                                    {!! nl2br(e($layout_settings[3]->value)) !!}
                                 </p>
                             @endif
-                        </div>
+                        
+                    
                         @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                             <x-button link="true" href="{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value :'javascript:void(0);'}}" outline="true" class=" inline-block mt-8 py-3.5 px-6 !border-none [&:not(:hover)]:!text-[rgb(var(--base-color-80))] cta-btn">
                                 {{ $layout_settings[4]->value }}

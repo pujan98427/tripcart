@@ -1281,15 +1281,15 @@ const markAsComplete = (): void => {
                                                             class="bg-alert-green py-[1px] inline-block px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
                                                         >
                                                             <span v-if="roundOffDiscount == 0">
-                                                                {{ parseFloat(Number((price_detail.discount / price_detail.base_price) * 100).toFixed(2)) }}% Off
+                                                                {{ parseFloat(Number((price_detail.discount / (price_detail.base_price + price_detail.discount)) * 100).toFixed(2)) }}% Off
                                                             </span>
                                                             <span v-else>
-                                                                {{ Math.ceil(Number((price_detail.discount / price_detail.base_price) * 100)) }}% Off
+                                                                {{ Math.ceil(Number((price_detail.discount / (price_detail.base_price + price_detail.discount)) * 100)) }}% Off
                                                             </span>
                                                         </span>
                                                         </span>
                                                         <strong class="font-semibold text-base-100 text-sm">
-                                                            {{ currency }}{{ (price_detail.base_price - price_detail.discount) * price_detail.quantity }}
+                                                            {{ currency }}{{ (price_detail.base_price) * price_detail.quantity }}
                                                         </strong>
                                                     </div>
                                                 </p>

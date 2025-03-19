@@ -758,7 +758,7 @@ if (!function_exists('currentSubscription')) {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         new \Stripe\StripeClient(env('STRIPE_SECRET'));
         $agencyID = $agencyID ? $agencyID : userAgency('id');
-        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => $agencyID])->latest()->first();
+        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => $agencyID])->orderBy('id', 'desc')->first();
         return $subscription ? AgencySubscriptionResource::make($subscription)->resolve() : null;
     }
 }

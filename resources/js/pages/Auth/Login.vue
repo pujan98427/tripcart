@@ -17,7 +17,7 @@ import EyeSvg from "@/svgs/EyeSvg.vue";
 import GoogleSvg from "@/svgs/GoogleSvg.vue";
 import useVuelidate from "@vuelidate/core";
 import { email } from "@vuelidate/validators";
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, reactive, ref, getCurrentInstance } from "vue";
 import { useRouter } from "vue-router";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { oAuthLogin, switchAgency } from "@/services/auth";
@@ -25,6 +25,7 @@ import { useGalleryStore } from "@/store/gallery.store";
 import { useAccountStore } from "@/store/account.store";
 const { redirectIfAuthenticated } = useAuthHelper();
 
+const { proxy } = getCurrentInstance()
 const authStore = useAuthStore();
 const router = useRouter();
 let passwordTypePassword = ref(true);
@@ -68,6 +69,12 @@ const handlePostLogin = async () => {
      * If user has multiple agencies, redirect to my-agencies page
      * else switch to the first agency and redirect to dashboard
      */
+    if(authStore.user){
+        proxy.$posthog.identify(authStore.user.id, {
+            email: authStore.user.email,
+            name: authStore.user.name,
+        })
+    }
     if (authStore.user.agencies?.length > 1) {
         await router.push({ name: "my-agencies" });
     } else {
