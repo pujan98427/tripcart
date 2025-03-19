@@ -25,23 +25,27 @@ onMounted(async () => {
         socialPlatforms.value = response.data;
     } catch (error) {
         toast.error("Failed to load social sharing settings");
+        console.error(error);
     } finally {
         loading.value = false;
     }
 });
+
 const submitForm = async () => {
     try {
         loading.value = true;
-        await updateSocialSharing(socialPlatforms.value);
+        const response = await updateSocialSharing(socialPlatforms.value);
+        socialPlatforms.value = response.data.data;
         toast.success("Social sharing settings updated successfully");
     } catch (error) {
         toast.error("Failed to update social sharing settings");
+        console.error(error);
     } finally {
         loading.value = false;
     }
 };
+
 const arrangeItemServices = () => {
-    // Order is handled automatically by the array order
     console.log('Items reordered');
 };
 </script>
@@ -108,9 +112,7 @@ const arrangeItemServices = () => {
                                     @start="drag = true"
                                     handle=".handle"
                                 >
-                                    <template
-                                        #item="{ element: service, index }"
-                                    >
+                                    <template #item="{ element: platform }">
                                         <transition-group
                                             tag="tr"
                                             class="odd:bg-base-150 relative rounded-2xl border-b border-base-20 last:border-b-0"
@@ -125,13 +127,16 @@ const arrangeItemServices = () => {
                                                 >
                                                     <DragSvg />
                                                 </span>
-                                                <p>{{ service.name }}</p>
+                                                <p>{{ platform.name }}</p>
                                             </td>
 
                                             <td
                                                 class="px-6 py-4 whitespace-nowrap text-right"
                                             >
-                                                <SwitchToggle :checked="service.enabled" />
+                                                <SwitchToggle 
+                                                    v-model="platform.enabled"
+                                                    @update:modelValue="(value) => platform.enabled = value"
+                                                />
                                             </td>
                                         </transition-group>
                                     </template>

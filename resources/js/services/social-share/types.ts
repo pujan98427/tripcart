@@ -3,8 +3,9 @@ export interface SocialPlatform {
     name: string;
     enabled: boolean;
     order: number;
+    agency_id: number;
+    created_at: string;
+    updated_at: string;
 }
 
-export interface SocialSharingResponse {
-    platforms: SocialPlatform[];
-}
+export type SocialSharingResponse = SocialPlatform[];

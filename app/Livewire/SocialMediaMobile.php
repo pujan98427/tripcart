@@ -2,17 +2,32 @@
 
 namespace App\Livewire;
 
+use App\Models\Feature;
+use App\Models\SocialSharing;
 use Livewire\Component;
 use App\Services\Redis\Client\RedisService;
 class SocialMediaMobile extends Component
 {
     public $slug;
     public $title;
+    public $socialSharing;
+    public $enabledPlatforms = [];
 
     public function mount($trip)
     {
+        $socialSharing = SocialSharing::where('agency_id', agency('id'))
+            ->orderBy('order')
+            ->get();
+        $feature = Feature::filterByAgency()
+            ->where('is_social_sharing_enabled', true)
+            ->first();
+        if ($feature && $socialSharing) {
+            $this->socialSharing = $socialSharing->where('enabled', true);
+
+        }
         $this->slug = $trip['slug'];
         $this->title = $trip['title'];
+        
     }
 
     public function render()
@@ -32,6 +47,13 @@ class SocialMediaMobile extends Component
             'telegram' => "https://t.me/share/url?url=" . urlencode($tripUrl) . "&text=" . urlencode($this->title),
             'email' => "mailto:?subject=" . urlencode($this->title) . "&body=" . urlencode($tripUrl),
         ];
+        $orderedSocialMedia = [];
+        foreach ($this->socialSharing as $platform) {
+            $platformName = strtolower($platform->name);
+            if (isset($socialUrls[$platformName])) {
+                $orderedSocialMedia[$platformName] = $socialUrls[$platformName];
+            }
+        }
 
         return view('livewire.social-media-mobile', [
             'socialMedia' => $socialMedia

@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Api\SocialSharingController;
+use App\Http\Controllers\SocialSharingController;
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Billing\BillingController;

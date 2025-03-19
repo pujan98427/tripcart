@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class SocialSharing extends Model
 {
     use HasFactory;
+    protected $table = 'social_sharing';
     protected $fillable = [
         'name',
         'enabled',
@@ -17,7 +18,7 @@ class SocialSharing extends Model
     protected $casts = [
         'enabled' => 'boolean',
     ];
-    protected $table = 'social_sharing';
+   
 
     public function agency()
     {
