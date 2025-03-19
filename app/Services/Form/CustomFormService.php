@@ -77,7 +77,7 @@ class CustomFormService
                     ->with('soldOutForm',$soldOutForm)
                     ->with('button_label',$button_label)
                     ->render();
-                return ['siteKey'=>$siteKey, 'recaptchaVersion'=>$recaptchaVersion, 'title'=>$form->title, 'form'=>$formData, 'button_label'=>$inquiryForm->button_label];
+                return ['siteKey'=>$siteKey, 'recaptchaVersion'=>$recaptchaVersion, 'title'=>$form->title, 'form'=>$formData, 'button_label'=>$inquiryForm->button_label, 'button_label_mobile'=>$inquiryForm->button_label_mobile];
             }
         } catch (\Exception $e) {
             DB::rollBack();
