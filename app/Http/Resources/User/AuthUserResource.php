@@ -27,7 +27,8 @@ class AuthUserResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $agency = userAgency();
+//        $agency = userAgency();
+        $agency = Agency::find($this->agency_id);
         $permissionsArray = new \stdClass();
         if ($agency) {
             $permissions = auth()->check() ? auth()->user()->permissions()->where('agency_id', $agency->id)->pluck('name')->toArray() : 0;
@@ -44,10 +45,15 @@ class AuthUserResource extends JsonResource
         }
 
         $isDefaultPassword = Hash::check(config('travel-sass.default_password'), $this->password);
-
         if ($agency) {
             if ($agency->trial_ends_at) {
-                $trial_remaining_days = Carbon::parse($agency->trial_ends_at)->isPast() ? 0 : (Carbon::now()->diffInDays(Carbon::parse($agency->trial_ends_at)) + 1);
+                $trialEndDate = is_string($agency->trial_ends_at) ?
+                    Carbon::parse($agency->trial_ends_at)->startOfDay() :
+                    Carbon::parse($agency->trial_ends_at->format('Y-m-d'))->startOfDay();
+
+                $today = Carbon::now()->startOfDay();
+                $daysLeft = $today->diffInDays($trialEndDate, false);
+                $trial_remaining_days = max(0, $daysLeft);
             } else {
                 $trial_remaining_days = config('travel-sass.trip_cart_user_expired_days');
                 $agency->update([
@@ -56,7 +62,13 @@ class AuthUserResource extends JsonResource
             }
         } else {
             if ($this->trial_ends_at) {
-                $trial_remaining_days = Carbon::parse($this->trial_ends_at)->isPast() ? 0 : (Carbon::now()->diffInDays(Carbon::parse($this->trial_ends_at)) + 1);
+                $trialEndDate = is_string($this->trial_ends_at) ?
+                    Carbon::parse($this->trial_ends_at)->startOfDay() :
+                    Carbon::parse($this->trial_ends_at->format('Y-m-d'))->startOfDay();
+
+                $today = Carbon::now()->startOfDay();
+                $daysLeft = $today->diffInDays($trialEndDate, false);
+                $trial_remaining_days = max(0, $daysLeft);
             } else {
                 $trial_remaining_days = config('travel-sass.trip_cart_user_expired_days');
                 $this->update([

@@ -11,6 +11,7 @@ import optimistic from "@/directives/optimistic.js";
 import router from "./router/router.js";
 import VueLazyLoad from "vue3-lazyload";
 import LaravelPermissionToVueJS from "laravel-permission-to-vuejs";
+import posthog from 'posthog-js'
 
 const pinia = createPinia();
 const i18n = createI18n({
@@ -37,5 +38,11 @@ app.use(VueLazyLoad, {
 });
 
 app.use(LaravelPermissionToVueJS);
+// Initialize PostHog with your given configuration
+posthog.init(import.meta.env.VITE_POSTHOG_API_KEY, {
+    api_host: import.meta.env.VITE_POSTHOG_HOST,
+    person_profiles: import.meta.env.VITE_POSTHOG_PERSON_PROFILES, // You can change this to 'always' if needed
+})
+app.config.globalProperties.$posthog = posthog
 
 app.use(pinia).use(router).use(i18n).mount("#app");
