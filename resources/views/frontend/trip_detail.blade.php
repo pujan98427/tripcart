@@ -900,7 +900,7 @@
             }, {});
         }
     </script>
-    // multi package
+
     <script>
         document.addEventListener('alpine:init', () => {
             Alpine.store('packageStore', {

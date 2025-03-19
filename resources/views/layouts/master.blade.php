@@ -39,7 +39,7 @@
         </footer>
         @livewireScripts
         @stack("scripts")
-        @vite("resources/js/instant.js");
+        @vite("resources/js/instant.js")
 
         @if($customHeaders && $customHeaders->custom_scripts_footer)
         @livewire('custom-script-footer', ['customScriptFooter' => json_decode($customHeaders->custom_scripts_footer)])
