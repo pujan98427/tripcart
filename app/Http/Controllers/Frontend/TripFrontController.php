@@ -147,7 +147,6 @@ class TripFrontController extends Controller
                     $inquiryFormInfo = $inquiryFormData['formInfo'];
                     $soldOutFormId   = $soldOutFormData['formId'];
                     $soldOutFormInfo = $soldOutFormData['formInfo'];
-
                     // Getting the site key of recaptcha
                     $feature = $this->redisService->get("feature");
                     $siteKey = $feature && $feature->is_reCaptcha_enabled && $feature->reCaptcha_site_key ? Crypt::decryptString($feature->reCaptcha_site_key) : null;

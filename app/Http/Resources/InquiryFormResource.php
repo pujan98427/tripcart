@@ -18,6 +18,7 @@ class InquiryFormResource extends JsonResource
             'button_label'=> $this->button_label,
             'title'=> $this->CustomForm->title,
             'slug'=> $this->CustomForm->slug,
+            'button_label_mobile'=> $this->button_label_mobile,
         ];
     }
 }

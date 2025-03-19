@@ -202,7 +202,7 @@
 
         </div>
         @if (($dates && count($dates['dates']) > 0) || $pricing['discount_price'] || $pricing['starting_price'])
-            <div class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
+            <div class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[24px] rounded-tr-[24px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
                 x-data="{ pricingBox: false }" @scroll.window="pricingBox = true" x-show="pricingBox"
                 x-transition:enter="transition-transform duration-300 ease-in-out"
                 x-transition:enter-start="opacity-0 transform translate-y-full"
@@ -211,22 +211,23 @@
                 x-transition:leave-start="opacity-100 transform translate-y-0"
                 x-transition:leave-end="opacity-0 transform translate-y-full" x-cloak>
                 <div
-                    class="flex py-4 px-5 items-center  {{ $pricing['discount_price'] || $pricing['starting_price'] ? 'justify-between' : 'justify-center' }}">
-
+                    class="flex pt-3 pb-2 px-3 items-center  {{ $pricing['discount_price'] || $pricing['starting_price'] ? 'justify-between' : 'justify-center' }}">
                     @if ($pricing['discount_price'] || $pricing['starting_price'])
-                        <div class="">
-                            @if ($pricing['starting_price'] > $pricing['discount_price'])
-                                <span class="text-tc_xs font-semibold mb-1">
-                                    {{ $translations['From'] }}
-                                    <del class="text-[rgb(var(--base-color-40))]">
-                                        {{ $currency }}{{ $pricing['starting_price'] }}
-                                    </del>
-                                </span>
-                            @endif
-                            <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
-                                {{ $currency }}{{ $pricing['discount_price'] }}
-                            </strong>
-                        </div>
+                    <div class="flex gap-0.5 flex-col">
+                        @if ($pricing['starting_price'] > $pricing['discount_price'])
+                            <span class="text-tc_xxs font-medium text-red-500 leading-5">
+                                <del>
+                                    {{ $currency }}{{ $pricing['starting_price'] }}
+                                </del>
+                            </span>
+                        @endif
+                        <span class="text-tc_sm font-bold text-[rgb(var(--base-color-100))] leading-5">
+                            {{ $currency }}{{ $pricing['discount_price'] }}
+                        </span>
+                        <span class="text-tc_xxs font-medium text-[rgb(var(--base-color-70))] leading-5">
+                            Per Adult
+                        </span>
+                    </div>
                     @endif
                     @if (!$show_custom_booking_link)
                         @if ($dates && count($dates['dates']) > 0)
@@ -255,26 +256,7 @@
                                     </x-button>
                                 @endif
 
-                                {{--
-                                        @if ($isChooseDateButtonEnabled)
-                                        @if ($tripType == 'single day')
-                                        <x-button
-                                        x-on:click="toggleDate = !toggleDate"
-                                        class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
-                                        >
-                                        Choose your date
-                                        </x-button>
-                                        @else
-                                        <x-button
-                                        link="true"
-                                        href="#availability"
-                                        class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
-                                        >
-                                        Choose your date
-                                        </x-button>
-                                        @endif
-                                        @endif
-                                    --}}
+                                
                             </div>
                         @endif
                     @else
@@ -282,6 +264,15 @@
                             :custom_booking_link="$custom_booking_link" />
 
                     @endif
+                </div>
+                <div class="text-center mb-3 font-medium leading-3">
+                    <span class="text-tc_xxs text-[rgba(var(--base-color-100),0.64)]">
+                        {{$inquiryFormInfo['button_label_mobile']??'Need help with booking?'}}
+                    </span>
+                    <button type="button" id="ask-qstn-btn" x-on:click="loadRecaptcha(); modal = !modal" outline="true"
+                            class="inquire-btn-mobile text-tc_xxs font-medium text-[rgb(var(--primary-color-100))] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out ">
+                                {{$inquiryFormInfo['button_label']??'Ask a Question'}}
+                    </button>
                 </div>
             </div>
         @endif
