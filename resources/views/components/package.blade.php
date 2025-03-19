@@ -1,24 +1,34 @@
 @push('styles')
     <style>
+        .package-content ol ,
         .package-content ul {
             list-style: none;
         }
-
+        .package-content ol ,
         .package-content ul {
             margin-left: 0;
+            padding-left:0;
+            list-style: none;
         }
 
+        .package-content ol li ,
         .package-content ul li {
             position: relative;
-            padding-left: 24px;
+            padding: 0 0  0 24px;
+
+        }
+        .package-content ul li:not(:first-child) ,
+        .package-content ol li:not(:first-child) {
+            margin-top: 4px;
         }
 
+        .package-content ol li::before ,
         .package-content ul li::before {
             background-color: #58c27d;
-            -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='18' height='14' viewBox='0 0 18 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M17 1.91577L6 12.9158L1 7.91577' stroke='%2358C27D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
-            mask-image: url("data:image/svg+xml,%3Csvg width='18' height='14' viewBox='0 0 18 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M17 1.91577L6 12.9158L1 7.91577' stroke='%2358C27D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='12' height='9' viewBox='0 0 12 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.6667 1.5L4.25004 7.91667L1.33337 5' stroke='%2312B76A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+            mask-image: url("data:image/svg+xml,%3Csvg width='12' height='9' viewBox='0 0 12 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.6667 1.5L4.25004 7.91667L1.33337 5' stroke='%2312B76A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
         }
-
+        .package-content ol li::before ,
         .package-content ul li::before {
             -webkit-mask-size: contain;
             mask-size: contain;
@@ -28,7 +38,7 @@
             height: 14px;
             content: '';
             position: absolute;
-            top: 16px;
+            top: 6px;
             left: 0;
         }
 
@@ -111,32 +121,34 @@
                     <div class="bg-white py-4 rounded-b-xl">
                         <div class="px-4 space-y-1">
                             @foreach ($package->tripPrices as $tripPrice)
-                                <div class="flex items-center gap-1 leading-6 ">
-                                    <span class="text-tc_xxs font-medium">{{ $translations['From'] }}</span>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-tc_xxs font-medium whitespace-nowrap leading-6">{{ $translations['From'] }}</span>
                                     @if ($tripPrice->crossed_price)
                                         <del
-                                            class="text-tc_sm text-alert-red">{{ $currency . $tripPrice->crossed_price }}</del>
+                                            class="text-tc_xs text-alert-red leading-6">{{ $currency . $tripPrice->crossed_price }}</del>
                                     @endif
-                                    <strong class="text-tc_sm text-[rgb(var(--base-color-100))]">
+                                    <span class="text-tc_xs font-bold text-[rgb(var(--base-color-100))] leading-6">
                                         {{ $currency . $tripPrice->selling_price }}
                                         /{{ $tripPrice->TripPriceCategory?->label }}
-                                    </strong>
+                                    </span>
                                 </div>
                             @endforeach
                         </div>
-                        @if ($package->highlights?->blocks[0]->data->items)
+{{--                        @if ($package->highlights?->blocks[0]->data->items)--}}
                             <div
                                 class="border-t border-dashed border-[rgba(var(--base-color-100),0.16)] package-dash-border mt-4 mb-2">
                             </div>
-                        @endif
-                        <div class="editor-content package-content">
-                            <ul class="text-tc_xs px-4">
-                                @foreach ($package->highlights?->blocks[0]->data->items ?? [] as $item)
-                                    <li class="leading-[1.7]">
-                                        {{ $item }}
-                                    </li>
-                                @endforeach
-                            </ul>
+{{--                        @endif--}}
+                        <div class="editor-content package-content px-4 text-tc_xs">
+{{--                            <ul class="text-tc_xs px-4">--}}
+{{--                                @foreach ($package->highlights?->blocks[0]->data->items ?? [] as $item)--}}
+{{--                                    <li class="leading-[1.7]">--}}
+{{--                                        {{ $item }}--}}
+{{--                                    </li>--}}
+{{--                                @endforeach--}}
+{{--                            </ul>--}}
+                            <div id="editorJsPackageHighlight{{ $package->id }}"></div>
+                            <textarea type="hidden" id="blocksPackageHighlight{{ $package->id }}" class="hidden" name="blocks" hidden>{{ $package->highlights }}</textarea>
                         </div>
 
                     </div>
@@ -290,6 +302,10 @@
                 editorId: "editorJsPackage{{ $package->id }}",
                 blocksId: "blocksPackage{{ $package->id }}"
             });
+        window.editors.push({
+            editorId: "editorJsPackageHighlight{{ $package->id }}",
+            blocksId: "blocksPackageHighlight{{ $package->id }}"
+        });
         @endforeach
 
     </script>

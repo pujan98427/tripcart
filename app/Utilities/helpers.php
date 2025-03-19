@@ -26,6 +26,7 @@ use App\Services\Redis\Client\RedisService as ClientRedisService;
 use App\Services\Redis\Agency\RedisService as AgencyRedisService;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Generate the throttle key.
@@ -333,7 +334,8 @@ if (!function_exists('basicPlanUsages')) {
                 'booking-fee',
                 'discount-coupon',
                 'custom-payment',
-                'custom-booking-link'
+                'custom-booking-link',
+                'white-label'
             ])
             ->mapWithKeys(function ($feature) {
                 $key = str_replace('-', '_', $feature['slug']) . "_size";
@@ -359,6 +361,7 @@ if (!function_exists('planUsagesMapper')) {
             $discountCoupon = config('travel-sass.allowed_discount_coupon_trial_access');
             $customPayment = config('travel-sass.allowed_custom_payment_trial_access');
             $customBookingLink = config('travel-sass.allowed_custom_booking_link_trial_access');
+            $whiteLabel = config('travel-sass.allowed_white_label_trial_access');
         } else {
             $email_size = $features['email_notifications_size'] ?? config('travel-sass.allowed_email_notifications_size_to_trial_access');
             $team_size = $features['team_members_size'] ?? config('travel-sass.allowed_team_members_size_to_trial_access');
@@ -369,6 +372,7 @@ if (!function_exists('planUsagesMapper')) {
             $discountCoupon = $features['discount_coupon_size'] ?? config('travel-sass.allowed_discount_coupon_trial_access');
             $customPayment = $features['custom_payment_size'] ?? config('travel-sass.allowed_custom_payment_trial_access');
             $customBookingLink = $features['custom_booking_link_size'] ?? config('travel-sass.allowed_custom_booking_link_trial_access');
+            $whiteLabel = $features['white_label_size'] ?? config('travel-sass.allowed_white_label_trial_access');
         }
 
         $space_usages = agencyStorageUsages($agencyID);
@@ -441,6 +445,7 @@ if (!function_exists('planUsagesMapper')) {
             'custom_payment' => $customPayment,
             'custom_booking_link' => $customBookingLink,
             'booking_link' => $bookingLink,
+            'white_label' => $whiteLabel,
         ];
     }
 }
@@ -752,7 +757,7 @@ if (!function_exists('currentSubscription')) {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         new \Stripe\StripeClient(env('STRIPE_SECRET'));
         $agencyID = $agencyID ? $agencyID : userAgency('id');
-        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => $agencyID])->latest()->first();
+        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => $agencyID])->orderBy('id', 'desc')->first();
         return $subscription ? AgencySubscriptionResource::make($subscription)->resolve() : null;
     }
 }

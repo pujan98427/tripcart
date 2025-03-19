@@ -212,7 +212,7 @@
                                                             />
                                                         @endif
 
-                                                        @if ($paymentGateway->name == "Cybersource")
+                                                        @if ($paymentGateway->name == "Cybersource" || $paymentGateway->name == 'Global IME')
                                                             <img
                                                                 loading="lazy"
                                                                 width="85"
@@ -225,7 +225,8 @@
 
                                                         @if ($paymentGateway->name != "Stripe" &&
                                                             $paymentGateway->name != "Nabil Bank" &&
-                                                            $paymentGateway->name != "Cybersource")
+                                                            $paymentGateway->name != "Cybersource"&&
+                                                            $paymentGateway->name != 'Global IME')
                                                             <img
                                                                 loading="lazy"
                                                                 width="32"

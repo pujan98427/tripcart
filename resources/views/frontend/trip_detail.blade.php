@@ -4,7 +4,7 @@
 @php
     $tripTitle =
         $trip['title'] .
-        ($trip['type'] == 'single day' ? '' : ' - ' . $trip['duration_value_day'] . ' ' . $translations['Days']);
+        ($trip['type'] == 'single day' ? '' : ' - ' . $trip['duration_value_day'] . ' ' . $translations['Days'])
 @endphp
 @section('meta')
     @include('frontend.partials.meta-headers', [
@@ -184,7 +184,7 @@
                             </section>
                         @endif
 
-                        <livewire:social-media :trip="$trip" />
+                        {{-- <livewire:social-media :trip="$trip" /> --}}
                     </div>
                 </div>
 
@@ -230,7 +230,12 @@
                     @endif
                     @if (!$show_custom_booking_link)
                         @if ($dates && count($dates['dates']) > 0)
-                            <div class="">
+                            <div class="flex items-center gap-2">
+                                @if ($whatsapp_info)
+                                    <a href="{{ $whatsapp_info->whatsapp_link }}" target="_blank" rel="nofollow noopener" class="flex items-center justify-center [&>svg]:w-8 [&>svg]:h-8">
+                                        <x-svgs.WhatsappSvg class="w-10 h-10"/>
+                                    </a>
+                                @endif
                                 @if ($tripType == 'single day')
                                     @if ($preview == true)
                                         <x-button
