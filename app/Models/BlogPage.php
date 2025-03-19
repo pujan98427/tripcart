@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\QueryFilters\SearchBlogPage;
+use App\QueryFilters\SearchStatus;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -52,6 +53,7 @@ class BlogPage extends Model
             ->send($pages)
             ->through([
                 SearchBlogPage::class,
+                SearchStatus::class,
             ])
             ->thenReturn()
             ->paginate(request()->input('perPage', 10));

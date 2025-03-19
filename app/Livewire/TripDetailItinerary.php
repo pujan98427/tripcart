@@ -13,9 +13,9 @@ class TripDetailItinerary extends Component
     public $expandItinerary = false;
     public $galleries = [];
     public $itinerary_toggle = 0;
-
-
-    public function mount($itineraries, $tripItineraryTitle, $durationType, $galleries, $tripType, $agency): void
+    public $altitudeChart = [];
+    public $isItineraryInfoEnabled = false;
+    public function mount($itineraries, $tripItineraryTitle, $durationType, $galleries, $tripType, $agency, $altitudeChart=[], $isItineraryInfoEnabled=false): void
     {
         $this->itineraries        = $itineraries;
         $this->tripType           = $tripType;
@@ -24,6 +24,8 @@ class TripDetailItinerary extends Component
         $this->galleries          = $galleries;
         $this->itinerary_toggle   = $agency->agencyValues()->where("key", "itinerary_toggle")->first()->value ?? 0;
         $this->expandItinerary   = $this->itinerary_toggle == 1 ? true : false; 
+        $this->altitudeChart      = $altitudeChart;
+        $this->isItineraryInfoEnabled = $isItineraryInfoEnabled;
     }
 
 

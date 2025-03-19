@@ -64,19 +64,19 @@ class BookingController extends Controller
                 $price_details[$bookkeeping->accountable->slug] = [
                     "label"      => $bookkeeping->accountable->label,
                     "slug"       => $bookkeeping->accountable->slug,
-                    "quantity"   => $bookkeeping->quantity,
-                    "price"      => $bookkeeping->base_price,
-                    "cost"       => ($bookkeeping->base_price) * $bookkeeping->quantity,
-                    'discount'   => $bookkeeping->discount_amount,
-                    'base_price' => $bookkeeping->base_price,
+                    "quantity"   => (float) $bookkeeping->quantity,
+                    "price"      => (float) $bookkeeping->base_price,
+                    "cost"       => (float) ($bookkeeping->base_price * $bookkeeping->quantity),
+                    'discount'   => (float) $bookkeeping->discount_amount,
+                    'base_price' => (float) $bookkeeping->base_price,
                 ];
             }
             if ($bookkeeping->accountable_type == "App\Models\ExtraServiceItem") {
                 $extra_services[] = [
                     "title"      => $bookkeeping->accountable->title ?? "Deleted Add On",
-                    "cost"       => $bookkeeping->base_price * $bookkeeping->quantity,
-                    "quantity"   => $bookkeeping->quantity,
-                    "base_price" => $bookkeeping->base_price,
+                    "cost"       => (float) ($bookkeeping->base_price * $bookkeeping->quantity),
+                    "quantity"   => (float) $bookkeeping->quantity,
+                    "base_price" => (float) $bookkeeping->base_price,
                 ];
             }
 

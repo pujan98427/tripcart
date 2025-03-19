@@ -118,14 +118,14 @@
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
 
-                        <livewire:traveller-detail :primary_category="$priceCategories->first()->label" :_nationalities="$_nationalities"
-                            :errors="$errors->any() ? $errors->all() : null" :oldData="old()" />
+                        <livewire:traveller-detail :primary_category="$priceCategories->first()->label" :_nationalities="$_nationalities" :errors="$errors->any() ? $errors->all() : null"
+                            :oldData="old()" />
                     </div>
                     <div
                         class="block lg:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
                         <livewire:trip-summary :trip="$trip" :params="$params" :trip-dates="$tripDates" :categories="$priceCategories"
                             :date="$date" :extra-services="$extraServices" type="mobile" :currency="$currency" :oldData="old()"
-                            :bookingFee="$bookingFee" :trip-rooms="$tripRooms" :coupon_count="$coupon_count"/>
+                            :bookingFee="$bookingFee" :trip-rooms="$tripRooms" :coupon_count="$coupon_count" />
                     </div>
 
                     {{-- Special Requests/Comments from customer --}}
@@ -141,7 +141,7 @@
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
 
                         <textarea rows="2" class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
-                            placeholder="Enter your notes here..." name="customerNote" form="checkout-form"></textarea>
+                            placeholder="{{ $translations['Enter your notes here'] }}..." name="customerNote" form="checkout-form"></textarea>
                     </div>
 
                     <div
@@ -171,77 +171,79 @@
                         <div>
                             <form role="form" method="POST" wire:submit.prevent="store" id="checkout-form">
                                 @csrf
-                                <livewire:coupon-discount>
-                                    <input type="hidden" name="reference"
-                                        value="{{ request()->has('reference') ? request()->reference : '' }}" />
+                                <livewire:coupon-discount />
+                                <input type="hidden" name="reference"
+                                    value="{{ request()->has('reference') ? request()->reference : '' }}" />
 
-                                    @if ($isDepositBooking && $acceptDepositPayment and $depositPayment)
-                                        <livewire:deposit-amount :checkoutMessage="$checkoutMessage" :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
-                                    @endif
-                                    @php
-                                        $payment_gateway_id = $defaultConsent
-                                            ? $defaultConsent['payment_gateway_id']
-                                            : $paymentGateways[0]['id'] ?? null;
-                                        if (
-                                            $payment_gateway_id &&
-                                            count($paymentGateways) &&
-                                            !in_array(
-                                                $payment_gateway_id,
-                                                collect($paymentGateways)->pluck('id')->toArray(),
-                                            )
-                                        ) {
-                                            $payment_gateway_id = $paymentGateways[0]->id;
-                                        }
-                                    @endphp
+                                @if ($isDepositBooking && $acceptDepositPayment and $depositPayment)
+                                    <livewire:deposit-amount :checkoutMessage="$checkoutMessage" :trip="$trip" :currency="$currency"
+                                        :default-consent="$defaultConsent" />
+                                @endif
+                                @php
+                                    $payment_gateway_id = $defaultConsent
+                                        ? $defaultConsent['payment_gateway_id']
+                                        : $paymentGateways[0]['id'] ?? null;
+                                    if (
+                                        $payment_gateway_id &&
+                                        count($paymentGateways) &&
+                                        !in_array(
+                                            $payment_gateway_id,
+                                            collect($paymentGateways)->pluck('id')->toArray(),
+                                        )
+                                    ) {
+                                        $payment_gateway_id = $paymentGateways[0]->id;
+                                    }
+                                @endphp
 
-                                    <div class="border-t my-8 border-base-30"></div>
-                                    @if ($paymentGateways && count($paymentGateways) > 0)
-                                        <div class="">
-                                            <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
-                                                {{ $translations['Select Your Payment Method'] }}
-                                                <span class="text-alert-red">
-                                                    *
-                                                </span>
-                                            </label>
+                                <div class="border-t my-8 border-base-30"></div>
+                                @if ($paymentGateways && count($paymentGateways) > 0)
+                                    <div class="">
+                                        <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
+                                            {{ $translations['Select Your Payment Method'] }}
+                                            <span class="text-alert-red">
+                                                *
+                                            </span>
+                                        </label>
 
-                                            @foreach ($paymentGateways as $paymentGateway)
-                                                <div class="gap-4 space-y-4 mt-3">
-                                                    <span key="index"
-                                                        class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4">
-                                                        <span class="inline-flex gap-4 items-center">
-                                                            <label
-                                                                class="relative flex items-center rounded-full cursor-pointer">
-                                                                <input type="radio" name="payment_type"
-                                                                    onclick="changePaymentMethod()"
-                                                                    id="{{ $paymentGateway['type'] }}"
-                                                                    value="{{ $paymentGateway->type }}"
-                                                                    class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
-                                                                    @if ($paymentGateway['id'] == $payment_gateway_id) checked @endif />
-                                                                <span
-                                                                    class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
-                                                            </label>
-                                                            <label
-                                                                class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize"
-                                                                for="{{ $paymentGateway['type'] }}">
-                                                                {{ $paymentGateway->label->payment_label ? ($translations[$paymentGateway->label->payment_label] ?? $paymentGateway->label->payment_label) : $paymentGateway->name }}
-                                                            </label>
-                                                        </span>
+                                        @foreach ($paymentGateways as $paymentGateway)
+                                            <div class="gap-4 space-y-4 mt-3">
+                                                <span key="index"
+                                                    class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4">
+                                                    <span class="inline-flex gap-4 items-center">
+                                                        <label
+                                                            class="relative flex items-center rounded-full cursor-pointer">
+                                                            <input type="radio" name="payment_type"
+                                                                onclick="changePaymentMethod()"
+                                                                id="{{ $paymentGateway['type'] }}"
+                                                                value="{{ $paymentGateway->type }}"
+                                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
+                                                                @if ($paymentGateway['id'] == $payment_gateway_id) checked @endif />
+                                                            <span
+                                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
+                                                        </label>
+                                                        <label
+                                                            class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize"
+                                                            for="{{ $paymentGateway['type'] }}">
+                                                            {{ $paymentGateway->label->payment_label ? $translations[$paymentGateway->label->payment_label] ?? $paymentGateway->label->payment_label : $paymentGateway->name }}
+                                                        </label>
+                                                    </span>
 
-                                                        @if ($paymentGateway->name == 'Stripe' || $paymentGateway->name == 'Authorize.Net' || $paymentGateway->name == 'Himalayan Bank')
-                                                            <img loading="lazy" width="125" height="125"
-                                                                class="max-h-125"
-                                                                src="{{ asset('images/payment/payByCard.png') }}"
-                                                                alt="stripe image" />
-                                                        @endif
+                                                    @if (
+                                                        $paymentGateway->name == 'Stripe' ||
+                                                            $paymentGateway->name == 'Authorize.Net' ||
+                                                            $paymentGateway->name == 'Himalayan Bank')
+                                                        <img loading="lazy" width="125" height="125" class="max-h-125"
+                                                            src="{{ asset('images/payment/payByCard.png') }}"
+                                                            alt="stripe image" />
+                                                    @endif
 
-                                                        @if ($paymentGateway->name == 'Nabil Bank')
-                                                            <img loading="lazy" width="125" height="125"
-                                                                class="max-h-125"
-                                                                src="{{ asset('images/payment/visa&master&union.png') }}"
-                                                                alt="nabil bank image" />
-                                                        @endif
+                                                    @if ($paymentGateway->name == 'Nabil Bank')
+                                                        <img loading="lazy" width="125" height="125" class="max-h-125"
+                                                            src="{{ asset('images/payment/visa&master&union.png') }}"
+                                                            alt="nabil bank image" />
+                                                    @endif
 
-                                                        @if ($paymentGateway->name == 'Cybersource')
+                                                        @if ($paymentGateway->name == 'Cybersource' || $paymentGateway->name == 'Global IME')
                                                             <img loading="lazy" width="85" height="28"
                                                                 class="max-h-[28px] object-contain"
                                                                 src="{{ asset('images/payment/visa&master.png') }}"
@@ -249,12 +251,12 @@
                                                         @endif
 
 
-                                                        @if ($paymentGateway->name == 'Xendit')
-                                                            <img loading="lazy" width="185" height="28"
-                                                                class="max-h-[28px] object-contain"
-                                                                src="{{ asset('images/payment/payWithXendit.png') }}"
-                                                                alt="xendit image" />
-                                                        @endif
+                                                    @if ($paymentGateway->name == 'Xendit')
+                                                        <img loading="lazy" width="185" height="28"
+                                                            class="max-h-[28px] object-contain"
+                                                            src="{{ asset('images/payment/payWithXendit.png') }}"
+                                                            alt="xendit image" />
+                                                    @endif
 
                                                         @if (
                                                             $paymentGateway->name != 'Stripe' &&
@@ -262,7 +264,8 @@
                                                                 $paymentGateway->name != 'Authorize.Net' &&
                                                                 $paymentGateway->name != 'Himalayan Bank' &&
                                                                 $paymentGateway->name != 'Xendit' &&
-                                                                $paymentGateway->name != 'Cybersource')
+                                                                $paymentGateway->name != 'Cybersource' &&
+                                                                $paymentGateway->name != 'Global IME')
                                                             <img loading="lazy" width="32" height="32"
                                                                 class="max-h-32" src="{{ asset($paymentGateway['icon']) }}"
                                                                 alt="payment image" />
@@ -281,57 +284,58 @@
                                                         <label for="consent"
                                                             class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
 
-                                                    </span>
-                                                    <label
-                                                        class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
-                                                        {{ $defaultConsent->privacy_consent }}
-                                                        <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
+                                                </span>
+                                                <label
+                                                    class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
+                                                    {{ $defaultConsent->privacy_consent }}
+                                                    <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
+                                                        class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
+                                                        target="_blank" aria-label="link">
+                                                        {{ optional($defaultConsent->termsConditionPage)->title }}
+                                                    </a>
+                                                    @if (optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
+                                                        and
+                                                    @endif
+
+                                                    @if (optional($defaultConsent->privacyPolicyPage)->slug)
+                                                        <a href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
                                                             class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
                                                             target="_blank" aria-label="link">
-                                                            {{ optional($defaultConsent->termsConditionPage)->title }}
+                                                            {{ optional($defaultConsent->privacyPolicyPage)->title }}
                                                         </a>
-                                                        @if (optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
-                                                            and
-                                                        @endif
-
-                                                        @if (optional($defaultConsent->privacyPolicyPage)->slug)
-                                                            <a href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
-                                                                class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
-                                                                target="_blank" aria-label="link">
-                                                                {{ optional($defaultConsent->privacyPolicyPage)->title }}
-                                                            </a>
-                                                        @endif
-                                                        .
-                                                    </label>
-                                                </div>
-                                                <x-validationError props="consent" />
-                                                @error('consent')
-                                                    <div class="text-red-500 mb-2">{{ $message }}</div>
-                                                @enderror
+                                                    @endif
+                                                    .
+                                                </label>
                                             </div>
-                                        @endif
-                                        <div class="mt-6 booking-button">
-                                            <x-button class="py-3 w-full px-4" id="paymentButton">
-                                                {{ $translations['Book Now'] }}
-                                            </x-button>
-                                            @if ($show_authorize_button)
-                                                <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI"
-                                                    data-billingaddressoptions="{'show':true, 'required':false}"
-                                                    data-apiloginid="{{ $authorize_net_keys['loginId'] }}"
-                                                    data-clientkey="{{ $authorize_net_keys['clientKey'] }}"
-                                                    data-acceptuiformbtntxt="{{ $translations['Confirm & Pay'] }}"
-                                                    data-acceptuiformheadertxt="{{ $translations['Card Information'] }}"
-                                                    data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}"
-                                                    data-responsehandler="anetResponseHandler" style="display: none;">
-                                                    <input class="hidden" type="text" id="transaction_details"
-                                                        name="transaction_details" />
-                                                    {{ $translations['Book Now'] }}
-                                                </x-button>
-                                            @endif
+                                            <x-validationError props="consent" />
+                                            @error('consent')
+                                                <div class="text-red-500 mb-2">{{ $message }}</div>
+                                            @enderror
                                         </div>
                                     @endif
+                                    <div class="mt-6 booking-button">
+                                        <x-button class="py-3 w-full px-4" id="paymentButton">
+                                            {{ $translations['Book Now'] }}
+                                        </x-button>
+                                        @if ($show_authorize_button)
+                                            <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI"
+                                                data-billingaddressoptions="{'show':true, 'required':false}"
+                                                data-apiloginid="{{ $authorize_net_keys['loginId'] }}"
+                                                data-clientkey="{{ $authorize_net_keys['clientKey'] }}"
+                                                data-acceptuiformbtntxt="{{ $translations['Confirm & Pay'] }}"
+                                                data-acceptuiformheadertxt="{{ $translations['Card Information'] }}"
+                                                data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}"
+                                                data-responsehandler="anetResponseHandler" style="display: none;">
+                                                <input class="hidden" type="text" id="transaction_details"
+                                                    name="transaction_details" />
+                                                {{ $translations['Book Now'] }}
+                                            </x-button>
+                                        @endif
+                                    </div>
+                                @endif
                             </form>
-                            <x-button class="py-3 w-full px-4" id="Authorize-net" style="display: none;">{{ $translations['Book Now'] }}</x-button>
+                            <x-button class="py-3 w-full px-4" id="Authorize-net"
+                                style="display: none;">{{ $translations['Book Now'] }}</x-button>
                         </div>
                     </div>
                 </div>
@@ -339,7 +343,7 @@
                 <div class="flex-[0_0_380px] hidden lg:block">
                     <livewire:trip-summary :trip="$trip" :params="$params" :trip-dates="$tripDates" :categories="$priceCategories"
                         :date="$date" :extra-services="$extraServices" type="desktop" :currency="$currency" :oldData="old()"
-                        :bookingFee="$bookingFee" :trip-rooms="$tripRooms" :coupon_count="$coupon_count"/>
+                        :bookingFee="$bookingFee" :trip-rooms="$tripRooms" :coupon_count="$coupon_count" />
                 </div>
             </div>
         </div>
@@ -560,23 +564,22 @@
             let type = document.querySelector(
                 'input[name="payment_type"]:checked',
             ).value;
-            // if (!validationCheck()) {
-                if (type=='authorize_net') {
-                    if (!validationCheck()) {
-                        document.querySelector('#paymentButton').style.display = 'none';
-                        document.querySelector('#Authorize-net').style.display = 'block';
-                    }else{
-                        clearFormData();
-                        document.querySelector('#paymentButton').style.display = 'none';
-                        document.querySelector('#Authorize-net').style.display = 'block';
-                    }
+            if (type == 'authorize_net') {
+                if (!validationCheck()) {
+                    document.querySelector('#paymentButton').style.display = 'none';
+                    document.querySelector('#Authorize-net').style.display = 'block';
                 } else {
-                    document.querySelector('#Authorize-net').style.display = 'none';
-                    document.querySelector('#paymentButton').style.display = 'block';
+                    clearFormData();
+                    document.querySelector('#paymentButton').style.display = 'none';
+                    document.querySelector('#Authorize-net').style.display = 'block';
                 }
-                Livewire.dispatch('change-payment-method', {
-                    type: type,
-                });
+            } else {
+                document.querySelector('#Authorize-net').style.display = 'none';
+                document.querySelector('#paymentButton').style.display = 'block';
+            }
+            Livewire.dispatch('change-payment-method', {
+                type: type,
+            });
         }
         document.querySelector('#Authorize-net').addEventListener('click', function(e) {
             e.preventDefault();

@@ -47,8 +47,8 @@ const showDeleteModal = ref(false);
 const isAllSelected = ref(false);
 const addBtnLabel = ref("Add Redirection");
 const emptyMessage = ref("No Redirections");
-
 // Bulk Import Modal related variables
+const allowSaving = ref(false);
 const showBulkImportModal = ref(false);
 const isBulkImporting = ref(false);
 const allBulkImportRedirections = ref([]);
@@ -271,6 +271,7 @@ function closeBulkImportModal() {
     document.body.classList.remove("overflow-hidden");
     bulkImportError.value = null;
     showBulkImportModal.value = false;
+    allowSaving.value = false;
 }
 
 async function getBulkImportRedirections() {
@@ -283,7 +284,14 @@ async function getBulkImportRedirections() {
         });
         allBulkImportRedirections.value =
             response.data.data ?? allBulkImportRedirections.value;
-        toast.success(`Ready to import ${allBulkImportRedirections.value.length} redirections`);
+        // Not allow saving if there are any invalid redirections
+        if(response.data.allowSaving){
+            allowSaving.value = true;
+            toast.success(`Ready to import ${allBulkImportRedirections.value.length} redirections`);
+        } else {
+            allowSaving.value = false;
+            toast.error("Invalid Redirection Data");
+        }
     } catch (error) {
         bulkImportError.value = error?.response?.data?.errors?.file ?? [
             "Invalid CSV file format.",
@@ -555,7 +563,7 @@ async function saveAllRedirections() {
                                                     </span>
                                                 </td>
 
-                                                <td class="px-6 py-4 text-sm">
+                                                <td class="px-6 py-4 text-sm break-word">
                                                     <a
                                                         :href="redirect.to"
                                                         target="_blank"
@@ -565,7 +573,7 @@ async function saveAllRedirections() {
                                                     </a>
                                                 </td>
                                                 <td
-                                                    class="px-6 py-4 text-base-60 text-sm"
+                                                    class="px-6 py-4 text-base-60 text-sm whitespace-nowrap"
                                                 >
                                                     {{ redirect.type.name }}
                                                 </td>
@@ -724,6 +732,7 @@ async function saveAllRedirections() {
                                         <Button
                                             type="submit"
                                             classes=" gap-2 pl-4 inline-flex mt-6  text-sm"
+                                            :disabled="!allowSaving"
                                         >
                                             <span class="inline-flex">
                                                 <AddSvg />

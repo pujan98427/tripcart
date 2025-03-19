@@ -14,6 +14,11 @@ class CustomPaymentResources extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $trip = null;
+        if ($this->booking) {
+            $trip = $this->booking->trip;
+        }
+
         return [
             'payment_flag' => $this->payment_flag,
             'payment_code' => $this->payment_code,
@@ -24,7 +29,7 @@ class CustomPaymentResources extends JsonResource
             'booking' => $this->booking ? [
                 'booking_code' => $this->booking->booking_code,
                 'booking_id' => $this->booking->booking_id,
-                'title' => $this->booking->title,
+                'title' => $trip ? $trip->name : null,
                 'description' => $this->booking->description,
                 'start_at' => $this->booking->start_at,
                 'end_at' => $this->booking->end_at,

@@ -837,7 +837,7 @@ defineExpose({
                                         </div>
                                     </div>
 
-                                    <div class="border-t border-base-20"></div>
+
                                 </div>
                             </template>
 

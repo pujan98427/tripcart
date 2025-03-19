@@ -11,7 +11,7 @@ import reCaptchaSvg from "@/svgs/reCaptchaSvg.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
-
+import { useAuthStore } from "@/store/useAuthStore";
 import {
     getFeature,
     updateStatus,
@@ -21,8 +21,12 @@ import EasyIconSvg from "@/svgs/EasyIconSvg.vue";
 import HardIconSvg from "@/svgs/HardIconSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import CookieSvg from "@/svgs/CookieSvg.vue";
+import LineChartUpSvg from "@/svgs/LineChartUpSvg.vue";
+import TripSvg from "@/svgs/TripSvg.vue";
 import NoticeSvg from "@/svgs/NoticeSvg.vue";
+import WhiteLabelSvg from "@/svgs/WhiteLabelSvg.vue";
 
+const authStore = useAuthStore();
 const toast = createToaster();
 const isLoading = ref(true);
 const enabledFeatures = ref({
@@ -32,12 +36,17 @@ const enabledFeatures = ref({
     reCaptcha: false,
     group_size: false,
     cookie_consent: false,
+    altitude_chart: false,
+    itinerary_info: false,
     notice_bar: false,
+    white_label: false,
 });
 
 onMounted(() => {
     getFeaturesStatus();
+
 });
+
 
 async function getFeaturesStatus() {
     try {
@@ -178,7 +187,6 @@ const updateFeatureStatus = (section, value) => {
                                     <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
-
                             <!-- Notice Bar -->
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
@@ -189,12 +197,61 @@ const updateFeatureStatus = (section, value) => {
                                 <div class="border-t border-base-30 "></div>
 
                                 <div class="flex items-center justify-between p-4">
+                                    
                                     <SwitchToggle v-model="enabledFeatures.notice_bar" @update:model-value="updateFeatureStatus('notice_bar', enabledFeatures.notice_bar)" />
                                     <router-link v-if="enabledFeatures.notice_bar" :to="{ name: 'notice-bar' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
                                     <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
 
+                            <!-- Altitude Chart -->
+                            <div class="border border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <LineChartUpSvg class="text-primary-100"/>
+                                    <h3 class="mt-2">Altitude Chart</h3>
+                                    <p class="mt-2 text-sm text-base-70">Add altitude chart to show elevation changes along the tour route.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle v-model="enabledFeatures.altitude_chart" @update:model-value="updateFeatureStatus('altitude_chart', enabledFeatures.altitude_chart)" />
+                                    <router-link v-if="enabledFeatures.altitude_chart" :to="{ name: 'altitude-chart' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
+                                </div>
+                            </div>
+
+                            
+
+                            <!-- Itinerary Info -->
+                            <div class="border border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <TripSvg class="text-primary-100"/>
+                                    <h3 class="mt-2">Itinerary Info</h3>
+                                    <p class="mt-2 text-sm text-base-70">Add extra details for your itinerary to provide more information.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle v-model="enabledFeatures.itinerary_info" @update:model-value="updateFeatureStatus('itinerary_info', enabledFeatures.itinerary_info)" />
+                                    <router-link v-if="enabledFeatures.itinerary_info" :to="{ name: 'itinerary-info' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
+                                </div>
+                            </div>
+
+                             <!-- white Label -->
+                             <div class="border relative border-base-30  rounded-lg">
+                                <span class=" font-medium absolute right-0 top-0 text-xs border-b border-l border-black/[0.08] bg-[#F5DF3A] px-2 py-1 rounded-tr-md rounded-bl-md ">Available in Scale Plan</span>
+                                <div class="p-4">
+                                    <WhiteLabelSvg class="text-primary-100"/>
+                                    <h3 class="mt-2">White Label</h3>
+                                    <p class="mt-2 text-sm text-base-70">This feature removes the "Powered by Tripcart" text from your site's footer.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle :isDefault="!authStore.user.plansAndUsages.white_label" v-model="enabledFeatures.white_label" @update:model-value="updateFeatureStatus('white_label', enabledFeatures.white_label)" />
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -1,35 +1,4 @@
-{{--<style>--}}
-{{--    .main-image:before {--}}
-{{--        content: '';--}}
-{{--        position: absolute;--}}
-{{--        display: flex;--}}
-{{--        justify-content: center;--}}
-{{--        align-items: center;--}}
-{{--        background: rgba(255, 255, 255, 0);--}}
-{{--        background: -moz-linear-gradient(-45deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%);--}}
-{{--        /* FF3.6-15 */--}}
-{{--        background: -webkit-linear-gradient(-45deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%);--}}
-{{--        /* Chrome10-25,Safari5.1-6 */--}}
-{{--        background: linear-gradient(135deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%);--}}
-{{--        /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */--}}
-{{--        background-size: 400% 400%;--}}
-{{--        background-repeat: no-repeat;--}}
-{{--        cursor: pointer;--}}
-{{--        max-width: 100vw;--}}
-{{--        max-height: 100vh;--}}
-{{--        width: 412px;--}}
-{{--        height: 371px;--}}
-{{--        opacity: 0;--}}
-{{--        z-index: 1;--}}
-{{--        transition: .3s all;--}}
-{{--        /* background-position: 100% 100%; */--}}
-{{--    }--}}
 
-{{--    .main-image:hover:before {--}}
-{{--        background-position: 100% 100%;--}}
-{{--        opacity: .5;--}}
-{{--    }--}}
-{{--</style>--}}
 <div>
     <div class="relative trip-gallery px-2 trip-gallery-three md:mt-2">
         <div
@@ -82,7 +51,28 @@
         @endif
     </div>
 </div>
-<script src="{{ asset('js/fslightbox.js') }}" defer></script>
+<script>
+    let fsLightboxLoaded = false;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load on hover or touch
+        const targets = document.querySelectorAll('.image-link, .gallery-btn');
+        targets.forEach(target => {
+            target.addEventListener('mouseenter', loadFsLightbox, { once: true });
+            target.addEventListener('touchstart', loadFsLightbox, { once: true });
+        });
+
+        function loadFsLightbox() {
+            if (fsLightboxLoaded) return;
+            fsLightboxLoaded = true;
+
+            const script = document.createElement('script');
+            script.src = "{{ isDevEnv() ? asset('js/fslightbox.js') :  secure_asset('js/fslightbox.js') }}";
+            script.defer = true;
+            document.head.appendChild(script);
+        }
+    });
+</script>
 <script>
     // Preloading the featured image
     document.addEventListener('DOMContentLoaded', function() {

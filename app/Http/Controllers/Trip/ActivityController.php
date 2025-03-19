@@ -9,6 +9,7 @@ use App\Models\Galleryable;
 use App\Models\TripActivity;
 use App\Repositories\ActivityRepository;
 use App\Response\ApiResponse;
+use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
@@ -58,6 +59,7 @@ class ActivityController extends Controller
             GalleryService::storeGalleryAssociations($request->gallery_id, $activity->id, TripActivity::class);
         }
         $this->redisService->flushAll('homepage-activities-list');
+        $this->redisService->flushAll('activities_listing');
         return ApiResponse::success([
             'id' => $activity->id,
             'label' => $activity->name,
@@ -94,6 +96,13 @@ class ActivityController extends Controller
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple activities']]], 422);
         }
 
+        // Create redirection if the slug is changed
+        if ($activity && $activity->slug != $validatedData['slug']) {
+            $seo = userAgency()->seo;
+
+            BulkImportRedirectionService::addNewRediretcion($activity->slug, $validatedData['slug'], $seo->activity);
+        }
+
         $validatedData['is_active'] = $request->is_active ? 1 : 0;
         $activity->update($validatedData);
 
@@ -102,6 +111,7 @@ class ActivityController extends Controller
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $activity->id, 'galleryable_type' => TripActivity::class]);
         }
         $this->redisService->flushAll('homepage-activities-list');
+        $this->redisService->flushAll('activities_listing');
         return ApiResponse::created('Activity updated successfully', Response::HTTP_OK);
     }
 

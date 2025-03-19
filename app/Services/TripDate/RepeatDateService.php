@@ -58,7 +58,7 @@ class RepeatDateService
             $startingDate = Carbon::parse($startingDate);
         }
 
-        $tripDate = TripDate::with(['timeSlot','prices.priceCategory'])->where('slug', $dateSlug)->first();
+        $tripDate = TripDate::with(['timeSlot','prices.priceCategory', 'prices.tripPackage:id,slug'])->where('slug', $dateSlug)->first();
         $trip = Trip::with(['defaultCategoryPrice', 'dates'])->where('id', $tripDate->trip_id)->first();
 
         // Get available and booked pax for the date
@@ -151,14 +151,32 @@ class RepeatDateService
                 }
             }
         }
-        $priceCategories = $tripDate->prices->reduce(function ($carry, $price) {
-            $label = str_replace(' ', '', $price->priceCategory->label);
-            $carry[$label] = [
-                "selling_price" => $price->selling_price,
-                "crossed_price" => $price->crossed_price,
-            ];
-            return $carry;
-        }, []);
+
+
+        if ($trip->package_type == TripPackageType::MULTIPLE->value) {
+            $priceCategories = $tripDate->prices->reduce(function ($carry, $price) {
+                $packageSlug = $price->tripPackage->slug;
+                $label = str_replace(' ', '', $price->priceCategory->label);
+                if (!isset($carry[$packageSlug])) {
+                    $carry[$packageSlug] = [];
+                }
+                $carry[$packageSlug][$label] = [
+                    "selling_price" => $price->selling_price,
+                    "crossed_price" => $price->crossed_price,
+                ];
+                return $carry;
+            }, []);
+        }else{
+            $priceCategories = $tripDate->prices->reduce(function ($carry, $price) {
+                $label = str_replace(' ', '', $price->priceCategory->label);
+                $carry[$label] = [
+                    "selling_price" => $price->selling_price,
+                    "crossed_price" => $price->crossed_price,
+                ];
+                return $carry;
+            }, []);
+        }
+
         return [
             'start'             => [
                 'day'      => static::$daysInWeek[$startingDate->format('w')],

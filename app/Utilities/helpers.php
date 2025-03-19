@@ -26,6 +26,7 @@ use App\Services\Redis\Client\RedisService as ClientRedisService;
 use App\Services\Redis\Agency\RedisService as AgencyRedisService;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Generate the throttle key.
@@ -198,6 +199,8 @@ if (!function_exists('generateMonthlyArray')) {
     }
 }
 
+//make a helper function to get translation for given string
+
 if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'gallery', $userID = '')
     {
@@ -331,7 +334,8 @@ if (!function_exists('basicPlanUsages')) {
                 'booking-fee',
                 'discount-coupon',
                 'custom-payment',
-                'custom-booking-link'
+                'custom-booking-link',
+                'white-label'
             ])
             ->mapWithKeys(function ($feature) {
                 $key = str_replace('-', '_', $feature['slug']) . "_size";
@@ -357,6 +361,7 @@ if (!function_exists('planUsagesMapper')) {
             $discountCoupon = config('travel-sass.allowed_discount_coupon_trial_access');
             $customPayment = config('travel-sass.allowed_custom_payment_trial_access');
             $customBookingLink = config('travel-sass.allowed_custom_booking_link_trial_access');
+            $whiteLabel = config('travel-sass.allowed_white_label_trial_access');
         } else {
             $email_size = $features['email_notifications_size'] ?? config('travel-sass.allowed_email_notifications_size_to_trial_access');
             $team_size = $features['team_members_size'] ?? config('travel-sass.allowed_team_members_size_to_trial_access');
@@ -367,6 +372,7 @@ if (!function_exists('planUsagesMapper')) {
             $discountCoupon = $features['discount_coupon_size'] ?? config('travel-sass.allowed_discount_coupon_trial_access');
             $customPayment = $features['custom_payment_size'] ?? config('travel-sass.allowed_custom_payment_trial_access');
             $customBookingLink = $features['custom_booking_link_size'] ?? config('travel-sass.allowed_custom_booking_link_trial_access');
+            $whiteLabel = $features['white_label_size'] ?? config('travel-sass.allowed_white_label_trial_access');
         }
 
         $space_usages = agencyStorageUsages($agencyID);
@@ -439,6 +445,7 @@ if (!function_exists('planUsagesMapper')) {
             'custom_payment' => $customPayment,
             'custom_booking_link' => $customBookingLink,
             'booking_link' => $bookingLink,
+            'white_label' => $whiteLabel,
         ];
     }
 }
@@ -750,7 +757,7 @@ if (!function_exists('currentSubscription')) {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         new \Stripe\StripeClient(env('STRIPE_SECRET'));
         $agencyID = $agencyID ? $agencyID : userAgency('id');
-        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => $agencyID])->latest()->first();
+        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => $agencyID])->orderBy('id', 'desc')->first();
         return $subscription ? AgencySubscriptionResource::make($subscription)->resolve() : null;
     }
 }
@@ -870,5 +877,54 @@ if (!function_exists('currencyDetails')) {
         }
 
         return $currenciesCollection;
+    }
+}
+
+if (!function_exists('translation')) {
+    /**
+     * Get translation for a word or return all translations
+     *
+     * @param string|null $word The word to translate
+     * @return string|array Returns translated value for the word or all translations
+     */
+    function translation($word = null)
+    {
+        $redisService = new ClientRedisService;
+        $translations = $redisService->get('translations');
+
+        if (empty($translations)) {
+            $agencyTranslations = [];
+            if ($agency = agency()) {
+                $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                    $query->where([
+                        'agency_id' => $agency->id,
+                        'language_id' => $agency->language_id
+                    ]);
+                }])->get();
+
+                $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                    // Check if agencyTranslations exists and has a translated_value
+                    $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                    // Use translated_value if present, otherwise fallback to the keyword
+                    return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                })->toArray();
+            }
+
+            // If no agency translations found, use default English translations
+            if (empty($agencyTranslations)) {
+                $agencyTranslations = Translation::pluck('english', 'keywords')->toArray();
+            }
+
+            $redisService->set('translations', $agencyTranslations);
+            $translations = $redisService->get('translations');
+        }
+
+        // If word is provided, return its translation or the original word
+        if ($word !== null) {
+            return $translations[$word] ?? $word;
+        }
+
+        // Return all translations if no specific word requested
+        return $translations;
     }
 }

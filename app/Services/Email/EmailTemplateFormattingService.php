@@ -23,7 +23,7 @@ class EmailTemplateFormattingService
     {
         $customer = json_decode($entry?->customer_details);
         if ($resource = $entry->resourceable_type::find($entry->resourceable_id)) {
-            $user = User::select(['id', 'first_name', 'last_name', 'email', 'agency_id'])->where('id', $entry->user_id)->first();    
+            $user = User::select(['id', 'first_name', 'last_name', 'email', 'agency_id'])->where('id', $entry->user_id)->first();
             if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $user->agency_id)->first()) {
                 $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
             }else{
@@ -32,7 +32,7 @@ class EmailTemplateFormattingService
             $formattedEmailContent = static::getFormattedEmailContent($entry, $user);
             static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());
         }
-        
+
     }
 
     private static function replaceEmailKeyWords($user, $sequenceEntryInstance): array
@@ -59,7 +59,7 @@ class EmailTemplateFormattingService
         $bookingFeeAmount = 0;
         $paymentProcessor = $booking_details && isset($booking_details['payment_processor'])?$booking_details['payment_processor']:null;
         $trip = $booking_details?$booking_details['trip']:null;
-        $agency = Agency::where('user_id', $user->id)->first();
+        $agency = Agency::where('id', $sequenceEntryInstance->agency_id)->first();
         $bookingFee = $agency->bookingfee;
         $showBookingFee = false;
         $bookingFeeLabel = null;
@@ -128,7 +128,7 @@ class EmailTemplateFormattingService
 
         return ['formattedSubject' => $formattedSubject, 'formattedBody' => $emailBody];
     }
-    
+
     private static function replaceEmailCustomPaymentKeyWords($sequenceEntryInstance): array
     {
         $clientName = static::resolveClientName($sequenceEntryInstance);
@@ -279,7 +279,7 @@ class EmailTemplateFormattingService
                     'password' => $smtpConfig->password,
                 ]);
             }else{
-                $sender_information['sender_address'] = 'notifications@ontripcart.com'; 
+                $sender_information['sender_address'] = 'notifications@ontripcart.com';
                 $mail_config = config('travel-sass.secondary_smtp_config');
                 Config::set('mail.mailers.smtp', [
                     'transport' => $mail_config['transport'],
@@ -393,7 +393,7 @@ class EmailTemplateFormattingService
     {
         if($entry->resourceable_type==CustomPayment::class){
             return static::replaceEmailCustomPaymentKeyWords($entry);
-        } 
+        }
         return static::replaceEmailKeyWords($user, $entry);
     }
 }

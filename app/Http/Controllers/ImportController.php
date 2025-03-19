@@ -650,6 +650,7 @@ class ImportController extends Controller
                             ]);
                         }
                     }
+
                 }
             }
             DB::commit();
@@ -874,6 +875,7 @@ class ImportController extends Controller
                     $text = trim($node->textContent);
                     if (!empty($text) && !preg_match('/\[.*?\]/', $text)) {
                         try {
+                            // Log::alert('Text: ' . $text);
                             $document = new DOMDocument();
                             $p = $document->createElement('p');
                             $fragment = $document->createDocumentFragment();
@@ -881,6 +883,7 @@ class ImportController extends Controller
                                 $p->appendChild($fragment);
                                 $blocks = array_merge($blocks, $this->parseNodes([$p]));
                             }
+
                         } catch (\Exception $e) {
                             // Fallback: create a simple paragraph block with plain text
                             $blocks[] = [

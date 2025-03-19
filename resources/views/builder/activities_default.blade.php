@@ -39,12 +39,12 @@
                                 width="{{ $activity->defaultImage->image->width }}"
                                 height="{{ $activity->defaultImage->image->height }}"
                                 class=" absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
-                                
+
                             />
 
                         </a>
                     @else
-                    
+
                     <img
                         loading="lazy"
                         src="{{'/images/blocks/activities/activities-4.jpg'}}"
@@ -64,7 +64,7 @@
                         </a>
                     </h3>
                     <p class="   mt-1 act-description">
-                        {{ $activity->trips_count }} {{ $activity->trips_count>1?'tours':'tour' }}
+                        {{ $activity->trips_count }} {{ $activity->trips_count>1 ? $translations["tours"]  :  $translations['tour'] }}
                     </p>
                 </div>
             </div>
@@ -75,7 +75,7 @@
             <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn">
                 {{ $layout_settings[4]->value }}
             </x-button>
-            
+
         </div>
         @endif
 </div>

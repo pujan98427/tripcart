@@ -6,7 +6,22 @@ const blocksUsed = {
     delimiter: () => import("@editorjs/delimiter"),
     link: () => import("@editorjs/link"),
     RawTool: () => import("@editorjs/raw"),
-    quote: () => import("@editorjs/quote"),
+    quote: async () => {
+        const Quote = await import("@editorjs/quote");
+        return {
+            default: class CustomEditorJSQuote extends Quote.default {
+                render() {
+                    this.element = Quote.default.prototype.render.call(this);
+
+                    if (!this.data?.caption) {
+                        this.element.removeChild(this.element.lastChild);
+                    }
+
+                    return this.element;
+                }
+            },
+        };
+    },
     table: () => import("@editorjs/table"),
     checklist: () => import("@editorjs/checklist"),
     image: () => import("./editorjs/GalleryImage"),
@@ -35,7 +50,7 @@ const blocksUsed = {
     iframe: () => import("@hammaadhrasheedh/editorjs-iframe"),
 };
 
-// Getting tools in formatted way 
+// Getting tools in formatted way
 function getModuleValues(module, blockName) {
     let values = null;
     switch (blockName) {
@@ -45,21 +60,21 @@ function getModuleValues(module, blockName) {
             inlineToolbar: true,
         };
         break;
-        
+
     case "image":
         values = {
             class: module.default || module,
             config: { readOnly: true },
         };
         break;
-        
+
     case "marker":
         values = {
             class: module.default || module,
             shortcut: "CMD+SHIFT+M",
         };
         break;
-        
+
     case "list":
         values = {
             class: module.default || module,
@@ -69,7 +84,7 @@ function getModuleValues(module, blockName) {
             },
         };
         break;
-        
+
     default:
         values = {
             class: module.default || module,
@@ -89,14 +104,14 @@ async function getBlockConfig(blockNames) {
             result[blockName] = getModuleValues(module, blockName);
         }
     }
-    
+
     return result;
 }
 
 // Function to initialize the EditorJS instance
 async function initializeEditor(blocks = {}) {
     let dataBlock = {};
-    
+
     if (Object.keys(blocks).length === 0) {
         const blocksData = document.getElementById("blocks").value || "{}";
         dataBlock = JSON.parse(blocksData.replace("&quot;", "") || "{}");
@@ -109,8 +124,8 @@ async function initializeEditor(blocks = {}) {
 
     // Get only unique block types from used components
     const uniqueBlockTypes = [...new Set(blockTypes)];
-    
-    // Get the used tools dynamically in required format 
+
+    // Get the used tools dynamically in required format
     const tools = await getBlockConfig(uniqueBlockTypes);
 
     window.editor = new EditorJS({
