@@ -63,7 +63,7 @@ class CurrencyController extends Controller
          */
         $uniqueCurrencies = [];
         $request->exchange_rate = array_filter($request->exchange_rate, function ($rate) use (&$uniqueCurrencies) {
-            if (!is_null($rate['currency_id']) && !is_null($rate['exchange_rate'])) {
+            if (!is_null($rate['currency_id'])) {
                 if (!in_array($rate['currency_id'], $uniqueCurrencies)) {
                     $uniqueCurrencies[] = $rate['currency_id'];
                     return true;

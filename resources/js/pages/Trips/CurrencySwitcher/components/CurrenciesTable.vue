@@ -89,11 +89,6 @@ function outsideClicked() {
     }
 }
 
-// onMounted(async () => {
-//     await currencyStore.dispatchGetCurrency();
-//     exchangeRate.value = currencyStore.agencyCurrency.exchange_rate;
-// });
-
 onMounted(() => {
     window.addEventListener("resize", () => {
         if (activeButtonRef.value) {

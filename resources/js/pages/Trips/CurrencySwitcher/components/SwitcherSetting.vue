@@ -17,6 +17,9 @@ import { AgencyCurrency } from "@/services/currency/type";
 const props = defineProps<{
     agencyCurrency: AgencyCurrency;
 }>();
+const agencyCurrency = ref<AgencyCurrency>(props.agencyCurrency);
+const oldProviderId = ref(null);
+const oldProviderApiKey = ref(null);
 const updatingRatesLoading = ref(false);
 const toast = createToaster();
 const tooltips = ref({
@@ -54,36 +57,34 @@ const updateRates = async () => {
     const response = await currencyStore.dispatchUpdateRates();
     const responseData = await currencyStore.dispatchGetCurrency();
     agencyCurrency.value = responseData.agency_currency;
-    props.agencyCurrency.exchange_rate =
-        responseData.agency_currency.exchange_rate;
+    // props.agencyCurrency.exchange_rate =
+    //     responseData.agency_currency.exchange_rate;
     toast.success(response.message);
     updatingRatesLoading.value = false;
 };
 
 const toggleDisplayCurrencySwitcher = async () => {
-    props.agencyCurrency.display_currency_switcher =
-        !props.agencyCurrency.display_currency_switcher;
+    agencyCurrency.value.display_currency_switcher =
+        !agencyCurrency.value.display_currency_switcher;
     const response = await currencyStore.dispatchToggleDisplayCurrencySwitcher({
         display_currency_switcher:
-            props.agencyCurrency.display_currency_switcher,
+            agencyCurrency.value.display_currency_switcher,
     });
     toast.success(response.message);
 };
 const updateProvider = async () => {
-    if (oldProviderId.value !== props.agencyCurrency.exchange_provider_id) {
-        props.agencyCurrency.currency_exchange_provider_api_key = "";
+    if (oldProviderId.value !== agencyCurrency.value.exchange_provider_id) {
+        agencyCurrency.value.currency_exchange_provider_api_key = "";
     } else {
-        props.agencyCurrency.currency_exchange_provider_api_key =
+        agencyCurrency.value.currency_exchange_provider_api_key =
             oldProviderApiKey.value;
     }
 };
-const oldProviderId = ref(null);
-const oldProviderApiKey = ref(null);
-const agencyCurrency = ref<AgencyCurrency>(props.agencyCurrency);
+
 onMounted(() => {
-    oldProviderId.value = props.agencyCurrency.exchange_provider_id;
+    oldProviderId.value = agencyCurrency.value.exchange_provider_id;
     oldProviderApiKey.value =
-        props.agencyCurrency.currency_exchange_provider_api_key;
+        agencyCurrency.value.currency_exchange_provider_api_key;
 
     agencyCurrency.value = currencyStore.agencyCurrency;
 });
@@ -285,7 +286,7 @@ onMounted(() => {
                         </div>
                         <div class="flex-1">
                             <switch-toggle
-                                v-model="props.agencyCurrency.decimal_round"
+                                v-model="agencyCurrency.decimal_round"
                             />
                         </div>
                     </div>
@@ -315,7 +316,7 @@ onMounted(() => {
                         </div>
                         <div class="flex-1">
                             <switch-toggle
-                                v-model="props.agencyCurrency.geolocation"
+                                v-model="agencyCurrency.geolocation"
                             />
                         </div>
                     </div>
@@ -345,7 +346,7 @@ onMounted(() => {
                         </div>
                         <div class="flex-1">
                             <switch-toggle
-                                v-model="props.agencyCurrency.auto_update_rate"
+                                v-model="agencyCurrency.auto_update_rate"
                             />
                         </div>
                     </div>
@@ -362,7 +363,7 @@ onMounted(() => {
                     >
                         <span class="text-sm text-base-100 leading-6"
                             ><b>Last Updated:</b>
-                            {{ props.agencyCurrency.last_updated_at }}</span
+                            {{ agencyCurrency.last_updated_at }}</span
                         >
                         <Button
                             class="flex items-center gap-2 leading-4"
@@ -377,9 +378,7 @@ onMounted(() => {
                         </Button>
                     </div>
                 </div>
-                <CurrenciesTable
-                    :exchangeRate="props.agencyCurrency.exchange_rate"
-                />
+                <CurrenciesTable :exchangeRate="agencyCurrency.exchange_rate" />
             </div>
             <div
                 class="mt-7 sticky bottom-0 left-0 z-[9999] bg-white shadow-[0px_-18px_54px_-30px_#0000001A]"
