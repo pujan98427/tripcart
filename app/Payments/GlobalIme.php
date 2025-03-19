@@ -61,7 +61,7 @@ class GlobalIme extends Payment
             "websiteDomain" =>  rtrim($websiteDomain, '/'),
             "price" => $amount,
             "businessName" => $agency->title,
-            "imageUrl" => $agencyImage,
+            "imageUrl" => "",
             "currency" => $currency,
             "prefill" => [
                 "name" => true,
@@ -77,15 +77,15 @@ class GlobalIme extends Payment
                 "failUrl" => $redirectUrls['fail_url'],
             ],
             "themeColor" => "#5662FF",
-            "orderInformationUI" => '<div>
-                    <h3>' . $agency->title . '</h3>
-                    <div class="item" style="margin-bottom: 20px;">
-                        <div class="item">
-                            ' . ($agencyImage ? '<img style="max-width: 50px; margin-right: 10px;" src="' . $agencyImage . '" alt="logo">' : '') . '
-                            <p>' . $booking->trip->name . '</p>
-                            <span>' . $currency . ' ' . $amount . '</span>
-                        </div>
+            "orderInformationUI" => '<div style="margin-block-end: 24px; max-width: 600px; margin-block-start: clamp(50px, 5vw, 100px);">
+                    <div style="margin-block-end: 24px; display: flex; align-items: center; gap: 8px;">
+                        <img alt="logo" src="' . $agencyImage . '" style="object-fit: contain; max-width: clamp(50px, 5vw, 120px);">
+                        <h1 style="font-size: clamp(1.5rem, 1.234rem + 0.8511vw, 2rem); font-weight: 600; line-height: 1.4; margin: 0;">' . $agency->title . '</h1>
                     </div>
+                    <p style="margin-block-start: 0; margin-block-end: 16px; font-size: clamp(1.5rem, 1.234rem + 0.8511vw, 2rem); font-weight: 600; line-height: 1.4;">' . $booking->trip->name . '</p>
+                    <span style="font-size: clamp(1.125rem, 0.9255rem + 0.6383vw, 1.5rem); font-weight: 600; line-height: 1.4; color: #2A85FF;">
+                        ' . $currency . ' ' . $amount . '
+                    </span>
                 </div>',
             ];
 
