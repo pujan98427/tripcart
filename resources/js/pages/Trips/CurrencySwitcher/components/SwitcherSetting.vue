@@ -36,8 +36,12 @@ const submitting = ref(false);
 const saveCurrencySwitcherSetting = async () => {
     submitting.value = true;
     try {
-        const response = await currencyStore.dispatchUpdateCurrencySwitcher();
+        const response = await currencyStore.dispatchUpdateCurrencySwitcher(
+            agencyCurrency.value,
+        );
         toast.success(response.message);
+        const responseData = await currencyStore.dispatchGetCurrency();
+        agencyCurrency.value = responseData.agency_currency;
     } catch (error) {
         console.log(error);
     } finally {
@@ -48,7 +52,10 @@ const saveCurrencySwitcherSetting = async () => {
 const updateRates = async () => {
     updatingRatesLoading.value = true;
     const response = await currencyStore.dispatchUpdateRates();
-    await currencyStore.dispatchGetCurrency();
+    const responseData = await currencyStore.dispatchGetCurrency();
+    agencyCurrency.value = responseData.agency_currency;
+    props.agencyCurrency.exchange_rate =
+        responseData.agency_currency.exchange_rate;
     toast.success(response.message);
     updatingRatesLoading.value = false;
 };
@@ -72,11 +79,19 @@ const updateProvider = async () => {
 };
 const oldProviderId = ref(null);
 const oldProviderApiKey = ref(null);
+const agencyCurrency = ref<AgencyCurrency>(props.agencyCurrency);
 onMounted(() => {
     oldProviderId.value = props.agencyCurrency.exchange_provider_id;
     oldProviderApiKey.value =
         props.agencyCurrency.currency_exchange_provider_api_key;
+
+    agencyCurrency.value = currencyStore.agencyCurrency;
 });
+
+// onMounted(async () => {
+//     await currencyStore.dispatchGetCurrency();
+
+// });
 </script>
 
 <template>
@@ -111,12 +126,12 @@ onMounted(() => {
                 <div class="flex-1">
                     <switch-toggle
                         @click.prevent="toggleDisplayCurrencySwitcher"
-                        v-model="props.agencyCurrency.display_currency_switcher"
+                        v-model="agencyCurrency.display_currency_switcher"
                     />
                 </div>
             </div>
         </div>
-        <div v-if="props.agencyCurrency.display_currency_switcher">
+        <div v-if="agencyCurrency.display_currency_switcher">
             <div class="px-8 max-w-[1139px] mx-auto">
                 <div
                     class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg"
@@ -147,7 +162,7 @@ onMounted(() => {
                         </div>
                         <div class="flex-1">
                             <switch-toggle
-                                v-model="props.agencyCurrency.sticky_switcher"
+                                v-model="agencyCurrency.sticky_switcher"
                             />
                         </div>
                     </div>
@@ -165,9 +180,7 @@ onMounted(() => {
                         </div>
                         <div class="flex-1">
                             <v-select
-                                v-model="
-                                    props.agencyCurrency.exchange_provider_id
-                                "
+                                v-model="agencyCurrency.exchange_provider_id"
                                 :options="currencyStore.providers"
                                 label="provider_name"
                                 :reduce="(provider) => provider.id"
@@ -198,8 +211,7 @@ onMounted(() => {
                         <div class="flex-1">
                             <Input
                                 v-model="
-                                    props.agencyCurrency
-                                        .currency_exchange_provider_api_key
+                                    agencyCurrency.currency_exchange_provider_api_key
                                 "
                                 placeholder="Enter API Key"
                             />
@@ -241,7 +253,7 @@ onMounted(() => {
                         </div>
                         <div class="flex-1">
                             <Input
-                                v-model="props.agencyCurrency.decimal"
+                                v-model="agencyCurrency.decimal"
                                 class="max-w-[152px] bg-white"
                                 placeholder="Enter Decimal Places"
                             />

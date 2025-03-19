@@ -991,8 +991,30 @@ if (!function_exists('translation')) {
                     $exchangeRate = 1; // Default to 1 if no exchange rate found
                     if (is_array($exchangeRates) && !empty($exchangeRates)) {
                         foreach ($exchangeRates as $rateData) {
+                            // dd($rateData);
                             if (isset($rateData['currency_id']) && $rateData['currency_id'] == $currency->id && isset($rateData['exchange_rate'])) {
                                 $exchangeRate = (float)$rateData['exchange_rate'];
+                                // Customize display format with position, decimal_separator, and thousand_separator
+                                if (isset($rateData['position'])) {
+                                    switch ($rateData['position']) {
+                                        case 'left':
+                                            $displayFormat = '{currency_symbol}{amount}';
+                                            break;
+                                        case 'right':
+                                            $displayFormat = '{amount}{currency_symbol}';
+                                            break;
+                                        case 'left-space':
+                                            $displayFormat = '{currency_symbol} {amount}';
+                                            break;
+                                        case 'right-space':
+                                            $displayFormat = '{amount} {currency_symbol}';
+                                            break;
+                                        default:
+                                            $displayFormat = '{currency_symbol}{amount}';
+                                    }
+                                }
+                                $decimalSeparator = $rateData['decimal_separator'] ?? $currencySetting->decimal_separator;
+                                $thousandSeparator = $rateData['thousand_separator'] ?? $currencySetting->thousand_separator;
                                 break;
                             }
                         }

@@ -14,11 +14,13 @@ class CurrencySwitcher extends Component
     public $fromBookingWidget = false;
     public $exchangeCurrency;
     public $displayCurrencySwitcher = false;
+    public $displayStickyCurrencySwitcher = false;
     public function mount()
     {
         $agency = userAgency() ?? agency();
         $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
         $this->displayCurrencySwitcher = $agencyCurrency->display_currency_switcher;
+        $this->displayStickyCurrencySwitcher = $agencyCurrency->sticky_switcher;
         $this->currencies = Currency::all();
         $this->exchangeCurrency = $agencyCurrency->exchange_rate;
         // Filter currencies to only include those with exchange rates
