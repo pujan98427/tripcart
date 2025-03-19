@@ -202,7 +202,7 @@
 
         </div>
         @if (($dates && count($dates['dates']) > 0) || $pricing['discount_price'] || $pricing['starting_price'])
-            <div class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
+            <div class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[24px] rounded-tr-[24px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
                 x-data="{ pricingBox: false }" @scroll.window="pricingBox = true" x-show="pricingBox"
                 x-transition:enter="transition-transform duration-300 ease-in-out"
                 x-transition:enter-start="opacity-0 transform translate-y-full"
@@ -211,40 +211,23 @@
                 x-transition:leave-start="opacity-100 transform translate-y-0"
                 x-transition:leave-end="opacity-0 transform translate-y-full" x-cloak>
                 <div
-                    class="flex pt-5 pb-3 px-5 items-center  {{ $pricing['discount_price'] || $pricing['starting_price'] ? 'justify-between' : 'justify-center' }}">
+                    class="flex pt-3 pb-2 px-3 items-center  {{ $pricing['discount_price'] || $pricing['starting_price'] ? 'justify-between' : 'justify-center' }}">
                     @if ($pricing['discount_price'] || $pricing['starting_price'])
-                        <div class="flex items-center gap-3">
-                            <div>
-                                @if ($pricing['starting_price'] > $pricing['discount_price'])
-                                    <span class="text-tc_xxs text-red-500 font-medium leading-5 inline-block">
-                                        <del>
-                                            {{ $currency }}{{ $pricing['starting_price'] }}
-                                        </del>
-                                    </span>
-                                @endif
-                                <span class="text-tc_sm block font-bold text-[rgb(var(--base-color-100))] leading-5">
-                                    {{ $currency }}{{ $pricing['discount_price'] }}
-                                </span>
-                                <span class="text-tc_xxs text-[rgb(var(--base-color-70))] font-medium leading-5 block mt-0.5">
-                                    Per Adult
-                                </span>
-                            </div>
-                            <div class="pl-3 relative before:absolute before:content-[''] before:w-[1px] before:h-1/2 before:bg-[rgb(var(--base-color-30))] before:left-0 before:top-1/2 before:-translate-y-1/2">
-                                @if ($pricing['starting_price'] > $pricing['discount_price'])
-                                    <span class="text-tc_xxs text-red-500 font-medium leading-5 inline-block">
-                                        <del>
-                                            {{ $currency }}{{ $pricing['starting_price'] }}
-                                        </del>
-                                    </span>
-                                @endif
-                                <span class="text-tc_sm block font-bold text-[rgb(var(--base-color-100))] leading-5">
-                                    {{ $currency }}{{ $pricing['discount_price'] }}
-                                </span>
-                                <span class="text-tc_xxs text-[rgb(var(--base-color-70))] font-medium leading-5 block mt-0.5">
-                                    Per Child
-                                </span>
-                            </div>
-                        </div>
+                    <div class="flex gap-0.5 flex-col">
+                        @if ($pricing['starting_price'] > $pricing['discount_price'])
+                            <span class="text-tc_xxs font-medium text-red-500 leading-5">
+                                <del>
+                                    {{ $currency }}{{ $pricing['starting_price'] }}
+                                </del>
+                            </span>
+                        @endif
+                        <span class="text-tc_sm font-bold text-[rgb(var(--base-color-100))] leading-5">
+                            {{ $currency }}{{ $pricing['discount_price'] }}
+                        </span>
+                        <span class="text-tc_xxs font-medium text-[rgb(var(--base-color-70))] leading-5">
+                            Per Adult
+                        </span>
+                    </div>
                     @endif
                     @if (!$show_custom_booking_link)
                         @if ($dates && count($dates['dates']) > 0)
