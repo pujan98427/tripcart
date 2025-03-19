@@ -78,9 +78,9 @@ class GlobalIme extends Payment
             ],
             "themeColor" => "#5662FF",
             "orderInformationUI" => '<div style="margin-block-end: 24px; max-width: 600px; margin-block-start: clamp(50px, 5vw, 100px);">
-                    <div style="margin-block-end: 24px; display: flex; align-items: center; gap: 8px;">
-                        <img alt="logo" src="' . $agencyImage . '" style="object-fit: contain; max-width: clamp(50px, 5vw, 120px);">
-                        <h1 style="font-family: Inter, sans-serif; font-size: clamp(1.5rem, 1.234rem + 0.8511vw, 2rem); font-weight: 600; line-height: 1.4; margin: 0;">' . $agency->title . '</h1>
+                    <div style="margin-block-end: 24px; display: flex; align-items: center; gap: 8px;">' .
+                        ($agencyImage ? '<img alt="logo" src="' . $agencyImage . '" style="object-fit: contain; max-width: clamp(50px, 5vw, 120px);">' : "")
+                        . '<h1 style="font-family: Inter, sans-serif; font-size: clamp(1.5rem, 1.234rem + 0.8511vw, 2rem); font-weight: 600; line-height: 1.4; margin: 0;">' . $agency->title . '</h1>
                     </div>
                     <p style="font-family: Inter, sans-serif; margin-block-start: 0; margin-block-end: 16px; font-size: clamp(1.5rem, 1.234rem + 0.8511vw, 2rem); font-weight: 600; line-height: 1.4;">' . $booking->trip->name . '</p>
                     <span style="font-family: Inter, sans-serif; font-size: clamp(1.125rem, 0.9255rem + 0.6383vw, 1.5rem); font-weight: 600; line-height: 1.4; color: #2A85FF;">
