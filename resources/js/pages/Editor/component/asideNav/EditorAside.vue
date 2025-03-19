@@ -1062,7 +1062,7 @@ const checkValidation = (block,max) => {
                                         }}</strong>
                                     </template>
 
-                                    <div class="mt-4 space-y-6 px-4 -mx-4">
+                                    <div class="mt-4 space-y-6 px-6 ">
                                         <div
                                             :class="
                                                 showRepeater ==

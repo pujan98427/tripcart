@@ -30,9 +30,9 @@
 
             @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
                 <p
-                    class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+                    class="mt-2 md:mt-4 textarea-content text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
                 >
-                    {{ $layout_settings[2]->value }}
+                    {!! nl2br(e($layout_settings[2]->value)) !!}
                 </p>
             @endif
         </div>
