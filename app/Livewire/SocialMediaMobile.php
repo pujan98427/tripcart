@@ -11,20 +11,22 @@ class SocialMediaMobile extends Component
     public $slug;
     public $title;
     public $socialSharing;
-    public $enabledPlatforms = [];
+    public $is_social_sharing_enabled;
 
     public function mount($trip)
     {
-        $socialSharing = SocialSharing::where('agency_id', agency('id'))
-            ->orderBy('order')
-            ->get();
+       
         $feature = Feature::filterByAgency()
             ->where('is_social_sharing_enabled', true)
             ->first();
-        if ($feature && $socialSharing) {
-            $this->socialSharing = $socialSharing->where('enabled', true);
 
-        }
+        $this->is_social_sharing_enabled = $feature ? true : false;
+
+        $this->socialSharing = SocialSharing::where('agency_id', agency('id'))
+        ->where('enabled', true)
+        ->orderBy('order')
+        ->get();
+        
         $this->slug = $trip['slug'];
         $this->title = $trip['title'];
         
@@ -34,10 +36,9 @@ class SocialMediaMobile extends Component
     {
         $redisService = new RedisService();
         $seo = $redisService->get('seo');
-
         $tripUrl = url("/$seo->trip/" . $this->slug);
 
-        $socialMedia = [
+        $socialUrls = [
             'facebook' => "https://www.facebook.com/sharer/sharer.php?u=" . urlencode($tripUrl),
             'twitter' => "https://twitter.com/intent/tweet?url=" . urlencode($tripUrl) . "&text=" . $this->title,
             'pinterest' => "https://pinterest.com/pin/create/button/?url=" . urlencode($tripUrl) . "&description=" . $this->title,
@@ -48,15 +49,17 @@ class SocialMediaMobile extends Component
             'email' => "mailto:?subject=" . urlencode($this->title) . "&body=" . urlencode($tripUrl),
         ];
         $orderedSocialMedia = [];
-        foreach ($this->socialSharing as $platform) {
-            $platformName = strtolower($platform->name);
-            if (isset($socialUrls[$platformName])) {
-                $orderedSocialMedia[$platformName] = $socialUrls[$platformName];
+        if ($this->socialSharing) {
+            foreach ($this->socialSharing as $platform) {
+                $platformName = strtolower($platform->name);
+                if (isset($socialUrls[$platformName])) {
+                    $orderedSocialMedia[$platformName] = $socialUrls[$platformName];
+                }
             }
         }
 
         return view('livewire.social-media-mobile', [
-            'socialMedia' => $socialMedia
+            'socialMedia' => !empty($orderedSocialMedia) ? $orderedSocialMedia : $socialUrls
         ]);
     }
 }

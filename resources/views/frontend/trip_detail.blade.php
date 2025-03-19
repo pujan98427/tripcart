@@ -95,7 +95,7 @@
                         </div>
                     </div>
 
-                    <div class="relative lg:pl-10 laptop-xl:pl-0 trip-detail-container">
+                    <div class="relative  trip-detail-container {{ $is_social_sharing_enabled ? 'lg:pl-10 laptop-xl:pl-0' : '' }}">
                         @php
                             $hasTripDescription =
                                 $tripDescription !== '' &&
@@ -197,7 +197,9 @@
 
                 </div>
             </div>
-            <livewire:social-media-mobile :trip="$trip" />
+            @if($is_social_sharing_enabled)
+                <livewire:social-media-mobile :trip="$trip" />
+            @endif
 
 
         </div>

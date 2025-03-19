@@ -38,6 +38,7 @@ checkVisibility() {
       x-cloak
       @click.outside="isOpen = false"
 >
+
     <label
         for="share-toggle"
         class="cursor-pointer lg:hidden relative z-10 flex items-center justify-center bg-[rgb(var(--base-color-80))] text-[rgb(var(--white-color))] aspect-square h-10 w-10 rounded-full shadow-[0px_4px_8px_0px_#0000001A]"
