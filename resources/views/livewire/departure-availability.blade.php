@@ -481,6 +481,7 @@
                 if (@json($isTripMultiPackage)) {
                     return date.price[this.selectedTripPackageSlug];
                 }
+                // console.log(date.price)
                 return date.price;
             },
         };

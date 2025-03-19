@@ -58,15 +58,21 @@
                         ">{{ $pricing['discount_percentage'] }}% {{ $translations['Off'] }}</span>
                 </div>
             @endif
-            @if($pricing['starting_price'])
-                <div class="trip-price">
-                    @if($pricing['starting_price'] > $pricing['discount_price'])
-                    <span class="text-tc_sm font-semibold mb-1"> {{ $translations['From'] }} <del
-                            class="text-[rgba(var(--base-color-70),0.4)] crossed-price">{{$currency}}{{$pricing['starting_price']}}</del></span>
+            <div class="flex gap-x-5 gap-y-3 flex-wrap">
+                @foreach($priceCategories as $priceCategory)
+                    @if($priceCategory['crossed_price'] > $priceCategory['selling_price'])
+                        <div class="trip-price">
+                            <span class="text-tc_sm font-semibold mb-1"> {{ $translations['From'] }} <del
+                                    class="text-alert-red crossed-price">
+                                    {{ formatCurrency($priceCategory['crossed_price']) }}
+                                </del></span>
+                            <strong class="{{($pricing['starting_price'] > $pricing['discount_price']) ? 'text-tc_2xl' : 'text-tc_4xl' }} text-[rgb(var(--base-color-100))] block discount-price">
+                                {{ formatCurrency($priceCategory['selling_price']) }} <span class="text-[rgba(var(--base-color-70),0.4)] align-middle font-normal text-[16px]"> /{{ $priceCategory['label'] }}</span>
+                            </strong>
+                        </div>
                     @endif
-                    <strong class="{{($pricing['starting_price'] > $pricing['discount_price']) ? 'text-tc_2xl' : 'text-tc_4xl' }} text-[rgb(var(--base-color-100))] block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
-                </div>
-            @endif
+                @endforeach
+            </div>
             @if ($rating_value && $review_count)
                 <a href="#review" class="flex gap-2  group items-center flex-wrap flex-row {{ $pricing['starting_price'] ? 'mt-2' : ''}} ">
                     <span class="relative">

@@ -14,6 +14,7 @@ use App\Http\Controllers\CacheController;
 use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CouponController;
+use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\CustomBookingLinkController;
 use App\Http\Controllers\CustomFormController;
 use App\Http\Controllers\CustomPayment\CustomBookingController;
@@ -173,6 +174,13 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::post('switch-agency', [AgencyController::class, 'switchAgency']);
     Route::post('toggle-site-password', [AgencyController::class, 'toggleSitePassword']);
 
+    // Currency New API
+    Route::get('get-currency', [CurrencyController::class, 'index']);
+    Route::post('update-agency-currency', [CurrencyController::class, 'updateAgencyCurrency']);
+    Route::get('update-currency-rate', [CurrencyController::class, 'updateRate']);
+    Route::post('update-currency-switcher', [CurrencyController::class, 'updateCurrencySwitcher']);
+    Route::post('update-rates', [CurrencyController::class, 'updateRates']);
+    Route::post('toggle-display-currency-switcher', [CurrencyController::class, 'toggleDisplayCurrencySwitcher']);
     /**
      * Navigation APIs
      */
