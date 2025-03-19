@@ -6,6 +6,7 @@ use App\Http\Resources\AgencySubscriptionResource;
 use App\Http\Resources\layoutSettingMapper;
 use App\Models\Agency;
 use App\Models\AgencySubscription;
+use App\Models\Feature;
 use App\Models\GatewayMethod;
 use App\Models\PaymentGateway;
 use App\Models\PaymentLabel;
@@ -921,5 +922,14 @@ if (!function_exists('translation')) {
 
         // Return all translations if no specific word requested
         return $translations;
+    }
+}
+
+
+if (!function_exists('googleTranslateEnabled')) {
+    function googleTranslateEnabled($agencyID = null)
+    {
+        $agencyID = $agencyID ? $agencyID : agency('id');
+        return Feature::where(['is_google_translate_enabled'=> true,'agency_id'=>$agencyID])->exists();
     }
 }
