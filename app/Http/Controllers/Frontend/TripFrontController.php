@@ -11,6 +11,7 @@ use App\CacheService\TripSoldOutFormCacheService;
 use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Models\ContactNumber;
+use App\Models\Feature;
 use App\Models\PaymentGateway;
 use App\Models\Tour\TourAltitudeChart;
 use App\Services\Redis\Client\RedisService;
@@ -189,7 +190,7 @@ class TripFrontController extends Controller
                     }
                     $altitudeChart = $this->getAltitudeChart($trip['id'],$agency->id);
                     $whatsapp_info = $contactNumbers->where('type', 'whatsapp')->first();
-
+                    $isItineraryInfoEnabled  = Feature::where(['agency_id'=> $agency->id, 'is_itinerary_info_enabled'=> true])->exists();
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
                         'pageable'            => $pagable,
@@ -247,6 +248,7 @@ class TripFrontController extends Controller
                         "packages"            => $packages,
                         "altitudeChart"       => $altitudeChart,
                         "whatsapp_info"       => $whatsapp_info,
+                        "is_itinerary_info_enabled" => $isItineraryInfoEnabled,
                     ]);
                 }
             }
