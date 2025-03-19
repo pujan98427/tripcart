@@ -2,6 +2,7 @@ export type AgencyCurrency = {
     id: number;
     agency_id: number;
     currency_id: number;
+    currency: Currency;
     exchange_provider_id: number;
     currency_exchange_provider_api_key: string;
     exchange_rate: ExchangeRate[];
@@ -25,4 +26,13 @@ export type ExchangeRate = {
     position: string | null;
     decimal_separator: string | null;
     thousand_separator: string | null;
+}
+
+export type Currency = {
+    id: number;
+    label: string;
+    code: string;
+    symbol: string;
+    flag: string;
+    country_code: string;
 }

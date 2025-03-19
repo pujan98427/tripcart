@@ -63,10 +63,7 @@ onMounted(async () => {
                     </div>
                 </div>
                 <div>
-                    <GeneralSetting
-                        v-if="currentTab === 'general'"
-                        :agencyCurrency="agencyCurrency"
-                    />
+                    <GeneralSetting v-if="currentTab === 'general'" />
                     <SwitcherSetting
                         v-if="currentTab === 'switcher'"
                         :agencyCurrency="agencyCurrency"

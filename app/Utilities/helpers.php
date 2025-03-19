@@ -964,7 +964,7 @@ if (!function_exists('translation')) {
         {
             $agency = userAgency() ?: agency();
             $currencySetting = $agency->currencySetting;
-
+            // dd($currencySetting);
             if ($currencySetting && $currencySetting->geolocation && blank(session('selectedCurrency'))) {
                 setGeoLocation();
             }
@@ -975,7 +975,7 @@ if (!function_exists('translation')) {
                     $currency = $currencySetting->currency;
                 }
                 // Get the display format from currency settings
-                $displayFormat = $currencySetting->display_format ?? '{currency_symbol}{amount}';
+                $displayFormat = $currencySetting->display_format ?? '{currency_code} {currency_symbol}{amount}';
                 // If amount is null, only return currency
                 if ($amount === null) {
                     return str_replace(
@@ -1023,7 +1023,7 @@ if (!function_exists('translation')) {
                 }
 
                 // Apply decimal rounding if enabled
-                if (isset($currencySetting->decimal_round) && $currencySetting->decimal_round) {
+                if ($amount != null && isset($currencySetting->decimal_round) && $currencySetting->decimal_round) {
                     $amount = round($amount);
                 }
 
@@ -1043,6 +1043,69 @@ if (!function_exists('translation')) {
                 } else {
                     // Default formatting if no specific separators defined
                     $formattedAmount = number_format((float)$amount, 2);
+                }
+
+                // Replace placeholders in the display format
+                $formatted = str_replace(
+                    ['{amount}', '{currency_code}', '{currency_symbol}'],
+                    [$formattedAmount, $currency->code ?? '', $currency->symbol ?? ''],
+                    $displayFormat
+                );
+
+                return $formatted;
+            }
+        }
+    }
+
+    if (!function_exists('formatUserCurrency')) {
+        /**
+         * Format the given amount based on user currency settings.
+         *
+         * @param float $amount
+         * @param string $currencyCode
+         * @return string
+         */
+        function formatUserCurrency($amount = null)
+        {
+            $agency = userAgency() ?: agency();
+            $currencySetting = $agency->currencySetting;
+
+            if ($currencySetting) {
+                $currency = $currencySetting->currency;
+                // Get the display format from currency settings
+                $displayFormat = $currencySetting->display_format ?? '{currency_code} {currency_symbol}{amount}';
+                // If amount is null, only return currency
+                if ($amount === null) {
+                    return str_replace(
+                        ['{amount}', '{currency_code}', '{currency_symbol}'],
+                        ['', $currency->code ?? '', $currency->symbol ?? ''],
+                        $displayFormat
+                    );
+                }
+
+                // Apply decimal rounding if enabled
+                if ($amount != null) {
+                    if (isset($currencySetting->decimal_round) && $currencySetting->decimal_round) {
+                        $amount = round($amount);
+                    }
+
+                    // Format the amount with proper separators if settings exist
+                    if ($currencySetting->decimal_separator && $currencySetting->thousand_separator) {
+                        $decimalSeparator = $currencySetting->decimal_separator;
+                        $thousandSeparator = $currencySetting->thousand_separator;
+                        $decimal = $currencySetting->decimal ?? 2;
+
+                        // Format the number with specified separators and decimals
+                        $formattedAmount = number_format(
+                            (float)$amount,
+                            $decimal,
+                            $decimalSeparator,
+                            $thousandSeparator
+                        );
+                    } else {
+                        // Default formatting if no specific separators defined
+                        $formattedAmount = number_format((float)$amount, 2);
+                    }
                 }
 
                 // Replace placeholders in the display format

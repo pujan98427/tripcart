@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\CacheService\AgencyCacheService;
 use App\Http\Requests\Currency\AgencyCurrencyRequest;
 use App\Http\Requests\Currency\CurrencySwitcherRequest;
 use App\Http\Resources\AgencyCurrencyResource;
@@ -52,6 +53,9 @@ class CurrencyController extends Controller
         $agencyCurrency->decimal_separator = $request->decimal_separator;
         $agencyCurrency->thousand_separator = $request->thousand_separator;
         $agencyCurrency->save();
+
+        $redisService = new \App\Services\Redis\Agency\RedisService();
+        $redisService->flushAll();
         return response()->json(['message' => 'Agency currency updated successfully.']);
     }
 

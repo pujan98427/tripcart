@@ -10,9 +10,7 @@ import ValidationError from "@/components/ValidationError.vue";
 import { createToaster } from "@/toast";
 import { AgencyCurrency } from "@/services/currency/type";
 
-const props = defineProps<{
-    agencyCurrency: AgencyCurrency;
-}>();
+const agencyCurrency = ref<AgencyCurrency>({} as AgencyCurrency);
 const toast = createToaster();
 const currencyStore = useCurrencyStore();
 const submitting = ref(false);
@@ -34,7 +32,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
 const saveCurrencySetting = async () => {
     try {
         submitting.value = true;
-        await currencyStore.dispatchUpdateAgencyCurrency(props.agencyCurrency);
+        await currencyStore.dispatchUpdateAgencyCurrency(agencyCurrency.value);
         validationErrors.value = {
             currency_id: [],
             display_format: [],
@@ -43,12 +41,41 @@ const saveCurrencySetting = async () => {
         };
         toast.success("Success");
         await currencyStore.dispatchGetCurrency();
+        agencyCurrency.value = currencyStore.agencyCurrency;
     } catch (error) {
         validationErrors.value = error.response.data.errors;
     } finally {
         submitting.value = false;
     }
 };
+
+const getDisplayFormat = () => {
+    const displayFormat = agencyCurrency.value.display_format;
+    if (displayFormat) {
+        const amount = "1000.00"
+            .replace(
+                /(\d)(?=(\d{3})+(?!\d))/g,
+                `$1${agencyCurrency.value.thousand_separator}`,
+            )
+            .replace(".", agencyCurrency.value.decimal_separator);
+        const selectedCurrency = currencyStore.currencies.find(
+            (currency) => currency.id === agencyCurrency.value.currency_id,
+        );
+        const currencyCode = selectedCurrency?.code || "USD";
+        const currencySymbol = selectedCurrency?.symbol || "$";
+        const formattedDisplay = displayFormat
+            .replace("{currency_code}", currencyCode)
+            .replace("{currency_symbol}", currencySymbol)
+            .replace("{amount}", amount);
+        return formattedDisplay;
+    }
+    return "USD $1,000";
+};
+
+onMounted(async () => {
+    await currencyStore.dispatchGetCurrency();
+    agencyCurrency.value = currencyStore.agencyCurrency;
+});
 </script>
 
 <template>
@@ -64,7 +91,7 @@ const saveCurrencySetting = async () => {
             <div class="flex-1">
                 <v-select
                     :options="currencyStore.currencies"
-                    v-model="props.agencyCurrency.currency_id"
+                    v-model="agencyCurrency.currency_id"
                     class="max-w-[320px] text-sm mt-1"
                     label="label"
                     placeholder="Select Currency"
@@ -93,18 +120,18 @@ const saveCurrencySetting = async () => {
             <div class="flex-1">
                 <div class="bg-base-20 rounded flex items-center">
                     <Input
-                        v-model="props.agencyCurrency.display_format"
+                        v-model="agencyCurrency.display_format"
                         class="!rounded border-r-0 !rounded-r-[0]"
                         type="text"
                     />
-                    <label class="flex-shrink-0 text-sm py-2.5 px-9" for=""
-                        >USD $1,000</label
-                    >
+                    <label class="flex-shrink-0 text-sm py-2.5 px-9" for="">{{
+                        getDisplayFormat()
+                    }}</label>
                 </div>
                 <ValidationError :errors="validationErrors.display_format" />
                 <span class="text-sm text-base-70 mt-1 leading-7">
-                    {Currency_Code} i.e: <strong>USD</strong> {Currency_Symbol}
-                    i.e: <strong>$</strong> {Amount} i.e: <strong>1000</strong>
+                    {currency_code} i.e: <strong>USD</strong> {currency_symbol}
+                    i.e: <strong>$</strong> {amount} i.e: <strong>1000</strong>
                 </span>
             </div>
         </div>
@@ -120,7 +147,7 @@ const saveCurrencySetting = async () => {
                 <Input
                     class="max-w-[152px]"
                     type="text"
-                    v-model="props.agencyCurrency.decimal_separator"
+                    v-model="agencyCurrency.decimal_separator"
                 />
                 <ValidationError :errors="validationErrors.decimal_separator" />
             </div>
@@ -137,7 +164,7 @@ const saveCurrencySetting = async () => {
                 <Input
                     class="max-w-[152px]"
                     type="text"
-                    v-model="props.agencyCurrency.thousand_separator"
+                    v-model="agencyCurrency.thousand_separator"
                 />
                 <ValidationError
                     :errors="validationErrors.thousand_separator"

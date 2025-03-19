@@ -18,6 +18,7 @@ class AgencyCurrencyResource extends JsonResource
             'id' => $this->id,
             'agency_id' => $this->agency_id,
             'currency_id' => $this->currency_id,
+            'currency' => $this->currency,
             'exchange_provider_id' => $this->exchange_provider_id,
             'currency_exchange_provider_api_key' => $this->currency_exchange_provider_api_key,
             'exchange_rate' => json_decode($this->exchange_rate),
