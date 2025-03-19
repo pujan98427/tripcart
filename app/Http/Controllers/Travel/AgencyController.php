@@ -28,6 +28,7 @@ use App\Services\Booking\BookingService;
 use App\Services\CloudFlare;
 use App\Services\GalleryService;
 use App\Services\InitialResourceCreatorService;
+use App\Services\Redis\Agency\RedisService;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -493,6 +494,9 @@ class AgencyController extends Controller
                     ['value' => ($request->itineraryToggle ?? false)]
                 );
 
+            $redisService = new RedisService();
+            $redisService->delete('trip-inquiry-form');
+            $redisService->delete('trip-sold-out-form');
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
         } catch (Exception $e) {
             return ApiResponse::error([], $e->getMessage());

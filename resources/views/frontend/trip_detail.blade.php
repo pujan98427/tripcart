@@ -133,7 +133,7 @@
                         @if ($itineraries && count($itineraries))
                             <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-16 trip-itinerary">
                                 <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title ?: 'Tour Itinerary'" :tripType="$tripType" :itineraries="$itineraries"
-                                    :durationType="$durationType" :galleries="$galleries" :agency="$agency" :altitudeChart="$altitudeChart" />
+                                    :durationType="$durationType" :galleries="$galleries" :agency="$agency" :altitudeChart="$altitudeChart" :isItineraryInfoEnabled="$is_itinerary_info_enabled" />
                             </section>
                         @endif
 
@@ -241,22 +241,21 @@
                                     @if ($preview == true)
                                         <x-button
                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                            Choose your date
+                                            {{ $translations['Choose your date'] }}
                                         </x-button>
                                     @else
                                         <x-button x-on:click="toggleDate = !toggleDate"
                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                            Choose your date
+                                            {{ $translations['Choose your date'] }}
                                         </x-button>
                                     @endif
                                 @else
                                     <x-button link="true" href="#availability"
                                         class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                        Choose your date
+                                        {{ $translations['Choose your date'] }}
                                     </x-button>
                                 @endif
 
-                                
                             </div>
                         @endif
                     @else

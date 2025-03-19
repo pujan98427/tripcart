@@ -53,7 +53,25 @@ const addSmartTag = (text_to_add, element) => {
         </nav>
     </div>
     <!-- "formSettingCurrentTab=='email_notifications'" -->
-
+    <transition
+        enter-active-class="transition ease-out duration-100"
+        enter-from-class="transform opacity-0 scale-95"
+        enter-to-class="transform opacity-100 scale-100"
+        leave-active-class="transition ease-in duration-75"
+        leave-from-class="transform opacity-100 scale-100"
+        leave-to-class="transform opacity-0 scale-95"
+    >
+    <div v-if="formSettingCurrentTab == 'general_settings'" class="space-y-6">
+        <div class="flex flex-col tablet-md:flex-row gap-4">
+            <div class="basis-[200px] inline-flex items-center gap-1.5">
+                <label class="text-sm font-semibold text-base-100" for="email_address"> Button Label</label>
+            </div>
+            <div class="flex-1">
+                <Input v-model="customForm.button_label" class="w-full" placeholder="Button Label" type="text"/>
+            </div>
+        </div>        
+    </div>
+    </transition>
     <transition
         enter-active-class="transition ease-out duration-100"
         enter-from-class="transform opacity-0 scale-95"
