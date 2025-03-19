@@ -259,7 +259,7 @@
                                                     @endif
 
                                                     @if ($paymentGateway->name == 'Razor Pay')
-                                                        <img loading="lazy" width="185" height="28"
+                                                        <img loading="lazy" width="154" height="28"
                                                             class="max-h-[28px] object-contain"
                                                             src="{{ asset('images/payment/payWithRazorPay.png') }}"
                                                             alt="razor pay image" />

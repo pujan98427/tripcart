@@ -190,7 +190,7 @@
                                                             </label>
                                                         </span>
 
-                                                        @if ($paymentGateway->name == "Stripe")
+                                                        @if ($paymentGateway->name == "Stripe" || $paymentGateway->name == "Authorize.Net" || $paymentGateway->name == "Himalayan Bank")
                                                             <img
                                                                 loading="lazy"
                                                                 width="125"
@@ -223,8 +223,15 @@
                                                             />
                                                         @endif
 
-                                                        @if ($paymentGateway->name == 'Razor Pay')
+                                                        @if ($paymentGateway->name == 'Xendit')
                                                             <img loading="lazy" width="185" height="28"
+                                                                class="max-h-[28px] object-contain"
+                                                                src="{{ asset('images/payment/payWithXendit.png') }}"
+                                                                alt="xendit image" />
+                                                        @endif
+
+                                                        @if ($paymentGateway->name == 'Razor Pay')
+                                                            <img loading="lazy" width="154" height="28"
                                                                 class="max-h-[28px] object-contain"
                                                                 src="{{ asset('images/payment/payWithRazorPay.png') }}"
                                                                 alt="razor pay image" />
@@ -234,7 +241,10 @@
                                                             $paymentGateway->name != "Nabil Bank" &&
                                                             $paymentGateway->name != "Cybersource"&&
                                                             $paymentGateway->name != 'Global IME' &&
-                                                            $paymentGateway->name != 'Razor Pay')
+                                                            $paymentGateway->name != 'Razor Pay' &&
+                                                            $paymentGateway->name != 'Authorize.Net' &&
+                                                            $paymentGateway->name != 'Himalayan Bank' &&
+                                                            $paymentGateway->name != 'Xendit' )
                                                             <img
                                                                 loading="lazy"
                                                                 width="32"
@@ -525,6 +535,7 @@
                             document.getElementById('checkout-form').submit();
                         }
                     },
+                    // the email is being set as gauravkumar@gmail.com, don't let that happen in both payment pages
                     "prefill": {
                         "name": "",
                         "email": "",
