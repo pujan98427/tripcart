@@ -28,10 +28,10 @@ if ($agency) {
         });
     });
     Route::group(['prefix' => "api/v1/$clientAccount", 'as' => 'client.'], function () {
-        Route::post("/forget-password-link", [ClientController::class, 'forgotPasswordLinker'])->name('forgot.password.link');
+        Route::post("/forget-password-link", [ClientController::class, 'forgotPasswordLinker'])->name('forgot.password.link')->middleware('throttle:1,5');
         Route::post("/save-password/{remember_token}", [ClientController::class, 'savePassword'])->name('save.password');
         Route::post("/in-attempt", [AuthController::class, 'login'])->name('login');
-        Route::post("/payment", [PaymentController::class, 'pay'])->name('pay');
+        Route::post("/payment", [PaymentController::class, 'pay'])->name('pay')->middleware('throttle:1,1');
     });
 
 }
