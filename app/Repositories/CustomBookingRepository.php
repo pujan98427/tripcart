@@ -22,7 +22,7 @@ class CustomBookingRepository
     {
         try {
             $searchKey = $request->input('searchKey');
-            $bookings = CustomBooking::filterByUserAgency()->with(['trip', 'leadTraveler'])
+            $bookings = CustomBooking::with(['trip', 'leadTraveler'])
                 ->when($searchKey, function ($query, $searchKey) {
                     $isMultipleWords = str_contains(trim($searchKey), ' ');
                     $query->whereHas('leadTraveler', function ($travelerQuery) use ($searchKey, $isMultipleWords) {
@@ -37,7 +37,7 @@ class CustomBookingRepository
                             $tripQuery->where('name', 'LIKE', "%{$searchKey}%");
                         })
                         ->orWhere('price', 'LIKE', "%{$searchKey}%");
-                })->orderByDesc('created_at')->paginate(10);
+                })->filterByUserAgency()->orderByDesc('created_at')->paginate(10);
             return $bookings ? CustomBookingResource::collection($bookings) : [];
         } catch (\Exception $e) {
             Log::error('Error filtering custom booking: ' . $e->getMessage());

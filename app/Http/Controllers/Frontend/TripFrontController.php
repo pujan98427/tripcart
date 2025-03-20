@@ -17,7 +17,6 @@ use App\Models\Tour\TourAltitudeChart;
 use App\Services\Redis\Client\RedisService;
 use App\Models\Trip;
 use App\Models\TripDate;
-use App\Models\TripDatePrice;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\TripPriceCategory;
@@ -146,8 +145,11 @@ class TripFrontController extends Controller
                     $contactNumbers = $this->redisService->get("contact-numbers") ?? $this->ContactNumbers();
                     $formId          = $inquiryFormData['formId'];
                     $inquiryFormInfo = $inquiryFormData['formInfo'];
+                    $inquiryButtonLabel = $inquiryFormData['button_label'];
                     $soldOutFormId   = $soldOutFormData['formId'];
                     $soldOutFormInfo = $soldOutFormData['formInfo'];
+                    $soldOutButtonLabel = $soldOutFormData['button_label'];
+
                     // Getting the site key of recaptcha
                     $feature = $this->redisService->get("feature");
                     $siteKey = $feature && $feature->is_reCaptcha_enabled && $feature->reCaptcha_site_key ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
@@ -158,7 +160,7 @@ class TripFrontController extends Controller
                         $reviews = $this->redisService->get("$slug-review");
                     }
                     $priceCategories=[];
-                    if($trip['type']=='single day'){
+                    // if($trip['type']=='single day'){
                         $dateIDs = TripDate::where('trip_id', $trip['id'])->pluck('id');
                         $priceCategories = TripPriceCategory::whereIn('id', function ($query) use ($dateIDs) {
                             $query->select('trip_price_category_id')
@@ -168,15 +170,33 @@ class TripFrontController extends Controller
                         ->where('status', 1)
                         ->where('agency_id', agency()->id)
                         ->orderByDesc('is_default')
+                        ->with(['tripPrice' => function($query) use($trip) {
+                            $query->where('trip_id', $trip['id'])
+                                 ->select(['id', 'trip_price_category_id', 'selling_price','crossed_price']);
+                        }])
                         ->select([
+                            'id',
                             'label',
-                            'age_group',
+                            'age_group', 
                             'description',
                             'localized',
+                            'is_default',
                             DB::raw('CASE WHEN ROW_NUMBER() OVER (ORDER BY is_default DESC) = 1 THEN 1 ELSE 0 END as counter')
                         ])
-                        ->get();
-                    }
+                        ->get()
+                        ->map(function($category) {
+                            return [
+                                'label' => $category->label,
+                                'age_group' => $category->age_group,
+                                'description' => $category->description,
+                                'localized' => $category->localized,
+                                'counter' => $category->counter,
+                                'selling_price' => $category->tripPrice->selling_price ?? null,
+                                'crossed_price' => $category->tripPrice->crossed_price ?? null,
+                                'is_default' => $category->is_default
+                            ];
+                        });
+                    // }
                     $agencyUsages = agencyUsages($agency->id);
                     $show_custom_booking_link = false;
                     $custom_booking_link = null;
@@ -189,11 +209,14 @@ class TripFrontController extends Controller
                     }
                     $altitudeChart = $this->getAltitudeChart($trip['id'],$agency->id);
                     $whatsapp_info = $contactNumbers->where('type', 'whatsapp')->first();
+
                     $feature = Feature::where("agency_id", $agency->id)
                     ->where('is_social_sharing_enabled', true)
                     ->first();
         
                     $is_social_sharing_enabled = $feature ? true : false;
+
+                    $isItineraryInfoEnabled  = Feature::where(['agency_id'=> $agency->id, 'is_itinerary_info_enabled'=> true])->exists();
 
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
@@ -229,6 +252,7 @@ class TripFrontController extends Controller
                         'highlight'           => $highlight,
                         "seoMataHeaders"      => $seoMetaHeaders,
                         "inquiryFormInfo"     => $inquiryFormInfo,
+                        "inquiryButtonLabel"  => $inquiryButtonLabel,
                         "related_trips"       => $related_trips,
                         "formId"              => $formId,
                         "tripadvisor_reviews" => $reviews['tripadvisor_reviews'],
@@ -242,6 +266,7 @@ class TripFrontController extends Controller
                         "rating_schemas"      => $reviews['rating_schemas'],
                         "soldOutFormInfo"     => $soldOutFormInfo,
                         "soldOutFormId"       => $soldOutFormId,
+                        "soldOutButtonLabel"  => $soldOutButtonLabel,
                         "siteKey"             => $siteKey,
                         "preview"             => $isPreview,
                         "priceCategories"     => $priceCategories,
@@ -252,7 +277,11 @@ class TripFrontController extends Controller
                         "packages"            => $packages,
                         "altitudeChart"       => $altitudeChart,
                         "whatsapp_info"       => $whatsapp_info,
+
                         "is_social_sharing_enabled" => $is_social_sharing_enabled
+
+                        "is_itinerary_info_enabled" => $isItineraryInfoEnabled,
+
                     ]);
                 }
             }

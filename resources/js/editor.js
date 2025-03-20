@@ -13,7 +13,7 @@ const blocksUsed = {
                 render() {
                     this.element = Quote.default.prototype.render.call(this);
 
-                    if (!this.data.caption) {
+                    if (!this.data?.caption) {
                         this.element.removeChild(this.element.lastChild);
                     }
 

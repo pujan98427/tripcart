@@ -412,3 +412,13 @@ body .footer-credit + a{
         @apply w-[20px] h-[20px];
     }
 }
+
+.textarea-content {
+     br {
+        content: '';
+        display: block;
+        height: 8px;
+        margin: 0; 
+        padding: 0;
+    }
+}
