@@ -42,7 +42,6 @@ class TripCacheService extends BaseCacheService
                 $trip = (new TripResource($tourDetails))->resolve();
                 $this->redisService->set($tour->slug, $trip);
                 $this->tripMinMaxPrice($tourDetails->agency_id);
-                $this->nextDepartures($tourDetails);
                 $this->separateRelations($tourDetails);
                 $this->pagable($tour);
                 $this->seoMetaHeader($tourDetails);
@@ -434,6 +433,7 @@ class TripCacheService extends BaseCacheService
         $this->redisService->delete("$tour->slug-itineraries");
         $this->redisService->delete("$tour->slug-include-excludes");
         $this->redisService->delete("$tour->slug-prices");
+        $this->redisService->delete("$tour->slug-packages");
         $this->redisService->delete("$tour->slug-cut-of-detail");
         $this->redisService->delete("$tour->slug-destinations");
         $this->redisService->delete("$tour->slug-activities");

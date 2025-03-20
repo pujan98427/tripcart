@@ -2,6 +2,7 @@
 
 namespace App\Services\Tour;
 
+use App\CacheService\TripCacheService;
 use App\Enums\GroupDiscountType;
 use App\Enums\TripPackageType;
 use App\Models\Galleryable;
@@ -46,7 +47,6 @@ class TripPackageService
                 }
 
                 $package = TripPackage::query()->updateOrCreate([
-//                    'id'   => $packageData['general']['slug'],
                     'slug' => ($packageData['general']['slug']) ??  Str::random(),
                 ],[
                     'trip_id'     => $trip->id,
@@ -123,6 +123,14 @@ class TripPackageService
                 'deposit_value' => $request['deposit_value'],
                 'package_type'  => TripPackageType::MULTIPLE->value,
             ]);
+
+//            app(TripCacheService::class)->updateCache($trip);
+
+            $startTime = microtime(true);
+            app(TripCacheService::class)->updateCache($trip);
+            $endTime = microtime(true);
+            $executionTime = $endTime - $startTime;
+            Log::info('TripCacheService::updateCache execution time: ' . $executionTime . ' seconds');
 
             DB::commit();
             return true;

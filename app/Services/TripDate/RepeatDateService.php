@@ -50,26 +50,23 @@ class RepeatDateService
      */
     public static function straightDate(
         Carbon|string $startingDate,
-        string $dateSlug,
-        ?int $availability,
+        TripDate $tripDate,
+        Collection $tripDates,
         ?bool $hasGroupDiscount
     ): array {
         if (!$startingDate instanceof Carbon) {
             $startingDate = Carbon::parse($startingDate);
         }
 
-        $tripDate = TripDate::with(['timeSlot','prices.priceCategory', 'prices.tripPackage:id,slug'])->where('slug', $dateSlug)->first();
-        $trip = Trip::with(['defaultCategoryPrice', 'dates'])->where('id', $tripDate->trip_id)->first();
 
         // Get available and booked pax for the date
-        $bookingData       = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'), true);
+        $bookingData       = BookingService::getAvailablePax($tripDate->trip, $tripDate, $startingDate->format('Y-m-d'), true);
         $availabilityCount = $bookingData['availableSeats'];
         $bookingsCount     = $bookingData['bookedSeats'];
 
-        $timeSlots      = [];
+
         $timeSlotStatus = [];
-        $dayName        = strtolower($startingDate->format('l'));
-        if ($trip->type == "single day" && $tripDate->timeSlot && $tripDate->timeSlot->is_hours_enabled) {
+        if ($tripDate->trip->type == "single day" && $tripDate->timeSlot && $tripDate->timeSlot->is_hours_enabled) {
             $timeSlots = array_filter($tripDate->timeSlot->time_slots ?? [], function ($value) {
                 return $value !== '' && $value !== null;
             });
@@ -119,9 +116,9 @@ class RepeatDateService
                     }
                     $startsAt      = "$dateYMD $slot:00";
                     $bookingStatus = DB::table('trip_booking_status')->where([
-                        'trip_id' => $trip->id, 'trip_date_id' => $tripDate->id, 'starts_at' => $startsAt
+                        'trip_id' => $tripDate->trip->id, 'trip_date_id' => $tripDate->id, 'starts_at' => $startsAt
                     ])->first();
-                    $tripDates     = collect($trip->dates);
+//                    $tripDates     = collect($trip->dates);
 
                     $firstDate = $tripDates->first(function ($item) use ($dateYMD) {
                         $startingAt   = \Carbon\Carbon::parse($item['starting_at'])->format('Y-m-d');
@@ -132,7 +129,7 @@ class RepeatDateService
                     if ($firstDate) {
                         $totalPax = $firstDate->total_pax ?? '';
                     } else {
-                        if ($trip->defaultCategoryPrice) {
+                        if ($tripDate->trip->defaultCategoryPrice) {
                             $totalPax = $trip->defaultCategoryPrice->max_pax ?? '';
                         }
                     }
@@ -153,7 +150,7 @@ class RepeatDateService
         }
 
 
-        if ($trip->package_type == TripPackageType::MULTIPLE->value) {
+        if ($tripDate->trip->package_type == TripPackageType::MULTIPLE->value) {
             $priceCategories = $tripDate->prices->reduce(function ($carry, $price) {
                 $packageSlug = $price->tripPackage->slug;
                 $label = str_replace(' ', '', $price->priceCategory->label);
@@ -192,7 +189,7 @@ class RepeatDateService
             'booking'           => static::checkoutURIUsingStatic(
                 static::useStaticAgencyHomePage(static::$agency),
                 static::$tripSlug,
-                $dateSlug,
+                $tripDate->slug,
                 $startingDate->format('Y-m-d')
             ),
             'hasGroupDiscount' => $hasGroupDiscount,
@@ -208,7 +205,7 @@ class RepeatDateService
      * @param  TripDate  $date
      * @return array
      */
-    public static function repeatedDate(TripDate $date, bool $hasGroupDiscount = false): array
+    public static function repeatedDate(TripDate $date, $dates, bool $hasGroupDiscount = false): array
     {
         $decodedRepeat = json_decode($date->repeats);
 
@@ -245,7 +242,7 @@ class RepeatDateService
         $producedDates = [];
 
         foreach ($repeatingDates as $da) {
-            $producedDates[] = static::straightDate($da, $date->slug, $date->total_pax, $hasGroupDiscount);
+            $producedDates[] = static::straightDate($da, $date, $dates, $hasGroupDiscount);
         }
 
         return $producedDates;
@@ -328,7 +325,6 @@ class RepeatDateService
             return $groupDiscountData;
         })->toArray();
 
-        // now implement where its, needed
         static::$dateGroupDiscounts = $groupDiscounts;
         $sellingPrice               = (int) $tripDateDefaultPrice->selling_price;
         $crossedPrice               = (int) $tripDateDefaultPrice->crossed_price;
