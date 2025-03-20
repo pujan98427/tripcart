@@ -14,6 +14,21 @@ class AcceptedCurrencyService
             'himalayan_bank' => array_filter(['usd', 'npr', (config('travel-sass.himalayan_bank_checkout_url') === 'https://core.demo-paco.2c2p.com/') ? 'thb' : null]),
             'xendit' => ['idr', 'php', 'usd', 'vnd', 'thb', 'myr', 'sgd'],
             'global_ime' => ['npr', 'inr', 'usd'],
+            'razor_pay' => [
+                'aed', 'all', 'amd', 'ars', 'aud', 'awg', 'azn', 'bam', 'bbd', 'bdt',
+                'bgn', 'bhd', 'bif', 'bmd', 'bnd', 'bob', 'brl', 'bsd', 'btn', 'bwp',
+                'bzd', 'cad', 'chf', 'clp', 'cny', 'cop', 'crc', 'cup', 'cve', 'czk',
+                'djf', 'dkk', 'dop', 'dzd', 'egp', 'etb', 'eur', 'fjd', 'gbp', 'ghs',
+                'gip', 'gmd', 'gnf', 'gtq', 'gyd', 'hkd', 'hnl', 'hrk', 'htg', 'huf',
+                'idr', 'ils', 'inr', 'iqd', 'isk', 'jmd', 'jod', 'jpy', 'kes', 'kgs',
+                'khr', 'kmf', 'krw', 'kwd', 'kyd', 'kzt', 'lak', 'lkr', 'lrd', 'lsl',
+                'mad', 'mdl', 'mga', 'mkd', 'mmk', 'mnt', 'mop', 'mur', 'mvr', 'mwk',
+                'mxn', 'myr', 'mzn', 'nad', 'ngn', 'nio', 'nok', 'npr', 'nzd', 'omr',
+                'pen', 'pgk', 'php', 'pkr', 'pln', 'pyg', 'qar', 'ron', 'rsd', 'rub',
+                'rwf', 'sar', 'scr', 'sek', 'sgd', 'sll', 'sos', 'ssp', 'svc', 'szl',
+                'thb', 'tnd', 'try', 'ttd', 'twd', 'tzs', 'uah', 'ugx', 'usd', 'uyu',
+                'uzs', 'vnd', 'vuv', 'xaf', 'xcd', 'xof', 'xpf', 'yer', 'zar', 'zmw'
+            ],
         ];
     }
 

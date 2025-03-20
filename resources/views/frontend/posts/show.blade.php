@@ -105,7 +105,7 @@
         @endif
 
     </div>
-    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-12 editor-content-wrapper">
+    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-12 editor-content-wrapper page-container">
         @if($post->description)
             <div class="editor-content  description">
                 <div id="editorjs"></div>
@@ -350,6 +350,15 @@
                 }
             }, 5000);
         </script>
+    @endif
+
+    @if($is_social_sharing_enabled)
+    <livewire:social-media-mobile :data="[
+        'type' => 'post',
+        'pageType' => 'post',
+        'slug' => $post->slug,
+        'title' => $post->title,
+    ]" />
     @endif
 
 @endsection

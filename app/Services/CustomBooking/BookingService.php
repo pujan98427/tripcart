@@ -11,7 +11,7 @@ class BookingService
     public static function getCurrencyCode(PaymentModel $booking, bool $isCodeInUpperCase)
     {
         $agency = Agency::where('id', $booking->agency_id)->first();
-        $currencySymbol = $agency->currency ?? '$';
+        $currencySymbol = $agency->currency_symbol ?? '$';
 
         $requiredFormattedCurrencyCode = 'usd';
         $requiredFormattedCurrencyCode = self::getCodeBasedOnSymbol($currencySymbol);

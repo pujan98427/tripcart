@@ -180,6 +180,7 @@ class TripFrontController extends Controller
                             'age_group', 
                             'description',
                             'localized',
+                            'is_default',
                             DB::raw('CASE WHEN ROW_NUMBER() OVER (ORDER BY is_default DESC) = 1 THEN 1 ELSE 0 END as counter')
                         ])
                         ->get()
@@ -191,7 +192,8 @@ class TripFrontController extends Controller
                                 'localized' => $category->localized,
                                 'counter' => $category->counter,
                                 'selling_price' => $category->tripPrice->selling_price ?? null,
-                                'crossed_price' => $category->tripPrice->crossed_price ?? null
+                                'crossed_price' => $category->tripPrice->crossed_price ?? null,
+                                'is_default' => $category->is_default
                             ];
                         });
                     // }
@@ -207,7 +209,15 @@ class TripFrontController extends Controller
                     }
                     $altitudeChart = $this->getAltitudeChart($trip['id'],$agency->id);
                     $whatsapp_info = $contactNumbers->where('type', 'whatsapp')->first();
+
+                    $feature = Feature::where("agency_id", $agency->id)
+                    ->where('is_social_sharing_enabled', true)
+                    ->first();
+        
+                    $is_social_sharing_enabled = $feature ? true : false;
+
                     $isItineraryInfoEnabled  = Feature::where(['agency_id'=> $agency->id, 'is_itinerary_info_enabled'=> true])->exists();
+
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
                         'pageable'            => $pagable,
@@ -267,7 +277,11 @@ class TripFrontController extends Controller
                         "packages"            => $packages,
                         "altitudeChart"       => $altitudeChart,
                         "whatsapp_info"       => $whatsapp_info,
+
+                        "is_social_sharing_enabled" => $is_social_sharing_enabled
+
                         "is_itinerary_info_enabled" => $isItineraryInfoEnabled,
+
                     ]);
                 }
             }

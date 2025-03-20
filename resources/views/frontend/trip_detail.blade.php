@@ -91,11 +91,13 @@
                             <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
                                 :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                                 :index="1" :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews" :trustpilot_reviews="$trustpilot_reviews"
-                                :review_count="$review_count" :rating_value="$rating_value" :contact_numbers="$contactNumbers" :priceCategories="$priceCategories"/>
+                                :review_count="$review_count" :rating_value="$rating_value" :contact_numbers="$contactNumbers" :priceCategories="$priceCategories"
+                                :booking_button_label="$agency->getValue('booking_button_label')"/>
+                                />
                         </div>
                     </div>
 
-                    <div class="relative lg:pl-10 laptop-xl:pl-0 trip-detail-container">
+                    <div class="relative  page-container {{ $is_social_sharing_enabled ? 'lg:pl-10 laptop-xl:pl-0' : '' }}">
                         @php
                             $hasTripDescription =
                                 $tripDescription !== '' &&
@@ -183,8 +185,6 @@
                                 <x-overview :content="$other_info" title="" page="other_info" />
                             </section>
                         @endif
-
-                        {{-- <livewire:social-media :trip="$trip" /> --}}
                     </div>
                 </div>
 
@@ -193,11 +193,19 @@
                     <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
                         :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0" :index="2"
                         :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews" :trustpilot_reviews="$trustpilot_reviews" :review_count="$review_count" :rating_value="$rating_value"
-                        :contact_numbers="$contactNumbers"  :priceCategories="$priceCategories" :show_custom_booking_link="$show_custom_booking_link" :custom_booking_link="$custom_booking_link"  />
+                        :contact_numbers="$contactNumbers"  :priceCategories="$priceCategories" :show_custom_booking_link="$show_custom_booking_link" :custom_booking_link="$custom_booking_link" 
+                        :booking_button_label="$agency->getValue('booking_button_label')" />
 
                 </div>
             </div>
-            <livewire:social-media-mobile :trip="$trip" />
+            @if($is_social_sharing_enabled)
+            <livewire:social-media-mobile :data="[
+                    'type' => 'trip',
+                    'slug' => $trip['slug'],
+                    'title' => $trip['title'],
+                    'pageType' => 'trip'
+                ]" />
+            @endif
 
 
         </div>
@@ -210,22 +218,26 @@
                 x-transition:leave="transition-transform duration-700 ease"
                 x-transition:leave-start="opacity-100 transform translate-y-0"
                 x-transition:leave-end="opacity-0 transform translate-y-full" x-cloak>
+                @php
+                    $defaultPriceCategory = $priceCategories->where('is_default', 1)->first();
+                @endphp
                 <div
-                    class="flex pt-3 pb-2 px-3 items-center  {{ $pricing['discount_price'] || $pricing['starting_price'] ? 'justify-between' : 'justify-center' }}">
-                    @if ($pricing['discount_price'] || $pricing['starting_price'])
+                    class="flex pt-3 pb-2 px-3 items-center  {{ $defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'] ? 'justify-between' : 'justify-center' }}">
+                    @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
                     <div class="flex gap-0.5 flex-col">
-                        @if ($pricing['starting_price'] > $pricing['discount_price'])
+                        @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
                             <span class="text-tc_xxs font-medium text-red-500 leading-5">
                                 <del>
-                                    {{ $currency }}{{ $pricing['starting_price'] }}
+                                  {{formatCurrency($defaultPriceCategory['crossed_price']) }}
                                 </del>
                             </span>
                         @endif
                         <span class="text-tc_sm font-bold text-[rgb(var(--base-color-100))] leading-5">
-                            {{ $currency }}{{ $pricing['discount_price'] }}
+                            {{formatCurrency($defaultPriceCategory['selling_price']) }}
+                         
                         </span>
                         <span class="text-tc_xxs font-medium text-[rgb(var(--base-color-70))] leading-5">
-                            Per Adult
+                            / {{ $defaultPriceCategory['label'] }}
                         </span>
                     </div>
                     @endif
@@ -241,18 +253,18 @@
                                     @if ($preview == true)
                                         <x-button
                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                            {{ $translations['Choose your date'] }}
+                                            {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                         </x-button>
                                     @else
                                         <x-button x-on:click="toggleDate = !toggleDate"
                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                            {{ $translations['Choose your date'] }}
+                                            {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                         </x-button>
                                     @endif
                                 @else
                                     <x-button link="true" href="#availability"
                                         class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                        {{ $translations['Choose your date'] }}
+                                        {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                     </x-button>
                                 @endif
 

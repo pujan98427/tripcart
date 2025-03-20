@@ -130,12 +130,12 @@
                 @if(!$show_custom_booking_link)
                     @if($preview)
                         <x-button class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                            {{ $translations['Choose your date'] }}
+                            {{ $booking_button_label ?? $translations['Choose your date'] }}
                         </x-button>
                     @else
                         <x-button x-on:click="toggleDate = !toggleDate"
                         class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                            {{ $translations['Choose your date'] }}
+                            {{ $booking_button_label ?? $translations['Choose your date'] }}
                         </x-button>
                     @endif
                 @else
@@ -152,7 +152,7 @@
             @else
             <x-button link="true" href="#availability"
                 class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                {{ $translations['Choose your date'] }}
+                    {{ $booking_button_label ?? $translations['Choose your date'] }}                    
             </x-button>
             @endif
             @endif
