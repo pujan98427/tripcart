@@ -43,7 +43,7 @@ class GlobalIme extends Payment
         $websiteDomain = env('APP_ENV') === "local" ?  "http://localhost:8000" : userDomain();
         $currency = BookingService::getCurrencyCode($booking, true);
         $amount = (int) ($booking->deposit_amount ?: $booking->amount);
-        $agencyImage = $this->getAgencyImage() ?? '';
+        $agencyImage = getAgencyLogo() ?? '';
         $options = [
             "userInfo" => [
                 "name" => "",
@@ -106,19 +106,5 @@ class GlobalIme extends Payment
             'success_url' => secureURL(route('payments.success', ['paymentId' => $encryptedOrderId])),
             'fail_url' => secureURL(route('payments.declined', ['paymentId' => $encryptedOrderId])),
         ];
-    }
-
-    private function getAgencyImage() : string|null
-    {
-        $ls = layoutSettings();
-        $logo = null;
-        if (
-            $siteLogo = collect($ls)
-            ->where("slug", "site_logo")
-            ->first()
-        ) {
-            $logo = $siteLogo["options"]["path"];
-        }
-        return $logo;
     }
 }

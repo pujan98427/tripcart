@@ -13,6 +13,8 @@ use App\Models\Bookkeeping;
 use App\Models\Client\ClientUser;
 use App\Models\Coupon;
 use App\Models\CouponUseLog;
+use App\Models\EmailIntegration;
+use Illuminate\Support\Facades\Config;
 use App\Models\ExtraServiceItem;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
@@ -94,7 +96,7 @@ class PaymentController extends Controller
         $paymentId = $this->decodePaymentId($paymentId);
         $payment = Payment::with('booking.trip')->where('id', $paymentId)->firstOrFail();
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
-        // dd($paymentDetail);
+
         if (!$paymentDetail && isset($payment->booking->trip->slug)) {
             return redirect(route('trip.detail', $payment->booking->trip->slug));
         }
@@ -139,7 +141,7 @@ class PaymentController extends Controller
             // if payment is PayPal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
             $paymentGatewayType = $paymentDetail->paymentGateway->type;
 
-            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource", "authorize_net", "himalayan_bank","xendit", "global_ime"]))) {
+            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource", "authorize_net", "himalayan_bank", "xendit", "global_ime", "razor_pay"]))) {
                 $booking->paid_amount = $booking->deposit_amount;
                 if ($booking->deposit_amount == 0) {
                     $booking->paid_amount = $booking->amount;
@@ -245,6 +247,33 @@ class PaymentController extends Controller
                 if (!$clientUser) {
                     $slug = sha1(Str::beforeLast($traveler->email, '@') . "-$agency->id");
                     $user = ClientUser::create(['agency_id' => $agency->id, 'name' => $traveler->full_name, 'email' => $traveler->email, 'slug' => $slug, 'phone' => $traveler->phone, 'is_active' => false]);
+                    $userIntegration = EmailIntegration::select([
+                        'integration_type', 'sender_name', 'sender_email'
+                    ])->where('agency_id', $agency->id)->first();
+                    if ($userIntegration) {
+                        if ($userIntegration && $userIntegration->integration_type == 'other') {
+                            $smtpConfig                           = $agency->smtp;
+                            $sender_information['sender_address'] = $userIntegration->sender_email;
+                            Config::set('mail.mailers.smtp', [
+                                'transport'  => 'smtp',
+                                'host'       => $smtpConfig->host,
+                                'port'       => $smtpConfig->port,
+                                'encryption' => 'tls',
+                                'username'   => $smtpConfig->username,
+                                'password'   => $smtpConfig->password,
+                            ]);
+                        } else {
+                            $mail_config = config('travel-sass.secondary_smtp_config');
+                            Config::set('mail.mailers.smtp', [
+                                'transport'  => $mail_config['transport'],
+                                'host'       => $mail_config['host'],
+                                'port'       => $mail_config['port'],
+                                'encryption' => $mail_config['encryption'],
+                                'username'   => $mail_config['username'],
+                                'password'   => $mail_config['password'],
+                            ]);
+                        }
+                    }
                     $user->notify(new AccountCreationNotification($booking->agency));
                 }
             }

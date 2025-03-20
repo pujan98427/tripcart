@@ -36,7 +36,7 @@ import {
     getTripExtraService,
     saveExtraService,
     updateExtraService,
-    arrangeTripExtraService
+    arrangeTripExtraService,
 } from "@/services/trip";
 import Input from "@/components/Input.vue";
 const { emitEvent, onEvent, offEvent } = useEventBus();
@@ -113,7 +113,7 @@ const extraServiceItemValidationErrors = ref<extraServiceItemValidationError>({
     description: [],
 });
 
-onMounted(async() => {
+onMounted(async () => {
     await fetchExtraService();
     await getCurrencies();
     routeSlug.value = route.params.slug;
@@ -137,7 +137,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         createTripExtraService({ is_toster: false });
     }
-    useTrip.$resetLoading()
+    useTrip.$resetLoading();
 });
 
 const emits = defineEmits<{
@@ -213,7 +213,10 @@ const fetchExtraService = async () => {
 
 const fetchExtraServiceWithItems = async (services) => {
     try {
-        const response = await getExtraServiceWithItem(generalTrip.value.slug,services);
+        const response = await getExtraServiceWithItem(
+            generalTrip.value.slug,
+            services,
+        );
         extraServiceWithItems.value = response.data.data;
         if (extraServiceWithItems.value.extraServices.length > 0) {
             showData.value = true;
@@ -313,8 +316,11 @@ const addExtraService = (): void => {
 function selectThisImage(image, socialType = null) {
     // formData.value[serviceIndex.value].gallery_id = image?.id;
     // formData.value[serviceIndex.value].image = image?.path;
-    singleExtraService.value.extra_service_items[serviceIndex.value].gallery_id = image?.id;
-    singleExtraService.value.extra_service_items[serviceIndex.value].image = image?.path;
+    singleExtraService.value.extra_service_items[
+        serviceIndex.value
+    ].gallery_id = image?.id;
+    singleExtraService.value.extra_service_items[serviceIndex.value].image =
+        image?.path;
 }
 const deleteImage = async (index, image_id = ""): void => {
     try {
@@ -411,13 +417,12 @@ const createTripExtraService = (payload: any) => {
     }
     if (selectExtraServices.value.length) {
         axios
-            .post(
-                `/trip-extra-service/${generalTrip.value.slug}`,
-                {
-                    is_published: is_published,
-                    services:extraServiceWithItems.value.extraServices.map((item) => item.slug)
-                },
-            )
+            .post(`/trip-extra-service/${generalTrip.value.slug}`, {
+                is_published: is_published,
+                services: extraServiceWithItems.value.extraServices.map(
+                    (item) => item.slug,
+                ),
+            })
             .then((response: AxiosResponse) => {
                 if (!is_updated) {
                     checkIfTripExists(generalTrip.value.slug);
@@ -425,7 +430,8 @@ const createTripExtraService = (payload: any) => {
             })
             .catch((error: AxiosError) => {
                 isCatchError = true;
-            }).finally(() => {
+            })
+            .finally(() => {
                 useTrip.$resetLoading();
                 if (showToast && !isCatchError) {
                     emitEvent("tripSavedEventHandler");
@@ -442,8 +448,9 @@ const createTripExtraService = (payload: any) => {
                 }
             })
             .catch((error: AxiosError) => {
-                isCatchError = true
-            }).finally(() => {
+                isCatchError = true;
+            })
+            .finally(() => {
                 useTrip.$resetLoading();
                 if (showToast && !isCatchError) {
                     emitEvent("tripSavedEventHandler");
@@ -477,7 +484,9 @@ const arrangeItemServices = async (event: any): void => {
     try {
         await arrangeTripExtraService({
             trip: generalTrip.value.slug,
-            services:extraServiceWithItems.value.extraServices.map((item) => item.slug)
+            services: extraServiceWithItems.value.extraServices.map(
+                (item) => item.slug,
+            ),
         });
         toast.success("Services arranged successfully.");
     } catch (error) {
@@ -503,9 +512,9 @@ const arrangeItemServices = async (event: any): void => {
         </div>
         <div class="border-t border-base-30 my-2"></div>
         <Subdued>
-            Offer extra services and experiences to enhance your tour.
-            Add options like guided activities or airport pickup that guests
-            can choose at checkout—boosting value and increasing revenue.
+            Offer extra services and experiences to enhance your tour. Add
+            options like guided activities or airport pickup that guests can
+            choose at checkout—boosting value and increasing revenue.
         </Subdued>
         <form @submit.prevent="createTripExtraService" class="mt-6">
             <v-select
@@ -875,7 +884,7 @@ const arrangeItemServices = async (event: any): void => {
         >
             <Modal
                 v-if="showEditModal"
-                       :sticky="true"
+                :sticky="true"
                 title="Edit Add-on"
                 max-width="max-w-[1139px]"
                 @close-modal="closeModal"
@@ -913,7 +922,7 @@ const arrangeItemServices = async (event: any): void => {
                                         </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 text-center border-b   border-base-20 text-base-70 font-medium text-sm"
+                                        class="px-6 py-3 text-center border-b border-base-20 text-base-70 font-medium text-sm"
                                     >
                                         Price
                                         <span v-if="currency.length > 0"
@@ -944,7 +953,9 @@ const arrangeItemServices = async (event: any): void => {
                                     <tr
                                         class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                     >
-                                        <td class="px-6 py-4 text-sm w-[180px] whitespace-nowrap">
+                                        <td
+                                            class="px-6 py-4 text-sm w-[180px] whitespace-nowrap"
+                                        >
                                             <div
                                                 class="w-16 h-16 overflow-hidden group rounded-lg relative"
                                                 v-if="service?.image"
@@ -989,11 +1000,11 @@ const arrangeItemServices = async (event: any): void => {
                                             </div>
                                         </td>
                                         <td
-                                            class="px-6 py-4  whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
+                                            class="px-6 py-4 whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
                                         >
                                             <textarea
                                                 type="text"
-                                                class="XXtraTitle   w-full  min-w-[200px] py-2.5 px-4 rounded shadow-1  border border-base-30   [field-sizing:content]"
+                                                class="XXtraTitle w-full min-w-[200px] py-2.5 px-4 rounded shadow-1 border border-base-30 [field-sizing:content]"
                                                 placeholder="Title here"
                                                 v-model="service.title"
                                             ></textarea>
@@ -1004,7 +1015,9 @@ const arrangeItemServices = async (event: any): void => {
                                             />
                                         </td>
 
-                                        <td class="px-6 py-4 w-[155px] text-center text-[14px]">
+                                        <td
+                                            class="px-6 py-4 w-[155px] text-center text-[14px]"
+                                        >
                                             <Input
                                                 type="text"
                                                 class="text-center font-medium !w-24"
@@ -1022,7 +1035,7 @@ const arrangeItemServices = async (event: any): void => {
                                         <td class="px-6 py-4 text-[14px]">
                                             <textarea
                                                 v-model="service.description"
-                                                class="w-full py-2.5 px-4 min-w-[300px] rounded shadow-1  border border-base-30   [field-sizing:content]"
+                                                class="w-full py-2.5 px-4 min-w-[300px] rounded shadow-1 border border-base-30 [field-sizing:content]"
                                             ></textarea>
                                             <ValidationError
                                                 :errors="
@@ -1075,7 +1088,7 @@ const arrangeItemServices = async (event: any): void => {
         </transition>
         <select-file
             ref="featuredImage"
-            title="Featured Image apple"
+            title="Featured Image"
             @file-selected="selectThisImage"
         />
     </div>

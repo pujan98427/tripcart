@@ -7,6 +7,7 @@ use App\Enums\UserType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\MiscellaneousRequest;
 use App\Http\Requests\Travel\AgencyStoreRequest;
+use App\Http\Resources\CurrencyResource;
 use App\Http\Resources\InquiryFormResource;
 use App\Jobs\CheckDomainStatus;
 use App\Jobs\ProcessTripPriceCategoryJob;
@@ -14,6 +15,7 @@ use App\Jobs\ResizeGalleryImageJob;
 use App\Models\Agency;
 use App\Models\AgencyValue;
 use App\Models\ContactNumber;
+use App\Models\Currency;
 use App\Models\CustomForm;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
@@ -83,7 +85,7 @@ class AgencyController extends Controller
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
                 $categories = ['Adult', 'Child'];
                 foreach ($categories as $category) {
-                    TripPriceCategory::updateOrCreate(['agency_id' => $agency->id, 'slug' => strtolower($category)],[
+                    TripPriceCategory::updateOrCreate(['agency_id' => $agency->id, 'slug' => strtolower($category)], [
                         'user_id'             => $authUser->id,
                         'label'               => $category,
                         'is_default'          => $category === 'Adult',
@@ -189,7 +191,8 @@ class AgencyController extends Controller
 
     public function getCurrencyList()
     {
-        return $this->getCurrenciesOrCheckSymbol('list');
+        $currencies = Currency::all();
+        return CurrencyResource::collection($currencies);
     }
 
     public function saveCurrency(Request $request)
@@ -401,6 +404,7 @@ class AgencyController extends Controller
         $agencyValues = AgencyValue::where('agency_id', userAgency('id'))->get();
         $itineraryToggle = $agencyValues->where('key', 'itinerary_toggle')->first()->value ?? 0;
         $roundOffDiscount = $agencyValues->where('key', 'round_off_discount')->first()->value ?? 1;
+        $bookingButtonLabel = $agencyValues->where('key', 'booking_button_label')->first()->value ?? 'Choose Your Date';
         $whatsAppInfo = ContactNumber::where('agency_id', userAgency('id'))->where(
             'type',
             ContactNumberType::WHATSAPP->value
@@ -421,6 +425,7 @@ class AgencyController extends Controller
             'roundOffDiscount' => $roundOffDiscount,
             'itineraryToggle'  => $itineraryToggle,
             'whatsAppInfo'     => $whatsAppInfo,
+            'bookingButtonLabel' => $bookingButtonLabel,
         ], 'Form data fetched successfully');
     }
 
@@ -492,6 +497,12 @@ class AgencyController extends Controller
                 ->updateOrCreate(
                     ['agency_id' => $agency->id, 'key' => 'itinerary_toggle'],
                     ['value' => ($request->itineraryToggle ?? false)]
+                );
+            // update booking button label
+            AgencyValue::query()
+                ->updateOrCreate(
+                    ['agency_id' => $agency->id, 'key' => 'booking_button_label'],
+                    ['value' => ($request->bookingButtonLabel ?? 'Choose Your Date')]
                 );
 
             $redisService = new RedisService();

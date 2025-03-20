@@ -38,6 +38,7 @@ const roundOffDiscount = ref(1);
 const itineraryToggle = ref(0);
 const soldOutButtonLabel = ref("Sold Out");
 const buttonLabel = ref("Ask a Question");
+const bookingButtonLabel = ref("Choose Your Date");
 const inquiryFormLabelMobile = ref("Need help with booking?");
 const displayWhatsAppInfo = ref(false);
 const whatsAppInfo = ref({
@@ -86,6 +87,7 @@ async function fetchInquiryForm() {
             customForms.value = response.data.data?.customForms;
             roundOffDiscount.value = response.data.data?.roundOffDiscount;
             itineraryToggle.value = response.data.data?.itineraryToggle;
+            bookingButtonLabel.value = response.data.data?.bookingButtonLabel;
             const inquiryData = response.data.data?.inquiryForm.form;
             if (response.data.data?.whatsAppInfo){
                 whatsAppInfo.value = response.data.data?.whatsAppInfo;
@@ -135,6 +137,7 @@ async function submitForm() {
             itineraryToggle: itineraryToggle.value,
             displayWhatsAppInfo: displayWhatsAppInfo.value,
             whatsAppInfo: whatsAppInfo.value,
+            bookingButtonLabel: bookingButtonLabel.value,
         });
         if (response) {
             toast.success("Saved!");
@@ -202,7 +205,25 @@ onBeforeMount(async () => {
                                 />
                             </div>
                         </div>
-
+                        <div class="border-t border-base-30"></div>
+                        <div
+                            class="flex flex-col items-center tablet-md:flex-row gap-4"
+                        >
+                            <div class="basis-[248px]">
+                                <label
+                                    class="text-sm font-semibold text-base-100 block"
+                                >
+                                    Booking Button Label
+                                </label>
+                            </div>
+                            <div class=" w-full">
+                                <Input
+                                    v-model="bookingButtonLabel"
+                                    type="text"
+                                    placeholder="Enter Booking Button Label"
+                                />
+                            </div>
+                        </div>
                         <div class="border-t border-base-30"></div>
                         <div class="">
                             <label

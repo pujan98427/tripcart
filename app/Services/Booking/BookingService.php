@@ -10,6 +10,7 @@ use App\Models\BookingDate;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
 use App\Models\Coupon;
+use App\Models\Currency;
 use App\Models\Trip;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
@@ -220,7 +221,7 @@ class BookingService extends SetterService
     public static function getCurrencyCode(Booking $booking, bool $isCodeInUpperCase)
     {
         $agency = Agency::where('id', $booking->agency_id)->first();
-        $currencySymbol = $agency->currency ?? '$';
+        $currencySymbol = $agency->currency_symbol ?? '$';
         $cacheKey = $agency->domain . '_currency_code';
 
         $requiredFormattedCurrencyCode = 'usd';
@@ -230,19 +231,8 @@ class BookingService extends SetterService
 
     public static function getCodeBasedOnSymbol($symbol)
     {
-        $path = public_path('js/currencies.json');
-        $currencies = \File::get($path);
-        $currencyJson = json_decode($currencies, true);
-
-        $currencyCode = 'usd';
-        foreach ($currencyJson as $currency) {
-            if ($currency['symbol'] === $symbol) {
-                $currencyCode = $currency['code'];
-                break;
-            }
-        }
-        $domain = auth()->check() ? userAgency('domain') : agency('domain');
-        $cacheKey = $domain . '_currency_code';
+        $currency = Currency::where('symbol', $symbol)->first();
+        $currencyCode = $currency ? $currency->code : 'usd';
         return $currencyCode;
     }
 

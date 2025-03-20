@@ -27,7 +27,7 @@ class AuthUserResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-//        $agency = userAgency();
+        //        $agency = userAgency();
         $agency = Agency::find($this->agency_id);
         $permissionsArray = new \stdClass();
         if ($agency) {
@@ -38,7 +38,6 @@ class AuthUserResource extends JsonResource
             /**
              * if user is super admin then add travel_admin permission
              */
-            // dd($this->id, $agency->user_id);
             if ($this->id === $agency->user_id) {
                 $permissionsArray->permissions[] = UserType::TRAVELADMIN;
             }
@@ -77,7 +76,6 @@ class AuthUserResource extends JsonResource
             }
         }
         $hasSubscription = $this->agencySubscriptions()->count() > 0;
-        $currencDetails = $agency && $agency->currency ? currencyDetails($agency->currency):[];
         return [
             'id' => $this->id,
             '_agency_key' => sha1($this->agency_id),
@@ -95,8 +93,7 @@ class AuthUserResource extends JsonResource
             'domain' => $agency ? $agency->domain : '',
             'has_custom_domain' => $agency ? $agency->has_custom_domain : 0,
             'custom_domain' => $agency ? $agency->custom_domain : '',
-            'currency' => $agency ? $agency->currency : '',
-            'currencDetails' => $currencDetails,
+            'currency' => $agency ? formatUserCurrency() : '',
             'agency_domain' => $this->useAgencyHomePage($agency),
             'subdomain_url' => $agency?->getSubDomainAttribute(),
             'bio' => $this->bio,
