@@ -66,15 +66,17 @@ class CurrencyController extends Controller
          * Remove null currency_id and exchange_rate
          */
         $uniqueCurrencies = [];
-        $request->exchange_rate = array_filter($request->exchange_rate, function ($rate) use (&$uniqueCurrencies) {
-            if (!is_null($rate['currency_id'])) {
-                if (!in_array($rate['currency_id'], $uniqueCurrencies)) {
+        if($request->exchange_rate){
+            $request->exchange_rate = array_filter($request->exchange_rate, function ($rate) use (&$uniqueCurrencies) {
+                if (!is_null($rate['currency_id'])) {
+                    if (!in_array($rate['currency_id'], $uniqueCurrencies)) {
                     $uniqueCurrencies[] = $rate['currency_id'];
                     return true;
                 }
             }
-            return false;
-        });
+                return false;
+            });
+        }
 
         /**
          * Update agency currency
