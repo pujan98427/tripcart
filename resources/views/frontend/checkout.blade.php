@@ -641,8 +641,12 @@
                     "XPF": 0, "YER": 2, "ZAR": 2, "ZMW": 2
                 };
 
+                if(!currencyExponents.hasOwnProperty("{{ $currencySymbol }}")){
+                    alert("{{ $currencySymbol }} is not supported by Razor Pay");
+                    return;
+                }
                 const razorPayOptions = {
-                    "key": "{{ $razor_pay_keys['key_id'] }}",
+                    "key": "{{ $razor_pay_keys && $razor_pay_keys['key_id'] ? $razor_pay_keys['key_id'] : '' }}",
                     "amount": totalPrice * Math.pow(10, currencyExponents["{{ $currencySymbol }}"]),
                     "currency": "{{ $currencySymbol }}",
                     "name": "{{ $trip->name }}",
