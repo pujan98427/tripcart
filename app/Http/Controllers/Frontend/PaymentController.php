@@ -261,6 +261,9 @@ class PaymentController extends Controller
                                 'encryption' => 'tls',
                                 'username'   => $smtpConfig->username,
                                 'password'   => $smtpConfig->password,
+                                'from'       => [
+                                    'address' => $sender_information['sender_address'],
+                                ],
                             ]);
                         } else {
                             $mail_config = config('travel-sass.secondary_smtp_config');
@@ -271,6 +274,9 @@ class PaymentController extends Controller
                                 'encryption' => $mail_config['encryption'],
                                 'username'   => $mail_config['username'],
                                 'password'   => $mail_config['password'],
+                                'from'       => [
+                                    'address' => $mail_config['from_address'],
+                                ],
                             ]);
                         }
                     }

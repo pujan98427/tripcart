@@ -141,6 +141,9 @@ class ClientController extends Controller
                             'encryption' => $mail_config['encryption'],
                             'username'   => $mail_config['username'],
                             'password'   => $mail_config['password'],
+                            'from'       => [
+                                'address' => $mail_config['from_address'],
+                            ],
                         ]);
                     }
                 }
