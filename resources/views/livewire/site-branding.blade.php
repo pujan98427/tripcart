@@ -14,7 +14,7 @@
             @if ($site_logo)
                 <a
                     aria-label="brand-logo"
-                    class="inline-block max-w-[var(--logoMaxWidth)]"
+                    class="inline-block {{ $sticky_menu ? "" : "max-w-[var(--logoMaxWidth)]" }}"
                     href="{{ $location }}"
                 >
                     <img
