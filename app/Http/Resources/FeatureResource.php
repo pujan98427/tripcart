@@ -36,6 +36,7 @@ class FeatureResource extends JsonResource
                 'itinerary_info' => $this->is_itinerary_info_enabled ?? false,
                 'notice_bar' => $this->is_notice_bar_enabled ?? false,
                 'white_label' => $this->is_white_label_enabled ?? false,
+                'social_sharing' => $this->is_social_sharing_enabled ?? true,
             ],
             'redirection' => $redirections ?? null,
             'custom_script' => [

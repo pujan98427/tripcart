@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\SocialSharingController;
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Billing\BillingController;
@@ -338,6 +339,14 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('/', [NoticeBarController::class, 'index']);
         Route::post('/', [NoticeBarController::class, 'store']);
         Route::put('/{id}', [NoticeBarController::class, 'update']);
+    });
+
+    /**
+     * Social Sharing APIs
+     */
+    Route::middleware(['auth:sanctum'])->group(function () {
+        Route::get('/social-sharing', [SocialSharingController::class, 'index']);
+        Route::post('/social-sharing', [SocialSharingController::class, 'update']);
     });
 
     /**

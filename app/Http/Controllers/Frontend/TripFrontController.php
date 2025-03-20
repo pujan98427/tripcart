@@ -209,7 +209,15 @@ class TripFrontController extends Controller
                     }
                     $altitudeChart = $this->getAltitudeChart($trip['id'],$agency->id);
                     $whatsapp_info = $contactNumbers->where('type', 'whatsapp')->first();
+
+                    $feature = Feature::where("agency_id", $agency->id)
+                    ->where('is_social_sharing_enabled', true)
+                    ->first();
+        
+                    $is_social_sharing_enabled = $feature ? true : false;
+
                     $isItineraryInfoEnabled  = Feature::where(['agency_id'=> $agency->id, 'is_itinerary_info_enabled'=> true])->exists();
+
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
                         'pageable'            => $pagable,
@@ -269,7 +277,11 @@ class TripFrontController extends Controller
                         "packages"            => $packages,
                         "altitudeChart"       => $altitudeChart,
                         "whatsapp_info"       => $whatsapp_info,
+
+                        "is_social_sharing_enabled" => $is_social_sharing_enabled
+
                         "is_itinerary_info_enabled" => $isItineraryInfoEnabled,
+
                     ]);
                 }
             }

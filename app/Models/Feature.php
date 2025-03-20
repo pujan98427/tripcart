@@ -33,6 +33,7 @@ class Feature extends Model
         'reCaptcha_callback',
         'reCaptcha_secret_key',
         'is_white_label_enabled',
+        'is_social_sharing_enabled',
     ];
     protected $casts = [
         'is_redirection_enabled' => 'boolean',

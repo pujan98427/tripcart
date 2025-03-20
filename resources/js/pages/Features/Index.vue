@@ -40,6 +40,7 @@ const enabledFeatures = ref({
     itinerary_info: false,
     notice_bar: false,
     white_label: false,
+    social_sharing: true,
 });
 
 onMounted(() => {
@@ -250,6 +251,21 @@ const updateFeatureStatus = (section, value) => {
 
                                 <div class="flex items-center justify-between p-4">
                                     <SwitchToggle :isDefault="!authStore.user.plansAndUsages.white_label" v-model="enabledFeatures.white_label" @update:model-value="updateFeatureStatus('white_label', enabledFeatures.white_label)" />
+                                </div>
+                            </div>
+                             <!-- white Label -->
+                             <div class="border relative border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <ShareSvg class="text-primary-100"/>
+                                    <h3 class="mt-2">Social Sharing</h3>
+                                    <p class="mt-2 text-sm text-base-70">This features add social sharing on your tours and articles.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle v-model="enabledFeatures.social_sharing" @update:model-value="updateFeatureStatus('social_sharing', enabledFeatures.social_sharing)" />
+                                    <router-link v-if="enabledFeatures.social_sharing" :to="{ name: 'social-sharing' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
                         </div>
