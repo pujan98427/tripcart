@@ -10,6 +10,9 @@ import DropdownCard from "@/components/DropdownCard.vue";
 import { ref, onMounted, onUnmounted, computed } from "vue";
 import { useCurrencyStore } from "@/store/currency.store";
 import { ExchangeRate } from "@/services/currency/type";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { createToaster } from "@/toast";
+import { onClickOutside } from "@vueuse/core";
 
 const props = defineProps<{
     exchangeRate: ExchangeRate[];
@@ -40,7 +43,7 @@ const symbolPositions = [
         value: "right-space",
     },
 ];
-
+const toast = createToaster();
 const updateCurrency = (column: ExchangeRate) => {
     if (column.currency_id) {
         const currency = currencyStore.currencies.find(
@@ -78,16 +81,35 @@ const toggleDropdown = (event: Event, index: number, column: ExchangeRate) => {
     }
 };
 
-function outsideClicked() {
-    if (expandDropdown.value) {
-        if (counter.value > 1) {
-            counter.value = 1;
-            expandDropdown.value = false;
-        } else {
-            counter.value++;
-        }
+// function outsideClicked() {
+//     if (expandDropdown.value) {
+//         if (counter.value > 1) {
+//             counter.value = 1;
+//             expandDropdown.value = false;
+//         } else {
+//             counter.value++;
+//         }
+//     }
+// }
+const dropdownRef = ref(null);
+onClickOutside(dropdownRef, (event) => {
+    expandDropdown.value = false;
+});
+
+const resetCurrencyLoading = ref(-1);
+const emits = defineEmits(["currency-reset"]);
+const resetCurrency = async (column: ExchangeRate, index: number) => {
+    try {
+        resetCurrencyLoading.value = index;
+        const response = await currencyStore.dispatchResetCurrency(column);
+        toast.success(response.message);
+        emits("currency-reset");
+    } catch (error) {
+        console.log(error);
+    } finally {
+        resetCurrencyLoading.value = -1;
     }
-}
+};
 
 onMounted(() => {
     window.addEventListener("resize", () => {
@@ -225,8 +247,13 @@ onUnmounted(() => {
                             </button>
                             <button
                                 class="relative group text-base-50 hover:text-primary-100"
+                                @click.prevent="resetCurrency(column, index)"
                             >
-                                <RefreshSvg />
+                                <SpinnerSvg1
+                                    v-if="resetCurrencyLoading === index"
+                                    class="w-5 h-5"
+                                />
+                                <RefreshSvg v-else />
                                 <span
                                     class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
                                 >
@@ -286,7 +313,7 @@ onUnmounted(() => {
                 v-if="expandDropdown"
                 id="currency-settings"
                 :pointedArrow="true"
-                class="max-w-[295px] !py-0 mb-4 shadow-[0px_4px_16px_0px_#0000001F]"
+                class="max-w-[295px] !py-0 mb-4 z-[9999] shadow-[0px_4px_16px_0px_#0000001F]"
                 :left="true"
                 :style="{
                     position: 'absolute',
@@ -294,7 +321,7 @@ onUnmounted(() => {
                     top: `${dropdownPosition.y}px`,
                     transform: 'translateX(-252px) translateY(10px)',
                 }"
-                @outside="outsideClicked"
+                ref="dropdownRef"
             >
                 <div class="p-4 border-b border-base-20">
                     <h3 class="text-base-100 text-base font-semibold">

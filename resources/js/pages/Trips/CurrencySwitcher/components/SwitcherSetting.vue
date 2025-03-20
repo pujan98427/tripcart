@@ -52,6 +52,11 @@ const saveCurrencySwitcherSetting = async () => {
     }
 };
 
+const setAgencyCurrency = async () => {
+    const responseData = await currencyStore.dispatchGetCurrency();
+    agencyCurrency.value = responseData.agency_currency;
+};
+
 const updateRates = async () => {
     updatingRatesLoading.value = true;
     const response = await currencyStore.dispatchUpdateRates();
@@ -378,13 +383,15 @@ onMounted(() => {
                         </Button>
                     </div>
                 </div>
-                <CurrenciesTable :exchangeRate="agencyCurrency.exchange_rate" />
+                <CurrenciesTable
+                    :exchangeRate="agencyCurrency.exchange_rate"
+                    @currency-reset="setAgencyCurrency"
+                />
             </div>
             <div
-                class="mt-7 sticky bottom-0 left-0 z-[9999] bg-white shadow-[0px_-18px_54px_-30px_#0000001A]"
+                class="mt-7 sticky bottom-0 left-0 z-[9998] bg-white shadow-[0px_-18px_54px_-30px_#0000001A]"
             >
-                <div class="border-t border-base-20 mb-8"></div>
-                <div class="max-w-[1139px] mx-auto px-8 pb-8">
+                <div class="max-w-[1139px] mx-auto px-8 pt-4 pb-4">
                     <Button
                         :loading="submitting"
                         @click.prevent="saveCurrencySwitcherSetting"

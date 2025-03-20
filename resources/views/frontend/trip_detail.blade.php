@@ -620,7 +620,9 @@
                                     <template x-if="pCategories[category.label.replaceAll(' ', '')]">
                                         <span class="text-tc_xs block">
                                             from <span
-                                                x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>
+{{--                                                x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>--}}
+                                                x-text="$store.packageStore.getPriceWithCurrency(pCategories[category.label.replaceAll(' ', '')].selling_price)"></span>
+
                                         </span>
                                     </template>
                                 </div>
@@ -748,7 +750,7 @@
                     <template x-if="selectedPrice">
                         <div class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4">
                             <strong class="font-semibold">{{ $translations['Price'] }}</strong>
-                            <strong x-text="selectedPrice" class="font-semibold whitespace-nowrap"></strong>
+                            <strong x-text="$store.packageStore.getPriceWithCurrency(selectedPrice)" class="font-semibold whitespace-nowrap"></strong>
                         </div>
                     </template>
                     <div class="px-8 mt-5">
@@ -913,9 +915,13 @@
             Alpine.store('packageStore', {
                 selectedPackage: @js($packages->where('is_default')->first() ?? $packages->first()),
                 selectedPackageForDetail: null,
+                formattedCurrency: "{{ formatCurrency(100) }}",
                 setSelectedPackage(package) {
                     this.selectedPackage = package;
-                }
+                },
+                getPriceWithCurrency(price) {
+                    return this.formattedCurrency.replace("100", price);
+                },
             });
         });
 

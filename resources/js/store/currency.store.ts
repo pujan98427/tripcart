@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { getCurrency, updateAgencyCurrency, updateCurrencySwitcher, updateRates, toggleDisplayCurrencySwitcher } from "@/services/currency";
+import { getCurrency, updateAgencyCurrency, updateCurrencySwitcher, updateRates, toggleDisplayCurrencySwitcher, resetCurrency } from "@/services/currency";
 import { AgencyCurrency } from "@/services/currency/type";
 import { ref } from "vue";
 export const useCurrencyStore = defineStore("useCurrencyStore", {
@@ -78,6 +78,12 @@ export const useCurrencyStore = defineStore("useCurrencyStore", {
 
         async dispatchToggleDisplayCurrencySwitcher(payload) {
             const response = await toggleDisplayCurrencySwitcher(payload);
+            this.agencyCurrency = response.data.agency_currency;
+            return response.data;
+        },
+
+        async dispatchResetCurrency(payload) {
+            const response = await resetCurrency(payload);
             this.agencyCurrency = response.data.agency_currency;
             return response.data;
         },

@@ -263,7 +263,7 @@
                         acc += sellingPrice * count;
                         return acc;
                     }, 0);
-                    priceDispatch = `${currency}${this.price}`;
+                    priceDispatch = `${this.price}`;
                     let selectedDate = new Date(`${year}-${month}-${day}`);
                     timeSlots = matchedDate.timeSlots;
                     booking = matchedDate.booking;

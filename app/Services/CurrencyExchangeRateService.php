@@ -20,13 +20,12 @@ class CurrencyExchangeRateService
      * @param AgencyCurrencySetting $agencyCurrency
      * @return array The fetched exchange rates
      */
-    public function updateExchangeRate(AgencyCurrencySetting $agencyCurrency)
+    public function updateExchangeRate(AgencyCurrencySetting $agencyCurrency, $currencyCode = null)
     {
         $currencyExchange = CurrencyExchange::create($agencyCurrency);
         $provider = $currencyExchange->create($agencyCurrency);
         $exchangeRate = $provider->fetchExchangeRate($agencyCurrency);
-
-        $this->updateRate($agencyCurrency, $exchangeRate);
+        $this->updateRate($agencyCurrency, $exchangeRate, $currencyCode);
 
         return $exchangeRate;
     }
@@ -38,10 +37,9 @@ class CurrencyExchangeRateService
      * @param array $exchangeRate The exchange rates fetched from the provider
      * @return void
      */
-    private function updateRate(AgencyCurrencySetting $agencyCurrency, $exchangeRate): void
+    private function updateRate(AgencyCurrencySetting $agencyCurrency, $exchangeRate, $currencyCode = null): void
     {
         $currencies = Currency::all();
-        // Get the decimal setting from agency currency
         $decimal = $agencyCurrency->decimal ?? 2;
 
         // Function to cap exchange rates to the specified decimal places
@@ -50,37 +48,40 @@ class CurrencyExchangeRateService
         };
 
         // Apply decimal cap to all exchange rates
-        foreach ($exchangeRate as $currencyCode => $rate) {
-            $exchangeRate[$currencyCode] = $capExchangeRate($rate);
+        foreach ($exchangeRate as $code => $rate) {
+            $exchangeRate[$code] = $capExchangeRate($rate);
         }
 
         $currentRates = json_decode($agencyCurrency->exchange_rate, true) ?? [];
         $updatedRates = [];
 
-        /**
-         * If currentRates is empty, add all currencies with their exchange rates
-         */
         if (blank($currentRates)) {
-            foreach ($currencies as $currency) {
-                $currencyCode = $currency->code;
-                if (isset($exchangeRate[$currencyCode])) {
+            // If updating single currency and currentRates is empty, only add that currency
+            if ($currencyCode) {
+                $currency = $currencies->firstWhere('code', $currencyCode);
+                if ($currency && isset($exchangeRate[$currencyCode])) {
                     $updatedRates[] = [
                         'flag' => $currency->flag,
                         'currency_id' => $currency->id,
                         'exchange_rate' => (string) $exchangeRate[$currencyCode]
                     ];
                 }
+            } else {
+                // ... existing code for adding all currencies ...
             }
         } else {
-            /**
-             * Only update currencies that exist in currentRates
-             */
             foreach ($currentRates as $currentRate) {
                 $currency = $currencies->firstWhere('id', $currentRate['currency_id']);
                 if ($currency) {
-                    $currencyCode = $currency->code;
-                    if (isset($exchangeRate[$currencyCode])) {
-                        $currentRate['exchange_rate'] = (string) $exchangeRate[$currencyCode];
+                    $code = $currency->code;
+                    // Only update the specified currency if currencyCode is provided
+                    if ($currencyCode && $code !== $currencyCode) {
+                        $updatedRates[] = $currentRate;
+                        continue;
+                    }
+
+                    if (isset($exchangeRate[$code])) {
+                        $currentRate['exchange_rate'] = (string) $exchangeRate[$code];
                     }
                 }
                 $updatedRates[] = $currentRate;

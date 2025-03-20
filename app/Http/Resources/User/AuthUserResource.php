@@ -27,7 +27,7 @@ class AuthUserResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-//        $agency = userAgency();
+        //        $agency = userAgency();
         $agency = Agency::find($this->agency_id);
         $permissionsArray = new \stdClass();
         if ($agency) {
@@ -38,7 +38,6 @@ class AuthUserResource extends JsonResource
             /**
              * if user is super admin then add travel_admin permission
              */
-            // dd($this->id, $agency->user_id);
             if ($this->id === $agency->user_id) {
                 $permissionsArray->permissions[] = UserType::TRAVELADMIN;
             }

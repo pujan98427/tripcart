@@ -26,7 +26,6 @@ class TotalVerificationService
 
     public function startProcess(): void
     {
-        // dd($this->fullPaymentDiscount);
         $this->couponDiscountValue = $this->appliedCoupon?->value ?? 0;
         $this->couponDiscountType = $this->appliedCoupon?->value_type;
 
