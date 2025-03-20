@@ -245,6 +245,10 @@ export async function getSmtpSetting() {
     return await Api().get("/email-settings/smtp");
 }
 
+export async function checkSmtpConfig() {
+    return await Api().get("/email-settings/check-smtp-config");
+}
+
 export async function getSendGridSetting() {
     return await Api().get("/email-settings/sendgrid");
 }
