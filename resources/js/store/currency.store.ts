@@ -11,16 +11,7 @@ export const useCurrencyStore = defineStore("useCurrencyStore", {
             currency_id: 0,
             exchange_provider_id: 0,
             currency_exchange_provider_api_key: '',
-            exchange_rate: [
-                {
-                    currency_id: null,
-                    flag: null,
-                    exchange_rate: null,
-                    position: null,
-                    decimal_separator: null,
-                    thousand_separator: null,
-                },
-            ],
+            exchange_rate: [],
             base_currency: '',
             display_format: '',
             decimal_separator: '',
@@ -60,6 +51,9 @@ export const useCurrencyStore = defineStore("useCurrencyStore", {
         },
 
         async addExchangeRate() {
+            if (!this.agencyCurrency.exchange_rate) {
+                this.agencyCurrency.exchange_rate = [];
+            }
             this.agencyCurrency.exchange_rate.push({
                 currency_id: null,
                 exchange_rate: null,
