@@ -32,7 +32,7 @@
         </div>
         @livewire("scroll-to-top")
         @if(googleTranslateEnabled())
-            @livewire("google-translate")
+            @livewire("google-translate", ['source' => 'main'])
         @endif
         <footer class="footer m-[var(--section-spacing)]">
             @livewire("top-footer")

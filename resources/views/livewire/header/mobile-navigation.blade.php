@@ -112,7 +112,7 @@
                 @endif
                 <livewire:header.social-icon :mobile_button="true" :social_icons="$socialIcons" :social_icon_urls="$socialIconUrls" />
                 @if(googleTranslateEnabled())
-                    @livewire("google-translate")
+                    @livewire("google-translate", ['source' => 'mobile'])
                 @endif
             </div>
         </div>

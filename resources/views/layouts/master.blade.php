@@ -33,7 +33,7 @@
         @livewire("scroll-to-top")
         @livewire("cookie-consent")
         @if(googleTranslateEnabled())
-            @livewire("google-translate")
+            @livewire("google-translate", ['source' => 'main'])
         @endif
         <footer class="footer m-[var(--section-spacing)]">
             @livewire("top-footer")
