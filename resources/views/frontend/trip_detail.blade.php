@@ -210,22 +210,26 @@
                 x-transition:leave="transition-transform duration-700 ease"
                 x-transition:leave-start="opacity-100 transform translate-y-0"
                 x-transition:leave-end="opacity-0 transform translate-y-full" x-cloak>
+                @php
+                    $defaultPriceCategory = $priceCategories->where('is_default', 1)->first();
+                @endphp
                 <div
-                    class="flex pt-3 pb-2 px-3 items-center  {{ $pricing['discount_price'] || $pricing['starting_price'] ? 'justify-between' : 'justify-center' }}">
-                    @if ($pricing['discount_price'] || $pricing['starting_price'])
+                    class="flex pt-3 pb-2 px-3 items-center  {{ $defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'] ? 'justify-between' : 'justify-center' }}">
+                    @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
                     <div class="flex gap-0.5 flex-col">
-                        @if ($pricing['starting_price'] > $pricing['discount_price'])
+                        @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
                             <span class="text-tc_xxs font-medium text-red-500 leading-5">
                                 <del>
-                                    {{ $currency }}{{ $pricing['starting_price'] }}
+                                  {{formatCurrency($defaultPriceCategory['crossed_price']) }}
                                 </del>
                             </span>
                         @endif
                         <span class="text-tc_sm font-bold text-[rgb(var(--base-color-100))] leading-5">
-                            {{ $currency }}{{ $pricing['discount_price'] }}
+                            {{formatCurrency($defaultPriceCategory['selling_price']) }}
+                         
                         </span>
                         <span class="text-tc_xxs font-medium text-[rgb(var(--base-color-70))] leading-5">
-                            Per Adult
+                            / {{ $defaultPriceCategory['label'] }}
                         </span>
                     </div>
                     @endif

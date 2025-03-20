@@ -180,6 +180,7 @@ class TripFrontController extends Controller
                             'age_group', 
                             'description',
                             'localized',
+                            'is_default',
                             DB::raw('CASE WHEN ROW_NUMBER() OVER (ORDER BY is_default DESC) = 1 THEN 1 ELSE 0 END as counter')
                         ])
                         ->get()
@@ -191,7 +192,8 @@ class TripFrontController extends Controller
                                 'localized' => $category->localized,
                                 'counter' => $category->counter,
                                 'selling_price' => $category->tripPrice->selling_price ?? null,
-                                'crossed_price' => $category->tripPrice->crossed_price ?? null
+                                'crossed_price' => $category->tripPrice->crossed_price ?? null,
+                                'is_default' => $category->is_default
                             ];
                         });
                     // }
