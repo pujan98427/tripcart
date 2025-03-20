@@ -535,7 +535,6 @@
                             document.getElementById('checkout-form').submit();
                         }
                     },
-                    // the email is being set as gauravkumar@gmail.com, don't let that happen in both payment pages
                     "prefill": {
                         "name": "",
                         "email": "",
