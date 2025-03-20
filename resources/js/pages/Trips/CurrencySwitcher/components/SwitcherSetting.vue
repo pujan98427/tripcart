@@ -24,7 +24,8 @@ const updatingRatesLoading = ref(false);
 const toast = createToaster();
 const tooltips = ref({
     displayCurrencySwitcher: "Display the currency switcher on the trip page.",
-    stickySwitcher: "Make the currency switcher sticky on the trip page.",
+    stickySwitcher:
+        "Keep the currency switcher accessible with a button that stays in place as visitors scroll.",
     decimalPlaces:
         "Choose how many decimal places to show in prices (e.g., 999 or 999.99).",
     decimalRound: "Round the currency switcher to the nearest whole number.",
