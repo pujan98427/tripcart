@@ -67,7 +67,16 @@ class CurrencyExchangeRateService
                     ];
                 }
             } else {
-                // ... existing code for adding all currencies ...
+                foreach ($currencies as $currency) {
+                    $currencyCode = $currency->code;
+                    if (isset($exchangeRate[$currencyCode])) {
+                        $updatedRates[] = [
+                            'flag' => $currency->flag,
+                            'currency_id' => $currency->id,
+                            'exchange_rate' => (string) $exchangeRate[$currencyCode]
+                        ];
+                    }
+                }
             }
         } else {
             foreach ($currentRates as $currentRate) {
