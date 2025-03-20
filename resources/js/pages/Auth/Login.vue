@@ -70,10 +70,16 @@ const handlePostLogin = async () => {
      * else switch to the first agency and redirect to dashboard
      */
     if(authStore.user){
-        proxy.$posthog.identify(authStore.user.id, {
-            email: authStore.user.email,
-            name: authStore.user.name,
-        })
+        fetch('https://api64.ipify.org?format=json')
+            .then(response => response.json())
+            .then(data => {
+                proxy.$posthog.identify(authStore.user.id, {
+                    email: authStore.user.email,
+                    name: authStore.user.name,
+                    ip_address: data.ip
+                });                
+            })
+            .catch(error => console.error("Error fetching IP:", error));
     }
     if (authStore.user.agencies?.length > 1) {
         await router.push({ name: "my-agencies" });

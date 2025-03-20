@@ -2,6 +2,7 @@
 
 namespace App\Jobs\Email;
 
+use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\EmailIntegration;
 use App\Models\EmailLog;
@@ -18,6 +19,7 @@ use Illuminate\Support\Facades\DB;
 use App\Notifications\DuePaymentReminder;
 use Illuminate\Support\Facades\Notification;
 use App\Models\User;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
 
 class DuePaymentReminderJob implements ShouldQueue
@@ -123,7 +125,34 @@ class DuePaymentReminderJob implements ShouldQueue
             $user = new User();
             $user->email = $booking['traveller']['email'];
             $user->name = $booking['traveller']['name'];
-
+            $agency = Agency::where('id', $booking['agency']['id'])->first();
+            $userIntegration = EmailIntegration::select([
+                'integration_type', 'sender_name', 'sender_email'
+            ])->where('agency_id', $agency->id)->first();
+            if ($userIntegration) {
+                if ($userIntegration && $userIntegration->integration_type == 'other') {
+                    $smtpConfig                           = $agency->smtp;
+                    $sender_information['sender_address'] = $userIntegration->sender_email;
+                    Config::set('mail.mailers.smtp', [
+                        'transport'  => 'smtp',
+                        'host'       => $smtpConfig->host,
+                        'port'       => $smtpConfig->port,
+                        'encryption' => 'tls',
+                        'username'   => $smtpConfig->username,
+                        'password'   => $smtpConfig->password,
+                    ]);
+                } else {
+                    $mail_config = config('travel-sass.secondary_smtp_config');
+                    Config::set('mail.mailers.smtp', [
+                        'transport'  => $mail_config['transport'],
+                        'host'       => $mail_config['host'],
+                        'port'       => $mail_config['port'],
+                        'encryption' => $mail_config['encryption'],
+                        'username'   => $mail_config['username'],
+                        'password'   => $mail_config['password'],
+                    ]);
+                }
+            }
             Notification::send($user, (new DuePaymentReminder($booking))->delay($delay));
 
             DB::commit();
