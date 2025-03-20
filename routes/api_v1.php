@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\SocialSharingController;
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Billing\BillingController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\CacheController;
 use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CouponController;
+use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\CustomBookingLinkController;
 use App\Http\Controllers\CustomFormController;
 use App\Http\Controllers\CustomPayment\CustomBookingController;
@@ -112,15 +114,15 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::post('/mark-setup-widget-complete', [DashboardController::class, 'markSetupWidgetComplete']);
     Route::get('/get-dashboard-bookings/{period}', [DashboardController::class, 'getDashboardBookingsRevenues']);
     Route::get('/trips/{trip}/custom-booking-link', [CustomBookingLinkController::class, 'show']);
-    Route::post('/trips/{trip}/custom-booking-link', [CustomBookingLinkController::class, 'store']);
+    Route::post('/trips/{trip}/custom-booking-link', [CustomBookingLinkController::class, 'store'])->middleware('throttle:5,1');
 
     /**
      * User Profile APIs
      */
     Route::prefix('auth')->group(function () {
         Route::post('site-password-change', [AuthController::class, 'changeSitePassword']);
-        Route::post('verification-email/update', [AuthController::class, 'changeVerificationEmail']);
-        Route::post('password-change', [AuthController::class, 'changePassword']);
+        Route::post('verification-email/update', [AuthController::class, 'changeVerificationEmail'])->middleware('throttle:1,1');
+        Route::post('password-change', [AuthController::class, 'changePassword'])->middleware('throttle:1,1');
         Route::post('check-username', [AuthController::class, 'checkUsername']);
         Route::post('check-subdomain', [AuthController::class, 'checkSubdomain']);
         Route::post('update-profile', [AuthController::class, 'updateProfile']);
@@ -128,7 +130,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile']);
         Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile'])->middleware('can:admin_access');
         Route::post('delete-agency-account', [AuthController::class, 'deleteAccount']);
-        Route::post('add-user', [AuthController::class, 'storeAgencyUser'])->middleware('can:admin_access');
+        Route::post('add-user', [AuthController::class, 'storeAgencyUser'])->middleware(['can:admin_access', 'throttle:1,1']);
         Route::get('list-users', [AuthController::class, 'listAgencyUsers'])->middleware('can:admin_access');
         Route::get('get-user-by-id/{userId}', [AuthController::class, 'getUserById']);
         Route::post('delete-agency-user', [AuthController::class, 'deleteAgencyUser'])->middleware('can:admin_access');
@@ -173,6 +175,13 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::post('switch-agency', [AgencyController::class, 'switchAgency']);
     Route::post('toggle-site-password', [AgencyController::class, 'toggleSitePassword']);
 
+    // Currency New API
+    Route::get('get-currency', [CurrencyController::class, 'index']);
+    Route::post('update-agency-currency', [CurrencyController::class, 'updateAgencyCurrency']);
+    Route::get('update-currency-rate', [CurrencyController::class, 'updateRate']);
+    Route::post('update-currency-switcher', [CurrencyController::class, 'updateCurrencySwitcher']);
+    Route::post('update-rates', [CurrencyController::class, 'updateRates']);
+    Route::post('toggle-display-currency-switcher', [CurrencyController::class, 'toggleDisplayCurrencySwitcher']);
     /**
      * Navigation APIs
      */
@@ -200,7 +209,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::post('/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
             Route::post('/{tripId}/clone', [TripCloneController::class, 'clone']);
             Route::post('/delete-selected-trips', [TripController::class, 'deleteSelectedTrips']);
-            Route::post('deposit-payment', [TripController::class, 'saveDepositPayment']);
+            Route::post('deposit-payment', [TripController::class, 'saveDepositPayment'])->middleware('throttle:5,1');
         });
     });
     Route::apiResource('trips', TripController::class)->only('index');
@@ -333,6 +342,14 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     });
 
     /**
+     * Social Sharing APIs
+     */
+    Route::middleware(['auth:sanctum'])->group(function () {
+        Route::get('/social-sharing', [SocialSharingController::class, 'index']);
+        Route::post('/social-sharing', [SocialSharingController::class, 'update']);
+    });
+
+    /**
      * Payment Gateway APIs
      */
     Route::controller(PaymentGatewayController::class)
@@ -431,7 +448,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::prefix('email-settings')->group(function () {
         Route::get('/', [EmailIntegrationController::class, 'index']);
         Route::post('/', [EmailIntegrationController::class, 'store']);
-        Route::post('/test-email-config', [EmailIntegrationController::class, 'testEmailConfig']);
+        Route::post('/test-email-config', [EmailIntegrationController::class, 'testEmailConfig'])->middleware('throttle:1,5');
         Route::get('brevo', [BrevoController::class, 'index']);
         Route::get('brevo/brevo-list-ids', [BrevoController::class, 'brevoListIds']);
         Route::get('smtp', [SmtpController::class, 'index']);
@@ -445,7 +462,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         });
         Route::get('/notifications', [EmailNotificationController::class, 'index']);
         Route::post('/notifications', [EmailNotificationController::class, 'store']);
-        Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail']);
+        Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail'])->middleware('throttle:1,5');
         Route::delete('/notifications/{notification_id}', [EmailNotificationController::class, 'destroy']);
         Route::get('/logs', [EmailLogController::class, 'index']);
         Route::get('/logs/{email_log_id}/resend', [EmailLogController::class, 'resendEmail']);

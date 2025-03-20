@@ -48,17 +48,8 @@ class ActivityController extends Controller
         // Check if activities listing is cached
         $cachedActivities = $this->redisService->get('activities_listing');
         if (!$cachedActivities) {
-            $activities           = TripActivity::query()
-            ->where('agency_id', $agency->id)
-            ->with([
-                'galleries',
-                'trips' => function ($query) {
-                    $query->where('is_active', 1);
-                }
-            ])->get();
-            if ($activities->count() > 0){
-                $this->activityCacheService->updateCache($activities->first());
-            }
+            $this->activityCacheService->cacheActivityList($agency->id);
+
             $cachedActivities = $this->redisService->get('activities_listing');
         }
         $activities     = $cachedActivities ?? collect([]);

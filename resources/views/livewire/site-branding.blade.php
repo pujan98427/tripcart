@@ -18,7 +18,7 @@
                     href="{{ $location }}"
                 >
                     <img
-                        class="mx-auto transition-all duration-300 ease-in-out {{ $sticky_menu ? "max-h-[50px] object-contain w-fit" : "max-h-none" }}"
+                        class="mx-auto transition-all duration-300 ease-in-out {{ $sticky_menu ? "max-w-[var(--siteNavigationStickyLogoWidth)]" : "max-h-none" }}"
                         loading="lazy"
                         src="{{ $site_logo }}"
                         alt="Site Logo"

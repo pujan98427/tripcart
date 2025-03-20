@@ -20,7 +20,7 @@ import {
     getCurrency,
     getExtraServiceBySlug,
     updateExtraService,
-    arrangeExtraService
+    arrangeExtraService,
 } from "@/services/trip";
 import AddSvg from "@/svgs/AddSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
@@ -152,13 +152,14 @@ function errorMessage(index: number, field: string): Array<string | null> {
 
 const arrangeItemServices = async (event: any): void => {
     try {
-        await arrangeExtraService(extraService.value.extra_service_items.map((item) => item.slug));
+        await arrangeExtraService(
+            extraService.value.extra_service_items.map((item) => item.slug),
+        );
         toast.success("Services arranged successfully.");
     } catch (error) {
         toast.error("Error while arranging addon services.");
     }
 };
-
 </script>
 
 <template>
@@ -199,7 +200,7 @@ const arrangeItemServices = async (event: any): void => {
                         <div
                             class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
-                            <table class="w-full  rounded-lg table">
+                            <table class="w-full rounded-lg table">
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
@@ -217,7 +218,7 @@ const arrangeItemServices = async (event: any): void => {
                                             </span>
                                         </th>
                                         <th
-                                            class="px-6 py-3 text-center border-b   border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 text-center border-b border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Price
                                             <span v-if="currency.length > 0"
@@ -311,13 +312,12 @@ const arrangeItemServices = async (event: any): void => {
                                                 </div>
                                             </td>
                                             <td
-                                                class="px-6 py-4  whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
+                                                class="px-6 py-4 whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
                                             >
                                                 <textarea
                                                     v-model="service.title"
                                                     placeholder="Title here"
-                                                    class="XtraTitle   min-w-[200px] py-2.5 px-4 rounded shadow-1  border border-base-30   [field-sizing:content]"
-                                                  
+                                                    class="XtraTitle min-w-[200px] py-2.5 px-4 rounded shadow-1 border border-base-30 [field-sizing:content]"
                                                 ></textarea>
                                                 <ValidationError
                                                     :errors="
@@ -330,7 +330,7 @@ const arrangeItemServices = async (event: any): void => {
                                             </td>
 
                                             <td
-                                                class="px-6 py-4  text-center text-[14px]"
+                                                class="px-6 py-4 text-center text-[14px]"
                                             >
                                                 <Input
                                                     type="text"
@@ -352,7 +352,7 @@ const arrangeItemServices = async (event: any): void => {
                                             <td class="px-6 py-4 text-[14px]">
                                                 <textarea
                                                     type="text"
-                                                    class="w-full py-2.5 px-4 rounded shadow-1 min-w-[300px]  border border-base-30  [field-sizing:content]"
+                                                    class="w-full py-2.5 px-4 rounded shadow-1 min-w-[300px] border border-base-30 [field-sizing:content]"
                                                     placeholder="Description here"
                                                     v-model="
                                                         service.description
@@ -413,7 +413,7 @@ const arrangeItemServices = async (event: any): void => {
         </main>
         <select-file
             ref="featuredImage"
-            title="Featured Image apple"
+            title="Featured Image"
             @file-selected="selectThisImage"
         />
     </layout>

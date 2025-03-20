@@ -10,11 +10,12 @@
         >
         <div class=" {{$showPaymentGateways ? ' flex-1 ':''}}">
             @if ($copyrightMessage)
-                <span class="footer-credit max-sm:block text-tc_sm copyright-msg text-[rgb(var(--footer-text-color))]">
-                    {{ $copyrightMessage }}
+                <span class="footer-credit max-sm:block text-tc_sm textarea-content copyright-msg text-[rgb(var(--footer-text-color))]">
+                    {!! nl2br(e($copyrightMessage)) !!}
                 </span>
             @endif
-            <a href="https://tripcart.com/?utm_source=powered_by_tripcart&utm_medium=footer&utm_campaign=tripcart_promo&utm_term={{ $location }}" target="_blank" class="text-[15px] text-[#4A5578] hover:text-secondary-100 group !inline-flex whitespace-nowrap  gap-1 {{$copyrightMessage ? 'max-sm:mt-1 sm:pl-4 sm:ml-3 sm:border-l sm:border-base-30':''}}" rel="no-follow">
+            @if(!$is_white_label_enabled)
+            <a  href="https://tripcart.com/?utm_source=powered_by_tripcart&utm_medium=footer&utm_campaign=tripcart_promo&utm_term={{ $location }}" target="_blank" class="text-[15px] text-[#4A5578] hover:text-secondary-100 group !inline-flex whitespace-nowrap  gap-1 {{$copyrightMessage ? 'max-sm:mt-1 sm:pl-4 sm:ml-3 sm:border-l sm:border-base-30':''}}" rel="no-follow">
                 <p class="text-[#4A5578] ">{{ $translations['Powered by'] }}</p>
                 <svg width="83" height="24" viewBox="0 0 83 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M12.0315 24.0001C18.6764 24.0001 24.0632 18.6275 24.0632 12C24.0632 5.3726 18.6764 0 12.0315 0C5.38654 0 -0.000244141 5.3726 -0.000244141 12C-0.000244141 18.6275 5.38654 24.0001 12.0315 24.0001ZM1.74581 12.1467C1.74513 12.0979 1.74478 12.049 1.74478 12C1.74478 6.33381 6.3503 1.74043 12.0315 1.74043C17.6705 1.74043 22.2498 6.26588 22.3174 11.8741L18.0117 7.94088L17.4807 7.45583L16.9388 7.92871L16.2681 8.51403L12.721 5.32566L12.1792 4.83864L11.6404 5.32899L8.15535 8.50072L7.53965 7.94004L7.00251 7.4509L6.46072 7.93488L1.74581 12.1467ZM1.9631 14.1127L6.99214 9.62026L7.61287 10.1855L8.15503 10.6792L8.69734 10.1857L12.1859 7.01075L15.7218 10.189L16.2524 10.6659L16.7899 10.1968L17.4562 9.61534L22.1428 13.8964C21.9338 15.0118 21.5439 16.0636 21.0045 17.0205L12.7182 9.64141L12.1841 9.16579L11.6486 9.63986L3.14387 17.1691C2.59616 16.2344 2.19246 15.2055 1.9631 14.1127ZM4.07166 18.4993C4.42639 18.9309 4.81573 19.3332 5.23545 19.7019L11.6504 14.0565L12.1865 13.5848L12.7191 14.0605L18.9316 19.6092C19.3532 19.2287 19.743 18.8138 20.0966 18.369L12.181 11.3201L4.07166 18.4993ZM17.6312 20.6077L12.1786 15.7377L6.55512 20.6865C7.01729 20.9769 7.50427 21.2317 8.01216 21.4469L11.6515 18.2556L12.184 17.7887L12.7152 18.257L16.2404 21.3643C16.7251 21.1473 17.1898 20.8939 17.6312 20.6077ZM14.4864 21.9657L12.1812 19.9337L9.80382 22.0184C10.5211 22.1764 11.2666 22.2596 12.0315 22.2596C12.8775 22.2596 13.6997 22.1578 14.4864 21.9657Z" fill="currentcolor"/>
@@ -28,7 +29,8 @@
                     <path d="M31.4266 17.1934V7.64844H27.9135V5.65308H37.0387V7.64844H33.5107V17.1934H31.4266Z" fill="currentcolor"/>
                 </svg>
              </a>
-        </div>
+             @endif
+            </div>
             @if ($showPaymentGateways)
                 <div
                     class="payment-support inline-flex items-center gap-1 justify-center font-semibold payment-gateways"

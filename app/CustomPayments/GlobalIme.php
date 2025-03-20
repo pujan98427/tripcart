@@ -19,7 +19,7 @@ class GlobalIme extends Payment
         $this->url = env('GLOBAL_IME_API_URL', 'https://uat-bank-getpay.nchl.com.np/ecom-web-checkout/v1/secure-merchant/transactions');
         $this->setConfig();
         $payment  = $this->createPayment(PaymentStatusType::STARTED);
-        $redirectUrls = $this->getPaymentUrls($payment->id);
+        $redirectUrls = $this->getPaymentUrls($payment);
         $paymentId = $payment->id;
         $options = $this->getOptionsForPayload($this->booking, $redirectUrls);
 
@@ -61,7 +61,7 @@ class GlobalIme extends Payment
             "websiteDomain" =>  rtrim($websiteDomain, '/'),
             "price" => $amount,
             "businessName" => $agency->title,
-            "imageUrl" => $agencyImage,
+            "imageUrl" => "",
             "currency" => $currency,
             "prefill" => [
                 "name" => true,
@@ -77,15 +77,15 @@ class GlobalIme extends Payment
                 "failUrl" => $redirectUrls['fail_url'],
             ],
             "themeColor" => "#5662FF",
-            "orderInformationUI" => '<div>
-                    <h3>' . $agency->title . '</h3>
-                    <div class="item" style="margin-bottom: 20px;">
-                        <div class="item">
-                            ' . ($agencyImage ? '<img style="max-width: 50px; margin-right: 10px;" src="' . $agencyImage . '" alt="logo">' : '') . '
-                            <p>' . $booking->trip->name . '</p>
-                            <span>' . $currency . ' ' . $amount . '</span>
-                        </div>
+            "orderInformationUI" => '<div style="margin-block-end: 24px; max-width: 600px; margin-block-start: clamp(50px, 5vw, 100px);">
+                    <div style="margin-block-end: 24px; display: flex; align-items: center; gap: 8px;">' .
+                        ($agencyImage ? '<img alt="logo" src="' . $agencyImage . '" style="object-fit: contain; max-width: clamp(50px, 5vw, 120px);">' : "")
+                        . '<h1 style="font-family: Inter, sans-serif; font-size: clamp(1.5rem, 1.234rem + 0.8511vw, 2rem); font-weight: 600; line-height: 1.4; margin: 0;">' . $agency->title . '</h1>
                     </div>
+                    <p style="font-family: Inter, sans-serif; margin-block-start: 0; margin-block-end: 16px; font-size: clamp(1.5rem, 1.234rem + 0.8511vw, 2rem); font-weight: 600; line-height: 1.4;">' . $booking->trip->name . '</p>
+                    <span style="font-family: Inter, sans-serif; font-size: clamp(1.125rem, 0.9255rem + 0.6383vw, 1.5rem); font-weight: 600; line-height: 1.4; color: #2A85FF;">
+                        ' . $currency . ' ' . $amount . '
+                    </span>
                 </div>',
         ];
 
@@ -95,16 +95,16 @@ class GlobalIme extends Payment
 
     public function success(array $request, PaymentModel $payment): PaymentModel|null
     {
-        $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, $this->booking->user_id);
-        return $payment;
+        $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+        parent::incrementBookingCounter($payment);
+        return $payment->refresh();
     }
 
-    private function getPaymentUrls($orderId): array
+    private function getPaymentUrls($payment): array
     {
-        $encryptedOrderId = encrypt($orderId);
         return [
-            'success_url' => secureURL(route('payments.success', ['paymentId' => $encryptedOrderId])),
-            'fail_url' => secureURL(route('payments.declined', ['paymentId' => $encryptedOrderId])),
+            'success_url' => secureURL(route('payments.custom.success', ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag])),
+            'fail_url' => secureURL(route('payments.custom.declined', ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag])),
         ];
     }
 }

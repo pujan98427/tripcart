@@ -16,9 +16,9 @@
 
         @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
             <p
-                class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+                class="mt-2 md:mt-4 text-center textarea-content lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
             >
-                {{ $layout_settings[2]->value }}
+                {!! nl2br(e($layout_settings[2]->value)) !!}
             </p>
         @endif
     </div>
@@ -27,7 +27,7 @@
     >
         @foreach ($activities as $index => $activity)
             <div
-                class="border border-base-30 rounded-[32px] p-6 shadow-[0_0_0_0px_#00000000] hover:shadow-[16px_32px_40px_0px_#00000014] transition-all duration-300 ease-in-out"
+                class="border border-base-30 rounded-[32px]  p-6 shadow-[0_0_0_0px_#00000000] hover:shadow-[16px_32px_40px_0px_#00000014] transition-all duration-300 ease-in-out"
             >
                 <figure class="act-thumbnail">
                     <a

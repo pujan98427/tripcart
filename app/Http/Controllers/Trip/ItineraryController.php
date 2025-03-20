@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\ItineraryRequest;
 use App\Http\Requests\Trip\ItineraryTitleRequest;
 use App\Http\Resources\Trip\TripItineraryResource;
+use App\Models\Feature;
 use App\Models\Galleryable;
 use App\Models\Tour\ItineraryInfo;
 use App\Models\Trip;
@@ -105,9 +106,10 @@ class ItineraryController extends Controller
             }
             DB::commit();
         } catch (\Exception $e) {
-            DB::rollBack();
+            
             \Log::info($e->getMessage());
             DB::rollBack();
+
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
 
@@ -158,6 +160,7 @@ class ItineraryController extends Controller
         $trip = Trip::with(['itineraries.altitudeChart','itineraries.info.itineraryInfo'])->whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
         $altitudeChartConfig = AltitudeChartConfig::select('is_enabled','altitude_unit','theme_color')->where('agency_id', userAgency('id'))->first();
         $itineraryInfos = ItineraryInfo::where(['agency_id'=> userAgency('id'), 'status'=> true])->get();
+        $isItineraryInfoEnabled = Feature::select('is_itinerary_info_enabled as is_enabled')->where('agency_id', userAgency('id'))->first();
         $itineraryInfo = $itineraryInfos->map(function($info) {
             return [
                 'itinerary_info_id' => $info->id,
@@ -169,7 +172,8 @@ class ItineraryController extends Controller
         return ApiResponse::success([
             'trip_itineraries' => TripItineraryResource::collection($trip->itineraries),
             'altitude_chart_config' => $altitudeChartConfig,
-            'itinerary_infos' => $itineraryInfo
+            'itinerary_infos' => $itineraryInfo,
+            'is_itinerary_info_enabled' => $isItineraryInfoEnabled->is_enabled??false
         ]);
     }
 }

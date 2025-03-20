@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\Feature;
 use App\Models\UserPageBlock;
 use Illuminate\Support\Facades\Blade;
 use Livewire\Component;
@@ -14,7 +15,7 @@ class Footer extends Component
     public $style_settings = null;
     public $textColor = '74, 85, 120';
     public $location;
-
+    public $is_white_label_enabled = false;
     public function mount(): void
     {
         $agency = agency();
@@ -25,6 +26,10 @@ class Footer extends Component
                     $query->where('identifier','like', 'footer%');
                 })
                 ->first() : null;
+
+        $feature = Feature::filterByAgency()
+            ->where('is_white_label_enabled', true)
+            ->first();
         $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'footer_default';
         $settings = $userPageBlock && $userPageBlock->settings?json_decode($userPageBlock->settings):null;
         $layout_settings = $settings?$settings[0]->layout_settings:null;
@@ -35,8 +40,9 @@ class Footer extends Component
         $this->paymentGateways = agencyPaymentMethods();
         $this->showPaymentGateways = $layout_settings?$layout_settings[1]->value:false;
         //convert background color from hex to rgb
-        $this->textColor = $this->style_settings?$this->hexToRgb($this->style_settings[0]->value):'74, 85, 120';
+        $this->textColor = $this->style_settings ? $this->hexToRgb($this->style_settings[0]->value) : '74, 85, 120';
         $this->location = $agency->title;
+        $this->is_white_label_enabled = is_object($feature) && isset($feature->is_white_label_enabled) ? $feature->is_white_label_enabled : false;
     }
 
     public function render()
@@ -48,7 +54,8 @@ class Footer extends Component
                 'showPaymentGateways' => $this->showPaymentGateways,
                 'copyrightMessage'=>$this->copyrightMessage,
                 'style_settings'=>$this->style_settings,
-                'location'=>$this->location
+                'location'=>$this->location,
+                'is_white_label_enabled'=>$this->is_white_label_enabled
             ]);
     }
 
