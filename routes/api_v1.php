@@ -103,7 +103,7 @@ Route::get('/verify-new-email/{id}', [AuthController::class, 'verifyNewEmail'])
 | Auth Routes
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
+Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function () {
     Route::post('/purge-cache', [CacheController::class, 'purgeCache'])->middleware('throttle:1,60');
     Route::post('/clear-cache', [CacheController::class, 'cacheClear']);
     Route::post('/clear-all-cache', [CacheController::class, 'cacheAllClear']);
@@ -563,33 +563,35 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::delete('/{code}', 'destroy')->name('destroy');
             Route::post('/multi-delete', 'multiDestroy')->name('multi.destroy');
         });
-});
 
-/**
- * Import data
- */
-Route::post('/import/posts', [\App\Http\Controllers\ImportController::class, 'importPosts']);
-Route::post('/import/pages', [\App\Http\Controllers\ImportController::class, 'importPages']);
-Route::post('/import/trips', [\App\Http\Controllers\ImportController::class, 'importTrips']);
-Route::post('/fetch-data', [\App\Http\Controllers\ImportController::class, 'fetchPostPageData']);
-Route::post('/fetch-tour-data', [\App\Http\Controllers\ImportController::class, 'fetchTourData']);
-Route::prefix('reviews')->group(function () {
-    Route::get('/loadmore', [ReviewController::class, 'loadMoreReviews'])->name('reviews.loadmore');
-});
-
-Route::prefix('altitude-chart')
-    ->as('altitude-chart.')
-    ->group(function () {
-        Route::get('/', [AltitudeChartController::class, 'index'])->name('index');
-        Route::post('/', [AltitudeChartController::class, 'store'])->name('store');
-        Route::patch('/{id}', [AltitudeChartController::class, 'update'])->name('update');
-        Route::put('/{id}', [AltitudeChartController::class, 'update'])->name('update');
+    /**
+     * Import data
+     */
+    Route::post('/import/posts', [\App\Http\Controllers\ImportController::class, 'importPosts']);
+    Route::post('/import/pages', [\App\Http\Controllers\ImportController::class, 'importPages']);
+    Route::post('/import/trips', [\App\Http\Controllers\ImportController::class, 'importTrips']);
+    Route::post('/fetch-data', [\App\Http\Controllers\ImportController::class, 'fetchPostPageData']);
+    Route::post('/fetch-tour-data', [\App\Http\Controllers\ImportController::class, 'fetchTourData']);
+    Route::prefix('reviews')->group(function () {
+        Route::get('/loadmore', [ReviewController::class, 'loadMoreReviews'])->name('reviews.loadmore');
     });
 
-Route::prefix('itinerary-info')
+    Route::prefix('altitude-chart')
+        ->as('altitude-chart.')
+        ->group(function () {
+            Route::get('/', [AltitudeChartController::class, 'index'])->name('index');
+            Route::post('/', [AltitudeChartController::class, 'store'])->name('store');
+            Route::patch('/{id}', [AltitudeChartController::class, 'update'])->name('update');
+            Route::put('/{id}', [AltitudeChartController::class, 'update'])->name('update');
+        });
+
+    Route::prefix('itinerary-info')
     ->as('itinerary-info.')
     ->group(function () {
         Route::get('/', [ItineraryInfoController::class, 'index'])->name('index');
         Route::post('/', [ItineraryInfoController::class, 'store'])->name('store');
         Route::delete('/{id}', [ItineraryInfoController::class, 'destroy'])->name('destroy');
     });
+});
+
+
