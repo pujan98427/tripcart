@@ -114,4 +114,18 @@ class CurrencyController extends Controller
         $agencyCurrency->save();
         return response()->json(['message' => 'Success']);
     }
+
+    public function resetCurrency(Request $request)
+    {
+        $request->validate([
+            'currency_id' => 'required|exists:currencies,id',
+            'exchange_rate' => 'required|numeric',
+        ]);
+        $agency = userAgency();
+        $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
+        $currency = Currency::find($request->currency_id);
+        $currencyCode = $currency->code;
+        $this->currencyExchangeRateService->updateExchangeRate($agencyCurrency, $currencyCode);
+        return response()->json(['message' => 'Success']);
+    }
 }

@@ -181,6 +181,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::post('update-currency-switcher', [CurrencyController::class, 'updateCurrencySwitcher']);
     Route::post('update-rates', [CurrencyController::class, 'updateRates']);
     Route::post('toggle-display-currency-switcher', [CurrencyController::class, 'toggleDisplayCurrencySwitcher']);
+    Route::post('reset-currency', [CurrencyController::class, 'resetCurrency']);
     /**
      * Navigation APIs
      */
