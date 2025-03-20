@@ -1145,3 +1145,10 @@ if (!function_exists('googleTranslateEnabled')) {
         return Feature::where(['is_google_translate_enabled'=> true,'agency_id'=>$agencyID])->exists();
     }
 }
+
+if(!function_exists('isSocialSharingEnabled')){
+    function isSocialSharingEnabled($agencyID = null){
+        $agencyID = $agencyID ? $agencyID : agency('id');
+        return Feature::where(['is_social_sharing_enabled'=> true,'agency_id'=>$agencyID])->exists();
+    }
+}

@@ -352,7 +352,7 @@
         </script>
     @endif
 
-    @if($is_social_sharing_enabled)
+    @if(isSocialSharingEnabled())
     <livewire:social-media-mobile :data="[
         'type' => 'post',
         'pageType' => 'post',
