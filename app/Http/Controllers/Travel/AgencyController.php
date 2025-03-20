@@ -25,6 +25,7 @@ use App\Models\Galleryable;
 use App\Notifications\CustomDomainRequestMail;
 use App\Response\ApiResponse;
 use App\Services\Booking\BookingService;
+use App\Services\BrevoService;
 use App\Services\CloudFlare;
 use App\Services\GalleryService;
 use App\Services\InitialResourceCreatorService;
@@ -244,6 +245,10 @@ class AgencyController extends Controller
             'nameserver_1'      => $agency->cloudflare_nameserver_1,
             'nameserver_2'      => $agency->cloudflare_nameserver_2,
         ], 'Domain information fetched');
+        if ($agency->has_custom_domain && !$agency->setup_widget_complete) {
+           $brevo = new BrevoService(config('travel-sass.trip_cart_user_list_id'));
+           $brevo->updateWebsiteCustomized(userAgency()->user->email);
+        }
     }
 
     public function updateDomain(Request $request)

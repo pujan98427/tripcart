@@ -23,6 +23,7 @@ use App\Models\TripExtraService;
 use App\Models\TripRoomSetting;
 use App\Repositories\TripRepository;
 use App\Response\ApiResponse;
+use App\Services\BrevoService;
 use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
@@ -44,6 +45,13 @@ class TripController extends Controller
 
     public function index(Request $request)
     {
+        $tripCount = Trip::where('agency_id', userAgency('id'))->where('initial_factory', 0)->count();
+
+        if ($tripCount >= 1 && $tripCount < 2 && !userAgency()->setup_widget_complete) {
+            $brevo = new BrevoService(config('travel-sass.trip_cart_user_list_id'));
+            $agency = userAgency();
+            $res = $brevo->updateTourStatus($agency->user->email);
+        }
         return TripResource::collection(Trip::filteredTripList());
     }
 
