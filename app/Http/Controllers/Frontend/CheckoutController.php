@@ -68,7 +68,8 @@ class CheckoutController extends Controller
 
         $show_authorize_button = false;
         $authorize_net_keys = null;
-        //check if paymentGateways has authorize.net
+        $razor_pay_keys = null;
+        //check if paymentGateways has authorize.net or razor pay
         foreach ($paymentGateways as $paymentGateway) {
             if ($paymentGateway->type == PaymentGatewayType::AUTHORIZE_NET) {
                 $show_authorize_button = true;
@@ -76,7 +77,12 @@ class CheckoutController extends Controller
                 foreach ($paymentGateway->credentialFields as $credentialField) {
                     $authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
                 }
-                break;
+            }
+            if($paymentGateway->type == PaymentGatewayType::RAZOR_PAY){
+                $razor_pay_keys = [];
+                foreach ($paymentGateway->credentialFields as $credentialField) {
+                    $razor_pay_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
+                }
             }
         }
         $trip = Trip::with(["tripExtraServices", 'prices' => fn($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
@@ -193,7 +199,7 @@ class CheckoutController extends Controller
             ->where('trip_id', $trip->id)
             ->where('trip_room_settings.status', 1)
             ->get();
-        BookingService::getCodeBasedOnSymbol($request->currency);
+        $currencySymbol = BookingService::getCodeBasedOnSymbol($request->currency ?? $agency->currency);
         $coupon_count = Coupon::where('agency_id', $agency->id)->where('status', 1)->where(function ($query) {
             $query->whereNull('end_date')->orWhere('end_date', '>', Carbon::now());
         })->count();
@@ -208,12 +214,12 @@ class CheckoutController extends Controller
                 $isDepositBooking = true;
             }
         }
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count'));
+
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'razor_pay_keys', 'currencySymbol'));
     }
 
     public function store(StoreBookingRequest $request)
     {
-        // dd($request->all());
         $agency = agency();
         $navigations = agency()->navigationMenuProvider();
 
@@ -391,6 +397,9 @@ class CheckoutController extends Controller
             $fullPaymentDiscount
         );
 
+        if($request->razorpay_payment_id){
+            Session::put("booking_razor_pay_$booking->id", $request->razorpay_payment_id);
+        }
         if ($appliedCoupon) {
             CouponUseLog::create([
                 'coupon_id' => $appliedCoupon->id,
