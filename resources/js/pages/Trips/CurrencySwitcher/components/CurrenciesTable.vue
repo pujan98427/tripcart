@@ -12,6 +12,7 @@ import { useCurrencyStore } from "@/store/currency.store";
 import { ExchangeRate } from "@/services/currency/type";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { createToaster } from "@/toast";
+import { onClickOutside } from "@vueuse/core";
 
 const props = defineProps<{
     exchangeRate: ExchangeRate[];
@@ -80,16 +81,20 @@ const toggleDropdown = (event: Event, index: number, column: ExchangeRate) => {
     }
 };
 
-function outsideClicked() {
-    if (expandDropdown.value) {
-        if (counter.value > 1) {
-            counter.value = 1;
-            expandDropdown.value = false;
-        } else {
-            counter.value++;
-        }
-    }
-}
+// function outsideClicked() {
+//     if (expandDropdown.value) {
+//         if (counter.value > 1) {
+//             counter.value = 1;
+//             expandDropdown.value = false;
+//         } else {
+//             counter.value++;
+//         }
+//     }
+// }
+const dropdownRef = ref(null);
+onClickOutside(dropdownRef, (event) => {
+    expandDropdown.value = false;
+});
 
 const resetCurrencyLoading = ref(-1);
 const emits = defineEmits(["currency-reset"]);
@@ -308,7 +313,7 @@ onUnmounted(() => {
                 v-if="expandDropdown"
                 id="currency-settings"
                 :pointedArrow="true"
-                class="max-w-[295px] !py-0 mb-4 shadow-[0px_4px_16px_0px_#0000001F]"
+                class="max-w-[295px] !py-0 mb-4 z-[9999] shadow-[0px_4px_16px_0px_#0000001F]"
                 :left="true"
                 :style="{
                     position: 'absolute',
@@ -316,7 +321,7 @@ onUnmounted(() => {
                     top: `${dropdownPosition.y}px`,
                     transform: 'translateX(-252px) translateY(10px)',
                 }"
-                @outside="outsideClicked"
+                ref="dropdownRef"
             >
                 <div class="p-4 border-b border-base-20">
                     <h3 class="text-base-100 text-base font-semibold">
