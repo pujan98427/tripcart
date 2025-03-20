@@ -404,6 +404,7 @@ class AgencyController extends Controller
         $agencyValues = AgencyValue::where('agency_id', userAgency('id'))->get();
         $itineraryToggle = $agencyValues->where('key', 'itinerary_toggle')->first()->value ?? 0;
         $roundOffDiscount = $agencyValues->where('key', 'round_off_discount')->first()->value ?? 1;
+        $bookingButtonLabel = $agencyValues->where('key', 'booking_button_label')->first()->value ?? 'Choose Your Date';
         $whatsAppInfo = ContactNumber::where('agency_id', userAgency('id'))->where(
             'type',
             ContactNumberType::WHATSAPP->value
@@ -424,6 +425,7 @@ class AgencyController extends Controller
             'roundOffDiscount' => $roundOffDiscount,
             'itineraryToggle'  => $itineraryToggle,
             'whatsAppInfo'     => $whatsAppInfo,
+            'bookingButtonLabel' => $bookingButtonLabel,
         ], 'Form data fetched successfully');
     }
 
@@ -495,6 +497,12 @@ class AgencyController extends Controller
                 ->updateOrCreate(
                     ['agency_id' => $agency->id, 'key' => 'itinerary_toggle'],
                     ['value' => ($request->itineraryToggle ?? false)]
+                );
+            // update booking button label
+            AgencyValue::query()
+                ->updateOrCreate(
+                    ['agency_id' => $agency->id, 'key' => 'booking_button_label'],
+                    ['value' => ($request->bookingButtonLabel ?? 'Choose Your Date')]
                 );
 
             $redisService = new RedisService();

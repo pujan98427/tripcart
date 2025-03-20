@@ -91,7 +91,9 @@
                             <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
                                 :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                                 :index="1" :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews" :trustpilot_reviews="$trustpilot_reviews"
-                                :review_count="$review_count" :rating_value="$rating_value" :contact_numbers="$contactNumbers" :priceCategories="$priceCategories"/>
+                                :review_count="$review_count" :rating_value="$rating_value" :contact_numbers="$contactNumbers" :priceCategories="$priceCategories"
+                                :booking_button_label="$agency->getValue('booking_button_label')"/>
+                                />
                         </div>
                     </div>
 
@@ -191,7 +193,8 @@
                     <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
                         :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0" :index="2"
                         :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews" :trustpilot_reviews="$trustpilot_reviews" :review_count="$review_count" :rating_value="$rating_value"
-                        :contact_numbers="$contactNumbers"  :priceCategories="$priceCategories" :show_custom_booking_link="$show_custom_booking_link" :custom_booking_link="$custom_booking_link"  />
+                        :contact_numbers="$contactNumbers"  :priceCategories="$priceCategories" :show_custom_booking_link="$show_custom_booking_link" :custom_booking_link="$custom_booking_link" 
+                        :booking_button_label="$agency->getValue('booking_button_label')" />
 
                 </div>
             </div>
@@ -250,18 +253,18 @@
                                     @if ($preview == true)
                                         <x-button
                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                            {{ $translations['Choose your date'] }}
+                                            {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                         </x-button>
                                     @else
                                         <x-button x-on:click="toggleDate = !toggleDate"
                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                            {{ $translations['Choose your date'] }}
+                                            {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                         </x-button>
                                     @endif
                                 @else
                                     <x-button link="true" href="#availability"
                                         class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                        {{ $translations['Choose your date'] }}
+                                        {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                     </x-button>
                                 @endif
 
