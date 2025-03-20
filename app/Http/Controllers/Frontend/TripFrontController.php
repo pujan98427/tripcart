@@ -277,9 +277,7 @@ class TripFrontController extends Controller
                         "packages"            => $packages,
                         "altitudeChart"       => $altitudeChart,
                         "whatsapp_info"       => $whatsapp_info,
-
-                        "is_social_sharing_enabled" => $is_social_sharing_enabled
-
+                        "is_social_sharing_enabled" => $is_social_sharing_enabled,
                         "is_itinerary_info_enabled" => $isItineraryInfoEnabled,
 
                     ]);
