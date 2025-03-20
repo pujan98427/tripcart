@@ -199,7 +199,7 @@ class CheckoutController extends Controller
             ->where('trip_id', $trip->id)
             ->where('trip_room_settings.status', 1)
             ->get();
-        $currencySymbol = BookingService::getCodeBasedOnSymbol($request->currency ?? $agency->currency);
+        $currencySymbol = strtoupper(BookingService::getCodeBasedOnSymbol($request->currency ?? $currency));
         $coupon_count = Coupon::where('agency_id', $agency->id)->where('status', 1)->where(function ($query) {
             $query->whereNull('end_date')->orWhere('end_date', '>', Carbon::now());
         })->count();
