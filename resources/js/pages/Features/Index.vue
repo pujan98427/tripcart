@@ -41,6 +41,7 @@ const enabledFeatures = ref({
     notice_bar: false,
     white_label: false,
     social_sharing: true,
+    google_translate: false,
 });
 
 onMounted(() => {
@@ -238,7 +239,19 @@ const updateFeatureStatus = (section, value) => {
                                     <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
+                            <!-- Google Translate -->
+                            <div class="border border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <TripSvg class="text-primary-100"/>
+                                    <h3 class="mt-2">Google Translate</h3>
+                                    <p class="mt-2 text-sm text-base-70">Add instant multilingual support with the Google Translation widget.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
 
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle v-model="enabledFeatures.google_translate" @update:model-value="updateFeatureStatus('google_translate', enabledFeatures.google_translate)" />
+                                </div>
+                            </div>
                              <!-- white Label -->
                              <div class="border relative border-base-30  rounded-lg">
                                 <span class=" font-medium absolute right-0 top-0 text-xs border-b border-l border-black/[0.08] bg-[#F5DF3A] px-2 py-1 rounded-tr-md rounded-bl-md ">Available in Scale Plan</span>

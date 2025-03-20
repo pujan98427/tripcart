@@ -6,6 +6,7 @@ use App\Http\Resources\AgencySubscriptionResource;
 use App\Http\Resources\layoutSettingMapper;
 use App\Models\Agency;
 use App\Models\AgencySubscription;
+use App\Models\Feature;
 use App\Models\Country;
 use App\Models\Currency;
 use App\Models\GatewayMethod;
@@ -1134,5 +1135,14 @@ if (!function_exists('translation')) {
                 return $formatted;
             }
         }
+    }
+}
+
+
+if (!function_exists('googleTranslateEnabled')) {
+    function googleTranslateEnabled($agencyID = null)
+    {
+        $agencyID = $agencyID ? $agencyID : agency('id');
+        return Feature::where(['is_google_translate_enabled'=> true,'agency_id'=>$agencyID])->exists();
     }
 }

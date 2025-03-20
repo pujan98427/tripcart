@@ -35,6 +35,7 @@ class FeatureResource extends JsonResource
                 'altitude_chart' => $this->is_altitude_chart_enabled ?? false,
                 'itinerary_info' => $this->is_itinerary_info_enabled ?? false,
                 'notice_bar' => $this->is_notice_bar_enabled ?? false,
+                'google_translate' => $this->is_google_translate_enabled ?? false,
                 'white_label' => $this->is_white_label_enabled ?? false,
                 'social_sharing' => $this->is_social_sharing_enabled ?? true,
             ],

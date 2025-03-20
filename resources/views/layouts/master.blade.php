@@ -35,6 +35,9 @@
             @livewire("currency-switcher")
         @endif
         @livewire("cookie-consent")
+        @if(googleTranslateEnabled() && !\Agent::isMobile())
+            @livewire("google-translate", ['source' => 'main'])
+        @endif
         <footer class="footer m-[var(--section-spacing)]">
             @livewire("top-footer")
             @livewire("mid-footer")
