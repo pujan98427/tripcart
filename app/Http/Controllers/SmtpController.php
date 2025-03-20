@@ -10,12 +10,13 @@ class SmtpController extends Controller
 {
     public function index()
     {
-        $integration = auth()->user()->smtp()->select(['host', 'port', 'username', 'password'])->first();
+        $integration = auth()->user()->smtp()->select(['host', 'port', 'username', 'password', 'encryption'])->first();
         $integration = [
             'host' => $integration->host ?? null,
             'port' => $integration->port ?? null,
             'username' => $integration->username ?? null,
             'password' => $integration->password ?? null,
+            'encryption' => $integration->encryption ?? null,
         ];
         return ApiResponse::success(['integration' => $integration], "Fetched Successfully");
     }

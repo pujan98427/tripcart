@@ -137,7 +137,7 @@ class DuePaymentReminderJob implements ShouldQueue
                         'transport'  => 'smtp',
                         'host'       => $smtpConfig->host,
                         'port'       => $smtpConfig->port,
-                        'encryption' => 'tls',
+                        'encryption' => $smtpConfig->encryption,
                         'username'   => $smtpConfig->username,
                         'password'   => $smtpConfig->password,
                         'from'       => [
