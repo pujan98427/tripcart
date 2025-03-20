@@ -31,7 +31,7 @@
             {{ $slot }}
         </div>
         @livewire("scroll-to-top")
-        @if(googleTranslateEnabled())
+        @if(googleTranslateEnabled() && !\Agent::isMobile())
             @livewire("google-translate", ['source' => 'main'])
         @endif
         <footer class="footer m-[var(--section-spacing)]">

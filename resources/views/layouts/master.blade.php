@@ -32,7 +32,7 @@
         </div>
         @livewire("scroll-to-top")
         @livewire("cookie-consent")
-        @if(googleTranslateEnabled())
+        @if(googleTranslateEnabled() && !\Agent::isMobile())
             @livewire("google-translate", ['source' => 'main'])
         @endif
         <footer class="footer m-[var(--section-spacing)]">
