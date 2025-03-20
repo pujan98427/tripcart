@@ -14,7 +14,7 @@
     </style>
 @endpush
 @section("meta")
-    @include("frontend.partials.meta-headers", ["section_title" => "Blogs"])
+    @include("frontend.partials.meta-headers", ["section_title" => "Blog"])
 @endsection
 
 @section("content")
@@ -33,7 +33,7 @@
             <div
                 class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24"
             >
-                <h1 class="text-tc_6xl text-center">{{ issetVal(isset($seoMataHeaders["title"]) && $seoMataHeaders["title"] ? $seoMataHeaders["title"]: "Blogs") }}</h1>
+                <h1 class="text-tc_6xl text-center">{{ issetVal(isset($seoMataHeaders["title"]) && $seoMataHeaders["title"] ? $seoMataHeaders["title"]: "Blog") }}</h1>
             </div>
         </div>
         <div class=" ">
@@ -136,7 +136,7 @@
                                     class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] group"
                                     aria-label="link"
                                 >
-                                    Read more
+                                    {{ $translations["Read More"] }}
                                     <span
                                         class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1"
                                     >

@@ -476,7 +476,7 @@
                     this.selectedTripPackageSlug = package.slug;
                 }
             },
-            // Add a method to compute the current datePrice
+            // Method to compute the current datePrice
             getDatePrice(date) {
                 if (@json($isTripMultiPackage)) {
                     return date.price[this.selectedTripPackageSlug];

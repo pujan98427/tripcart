@@ -178,6 +178,17 @@ class StripeCheckoutController extends Controller
         $user = Auth::user();
         $user->stripe_id = $customerID;
         $user->save();
+        $pro_plan = PaymentPlan::where('title', 'Scale')->first();
+        if ($subscriptionData['plan_id'] != $pro_plan->id) {
+            $user->agency->feature()->updateOrCreate(
+                [
+                    'agency_id' => $user->agency->id
+                ],
+                [
+                    'is_white_label_enabled' => false
+                ]
+            );
+        }
         // Send email notification
         $this->paymentMailService->subscriptionNotification($subscription);
         return view('stripe.success', compact('session'));

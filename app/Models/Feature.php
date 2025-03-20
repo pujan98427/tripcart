@@ -21,6 +21,8 @@ class Feature extends Model
         'is_reCaptcha_enabled',
         'is_group_size_enabled',
         'is_cookie_consent_enabled',
+        'is_altitude_chart_enabled',
+        'is_itinerary_info_enabled',
         'is_notice_bar_enabled',
         'custom_scripts_header',
         'custom_scripts_body',
@@ -30,6 +32,7 @@ class Feature extends Model
         'reCaptcha_site_key',
         'reCaptcha_callback',
         'reCaptcha_secret_key',
+        'is_white_label_enabled',
     ];
     protected $casts = [
         'is_redirection_enabled' => 'boolean',

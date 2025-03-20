@@ -29,7 +29,9 @@ class TourService
             'faqs.faq',
             'galleries',
             'map.galleries',
-            'itineraries',
+            'itineraries.infos.itineraryInfo'=>function($query){
+                $query->where('status',true);
+            },
             'itineraries.galleries',
             'include_excludes',
             'prices' => function ($query) {
@@ -175,7 +177,8 @@ class TourService
     {
         switch (true) {
             case $type == 'Duration'     || $type_slug == 'duration':
-                return $trip['duration_value_day'] . ' ' . $trip['duration_type'] . ($trip['duration_value_day'] > 1 ? 's' : '');
+                return $trip['duration_value_day'] . ' ' . ($trip['duration_type'] == "Day" ? ($trip['duration_value_day'] > 1 ? translation('Days') : translation('Day')) : '');
+//                return $trip['duration_value_day'] . ' ' . $trip['duration_type'] . ($trip['duration_value_day'] > 1 ? 's' : '');
                 break;
             case $type == 'Age Range'   || $type_slug == 'age-range':
                 return $trip['age_range'];
@@ -196,7 +199,7 @@ class TourService
                 $prices = $this->redisService->get("$trip[slug]-prices");
                 return count($prices) ? [
                     $prices->first()->min_pax,
-                    $prices->first()->max_pax ?: 'Unlimited'
+                    $prices->first()->max_pax ?: translation('Unlimited')
                 ] : null;
                 break;
             default:

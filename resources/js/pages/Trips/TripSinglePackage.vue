@@ -1,32 +1,22 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from "vue";
 import Input from "@/components/Input.vue";
-import Button from "@/components/Button.vue";
-import SelectField from "@/components/SelectField.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
-import sellingTypes from "@/config/sellingTypes.js";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
-import Subdued from "@/components/Subdued.vue";
 import { useTripStore } from "@/store/useTripStore.js";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
-import { AxiosError, AxiosResponse } from "axios";
 import useLocalization from "@/composables/useLocalization";
 import messages from "@/lang/tripPrice.json";
 import ValidationError from "@/components/ValidationError.vue";
 import TheDerivedGroupDiscount from "@/pages/Trips/components/TheDerivedGroupDiscount.vue";
 import { useRoute, useRouter } from "vue-router";
-import { useAuthStore } from "@/store/useAuthStore";
 import {
     checkTripExists,
-    getCurrency,
     getTripPriceCategory,
 } from "@/services/trip";
 import { useEventBus } from "@/eventBus";
-import RadioToggle from "@/components/RadioToggle.vue";
-import { useAccountStore } from "@/store/account.store";
-import { getFeature } from "@/services/features";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { usePackageStore } from "@/store/usePackageStore.js";
 import AddSvg from "@/svgs/AddSvg.vue";
@@ -39,11 +29,7 @@ const { generalTrip, pricing } = storeToRefs(useTrip);
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
-const useAuth = useAuthStore();
 const { emitEvent, onEvent, offEvent } = useEventBus();
-
-// Add currency ref
-const currency = ref("");
 
 /**
  * Pricing
@@ -206,7 +192,7 @@ onMounted(async () => {
 });
 
 onUnmounted(() => {
-    // Keep any cleanup code that's not related to saving
+//     any cleanup
 });
 
 const emits = defineEmits<{

@@ -369,6 +369,8 @@ const allMenuItems = [
             "redirection",
             "custom-css",
             "import",
+            "altitude-chart",
+            "itinerary-info",
         ],
         submenu: [
             {
@@ -389,6 +391,8 @@ const allMenuItems = [
                     "custom-scripts",
                     "redirection",
                     "custom-css",
+                    "altitude-chart",
+                    "itinerary-info",
                 ],
             },
             {
@@ -718,7 +722,7 @@ onBeforeMount(() => {
                         </ul>
                     </li>
                 </template>
-                <li class="group relative">
+                <li class="group relative ">
                     <div
                         @click="agenciesToggler = !agenciesToggler"
                         class="fixed agency-toggle-button bottom-0 w-[240px] z-[9999999] bg-[#EEF4F9] border-t border-base-30 cursor-pointer font-semibold text-base-70 hyphen"

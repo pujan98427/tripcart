@@ -16,6 +16,7 @@ interface PropsInterface {
     time?:boolean;
     buttonClass?: string;
     listClass?: string;
+    top?:boolean;
 }
 const props = defineProps<PropsInterface>();
 
@@ -60,7 +61,7 @@ const selectedList = computed<string>(() => {
             >
                 <ListboxOptions
                     class="absolute z-10 mt-1 max-h-60 small-scroll w-full overflow-auto rounded-lg bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm"
-                    :class="['static-class', listClass]"
+                    :class="['static-class', listClass, top ? 'bottom-[50px]' : '']"
                 >
                     <ListboxOption
                         as="template"

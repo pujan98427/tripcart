@@ -3,6 +3,7 @@
 namespace App\Models\Client;
 
 use App\Models\Agency;
+use App\Models\BookingTraveller;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -33,5 +34,10 @@ class ClientUser extends Authenticatable
     public function clientUserAddress()
     {
         return $this->hasOne(ClientUserAddress::class);
+    }
+
+    public function bookingTraveller()
+    {
+        return $this->belongsTo(BookingTraveller::class, 'email', 'email');
     }
 }

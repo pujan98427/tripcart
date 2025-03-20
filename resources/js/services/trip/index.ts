@@ -450,3 +450,11 @@ export async function storeTripReviews(tripSlug, formData) {
 export async function deleteTripReview(tripSlug, id) {
     return await Api().delete(`/rating-reviews/${tripSlug}/${id}`);
 }
+
+export async function getTripFilterDestinations() {
+    return await Api().get("/trips/get-trip-filter-destinations");
+}
+
+export async function getTripFilterActivities() {
+    return await Api().get("/trips/get-trip-filter-activities");
+}

@@ -8,6 +8,11 @@ export async function getPostCategory(payload)
     return await Api().get("post-categories", payload);
 }
 
+export async function getPostCategoryList()
+{
+    return await Api().get("post-category/get-post-category-list");
+}
+
 export async function getSinglePostCategory(slug)
 {
     return await Api().get(`/post-categories/${slug}`);

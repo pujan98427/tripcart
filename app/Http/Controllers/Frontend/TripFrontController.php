@@ -11,7 +11,9 @@ use App\CacheService\TripSoldOutFormCacheService;
 use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Models\ContactNumber;
+use App\Models\Feature;
 use App\Models\PaymentGateway;
+use App\Models\Tour\TourAltitudeChart;
 use App\Services\Redis\Client\RedisService;
 use App\Models\Trip;
 use App\Models\TripDate;
@@ -20,6 +22,7 @@ use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\TripPriceCategory;
 use App\Models\TripSoldOutForm;
+use App\Models\Widget\AltitudeChartConfig;
 use App\Services\Form\CustomFormService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
@@ -123,7 +126,7 @@ class TripFrontController extends Controller
                         ],
                         [
                             'url'   => "$home_page_url/$seo->trip/" ?? 'trip',
-                            'label' => $translations['Tour'] ?? 'Tour'
+                            'label' => $translations['tour'] ?? 'Tour'
                         ],
                         [
                             'url'   => null,
@@ -187,6 +190,9 @@ class TripFrontController extends Controller
                             $custom_booking_link = $show_custom_booking_link ? $trip['custom_booking_link'] : null;
                         }
                     }
+                    $altitudeChart = $this->getAltitudeChart($trip['id'],$agency->id);
+                    $whatsapp_info = $contactNumbers->where('type', 'whatsapp')->first();
+                    $isItineraryInfoEnabled  = Feature::where(['agency_id'=> $agency->id, 'is_itinerary_info_enabled'=> true])->exists();
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
                         'pageable'            => $pagable,
@@ -244,6 +250,9 @@ class TripFrontController extends Controller
                         "show_custom_booking_link" => $show_custom_booking_link,
                         "custom_booking_link" => $custom_booking_link,
                         "packages"            => $packages,
+                        "altitudeChart"       => $altitudeChart,
+                        "whatsapp_info"       => $whatsapp_info,
+                        "is_itinerary_info_enabled" => $isItineraryInfoEnabled,
                     ]);
                 }
             }
@@ -277,5 +286,71 @@ class TripFrontController extends Controller
 
         $this->redisService->set("contact-numbers", $contactNumbers);
         return $contactNumbers;
+    }
+
+    public function getAltitudeChart($tripId, $agencyId){
+        $altitudeChartConfigs = AltitudeChartConfig::select('position','theme_color','altitude_unit')->where(['agency_id'=> $agencyId, 'is_enabled'=> true])->first();
+        if($altitudeChartConfigs){
+            $altitudeCharts = TourAltitudeChart::with([
+                'itinerary:id,day',
+                'itinerary.infos.itineraryInfo' => fn($query) => $query->whereIn('slug', ['trek-distance', 'trek-duration'])->where('status', true)
+            ])
+            ->select('trip_itinerary_id', 'locations')
+            ->where(['trip_id' => $tripId, 'agency_id' => $agencyId])
+            ->get();
+
+            // Group altitude chart locations by day
+            $dayGroups = [];
+            foreach ($altitudeCharts as $chart) {
+                if (empty($chart->locations)) continue;
+
+                $day = $chart->itinerary->day;
+                if (!isset($dayGroups[$day])) {
+                    $dayGroups[$day] = [];
+                }
+
+                $trekInfos = collect($chart->itinerary->infos);
+                $trekDistance = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-distance')?->value ?? '';
+                $trekDuration = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-duration')?->value ?? '';
+
+                foreach ($chart->locations as $location) {
+                    $dayGroups[$day][] = [
+                        'location' => $location,
+                        'trekDistance' => $trekDistance,
+                        'trekDuration' => $trekDuration
+                    ];
+                }
+            }
+
+            $mappedAltitudeChart = [];
+            foreach ($dayGroups as $day => $locations) {
+                // If there's only one location for this day, don't add location name
+                $singleLocation = count($locations) === 1;
+
+                foreach ($locations as $item) {
+                    $location = $item['location'];
+                    if(isset($location['name']) && $location['name']){
+                        // Add location name only if there are multiple locations for this day
+                        $xLabel = $singleLocation
+                            ? "Day {$day}"
+                            : "Day {$day} {$location['name']}";
+
+                        $mappedAltitudeChart[] = [
+                            'x'        => $xLabel,
+                            'y'        => $location['altitude'],
+                            'place'    => $location['name'],
+                            'duration' => $item['trekDuration'],
+                            'distance' => $item['trekDistance'],
+                        ];
+                    }
+                }
+            }
+
+            return [
+                'config' => $altitudeChartConfigs,
+                'altitudeChart' => $mappedAltitudeChart
+            ];
+        }
+        return [];
     }
 }
