@@ -52,7 +52,7 @@ class CheckoutController extends Controller
         }
 
         $agency = agency();
-        $currency = $agency->currency;
+        $currency = $agency->currency_symbol;
 
         if (
             !$request->query('trip')

@@ -67,7 +67,6 @@ class CustomPaymentController extends Controller
             $authorize_net_keys = null;
             $razor_pay_keys = null;
             $currency = $bookingDetail['currency'];
-            
             $defaultConsent = $this->credentialService->defaultConsent();
             $payment_gateway_id = $defaultConsent ? $defaultConsent->payment_gateway_id : 0;
             $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
@@ -131,7 +130,8 @@ class CustomPaymentController extends Controller
     {
         $agency = agency();
         $navigations = agency()->navigationMenuProvider();
-        $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol($agency->currency));
+        $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol($agency->currency_symbol));
+
         $checkCurrencyValidation = AcceptedCurrencyService::isCurrencyAccepted($currencyCode, $request->get('payment_type'));
         if (!$checkCurrencyValidation) {
             return view('frontend.payment.fail', [
