@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\ItineraryRequest;
 use App\Http\Requests\Trip\ItineraryTitleRequest;
 use App\Http\Resources\Trip\TripItineraryResource;
+use App\Models\Feature;
 use App\Models\Galleryable;
 use App\Models\Tour\ItineraryInfo;
 use App\Models\Trip;
@@ -15,6 +16,7 @@ use App\Models\Widget\AltitudeChartConfig;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -33,9 +35,10 @@ class ItineraryController extends Controller
 
     public function store(string $tripSlug, ItineraryRequest $request): JsonResponse
     {
+        DB::beginTransaction();
         try {
             $trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
-            $trip->itineraries()->delete();
+            // $trip->itineraries()->delete();
             if (!$trip) {
                 ApiResponse::error([], 'Tour not found');
             }
@@ -58,11 +61,16 @@ class ItineraryController extends Controller
                 if (gettype($data['description']) == 'array') {
                     $data['description'] = json_encode($data['description']);
                 }
-                $tripItinerary = TripItinerary::create($data);
+                // $tripItinerary = TripItinerary::create($data);
+                $tripItinerary = TripItinerary::updateOrCreate(
+                    ['id' => $data['id'] ?? null],
+                    $data
+                );
                 $tripItinerary->meals()->attach($data['meals']);
+                $tripItinerary->info()->delete();
                 if (isset($data['info']) && !empty($data['info']) && $data['info'] != null) {
                     collect($data['info'])
-                        ->filter(fn($info) => !empty($info['value']))
+                        ->filter(fn($info) => !empty($info['value']) && $info['value'] != null)
                         ->each(function($info) use ($tripItinerary) {
                             $tripItinerary->info()->create($info + [
                                 'agency_id' => userAgency('id'),
@@ -70,6 +78,7 @@ class ItineraryController extends Controller
                             ]);
                         });
                 }
+                $tripItinerary->altitudeChart()->delete();
                 if (isset($data['altitude_chart']) && !empty($data['altitude_chart']) && $data['altitude_chart'] != null && $data['altitude_chart']['locations']) {
                     $altitudeChartConfig = AltitudeChartConfig::select('is_enabled','altitude_unit','theme_color')->where('agency_id', userAgency('id'))->first();
                     $altitudeChartLocations = collect($data['altitude_chart']['locations'])->map(function ($location) use ($altitudeChartConfig) {
@@ -95,8 +104,12 @@ class ItineraryController extends Controller
                     }
                 }
             }
+            DB::commit();
         } catch (\Exception $e) {
+            
             \Log::info($e->getMessage());
+            DB::rollBack();
+
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
 
@@ -147,6 +160,7 @@ class ItineraryController extends Controller
         $trip = Trip::with(['itineraries.altitudeChart','itineraries.info.itineraryInfo'])->whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
         $altitudeChartConfig = AltitudeChartConfig::select('is_enabled','altitude_unit','theme_color')->where('agency_id', userAgency('id'))->first();
         $itineraryInfos = ItineraryInfo::where(['agency_id'=> userAgency('id'), 'status'=> true])->get();
+        $isItineraryInfoEnabled = Feature::select('is_itinerary_info_enabled as is_enabled')->where('agency_id', userAgency('id'))->first();
         $itineraryInfo = $itineraryInfos->map(function($info) {
             return [
                 'itinerary_info_id' => $info->id,
@@ -158,7 +172,8 @@ class ItineraryController extends Controller
         return ApiResponse::success([
             'trip_itineraries' => TripItineraryResource::collection($trip->itineraries),
             'altitude_chart_config' => $altitudeChartConfig,
-            'itinerary_infos' => $itineraryInfo
+            'itinerary_infos' => $itineraryInfo,
+            'is_itinerary_info_enabled' => $isItineraryInfoEnabled->is_enabled??false
         ]);
     }
 }

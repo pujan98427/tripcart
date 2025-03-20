@@ -444,11 +444,11 @@ interface validationErrorsType {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    This feature hides the
-                                                    discount on full payment
-                                                    option for bookings,
-                                                    ensuring full payment is
-                                                    required.
+                                                    Offer travelers a discount
+                                                    when they pay the full trip
+                                                    amount while booking. Enable
+                                                    to set a discount
+                                                    percentage.
                                                 </ToolTip>
                                             </span>
                                         </label>
@@ -483,6 +483,9 @@ interface validationErrorsType {
                                                         :centerMode="true"
                                                         :bottomMode="true"
                                                     >
+                                                        Enter the full payment
+                                                        discount percentage
+                                                        travelers will receive.
                                                     </ToolTip>
                                                 </span>
                                             </label>
@@ -540,6 +543,11 @@ interface validationErrorsType {
                                                         :centerMode="true"
                                                         :bottomMode="true"
                                                     >
+                                                        Provide additional
+                                                        details about the
+                                                        discount, such as
+                                                        eligibility, terms, or
+                                                        restrictions.
                                                     </ToolTip>
                                                 </span>
                                             </label>

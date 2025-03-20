@@ -4,7 +4,7 @@
 @php
     $tripTitle =
         $trip['title'] .
-        ($trip['type'] == 'single day' ? '' : ' - ' . $trip['duration_value_day'] . ' ' . $translations['Days']);
+        ($trip['type'] == 'single day' ? '' : ' - ' . $trip['duration_value_day'] . ' ' . $translations['Days'])
 @endphp
 @section('meta')
     @include('frontend.partials.meta-headers', [
@@ -91,11 +91,13 @@
                             <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
                                 :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                                 :index="1" :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews" :trustpilot_reviews="$trustpilot_reviews"
-                                :review_count="$review_count" :rating_value="$rating_value" :contact_numbers="$contactNumbers" />
+                                :review_count="$review_count" :rating_value="$rating_value" :contact_numbers="$contactNumbers" :priceCategories="$priceCategories"
+                                :booking_button_label="$agency->getValue('booking_button_label')"/>
+                                />
                         </div>
                     </div>
 
-                    <div class="relative lg:pl-10 laptop-xl:pl-0 trip-detail-container">
+                    <div class="relative  page-container {{ $is_social_sharing_enabled ? 'lg:pl-10 laptop-xl:pl-0' : '' }}">
                         @php
                             $hasTripDescription =
                                 $tripDescription !== '' &&
@@ -133,7 +135,7 @@
                         @if ($itineraries && count($itineraries))
                             <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-16 trip-itinerary">
                                 <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title ?: 'Tour Itinerary'" :tripType="$tripType" :itineraries="$itineraries"
-                                    :durationType="$durationType" :galleries="$galleries" :agency="$agency" :altitudeChart="$altitudeChart" />
+                                    :durationType="$durationType" :galleries="$galleries" :agency="$agency" :altitudeChart="$altitudeChart" :isItineraryInfoEnabled="$is_itinerary_info_enabled" />
                             </section>
                         @endif
 
@@ -183,8 +185,6 @@
                                 <x-overview :content="$other_info" title="" page="other_info" />
                             </section>
                         @endif
-
-                        <livewire:social-media :trip="$trip" />
                     </div>
                 </div>
 
@@ -193,16 +193,24 @@
                     <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
                         :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0" :index="2"
                         :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews" :trustpilot_reviews="$trustpilot_reviews" :review_count="$review_count" :rating_value="$rating_value"
-                        :contact_numbers="$contactNumbers" :show_custom_booking_link="$show_custom_booking_link" :custom_booking_link="$custom_booking_link" />
+                        :contact_numbers="$contactNumbers"  :priceCategories="$priceCategories" :show_custom_booking_link="$show_custom_booking_link" :custom_booking_link="$custom_booking_link" 
+                        :booking_button_label="$agency->getValue('booking_button_label')" />
 
                 </div>
             </div>
-            <livewire:social-media-mobile :trip="$trip" />
+            @if($is_social_sharing_enabled)
+            <livewire:social-media-mobile :data="[
+                    'type' => 'trip',
+                    'slug' => $trip['slug'],
+                    'title' => $trip['title'],
+                    'pageType' => 'trip'
+                ]" />
+            @endif
 
 
         </div>
         @if (($dates && count($dates['dates']) > 0) || $pricing['discount_price'] || $pricing['starting_price'])
-            <div class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
+            <div class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[24px] rounded-tr-[24px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
                 x-data="{ pricingBox: false }" @scroll.window="pricingBox = true" x-show="pricingBox"
                 x-transition:enter="transition-transform duration-300 ease-in-out"
                 x-transition:enter-start="opacity-0 transform translate-y-full"
@@ -210,66 +218,56 @@
                 x-transition:leave="transition-transform duration-700 ease"
                 x-transition:leave-start="opacity-100 transform translate-y-0"
                 x-transition:leave-end="opacity-0 transform translate-y-full" x-cloak>
+                @php
+                    $defaultPriceCategory = $priceCategories->where('is_default', 1)->first();
+                @endphp
                 <div
-                    class="flex py-4 px-5 items-center  {{ $pricing['discount_price'] || $pricing['starting_price'] ? 'justify-between' : 'justify-center' }}">
-
-                    @if ($pricing['discount_price'] || $pricing['starting_price'])
-                        <div class="">
-                            @if ($pricing['starting_price'] > $pricing['discount_price'])
-                                <span class="text-tc_xs font-semibold mb-1">
-                                    {{ $translations['From'] }}
-                                    <del class="text-[rgb(var(--base-color-40))]">
-                                        {{ $currency }}{{ $pricing['starting_price'] }}
-                                    </del>
-                                </span>
-                            @endif
-                            <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
-                                {{ $currency }}{{ $pricing['discount_price'] }}
-                            </strong>
-                        </div>
+                    class="flex pt-3 pb-2 px-3 items-center  {{ $defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'] ? 'justify-between' : 'justify-center' }}">
+                    @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
+                    <div class="flex gap-0.5 flex-col">
+                        @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
+                            <span class="text-tc_xxs font-medium text-red-500 leading-5">
+                                <del>
+                                  {{formatCurrency($defaultPriceCategory['crossed_price']) }}
+                                </del>
+                            </span>
+                        @endif
+                        <span class="text-tc_sm font-bold text-[rgb(var(--base-color-100))] leading-5">
+                            {{formatCurrency($defaultPriceCategory['selling_price']) }}
+                         
+                        </span>
+                        <span class="text-tc_xxs font-medium text-[rgb(var(--base-color-70))] leading-5">
+                            / {{ $defaultPriceCategory['label'] }}
+                        </span>
+                    </div>
                     @endif
                     @if (!$show_custom_booking_link)
                         @if ($dates && count($dates['dates']) > 0)
-                            <div class="">
+                            <div class="flex items-center gap-2">
+                                @if ($whatsapp_info)
+                                    <a href="{{ $whatsapp_info->whatsapp_link }}" target="_blank" rel="nofollow noopener" class="flex items-center justify-center [&>svg]:w-8 [&>svg]:h-8">
+                                        <x-svgs.WhatsappSvg class="w-10 h-10"/>
+                                    </a>
+                                @endif
                                 @if ($tripType == 'single day')
                                     @if ($preview == true)
                                         <x-button
                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                            Choose your date
+                                            {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                         </x-button>
                                     @else
                                         <x-button x-on:click="toggleDate = !toggleDate"
                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                            Choose your date
+                                            {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                         </x-button>
                                     @endif
                                 @else
                                     <x-button link="true" href="#availability"
                                         class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                        Choose your date
+                                        {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                     </x-button>
                                 @endif
 
-                                {{--
-                                        @if ($isChooseDateButtonEnabled)
-                                        @if ($tripType == 'single day')
-                                        <x-button
-                                        x-on:click="toggleDate = !toggleDate"
-                                        class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
-                                        >
-                                        Choose your date
-                                        </x-button>
-                                        @else
-                                        <x-button
-                                        link="true"
-                                        href="#availability"
-                                        class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
-                                        >
-                                        Choose your date
-                                        </x-button>
-                                        @endif
-                                        @endif
-                                    --}}
                             </div>
                         @endif
                     @else
@@ -277,6 +275,15 @@
                             :custom_booking_link="$custom_booking_link" />
 
                     @endif
+                </div>
+                <div class="text-center mb-3 font-medium leading-3">
+                    <span class="text-tc_xxs text-[rgba(var(--base-color-100),0.64)]">
+                        {{$inquiryFormInfo['button_label_mobile']??'Need help with booking?'}}
+                    </span>
+                    <button type="button" id="ask-qstn-btn" x-on:click="loadRecaptcha(); modal = !modal" outline="true"
+                            class="inquire-btn-mobile text-tc_xxs font-medium text-[rgb(var(--primary-color-100))] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out ">
+                                {{$inquiryFormInfo['button_label']??'Ask a Question'}}
+                    </button>
                 </div>
             </div>
         @endif
@@ -372,8 +379,7 @@
                                 <div x-show="$store.packageStore.selectedPackageForDetail?.id === {{ $package->id }}"
                                     x-cloak class="flex  flex-col md:flex-row">
                                     @if ($package->galleries->count() > 0)
-                                        <div class="w-full md:max-w-[320px] lg:max-w-[250px] xl:max-w-[320px] "
-                                            x-data="initCarousel($el)" x-init="init()">
+                                        <div class="w-full md:max-w-[320px] lg:max-w-[250px] xl:max-w-[320px] ">
                                             <div id="packageCarousel-{{ $package->id }}"
                                                 class="relative w-full group z-[1] slider-wrapper" data-te-carousel-init
                                                 data-te-ride="false">
@@ -901,7 +907,7 @@
             }, {});
         }
     </script>
-    // multi package
+
     <script>
         document.addEventListener('alpine:init', () => {
             Alpine.store('packageStore', {
@@ -924,57 +930,7 @@
             @endforeach
         @endif
 
-
-        function initCarousel(carousel) {
-            let loadPromise = null;
-
-            function load() {
-                if (loadPromise) {
-                    return loadPromise;
-                }
-
-                loadPromise = new Promise(resolve => {
-                    // Load livewire.js
-                    const script = document.createElement('script');
-                    script.type = 'module';
-                    script.src =
-                        "{{ isDevEnv() ? asset('js/livewire.js') : secure_asset('js/livewire.js') }}";
-                    script.async = true;
-                    script.onload = resolve;
-                    document.head.appendChild(script);
-                });
-
-                return loadPromise;
-            }
-
-            return {
-                init() {
-                    const initExternalScript = () => {
-                        if (this.observer) {
-                            this.observer.disconnect();
-                            this.observer = null;
-                        }
-
-                        load();
-                    }
-
-                    // Create and setup IntersectionObserver
-                    this.observer = new IntersectionObserver((entries) => {
-                        const [entry] = entries;
-                        if (entry.isIntersecting) {
-                            initExternalScript();
-                        }
-                    }, {
-                        root: null,
-                        rootMargin: '0px',
-                        threshold: 0.1 // Trigger when 10% of element is visible
-                    });
-
-                    // Start observing the carousel
-                    this.observer.observe(carousel);
-                },
-            }
-        }
     </script>
+    @vite('resources/js/livewire.js')
     @vite('resources/js/multi_editor.js')
 @endpush

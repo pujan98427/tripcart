@@ -29,9 +29,9 @@
 
             @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
                 <p
-                    class="mt-2 md:mt-4 lg:text-tc_lg section-description text-center font-medium max-w-[870px] mx-auto px-4"
+                    class="mt-2 md:mt-4 lg:text-tc_lg textarea-content section-description text-center font-medium max-w-[870px] mx-auto px-4"
                 >
-                    {{ $layout_settings[1]->value }}
+                    {!! nl2br(e($layout_settings[1]->value)) !!}
                 </p>
             @endif
             @if (isset($trips) && $trips)
@@ -142,7 +142,8 @@
                                                         <del
                                                             class="text-tc_xs text-alert-red block crossed-price"
                                                         >
-                                                            {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
+                                                        {{ formatCurrency($trip->defaultPrice->crossed_price) }}
+                                                            {{-- {{ $currency }}{{ $trip->defaultPrice->crossed_price }} --}}
                                                         </del>
                                                     @endif
 
@@ -150,7 +151,8 @@
                                                         <strong
                                                             class="text-tc_xl block selling-price"
                                                         >
-                                                            {{ $currency }}{{ $trip->defaultPrice->selling_price }}
+                                                        {{ formatCurrency($trip->defaultPrice->selling_price) }}
+                                                            {{-- {{ $currency }}{{ $trip->defaultPrice->selling_price }} --}}
                                                         </strong>
                                                     @endif
                                                 </span>

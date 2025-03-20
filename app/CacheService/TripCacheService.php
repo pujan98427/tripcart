@@ -52,7 +52,11 @@ class TripCacheService extends BaseCacheService
                 $this->customTripInfo($tour);
                 $this->durationValueDay($tour->agency_id);
                 $this->agencyTripPrice($tour->agency_id);
-                $this->updateReviewCache($tour, $tour->agency);
+                try{
+                    $this->updateReviewCache($tour, $tour->agency);
+                }catch(\Exception $e){
+                    Log::error($e->getMessage());
+                }
                 $this->updatePackageCache($tour);
             }
         } catch (\Exception $e) {
@@ -65,7 +69,7 @@ class TripCacheService extends BaseCacheService
         $agency_path = $this->useAgencyHomePage();
 
         $tour->packages = $tour->packages->map(function ($package) use ($agency_path) {
-            $package->highlights = $package->highlights ? json_decode($package->highlights, false, 512, JSON_THROW_ON_ERROR) : null;
+//            $package->highlights = $package->highlights ? json_decode($package->highlights, false, 512, JSON_THROW_ON_ERROR) : null;
 //            $package->description = $package->description ? json_decode($package->description, false, 512, JSON_THROW_ON_ERROR) : null;
 
             $package->galleries = $package->galleries?->map(function ($gallery) use ($agency_path) {

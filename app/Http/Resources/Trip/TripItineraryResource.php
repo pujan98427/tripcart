@@ -34,6 +34,7 @@ class TripItineraryResource extends JsonResource
             ];
         });
         return [
+            'id' => $this->id,
             'index' => self::$index,
             'key' => self::$incrementedKey,
             'day' => $this->day,

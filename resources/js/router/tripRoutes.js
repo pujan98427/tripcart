@@ -196,7 +196,7 @@ export default [
     {
         path: "/tours/settings/currency",
         name: "currency-setting",
-        component: importFromTrips("CurrencySetting"),
+        component: importFromTripsDir("CurrencySwitcher", "Index"),
         meta: {
             title: "Currency",
             middleware: [checkPermission],

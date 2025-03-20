@@ -34,6 +34,7 @@ use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Config;
 use App\Models\EmailIntegration;
+use App\Models\Feature;
 use App\Services\Redis\Client\RedisService as ClientRedisService;
 class PageController extends Controller
 {
@@ -240,6 +241,11 @@ class PageController extends Controller
                 $relatedPosts   = $post->relatedPosts;
                 $seoMataHeaders = $post->seoMetaHeaders;
 
+                $feature = Feature::where("agency_id", $agency->id)
+                ->where('is_social_sharing_enabled', true)
+                ->first();
+
+                $is_social_sharing_enabled = $feature ? true : false;
 
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
@@ -279,6 +285,7 @@ class PageController extends Controller
                         'domain'              => $domain,
                         'seoMataHeaders'      => $seoMataHeaders,
                         'customFormIds'       => $customFormIds,
+                        "is_social_sharing_enabled" => $is_social_sharing_enabled
                     ]
                 );
             }

@@ -68,6 +68,7 @@ const mealList = ref([]);
 const tempSelectedImages = ref([]);
 const itineraryImage = ref(null);
 const altitudeChartConfig = ref({});
+const isItineraryInfoEnabled = ref(false);
 /**
  * Mounted hooks
  */
@@ -93,9 +94,11 @@ const fetchTripItineraries = async () => {
         const response = await getTripItinerary(tripSlug);
         const res = response.data.data.trip_itineraries;
         itineraryInfos.value = response.data.data?.itinerary_infos??[];
+        isItineraryInfoEnabled.value = response.data.data?.is_itinerary_info_enabled??false;
         if (res.length === 0) {
             itinerariesList.value = [
                 {
+                    id: "",
                     key: 0,
                     index: 0,
                     day: "",
@@ -154,6 +157,7 @@ const addItinerary = (): void => {
         value: '' // Reset value while keeping the name and other properties
     }));
     itinerariesList.value.push({
+        id: null,
         key: newKey,
         index: itinerariesListLength,
         day: "",
@@ -625,7 +629,7 @@ const editorTools = {
                                     </div>
                                 </div>
                                 <!-- field -->
-                                <div v-if="altitudeChartConfig?.is_enabled && itinerary?.info?.length">
+                                <div v-if="isItineraryInfoEnabled && itinerary?.info?.length">
                                     <div
                                         class="border-b border-base-20 my-6"
                                     ></div>

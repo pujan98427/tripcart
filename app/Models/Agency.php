@@ -46,6 +46,11 @@ class Agency extends Model
         'discount_on_full_payment_description'
     ];
 
+    public function getCurrencyAttribute()
+    {
+        return formatCurrency();
+    }
+
     public function seo(): HasOne
     {
         return $this->hasOne(Seo::class);
@@ -308,5 +313,16 @@ class Agency extends Model
     public function customPayments(): HasMany
     {
         return $this->hasMany(CustomPayment::class);
+    }
+
+
+    public function socialSharings(): HasMany
+    {
+        return $this->hasMany(SocialSharing::class);
+
+    public function currencySetting(): HasOne
+    {
+        return $this->hasOne(AgencyCurrencySetting::class);
+
     }
 }

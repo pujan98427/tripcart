@@ -148,21 +148,22 @@
                     if (this.checked) {
                         unit = this.value;
 
-                        // Convert data based on selected unit
-                        const conversionFactor = unit === 'feet' ? 3.28084 : 1 / 3.28084;
                         const fromUnit = unit === 'feet' ? 'meter' : 'feet';
 
                         if (chart) {
                             // Convert all data points
                             chart.data.datasets.forEach(dataset => {
                                 dataset.data.forEach(dataPoint => {
-                                    if (fromUnit === 'meter') {
-                                        // Convert from meters to feet
-                                        dataPoint.y = Math.round(dataPoint.y * conversionFactor);
-                                    } else {
-                                        // Convert from feet to meters
-                                        dataPoint.y = Math.round(dataPoint.y * conversionFactor);
+                                    // Store original values if not already stored
+                                    if (!dataPoint.original) {
+                                        dataPoint.original = {
+                                            meter: fromUnit === 'feet' ? dataPoint.y / 3.28084 : dataPoint.y,
+                                            feet: fromUnit === 'meter' ? dataPoint.y * 3.28084 : dataPoint.y
+                                        };
                                     }
+                                    
+                                    // Use the stored original values instead of converting back and forth
+                                    dataPoint.y = Math.round(dataPoint.original[unit]);
                                 });
                             });
 

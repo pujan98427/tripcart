@@ -11,7 +11,7 @@ import reCaptchaSvg from "@/svgs/reCaptchaSvg.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
-
+import { useAuthStore } from "@/store/useAuthStore";
 import {
     getFeature,
     updateStatus,
@@ -24,7 +24,9 @@ import CookieSvg from "@/svgs/CookieSvg.vue";
 import LineChartUpSvg from "@/svgs/LineChartUpSvg.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
 import NoticeSvg from "@/svgs/NoticeSvg.vue";
+import WhiteLabelSvg from "@/svgs/WhiteLabelSvg.vue";
 
+const authStore = useAuthStore();
 const toast = createToaster();
 const isLoading = ref(true);
 const enabledFeatures = ref({
@@ -37,12 +39,16 @@ const enabledFeatures = ref({
     altitude_chart: false,
     itinerary_info: false,
     notice_bar: false,
+    white_label: false,
+    social_sharing: true,
     google_translate: false,
 });
 
 onMounted(() => {
     getFeaturesStatus();
+
 });
+
 
 async function getFeaturesStatus() {
     try {
@@ -244,6 +250,35 @@ const updateFeatureStatus = (section, value) => {
 
                                 <div class="flex items-center justify-between p-4">
                                     <SwitchToggle v-model="enabledFeatures.google_translate" @update:model-value="updateFeatureStatus('google_translate', enabledFeatures.google_translate)" />
+                                </div>
+                            </div>
+                             <!-- white Label -->
+                             <div class="border relative border-base-30  rounded-lg">
+                                <span class=" font-medium absolute right-0 top-0 text-xs border-b border-l border-black/[0.08] bg-[#F5DF3A] px-2 py-1 rounded-tr-md rounded-bl-md ">Available in Scale Plan</span>
+                                <div class="p-4">
+                                    <WhiteLabelSvg class="text-primary-100"/>
+                                    <h3 class="mt-2">White Label</h3>
+                                    <p class="mt-2 text-sm text-base-70">This feature removes the "Powered by Tripcart" text from your site's footer.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle :isDefault="!authStore.user.plansAndUsages.white_label" v-model="enabledFeatures.white_label" @update:model-value="updateFeatureStatus('white_label', enabledFeatures.white_label)" />
+                                </div>
+                            </div>
+                             <!-- white Label -->
+                             <div class="border relative border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <ShareSvg class="text-primary-100"/>
+                                    <h3 class="mt-2">Social Sharing</h3>
+                                    <p class="mt-2 text-sm text-base-70">This features add social sharing on your tours and articles.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle v-model="enabledFeatures.social_sharing" @update:model-value="updateFeatureStatus('social_sharing', enabledFeatures.social_sharing)" />
+                                    <router-link v-if="enabledFeatures.social_sharing" :to="{ name: 'social-sharing' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
                         </div>
