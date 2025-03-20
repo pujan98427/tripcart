@@ -325,7 +325,7 @@ class Agency extends Model
     public function socialSharings(): HasMany
     {
         return $this->hasMany(SocialSharing::class);
-
+    }
     public function currencySetting(): HasOne
     {
         return $this->hasOne(AgencyCurrencySetting::class);
