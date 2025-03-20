@@ -95,7 +95,7 @@
                         </div>
                     </div>
 
-                    <div class="relative  trip-detail-container {{ $is_social_sharing_enabled ? 'lg:pl-10 laptop-xl:pl-0' : '' }}">
+                    <div class="relative  page-container {{ $is_social_sharing_enabled ? 'lg:pl-10 laptop-xl:pl-0' : '' }}">
                         @php
                             $hasTripDescription =
                                 $tripDescription !== '' &&
@@ -183,8 +183,6 @@
                                 <x-overview :content="$other_info" title="" page="other_info" />
                             </section>
                         @endif
-
-                        {{-- <livewire:social-media :trip="$trip" /> --}}
                     </div>
                 </div>
 
@@ -198,7 +196,12 @@
                 </div>
             </div>
             @if($is_social_sharing_enabled)
-                <livewire:social-media-mobile :trip="$trip" />
+            <livewire:social-media-mobile :data="[
+                    'type' => 'trip',
+                    'slug' => $trip['slug'],
+                    'title' => $trip['title'],
+                    'pageType' => 'trip'
+                ]" />
             @endif
 
 

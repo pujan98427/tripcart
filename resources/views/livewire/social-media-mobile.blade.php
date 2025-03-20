@@ -3,13 +3,13 @@
     isOpen: false,
     isVisible: false,
 checkVisibility() {
-    const tripDetailContainer = document.querySelector('.trip-detail-container'); // Get the trip section
+    const pageContainer = document.querySelector('.page-container'); // Get the trip section
      const relatedTrips = document.querySelector('#related_trips');
     const footer = relatedTrips === null ? document.querySelector('footer') : relatedTrips; // Get the footer section
 
-    if (!tripDetailContainer) return; // Exit if the trip section doesn't exist
+    if (!pageContainer) return; // Exit if the trip section doesn't exist
 
-    const rect = tripDetailContainer.getBoundingClientRect();
+    const rect = pageContainer.getBoundingClientRect();
     const footerRect = footer?.getBoundingClientRect(); // Ensure footer exists
 
     // Check if trip section is fully in view
@@ -26,6 +26,7 @@ checkVisibility() {
 },
 
     init() {
+       this.pageType = '{{ $pageType }}';
         setTimeout(() => this.checkVisibility(), 500); // Delay for DOM readiness
         window.addEventListener('scroll', () => this.checkVisibility());
         window.addEventListener('resize', () => this.checkVisibility());
@@ -51,7 +52,7 @@ checkVisibility() {
         />
         <x-svgs.ShareSvg class="w-5 h-5 text-[rgb(var(--white-color))]" />
     </label>
-    <div class="lg:sticky lg:top-14 lg:mt-14">
+    <div class="lg:sticky   {{ $pageType == 'trip' ? 'lg:top-14 lg:mt-14' : 'lg:top-28 lg:mt-14' }} ">
         <div class="flex flex-row flex-wrap lg:flex-col    ">
             @foreach ($socialMedia as $platform => $url)
                 <a
