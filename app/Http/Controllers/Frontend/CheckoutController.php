@@ -213,7 +213,6 @@ class CheckoutController extends Controller
 
     public function store(StoreBookingRequest $request)
     {
-        // dd($request->all());
         $agency = agency();
         $navigations = agency()->navigationMenuProvider();
 
@@ -337,7 +336,6 @@ class CheckoutController extends Controller
         if ($request->discount_on_full_value) {
             $fullPaymentDiscount = $request->discount_on_full_value;
         }
-        // dd($fullPaymentDiscount);
 
         /**
          * Verification

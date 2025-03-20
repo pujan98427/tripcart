@@ -19,7 +19,6 @@ class AgencyCurrencySeeder extends Seeder
 
         foreach ($agencies as $agency) {
             $oldCurrency = trim(preg_replace('/^([A-Z]{3}).*$/', '$1', $agency->currency));
-            // dd($oldCurrency);
             if (!empty($oldCurrency) && isset($currencies[$oldCurrency])) {
                 $currencyId = $currencies[$oldCurrency]->id;
 

@@ -91,23 +91,4 @@ class CurrencyExchangeRateService
         $agencyCurrency->exchange_rate = json_encode($updatedRates);
         $agencyCurrency->save();
     }
-
-    public function getExchangeRate($currencyId)
-    {
-        $agency = userAgency();
-        $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
-        $currency = Currency::find($currencyId);
-        $currencyCode = $currency->code;
-        $provider = $agencyCurrency->provider;
-        if ($provider) {
-            $exchangeRateService = new CurrencyExchangeRateService($provider);
-            dd($exchangeRateService);
-            $exchangeRate = $exchangeRateService->updateExchangeRate($agencyCurrency);
-            if ($exchangeRate) {
-                return $exchangeRate;
-            }
-        }
-        dd($currency);
-        return $currency->exchange_rate;
-    }
 }
