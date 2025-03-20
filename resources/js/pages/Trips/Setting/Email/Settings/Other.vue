@@ -140,7 +140,7 @@ const setEncryption = () => {
                     <div class="">
                         <v-select
                             v-model="encryptionValue"
-                            v-on:change="setEncryption"
+                            @update:model-value="setEncryption"
                             :options="encryptionOptions"
                             clearable
                             class="max-w-[376px] w-full mb-1 text-sm"
