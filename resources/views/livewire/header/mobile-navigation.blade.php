@@ -112,7 +112,10 @@
                 @endif
                 <livewire:header.social-icon :mobile_button="true" :social_icons="$socialIcons" :social_icon_urls="$socialIconUrls" />
                 @if(googleTranslateEnabled() && \Agent::isMobile())
-                    @livewire("google-translate", ['source' => 'mobile'])
+                    <div class="space-y-1 border-t border-gray-200 pt-4">
+                        <span class="text-base-90 font-semibold text-tc_xs">Translate:</span>
+                        @livewire("google-translate", ['source' => 'mobile'])
+                    </div>
                 @endif
             </div>
         </div>
