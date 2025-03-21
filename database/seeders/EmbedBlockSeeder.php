@@ -38,7 +38,7 @@ class EmbedBlockSeeder extends Seeder
                             "name"=>"spacing",
                             "options" => [
                                 "top" => ["text" => "Top", "value" => 96, "default"=>96,"name"=>"top"],
-                                "bottom" => ["text" => "Bottom", "value" => 96, "default"=>96,"name"=>"bottom"]
+                                "bottom" => ["text" => "Bottom", "value" => 0, "default"=>0,"name"=>"bottom"]
                             ],
                             "classes"=>'border-b my-4',
                         ],
