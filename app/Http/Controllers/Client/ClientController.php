@@ -132,6 +132,9 @@ class ClientController extends Controller
                             'username'   => $smtpConfig->username,
                             'password'   => $smtpConfig->password,
                         ]);
+                        Config::set('mail.from', [
+                            'address' => $sender_information['sender_address'],
+                        ]);
                     } else {
                         $mail_config = config('travel-sass.secondary_smtp_config');
                         Config::set('mail.mailers.smtp', [
@@ -141,9 +144,9 @@ class ClientController extends Controller
                             'encryption' => $mail_config['encryption'],
                             'username'   => $mail_config['username'],
                             'password'   => $mail_config['password'],
-                            'from'       => [
-                                'address' => $mail_config['from_address'],
-                            ],
+                        ]);
+                        Config::set('mail.from', [
+                            'address' => $mail_config['from_address'],
                         ]);
                     }
                 }
