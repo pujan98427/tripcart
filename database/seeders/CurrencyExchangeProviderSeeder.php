@@ -16,10 +16,12 @@ class CurrencyExchangeProviderSeeder extends Seeder
             [
                 'provider_name' => 'ExchangeRateApi',
                 'provider_url' => 'https://v6.exchangerate-api.com/v6/{API_KEY}/latest/USD',
+                'link' => 'https://www.exchangerate-api.com/',
             ],
             [
                 'provider_name' => 'CurrencyFreaks',
                 'provider_url' => 'https://api.currencyfreaks.com/v2.0/rates/latest?apikey={API_KEY}',
+                'link' => 'https://currencyfreaks.com/',
             ]
         ];
 
