@@ -46,7 +46,7 @@ onMounted(async () => {
                             class="inline-flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-30 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
                         >
                             <a
-                                href="https://docs.tripcart.com/article/custom-domain/"
+                                href="https://docs.tripcart.com/article/currency/"
                                 rel="noopener noreferrer nofollow"
                                 target="_blank"
                                 class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
