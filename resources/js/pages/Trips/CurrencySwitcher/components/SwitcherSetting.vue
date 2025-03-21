@@ -24,7 +24,8 @@ const updatingRatesLoading = ref(false);
 const toast = createToaster();
 const tooltips = ref({
     displayCurrencySwitcher: "Display the currency switcher on the trip page.",
-    stickySwitcher: "Make the currency switcher sticky on the trip page.",
+    stickySwitcher:
+        "Keep the currency switcher accessible with a button that stays in place as visitors scroll.",
     decimalPlaces:
         "Choose how many decimal places to show in prices (e.g., 999 or 999.99).",
     decimalRound: "Round the currency switcher to the nearest whole number.",
@@ -58,14 +59,17 @@ const setAgencyCurrency = async () => {
 };
 
 const updateRates = async () => {
-    updatingRatesLoading.value = true;
-    const response = await currencyStore.dispatchUpdateRates();
-    const responseData = await currencyStore.dispatchGetCurrency();
-    agencyCurrency.value = responseData.agency_currency;
-    // props.agencyCurrency.exchange_rate =
-    //     responseData.agency_currency.exchange_rate;
-    toast.success(response.message);
-    updatingRatesLoading.value = false;
+    try {
+        updatingRatesLoading.value = true;
+        const response = await currencyStore.dispatchUpdateRates();
+        const responseData = await currencyStore.dispatchGetCurrency();
+        agencyCurrency.value = responseData.agency_currency;
+        toast.success(response.message);
+    } catch (error) {
+        toast.error(error.response.data.message);
+    } finally {
+        updatingRatesLoading.value = false;
+    }
 };
 
 const toggleDisplayCurrencySwitcher = async () => {

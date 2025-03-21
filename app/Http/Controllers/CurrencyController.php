@@ -66,14 +66,14 @@ class CurrencyController extends Controller
          * Remove null currency_id and exchange_rate
          */
         $uniqueCurrencies = [];
-        if($request->exchange_rate){
+        if ($request->exchange_rate) {
             $request->exchange_rate = array_filter($request->exchange_rate, function ($rate) use (&$uniqueCurrencies) {
                 if (!is_null($rate['currency_id'])) {
                     if (!in_array($rate['currency_id'], $uniqueCurrencies)) {
-                    $uniqueCurrencies[] = $rate['currency_id'];
-                    return true;
+                        $uniqueCurrencies[] = $rate['currency_id'];
+                        return true;
+                    }
                 }
-            }
                 return false;
             });
         }
@@ -101,6 +101,9 @@ class CurrencyController extends Controller
     {
         $agency = userAgency();
         $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->with('provider')->first();
+        if (blank($agencyCurrency->exchange_provider_id) || blank($agencyCurrency->currency_exchange_provider_api_key)) {
+            return response()->json(['message' => 'Please select exchange provider and enter api key'], 422);
+        }
         $this->currencyExchangeRateService->updateExchangeRate($agencyCurrency);
         return response()->json(['message' => 'Success']);
     }

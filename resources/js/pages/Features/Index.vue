@@ -25,6 +25,7 @@ import LineChartUpSvg from "@/svgs/LineChartUpSvg.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
 import NoticeSvg from "@/svgs/NoticeSvg.vue";
 import WhiteLabelSvg from "@/svgs/WhiteLabelSvg.vue";
+import ShareSvg from "@/svgs/ShareSvg.vue";
 
 const authStore = useAuthStore();
 const toast = createToaster();
