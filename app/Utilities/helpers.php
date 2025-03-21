@@ -928,3 +928,21 @@ if (!function_exists('translation')) {
         return $translations;
     }
 }
+if (!function_exists('breadcrumbSchemaMapper')) {
+    function breadcrumbSchemaMapper($breadcrumbs = [])
+    {
+        return collect($breadcrumbs)
+            ->values()
+            ->map(function($breadcrumb, $index) {
+                return [
+                    '@type' => 'ListItem',
+                    'position' => $index + 1,
+                    'item' => [
+                        '@id' => $breadcrumb['url'],
+                        'name' => ucfirst($breadcrumb['label'])
+                    ]
+                ];
+            })
+            ->toArray();
+    }
+}
