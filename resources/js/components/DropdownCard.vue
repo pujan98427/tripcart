@@ -7,11 +7,13 @@ interface PropsInterface {
     subheadingAction?: () => void;
     left?: boolean;
     pointedArrow?: boolean;
+    pointedArrowBottom?: boolean;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     left: false,
     pointedArrow: true,
+    pointedArrowBottom: false,
 });
 
 
@@ -68,5 +70,9 @@ const headingPanel = computed<boolean>(() => {
         </div>
 
         <slot></slot>
+        <span v-if="props.pointedArrowBottom"
+            class="border-8 -bottom-4 inline-block w-[7.08px] h-2.5] absolute border-transparent border-t-white "
+            :class="props.left ? 'right-6' : 'left-1/2 -translate-x-1/2'"
+        ></span>
     </div>
 </template>

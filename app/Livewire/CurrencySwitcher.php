@@ -12,6 +12,8 @@ class CurrencySwitcher extends Component
     public $currencies;
     public $selectedCurrency;
     public $fromBookingWidget = false;
+    public $fromMobileNavigation = false;
+    public $fromSticky = false;
     public $exchangeCurrency;
     public $displayCurrencySwitcher = false;
     public $displayStickyCurrencySwitcher = false;

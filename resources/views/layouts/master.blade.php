@@ -32,7 +32,7 @@
         </div>
         @livewire("scroll-to-top")
         @if(!isset($page) || $page !== "trip-detail")
-            @livewire("currency-switcher")
+            @livewire("currency-switcher", ['fromSticky' => true])
         @endif
         @livewire("cookie-consent")
         @if(googleTranslateEnabled() && !\Agent::isMobile())
