@@ -58,7 +58,7 @@ class EmbedBlockSeeder extends Seeder
         $blockLayouts = [
         [
             'name' => 'HTML Block Default',
-            'block_id' =>31,
+            'block_id' =>14,
             'identifier' => 'html_block_default'
         ],
         ];
