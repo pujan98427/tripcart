@@ -7,6 +7,8 @@ import SwitcherSetting from "./components/SwitcherSetting.vue";
 import { onMounted, ref } from "vue";
 import { useCurrencyStore } from "@/store/currency.store.ts";
 import { AgencyCurrency } from "@/services/currency/type";
+import FileSvg from "@/svgs/FileSvg.vue";
+
 
 const currencyStore = useCurrencyStore();
 
@@ -38,7 +40,25 @@ onMounted(async () => {
         <main class="pl-[282px] bg-white">
             <section class="bg-white">
                 <div class="max-w-[1139px] mx-auto px-8 pt-8">
-                    <h2 class="text-3xl text-base-90">Currency Setting</h2>
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-3xl text-base-90 leading-[1.5]">Currency Setting</h2>
+                        <div
+                            class="inline-flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-30 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
+                        >
+                            <a
+                                href="https://docs.tripcart.com/article/currency/"
+                                rel="noopener noreferrer nofollow"
+                                target="_blank"
+                                class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
+                            >
+                                <span class="text-base-50">
+                                    <FileSvg />
+                                </span>
+                                Documentation
+                            </a>
+                        </div>
+                    </div>
+                    <div class="border-t border-base-30 my-2"></div>
                     <div class="mt-6">
                         <div class="border-b border-base-30 mb-6">
                             <nav
