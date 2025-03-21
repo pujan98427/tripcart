@@ -1143,20 +1143,44 @@ if (!function_exists('googleTranslateEnabled')) {
     function googleTranslateEnabled($agencyID = null)
     {
         $agencyID = $agencyID ? $agencyID : agency('id');
-        return Feature::where(['is_google_translate_enabled'=> true,'agency_id'=>$agencyID])->exists();
+        return Feature::where(['is_google_translate_enabled' => true, 'agency_id' => $agencyID])->exists();
     }
 }
 
-if(!function_exists('isSocialSharingEnabled')){
-    function isSocialSharingEnabled($agencyID = null){
+if (!function_exists('isSocialSharingEnabled')) {
+    function isSocialSharingEnabled($agencyID = null)
+    {
         $agencyID = $agencyID ? $agencyID : agency('id');
-        return Feature::where(['is_social_sharing_enabled'=> true,'agency_id'=>$agencyID])->exists();
+        return Feature::where(['is_social_sharing_enabled' => true, 'agency_id' => $agencyID])->exists();
     }
 }
 
-if(!function_exists('isCurrencySwitcherEnabled')){
-    function isCurrencySwitcherEnabled($agencyID = null){
+if (!function_exists('isCurrencySwitcherEnabled')) {
+    function isCurrencySwitcherEnabled($agencyID = null)
+    {
         $agencyID = $agencyID ? $agencyID : agency('id');
-        return AgencyCurrencySetting::where(['display_currency_switcher'=> true, 'agency_id' => $agencyID])->exists();
+        return AgencyCurrencySetting::where(['display_currency_switcher' => true, 'agency_id' => $agencyID])->exists();
+    }
+}
+if (!function_exists('breadcrumbSchemaMapper')) {
+    function breadcrumbSchemaMapper($breadcrumbs = [])
+    {
+        return collect($breadcrumbs)
+            ->values()
+            ->map(function ($breadcrumb, $index) {
+                $url = ($breadcrumb['url'] === null || $breadcrumb['url'] === '#')
+                    ? url()->current()
+                    : $breadcrumb['url'];
+
+                return [
+                    '@type' => 'ListItem',
+                    'position' => $index + 1,
+                    'item' => [
+                        '@id' => $url,
+                        'name' => ucfirst($breadcrumb['label'])
+                    ]
+                ];
+            })
+            ->toArray();
     }
 }
