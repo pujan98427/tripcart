@@ -36,12 +36,14 @@ class TripCacheService extends BaseCacheService
     public function updateCache($tour): void
     {
         try {
+            logger('logging');
             $this->redisService->flushAll("homepage-tour-list");
             $tourDetails = $this->tourService->tripDetail($tour);
             if ($tourDetails) {
                 $trip = (new TripResource($tourDetails))->resolve();
                 $this->redisService->set($tour->slug, $trip);
                 $this->tripMinMaxPrice($tourDetails->agency_id);
+                $this->nextDepartures($tourDetails);
                 $this->separateRelations($tourDetails);
                 $this->pagable($tour);
                 $this->seoMetaHeader($tourDetails);
@@ -59,7 +61,7 @@ class TripCacheService extends BaseCacheService
                 $this->updatePackageCache($tour);
             }
         } catch (\Exception $e) {
-            Log::error($e->getMessage());
+            Log::error($e);
             $this->resetCache($tour);
         }
     }

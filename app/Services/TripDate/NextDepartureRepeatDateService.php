@@ -38,17 +38,16 @@ class NextDepartureRepeatDateService
      * Provide array containing data used for trip booking.
      *
      * @param Carbon|string $startingDate
-     * @param string $dateSlug
-     * @param integer|null $availability
+     * @param TripDate $tripDate
      * @return array
      */
-    public static function straightDate(Carbon|string $startingDate, string $dateSlug, ?int $availability): array
+    public static function straightDate(Carbon|string $startingDate, TripDate $tripDate): array
     {
         if (!$startingDate instanceof Carbon) {
             $startingDate = Carbon::parse($startingDate);
         }
-        $tripDate = TripDate::with('timeSlot')->where('slug', $dateSlug)->first();
-        $trip = Trip::with(['defaultCategoryPrice','dates'])->where('id', $tripDate->trip_id)->first();
+
+        $trip = DateService::$trip;
 
         // Get available pax for the date
         $availabilityCount = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'));
@@ -67,7 +66,7 @@ class NextDepartureRepeatDateService
             'booking' => static::checkoutURIUsingStatic(
                 static::useStaticAgencyHomePage(static::$agency),
                 static::$tripSlug,
-                $dateSlug,
+                $tripDate->slug,
                 $startingDate->format('Y-m-d')
             ),
         ];
@@ -116,7 +115,7 @@ class NextDepartureRepeatDateService
         $producedDates = [];
 
         foreach ($repeatingDates as $da) {
-            $producedDates[] = static::straightDate($da, $date->slug, $date->total_pax, $hasGroupDiscount);
+            $producedDates[] = static::straightDate($da, $date);
         }
 
         return $producedDates;
@@ -154,16 +153,13 @@ class NextDepartureRepeatDateService
     /**
      * Provide array containing price according to the dates.
      *
-     * @param integer $id
+     * @param  TripDate  $tripDate
      * @return static
      */
-    public static function provisionDatePrice(int $id): static
+    public static function provisionDatePrice(TripDate $tripDate): static
     {
-        $tripPrice = TripDatePrice::where('trip_date_id', $id)
-            ->where('trip_price_category_id', static::$defaultPriceCategoryId)
-            ->first();
-        $sellingPrice = (int)$tripPrice->selling_price;
-        $crossedPrice = (int)$tripPrice->crossed_price;
+        $sellingPrice = (int)$tripDate->defaultCategoryPrice->selling_price;
+        $crossedPrice = (int)$tripDate->defaultCategoryPrice->crossed_price;
 
         static::$datePrice = [
             'selling' => $sellingPrice,

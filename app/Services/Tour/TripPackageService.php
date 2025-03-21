@@ -124,15 +124,10 @@ class TripPackageService
                 'package_type'  => TripPackageType::MULTIPLE->value,
             ]);
 
-//            app(TripCacheService::class)->updateCache($trip);
-
-            $startTime = microtime(true);
-            app(TripCacheService::class)->updateCache($trip);
-            $endTime = microtime(true);
-            $executionTime = $endTime - $startTime;
-            Log::info('TripCacheService::updateCache execution time: ' . $executionTime . ' seconds');
-
             DB::commit();
+            if (!$trip->wasRecentlyUpdated) {
+                app(TripCacheService::class)->updateCache($trip);
+            }
             return true;
         } catch (\Exception $e) {
             DB::rollBack();

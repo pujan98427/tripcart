@@ -4,10 +4,13 @@ namespace App\Services\TripDate;
 
 
 use App\Models\Agency;
+use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripPrice;
 use App\Services\BlockDateService;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -17,20 +20,55 @@ class DateService extends RepeatDateService
     public static int $bufferDuration = 0;
 
     public static ?string $bufferDurationType = '';
+    public static Collection $dateAvailableBookingCount;
+    public static Builder|Trip $trip;
+    public static null|Builder|Model $tripDefaultPrice;
+    /**
+     * @var Builder[]|\Illuminate\Database\Eloquent\Collection
+     */
+    public static array|\Illuminate\Database\Eloquent\Collection $dates;
 
     /**
      * Returns array containing departure dates and their selectors.
      *
-     * @param string|int $id
-     * @throws \Exception
+     * @param  string|int  $id
+     * @return array
      */
+
     public static function dates(string|int $id)
     {
+        static::$trip = Trip::with([
+            'packages:id,name,slug,is_default,trip_id',
+            'defaultCategoryPrice',
+        ])
+            ->where('id', $id)
+            ->first();
+
+        //for multiple packages, get the default package id
+        $tripDefaultPackageId = static::$trip->packages->where('is_default', 1)->first()?->id ?? null;
+
+        static::$tripDefaultPrice = TripPrice::with("groupDiscounts")
+            ->where('trip_id', $id)
+            ->where('trip_price_category_id', static::$defaultPriceCategoryId)
+            ->where('trip_package_id', $tripDefaultPackageId)
+            ->first();
+
         $dates = TripDate::query()
-            ->with(['prices.groupDiscounts', 'timeSlot','prices.priceCategory', 'prices.tripPackage:id,slug', 'trip:id,slug,type,package_type', 'trip.defaultCategoryPrice'])
+            ->with([
+                'prices.groupDiscounts',
+                'timeSlot',
+                'prices.priceCategory',
+                'prices.tripPackage:id,slug',
+                'trip:id,slug,type,package_type',
+                'trip.defaultCategoryPrice',
+                'defaultCategoryPrice:id,selling_price,crossed_price,group_discount_type,trip_date_id',
+                'defaultCategoryPrice.groupDiscounts:id,price,group_name',
+            ])
             ->where('trip_id', $id)
             ->where('starting_at', '<=', now()->addMonths(config('travel-saas-agent.trip_date_allowed_months')))
             ->get();
+
+        static::$dates = $dates;
 
         $tripHasGroupDiscount = TripPrice::query()
             ->where('trip_id', $id)
@@ -134,6 +172,7 @@ class DateService extends RepeatDateService
         // Initialize collection for expanded dates
         $expandedDates = collect();
 
+
         // Process each date
         $dates->each(function ($date) use (&$expandedDates, &$hasGroupDiscount, $bufferDate, $dates) {
             // Check for group discounts
@@ -142,12 +181,15 @@ class DateService extends RepeatDateService
                     return $price->groupDiscounts->isNotEmpty();
                 });
             }
-            $dateProcessor = static::provisionDatePrice($date->id);
+            $dateProcessor = static::provisionDatePrice($date);
+            static::$dateAvailableBookingCount = DB::table('trip_booking_status')
+                ->where([
+                    'trip_id' => $date->trip_id,
+                    'trip_date_id' => $date,
+                ])
+                ->get();
 
-            DB::enableQueryLog();
-            $startTime1 = microtime(true);
-
-// Handle non-repeating dates
+            // Handle non-repeating dates
             if (!$date->repeat_enabled) {
                 if (static::$bufferDuration === 0 || $date->starting_at->gte($bufferDate)) {
                     $expandedDates->push(
@@ -159,19 +201,13 @@ class DateService extends RepeatDateService
                         ),
                     );
                 }
-                $queries = DB::getQueryLog();
-                Log::info('Number of queries for non-repeating date: ' . count($queries));
                 return;
             }
 
 // Handle repeating dates
             $expandedDates->push(...$dateProcessor->repeatedDate($date, $dates, $hasGroupDiscount));
-            $endTime1 = microtime(true);
-            $executionTime1 = $endTime1 - $startTime1;
-            $queries = DB::getQueryLog();
-            Log::info('Execution time repeat date: ' . $executionTime1);
-            Log::info('Number of queries for repeating date: ' . count($queries));
         });
+
 
         // Filter out dates before buffer period
         $expandedDates = $expandedDates

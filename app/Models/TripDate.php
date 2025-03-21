@@ -45,4 +45,12 @@ class TripDate extends Model
     {
         return $this->belongsTo(Trip::class);
     }
+
+    public function defaultCategoryPrice(): HasOne
+    {
+        return $this->hasOne(TripDatePrice::class)
+           ->whereHas('priceCategory', function ($query) {
+               $query->where('is_default', 1);
+           });
+    }
 }
