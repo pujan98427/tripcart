@@ -58,6 +58,9 @@
                         ">{{ $pricing['discount_percentage'] }}% {{ $translations['Off'] }}</span>
                 </div>
             @endif
+            @if(isCurrencySwitcherEnabled())
+                <livewire:currency-switcher />
+            @endif
             <div class="flex gap-x-5 gap-y-3 flex-wrap">
                 @foreach($priceCategories as $priceCategory)
                     @if($priceCategory['crossed_price'] > $priceCategory['selling_price'])

@@ -17,6 +17,7 @@ use App\Models\SequenceEntry;
 use App\Models\Translation;
 use App\Models\TripPrice;
 use App\Models\User;
+use App\Models\AgencyCurrencySetting;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -1150,5 +1151,12 @@ if(!function_exists('isSocialSharingEnabled')){
     function isSocialSharingEnabled($agencyID = null){
         $agencyID = $agencyID ? $agencyID : agency('id');
         return Feature::where(['is_social_sharing_enabled'=> true,'agency_id'=>$agencyID])->exists();
+    }
+}
+
+if(!function_exists('isCurrencySwitcherEnabled')){
+    function isCurrencySwitcherEnabled($agencyID = null){
+        $agencyID = $agencyID ? $agencyID : agency('id');
+        return AgencyCurrencySetting::where(['display_currency_switcher'=> true, 'agency_id' => $agencyID])->exists();
     }
 }

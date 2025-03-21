@@ -34,7 +34,9 @@
         @if(googleTranslateEnabled() && !\Agent::isMobile())
             @livewire("google-translate", ['source' => 'main'])
         @endif
-        @livewire("currency-switcher", ['fromSticky' => true])
+        @if(isCurrencySwitcherEnabled())
+            @livewire("currency-switcher", ['isSticky' => true])
+        @endif
         <footer class="footer m-[var(--section-spacing)]">
             @livewire("top-footer")
             @livewire("mid-footer")
