@@ -934,11 +934,15 @@ if (!function_exists('breadcrumbSchemaMapper')) {
         return collect($breadcrumbs)
             ->values()
             ->map(function($breadcrumb, $index) {
+                $url = ($breadcrumb['url'] === null || $breadcrumb['url'] === '#') 
+                    ? url()->current() 
+                    : $breadcrumb['url'];
+                    
                 return [
                     '@type' => 'ListItem',
                     'position' => $index + 1,
                     'item' => [
-                        '@id' => $breadcrumb['url'],
+                        '@id' => $url,
                         'name' => ucfirst($breadcrumb['label'])
                     ]
                 ];
