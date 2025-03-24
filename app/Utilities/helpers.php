@@ -965,13 +965,6 @@ if (!function_exists('translation')) {
                         $currencies = $redisService->get('currencies');
                     }
                     $country = Country::where('iso2', $data['country'])->first();
-                    $redisService = new ClientRedisService;
-                    $currencies = $redisService->get('currencies');
-                    if (!$currencies) {
-                        $currencyCacheService = new CurrencyCacheService;
-                        $currencyCacheService->updateCache('Currency');
-                        $currencies = $redisService->get('currencies');
-                    }
                     $currencyInfo = collect($currencies)->firstWhere('code', $country->currency);
                 }
                 session(['selectedCurrency' => $currencyInfo]);
