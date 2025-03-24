@@ -22,7 +22,7 @@ class CurrencySwitcher extends Component
         $this->displayCurrencySwitcher = $agencyCurrency->display_currency_switcher ?? false;
         $this->displayStickyCurrencySwitcher = $agencyCurrency->sticky_switcher ?? false;
         $this->currencies = Currency::all();
-        $this->exchangeCurrency = $agencyCurrency->exchange_rate;
+        $this->exchangeCurrency = $agencyCurrency->exchange_rate ?? null;
         // Filter currencies to only include those with exchange rates
         if ($this->exchangeCurrency) {
             $exchangeRates = json_decode($this->exchangeCurrency, true) ?? [];
