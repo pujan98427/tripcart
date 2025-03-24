@@ -1315,7 +1315,15 @@
     (function() {
         let isInitialized = false;
         const roundOffDiscount = parseInt("{{ $roundOffDiscount }}");
-
+        window.calculateSavingPercentage = function(firstPrice, SecondPrice) {
+            if (firstPrice && SecondPrice) {
+                if (roundOffDiscount === 1) {
+                    return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
+                }
+                return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
+            }
+            return 0;
+        };
         // Function to check URL parameters
         function hasFilterParams() {
             const urlParams = new URLSearchParams(window.location.search);
@@ -1342,16 +1350,6 @@
             // First load noUiSlider script
             const script = document.createElement('script');
             script.src = "{{ isDevEnv() ? asset('noUiSlider/dist/nouislider.min.js') :  secure_asset('noUiSlider/dist/nouislider.min.js') }}";
-
-            window.calculateSavingPercentage = function(firstPrice, SecondPrice) {
-                if (firstPrice && SecondPrice) {
-                    if (roundOffDiscount === 1) {
-                        return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
-                    }
-                    return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
-                }
-                return 0;
-            };
 
             script.onload = function() {
                 isInitialized = true;
