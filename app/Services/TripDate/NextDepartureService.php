@@ -4,7 +4,9 @@ namespace App\Services\TripDate;
 
 
 use App\Models\Agency;
+use App\Models\Trip;
 use App\Models\TripDate;
+use App\Models\TripPrice;
 use App\Services\BlockDateService;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -27,9 +29,29 @@ class NextDepartureService extends NextDepartureRepeatDateService
     public static function dates(string|int $id, $limit=2)
     {
         static::$limit = $limit;
-        $dates = DateService::$dates;
+        $trip = Trip::with([
+            'packages:id,name,slug,is_default,trip_id',
+            'defaultCategoryPrice',
+        ])
+            ->where('id', $id)
+            ->first();
 
-        return static::expandDates($dates);
+        $dates = TripDate::query()
+            ->with([
+                'prices.groupDiscounts',
+                'timeSlot',
+                'prices.priceCategory',
+                'prices.tripPackage:id,slug',
+                'trip:id,slug,type,package_type',
+                'trip.defaultCategoryPrice',
+                'defaultCategoryPrice:id,selling_price,crossed_price,group_discount_type,trip_date_id',
+                'defaultCategoryPrice.groupDiscounts:id,price,group_name',
+            ])
+            ->where('trip_id', $id)
+            ->where('starting_at', '<=', now()->addMonths(config('travel-saas-agent.trip_date_allowed_months')))
+            ->get();
+
+        return static::expandDates($trip, $dates);
     }
 
 
@@ -88,7 +110,7 @@ class NextDepartureService extends NextDepartureRepeatDateService
      * @param TripDate|Collection|null $dates
      * @return array
      */
-    private static function expandDates(TripDate|Collection|null $dates, bool $hasGroupDiscount = false): array
+    private static function expandDates($trip, TripDate|Collection|null $dates, bool $hasGroupDiscount = false): array
     {
         $expandedDates = collect();
 
@@ -97,17 +119,17 @@ class NextDepartureService extends NextDepartureRepeatDateService
         }
 
         $startingDateAfterBuffer = static::$bufferDurationType == 'day' ? now()->addDays(static::$bufferDuration ) : now()->addHours(static::$bufferDuration);
-        $dates->each(function ($date) use (&$expandedDates, &$hasGroupDiscount, $startingDateAfterBuffer) {
+        $dates->each(function ($date) use (&$expandedDates, &$hasGroupDiscount, $startingDateAfterBuffer, $trip) {
 //            $date->prices->each(function ($_date) use (&$hasGroupDiscount){
 //                if(count($_date->groupDiscounts) > 0 && !$hasGroupDiscount){
 //                    $hasGroupDiscount = true;
 //                }
 //            });
             if (!$date->repeat_enabled && (static::$bufferDuration == 0 || $date->starting_at->gte($startingDateAfterBuffer))) {
-                $expandedDates->push(static::provisionDatePrice($date)->straightDate($date->starting_at, $date));
+                $expandedDates->push(static::provisionDatePrice($date)->straightDate($date->starting_at, $date, $trip));
             }
             if ($date->repeat_enabled) {
-                $expandedDates->push(...static::provisionDatePrice($date)->repeatedDate($date, $hasGroupDiscount));
+                $expandedDates->push(...static::provisionDatePrice($date)->repeatedDate($date, $trip, $hasGroupDiscount));
             }
         });
 
@@ -118,7 +140,7 @@ class NextDepartureService extends NextDepartureRepeatDateService
         });
 
         $blockDateService = new BlockDateService();
-        $expandedDates = $blockDateService->getUnBlockedDatesOnly($expandedDates, static::$tripSlug);
+        $expandedDates = $blockDateService->getUnBlockedDatesOnly($expandedDates, $trip);
         $expandedDates = $expandedDates->reject(null)
             ->sortBy([fn (array $a, array $b) => Carbon::parse($a['start']['date']) <=> Carbon::parse($b['start']['date'])]);
         $sortedDates = $expandedDates->sortBy(function ($date) { return $date['date']; });

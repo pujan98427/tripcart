@@ -41,13 +41,12 @@ class NextDepartureRepeatDateService
      * @param TripDate $tripDate
      * @return array
      */
-    public static function straightDate(Carbon|string $startingDate, TripDate $tripDate): array
+    public static function straightDate(Carbon|string $startingDate, TripDate $tripDate, $trip): array
     {
         if (!$startingDate instanceof Carbon) {
             $startingDate = Carbon::parse($startingDate);
         }
 
-        $trip = DateService::$trip;
 
         // Get available pax for the date
         $availabilityCount = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'));
@@ -78,7 +77,7 @@ class NextDepartureRepeatDateService
      * @param TripDate $date
      * @return array
      */
-    public static function repeatedDate(TripDate $date, bool $hasGroupDiscount = false): array
+    public static function repeatedDate(TripDate $date, $trip, bool $hasGroupDiscount = false): array
     {
         $decodedRepeat = json_decode($date->repeats);
 
@@ -115,7 +114,7 @@ class NextDepartureRepeatDateService
         $producedDates = [];
 
         foreach ($repeatingDates as $da) {
-            $producedDates[] = static::straightDate($da, $date);
+            $producedDates[] = static::straightDate($da, $date, $trip);
         }
 
         return $producedDates;

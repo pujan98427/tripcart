@@ -17,6 +17,8 @@ use Illuminate\Support\Str;
 
 class BookingService extends SetterService
 {
+    private static \Illuminate\Support\Collection $dateAvailableBookingCount;
+
     /**
      * Verify the tour total price from the client matches the server-side resource amounts.
      *
@@ -260,7 +262,17 @@ class BookingService extends SetterService
     {
 //        $bookingsCount = self::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate);
         $startAt       = $startingDate."00:00:00";
-        $bookingsCount = DateService::$dateAvailableBookingCount
+
+        if (!isset(static::$dateAvailableBookingCount)) {
+            static::$dateAvailableBookingCount = DB::table('trip_booking_status')
+                ->where([
+                    'trip_id' => $tripDate->trip_id,
+                    'trip_date_id' => $tripDate->id,
+                ])
+                ->get();
+        }
+
+        $bookingsCount = static::$dateAvailableBookingCount
             ->where('starts_at', $startAt)
             ->first()
             ->booking_count ?? 0;
