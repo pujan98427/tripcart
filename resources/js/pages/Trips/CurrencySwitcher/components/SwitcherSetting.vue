@@ -100,12 +100,8 @@ onMounted(() => {
         agencyCurrency.value.currency_exchange_provider_api_key;
 
     agencyCurrency.value = currencyStore.agencyCurrency;
+    updateProvider(agencyCurrency.value.exchange_provider_id);
 });
-
-// onMounted(async () => {
-//     await currencyStore.dispatchGetCurrency();
-
-// });
 </script>
 
 <template>
