@@ -258,6 +258,13 @@
                                                             alt="xendit image" />
                                                     @endif
 
+                                                    @if ($paymentGateway->name == 'Razor Pay')
+                                                        <img loading="lazy" width="154" height="28"
+                                                            class="max-h-[28px] object-contain"
+                                                            src="{{ asset('images/payment/payWithRazorPay.png') }}"
+                                                            alt="razor pay image" />
+                                                    @endif
+
                                                         @if (
                                                             $paymentGateway->name != 'Stripe' &&
                                                                 $paymentGateway->name != 'Nabil Bank' &&
@@ -265,7 +272,8 @@
                                                                 $paymentGateway->name != 'Himalayan Bank' &&
                                                                 $paymentGateway->name != 'Xendit' &&
                                                                 $paymentGateway->name != 'Cybersource' &&
-                                                                $paymentGateway->name != 'Global IME')
+                                                                $paymentGateway->name != 'Global IME' &&
+                                                                $paymentGateway->name != 'Razor Pay')
                                                             <img loading="lazy" width="32" height="32"
                                                                 class="max-h-32" src="{{ asset($paymentGateway['icon']) }}"
                                                                 alt="payment image" />
@@ -336,6 +344,8 @@
                             </form>
                             <x-button class="py-3 w-full px-4" id="Authorize-net"
                                 style="display: none;">{{ $translations['Book Now'] }}</x-button>
+                            <x-button class="py-3 w-full px-4" id="rzp-button1"
+                                style="display: none;">{{ $translations['Book Now'] }}</x-button>
                         </div>
                     </div>
                 </div>
@@ -369,7 +379,12 @@
         <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" charset="utf-8" id="authorizenet-acceptui-js">
         </script>
     @endif
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script>
+        let totalPrice = null;
+        Livewire.on('totalPriceCalculated', function(total) {
+            totalPrice = total;
+        });
         const checkoutLoader = document.querySelector('.loader');
         window.anetResponseHandler = response => {
             if (response.messages.resultCode === "Error") {
@@ -391,6 +406,7 @@
         function paymentFormUpdate(opaqueData) {
             document.querySelector('#paymentButton').style.display = 'block';
             document.querySelector('#Authorize-net').style.display = 'none';
+            document.querySelector('#rzp-button1').style.display = 'none';
             document.querySelector('input[name="transaction_details"]').value = JSON.stringify(opaqueData);
             document.getElementById('checkout-form').submit();
         }
@@ -573,8 +589,18 @@
                     document.querySelector('#paymentButton').style.display = 'none';
                     document.querySelector('#Authorize-net').style.display = 'block';
                 }
+            } else if (type == 'razor_pay') {
+                if (!validationCheck()) {
+                    document.querySelector('#paymentButton').style.display = 'none';
+                    document.querySelector('#rzp-button1').style.display = 'block';
+                } else {
+                    clearFormData();
+                    document.querySelector('#paymentButton').style.display = 'none';
+                    document.querySelector('#rzp-button1').style.display = 'block';
+                }
             } else {
                 document.querySelector('#Authorize-net').style.display = 'none';
+                document.querySelector('#rzp-button1').style.display = 'none';
                 document.querySelector('#paymentButton').style.display = 'block';
             }
             Livewire.dispatch('change-payment-method', {
@@ -586,6 +612,73 @@
             if (!validationCheck()) {
 
                 document.querySelector('#AcceptUI').click();
+            }
+        });
+        document.querySelector('#rzp-button1').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (!validationCheck()) {
+
+                // sending the total price to the razor pay in smallest units as per the documentation
+                const currencyExponents = {
+                    "AED": 2, "ALL": 2, "AMD": 2, "ARS": 2, "AUD": 2, "AWG": 2, "AZN": 2,
+                    "BAM": 2, "BBD": 2, "BDT": 2, "BGN": 2, "BHD": 3, "BIF": 0, "BMD": 2,
+                    "BND": 2, "BOB": 2, "BRL": 2, "BSD": 2, "BTN": 2, "BWP": 2, "BZD": 2,
+                    "CAD": 2, "CHF": 2, "CLP": 0, "CNY": 2, "COP": 2, "CRC": 2, "CUP": 2,
+                    "CVE": 2, "CZK": 2, "DJF": 0, "DKK": 2, "DOP": 2, "DZD": 2, "EGP": 2,
+                    "ETB": 2, "EUR": 2, "FJD": 2, "GBP": 2, "GHS": 2, "GIP": 2, "GMD": 2,
+                    "GNF": 0, "GTQ": 2, "GYD": 2, "HKD": 2, "HNL": 2, "HRK": 2, "HTG": 2,
+                    "HUF": 2, "IDR": 2, "ILS": 2, "INR": 2, "IQD": 3, "ISK": 0, "JMD": 2,
+                    "JOD": 3, "JPY": 0, "KES": 2, "KGS": 2, "KHR": 2, "KMF": 0, "KRW": 0,
+                    "KWD": 3, "KYD": 2, "KZT": 2, "LAK": 2, "LKR": 2, "LRD": 2, "LSL": 2,
+                    "MAD": 2, "MDL": 2, "MGA": 2, "MKD": 2, "MMK": 2, "MNT": 2, "MOP": 2,
+                    "MUR": 2, "MVR": 2, "MWK": 2, "MXN": 2, "MYR": 2, "MZN": 2, "NAD": 2,
+                    "NGN": 2, "NIO": 2, "NOK": 2, "NPR": 2, "NZD": 2, "OMR": 3, "PEN": 2,
+                    "PGK": 2, "PHP": 2, "PKR": 2, "PLN": 2, "PYG": 0, "QAR": 2, "RON": 2,
+                    "RSD": 2, "RUB": 2, "RWF": 0, "SAR": 2, "SCR": 2, "SEK": 2, "SGD": 2,
+                    "SLL": 2, "SOS": 2, "SSP": 2, "SVC": 2, "SZL": 2, "THB": 2, "TND": 3,
+                    "TRY": 2, "TTD": 2, "TWD": 2, "TZS": 2, "UAH": 2, "UGX": 0, "USD": 2,
+                    "UYU": 2, "UZS": 2, "VND": 0, "VUV": 0, "XAF": 0, "XCD": 2, "XOF": 0,
+                    "XPF": 0, "YER": 2, "ZAR": 2, "ZMW": 2
+                };
+
+                if(!currencyExponents.hasOwnProperty("{{ $currencySymbol }}")){
+                    alert("{{ $currencySymbol }} is not supported by Razor Pay");
+                    return;
+                }
+                const razorPayOptions = {
+                    "key": "{{ $razor_pay_keys && $razor_pay_keys['key_id'] ? $razor_pay_keys['key_id'] : '' }}",
+                    "amount": totalPrice * Math.pow(10, currencyExponents["{{ $currencySymbol }}"]),
+                    "currency": "{{ $currencySymbol }}",
+                    "name": "{{ $trip->name }}",
+                    "description": "Booking for {{ $trip->name }}",
+                    "image": "{{ getAgencyLogo() ?? '' }}",
+                    "handler": function (response){
+                        // sending the payment id for verification of payment
+                        const hiddenInput = document.createElement('input');
+                        hiddenInput.type = 'hidden';
+                        hiddenInput.name = 'razorpay_payment_id';
+                        hiddenInput.value = response.razorpay_payment_id;
+                        document.getElementById('checkout-form').appendChild(hiddenInput);
+                        if(response && response.razorpay_payment_id){
+                            checkoutLoader.style.display = "flex";
+                            document.getElementById('checkout-form').submit();
+                        }
+                    },
+                    "prefill": {
+                        "name": "",
+                        "email": "",
+                        "contact": ""
+                    },
+                    "notes": {
+                        "address": "Additional Information"
+                    },
+                    "theme": {
+                        "color": "#3399cc"
+                    }
+                };
+
+                const rzp1 = new Razorpay(razorPayOptions);
+                rzp1.open(); 
             }
         });
     </script>

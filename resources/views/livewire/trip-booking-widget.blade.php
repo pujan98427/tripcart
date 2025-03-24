@@ -46,119 +46,161 @@
 ])
 <div class="h-full ">
     {{-- x-data="{ widgetSticky: false }" :class="{ 'sticky top-6': widgetSticky }" --}}
-    <div
-        class=" rounded-[32px]  px-6  pb-6 border bg-[rgb(var(--white-color))] relative transition-all duration-300 ease-in-out border-[rgb(var(--base-color-30))] z-[1] shadow-6  booking-widget {{ !($rating_value && $review_count) && !$whatsapp_info  ? 'sticky top-6' : ''}} {{ ($pricing['starting_price'] > $pricing['discount_price']) ? 'pt-8' : 'pt-6' }}">
-        @if ($pricing['discount_percentage'] > 0)
-            <div class="  trip-discount-badge absolute h-[150px] w-[150px] overflow-hidden -right-[10px] -top-[10px]
-                before:top-0 before:left-[33px] before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
-                    after:bottom-[33px] after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A] trip-badge
-                ">
-                <span class="bg-[#FF754C] text-center absolute text-[12px] font-bold  -left-[25px] w-[255px] rotate-45 top-[30px] text-[rgb(var(--white-color))] px-[10px] py-[6px]
-                    ">{{ $pricing['discount_percentage'] }}% {{ $translations['Off'] }}</span>
+    <div class="booking-widget">
+        <div
+            class=" rounded-[32px]  px-6  pb-6 border bg-[rgb(var(--white-color))] relative transition-all duration-300 ease-in-out border-[rgb(var(--base-color-30))] z-[1] shadow-6 {{ !($rating_value && $review_count) && !$whatsapp_info  ? 'sticky top-6' : ''}} {{ ($pricing['starting_price'] > $pricing['discount_price']) ? 'pt-8' : 'pt-6' }}">
+            @if ($pricing['discount_percentage'] > 0)
+                <div class="  trip-discount-badge absolute h-[150px] w-[150px] overflow-hidden -right-[10px] -top-[10px]
+                    before:top-0 before:left-[33px] before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
+                        after:bottom-[33px] after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A] trip-badge
+                    ">
+                    <span class="bg-[#FF754C] text-center absolute text-[12px] font-bold  -left-[25px] w-[255px] rotate-45 top-[30px] text-[rgb(var(--white-color))] px-[10px] py-[6px]
+                        ">{{ $pricing['discount_percentage'] }}% {{ $translations['Off'] }}</span>
+                </div>
+            @endif
+            @if(isCurrencySwitcherEnabled())
+                <livewire:currency-switcher />
+            @endif
+            <div class="flex gap-x-5 gap-y-3 flex-wrap">
+                @foreach($priceCategories as $priceCategory)
+                    @if($priceCategory['crossed_price'] > $priceCategory['selling_price'])
+                        <div class="trip-price">
+                            <span class="text-tc_sm font-semibold mb-1"> {{ $translations['From'] }} <del
+                                    class="text-alert-red crossed-price">
+                                    {{ formatCurrency($priceCategory['crossed_price']) }}
+                                </del></span>
+                            <strong class="{{($pricing['starting_price'] > $pricing['discount_price']) ? 'text-tc_2xl' : 'text-tc_4xl' }} text-[rgb(var(--base-color-100))] block discount-price">
+                                {{ formatCurrency($priceCategory['selling_price']) }} <span class="text-[rgba(var(--base-color-70),0.4)] align-middle font-normal text-[16px]"> /{{ $priceCategory['label'] }}</span>
+                            </strong>
+                        </div>
+                    @endif
+                @endforeach
             </div>
-        @endif
-        @if($pricing['starting_price'])
-            <div class="trip-price">
-                @if($pricing['starting_price'] > $pricing['discount_price'])
-                <span class="text-tc_sm font-semibold mb-1"> {{ $translations['From'] }} <del
-                        class="text-[rgba(var(--base-color-70),0.4)] crossed-price">{{$currency}}{{$pricing['starting_price']}}</del></span>
-                @endif
-                <strong class="{{($pricing['starting_price'] > $pricing['discount_price']) ? 'text-tc_2xl' : 'text-tc_4xl' }} text-[rgb(var(--base-color-100))] block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
-            </div>
-        @endif
-        @if ($rating_value && $review_count)
-            <a href="#review" class="flex gap-2  group items-center flex-wrap flex-row {{ $pricing['starting_price'] ? 'mt-2' : ''}} ">
-                <span class="relative">
-                    <span class="whitespace-nowrap text-base-30 -space-x-[4px]">
-                        @for ($i = 0; $i < 5 ; $i++) <span class="inline-block align-middle">
+            @if ($rating_value && $review_count)
+                <a href="#review" class="flex gap-2  group items-center flex-wrap flex-row {{ $pricing['starting_price'] ? 'mt-2' : ''}} ">
+                    <span class="relative">
+                        <span class="whitespace-nowrap text-base-30 -space-x-[4px]">
+                            @for ($i = 0; $i < 5 ; $i++) <span class="inline-block align-middle">
+                                <x-svgs.StarSvg />
+                        </span>
+                        @endfor
+                    </span>
+                    <span class="absolute top-0 left-0 -space-x-[4px] overflow-hidden whitespace-nowrap text-[#FEC84B]"
+                        style="width: {{ ($rating_value/ 5) * 100 }}%;">
+                        @for ($i = 0; $i < $rating_value ; $i++) <span class="inline-block align-middle">
                             <x-svgs.StarSvg />
                     </span>
                     @endfor
-                </span>
-                <span class="absolute top-0 left-0 -space-x-[4px] overflow-hidden whitespace-nowrap text-[#FEC84B]"
-                    style="width: {{ ($rating_value/ 5) * 100 }}%;">
-                    @for ($i = 0; $i < $rating_value ; $i++) <span class="inline-block align-middle">
-                        <x-svgs.StarSvg />
-                </span>
-                @endfor
-                </span>
-                </span>
-                <span class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
-                    {{ $review_count }} {{ $review_count > 1 ? $translations['reviews'] : $translations['review'] }}
-                </span>
-            </a>
-        @endif
-        @if(!blank(data_get($highlight, 'blocks.0.data.items')))
-            <div
-                class="list-none  price-highlights text-tc_xs font-medium space-y-2 {{ $rating_value && $review_count  ? 'mt-4' : (!$rating_value && !$review_count && $pricing['starting_price'] ? 'mt-6' : '')  }}">
-                {{--
-                <x-editor-description :content="json_encode($highlight)" />--}}
-                <div id="editorJsBookingWidget{{$index}}"></div>
-                <textarea type="hidden" id="blocksBookingWidget{{$index}}" class="hidden" name="blocks"
-                    hidden>{{ json_encode($highlight) }}</textarea>
-            </div>
-        @else
-            <ul class="list-none  price-highlight space-y-3 {{ $rating_value && $review_count  ? 'mt-4' : (!$rating_value && !$review_count && $pricing['starting_price'] ? 'mt-6' : '')  }}" >
-                <li class="flex items-start gap-3 text-tc_xs font-medium">
-                    <span class="text-[#58C27D]">
-                        <x-svgs.CheckCicleBrokenSvg />
-                    </span>Best Price Guaranteed
-                </li>
-                <li class="flex items-start gap-3 text-tc_xs font-medium">
-                    <span class="text-[#58C27D]">
-                        <x-svgs.CheckCicleBrokenSvg />
-                    </span>Professional Local Guide
-                </li>
-                <li class="flex items-start gap-3 text-tc_xs font-medium">
-                    <span class="text-[#58C27D]">
-                        <x-svgs.CheckCicleBrokenSvg />
-                    </span>Your Happiness Guaranteed
-                </li>
+                    </span>
+                    </span>
+                    <span class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
+                        {{ $review_count }} {{ $review_count > 1 ? $translations['reviews'] : $translations['review'] }}
+                    </span>
+                </a>
+            @endif
+            @if(!blank(data_get($highlight, 'blocks.0.data.items')))
+                <div
+                    class="list-none  price-highlights text-tc_xs font-medium space-y-2 {{ $rating_value && $review_count  ? 'mt-4' : (!$rating_value && !$review_count && $pricing['starting_price'] ? 'mt-6' : '')  }}">
+                    {{--
+                    <x-editor-description :content="json_encode($highlight)" />--}}
+                    <div id="editorJsBookingWidget{{$index}}"></div>
+                    <textarea type="hidden" id="blocksBookingWidget{{$index}}" class="hidden" name="blocks"
+                        hidden>{{ json_encode($highlight) }}</textarea>
+                </div>
+            @else
+                <ul class="list-none  price-highlight space-y-3 {{ $rating_value && $review_count  ? 'mt-4' : (!$rating_value && !$review_count && $pricing['starting_price'] ? 'mt-6' : '')  }}" >
+                    <li class="flex items-start gap-3 text-tc_xs font-medium">
+                        <span class="text-[#58C27D]">
+                            <x-svgs.CheckCicleBrokenSvg />
+                        </span>Best Price Guaranteed
+                    </li>
+                    <li class="flex items-start gap-3 text-tc_xs font-medium">
+                        <span class="text-[#58C27D]">
+                            <x-svgs.CheckCicleBrokenSvg />
+                        </span>Professional Local Guide
+                    </li>
+                    <li class="flex items-start gap-3 text-tc_xs font-medium">
+                        <span class="text-[#58C27D]">
+                            <x-svgs.CheckCicleBrokenSvg />
+                        </span>Your Happiness Guaranteed
+                    </li>
+                </ul>
+            @endif
+            {{-- @endfor --}}
             </ul>
-        @endif
-        {{-- @endfor --}}
-        </ul>
-        @if ($isChooseDateButtonEnabled)
-        @if($tripType == 'single day')
-            @if(!$show_custom_booking_link)
-                @if($preview)
-                    <x-button class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                        {{ $translations['Choose your date'] }}
-                    </x-button>
+            @if ($isChooseDateButtonEnabled)
+            @if($tripType == 'single day')
+                @if(!$show_custom_booking_link)
+                    @if($preview)
+                        <x-button class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
+                            {{ $booking_button_label ?? $translations['Choose your date'] }}
+                        </x-button>
+                    @else
+                        <x-button x-on:click="toggleDate = !toggleDate"
+                        class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
+                            {{ $booking_button_label ?? $translations['Choose your date'] }}
+                        </x-button>
+                    @endif
                 @else
-                    <x-button x-on:click="toggleDate = !toggleDate"
-                    class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                        {{ $translations['Choose your date'] }}
-                    </x-button>
+                    @if ($show_custom_booking_link)
+                    <livewire:custom-booking-link
+                        :custom_booking_link="$custom_booking_link"
+                        :translations="$translations"
+                        :show_custom_booking_link="$show_custom_booking_link"
+                        parentClass='mt-6 booking-widget-custom-link'
+                        anchorClass='w-full'
+                    />
+                    @endif
                 @endif
             @else
-                @if ($show_custom_booking_link)
-                <livewire:custom-booking-link
-                    :custom_booking_link="$custom_booking_link"
-                    :translations="$translations"
-                    :show_custom_booking_link="$show_custom_booking_link"
-                    parentClass='mt-6 booking-widget-custom-link'
-                    anchorClass='w-full'
-                />
-                @endif
+            <x-button link="true" href="#availability"
+                class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
+                    {{ $booking_button_label ?? $translations['Choose your date'] }}                    
+            </x-button>
             @endif
-        @else
-        <x-button link="true" href="#availability"
-            class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-            {{ $translations['Choose your date'] }}
-        </x-button>
-        @endif
-        @endif
-        @if($inquiryFormInfo)
-        <x-button type="button" id="ask-qstn-btn" x-on:click="loadRecaptcha(); modal = !modal" outline="true"
-            class="py-3 inquire-btn w-full px-4  {{!$isChooseDateButtonEnabled ? 'mt-6' : 'mt-4'}} ">
-            {{$inquiryFormInfo['button_label']??'Ask a Question'}}
-        </x-button>
+            @endif
+            @if($inquiryFormInfo)
+            <x-button type="button" id="ask-qstn-btn" x-on:click="loadRecaptcha(); modal = !modal" outline="true"
+                class="py-3 inquire-btn w-full px-4  {{!$isChooseDateButtonEnabled ? 'mt-6' : 'mt-4'}} ">
+                {{$inquiryFormInfo['button_label']??'Ask a Question'}}
+            </x-button>
+            @endif
+        </div>
+        @if ($whatsapp_info && $whatsapp_info->sticky)
+            <div class="bg-[rgb(var(--white-color))] mt-8 px-6 py-8 rounded-[32px] shadow-6 border border-[rgb(var(--base-color-20))]">
+                <div class="grid gap-3 text-center text-[rgb(var(--base-color-100))]">
+                    @if ($whatsapp_info->galleryable)
+                    <img
+                        loading="lazy"
+                        src="/{{ $whatsapp_info->galleryable->image->full_path }}"
+                        class="block rounded-full h-14 w-14 aspect-square object-cover mx-auto"
+                        width="{{ $whatsapp_info->galleryable->image->width }}"
+                        height="{{ $whatsapp_info->galleryable->image->height }}"
+                    />
+                    @endif
+                    @if ($whatsapp_info->name)
+                        <span class="text-tc_base font-semibold leading-7">
+                            {{ $whatsapp_info->name }}
+                        </span>
+                    @endif
+                    <div class="space-y-1">
+                        @if ($whatsapp_info->tagline)
+                            <p class="text-tc_sm leading-6 ">
+                                {{ $whatsapp_info->tagline }}
+                            </p>
+                        @endif
+                        <a href="{{ $whatsapp_info->whatsapp_link }}" target="_blank" rel="nofollow noopener" class="flex items-center justify-center gap-2 text-tc_2xl font-semibold leading-9 hover:text-[rgb(var(--primary-color-100))] transition-colors">
+                        <x-svgs.WhatsappSvg/>
+                            {{ $whatsapp_info->number }}
+                        </a>
+                    </div>
+                </div>
+            </div>
         @endif
     </div>
 
     @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews || $whatsapp_info)
-    @if ($whatsapp_info)
+    @if ($whatsapp_info && !$whatsapp_info->sticky)
     <div class="bg-[rgb(var(--white-color))] mt-8 px-6 py-8 rounded-[32px] shadow-6 border border-[rgb(var(--base-color-20))]">
         <div class="grid gap-3 text-center text-[rgb(var(--base-color-100))]">
             @if ($whatsapp_info->galleryable)

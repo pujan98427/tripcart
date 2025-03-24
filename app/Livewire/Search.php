@@ -69,9 +69,9 @@ class Search extends Component
     public $userId;
 
     public $searchKey = '';
-    public $sortField = 'created_at';
+    public $sortField = 'published_on';
     public $sortDirection = 'desc';
-    public $sorting = 'created_at,desc';
+    public $sorting = 'published_on,desc';
 
     public $showAllActivityFilters = false;
     public $showAllActivityFiltersText = 'Show All';

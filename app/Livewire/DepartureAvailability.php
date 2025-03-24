@@ -32,7 +32,7 @@ class DepartureAvailability extends Component
     {
         $this->pricing         = $pricing;
         $this->dates           = $dates;
-        $this->currency        = $currency;
+        $this->currency        = formatCurrency();
         $this->groupDiscounts  = $groupDiscounts;
         $this->cutOfTime       = $cutOfTime;
         $this->cutOfUnit       = $cutOfUnit;
@@ -83,7 +83,7 @@ class DepartureAvailability extends Component
                 $date_block['translated_end_date'] = $date_explode[0] . ' ' . $translations[$date_explode[1]] . ' ' . $date_explode[2];
 
                 //                update price and discount_percentage
-//                $date_block['price']['discount_percentage'] = $date_block['price']['discount'] ? roundOff((($date_block['price']['discount'] / $date_block['price']['crossed'])) * 100) : 0;
+                //                $date_block['price']['discount_percentage'] = $date_block['price']['discount'] ? roundOff((($date_block['price']['discount'] / $date_block['price']['crossed'])) * 100) : 0;
                 //                manipulate group_size_details
                 if (!empty($date_block['price']['group_size_details'])) {
                     foreach ($date_block['price']['group_size_details'] as &$group_size_detail) {

@@ -125,10 +125,10 @@
                                     <span class="text-tc_xxs font-medium whitespace-nowrap leading-6">{{ $translations['From'] }}</span>
                                     @if ($tripPrice->crossed_price)
                                         <del
-                                            class="text-tc_xs text-alert-red leading-6">{{ $currency . $tripPrice->crossed_price }}</del>
+                                            class="text-tc_xs text-alert-red leading-6">{{ formatCurrency($tripPrice->crossed_price)  }}</del>
                                     @endif
                                     <span class="text-tc_xs font-bold text-[rgb(var(--base-color-100))] leading-6">
-                                        {{ $currency . $tripPrice->selling_price }}
+                                        {{ formatCurrency($tripPrice->selling_price) }}
                                         /{{ $tripPrice->TripPriceCategory?->label }}
                                     </span>
                                 </div>

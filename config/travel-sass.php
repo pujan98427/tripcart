@@ -115,6 +115,7 @@ return [
         'encryption' => env('SECONDARY_MAIL_ENCRYPTION', 'tls'),
         'username' => env('SECONDARY_MAIL_USERNAME', 'notifications@ontripcart.com'),
         'password' => env('SECONDARY_MAIL_PASSWORD', '54b690df89e35fd360bbdde1'),
+        'from_address' => env('SECONDARY_MAIL_FROM_ADDRESS', 'notifications@ontripcart.com'),
     ],
     /**
      *     Google Tag Manager

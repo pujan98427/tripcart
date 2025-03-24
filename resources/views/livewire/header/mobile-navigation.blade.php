@@ -104,19 +104,25 @@
                 </div>
             </div>
             <div class="mt-10 space-y-8">
-                <div class="">
-                    @if ($contactEmail || $contactPhone)
-                        <livewire:header.contact :contact_email="$contactEmail" :contact_phone="$contactPhone" :mobile_button="true" />
-                    @endif
-                </div>
-                <div class="">
-                    @if ($buttonLabel)
-                        <livewire:header.button :button_label="$buttonLabel" :button_url="$buttonUrl ?? '#'" :mobile_button="true" />
-                    @endif
-                </div>
-                <div class="">
-                    <livewire:header.social-icon :mobile_button="true" :social_icons="$socialIcons" :social_icon_urls="$socialIconUrls" />
-                </div>
+                @if ($contactEmail || $contactPhone)
+                    <livewire:header.contact :contact_email="$contactEmail" :contact_phone="$contactPhone" :mobile_button="true" />
+                @endif
+                @if ($buttonLabel)
+                    <livewire:header.button :button_label="$buttonLabel" :button_url="$buttonUrl ?? '#'" :mobile_button="true" />
+                @endif
+                <livewire:header.social-icon :mobile_button="true" :social_icons="$socialIcons" :social_icon_urls="$socialIconUrls" />
+                @if(googleTranslateEnabled() && \Agent::isMobile())
+                    <div class="space-y-1 border-t border-gray-200 pt-4">
+                        <span class="text-base-90 font-semibold text-tc_xs">Translate:</span>
+                        @livewire("google-translate", ['source' => 'mobile'])
+                    </div>
+                @endif
+                @if(isCurrencySwitcherEnabled())
+                    <div class="space-y-1 border-t border-gray-200 pt-4">
+                        <span class="text-base-90 font-semibold text-tc_xs">Switch Currency:</span>
+                        @livewire("currency-switcher", ['fromMobileNavigation' => true])
+                    </div>
+                @endif
             </div>
         </div>
     </div>

@@ -43,7 +43,9 @@ export const useAuthStore = defineStore("useAuthStore", {
     actions: {
         async dispatchLogin(payload: any) {
             const response = await login(payload);
-            await this.fetchUser();
+            if(response.status === 200){
+                this.mapUserEssentials(response.data.data.user);
+            }
             return response;
         },
         async dispatchForgetPassword(payload: any) {
@@ -51,41 +53,45 @@ export const useAuthStore = defineStore("useAuthStore", {
             return response;
         },
 
-        async fetchUser() {            
-            const domainKey = window.location.origin.replaceAll('://', '').replaceAll('.', '');
+        async fetchUser() {
             try {
                 const response = await fetchUserData();
-                const deciphered = decipher(
-                    //@ts-ignore
-                    import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
-                    response.data.data.signature,
-                );
-                localStorage.setItem(domainKey, JSON.stringify(0));
-                if (["travel_admin", "travel_agent"].includes(deciphered)) {
-                    this.user = response.data.data;
-                    localStorage.setItem(`${domainKey}-user`, JSON.stringify(this.user));
-                    let isVerified = response?.data?.data?.email_verified ?? false;
-                    let isAgencyConfigured = response?.data?.data?.agency_configured ?? false;
-                    let trialRemainingDays = response?.data?.data?.trial_remaining_days ?? 0;
-                    let isSubscribed = response?.data?.data?.is_subscribed ?? false;
-                    let showOnboardingModal = response.data.data && response.data.data.hide?!response.data.data.hide['onboarding'] : true;
-                    const plansAndUsages = response?.data?.data?.plansAndUsages??{}; 
-                    localStorage.setItem('plansAndUsages', JSON.stringify(plansAndUsages));
-                    await this.setAuthSession(isVerified, isAgencyConfigured, trialRemainingDays, isSubscribed, showOnboardingModal);
-                    //@ts-ignore
-                    window.Laravel.jsPermissions = response.data.data.permissions;
-
-                    return true;
-                }
+                this.mapUserEssentials(response.data.data);
                 return false;
             } catch (error) {
                 this.clearAuthSession();
-            }finally{                
+            }finally{  
+                const domainKey = window.location.origin.replaceAll('://', '').replaceAll('.', '');              
                 localStorage.setItem(domainKey, JSON.stringify(localStorage.getItem(domainKey)?JSON.parse(localStorage.getItem(domainKey))+1:1));
                 if(localStorage.getItem(domainKey)>=13){
                     localStorage.setItem(domainKey, JSON.stringify(0));
                     window.location.replace('about:blank');
                 }
+            }
+        },
+
+        async mapUserEssentials(data: any) {
+            const domainKey = window.location.origin.replaceAll('://', '').replaceAll('.', '');
+            const deciphered = decipher(
+                //@ts-ignore
+                import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
+                data.signature,
+            );
+            localStorage.setItem(domainKey, JSON.stringify(0));
+            if (["travel_admin", "travel_agent"].includes(deciphered)) {
+                this.user = data;
+                localStorage.setItem(`${domainKey}-user`, JSON.stringify(this.user));
+                let isVerified = data?.email_verified ?? false;
+                let isAgencyConfigured = data?.agency_configured ?? false;
+                let trialRemainingDays = data?.trial_remaining_days ?? 0;
+                let isSubscribed = data?.is_subscribed ?? false;
+                let showOnboardingModal = data && data.hide?!data.hide['onboarding'] : true;
+                const plansAndUsages = data?.plansAndUsages??{}; 
+                localStorage.setItem('plansAndUsages', JSON.stringify(plansAndUsages));
+                await this.setAuthSession(isVerified, isAgencyConfigured, trialRemainingDays, isSubscribed, showOnboardingModal);
+                //@ts-ignore
+                window.Laravel.jsPermissions = data.permissions;
+                return true;
             }
         },
 

@@ -133,6 +133,7 @@ class RatingReviewController extends Controller
             'show_review' => 'required',
         ]);
         $trip = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first();
+        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
         $trip->show_review = $request->show_review == 'true' ? true : false;
         $trip->save();
         $selected_reviews = explode(',', $request->selected_reviews);
