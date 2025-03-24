@@ -66,10 +66,7 @@ class DateService extends RepeatDateService
             ->where('trip_id', $id)
             ->where('has_group_discount', true)
             ->exists();
-        DB::enableQueryLog();
         $expandedDate = static::expandDates($trip, $dates, $tripHasGroupDiscount);
-        $queries = DB::getQueryLog();
-        logger(count($queries));
         $expandIndex = -1;
         $selectionDate = array_map(function ($expanded) use (&$expandIndex) {
             $expandIndex++;

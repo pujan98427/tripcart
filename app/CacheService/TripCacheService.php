@@ -36,7 +36,6 @@ class TripCacheService extends BaseCacheService
     public function updateCache($tour): void
     {
         try {
-            logger('logging');
             $this->redisService->flushAll("homepage-tour-list");
             $tourDetails = $this->tourService->tripDetail($tour);
             if ($tourDetails) {
@@ -61,7 +60,7 @@ class TripCacheService extends BaseCacheService
                 $this->updatePackageCache($tour);
             }
         } catch (\Exception $e) {
-            Log::error($e);
+            Log::error($e->getMessage());
             $this->resetCache($tour);
         }
     }
