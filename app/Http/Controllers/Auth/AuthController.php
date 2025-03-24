@@ -60,9 +60,49 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class AuthController extends Controller
 {
+    public function login(Request $request): JsonResponse
+    {
+        try {
+            $request->validate([
+                'email' => 'required|email',
+                'password' => 'required|min:8',
+            ]);
+
+            if (!Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
+                throw ValidationException::withMessages([
+                    'email' => ['These credentials do not match our records.']
+                ]);
+            }
+
+            $user = User::query()
+                ->where('id', auth()->id())
+                ->withCount('agencies')
+                ->with(['agencies', 'timezone'])
+                ->first();
+
+            if (!$user->is_active) {
+                Auth::logout();
+                throw ValidationException::withMessages([
+                    'email' => ['Your account is disabled. Please contact support.']
+                ]);
+            }
+
+            return ApiResponse::success(['user' => new AuthUserResource($user)], 'Login successful', 200);
+
+        } catch (ValidationException $e) {
+            throw $e;
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
     public function authUser(Request $request): JsonResource
     {
-        return new AuthUserResource($request->user());
+        $user = User::query()
+            ->where('id', auth()->id())
+            ->withCount('agencies')
+            ->with(['agencies', 'timezone'])
+            ->first();
+        return new AuthUserResource($user);
     }
 
     public function changePassword(PasswordUpdateRequest $request): JsonResponse

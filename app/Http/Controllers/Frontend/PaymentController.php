@@ -96,7 +96,7 @@ class PaymentController extends Controller
         $paymentId = $this->decodePaymentId($paymentId);
         $payment = Payment::with('booking.trip')->where('id', $paymentId)->firstOrFail();
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
-        // dd($paymentDetail);
+
         if (!$paymentDetail && isset($payment->booking->trip->slug)) {
             return redirect(route('trip.detail', $payment->booking->trip->slug));
         }
@@ -141,7 +141,7 @@ class PaymentController extends Controller
             // if payment is PayPal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
             $paymentGatewayType = $paymentDetail->paymentGateway->type;
 
-            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource", "authorize_net", "himalayan_bank","xendit", "global_ime"]))) {
+            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource", "authorize_net", "himalayan_bank", "xendit", "global_ime", "razor_pay"]))) {
                 $booking->paid_amount = $booking->deposit_amount;
                 if ($booking->deposit_amount == 0) {
                     $booking->paid_amount = $booking->amount;

@@ -8,6 +8,8 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\View;
 use App\Http\View\Composers\CustomScriptComposer;
 use App\Http\View\Composers\TranslationComposer;
+use App\Repositories\CurrencyExchange\CurrencyExchange;
+use App\Repositories\CurrencyExchange\ExchangeRateApi;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 
@@ -18,7 +20,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(CurrencyExchange::class, ExchangeRateApi::class);
     }
 
     /**

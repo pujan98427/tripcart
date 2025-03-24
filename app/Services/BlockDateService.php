@@ -4,15 +4,15 @@ namespace App\Services;
 
 use App\Models\BlockDate;
 use App\Models\Trip;
+use App\Services\TripDate\DateService;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 
 class BlockDateService
 {
-    public function getUnBlockedDatesOnly($expandedDates, $tripSlug)
+    public function getUnBlockedDatesOnly($expandedDates, $trip)
     {
         $agency = auth()->check() ? userAgency() : agency();
-        $trip = Trip::where('slug', $tripSlug)->where('agency_id', $agency->id)->first();
 
 //        if(in_array(\Request::route()->getName(), ["dates.store","prices.store"])){
 //            $trip = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first();

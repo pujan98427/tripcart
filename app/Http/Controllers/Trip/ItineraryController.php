@@ -107,7 +107,7 @@ class ItineraryController extends Controller
             }
             DB::commit();
         } catch (\Exception $e) {
-            
+
             \Log::info($e->getMessage());
             DB::rollBack();
 
