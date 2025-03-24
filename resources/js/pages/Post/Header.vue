@@ -20,6 +20,10 @@ import { createToaster } from "@/toast";
 import { deleteSinglePost } from "@/services/post";
 import { Image } from "@/services/gallery/types";
 import PreviewLink from "@/components/PreviewLink.vue";
+import VueDatePicker from "@vuepic/vue-datepicker";
+import "@vuepic/vue-datepicker/dist/main.css";
+import moment from "moment";
+import DateSvg from "@/svgs/DateSvg.vue";
 
 const { emitEvent } = useEventBus();
 const expandDropdown = ref<boolean>(false);
@@ -97,6 +101,7 @@ const props = defineProps<{
     authors?: [];
     postCategories?: [];
 }>();
+const publishedOn = ref(props.formData.published_on?props.formData.published_on:new Date());
 
 const emitAfterClickOutside = (event) => {
     const classNames = [
@@ -115,7 +120,9 @@ const emitAfterClickOutside = (event) => {
         expandDropdown.value = false;
     }
 };
-
+const updatePublishedOn = (date: string) => {
+    props.formData.published_on = moment(date).format('DD MMM, YYYY');
+}
 onMounted(() => {
     window.addEventListener("click", emitAfterClickOutside, false);
 });
@@ -318,6 +325,27 @@ onUnmounted(() => {
                                         <span></span>
                                     </template>
                                 </v-select>
+                            </fieldset>
+                            <div class="border-b border-base-20 my-4"></div>
+                            <fieldset>
+                                <label
+                                    class="text-sm inline-flex gap-3 font-semibold text-base-100"
+                                    for=""
+                                >
+                                    <DateSvg class="text-base-50" />
+                                    Date
+                                </label>
+                                <div class="flex items-center gap-1.5 flex-1 mt-2">
+                                    <vue-date-picker
+                                        :max-date="new Date()"
+                                        placeholder="Select starting date..."
+                                        :enable-time-picker="false"
+                                        class="w-full max-w-[336px] text-sm"
+                                        format="yyyy-MM-dd"
+                                        v-model="publishedOn"
+                                        @update:model-value="updatePublishedOn"
+                                    />
+                                </div>
                             </fieldset>
                             <div v-if="btnText == 'Update'">
                                 <div class="border-b border-base-20 my-4"></div>
