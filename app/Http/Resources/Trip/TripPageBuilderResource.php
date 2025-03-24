@@ -23,6 +23,7 @@ class TripPageBuilderResource extends JsonResource
             'difficulty_level'=>$this->difficultyLevel,
             'activities'=>$this->activities->pluck('name')->toArray(),
             'destinations'=>$this->destinations->pluck('name')->toArray(),
+            'tour_label'=>$this->tour_label,
         ];
     }
 }

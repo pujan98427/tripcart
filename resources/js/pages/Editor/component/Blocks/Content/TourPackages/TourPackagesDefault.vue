@@ -445,6 +445,14 @@ function showMoreDestinations(index) {
                                         }}% Off</span
                                     >
                                 </div>
+                                <div
+                                    class="absolute -top-2.5 right-4 bg-[var(--batchBackgroundColor)] px-2.5 py-[5px] rounded-full tour-label flex items-center justify-center gap-1.5"
+                                    v-if="trip.tour_label"
+                                >
+                                    <span class="text-center text-[12px] font-semibold text-[rgb(var(--white-color))] leading-3">
+                                        {{ trip.tour_label }}
+                                    </span>
+                                </div>
                             </figure>
                             <div class="px-6 pt-4 pb-8">
                                 <div
