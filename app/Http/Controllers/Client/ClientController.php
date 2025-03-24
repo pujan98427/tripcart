@@ -128,12 +128,13 @@ class ClientController extends Controller
                             'transport'  => 'smtp',
                             'host'       => $smtpConfig->host,
                             'port'       => $smtpConfig->port,
-                            'encryption' => 'tls',
+                            'encryption' => $smtpConfig->encryption,
                             'username'   => $smtpConfig->username,
                             'password'   => $smtpConfig->password,
                         ]);
                     } else {
                         $mail_config = config('travel-sass.secondary_smtp_config');
+                        $sender_information['sender_address'] = $mail_config['from_address'];
                         Config::set('mail.mailers.smtp', [
                             'transport'  => $mail_config['transport'],
                             'host'       => $mail_config['host'],

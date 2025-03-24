@@ -947,6 +947,18 @@ if (!function_exists('translation')) {
         // Return all translations if no specific word requested
         return $translations;
     }
+}
+    if (!function_exists('updatePublishedOn')) {
+        function updatePublishedOn($publishedOn='', $tripID='')
+        {
+            if($publishedOn && $tripID){
+                DB::table('trips')
+                    ->where('id', $tripID)
+                    ->update(['published_on' => $publishedOn]);
+            }
+        }
+    }
+
     if (!function_exists('setGeoLocation')) {
         function setGeoLocation()
         {
@@ -965,13 +977,6 @@ if (!function_exists('translation')) {
                         $currencies = $redisService->get('currencies');
                     }
                     $country = Country::where('iso2', $data['country'])->first();
-                    $redisService = new ClientRedisService;
-                    $currencies = $redisService->get('currencies');
-                    if (!$currencies) {
-                        $currencyCacheService = new CurrencyCacheService;
-                        $currencyCacheService->updateCache('Currency');
-                        $currencies = $redisService->get('currencies');
-                    }
                     $currencyInfo = collect($currencies)->firstWhere('code', $country->currency);
                 }
                 session(['selectedCurrency' => $currencyInfo]);
@@ -1151,7 +1156,7 @@ if (!function_exists('translation')) {
             }
         }
     }
-}
+
 
 
 if (!function_exists('googleTranslateEnabled')) {
@@ -1187,6 +1192,29 @@ if (!function_exists('breadcrumbSchemaMapper')) {
                     ? url()->current()
                     : $breadcrumb['url'];
 
+                return [
+                    '@type' => 'ListItem',
+                    'position' => $index + 1,
+                    'item' => [
+                        '@id' => $url,
+                        'name' => ucfirst($breadcrumb['label'])
+                    ]
+                ];
+            })
+            ->toArray();
+    }
+}
+
+if (!function_exists('breadcrumbSchemaMapper')) {
+    function breadcrumbSchemaMapper($breadcrumbs = [])
+    {
+        return collect($breadcrumbs)
+            ->values()
+            ->map(function($breadcrumb, $index) {
+                $url = ($breadcrumb['url'] === null || $breadcrumb['url'] === '#') 
+                    ? url()->current() 
+                    : $breadcrumb['url'];
+                    
                 return [
                     '@type' => 'ListItem',
                     'position' => $index + 1,

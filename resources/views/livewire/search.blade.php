@@ -1315,16 +1315,24 @@
     (function() {
         let isInitialized = false;
         const roundOffDiscount = parseInt("{{ $roundOffDiscount }}");
-    
+        window.calculateSavingPercentage = function(firstPrice, SecondPrice) {
+            if (firstPrice && SecondPrice) {
+                if (roundOffDiscount === 1) {
+                    return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
+                }
+                return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
+            }
+            return 0;
+        };
         // Function to check URL parameters
         function hasFilterParams() {
             const urlParams = new URLSearchParams(window.location.search);
-            return urlParams.has('minPrice') || 
-                   urlParams.has('maxPrice') || 
-                   urlParams.has('startDuration') || 
+            return urlParams.has('minPrice') ||
+                   urlParams.has('maxPrice') ||
+                   urlParams.has('startDuration') ||
                    urlParams.has('endDuration');
         }
-    
+
         // Function to get URL parameter values with defaults
         function getUrlParams() {
             const urlParams = new URLSearchParams(window.location.search);
@@ -1335,37 +1343,37 @@
                 endDuration: parseInt(urlParams.get('endDuration')) || {{ $durations->last() }}
             };
         }
-    
+
         function initializeFilters() {
             if (isInitialized) return;
-    
+
             // First load noUiSlider script
             const script = document.createElement('script');
             script.src = "{{ isDevEnv() ? asset('noUiSlider/dist/nouislider.min.js') :  secure_asset('noUiSlider/dist/nouislider.min.js') }}";
-            
+
             script.onload = function() {
                 isInitialized = true;
                 initializeFilterComponents();
             };
-    
+
             script.onerror = function() {
                 console.error('Failed to load noUiSlider');
                 isInitialized = false;
             };
-    
+
             document.head.appendChild(script);
         }
-    
+
         function initializeFilterComponents() {
             // Get URL parameters if they exist
             const params = getUrlParams();
-    
+
             // Mobile filter functionality
             const filter = {
                 init: function() {
                     const mobileFilterToggle = document.querySelector('.mobile-filter-toggle');
                     const removemMobileFilter = document.querySelector('.remove-mobile-filter');
-                    
+
                     if (mobileFilterToggle) {
                         mobileFilterToggle.addEventListener('click', () => {
                             this.showMobileFilter(mobileFilterToggle);
@@ -1388,20 +1396,20 @@
                     mobileFilterContent.classList.add('translate-x-full');
                 }
             };
-    
+
             filter.init();
-    
+
             try {
                 // Initialize Duration Sliders
                 const durationSliders = document.querySelectorAll('.durationSlider');
                 window.durationSliders = [];
-    
+
                 durationSliders.forEach(function(durationSlider) {
                     const parentElement = durationSlider.closest('.duration-section');
                     const leastDurationElement = parentElement.querySelector('.least-duration');
                     const maxDurationElement = parentElement.querySelector('.max-duration');
                     const maxDuration = {{ $durations->last() }};
-    
+
                     noUiSlider.create(durationSlider, {
                         start: [params.startDuration, params.endDuration], // Use URL params if available
                         step: 1,
@@ -1411,29 +1419,29 @@
                             max: maxDuration
                         }
                     });
-    
+
                     window.durationSliders.push(durationSlider);
-    
+
                     durationSlider.noUiSlider.on('update', function(values) {
                         if (leastDurationElement) leastDurationElement.textContent = Math.round(values[0]);
                         if (maxDurationElement) maxDurationElement.textContent = Math.round(values[1]);
                     });
-    
+
                     durationSlider.noUiSlider.on('set', function(values) {
                         Livewire.dispatch('set-filter-durations', { filterDurations: values });
                     });
                 });
-    
+
                 // Initialize Price Sliders
                 const priceSliders = document.querySelectorAll('.priceSlider');
                 window.priceSliders = [];
-    
+
                 priceSliders.forEach(function(priceSlider) {
                     const parentElement = priceSlider.closest('.price-section');
                     const leastPriceElement = parentElement.querySelector('.least-price');
                     const maxPriceElement = parentElement.querySelector('.max-price');
                     const maxPrice = {{ $maxPrice }};
-    
+
                     noUiSlider.create(priceSlider, {
                         start: [params.minPrice, params.maxPrice], // Use URL params if available
                         step: 50,
@@ -1443,14 +1451,14 @@
                             max: maxPrice
                         }
                     });
-    
+
                     window.priceSliders.push(priceSlider);
-    
+
                     priceSlider.noUiSlider.on('update', function(values) {
                         if (leastPriceElement) leastPriceElement.textContent = Math.round(values[0]);
                         if (maxPriceElement) maxPriceElement.textContent = Math.round(values[1]);
                     });
-    
+
                     priceSlider.noUiSlider.on('set', function(values) {
                         Livewire.dispatch('set-filter-prices', { filterPrices: values });
                     });
@@ -1458,7 +1466,7 @@
             } catch (error) {
                 console.error('Error initializing sliders:', error);
             }
-    
+
             // Global functions
             window.clearFilters = function() {
                 if (window.durationSliders) {
@@ -1469,17 +1477,9 @@
                 }
                 Livewire.dispatch('clear-filters');
             };
-    
-            window.calculateSavingPercentage = function(firstPrice, SecondPrice) {
-                if (firstPrice && SecondPrice) {
-                    if (roundOffDiscount === 1) {
-                        return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
-                    }
-                    return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
-                }
-                return 0;
-            };
-    
+
+
+
             // Scroll to top functionality
             Livewire.on('scroll-to-top', () => {
                 window.scrollTo({
@@ -1488,7 +1488,7 @@
                 });
             });
         }
-    
+
         // Check if we should initialize immediately
         if (hasFilterParams()) {
             initializeFilters(); // Initialize immediately if URL has filter parameters
@@ -1501,7 +1501,7 @@
                     document.removeEventListener(event, handleInteraction);
                 });
             };
-    
+
             // Add interaction listeners
             ['mousemove', 'click', 'scroll', 'touchstart'].forEach(event => {
                 document.addEventListener(event, handleInteraction, { once: true });

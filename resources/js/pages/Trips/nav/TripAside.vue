@@ -124,7 +124,7 @@ const asideMenus = [
        heading: 'INCREASE REVENUE',
    },
    {
-       name: 'Accomodation',
+       name: 'Accommodation',
         icon: BedSvg,
         event: 'TripRoomSetting',
         type: 'menu',
@@ -135,7 +135,7 @@ const asideMenus = [
         event: 'CustomBookingLinkSetting',
         type: 'menu',
         divider: true,
-       
+
     },
 ];
 
@@ -151,7 +151,7 @@ const menus = computed(() => {
     }
     if (generalTrip.value?.type === 'single day') {
         menus= menus.filter(item => item.name !== 'Accomodation');
-    }    
+    }
     return menus;
 });
 </script>

@@ -5,6 +5,7 @@ import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { useTripStore } from "@/store/useTripStore.js";
+import moment from "moment";
 import AddSvg from "@/svgs/AddSvg.vue";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";

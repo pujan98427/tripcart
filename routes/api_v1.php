@@ -454,6 +454,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('brevo', [BrevoController::class, 'index']);
         Route::get('brevo/brevo-list-ids', [BrevoController::class, 'brevoListIds']);
         Route::get('smtp', [SmtpController::class, 'index']);
+        Route::get('check-smtp-config', [SmtpController::class, 'checkSmtpConfig']);
         Route::get('sendgrid', [SendGridController::class, 'index']);
     });
     Route::prefix('email')->group(function () {
