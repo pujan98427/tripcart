@@ -154,7 +154,7 @@ class DuePaymentReminderJob implements ShouldQueue
                     ]);
                 }
             }
-            Notification::send($user, (new DuePaymentReminder($booking))->delay($delay));
+            Notification::send($user, (new DuePaymentReminder($booking, $sender_information))->delay($delay));
 
             DB::commit();
         } catch (\Exception $e) {

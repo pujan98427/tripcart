@@ -273,9 +273,12 @@ class PaymentController extends Controller
                                 'username'   => $mail_config['username'],
                                 'password'   => $mail_config['password'],
                             ]);
+                            Config::set('mail.from', [
+                                'address' => $sender_information['sender_address'],
+                            ]);
                         }
                     }
-                    $user->notify(new AccountCreationNotification($booking->agency));
+                    $user->notify(new AccountCreationNotification($booking->agency, $sender_information));
                 }
             }
         } catch (\Exception $e) {

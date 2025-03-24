@@ -168,6 +168,7 @@ class EmailContentFormattingService
             if ($userIntegration && $userIntegration->integration_type == 'other') {
                 $smtpConfig                           = $user->smtp;
                 $sender_information['sender_address'] = $userIntegration->sender_email;
+                $sender_information['from_email'] = $userIntegration->sender_email;
                 Config::set('mail.mailers.smtp', [
                     'transport'  => 'smtp',
                     'host'       => $smtpConfig->host,
@@ -178,6 +179,7 @@ class EmailContentFormattingService
                 ]);
             } else {
                 $mail_config = config('travel-sass.secondary_smtp_config');
+                $sender_information['from_email'] = $mail_config['from_address'];
                 $sender_information['sender_address'] = $mail_config['from_address'];
                 Config::set('mail.mailers.smtp', [
                     'transport'  => $mail_config['transport'],
