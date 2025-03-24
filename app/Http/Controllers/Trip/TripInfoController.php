@@ -40,6 +40,7 @@ class TripInfoController extends Controller
         if (!$trip) {
             ApiResponse::error([], 'Tour not found', Response::HTTP_NOT_FOUND);
         }
+        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
 
         $index = 1;
         foreach ($request->infos as $info) {

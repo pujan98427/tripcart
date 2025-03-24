@@ -20,7 +20,7 @@ class MapController extends Controller
         if (!$trip) {
             ApiResponse::error([], 'Trip not found');
         }
-
+        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
         $map = $trip->map()->updateOrCreate(['trip_id' => $trip->id], $request->validated());
 
         if ($request->has('gallery_id')) {

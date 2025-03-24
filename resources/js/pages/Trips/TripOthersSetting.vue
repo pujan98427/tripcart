@@ -9,6 +9,7 @@ import { checkTripExists, updateTripOtherInfo } from "@/services/trip";
 import { onMounted, onUnmounted, watch } from "vue";
 import { useEventBus } from '@/eventBus';
 import { getAllTools } from "@/editorjs/editorTools.ts";
+import moment from "moment";
 
 const toast = createToaster();
 const router = useRouter();
@@ -64,6 +65,7 @@ const updateOtherInfo = async (payload:any) => {
             showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
             form.append("is_published", objectKeys.includes('is_published')?payload.is_published:tripCheckerStack.value.is_published);
             is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+            form.append("published_on", objectKeys.includes('published_on')?payload.published_on:generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'');
         }
         const response = await updateTripOtherInfo(tripStore.getOldSlug, form);
         tripStore.setOldSlug(generalTrip.value.slug);

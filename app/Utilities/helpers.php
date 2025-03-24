@@ -946,6 +946,18 @@ if (!function_exists('translation')) {
         // Return all translations if no specific word requested
         return $translations;
     }
+}
+    if (!function_exists('updatePublishedOn')) {
+        function updatePublishedOn($publishedOn='', $tripID='')
+        {
+            if($publishedOn && $tripID){
+                DB::table('trips')
+                    ->where('id', $tripID)
+                    ->update(['published_on' => $publishedOn]);
+            }
+        }
+    }
+
     if (!function_exists('setGeoLocation')) {
         function setGeoLocation()
         {
@@ -1136,7 +1148,7 @@ if (!function_exists('translation')) {
             }
         }
     }
-}
+
 
 
 if (!function_exists('googleTranslateEnabled')) {
