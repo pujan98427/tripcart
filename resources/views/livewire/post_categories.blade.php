@@ -26,8 +26,8 @@
     }
 </style>
 
-@section("title")
-    {{ $category->title }}
+@section('meta')
+    @include('frontend.partials.meta-headers', ['section_title' => ucwords($category->title)])
 @endsection
 
 @section("content")

@@ -1204,6 +1204,7 @@ if (!function_exists('breadcrumbSchemaMapper')) {
             ->toArray();
     }
 }
+
 if (!function_exists('breadcrumbSchemaMapper')) {
     function breadcrumbSchemaMapper($breadcrumbs = [])
     {
