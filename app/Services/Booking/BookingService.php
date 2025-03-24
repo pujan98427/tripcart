@@ -9,16 +9,16 @@ use App\Models\Booking;
 use App\Models\BookingDate;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
-use App\Models\Coupon;
-use App\Models\Trip;
-use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
+use App\Services\TripDate\DateService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class BookingService extends SetterService
 {
+    private static \Illuminate\Support\Collection $dateAvailableBookingCount;
+
     /**
      * Verify the tour total price from the client matches the server-side resource amounts.
      *
@@ -260,18 +260,29 @@ class BookingService extends SetterService
 
     public static function getAvailablePax($trip, $tripDate, $startingDate, $getBookedCount = false)
     {
-        $bookingsCount = self::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate);
-        $totalPax = $tripDate->total_pax;
+//        $bookingsCount = self::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate);
+        $startAt       = $startingDate."00:00:00";
+
+        if (!isset(static::$dateAvailableBookingCount)) {
+            static::$dateAvailableBookingCount = DB::table('trip_booking_status')
+                ->where([
+                    'trip_id' => $tripDate->trip_id,
+                    'trip_date_id' => $tripDate->id,
+                ])
+                ->get();
+        }
+
+        $bookingsCount = static::$dateAvailableBookingCount
+            ->where('starts_at', $startAt)
+            ->first()
+            ->booking_count ?? 0;
+        $totalPax      = $tripDate->total_pax;
+
         // Setting the max pax of primary category if max pax of date is not set
         if (!isset($tripDate->total_pax)) {
-            $primaryCategory = TripPriceCategory::where('agency_id', auth()->check() ? userAgency('id') : agency('id'))
-                ->where('is_default', true)
-                ->first();
-            $primaryCategoryPrice = $primaryCategory ? TripPrice::where('trip_price_category_id', $primaryCategory->id)
-                ->where('trip_id', $trip->id)
-                ->first() : null;
-            $totalPax = $primaryCategoryPrice ? $primaryCategoryPrice->max_pax : null;
+            $totalPax = $trip->defaultCategoryPrice ? $trip->defaultCategoryPrice->max_pax : null;
         }
+
         // If total pax is 0, then availability count is 0
         if ($tripDate->total_pax == 0) {
             $availabilityCount = $tripDate->total_pax;
