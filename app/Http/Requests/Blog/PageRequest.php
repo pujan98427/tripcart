@@ -40,6 +40,7 @@ class PageRequest extends FormRequest
                     $fail('Parent page cannot have parent');
                 }
             }],
+            'published_on'  => ['nullable', 'date'],
         ];
     }
 
