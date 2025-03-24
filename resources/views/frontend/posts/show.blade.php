@@ -86,7 +86,7 @@
             </span>
                 @endif
                 <span>
-                {{ $translations["Updated on"] }} {{ $post->updated_at->format("M d, Y") }}
+                {{ $translations["Published On"] }} {{ \Carbon\Carbon::parse($post->published_on)->format("M d, Y") }}
             </span>
 
             </div>
