@@ -479,12 +479,15 @@ function showMoreDestinations(index) {
                                 </p>
                             </div>
                             <div
-                                class="absolute -top-2.5 left-4 bg-[var(--batchBackgroundColor)] px-2.5 py-[5px] rounded-full tour-label"
+                                class="absolute -top-2.5 left-4 bg-[var(--batchBackgroundColor)] px-2.5 py-[5px] rounded-full tour-label max-w-[calc(100%-120px)]"
                                 v-if="trip.tour_label"
                             >
-                                <span class="flex items-center gap-1.5 text-center text-[12px] font-semibold text-[rgb(var(--white-color))] leading-3">
-                                    <CrownSvg />{{ trip.tour_label }}
-                                </span>
+                                <div class="flex items-center gap-1.5 text-center text-[12px] font-semibold text-[rgb(var(--white-color))] leading-3">
+                                    <span class="flex-shrink-0">
+                                        <CrownSvg />
+                                    </span>
+                                    <span class="truncate">{{ trip.tour_label }}</span>
+                                </div>
                             </div>
                         </figure>
                         <div class="px-6 pt-4 pb-8">
