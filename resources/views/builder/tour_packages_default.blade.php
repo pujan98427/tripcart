@@ -84,7 +84,7 @@
                                 </div>
                             @endif
                             @if ($trip->tour_label)
-                                <div class="absolute -top-2.5 right-4 bg-[var(--batchBackgroundColor)] px-2.5 py-[5px] rounded-full tour-label flex items-center justify-center gap-1.5">
+                                <div class="absolute -top-2.5 right-4 bg-[var(--batchBackgroundColor)] px-2.5 py-[5px] rounded-full tour-label">
                                 <span
                                         class="flex items-center gap-1.5 text-center text-[12px] font-semibold text-[rgb(var(--white-color))] leading-3"
                                     >

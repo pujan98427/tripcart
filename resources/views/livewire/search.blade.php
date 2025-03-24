@@ -977,7 +977,7 @@
                                             <div class="flex md:flex-row flex-col gap-6">
                                                 <div class="relative md:max-w-[321px] w-full">
                                                     @if ($trip->tour_label)
-                                                        <div class="absolute top-2 right-2 bg-[#FF754C] px-2.5 py-[5px] rounded-full tour-label flex items-center justify-center gap-1.5 z-10">
+                                                        <div class="absolute top-2 right-2 bg-[#FF754C] px-2.5 py-[5px] rounded-full tour-label z-10">
                                                         <span
                                                                 class="flex items-center gap-1.5 text-center text-[12px] font-semibold text-[rgb(var(--white-color))] leading-3"
                                                             >

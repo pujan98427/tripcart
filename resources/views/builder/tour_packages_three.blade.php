@@ -88,7 +88,7 @@
                         class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
                     >
                         @if ($trip->tour_label)
-                            <div class="absolute -top-3 left-6 z-10 bg-[var(--batchBackgroundColor)] px-2.5 py-[5px] rounded-full tour-label flex items-center justify-center gap-1.5">
+                            <div class="absolute -top-3 left-6 z-10 bg-[var(--batchBackgroundColor)] px-2.5 py-[5px] rounded-full tour-label">
                             <span
                                     class="flex items-center gap-1.5 text-center text-[12px] font-semibold text-[rgb(var(--white-color))] leading-3"
                                 >
