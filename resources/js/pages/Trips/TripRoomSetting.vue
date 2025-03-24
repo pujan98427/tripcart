@@ -19,6 +19,7 @@ import Input from "@/components/Input.vue";
 import AlertBox from "@/components/AlertBox.vue";
 import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 import YoutubeSvg from "@/svgs/YoutubeSvg.vue";
+import moment from "moment";
 const useAuth = useAuthStore();
 
 const toast = createToaster();
@@ -133,7 +134,7 @@ async function update(is_toaster = true) {
     try {
         const response = await updateTripRoomSetting(
             tripSlug,
-            tripRooms.value,
+            {tripRooms:tripRooms.value, published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):''},
         );
         if (is_toaster) {
             toast.success("Room setting updated successfully");

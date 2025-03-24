@@ -14,7 +14,7 @@ import { useRouter } from "vue-router";
 import TripDepositAmout from "./TripDepositAmout.vue";
 import { useAccountStore } from "@/store/account.store";
 import { useAuthStore } from "@/store/useAuthStore";
-
+import moment from "moment";
 const router = useRouter();
 const toast = createToaster();
 const packageStore = usePackageStore();
@@ -112,6 +112,7 @@ async function saveMultiPackage(payload: any = {}) {
                 is_published: tripCheckerStack.value.is_published,
                 deposit_type: useTrip.depositType,
                 deposit_value: useTrip.depositValue,
+                published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):''
             }
         );
 

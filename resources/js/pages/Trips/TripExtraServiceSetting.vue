@@ -39,6 +39,7 @@ import {
     arrangeTripExtraService
 } from "@/services/trip";
 import Input from "@/components/Input.vue";
+import moment from "moment";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const route = useRoute();
@@ -415,7 +416,8 @@ const createTripExtraService = (payload: any) => {
                 `/trip-extra-service/${generalTrip.value.slug}`,
                 {
                     is_published: is_published,
-                    services:extraServiceWithItems.value.extraServices.map((item) => item.slug)
+                    services:extraServiceWithItems.value.extraServices.map((item) => item.slug),
+                    published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):''
                 },
             )
             .then((response: AxiosResponse) => {

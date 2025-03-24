@@ -105,7 +105,7 @@ const props = defineProps<{
     loading: false;
 }>();
 
-const publishedOn = ref(props.formData.published_on?props.formData.published_on:new Date());
+const publishedOn = ref(props.formData.published_on??new Date());
 const emitAfterClickOutside = (event) => {
     const classNames = [
         ".postSetting",

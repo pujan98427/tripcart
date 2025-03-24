@@ -39,6 +39,7 @@ import ArticleLoader from "@/components/ArticleLoader.vue";
 import AddInsideCircleSvg from "@/svgs/AddInsideCircleSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import TripDatePackage from "./TripDatePackage.vue";
+import moment from "moment";
 
 const useAuth = useAuthStore();
 const packageStore = usePackageStore();
@@ -367,6 +368,7 @@ async function saveDate(payload: any): void {
             bufferDuration: generalTrip.value.bufferTime.duration,
             dates: TripDates,
             is_published: is_published,
+            published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):''
         });
 
         if (response == undefined || response.status != 200) {
