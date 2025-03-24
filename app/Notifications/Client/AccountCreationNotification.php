@@ -12,12 +12,14 @@ class AccountCreationNotification extends Notification
 {
     use Queueable;
     public mixed $agency;
+    public mixed $sender_information;
     /**
      * Create a new notification instance.
      */
-    public function __construct($agency)
+    public function __construct($agency, $sender_information)
     {
         $this->agency = $agency;
+        $this->sender_information = $sender_information;
     }
 
     /**
@@ -41,6 +43,7 @@ class AccountCreationNotification extends Notification
             $url = route('client.verify.email',$notifiable->slug);
             $formatedTemplate = $emailService->replaceEmailKeyWords($emailTemplate, $notifiable, $url);
             return (new MailMessage)
+            ->from($this->sender_information['sender_address'])
             ->subject($formatedTemplate['formattedSubject'])
             ->markdown('mail.client.account-creation', [
                 'content' => $formatedTemplate['formattedBody'],

@@ -31,8 +31,8 @@
             @yield('content')
         </div>
         @livewire("scroll-to-top")
-        @if(!isset($page) || $page !== "trip-detail")
-            @livewire("currency-switcher")
+        @if(isCurrencySwitcherEnabled() && !str_contains($class ?? '', 'trip-detail-page'))
+            @livewire("currency-switcher", ['isSticky' => true])
         @endif
         @livewire("cookie-consent")
         @if(googleTranslateEnabled() && !\Agent::isMobile())
