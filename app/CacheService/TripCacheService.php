@@ -434,6 +434,7 @@ class TripCacheService extends BaseCacheService
         $this->redisService->delete("$tour->slug-itineraries");
         $this->redisService->delete("$tour->slug-include-excludes");
         $this->redisService->delete("$tour->slug-prices");
+        $this->redisService->delete("$tour->slug-packages");
         $this->redisService->delete("$tour->slug-cut-of-detail");
         $this->redisService->delete("$tour->slug-destinations");
         $this->redisService->delete("$tour->slug-activities");
