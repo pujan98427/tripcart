@@ -56,12 +56,11 @@ class BrevoService
                     'attributes' => [
                         'FIRSTNAME' => $firstName,
                         'LASTNAME' => $lastName,
-                        'CP_JOINED_DATE' => now()->format('Y-m-d'),
-                        'CP_ACTIVE_SUBSCRIPTION' => false,
-                        'CP_SUBSCRIPTION_PLAN' => 2,
-                        'CP_WHEEL_CREATED' => false,
-                        'CP_CTA_SET' => false,
-                        'CP_EMAIL_OPTIN' => false
+                        'JOINED_DATE' => now()->format('Y-m-d'),
+                        'TOUR_CREATED' => false,
+                        'WEBSITE_CUSTOMIZED' => false,
+                        'PAYMENT_ENABLED' => false,
+                        "DOMAIN_CONNECTED" => false,
                     ]
                 ])
             ]);
@@ -127,12 +126,12 @@ class BrevoService
     }
 
     /**
-     * Update the contact to paid plan
+     * Update the contact to tour created
      *
      * @param string $email
      * @return bool|string
      */
-    public function updateToPaidPlan(string $email): bool| string
+    public function updateTourStatus(string $email): bool| string
     {
         $client = new Client();
         try {
@@ -144,8 +143,7 @@ class BrevoService
                 ],
                 'body' => json_encode([
                     'attributes' => [
-                        'CP_ACTIVE_SUBSCRIPTION' => true,
-                        'CP_SUBSCRIPTION_PLAN' => 3
+                        'TOUR_CREATED' => true,
                     ]
                 ])
             ]);
@@ -158,12 +156,12 @@ class BrevoService
     }
 
     /**
-     * Update the contact to free plan
+     * Update the contact to website customized
      *
      * @param string $email
      * @return bool|string
      */
-    public function downgradeToFreePlan(string $email): bool| string
+    public function updateWebsiteCustomized(string $email): bool| string
     {
         $client = new Client();
         try {
@@ -175,8 +173,67 @@ class BrevoService
                 ],
                 'body' => json_encode([
                     'attributes' => [
-                        'CP_ACTIVE_SUBSCRIPTION' => false,
-                        'CP_SUBSCRIPTION_PLAN' => 1
+                        'WEBSITE_CUSTOMIZED' => true,
+                    ]
+                ])
+            ]);
+
+            return true;
+        } catch (ClientException $e) {
+            Log::error($e->getMessage());
+            return $e->getMessage();
+        }
+    }
+
+    /**
+     * Update the contact to payment enabled
+     *
+     * @param string $email
+     * @return bool|string
+     */
+    public function updatePaymentEnabled(string $email): bool| string
+    {
+        $client = new Client();
+        try {
+            $response = $client->put('https://api.brevo.com/v3/contacts/' . urlencode($email), [
+                'headers' => [
+                    'Content-Type' => 'application/json',
+                    'accept' => 'application/json',
+                    'api-key' => $this->apiKey
+                ],
+                'body' => json_encode([
+                    'attributes' => [
+                        'PAYMENT_ENABLED' => true,
+                    ]
+                ])
+            ]);
+
+            return true;
+        } catch (ClientException $e) {
+            Log::error($e->getMessage());
+            return $e->getMessage();
+        }
+    }
+
+    /**
+     * Update the contact to domain connected
+     * 
+     * @param string $email
+     * @return bool|string
+     */
+    public function updateDomainConnected(string $email): bool| string
+    {
+        $client = new Client();
+        try {
+            $response = $client->put('https://api.brevo.com/v3/contacts/' . urlencode($email), [
+                'headers' => [
+                    'Content-Type' => 'application/json',
+                    'accept' => 'application/json',
+                    'api-key' => $this->apiKey
+                ],
+                'body' => json_encode([
+                    'attributes' => [
+                        'DOMAIN_CONNECTED' => true,
                     ]
                 ])
             ]);
