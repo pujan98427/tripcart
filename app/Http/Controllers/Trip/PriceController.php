@@ -75,6 +75,7 @@ class PriceController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
+        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
 
         $success = $this->packageService->storePackages($trip, $request->all());
 
@@ -95,6 +96,7 @@ class PriceController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
+        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
 
         try {
             DB::beginTransaction();

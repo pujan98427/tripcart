@@ -318,6 +318,7 @@ class TripController extends Controller
             if (request()->has('services')) {
                 $services = request()->services;
                 if ($trip = Trip::where(['slug' => $trip_slug, 'agency_id' => userAgency('id')])->first()) {
+                    updatePublishedOn(request()->has('published_on') ? request()->published_on : '', $trip->id);
                     DB::table('trip_extra_services')->where('trip_id', $trip->id)->delete();
                     foreach ($services as $index => $service) {
                         if ($extraService = ExtraService::where(['slug' => $service, 'agency_id' => userAgency('id')])->first()) {
@@ -383,7 +384,8 @@ class TripController extends Controller
         if ($trip) {
             $trip->fill([
                 'other_info'   => $request->other_info,
-                'is_published' => booleanValToNum($request->is_published)
+                'is_published' => booleanValToNum($request->is_published),
+                'published_on' => $request->has('published_on') ? $request->published_on : ''
             ])->save();
             return ApiResponse::created('Other info stored successfully', Response::HTTP_OK);
         } else {
@@ -511,8 +513,8 @@ class TripController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
-
-        foreach ($request->all() as $room) {
+        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
+        foreach ($request->tripRooms as $room) {
             TripRoomSetting::updateOrCreate([
                 'trip_id'                => $trip->id,
                 'global_room_setting_id' => $room['global_room_setting_id'],

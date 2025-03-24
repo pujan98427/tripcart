@@ -39,6 +39,7 @@ class TripRequest extends FormRequest
             'activities' => ['nullable'],
             'destinations' => ['nullable'],
             'images' => ['nullable'],
+            'published_on' => ['nullable', 'date'],
         ];
     }
 

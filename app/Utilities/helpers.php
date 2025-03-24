@@ -1,6 +1,7 @@
 <?php
 
 use App\CacheService\AgencyCacheService;
+use App\CacheService\CurrencyCacheService;
 use App\Enums\PaymentGatewayType;
 use App\Http\Resources\AgencySubscriptionResource;
 use App\Http\Resources\layoutSettingMapper;
@@ -946,6 +947,18 @@ if (!function_exists('translation')) {
         // Return all translations if no specific word requested
         return $translations;
     }
+}
+    if (!function_exists('updatePublishedOn')) {
+        function updatePublishedOn($publishedOn='', $tripID='')
+        {
+            if($publishedOn && $tripID){
+                DB::table('trips')
+                    ->where('id', $tripID)
+                    ->update(['published_on' => $publishedOn]);
+            }
+        }
+    }
+
     if (!function_exists('setGeoLocation')) {
         function setGeoLocation()
         {
@@ -956,8 +969,15 @@ if (!function_exists('translation')) {
                 $currencyInfo = null;
                 $data = $response->json();
                 if (isset($data['country'])) {
+                    $redisService = new ClientRedisService;
+                    $currencies = $redisService->get('currencies');
+                    if (!$currencies) {
+                        $currencyCacheService = new CurrencyCacheService;
+                        $currencyCacheService->updateCache('Currency');
+                        $currencies = $redisService->get('currencies');
+                    }
                     $country = Country::where('iso2', $data['country'])->first();
-                    $currencyInfo = Currency::where('code', $country->currency)->first();
+                    $currencyInfo = collect($currencies)->firstWhere('code', $country->currency);
                 }
                 session(['selectedCurrency' => $currencyInfo]);
                 return true;
@@ -1136,7 +1156,7 @@ if (!function_exists('translation')) {
             }
         }
     }
-}
+
 
 
 if (!function_exists('googleTranslateEnabled')) {
