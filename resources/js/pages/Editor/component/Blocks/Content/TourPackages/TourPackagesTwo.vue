@@ -2,6 +2,7 @@
 import { onMounted, reactive, ref, watch } from "vue";
 import axios from "axios";
 import { getTrip } from "@/services/editor";
+import CrownSvg from "@/svgs/CrownSvg.vue";
 
 interface PropsInterface {
     name: string;
