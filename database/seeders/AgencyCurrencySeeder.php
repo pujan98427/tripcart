@@ -30,6 +30,8 @@ class AgencyCurrencySeeder extends Seeder
                     AgencyCurrencySetting::insert([
                         'agency_id' => $agency->id,
                         'currency_id' => $currencyId,
+                        'decimal_separator' => '.',
+                        'thousand_separator' => ',',
                         'created_at' => now(),
                         'updated_at' => now(),
                     ]);
