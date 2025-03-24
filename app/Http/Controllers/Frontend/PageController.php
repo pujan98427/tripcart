@@ -34,6 +34,7 @@ use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Config;
 use App\Models\EmailIntegration;
+use App\Models\Feature;
 use App\Services\Redis\Client\RedisService as ClientRedisService;
 class PageController extends Controller
 {
@@ -240,6 +241,7 @@ class PageController extends Controller
                 $relatedPosts   = $post->relatedPosts;
                 $seoMataHeaders = $post->seoMetaHeaders;
 
+               
 
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],

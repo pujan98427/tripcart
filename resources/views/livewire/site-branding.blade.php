@@ -14,15 +14,15 @@
             @if ($site_logo)
                 <a
                     aria-label="brand-logo"
-                    class="inline-block max-w-[var(--logoMaxWidth)]"
+                    class="inline-block {{ $sticky_menu ? "" : "max-w-[var(--logoMaxWidth)]" }}"
                     href="{{ $location }}"
                 >
                     <img
-                        class="mx-auto transition-all duration-300 ease-in-out {{ $sticky_menu ? "max-h-[50px] object-contain w-fit" : "max-h-none" }}"
+                        class="mx-auto transition-all duration-300 ease-in-out {{ $sticky_menu ? "max-w-[var(--siteNavigationStickyLogoWidth)]" : "" }}"
                         loading="lazy"
                         src="{{ $site_logo }}"
                         alt="Site Logo"
-                        width="{{ $site_logo_width }}px;"
+                        width="{{ $site_logo_width }}px"
                         height="40px"
                     />
                 </a>

@@ -153,15 +153,17 @@ class RepeatDateService
 
         if ($tripDate->trip->package_type == TripPackageType::MULTIPLE->value) {
             $priceCategories = $tripDate->prices->reduce(function ($carry, $price) {
-                $packageSlug = $price->tripPackage->slug;
-                $label = str_replace(' ', '', $price->priceCategory->label);
-                if (!isset($carry[$packageSlug])) {
-                    $carry[$packageSlug] = [];
+                if($price->tripPackage){
+                    $packageSlug = $price->tripPackage->slug;
+                    $label = str_replace(' ', '', $price->priceCategory->label);
+                    if (!isset($carry[$packageSlug])) {
+                        $carry[$packageSlug] = [];
+                    }
+                    $carry[$packageSlug][$label] = [
+                        "selling_price" => $price->selling_price,
+                        "crossed_price" => $price->crossed_price,
+                    ];
                 }
-                $carry[$packageSlug][$label] = [
-                    "selling_price" => $price->selling_price,
-                    "crossed_price" => $price->crossed_price,
-                ];
                 return $carry;
             }, []);
         }else{
@@ -325,7 +327,7 @@ class RepeatDateService
             static::$datePrice = $tripDate->prices->where('trip_price_category_id', static::$defaultPriceCategoryId)->mapWithKeys(function ($price) {
                 $packageSellingPrice = (int) $price->selling_price;
                 $packageCrossedPrice = (int) $price->crossed_price;
-                return [
+                return $price->tripPackage?[
                     $price->tripPackage->slug => [
                         'selling'             => $packageSellingPrice,
                         'crossed'             => $packageCrossedPrice,
@@ -334,7 +336,7 @@ class RepeatDateService
                         'group_discount_type' => GroupDiscountType::GROUP_RANGE_DISCOUNT->value,//group discount type will group range discount for multiple packages
                         'group_size_details'  => [], //group size details will be empty for multiple packages
                     ]
-                ];
+                ]:[];
             })->toArray();
         }
 

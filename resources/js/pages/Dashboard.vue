@@ -384,7 +384,7 @@ function closeModal(){
                                 <img
                                     v-if="records.booking_value_difference < 0"
                                     src="/images/trenddownChart.png"
-                                    alt=""
+                                    alt="trenddownChart"
                                 />
                             </figure>
                         </div>

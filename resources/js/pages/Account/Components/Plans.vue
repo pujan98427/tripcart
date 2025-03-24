@@ -501,8 +501,7 @@ function closeModal() {
         </div>
 
         <p class="max-w-[742px] mx-auto mt-8 text-center text-base-70">
-            All plans auto-renew, with the standard price taking effect after 3
-            months, based on your selected plan. You’re free to upgrade,
+            All plans auto-renew. You’re free to upgrade,
             downgrade, or cancel your subscription anytime.
         </p>
         <h2

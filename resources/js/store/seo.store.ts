@@ -10,7 +10,7 @@ export const useSeoStore = defineStore("seo", {
     },
     actions: {
         async dispatchGetSeoData() {
-            const response =  await getSeoData();
+            const response = await getSeoData();
             this.seoData = response.data.data;
         },
     },

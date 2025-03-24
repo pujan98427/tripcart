@@ -37,6 +37,7 @@ class PaymentNewPriceSeeder extends Seeder
                 ],
             ];
         foreach ($plans as $plan) {
+            
             if(PaymentPlan::where('title', $plan['title'])->exists()){
                 PaymentPlan::where('title', $plan['title'])->update([
                     'monthly_price_key' => $plan['monthly_price_key'],
