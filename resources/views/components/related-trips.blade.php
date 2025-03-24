@@ -55,6 +55,25 @@
             <div
                 class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
             >
+                @if ($trip->tour_label)
+                    <div class="absolute -top-3 left-6 z-10 bg-[#FF754C] px-2.5 py-[5px] rounded-full tour-label flex items-center justify-center gap-1.5">
+                    <span
+                            class="flex items-center gap-1.5 text-center text-[12px] font-semibold text-[rgb(var(--white-color))] leading-3"
+                        >
+                        <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_11779_30)">
+                            <path d="M13.8078 4.62308C13.6425 4.48191 13.4091 4.45216 13.2135 4.54737L10.2209 6.00424L7.4129 2.76669C7.30905 2.64692 7.1583 2.57812 6.99976 2.57812C6.84122 2.57812 6.6905 2.64692 6.58663 2.76669L3.77864 6.00421L0.786031 4.54734C0.590442 4.45216 0.35709 4.48188 0.19166 4.62305C0.0262306 4.76423 -0.0398319 4.99004 0.0234142 5.19812L2.10154 12.0341C2.17157 12.2644 2.384 12.4219 2.62476 12.4219H11.3748C11.6155 12.4219 11.828 12.2644 11.898 12.0341L13.9761 5.19815C14.0394 4.99006 13.9733 4.76426 13.8078 4.62308ZM10.9694 11.3281H3.03008L1.43454 6.07955L3.67733 7.17141C3.90002 7.2798 4.16761 7.22506 4.32984 7.03803L6.99976 3.95967L9.66971 7.03803C9.83192 7.22509 10.0996 7.27977 10.3222 7.17141L12.565 6.07955L10.9694 11.3281Z" fill="white"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_11779_30">
+                            <rect width="14" height="14" fill="currentColor" transform="translate(0 0.5)"/>
+                            </clipPath>
+                            </defs>
+                        </svg>
+                        {{ $trip->tour_label }}
+                    </span>
+                    </div>
+                @endif
                 <div class="inline-flex items-center">
                     <x-destinations-comma-separated
                         :showLabel="false"

@@ -92,9 +92,9 @@
                         </div>
 
                         @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
-                            <div class="absolute -top-4 right-10 tour-badge">
+                            <div class="absolute -top-3 right-10 tour-badge">
                                 <p
-                                    class="pointed-clip rounded-t-lg text-[12px] {{$discountRoundOff?'w-[64px] py-[8px]':'w-[75px] py-3'}} font-medium text-center text-[rgb(var(--white-color))] bg-[var(--batchBackgroundColor)] leading-3"
+                                    class="pointed-clip rounded-t-lg text-[12px] {{$discountRoundOff?'w-[64px] pt-2 pb-3':'w-[75px] pt-2 pb-3'}} font-medium text-center text-[rgb(var(--white-color))] bg-[var(--batchBackgroundColor)] leading-3"
                                 >
                                     {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}%
                                     {{ $translations['Off'] }}
