@@ -141,11 +141,9 @@ class DuePaymentReminderJob implements ShouldQueue
                         'username'   => $smtpConfig->username,
                         'password'   => $smtpConfig->password,
                     ]);
-                    Config::set('mail.from', [
-                        'address' => $sender_information['sender_address'],
-                    ]);
                 } else {
                     $mail_config = config('travel-sass.secondary_smtp_config');
+                    $sender_information['sender_address'] = $mail_config['from_address'];
                     Config::set('mail.mailers.smtp', [
                         'transport'  => $mail_config['transport'],
                         'host'       => $mail_config['host'],
@@ -153,9 +151,6 @@ class DuePaymentReminderJob implements ShouldQueue
                         'encryption' => $mail_config['encryption'],
                         'username'   => $mail_config['username'],
                         'password'   => $mail_config['password'],
-                    ]);
-                    Config::set('mail.from', [
-                        'address' => $mail_config['from_address'],
                     ]);
                 }
             }

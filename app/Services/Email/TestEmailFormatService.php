@@ -143,7 +143,7 @@ class TestEmailFormatService
         if ($userIntegration && $userIntegration->integration_type == 'other') {
             $smtpConfig = $user->smtp;
             $sender_information['sender_address'] = $userIntegration->sender_email;
-            Config::set('mail.mailers.smtp', [
+            config()->set('mail.mailers.smtp', [
                 'transport' => 'smtp',
                 'host' => $smtpConfig->host,
                 'port' => $smtpConfig->port,
@@ -151,21 +151,16 @@ class TestEmailFormatService
                 'username' => $smtpConfig->username,
                 'password' => $smtpConfig->password,
             ]);
-            Config::set('mail.from', [
-                'address' => $sender_information['sender_address'],
-            ]);
         }else{
             $mail_config = config('travel-sass.secondary_smtp_config');
-            Config::set('mail.mailers.smtp', [
+            $sender_information['sender_address'] = $mail_config['from_address'];
+            config()->set('mail.mailers.smtp', [
                 'transport' => $mail_config['transport'],
                 'host' => $mail_config['host'],
                 'port' => $mail_config['port'],
                 'encryption'=>$mail_config['encryption'],
                 'username' => $mail_config['username'],
                 'password' => $mail_config['password'],
-            ]);
-            Config::set('mail.from', [
-                'address' => $mail_config['from_address'],
             ]);
         }
 
