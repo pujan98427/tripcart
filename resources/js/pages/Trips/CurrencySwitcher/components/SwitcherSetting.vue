@@ -212,7 +212,7 @@ onMounted(() => {
                             class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
                         >
                             <label
-                                class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                                class="flex items-center gap-1 text-sm font-semibold text-base-100 self-start mt-3"
                             >
                                 API Key
                             </label>
