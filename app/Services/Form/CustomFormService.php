@@ -260,6 +260,7 @@ class CustomFormService
         $page = request()->has('page') ? request('page') : 1;
         $reviews = RatingReview::query()
             ->with(['images', 'trips'])
+            ->where('disable_review', false)
             ->where(['agency_id' => agency('id'), 'type' => $selectedReview])
             ->latest()
             ->paginate($perPage, ['*'], 'page', $page);
@@ -286,6 +287,7 @@ class CustomFormService
         $page = request()->has('page') ? request('page') : 1;
         $reviews = RatingReview::query()
             ->with(['images', 'trips'])
+            ->where('disable_review', false)
             ->where(['agency_id' => agency('id'), 'type' => $selectedReview])
             ->latest()
             ->paginate($perPage, ['*'], 'page', $page);
