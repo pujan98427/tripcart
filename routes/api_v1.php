@@ -591,9 +591,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::post('/import/trips', [\App\Http\Controllers\ImportController::class, 'importTrips']);
     Route::post('/fetch-data', [\App\Http\Controllers\ImportController::class, 'fetchPostPageData']);
     Route::post('/fetch-tour-data', [\App\Http\Controllers\ImportController::class, 'fetchTourData']);
-    Route::prefix('reviews')->group(function () {
-        Route::get('/loadmore', [ReviewController::class, 'loadMoreReviews'])->name('reviews.loadmore');
-    });
+    
 
     Route::prefix('altitude-chart')
         ->as('altitude-chart.')
@@ -614,3 +612,6 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
 });
 
 
+Route::prefix('reviews')->group(function () {
+    Route::get('/loadmore', [ReviewController::class, 'loadMoreReviews'])->name('reviews.loadmore');
+});
