@@ -43,7 +43,7 @@ const selectedTab = computed(() => {
         ?.file;
 });
 
-const showSMTPWarning = ref(true);
+const showSMTPWarning = ref(false);
 
 const checkSMTPConfig = async () => {
     try {
