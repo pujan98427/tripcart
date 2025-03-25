@@ -976,6 +976,18 @@
                                         <div class="px-6">
                                             <div class="flex md:flex-row flex-col gap-6">
                                                 <div class="relative md:max-w-[321px] w-full">
+                                                    @if ($trip->tour_label)
+                                                        <div class="absolute top-2 right-2 bg-[#FF754C] px-2.5 py-[5px] rounded-full tour-label z-10 max-w-[calc(100%-120px)]">
+                                                            <div
+                                                                class="flex items-center gap-1.5 text-center text-[12px] font-semibold text-[rgb(var(--white-color))] leading-3 "
+                                                                >
+                                                                <span class="flex-shrink-0">
+                                                                    <x-svgs.CrownSvg />
+                                                                </span>
+                                                                <span class="truncate">{{ $trip->tour_label }}</span>
+                                                            </div>
+                                                        </div>
+                                                    @endif
                                                     @if ($trip->galleries->count() > 0)
                                                         <div id="carouselExampleCaptions{{ $trip->id }}"
                                                             class="relative slider-wrapper group z-[1] "
@@ -1069,7 +1081,7 @@
 
                                                     @if ($trip->defaultPrice !== null && $trip->defaultPrice->crossed_price)
                                                         <span
-                                                            class=" absolute top-[20px] price-badge font-semibold -left-[7px] text-[rgb(var(--white-color))] text-center text-[12px] inline-block rounded-bl-[8px]
+                                                            class=" absolute top-[20px] price-badge font-semibold -left-[7px] text-[rgb(var(--white-color))] text-[12px] inline-block rounded-bl-[8px]
                                                         before:-top-[5px] before:left-0 before:absolute before:-z-[1] before:block before:border-[4px] before:rounded-l-[30px] before:border-[#B44828] before:box-content
                                                         ">
                                                             <span
@@ -1077,7 +1089,7 @@
                                                         before:absolute before:top-[-3px] before:left-0  before:z-[2]  before:w-[7px] before:h-[5px] before:rounded-l-[20px] before:bg-[#B44828] before:box-content
                                                         "></span>
                                                             <span
-                                                                class="bg-[#FF754C] max-w-[85px] relative z-[1] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
+                                                                class="bg-[#FF754C] max-w-[150px] relative z-[1] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
                                                                 <span
                                                                     x-text="
                                                                     calculateSavingPercentage(
