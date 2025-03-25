@@ -33,6 +33,7 @@ import {
     MidFooterDefaultComponent,
     MidFooterOneComponent,
     MidFooterTwoComponent,
+    HtmlBlockDefaultComponent,
     pascalCase,
 } from "../Editor/helpers/builderBlockImporter";
 import { FacebookLoader } from "vue-content-loader";
@@ -70,6 +71,7 @@ export default {
         MidFooterDefaultComponent,
         MidFooterOneComponent,
         MidFooterTwoComponent,
+        HtmlBlockDefaultComponent,
     },
     inheritAttrs: false,
     methods: {

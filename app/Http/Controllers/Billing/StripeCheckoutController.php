@@ -185,7 +185,8 @@ class StripeCheckoutController extends Controller
                     'agency_id' => $user->agency->id
                 ],
                 [
-                    'is_white_label_enabled' => false
+                    'is_white_label_enabled' => false,
+                    'user_id' => $user->id
                 ]
             );
         }

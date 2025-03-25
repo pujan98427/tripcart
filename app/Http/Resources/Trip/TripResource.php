@@ -38,6 +38,7 @@ class TripResource extends JsonResource
             'status' => $this->is_published ? 'Published' : 'Draft',
             'created_at' => $this->created_at->format("d M, Y"),
             'booked_count' => $this->bookings->count(),
+            'tour_label' => $this->tour_label,
         ];
     }
 }
