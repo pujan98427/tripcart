@@ -130,7 +130,7 @@ watch( props, () => {
             <div class="container-1320 mx-auto">
                 <div class="flex items-center justify-between flex-wrap gap-4">
                     <Contact  :email_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[0].value:null" :contact_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[1].value:null" 
-                    :linkWhatsapp="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[2].value:false"
+                    :linkWhatsapp="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].value)?props.layout_settings[9].value:false"
                     />
                     <div class="flex items-center gap-8">
                        <SocialIcon :social_icons="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].value)?props.layout_settings[11].value:null" :urls="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].url)?props.layout_settings[11].url:null"/>

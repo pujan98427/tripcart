@@ -145,7 +145,8 @@ watch( props, () => {
                     <div
                         class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
                     >
-                    <Contact  :email_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[0].value:null" :contact_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[1].value:null"  />
+                    <Contact  :email_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[0].value:null" :contact_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[1].value:null"  
+                    :linkWhatsapp="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].value)?props.layout_settings[9].value:false"/>
                     <SocialIcon :social_icons="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].value)?props.layout_settings[11].value:null" :urls="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].url)?props.layout_settings[11].url:null"/>
                     </div>
                 </div>
