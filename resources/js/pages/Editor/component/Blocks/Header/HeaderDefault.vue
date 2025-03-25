@@ -122,17 +122,17 @@ watch( props, () => {
     </component>
     <header id="userBlockLayout-{{index }}" class="relative site-header" >
         <div class="bg-[rgb(var(--topHeaderBackgroundColor))] header-section hidden md:block "
-            :class="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1] && props.layout_settings[11].fields[1].value)? '':'py-3'"
-            v-if="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && (props.layout_settings[9].fields[0].value||props.layout_settings[9].fields[1].value))
-            || (props.layout_settings && props.layout_settings[10] && props.layout_settings[10].value.length)
-            || (props.layout_settings && props.layout_settings[11] && (props.layout_settings[11].fields && (props.layout_settings[11].fields[0].value||props.layout_settings[11].fields[1].value)))"
+            :class="(props.layout_settings && props.layout_settings[12] && props.layout_settings[12].fields && props.layout_settings[12].fields[1] && props.layout_settings[12].fields[1].value)? '':'py-3'"
+            v-if="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && (props.layout_settings[10].fields[0].value||props.layout_settings[10].fields[1].value))
+            || (props.layout_settings && props.layout_settings[11] && props.layout_settings[11].value.length)
+            || (props.layout_settings && props.layout_settings[12] && (props.layout_settings[12].fields && (props.layout_settings[12].fields[0].value||props.layout_settings[12].fields[1].value)))"
         >
             <div class="container-1320 mx-auto">
                 <div class="flex items-center justify-between flex-wrap gap-4">
-                    <Contact  :email_text="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields)?props.layout_settings[9].fields[0].value:null" :contact_text="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields)?props.layout_settings[9].fields[1].value:null"  />
+                    <Contact  :email_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[0].value:null" :contact_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[1].value:null"  />
                     <div class="flex items-center gap-8">
-                       <SocialIcon :social_icons="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].value)?props.layout_settings[10].value:null" :urls="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].url)?props.layout_settings[10].url:null"/>
-                       <HeaderButton :button_text="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields)?props.layout_settings[11].fields[0].value:'Departure Calendar'" :button_link="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields)?props.layout_settings[11].fields[1].value:'#'"/>
+                       <SocialIcon :social_icons="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].value)?props.layout_settings[11].value:null" :urls="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].url)?props.layout_settings[11].url:null"/>
+                       <HeaderButton :button_text="(props.layout_settings && props.layout_settings[12] && props.layout_settings[12].fields)?props.layout_settings[12].fields[0].value:'Departure Calendar'" :button_link="(props.layout_settings && props.layout_settings[12] && props.layout_settings[12].fields)?props.layout_settings[12].fields[1].value:'#'"/>
                     </div>
                 </div>
             </div>
