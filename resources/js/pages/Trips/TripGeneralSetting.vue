@@ -20,6 +20,7 @@ import "@vueform/slider/themes/default.css";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useDebounceFn } from "@vueuse/core";
+import moment from "moment";
 import { storeToRefs } from "pinia";
 import draggable from "vuedraggable";
 import {
@@ -328,6 +329,8 @@ const updateTrip = async (payload: any): void => {
     form.append("destinations", JSON.stringify(generalTrip.value.destinations));
     form.append("is_active", generalTrip.value.is_active ? "1" : "0");
     form.append("tour_label", generalTrip.value.tour_label?generalTrip.value.tour_label:'');
+    form.append("published_on", generalTrip.value.published_on ? moment(generalTrip.value.published_on).format("YYYY-MM-DD") : "");
+    
     let is_updated = false;
     let isCatchError = false;
     if (typeof payload == "object") {

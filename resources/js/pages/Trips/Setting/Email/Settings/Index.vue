@@ -20,6 +20,8 @@ const IntegrationData = ref([
     { label: "Tripcart", identifier: "custom" },
     { label: "Other SMTP", identifier: "other" },
 ]);
+import { useEventBus } from "@/eventBus";
+const { emitEvent } = useEventBus();
 const currentSetting = computed(() => {
     switch (selectedIntegration.value?.identifier) {
         case "other":
@@ -61,6 +63,11 @@ const getIntegrationData = (data) => {
 };
 
 const saveIntegrationData = async () => {
+    emailSettingsValidationErrors.value = {
+        sender_name : [],
+        sender_email : [],
+        integration_data : [],
+    };
     try{
         emailSettingsValidationErrors.value = {
             sender_name : [],
@@ -73,6 +80,7 @@ const saveIntegrationData = async () => {
             sender_email: emailSettings.value.sender_email,
             integration_data: selectedIntegrationData.value
         });
+        emitEvent("smtp-setup");
         toast.success("Saved Successfully");
     }catch (error) {
         emailSettingsValidationErrors.value = error.response.data.errors;
@@ -160,7 +168,7 @@ const testConnection = async () => {
                     </template>
                 </v-select>
                 <p class="text-xs mt-2">
-                    We recommend setting up your own SMTP to ensure customers receive emails directly from your address. Using <a class="text-primary-100" href="https://www.brevo.com/free-smtp-server/?tap_a=30591-fb13f0&tap_s=1054413-360ed8" target="_blank" rel="noopener noreferrer">Brevo</a>, you can send up to 300 emails per day for free.
+                    We recommend setting up your own SMTP to ensure customers receive emails directly from your address.<b>With </b><a class="text-primary-100" href="https://www.brevo.com/free-smtp-server/?tap_a=30591-fb13f0&tap_s=1054413-360ed8" target="_blank" rel="noopener noreferrer">Brevo SMTP</a>, you can send up to 300 emails per day for free.
                 </p>
                 <ValidationError />
             </div>

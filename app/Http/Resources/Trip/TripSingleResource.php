@@ -3,6 +3,7 @@
 namespace App\Http\Resources\Trip;
 
 use App\Services\GalleryService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -67,6 +68,7 @@ class TripSingleResource extends JsonResource
             'bufferTime' => $this->bufferTimeGenerator(),
             'deposit_type' => $this->deposit_type,
             'deposit_value' => $this->deposit_value,
+            'published_on' => $this->published_on ? Carbon::parse($this->published_on)->format('d M, Y') : null,
         ];
     }
 

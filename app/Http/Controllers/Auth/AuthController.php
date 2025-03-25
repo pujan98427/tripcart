@@ -19,7 +19,6 @@ use App\Notifications\UserAddedNotification;
 use App\Notifications\UserJoinedNotification;
 use App\Response\ApiResponse;
 use App\Http\Requests\PasswordUpdateRequest;
-use App\Jobs\ProcessBrevoJob;
 use App\Http\Resources\User\AuthUserResource;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -407,11 +406,6 @@ class AuthController extends Controller
                 $userAgency->designation = $request->designation;
                 $userAgency->save();
             }
-
-            /**
-             * Store user to Brevo
-             */
-            ProcessBrevoJob::dispatch(config('travel-sass.trip_cart_user_list_id'), $user->email, $user->first_name, $user->last_name);
 
             /*
              * Assign roles to user

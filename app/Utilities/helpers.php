@@ -1,6 +1,7 @@
 <?php
 
 use App\CacheService\AgencyCacheService;
+use App\CacheService\CurrencyCacheService;
 use App\Enums\PaymentGatewayType;
 use App\Http\Resources\AgencySubscriptionResource;
 use App\Http\Resources\layoutSettingMapper;
@@ -17,6 +18,7 @@ use App\Models\SequenceEntry;
 use App\Models\Translation;
 use App\Models\TripPrice;
 use App\Models\User;
+use App\Models\AgencyCurrencySetting;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -945,6 +947,18 @@ if (!function_exists('translation')) {
         // Return all translations if no specific word requested
         return $translations;
     }
+}
+    if (!function_exists('updatePublishedOn')) {
+        function updatePublishedOn($publishedOn='', $tripID='')
+        {
+            if($publishedOn && $tripID){
+                DB::table('trips')
+                    ->where('id', $tripID)
+                    ->update(['published_on' => $publishedOn]);
+            }
+        }
+    }
+
     if (!function_exists('setGeoLocation')) {
         function setGeoLocation()
         {
@@ -955,8 +969,15 @@ if (!function_exists('translation')) {
                 $currencyInfo = null;
                 $data = $response->json();
                 if (isset($data['country'])) {
+                    $redisService = new ClientRedisService;
+                    $currencies = $redisService->get('currencies');
+                    if (!$currencies) {
+                        $currencyCacheService = new CurrencyCacheService;
+                        $currencyCacheService->updateCache('Currency');
+                        $currencies = $redisService->get('currencies');
+                    }
                     $country = Country::where('iso2', $data['country'])->first();
-                    $currencyInfo = Currency::where('code', $country->currency)->first();
+                    $currencyInfo = collect($currencies)->firstWhere('code', $country->currency);
                 }
                 session(['selectedCurrency' => $currencyInfo]);
                 return true;
@@ -1135,20 +1156,74 @@ if (!function_exists('translation')) {
             }
         }
     }
-}
+
 
 
 if (!function_exists('googleTranslateEnabled')) {
     function googleTranslateEnabled($agencyID = null)
     {
         $agencyID = $agencyID ? $agencyID : agency('id');
-        return Feature::where(['is_google_translate_enabled'=> true,'agency_id'=>$agencyID])->exists();
+        return Feature::where(['is_google_translate_enabled' => true, 'agency_id' => $agencyID])->exists();
     }
 }
 
-if(!function_exists('isSocialSharingEnabled')){
-    function isSocialSharingEnabled($agencyID = null){
+if (!function_exists('isSocialSharingEnabled')) {
+    function isSocialSharingEnabled($agencyID = null)
+    {
         $agencyID = $agencyID ? $agencyID : agency('id');
-        return Feature::where(['is_social_sharing_enabled'=> true,'agency_id'=>$agencyID])->exists();
+        return Feature::where(['is_social_sharing_enabled' => true, 'agency_id' => $agencyID])->exists();
+    }
+}
+
+if (!function_exists('isCurrencySwitcherEnabled')) {
+    function isCurrencySwitcherEnabled($agencyID = null)
+    {
+        $agencyID = $agencyID ? $agencyID : agency('id');
+        return AgencyCurrencySetting::where(['display_currency_switcher' => true, 'agency_id' => $agencyID])->exists();
+    }
+}
+if (!function_exists('breadcrumbSchemaMapper')) {
+    function breadcrumbSchemaMapper($breadcrumbs = [])
+    {
+        return collect($breadcrumbs)
+            ->values()
+            ->map(function ($breadcrumb, $index) {
+                $url = ($breadcrumb['url'] === null || $breadcrumb['url'] === '#')
+                    ? url()->current()
+                    : $breadcrumb['url'];
+
+                return [
+                    '@type' => 'ListItem',
+                    'position' => $index + 1,
+                    'item' => [
+                        '@id' => $url,
+                        'name' => ucfirst($breadcrumb['label'])
+                    ]
+                ];
+            })
+            ->toArray();
+    }
+}
+
+if (!function_exists('breadcrumbSchemaMapper')) {
+    function breadcrumbSchemaMapper($breadcrumbs = [])
+    {
+        return collect($breadcrumbs)
+            ->values()
+            ->map(function($breadcrumb, $index) {
+                $url = ($breadcrumb['url'] === null || $breadcrumb['url'] === '#') 
+                    ? url()->current() 
+                    : $breadcrumb['url'];
+                    
+                return [
+                    '@type' => 'ListItem',
+                    'position' => $index + 1,
+                    'item' => [
+                        '@id' => $url,
+                        'name' => ucfirst($breadcrumb['label'])
+                    ]
+                ];
+            })
+            ->toArray();
     }
 }

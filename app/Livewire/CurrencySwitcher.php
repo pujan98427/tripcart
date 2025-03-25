@@ -11,7 +11,7 @@ class CurrencySwitcher extends Component
 {
     public $currencies;
     public $selectedCurrency;
-    public $fromBookingWidget = false;
+    public $isSticky = false;
     public $exchangeCurrency;
     public $displayCurrencySwitcher = false;
     public $displayStickyCurrencySwitcher = false;
@@ -19,10 +19,10 @@ class CurrencySwitcher extends Component
     {
         $agency = userAgency() ?? agency();
         $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
-        $this->displayCurrencySwitcher = $agencyCurrency->display_currency_switcher;
-        $this->displayStickyCurrencySwitcher = $agencyCurrency->sticky_switcher;
+        $this->displayCurrencySwitcher = $agencyCurrency->display_currency_switcher ?? false;
+        $this->displayStickyCurrencySwitcher = $agencyCurrency->sticky_switcher ?? false;
         $this->currencies = Currency::all();
-        $this->exchangeCurrency = $agencyCurrency->exchange_rate;
+        $this->exchangeCurrency = $agencyCurrency->exchange_rate ?? null;
         // Filter currencies to only include those with exchange rates
         if ($this->exchangeCurrency) {
             $exchangeRates = json_decode($this->exchangeCurrency, true) ?? [];

@@ -40,7 +40,11 @@ class OAuthController extends Controller
                 throw new \Exception("User not found");
             }
             Auth::loginUsingId($newUserInstance->id);
-
+            $user = User::query()->where('id', auth()->id())->first();
+            if (!$user->is_active) {
+                Auth::logout();
+                return view('oauth.reject');
+            }
             return view('oauth.resolve', [
                 'email' => $newUserInstance->email,
             ]);

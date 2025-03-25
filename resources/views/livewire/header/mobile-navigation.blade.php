@@ -117,6 +117,12 @@
                         @livewire("google-translate", ['source' => 'mobile'])
                     </div>
                 @endif
+                @if(isCurrencySwitcherEnabled())
+                    <div class="space-y-1 border-t border-gray-200 pt-4">
+                        <span class="text-base-90 font-semibold text-tc_xs">Switch Currency:</span>
+                        @livewire("currency-switcher", ['fromMobileNavigation' => true])
+                    </div>
+                @endif
             </div>
         </div>
     </div>

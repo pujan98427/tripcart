@@ -58,7 +58,7 @@ class DateController extends Controller
             if (!$trip) {
                 return ApiResponse::error([], 'Trip not found');
             }
-
+            updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
             // Update trip publication status and buffer time
             $trip->fill(['is_published' => booleanValToNum($request->is_published)]);
             $trip->buffer_time = json_encode([

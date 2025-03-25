@@ -14,9 +14,7 @@ import { createToaster } from "@/toast";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { AgencyCurrency } from "@/services/currency/type";
 
-const props = defineProps<{
-    agencyCurrency: AgencyCurrency;
-}>();
+const props = defineProps<{ agencyCurrency: AgencyCurrency }>();
 const agencyCurrency = ref<AgencyCurrency>(props.agencyCurrency);
 const oldProviderId = ref(null);
 const oldProviderApiKey = ref(null);
@@ -81,7 +79,13 @@ const toggleDisplayCurrencySwitcher = async () => {
     });
     toast.success(response.message);
 };
-const updateProvider = async () => {
+
+const providerLink = ref("");
+const updateProvider = async (providerId) => {
+    const provider = await currencyStore.providers.find(
+        (provider) => provider.id === providerId,
+    );
+    providerLink.value = provider.link ?? "";
     if (oldProviderId.value !== agencyCurrency.value.exchange_provider_id) {
         agencyCurrency.value.currency_exchange_provider_api_key = "";
     } else {
@@ -96,12 +100,8 @@ onMounted(() => {
         agencyCurrency.value.currency_exchange_provider_api_key;
 
     agencyCurrency.value = currencyStore.agencyCurrency;
+    updateProvider(agencyCurrency.value.exchange_provider_id);
 });
-
-// onMounted(async () => {
-//     await currencyStore.dispatchGetCurrency();
-
-// });
 </script>
 
 <template>
@@ -197,7 +197,7 @@ onMounted(() => {
                                 :clearable="false"
                                 class="max-w-[320px] text-sm bg-white"
                                 placeholder="Select"
-                                @update:model-value="updateProvider"
+                                @update:model-value="updateProvider($event)"
                                 required
                             >
                                 <template #no-options>
@@ -213,7 +213,7 @@ onMounted(() => {
                             class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
                         >
                             <label
-                                class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                                class="flex items-center gap-1 text-sm font-semibold text-base-100 self-start mt-3"
                             >
                                 API Key
                             </label>
@@ -225,10 +225,12 @@ onMounted(() => {
                                 "
                                 placeholder="Enter API Key"
                             />
-                            <span class="mt-1 text-sm text-base-70 leading-7"
+                            <span
+                                v-if="providerLink"
+                                class="mt-1 text-sm text-base-70 leading-7"
                                 >Get an API key
                                 <a
-                                    href="#"
+                                    :href="providerLink"
                                     target="_blank"
                                     class="text-primary-100 underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
                                 >

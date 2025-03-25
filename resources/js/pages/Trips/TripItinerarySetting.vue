@@ -13,6 +13,7 @@ import { storeToRefs } from "pinia";
 import { onMounted, onUnmounted, ref, watch, reactive } from "vue";
 import { useRouter } from "vue-router";
 import UploadSvg from "@/svgs/UploadSvg.vue";
+import moment from "moment";
 import { useEventBus } from "@/eventBus";
 import {
     checkTripExists,
@@ -229,6 +230,7 @@ const saveItineraries = async (payload: any): void => {
             itineraries_title: generalTrip.value.itinerary_title,
             itineraries: itinerariesList.value,
             is_published: is_published,
+            published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
         });
         if (!is_updated) {
             checkIfTripExists(generalTrip.value?.slug ?? "");

@@ -17,6 +17,7 @@ import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import ArticleLoader from "@/components/ArticleLoader.vue";
 import Api from "@/services/Api.ts";
 import { useEventBus } from "@/eventBus";
+import moment from "moment";
 const { onEvent, offEvent } = useEventBus();
 import {
     deletePostImage,
@@ -308,7 +309,7 @@ const updatePost = async () => {
             formData.value.previous_image_id = originalImageId.value ?? "";
         }
 
-        const response = await modifyPost(slug.value, { ...formData.value });
+        const response = await modifyPost(slug.value, { ...formData.value, published_on: moment(formData.value.published_on).format("YYYY-MM-DD") });
         //slug might have changed so update url
         router.push({
             name: "update-post",

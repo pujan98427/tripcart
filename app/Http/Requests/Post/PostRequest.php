@@ -31,6 +31,7 @@ class PostRequest extends FormRequest
             'post_category_id' => ['nullable', 'array'],
             'gallery_id'       => ['nullable'],
             'author_id'        => ['nullable'],
+            'published_on'     => ['nullable', 'date'],
         ];
     }
 

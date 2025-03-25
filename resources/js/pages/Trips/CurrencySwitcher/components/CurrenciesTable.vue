@@ -61,7 +61,7 @@ const updateDropdownPosition = (button: HTMLElement) => {
     const rect = button.getBoundingClientRect();
     dropdownPosition.value = {
         x: rect.left,
-        y: rect.bottom + window.scrollY,
+        y: rect.top + window.scrollY,
     };
 };
 
@@ -204,8 +204,12 @@ onUnmounted(() => {
                     <td class="px-6 py-3 5 w-[94px]">
                         <div
                             class="rounded border border-base-30 px-3.5 py-2.5 flex items-center justify-center"
-                        >
-                            {{ column.flag ?? "-" }}
+                        >   
+                            <span class="rounded-full w-5 h-5 aspect-square overflow-hidden flex items-center justify-center">
+                                <span class="text-[25px]">
+                                {{ column.flag ?? "-" }}
+                                </span>
+                            </span>
                         </div>
                     </td>
                     <td class="px-6 py-3 5 w-[500px]">
@@ -312,14 +316,15 @@ onUnmounted(() => {
             <DropdownCard
                 v-if="expandDropdown"
                 id="currency-settings"
-                :pointedArrow="true"
-                class="max-w-[295px] !py-0 mb-4 z-[9999] shadow-[0px_4px_16px_0px_#0000001F]"
+                :pointedArrowBottom="true"
+                :pointedArrow="false"
+                class="max-w-[295px] !py-0 shadow-[0px_4px_16px_0px_#0000001F]"
                 :left="true"
                 :style="{
                     position: 'absolute',
                     left: `${dropdownPosition.x}px`,
                     top: `${dropdownPosition.y}px`,
-                    transform: 'translateX(-252px) translateY(10px)',
+                    transform: 'translateX(-252px) translateY(calc(-100% - 10px))',
                 }"
                 ref="dropdownRef"
             >

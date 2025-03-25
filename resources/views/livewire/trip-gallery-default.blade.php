@@ -82,11 +82,13 @@
         @endif
     </div>
 </div>
+@push('scripts')
 <script>
     let fsLightboxLoaded = false;
+    let fsLightboxPromise = null;
 
     document.addEventListener('DOMContentLoaded', function() {
-        // Load on hover or touch
+        // Load FsLightbox on hover or touch
         const targets = document.querySelectorAll('.image-link, .gallery-btn');
         targets.forEach(target => {
             target.addEventListener('mouseenter', loadFsLightbox, { once: true });
@@ -94,18 +96,27 @@
         });
 
         function loadFsLightbox() {
-            if (fsLightboxLoaded) return;
-            fsLightboxLoaded = true;
-            const script = document.createElement('script');
-            script.src = "{{ isDevEnv() ? asset('js/fslightbox.js') :  secure_asset('js/fslightbox.js') }}";
-            script.defer = true;
-            document.head.appendChild(script);
+            if (fsLightboxPromise) return fsLightboxPromise;
+            
+            fsLightboxPromise = new Promise((resolve) => {
+                if (fsLightboxLoaded) {
+                    resolve();
+                    return;
+                }
+                const script = document.createElement('script');
+                script.src = "{{ isDevEnv() ? asset('js/fslightbox.js') :  secure_asset('js/fslightbox.js') }}";
+                script.defer = true;
+                script.onload = () => {
+                    console.log('FsLightbox script loaded');
+                    fsLightboxLoaded = true;
+                    resolve();
+                };
+                document.head.appendChild(script);
+            });
+            
+            return fsLightboxPromise;
         }
-    });
-</script>
-<script>
-    // Preloading the featured image
-    document.addEventListener('DOMContentLoaded', function() {
+
         // Preloading the featured image
         const imagegalleries = @json($galleries);
         if (Object.keys(imagegalleries).length > 0) {
@@ -117,30 +128,35 @@
         }
 
         // Event delegation for image links
-        const targets = document.querySelectorAll('.image-link');
-        if (targets) {
-            targets.forEach((target) => {
-                target.addEventListener('click', function() {
-                    const images = JSON.parse(target.dataset.images);
-                    const imageDetail = target.dataset.imageDetail ?
-                        JSON.parse(target.dataset.imageDetail) :
-                        null;
-                    openGallery(images, imageDetail);
+        const imageLinks = document.querySelectorAll('.image-link');
+        if (imageLinks) {
+            imageLinks.forEach((target) => {
+                target.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    loadFsLightbox().then(() => {
+                        const images = JSON.parse(target.dataset.images);
+                        const imageDetail = target.dataset.imageDetail ?
+                            JSON.parse(target.dataset.imageDetail) :
+                            null;
+                        openGallery(images, imageDetail);
+                    });
                 });
             });
         }
 
         // Event listener for "Show all photos" button
         const showAllPhotosButtons = document.querySelectorAll('.gallery-btn');
-
         if (showAllPhotosButtons) {
             showAllPhotosButtons.forEach((showAllPhotosButton) => {
-                showAllPhotosButton.addEventListener('click', function() {
-                    const images = JSON.parse(showAllPhotosButton.dataset.images);
-                    const imageDetail = showAllPhotosButton.dataset.imageDetail ?
-                        JSON.parse(showAllPhotosButton.dataset.imageDetail) :
-                        null;
-                    openGallery(images, imageDetail);
+                showAllPhotosButton.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    loadFsLightbox().then(() => {
+                        const images = JSON.parse(showAllPhotosButton.dataset.images);
+                        const imageDetail = showAllPhotosButton.dataset.imageDetail ?
+                            JSON.parse(showAllPhotosButton.dataset.imageDetail) :
+                            null;
+                        openGallery(images, imageDetail);
+                    });
                 });
             });
         }
@@ -163,8 +179,11 @@
 
         document.addEventListener('livewire:init', () => {
             Livewire.on('slideshowgallery', () => {
-                document.getElementById('openGallery').click();
+                loadFsLightbox().then(() => {
+                    document.getElementById('openGallery').click();
+                });
             });
         });
     });
 </script>
+@endpush
