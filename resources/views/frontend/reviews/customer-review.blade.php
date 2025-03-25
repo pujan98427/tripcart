@@ -97,6 +97,7 @@
                                     {{ $review["title"] }}
                                 </h2>
                                 @endif
+                                @if ($review["description"])
                                 <div
                                     x-data="{
                                             expanded: false,
@@ -108,7 +109,7 @@
                                         {{ $review["description"] }}
                                     </p>
                                     <label
-                                        x-show="wordCount > 50"
+                                        x-show="wordCount >= 50"
                                         class="flex items-center cursor-pointer mt-4">
                                         <input
                                             type="checkbox"
@@ -126,13 +127,13 @@
                                         </span>
                                     </label>
                                 </div>
+                                @endif
                             </div>
                             @if ($review["images"] && count($review["images"]) > 0)
                             <div class="mt-3 grid grid-cols-2 md:grid-cols-4 gap-1">
                                 @foreach ($review["images"] as $image)
                                 <figure>
-                                    <img src="{{ $image["image_path"] }}"  alt="image" class="w-full h-full rounded object-cover aspect-square" width="550"
-                                    height="414">
+                                    <img src="{{ $image["image_path"] }}" alt="image" class="w-full h-full rounded object-cover aspect-square" width="550" height="414" loading="lazy">
                                 </figure>
                                 @endforeach
                             </div>
