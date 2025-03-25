@@ -70,9 +70,22 @@ const handlePostLogin = async () => {
      * else switch to the first agency and redirect to dashboard
      */
     if(authStore.user){
+        let ip = localStorage.getItem('user_ip') || '';
+        
+        if(!ip) {
+            try {
+                const response = await fetch('https://api64.ipify.org?format=json');
+                const data = await response.json();
+                ip = data.ip || '';
+                localStorage.setItem('user_ip', ip);
+            } catch (error) {
+                console.error("Error fetching IP:", error);
+            }
+        }
         proxy.$posthog.identify(authStore.user.id, {
             email: authStore.user.email,
             name: authStore.user.name,
+            ip: ip
         })
     }
     if (authStore.user.agencies?.length > 1) {
