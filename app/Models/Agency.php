@@ -128,7 +128,13 @@ class Agency extends Model
                 'name' => 'Contact',
                 'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/contact'),
                 'links' => []
-            ]
+            ],
+            [
+                'name' => 'Account',
+                'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->client_account),
+                'gid' => ':id/client/' . $seo->id,
+                'links' => []
+            ],
         ];
     }
 
