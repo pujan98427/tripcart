@@ -19,9 +19,9 @@ class MobileNavigation extends Component
     public $buttonUrl;
     public $socialIcons;
     public $socialIconUrls;
+    public $linkWhatsapp;
 
-
-    public function mount($mobileNavigations , $siteLogo , $siteLogoWidth , $siteTitle , $siteTagline , $showSiteTitle , $showSiteTagline , $contactEmail , $contactPhone , $buttonLabel , $buttonUrl, $socialIcons, $socialIconUrls){
+    public function mount($mobileNavigations , $siteLogo , $siteLogoWidth , $siteTitle , $siteTagline , $showSiteTitle , $showSiteTagline , $contactEmail , $contactPhone , $buttonLabel , $buttonUrl, $socialIcons, $socialIconUrls, $linkWhatsapp){
         $this->mobileNavigations = $mobileNavigations;
         $this->siteLogo = $siteLogo;
         $this->siteLogoWidth = $siteLogoWidth;
@@ -35,6 +35,7 @@ class MobileNavigation extends Component
         $this->buttonUrl = $buttonUrl;
         $this->socialIcons = $socialIcons;
         $this->socialIconUrls = $socialIconUrls;
+        $this->linkWhatsapp = $linkWhatsapp;
     }
 
 

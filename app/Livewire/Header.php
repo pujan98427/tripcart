@@ -161,6 +161,7 @@ class Header extends Component
                     'render_page'=>$this->pageToRender,
                     'componentIndex'=>$this->componentIndex,
                     'customcss'=>$this->customcss,
+                    'linkWhatsapp'=>$this->linkWhatsapp,
                 ]
         );
         // return view('livewire.header');
