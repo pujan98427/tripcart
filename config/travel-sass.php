@@ -123,7 +123,15 @@ return [
     'gtm' => [
         'id' => env('GTM_ID'),
     ],
-
+    /**
+     * Log viewer
+     */
+    'log_accessing_emails' => [
+        'amit.codewing@gmail.com',
+        'alok.codewing@gmail.com',
+        'vishal.codewing@gmail.com',
+        'krishna.codewing@gmail.com',
+    ],
     /**
      * Cybersource Checkout URL
      */

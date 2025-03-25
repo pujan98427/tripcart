@@ -76,6 +76,7 @@ class PageController extends Controller
             $lines[] = 'Disallow: /storage/';
             $lines[] = 'Disallow: /login/';
             $lines[] = 'Disallow: /register/';
+            $lines[] = 'Disallow: /dOWBouNcen/';
             $lines[] = 'Disallow: /forget-password/';
             $lines[] = 'Disallow: /password-notification/';
             $lines[] = 'Disallow: /verify-email/';
