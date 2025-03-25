@@ -127,11 +127,11 @@
                                     </label>
                                 </div>
                             </div>
-                            @if (true)
+                            @if ($review["images"] && count($review["images"]) > 0)
                             <div class="mt-3 grid grid-cols-2 md:grid-cols-4 gap-1">
-                                @foreach (range(0, 8) as $i)
+                                @foreach ($review["images"] as $image)
                                 <figure>
-                                    <img src="https://placehold.co/550x414"  alt="image" class="w-full h-full rounded object-cover aspect-square" width="550"
+                                    <img src="{{ $image["image_path"] }}"  alt="image" class="w-full h-full rounded object-cover aspect-square" width="550"
                                     height="414">
                                 </figure>
                                 @endforeach
