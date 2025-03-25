@@ -12,11 +12,12 @@
 @endif
 <div
     id="userBlockLayout-{{ $componentIndex }}"
-    class="m-[var(--section-spacing)] md:mt-[var(--spacingTop)] mb-[var(--spacingBottom)] relative html-block-section"
+    class=" m-[var(--section-spacing)] md:mt-[var(--spacingTop)] mb-[var(--spacingBottom)] relative html-block-section"
     >
-    <div class="container-1320 mx-auto">
-        <div class="html-block-content">
-            {!! $layout_settings[0]->value !!}
+    <div class="html-block">
+        <div class="container-1320 mx-auto html-block-content">
+                {!! $layout_settings[0]->value !!}
         </div>
+
     </div>
 </div>
