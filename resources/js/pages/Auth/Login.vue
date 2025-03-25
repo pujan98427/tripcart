@@ -85,7 +85,7 @@ const handlePostLogin = async () => {
         proxy.$posthog.identify(authStore.user.id, {
             email: authStore.user.email,
             name: authStore.user.name,
-            ip_address: ip
+            ip: ip
         });
     }
     if (authStore.user.agencies?.length > 1) {
