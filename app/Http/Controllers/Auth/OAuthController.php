@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Enums\UserType;
+use App\Events\UserRegistered;
 use App\Models\User;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
@@ -36,7 +37,7 @@ class OAuthController extends Controller
         try {
             $user = Socialite::driver('google')->stateless()->user();
             $newUserInstance = $this->findUpdateOrCreateUser($user, 'google');
-            if (!$newUserInstance){
+            if (!$newUserInstance) {
                 throw new \Exception("User not found");
             }
             Auth::loginUsingId($newUserInstance->id);
@@ -125,6 +126,7 @@ class OAuthController extends Controller
         ]);
 
         // $currentUser->createAsStripeCustomer();
+        event(new UserRegistered($currentUser));
         ProcessBrevoJob::dispatch(config('travel-sass.trip_cart_user_list_id'), $currentUser->email, $currentUser->first_name, $currentUser->last_name);
         return $currentUser;
     }

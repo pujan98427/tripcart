@@ -131,7 +131,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile']);
         Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile'])->middleware('can:admin_access');
         Route::post('delete-agency-account', [AuthController::class, 'deleteAccount']);
-        Route::post('add-user', [AuthController::class, 'storeAgencyUser'])->middleware(['can:admin_access', 'throttle:1,1']);
+        Route::post('add-user', [AuthController::class, 'storeAgencyUser'])->middleware(['can:admin_access', 'throttle:5,1']);
         Route::get('list-users', [AuthController::class, 'listAgencyUsers'])->middleware('can:admin_access');
         Route::get('get-user-by-id/{userId}', [AuthController::class, 'getUserById']);
         Route::post('delete-agency-user', [AuthController::class, 'deleteAgencyUser'])->middleware('can:admin_access');
