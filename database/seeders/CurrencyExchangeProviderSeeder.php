@@ -24,7 +24,9 @@ class CurrencyExchangeProviderSeeder extends Seeder
                 'link' => 'https://currencyfreaks.com/',
             ]
         ];
-
+        \Illuminate\Support\Facades\Schema::disableForeignKeyConstraints();
+        \App\Models\CurrencyExchangeProvider::truncate();
+        \Illuminate\Support\Facades\Schema::enableForeignKeyConstraints();
         foreach ($providers as $provider) {
             \App\Models\CurrencyExchangeProvider::updateOrCreate(
                 ['provider_name' => $provider['provider_name']],

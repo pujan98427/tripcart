@@ -109,31 +109,42 @@ onMounted(async () => {
                 <ValidationError :errors="validationErrors.currency_id" />
             </div>
         </div>
-        <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
-            <div
-                class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
-            >
-                <label class="text-sm font-semibold text-base-100"
-                    >Display Format</label
+        <div class="">
+            <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
+                <div
+                    class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
                 >
-            </div>
-            <div class="flex-1">
-                <div class="bg-base-20 rounded flex items-center">
-                    <Input
-                        v-model="agencyCurrency.display_format"
-                        class="!rounded border-r-0 !rounded-r-[0]"
-                        type="text"
-                    />
-                    <label class="flex-shrink-0 text-sm py-2.5 px-9" for="">{{
-                        getDisplayFormat()
-                    }}</label>
+                    <label class="text-sm font-semibold text-base-100"
+                        >Display Format</label
+                    >
                 </div>
-                <ValidationError :errors="validationErrors.display_format" />
+                <div class="flex-1">
+                    <div class="bg-base-20 rounded flex items-center">
+                        <Input
+                            v-model="agencyCurrency.display_format"
+                            class="!rounded border-r-0 !rounded-r-[0]"
+                            type="text"
+                        />
+                        <label class="flex-shrink-0 text-sm py-2.5 px-9" for="">{{
+                            getDisplayFormat()
+                        }}</label>
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="flex flex-col tablet-md:flex-row  tablet-md:gap-8">
+                <div class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5">
+                  
+                </div>
+                <div class="flex-1">
+                    <ValidationError :errors="validationErrors.display_format" />
                 <span class="text-sm text-base-70 mt-1 leading-7">
                     {currency_code} i.e: <strong>USD</strong> {currency_symbol}
                     i.e: <strong>$</strong> {amount} i.e: <strong>1000</strong>
                 </span>
+                </div>
             </div>
+            
         </div>
         <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
             <div

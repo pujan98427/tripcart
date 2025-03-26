@@ -47,6 +47,7 @@ class TripSingleResource extends JsonResource
                 JSON_THROW_ON_ERROR
             ) : null,
             'excerpt' => $this->excerpt,
+            'tour_label' => $this->tour_label,
             'itinerary_title' => $this->itinerary_title ?? 'Itinerary',
             'is_active' => $this->is_active,
             'is_published' => $this->is_published,

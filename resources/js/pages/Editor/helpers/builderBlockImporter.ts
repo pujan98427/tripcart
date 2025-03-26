@@ -24,6 +24,7 @@ import AboutTwoComponent from "../component/Blocks/Content/About/AboutTwo.vue";
 import BlogDefaultComponent from "../component/Blocks/Content/Blog/BlogDefault.vue";
 import BlogOneComponent from "../component/Blocks/Content/Blog/BlogOne.vue";
 import ClientsAndPartnersDefaultComponent from "../component/Blocks/Content/ClientsAndPartners/ClientsAndPartnersDefault.vue";
+import HtmlBlockDefaultComponent from "../component/Blocks/Content/HtmlBlock/HtmlBlockDefault.vue";
 import TopFooterDefaultComponent from "../component/Blocks/Footer/TopFooter/TopFooterDefault.vue";
 import TopFooterOneComponent from "../component/Blocks/Footer/TopFooter/TopFooterOne.vue";
 import TopFooterTwoComponent from "../component/Blocks/Footer/TopFooter/TopFooterTwo.vue";
@@ -65,5 +66,6 @@ export  {
     MidFooterDefaultComponent,
     MidFooterOneComponent,
     MidFooterTwoComponent,
+    HtmlBlockDefaultComponent,
     pascalCase,
 };
