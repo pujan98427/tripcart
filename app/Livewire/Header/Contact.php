@@ -9,12 +9,13 @@ class Contact extends Component
     public $contact_email;
     public $contact_phone;
     public $mobile_button=false;
-
-    public function mount($contact_email, $contact_phone, $mobile_button=false)
+    public $linkWhatsapp;
+    public function mount($contact_email, $contact_phone, $mobile_button=false, $linkWhatsapp)
     {
         $this->contact_email = $contact_email;
         $this->contact_phone = $contact_phone;
         $this->mobile_button = $mobile_button;
+        $this->linkWhatsapp = $linkWhatsapp;
     }
     public function render()
     {

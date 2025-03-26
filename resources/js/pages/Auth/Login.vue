@@ -86,7 +86,7 @@ const handlePostLogin = async () => {
             email: authStore.user.email,
             name: authStore.user.name,
             ip: ip
-        });
+        })
     }
     if (authStore.user.agencies?.length > 1) {
         await router.push({ name: "my-agencies" });

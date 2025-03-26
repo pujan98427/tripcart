@@ -124,28 +124,28 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
                         ],
                         [
-                            "title" => "Discount Coupon",
+                            "title" => "Coupon Code",
                             "slug" => "discount-coupon",
                             "is_available" => false,
                             "size" => 0,
                             "order" => 15,
-                            "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
+                            "tooltip" => "Offer exclusive discounts to your customers with our discount code feature."
                         ],
                         [
-                            "title" => "Custom Payment",
+                            "title" => "Custom Payments",
                             "slug" => "custom-payment",
                             "is_available" => false,
                             "size" => 0,
                             "order" => 16,
-                            "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
+                            "tooltip" => "Generate a custom payment link for your tours and activities. Share it with customers for a fast and hassle-free payment experience."
                         ],
                         [
-                            "title" => "Custom booking link",
+                            "title" => "Custom Booking Link",
                             "slug" => "custom-booking-link",
                             "is_available" => false,
                             "size" => 0,
                             "order" => 17,
-                            "tooltip" => "Create a custom booking link for your tours and activities. This can be used to share the booking link with your customers."
+                            "tooltip" => "Connect your tours to external booking platforms using a direct link or an embed code for seamless integration."
                         ],
                         [
                             "title" => "White Label",
@@ -267,28 +267,28 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
                         ],
                         [
-                            "title" => "Discount Coupon",
+                            "title" => "Coupon Code",
                             "slug" => "discount-coupon",
                             "is_available" => true,
                             "size" => 1,
                             "order" => 15,
-                            "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
+                            "tooltip" => "Offer exclusive discounts to your customers with our discount code feature."
                         ],
                         [
-                            "title" => "Custom Payment",
+                            "title" => "Custom Payments",
                             "slug" => "custom-payment",
                             "is_available" => true,
                             "size" => 1,
                             "order" => 16,
-                            "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
+                            "tooltip" => "Generate a custom payment link for your tours and activities. Share it with customers for a fast and hassle-free payment experience."
                         ],
                         [
-                            "title" => "Custom booking link",
+                            "title" => "Custom Booking Link",
                             "slug" => "custom-booking-link",
                             "is_available" => true,
                             "size" => 1,
                             "order" => 17,
-                            "tooltip" => "Create a custom booking link for your tours and activities. This can be used to share the booking link with your customers."
+                            "tooltip" => "Connect your tours to external booking platforms using a direct link or an embed code for seamless integration."
                         ],
                         [
                             "title" => "White Label",
@@ -410,28 +410,28 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
                         ],
                         [
-                            "title" => "Discount Coupon",
+                            "title" => "Coupon Code",
                             "slug" => "discount-coupon",
                             "is_available" => true,
                             "size" => 1,
                             "order" => 15,
-                            "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
+                            "tooltip" => "Offer exclusive discounts to your customers with our discount code feature."
                         ],
                         [
-                            "title" => "Custom Payment",
+                            "title" => "Custom Payments",
                             "slug" => "custom-payment",
                             "is_available" => true,
                             "size" => 1,
                             "order" => 16,
-                            "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
+                            "tooltip" => "Generate a custom payment link for your tours and activities. Share it with customers for a fast and hassle-free payment experience."
                         ],
                         [
-                            "title" => "Custom booking link",
+                            "title" => "Custom Booking Link",
                             "slug" => "custom-booking-link",
                             "is_available" => true,
                             "size" => 1,
                             "order" => 17,
-                            "tooltip" => "Create a custom booking link for your tours and activities. This can be used to share the booking link with your customers."
+                            "tooltip" => "Connect your tours to external booking platforms using a direct link or an embed code for seamless integration."
                         ],
                         [
                             "title" => "White Label",

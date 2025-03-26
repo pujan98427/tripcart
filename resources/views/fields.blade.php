@@ -30,7 +30,6 @@
                             {{ $field->label }}
                         </label>
                         @if ($field->is_required)
-                            {{-- <span class="ml-1.5 text-[12px] text-base-80 font-medium bg-base-20 inline-block py-0.5 px-2 rounded-2xl">Required</span> --}}
                             <span class="text-alert-red ml-0.5 text-tc_xs">
                                 *
                             </span>
@@ -43,6 +42,9 @@
                             placeholder="{{ $field->placeholder }}"
                             class="w-full mt-2 rounded shadow-1 h-11 border border-base-30 text-base-100 placeholder-base-40 text-tc_xs py-2.5 px-4"
                             name="{{ $field->slug }}"
+                            @if ($field->is_required)
+                                required
+                            @endif
                         />
                     @endif
 
@@ -51,6 +53,9 @@
                             class="w-full mt-2 border text-tc_xs placeholder:text-base-40 border-base-30 rounded small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"
                             placeholder="{{ $field->placeholder }}"
                             name="{{ $field->slug }}"
+                            @if ($field->is_required)
+                                required
+                            @endif
                         >
 {{ old($field->slug??'') }}</textarea
                         >
@@ -67,6 +72,9 @@
                                         value="{{ dataVal($option,'label') }}"
                                         {{ old($field->slug??'') == dataVal($option,'label') ? "checked" : "" }}
                                         class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                        @if ($field->is_required)
+                                            required
+                                        @endif
                                     />
                                     <label
                                         for="{{ $field->slug }}"
@@ -112,6 +120,9 @@
                         <select
                             class="sass-ui mt-2 text-tc_xs border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
                             name="{{ $field->slug }}"
+                            @if ($field->is_required)
+                                required
+                            @endif
                         >
                             <option value="">
                                 Select {{ $field->label }}
@@ -149,7 +160,10 @@
                         data-callback='onSubmit{{ $formId }}'
                         data-form-id="recaptcha{{ $formId }}"
                     @endif
-                    @click="spinner=true"
+                    @submit.prevent="
+                        spinner = true;
+                        $el.closest('form').submit();
+                    "
                     class="{{ $recaptchaVersion ? "g-recaptcha" : "" }} py-3 px-6 tour-btn inline-flex items-center gap-3 text-center leading-4 group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                 >
                     {{ $button_label??'Submit' }}
