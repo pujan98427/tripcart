@@ -347,7 +347,7 @@ class RepeatDateService
     private static function getGroupSizeDetails($tripDateDefaultPrice, $tripDefaultPrice, $crossedPrice)
     {
         if ($tripDateDefaultPrice->group_discount_type === GroupDiscountType::GROUP_SIZE_DISCOUNT->value ||
-            ($tripDefaultPrice->group_discount_type === GroupDiscountType::GROUP_SIZE_DISCOUNT->value && $tripDefaultPrice->selling_price == $tripDateDefaultPrice->selling_price)) {
+            ($tripDefaultPrice && $tripDefaultPrice->group_discount_type === GroupDiscountType::GROUP_SIZE_DISCOUNT->value && $tripDefaultPrice->selling_price == $tripDateDefaultPrice->selling_price)) {
 //            if selling price is not changed
             if ($tripDateDefaultPrice->selling_price == $tripDefaultPrice->selling_price) {
                 return [
