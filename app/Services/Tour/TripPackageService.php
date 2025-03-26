@@ -47,7 +47,7 @@ class TripPackageService
                 }
 
                 $package = TripPackage::query()->updateOrCreate([
-                    'slug' => ($packageData['general']['slug']) ??  Str::random(),
+                    'slug' => ($packageData['general']['slug']) ?? Str::uuid()->toString(),
                 ],[
                     'trip_id'     => $trip->id,
                     'name'        => $packageData['general']['name'],
