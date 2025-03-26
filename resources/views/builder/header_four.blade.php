@@ -40,7 +40,7 @@
                     @endif
                     <div class="flex items-center gap-4 contact">
                         @if ($contact_email || $contact_phone)
-                            <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone"    :linkWhatsapp="$linkWhatsapp"/>
+                            <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" :mobile_button="false"    :linkWhatsapp="$linkWhatsapp"/>
                         @endif
                         <div class="">
                             @if ($button_label)
