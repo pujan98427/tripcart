@@ -15,7 +15,8 @@ class Smtp extends Model
         'host',
         'port',
         'username',
-        'password'
+        'password',
+        'encryption'
     ];
 
     public function user()

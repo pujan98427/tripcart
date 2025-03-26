@@ -19,6 +19,7 @@ class Agency extends Model
     use HasFactory, AgencyHomePage, SoftDeletes, Cacheable;
 
     protected $table = 'agencies';
+    protected $appends = ['currency_symbol'];
 
     protected $fillable = [
         'user_id',
@@ -45,6 +46,16 @@ class Agency extends Model
         'discount_on_full_payment_value',
         'discount_on_full_payment_description'
     ];
+
+    public function getCurrencySymbolAttribute()
+    {
+        $agencyCurrency = $this->currencySetting->currency;
+        return $agencyCurrency->symbol;
+    }
+    public function getCurrencyAttribute()
+    {
+        return formatCurrency();
+    }
 
     public function seo(): HasOne
     {
@@ -117,7 +128,13 @@ class Agency extends Model
                 'name' => 'Contact',
                 'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/contact'),
                 'links' => []
-            ]
+            ],
+            [
+                'name' => 'Account',
+                'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->client_account),
+                'gid' => ':id/client/' . $seo->id,
+                'links' => []
+            ],
         ];
     }
 
@@ -308,5 +325,16 @@ class Agency extends Model
     public function customPayments(): HasMany
     {
         return $this->hasMany(CustomPayment::class);
+    }
+
+
+    public function socialSharings(): HasMany
+    {
+        return $this->hasMany(SocialSharing::class);
+    }
+    public function currencySetting(): HasOne
+    {
+        return $this->hasOne(AgencyCurrencySetting::class);
+
     }
 }

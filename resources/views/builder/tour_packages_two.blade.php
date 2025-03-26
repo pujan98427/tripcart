@@ -92,13 +92,25 @@
                         </div>
 
                         @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
-                            <div class="absolute -top-4 right-10 tour-badge">
+                            <div class="absolute -top-3 right-4 tour-badge">
                                 <p
-                                    class="pointed-clip rounded-t-lg text-[12px] {{$discountRoundOff?'w-[64px] py-[8px]':'w-[75px] py-3'}} font-medium text-center  text-[rgb(var(--white-color))]  bg-[linear-gradient(rgba(0,0,0,0.2),_var(--batchBackgroundColor)),linear-gradient(var(--batchBackgroundColor),_var(--batchBackgroundColor))]"
+                                    class="pointed-clip rounded-t-md text-[12px] {{$discountRoundOff?'w-[64px] pt-2 pb-3':'w-[75px] pt-2 pb-3'}} font-semibold text-center text-[rgb(var(--white-color))] bg-[var(--batchBackgroundColor)] leading-3"
                                 >
                                     {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}%
                                     {{ $translations['Off'] }}
                                 </p>
+                            </div>
+                        @endif
+                        @if ($trip->tour_label)
+                            <div class="absolute -top-2.5 left-4 bg-[var(--batchBackgroundColor)] px-2.5 py-[5px] rounded-full tour-label max-w-[calc(100%-120px)]">
+                                <div
+                                        class="flex items-center gap-1.5 text-center text-[12px] font-semibold text-[rgb(var(--white-color))] leading-3 "
+                                    >
+                                    <span class="flex-shrink-0">
+                                        <x-svgs.CrownSvg />
+                                    </span>
+                                    <span class="truncate">{{ $trip->tour_label }}</span>
+                                </div>
                             </div>
                         @endif
                     </figure>

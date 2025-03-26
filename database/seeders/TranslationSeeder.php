@@ -279,6 +279,7 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Lunch', 'English' => 'Lunch', 'Spanish' => 'Almuerzo', 'German' => 'Mittagessen', 'French' => 'Déjeuner', 'Japanese' => '昼食'),
                 array('string' => 'Dinner', 'English' => 'Dinner', 'Spanish' => 'Cena', 'German' => 'Abendessen', 'French' => 'Dîner', 'Japanese' => '夕食'),
                 array('string' => 'Back to Booking', 'English' => 'Back to Booking', 'Spanish' => 'Volver a la reserva', 'German' => 'Zurück zur Buchung', 'French' => 'Retour à la réservation', 'Japanese' => '予約に戻る'),
+                array('string' => 'Published On', 'English' => 'Published On', 'Spanish' => 'Publicado en', 'German' => 'Veröffentlicht am', 'French' => 'Publié le', 'Japanese' => '公開日'),
             );
         foreach ($translations as $translation) {
             // check if the translation already exists on character by character basis

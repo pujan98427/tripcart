@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\SocialSharingController;
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Billing\BillingController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\CacheController;
 use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CouponController;
+use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\CustomBookingLinkController;
 use App\Http\Controllers\CustomFormController;
 use App\Http\Controllers\CustomPayment\CustomBookingController;
@@ -103,7 +105,7 @@ Route::get('/verify-new-email/{id}', [AuthController::class, 'verifyNewEmail'])
 | Auth Routes
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
+Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function () {
     Route::post('/purge-cache', [CacheController::class, 'purgeCache'])->middleware('throttle:1,60');
     Route::post('/clear-cache', [CacheController::class, 'cacheClear']);
     Route::post('/clear-all-cache', [CacheController::class, 'cacheAllClear']);
@@ -173,6 +175,14 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::post('switch-agency', [AgencyController::class, 'switchAgency']);
     Route::post('toggle-site-password', [AgencyController::class, 'toggleSitePassword']);
 
+    // Currency New API
+    Route::get('get-currency', [CurrencyController::class, 'index']);
+    Route::post('update-agency-currency', [CurrencyController::class, 'updateAgencyCurrency']);
+    Route::get('update-currency-rate', [CurrencyController::class, 'updateRate']);
+    Route::post('update-currency-switcher', [CurrencyController::class, 'updateCurrencySwitcher']);
+    Route::post('update-rates', [CurrencyController::class, 'updateRates']);
+    Route::post('toggle-display-currency-switcher', [CurrencyController::class, 'toggleDisplayCurrencySwitcher']);
+    Route::post('reset-currency', [CurrencyController::class, 'resetCurrency']);
     /**
      * Navigation APIs
      */
@@ -333,6 +343,14 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     });
 
     /**
+     * Social Sharing APIs
+     */
+    Route::middleware(['auth:sanctum'])->group(function () {
+        Route::get('/social-sharing', [SocialSharingController::class, 'index']);
+        Route::post('/social-sharing', [SocialSharingController::class, 'update']);
+    });
+
+    /**
      * Payment Gateway APIs
      */
     Route::controller(PaymentGatewayController::class)
@@ -435,6 +453,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('brevo', [BrevoController::class, 'index']);
         Route::get('brevo/brevo-list-ids', [BrevoController::class, 'brevoListIds']);
         Route::get('smtp', [SmtpController::class, 'index']);
+        Route::get('check-smtp-config', [SmtpController::class, 'checkSmtpConfig']);
         Route::get('sendgrid', [SendGridController::class, 'index']);
     });
     Route::prefix('email')->group(function () {
@@ -563,33 +582,36 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::delete('/{code}', 'destroy')->name('destroy');
             Route::post('/multi-delete', 'multiDestroy')->name('multi.destroy');
         });
-});
 
-/**
- * Import data
- */
-Route::post('/import/posts', [\App\Http\Controllers\ImportController::class, 'importPosts']);
-Route::post('/import/pages', [\App\Http\Controllers\ImportController::class, 'importPages']);
-Route::post('/import/trips', [\App\Http\Controllers\ImportController::class, 'importTrips']);
-Route::post('/fetch-data', [\App\Http\Controllers\ImportController::class, 'fetchPostPageData']);
-Route::post('/fetch-tour-data', [\App\Http\Controllers\ImportController::class, 'fetchTourData']);
-Route::prefix('reviews')->group(function () {
-    Route::get('/loadmore', [ReviewController::class, 'loadMoreReviews'])->name('reviews.loadmore');
-});
+    /**
+     * Import data
+     */
+    Route::post('/import/posts', [\App\Http\Controllers\ImportController::class, 'importPosts']);
+    Route::post('/import/pages', [\App\Http\Controllers\ImportController::class, 'importPages']);
+    Route::post('/import/trips', [\App\Http\Controllers\ImportController::class, 'importTrips']);
+    Route::post('/fetch-data', [\App\Http\Controllers\ImportController::class, 'fetchPostPageData']);
+    Route::post('/fetch-tour-data', [\App\Http\Controllers\ImportController::class, 'fetchTourData']);
+    
 
-Route::prefix('altitude-chart')
-    ->as('altitude-chart.')
-    ->group(function () {
-        Route::get('/', [AltitudeChartController::class, 'index'])->name('index');
-        Route::post('/', [AltitudeChartController::class, 'store'])->name('store');
-        Route::patch('/{id}', [AltitudeChartController::class, 'update'])->name('update');
-        Route::put('/{id}', [AltitudeChartController::class, 'update'])->name('update');
-    });
+    Route::prefix('altitude-chart')
+        ->as('altitude-chart.')
+        ->group(function () {
+            Route::get('/', [AltitudeChartController::class, 'index'])->name('index');
+            Route::post('/', [AltitudeChartController::class, 'store'])->name('store');
+            Route::patch('/{id}', [AltitudeChartController::class, 'update'])->name('update');
+            Route::put('/{id}', [AltitudeChartController::class, 'update'])->name('update');
+        });
 
-Route::prefix('itinerary-info')
+    Route::prefix('itinerary-info')
     ->as('itinerary-info.')
     ->group(function () {
         Route::get('/', [ItineraryInfoController::class, 'index'])->name('index');
         Route::post('/', [ItineraryInfoController::class, 'store'])->name('store');
         Route::delete('/{id}', [ItineraryInfoController::class, 'destroy'])->name('destroy');
     });
+});
+
+
+Route::prefix('reviews')->group(function () {
+    Route::get('/loadmore', [ReviewController::class, 'loadMoreReviews'])->name('reviews.loadmore');
+});

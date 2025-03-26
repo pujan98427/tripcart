@@ -169,7 +169,7 @@
                                                                             class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"
                                                                         ></span>
                                                                         <span
-                                                                            x-text="currency + discount.price"
+                                                                            x-text="getPriceWithCurrency(discount.price)"
                                                                         ></span>
                                                                     </div>
                                                                 </template>
@@ -272,19 +272,19 @@
                                                     <span
                                                         class="break-normal"
                                                         x-text="
-                                                        currency +
                                                             (getDatePrice(date).group_discount_type == 'group_range_discount'
-                                                                ? getDatePrice(date).selling
-                                                                : getDatePrice(date)?.group_size_details[
+                                                                ? getPriceWithCurrency(getDatePrice(date).selling)
+                                                                : getPriceWithCurrency(getDatePrice(date)?.group_size_details[
                                                                       groupSizeTitles[selectedGroupSizeIndex]?.group_name
-                                                                  ]?.price)
+                                                                  ]?.price))
                                                     "
                                                     ></span>
                                                 </strong>
                                                 <span
                                                     x-show="getDatePrice(date).crossed != 0"
                                                     class="inline-block text-[rgb(var(--base-color-100))] lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
-                                                    x-text="currency + getDatePrice(date).crossed"
+{{--                                                    x-text="currency + getDatePrice(date).crossed"--}}
+                                                    x-text="getPriceWithCurrency(getDatePrice(date).crossed)"
                                                 ></span>
                                             </div>
                                             <div
@@ -416,6 +416,7 @@
             groupDiscounts: @json($groupDiscounts),
             tripPackages: @json($tripPackages),
             currency: @json($currency),
+            formattedCurrency: "{{ formatCurrency(100) }}",
             // bookingButtonSelfClass: 'block',
             selectedIndex: 0,
             selectedGroupSizeIndex: 0,
@@ -481,8 +482,12 @@
                 if (@json($isTripMultiPackage)) {
                     return date.price[this.selectedTripPackageSlug];
                 }
+                // console.log(date.price)
                 return date.price;
             },
-        };
+            getPriceWithCurrency(price) {
+                return this.formattedCurrency.replace("100", price);
+            },
+        }
     }
 </script>

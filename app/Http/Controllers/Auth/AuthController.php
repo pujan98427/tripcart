@@ -19,7 +19,6 @@ use App\Notifications\UserAddedNotification;
 use App\Notifications\UserJoinedNotification;
 use App\Response\ApiResponse;
 use App\Http\Requests\PasswordUpdateRequest;
-use App\Jobs\ProcessBrevoJob;
 use App\Http\Resources\User\AuthUserResource;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -60,9 +59,49 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class AuthController extends Controller
 {
+    public function login(Request $request): JsonResponse
+    {
+        try {
+            $request->validate([
+                'email' => 'required|email',
+                'password' => 'required|min:8',
+            ]);
+
+            if (!Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
+                throw ValidationException::withMessages([
+                    'email' => ['These credentials do not match our records.']
+                ]);
+            }
+
+            $user = User::query()
+                ->where('id', auth()->id())
+                ->withCount('agencies')
+                ->with(['agencies', 'timezone'])
+                ->first();
+
+            if (!$user->is_active) {
+                Auth::logout();
+                throw ValidationException::withMessages([
+                    'email' => ['Your account is disabled. Please contact support.']
+                ]);
+            }
+
+            return ApiResponse::success(['user' => new AuthUserResource($user)], 'Login successful', 200);
+
+        } catch (ValidationException $e) {
+            throw $e;
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
     public function authUser(Request $request): JsonResource
     {
-        return new AuthUserResource($request->user());
+        $user = User::query()
+            ->where('id', auth()->id())
+            ->withCount('agencies')
+            ->with(['agencies', 'timezone'])
+            ->first();
+        return new AuthUserResource($user);
     }
 
     public function changePassword(PasswordUpdateRequest $request): JsonResponse
@@ -367,11 +406,6 @@ class AuthController extends Controller
                 $userAgency->designation = $request->designation;
                 $userAgency->save();
             }
-
-            /**
-             * Store user to Brevo
-             */
-            ProcessBrevoJob::dispatch(config('travel-sass.trip_cart_user_list_id'), $user->email, $user->first_name, $user->last_name);
 
             /*
              * Assign roles to user

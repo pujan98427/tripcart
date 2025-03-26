@@ -976,6 +976,18 @@
                                         <div class="px-6">
                                             <div class="flex md:flex-row flex-col gap-6">
                                                 <div class="relative md:max-w-[321px] w-full">
+                                                    @if ($trip->tour_label)
+                                                        <div class="absolute top-2 right-2 bg-[#FF754C] px-2.5 py-[5px] rounded-full tour-label z-10 max-w-[calc(100%-120px)]">
+                                                            <div
+                                                                class="flex items-center gap-1.5 text-center text-[12px] font-semibold text-[rgb(var(--white-color))] leading-3 "
+                                                                >
+                                                                <span class="flex-shrink-0">
+                                                                    <x-svgs.CrownSvg />
+                                                                </span>
+                                                                <span class="truncate">{{ $trip->tour_label }}</span>
+                                                            </div>
+                                                        </div>
+                                                    @endif
                                                     @if ($trip->galleries->count() > 0)
                                                         <div id="carouselExampleCaptions{{ $trip->id }}"
                                                             class="relative slider-wrapper group z-[1] "
@@ -1069,7 +1081,7 @@
 
                                                     @if ($trip->defaultPrice !== null && $trip->defaultPrice->crossed_price)
                                                         <span
-                                                            class=" absolute top-[20px] price-badge font-semibold -left-[7px] text-[rgb(var(--white-color))] text-center text-[12px] inline-block rounded-bl-[8px]
+                                                            class=" absolute top-[20px] price-badge font-semibold -left-[7px] text-[rgb(var(--white-color))] text-[12px] inline-block rounded-bl-[8px]
                                                         before:-top-[5px] before:left-0 before:absolute before:-z-[1] before:block before:border-[4px] before:rounded-l-[30px] before:border-[#B44828] before:box-content
                                                         ">
                                                             <span
@@ -1077,7 +1089,7 @@
                                                         before:absolute before:top-[-3px] before:left-0  before:z-[2]  before:w-[7px] before:h-[5px] before:rounded-l-[20px] before:bg-[#B44828] before:box-content
                                                         "></span>
                                                             <span
-                                                                class="bg-[#FF754C] max-w-[85px] relative z-[1] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
+                                                                class="bg-[#FF754C] max-w-[150px] relative z-[1] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
                                                                 <span
                                                                     x-text="
                                                                     calculateSavingPercentage(
@@ -1175,7 +1187,9 @@
                                                                     <strong
                                                                         class="text-tc_sm actual-price text-[rgb(var(--base-color-100))] mb-2">
                                                                         @if ($trip->defaultPrice !== null && $trip->duration_value_day)
-                                                                            {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
+                                                                        @php $pricePerDay = ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) @endphp
+                                                                        {{ formatCurrency($pricePerDay) }}
+                                                                            {{-- {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }} --}}
                                                                         @endif
                                                                     </strong>
                                                                 @endif
@@ -1210,7 +1224,8 @@
                                                                         {{ $translations['From'] }}
                                                                         <del class="text-[#DE2D2D]">
                                                                             @if ($trip->defaultPrice !== null)
-                                                                                {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
+                                                                            {{ formatCurrency($trip->defaultPrice->crossed_price) }}
+                                                                                {{-- {{ $currency }}{{ $trip->defaultPrice->crossed_price }} --}}
                                                                             @endif
                                                                         </del>
                                                                     </p>
@@ -1218,7 +1233,8 @@
                                                                 <strong
                                                                     class="text-tc_lg price text-[rgb(var(--base-color-100))]">
                                                                     @if ($trip->defaultPrice !== null)
-                                                                        {{ $currency }}{{ $trip->defaultPrice->selling_price }}
+                                                                        {{ formatCurrency($trip->defaultPrice->selling_price) }}
+                                                                        {{-- {{ $currency }}{{ $trip->defaultPrice->selling_price }} --}}
                                                                     @endif
                                                                 </strong>
                                                                 @if ($trip->defaultPrice->crossed_price)
@@ -1226,7 +1242,8 @@
                                                                         class="text-tc_xxs cross-price font-medium text-[rgb(var(--base-color-100))]">
                                                                         {{ $translations['You save'] }}
                                                                         @if ($trip->defaultPrice !== null)
-                                                                            {{ $currency }}{{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }}
+                                                                        {{ formatCurrency($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) }}
+                                                                            {{-- {{ $currency }}{{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }} --}}
                                                                         @endif
                                                                     </p>
                                                                 @endif

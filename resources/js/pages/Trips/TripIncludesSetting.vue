@@ -6,6 +6,7 @@ import { useTripStore } from "@/store/useTripStore";
 import ValidationError from "@/components/ValidationError.vue";
 import { createToaster } from "@/toast";
 import { onMounted,onUnmounted, ref, watch } from "vue";
+import moment from "moment";
 import { useRouter } from "vue-router";
 import Editor from "@/components/Editor.vue";
 import { useEventBus } from '@/eventBus';
@@ -58,7 +59,8 @@ const createIncludeExcludes = async (payload:any): void => {
             includes_list: includesExcludes.value.includes_list,
             excludes_title: includesExcludes.value.excludes_title,
             excludes_list: includesExcludes.value.excludes_list,
-            is_published:is_published
+            is_published:is_published,
+            published_on:generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):''
         });
         if(!is_updated){
             checkIfTripExists(generalTrip.value.slug);

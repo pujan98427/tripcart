@@ -91,11 +91,13 @@
                             <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
                                 :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                                 :index="1" :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews" :trustpilot_reviews="$trustpilot_reviews"
-                                :review_count="$review_count" :rating_value="$rating_value" :contact_numbers="$contactNumbers" />
+                                :review_count="$review_count" :rating_value="$rating_value" :contact_numbers="$contactNumbers" :priceCategories="$priceCategories"
+                                :booking_button_label="$agency->getValue('booking_button_label')"/>
+                                />
                         </div>
                     </div>
 
-                    <div class="relative lg:pl-10 laptop-xl:pl-0 trip-detail-container">
+                    <div class="relative  page-container {{ isSocialSharingEnabled() ? 'lg:pl-10 laptop-xl:pl-0' : '' }}">
                         @php
                             $hasTripDescription =
                                 $tripDescription !== '' &&
@@ -183,8 +185,6 @@
                                 <x-overview :content="$other_info" title="" page="other_info" />
                             </section>
                         @endif
-
-                        {{-- <livewire:social-media :trip="$trip" /> --}}
                     </div>
                 </div>
 
@@ -193,16 +193,24 @@
                     <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
                         :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0" :index="2"
                         :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews" :trustpilot_reviews="$trustpilot_reviews" :review_count="$review_count" :rating_value="$rating_value"
-                        :contact_numbers="$contactNumbers" :show_custom_booking_link="$show_custom_booking_link" :custom_booking_link="$custom_booking_link" />
+                        :contact_numbers="$contactNumbers"  :priceCategories="$priceCategories" :show_custom_booking_link="$show_custom_booking_link" :custom_booking_link="$custom_booking_link" 
+                        :booking_button_label="$agency->getValue('booking_button_label')" />
 
                 </div>
             </div>
-            <livewire:social-media-mobile :trip="$trip" />
+            @if( isSocialSharingEnabled() )
+            <livewire:social-media-mobile :data="[
+                    'type' => 'trip',
+                    'slug' => $trip['slug'],
+                    'title' => $trip['title'],
+                    'pageType' => 'trip'
+                ]" />
+            @endif
 
 
         </div>
         @if (($dates && count($dates['dates']) > 0) || $pricing['discount_price'] || $pricing['starting_price'])
-            <div class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
+            <div class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[24px] rounded-tr-[24px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
                 x-data="{ pricingBox: false }" @scroll.window="pricingBox = true" x-show="pricingBox"
                 x-transition:enter="transition-transform duration-300 ease-in-out"
                 x-transition:enter-start="opacity-0 transform translate-y-full"
@@ -210,23 +218,28 @@
                 x-transition:leave="transition-transform duration-700 ease"
                 x-transition:leave-start="opacity-100 transform translate-y-0"
                 x-transition:leave-end="opacity-0 transform translate-y-full" x-cloak>
+                @php
+                    $defaultPriceCategory = $priceCategories->where('is_default', 1)->first();
+                @endphp
                 <div
-                    class="flex py-4 px-5 items-center  {{ $pricing['discount_price'] || $pricing['starting_price'] ? 'justify-between' : 'justify-center' }}">
-
-                    @if ($pricing['discount_price'] || $pricing['starting_price'])
-                        <div class="">
-                            @if ($pricing['starting_price'] > $pricing['discount_price'])
-                                <span class="text-tc_xs font-semibold mb-1">
-                                    {{ $translations['From'] }}
-                                    <del class="text-[rgb(var(--base-color-40))]">
-                                        {{ $currency }}{{ $pricing['starting_price'] }}
-                                    </del>
-                                </span>
-                            @endif
-                            <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
-                                {{ $currency }}{{ $pricing['discount_price'] }}
-                            </strong>
-                        </div>
+                    class="flex pt-3 pb-2 px-3 items-center  {{ $defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'] ? 'justify-between' : 'justify-center' }}">
+                    @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
+                    <div class="flex gap-0.5 flex-col">
+                        @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
+                            <span class="text-tc_xxs font-medium text-red-500 leading-5">
+                                <del>
+                                  {{formatCurrency($defaultPriceCategory['crossed_price']) }}
+                                </del>
+                            </span>
+                        @endif
+                        <span class="text-tc_sm font-bold text-[rgb(var(--base-color-100))] leading-5">
+                            {{formatCurrency($defaultPriceCategory['selling_price']) }}
+                         
+                        </span>
+                        <span class="text-tc_xxs font-medium text-[rgb(var(--base-color-70))] leading-5">
+                            / {{ $defaultPriceCategory['label'] }}
+                        </span>
+                    </div>
                     @endif
                     @if (!$show_custom_booking_link)
                         @if ($dates && count($dates['dates']) > 0)
@@ -240,41 +253,21 @@
                                     @if ($preview == true)
                                         <x-button
                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                            {{ $translations['Choose your date'] }}
+                                            {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                         </x-button>
                                     @else
                                         <x-button x-on:click="toggleDate = !toggleDate"
                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                            {{ $translations['Choose your date'] }}
+                                            {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                         </x-button>
                                     @endif
                                 @else
                                     <x-button link="true" href="#availability"
                                         class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                        {{ $translations['Choose your date'] }}
+                                        {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                     </x-button>
                                 @endif
 
-                                {{--
-                                        @if ($isChooseDateButtonEnabled)
-                                        @if ($tripType == 'single day')
-                                        <x-button
-                                        x-on:click="toggleDate = !toggleDate"
-                                        class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
-                                        >
-                                        {{ $translations['Choose your date'] }}
-                                        </x-button>
-                                        @else
-                                        <x-button
-                                        link="true"
-                                        href="#availability"
-                                        class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
-                                        >
-                                        {{ $translations['Choose your date'] }}
-                                        </x-button>
-                                        @endif
-                                        @endif
-                                    --}}
                             </div>
                         @endif
                     @else
@@ -282,6 +275,15 @@
                             :custom_booking_link="$custom_booking_link" />
 
                     @endif
+                </div>
+                <div class="text-center mb-3 font-medium leading-3">
+                    <span class="text-tc_xxs text-[rgba(var(--base-color-100),0.64)]">
+                        {{$inquiryFormInfo['button_label_mobile']??'Need help with booking?'}}
+                    </span>
+                    <button type="button" id="ask-qstn-btn" x-on:click="loadRecaptcha(); modal = !modal" outline="true"
+                            class="inquire-btn-mobile text-tc_xxs font-medium text-[rgb(var(--primary-color-100))] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out ">
+                                {{$inquiryFormInfo['button_label']??'Ask a Question'}}
+                    </button>
                 </div>
             </div>
         @endif
@@ -618,7 +620,9 @@
                                     <template x-if="pCategories[category.label.replaceAll(' ', '')]">
                                         <span class="text-tc_xs block">
                                             from <span
-                                                x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>
+{{--                                                x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>--}}
+                                                x-text="$store.packageStore.getPriceWithCurrency(pCategories[category.label.replaceAll(' ', '')].selling_price)"></span>
+
                                         </span>
                                     </template>
                                 </div>
@@ -746,7 +750,7 @@
                     <template x-if="selectedPrice">
                         <div class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4">
                             <strong class="font-semibold">{{ $translations['Price'] }}</strong>
-                            <strong x-text="selectedPrice" class="font-semibold whitespace-nowrap"></strong>
+                            <strong x-text="$store.packageStore.getPriceWithCurrency(selectedPrice)" class="font-semibold whitespace-nowrap"></strong>
                         </div>
                     </template>
                     <div class="px-8 mt-5">
@@ -905,15 +909,19 @@
             }, {});
         }
     </script>
-{{--    multi package--}}
+
     <script>
         document.addEventListener('alpine:init', () => {
             Alpine.store('packageStore', {
                 selectedPackage: @js($packages->where('is_default')->first() ?? $packages->first()),
                 selectedPackageForDetail: null,
+                formattedCurrency: "{{ formatCurrency(100) }}",
                 setSelectedPackage(package) {
                     this.selectedPackage = package;
-                }
+                },
+                getPriceWithCurrency(price) {
+                    return this.formattedCurrency.replace("100", price);
+                },
             });
         });
 

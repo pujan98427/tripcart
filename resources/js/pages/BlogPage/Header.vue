@@ -22,6 +22,10 @@ import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
 import { deleteSinglePost } from "@/services/post";
 import PreviewLink from "@/components/PreviewLink.vue";
+import VueDatePicker from "@vuepic/vue-datepicker";
+import "@vuepic/vue-datepicker/dist/main.css";
+import moment from "moment";
+import DateSvg from "@/svgs/DateSvg.vue";
 const { emitEvent } = useEventBus();
 const toast = createToaster();
 const router = useRouter();
@@ -90,7 +94,6 @@ const submit = (published) => {
     emitEvent("save-focus-keyword");
     return emits("submit", published);
 };
-
 const props = defineProps<{
     selectedImage?: Image;
     formData?: object;
@@ -102,6 +105,7 @@ const props = defineProps<{
     loading: false;
 }>();
 
+const publishedOn = ref(props.formData.published_on??new Date());
 const emitAfterClickOutside = (event) => {
     const classNames = [
         ".postSetting",
@@ -127,6 +131,9 @@ onUnmounted(() => {
 });
 function fileSelected(file: Image) {
     emits("imageSelected", file);
+}
+const updatePublishedOn = (date: string) => {
+    props.formData.published_on = moment(date).format('DD MMM, YYYY');
 }
 </script>
 
@@ -282,6 +289,28 @@ function fileSelected(file: Image) {
                                 <ValidationError
                                     :errors="validationErrors.parent_id"
                                 />
+                            </fieldset>
+                            <div class="border-b border-base-20 my-4"></div>
+                            
+                            <fieldset>
+                                <label
+                                    class="text-sm inline-flex gap-3 font-semibold text-base-100"
+                                    for=""
+                                >
+                                    <DateSvg class="text-base-50" />
+                                    Date
+                                </label>
+                                <div class="flex items-center gap-1.5 flex-1 mt-2">
+                                    <vue-date-picker
+                                        :max-date="new Date()"
+                                        placeholder="Select starting date..."
+                                        :enable-time-picker="false"
+                                        class="w-full max-w-[336px] text-sm"
+                                        format="yyyy-MM-dd"
+                                        v-model="publishedOn"
+                                        @update:model-value="updatePublishedOn"
+                                    />
+                                </div>
                             </fieldset>
                             <div v-if="btnText == 'Update'">
                                 <div class="border-b border-base-20 my-4"></div>

@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 class TripInquiryForm extends Model
 {
     use HasFactory, Cacheable;
-    protected $fillable = ['agency_id', 'custom_form_id', 'button_label'];
+    protected $fillable = ['agency_id', 'custom_form_id', 'button_label', 'button_label_mobile'];
 
     public function CustomForm()
     {

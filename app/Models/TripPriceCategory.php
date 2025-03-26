@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class TripPriceCategory extends Model
@@ -28,5 +29,10 @@ class TripPriceCategory extends Model
     public function accountings(): MorphMany
     {
         return $this->morphMany(Bookkeeping::class, 'accountable');
+    }
+
+    public function tripPrice(): HasOne
+    {
+        return $this->hasOne(TripPrice::class);
     }
 }

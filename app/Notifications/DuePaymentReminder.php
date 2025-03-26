@@ -16,13 +16,14 @@ class DuePaymentReminder extends Notification
     use Queueable;
 
     public $booking;
-
+    public $sender_information;
     /**
      * Create a new notification instance.
      */
-    public function __construct($booking)
+    public function __construct($booking, $sender_information)
     {
         $this->booking = $booking;
+        $this->sender_information = $sender_information;
     }
 
     /**
@@ -49,6 +50,7 @@ class DuePaymentReminder extends Notification
         $content = $this->getContent($sequence, $this->booking);
         $globalSequence = $this->getGlobalSequence($this->booking['agency']['id']);
         return (new MailMessage)
+            ->from($this->sender_information['sender_address'])
             ->subject($content['formattedSubject'])
             ->markdown('mail.due_payment_reminder', [
                 'content' => $content['formattedBody'],

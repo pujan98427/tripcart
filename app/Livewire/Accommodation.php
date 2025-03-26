@@ -36,19 +36,19 @@ class Accommodation extends Component
         if (empty($translations)) {
             $agencyTranslations = [];
             if ($agency = agency()) {
-                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
-                    }])->get();
-                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
-                        // Check if agencyTranslations exists and has a translated_value
-                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
-                        // Use translated_value if present, otherwise fallback to the keyword
-                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
-                    })->toArray();
+                $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                    $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                }])->get();
+                $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                    // Check if agencyTranslations exists and has a translated_value
+                    $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                    // Use translated_value if present, otherwise fallback to the keyword
+                    return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                })->toArray();
             }
             //check if agencyTranslation is empty array or not
             if (empty($agencyTranslations)) {
-                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+                $agencyTranslations = Translation::pluck('english', 'keywords')->toArray();
             }
             $redisService->set('translations', $agencyTranslations);
             $translations = $redisService->get('translations');
@@ -62,14 +62,13 @@ class Accommodation extends Component
             $tripRoom['price_per_traveller'] = ($tripRoom['price'] / $tripRoom['no_of_guests']);
             $tripRoom['travellers_count']    = 0;
             if (count($oldTripRooms)) {
-                $oldTripRoom                  = $oldTripRooms->where('global',$tripRoom->globalRoomSetting->slug)->first();
+                $oldTripRoom                  = $oldTripRooms->where('global', $tripRoom->globalRoomSetting->slug)->first();
                 $tripRoom["quantity"]         = $oldTripRoom["quantity"] ?? 0;
                 $tripRoom["travellers_count"] = $oldTripRoom["travellers_count"] ?? 0;
             }
             $tripRoom['enabled'] = true;
             return $tripRoom;
         })->toArray();
-//        dd($this->tripRooms);
 
         if (count($oldData)) {
             $this->travellerCount = count($oldData['person']) ?? 1;
@@ -77,12 +76,12 @@ class Accommodation extends Component
         }
 
         $this->travellers = [
-            0 => '0 '.$translations['Traveller'],
-            1 => '1 '.$translations['Traveller'],
+            0 => '0 ' . $translations['Traveller'],
+            1 => '1 ' . $translations['Traveller'],
         ];
 
         for ($i = 2; $i <= $this->travellerCount; $i++) {
-            $this->travellers[$i] = $i .' '. $translations['Travellers'];
+            $this->travellers[$i] = $i . ' ' . $translations['Travellers'];
         }
 
         $this->currency = $currency;
@@ -113,19 +112,19 @@ class Accommodation extends Component
         if (empty($translations)) {
             $agencyTranslations = [];
             if ($agency = agency()) {
-                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
-                    }])->get();
-                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
-                        // Check if agencyTranslations exists and has a translated_value
-                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
-                        // Use translated_value if present, otherwise fallback to the keyword
-                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
-                    })->toArray();
+                $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                    $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                }])->get();
+                $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                    // Check if agencyTranslations exists and has a translated_value
+                    $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                    // Use translated_value if present, otherwise fallback to the keyword
+                    return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                })->toArray();
             }
             //check if agencyTranslation is empty array or not
             if (empty($agencyTranslations)) {
-                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+                $agencyTranslations = Translation::pluck('english', 'keywords')->toArray();
             }
             $redisService->set('translations', $agencyTranslations);
             $translations = $redisService->get('translations');
@@ -139,8 +138,8 @@ class Accommodation extends Component
         }, $this->tripRooms);
 
         $this->travellers = [
-            0 => '0 '.$translations['Traveller'],
-            1 => '1 '.$translations['Traveller'],
+            0 => '0 ' . $translations['Traveller'],
+            1 => '1 ' . $translations['Traveller'],
         ];
 
         if ($type === 'add') {
@@ -150,7 +149,7 @@ class Accommodation extends Component
         }
 
         for ($i = 2; $i <= $this->travellerCount; $i++) {
-            $this->travellers[$i] = $i .' '. $translations['Travellers'];
+            $this->travellers[$i] = $i . ' ' . $translations['Travellers'];
         }
 
         $this->nomadTraveller = $this->travellerCount;
@@ -191,12 +190,12 @@ class Accommodation extends Component
         if ($this->tripRooms[$index]["price"] == 0) {
             $roomCount                           = ceil($travellerCount / $roomCapacity);
             $this->tripRooms[$index]['quantity'] = $roomCount;
-        }else{
+        } else {
             try {
                 $roomCount                           = ($travellerCount % $roomCapacity) == 0 ? $travellerCount / $roomCapacity : throw new \Exception('Invalid traveller count');
                 $this->tripRooms[$index]['quantity'] = $roomCount;
-            }catch (\Exception $e){
-                $this->tripRooms[$index]['validation_error_message'] = 'This accommodation needs '.$roomCapacity.' travellers. Please add '.$roomCapacity.' travellers or choose another accommodation option.';
+            } catch (\Exception $e) {
+                $this->tripRooms[$index]['validation_error_message'] = 'This accommodation needs ' . $roomCapacity . ' travellers. Please add ' . $roomCapacity . ' travellers or choose another accommodation option.';
                 $this->tripRooms[$index]['quantity']                 = $previousQuantity; // revert to previous value
                 $this->tripRooms[$index]['travellers_count']         = $previousTravelerCount; // revert to previous value
                 return;
@@ -208,7 +207,7 @@ class Accommodation extends Component
 
         $this->nomadTraveller      = $this->travellerCount - $totalSelectedRoomCapacity;
 
-//        make all validation_error_message empty
+        //        make all validation_error_message empty
         $this->tripRooms = array_map(function ($tripRoom) {
             $tripRoom['validation_error_message'] = '';
             return $tripRoom;
@@ -231,7 +230,7 @@ class Accommodation extends Component
         foreach ($this->tripRooms as $tripRoom) {
             if ($tripRoom['price'] == 0) {
                 $totalQuantity += $tripRoom['travellers_count'];
-            }else{
+            } else {
                 $totalQuantity += $tripRoom['no_of_guests'] * $tripRoom['quantity'];
             }
         }
@@ -247,6 +246,4 @@ class Accommodation extends Component
     {
         return view('livewire.accommodation');
     }
-
-
 }

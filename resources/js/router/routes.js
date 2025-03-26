@@ -157,6 +157,15 @@ let routes = [
         },
     },
     {
+        path: "/app/tools/social-sharing",
+        name: "social-sharing",
+        component: importPageFromDir("Features", "SocialSharing"),
+        meta: {
+            title: "Social Sharing",
+            auth: true,
+        },
+    },
+    {
         path: "/app/tools/notice-bar",
         name: "notice-bar",
         component: importPageFromDir("Features", "NoticeBar"),

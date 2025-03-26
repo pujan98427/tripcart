@@ -20,7 +20,7 @@ import { DateInterface } from "@/helpers/tripDateTypes.ts";
 import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
-import {usePackageStore} from "@/store/usePackageStore";
+import { usePackageStore } from "@/store/usePackageStore";
 
 import {
     checkTripExists,
@@ -39,12 +39,13 @@ import ArticleLoader from "@/components/ArticleLoader.vue";
 import AddInsideCircleSvg from "@/svgs/AddInsideCircleSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import TripDatePackage from "./TripDatePackage.vue";
+import moment from "moment";
 
 const useAuth = useAuthStore();
 const packageStore = usePackageStore();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const router = useRouter();
-const currency = ref([]);
+const currency = ref("");
 const isDataLoading = ref(false);
 const showDeleteModal = ref(false);
 const currentIndex = ref(null);
@@ -212,7 +213,7 @@ function createDate(date: string): void {
     const newDateIndex = dates.value.length;
     dateNavigations.value[newDateIndex] = {
         label: "General",
-        key: "general"
+        key: "general",
     };
 
     dates.value.push({
@@ -367,6 +368,7 @@ async function saveDate(payload: any): void {
             bufferDuration: generalTrip.value.bufferTime.duration,
             dates: TripDates,
             is_published: is_published,
+            published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):''
         });
 
         if (response == undefined || response.status != 200) {
@@ -416,7 +418,7 @@ const reformTripDates = (dates = "") => {
     reformedDates.forEach((_, index) => {
         dateNavigations.value[index] = {
             label: "General",
-            key: "general"
+            key: "general",
         };
     });
 
@@ -434,21 +436,7 @@ function formatSelectedDate(
 }
 
 const getCurrencies = async () => {
-    try {
-        const response = await getCurrency();
-        let currencies = response.data;
-
-        if (useAuth.user.currency != null) {
-            currencies.map((data) => {
-                if (data.symbol === useAuth.user.currency) {
-                    currency.value =
-                        data.code.toUpperCase() + " " + data.symbol;
-                }
-            });
-        }
-    } catch (error) {
-        console.log(error.message);
-    }
+    currency.value = useAuth.user.currency;
 };
 
 /**
@@ -520,7 +508,7 @@ async function fetchDates() {
         dates.value.forEach((_, index) => {
             dateNavigations.value[index] = {
                 label: "General",
-                key: "general"
+                key: "general",
             };
         });
     } catch (error) {
@@ -1004,18 +992,30 @@ const dayNight = ref([
                                     </p>
                                 </template>
 
-                                <div class="mt-4 px-6 pb-5" >
-                                    <div v-if="packageStore.packageType == 'multiple'" class="border-b border-base-20">
+                                <div class="mt-4 px-6 pb-5">
+                                    <div
+                                        v-if="
+                                            packageStore.packageType ==
+                                            'multiple'
+                                        "
+                                        class="border-b border-base-20"
+                                    >
                                         <nav
                                             aria-label="Tabs"
                                             class="-mb-px flex space-x-5"
                                         >
                                             <button
-                                                v-for="(item, navIndex) in navigation"
+                                                v-for="(
+                                                    item, navIndex
+                                                ) in navigation"
                                                 :key="`tab-${index}-${navIndex}`"
-                                                @click.prevent="dateNavigations[index] = item"
+                                                @click.prevent="
+                                                    dateNavigations[index] =
+                                                        item
+                                                "
                                                 :class="[
-                                                    dateNavigations[index]?.key == item.key
+                                                    dateNavigations[index]
+                                                        ?.key == item.key
                                                         ? 'border-primary-100 text-primary-100'
                                                         : 'border-transparent hover:border-primary-100 hover:text-primary-100 text-base-80',
                                                     'inline-flex items-center border-b px-1 pb-3 text-sm font-semibold',
@@ -1024,12 +1024,27 @@ const dayNight = ref([
                                                 {{ item.label }}
                                             </button>
                                         </nav>
-
                                     </div>
                                     <!--help text for package-->
-                                    <p v-if="dateNavigations[index]?.key == 'packages'" class="mt-4 text-sm text-base-70"> You can set a different price for this date here for all your packages.</p>
+                                    <p
+                                        v-if="
+                                            dateNavigations[index]?.key ==
+                                            'packages'
+                                        "
+                                        class="mt-4 text-sm text-base-70"
+                                    >
+                                        You can set a different price for this
+                                        date here for all your packages.
+                                    </p>
 
-                                    <div class="space-y-6 mt-5" v-if="dateNavigations[index]?.key === 'general' || packageStore.packageType == 'single'">
+                                    <div
+                                        class="space-y-6 mt-5"
+                                        v-if="
+                                            dateNavigations[index]?.key ===
+                                                'general' ||
+                                            packageStore.packageType == 'single'
+                                        "
+                                    >
                                         <!-- field -->
                                         <div>
                                             <div
@@ -1121,7 +1136,10 @@ const dayNight = ref([
                                         </div>
 
                                         <template
-                                            v-if="packageStore.packageType == 'single'"
+                                            v-if="
+                                                packageStore.packageType ==
+                                                'single'
+                                            "
                                             v-for="(
                                                 price, __index
                                             ) in date.pricing"
@@ -1148,9 +1166,11 @@ const dayNight = ref([
                                                             }})
                                                         </label>
                                                     </div>
-                                                    <div class="flex-1 max-w-[320px]">
+                                                    <div
+                                                        class="flex-1 max-w-[320px]"
+                                                    >
                                                         <div
-                                                            class="flex items-center gap-1.5  pl-1 rounded border border-base-30"
+                                                            class="flex items-center gap-1.5 pl-1 rounded border border-base-30"
                                                         >
                                                             <label
                                                                 v-if="
@@ -1226,48 +1246,48 @@ const dayNight = ref([
                                                                             .for
                                                                     ]
                                                                 }})
-
                                                             </label>
                                                         </div>
 
-                                                        <div class="flex-1 max-w-[320px]">
                                                         <div
-                                                            class="flex items-center gap-1.5  pl-1 rounded border border-base-30"
+                                                            class="flex-1 max-w-[320px]"
                                                         >
-                                                            <label
-                                                                v-if="
-                                                                    currency.length >
-                                                                    0
-                                                                "
-                                                                class="text-sm h-9 rounded-sm bg-base-20 align-middle flex items-center justify-center px-4"
-                                                                for=""
-                                                                >({{
-                                                                    currency
-                                                                }})</label
+                                                            <div
+                                                                class="flex items-center gap-1.5 pl-1 rounded border border-base-30"
                                                             >
-                                                            <Input
-                                                                class="border-transparent flex-1"
-                                                                type="text"
-                                                                placeholder="250"
-                                                                v-model="
-                                                                    price.crossedPrice
+                                                                <label
+                                                                    v-if="
+                                                                        currency.length >
+                                                                        0
+                                                                    "
+                                                                    class="text-sm h-9 rounded-sm bg-base-20 align-middle flex items-center justify-center px-4"
+                                                                    for=""
+                                                                    >({{
+                                                                        currency
+                                                                    }})</label
+                                                                >
+                                                                <Input
+                                                                    class="border-transparent flex-1"
+                                                                    type="text"
+                                                                    placeholder="250"
+                                                                    v-model="
+                                                                        price.crossedPrice
+                                                                    "
+                                                                    v-optimistic
+                                                                    v-numericOnly
+                                                                />
+                                                            </div>
+
+                                                            <ValidationError
+                                                                :errors="
+                                                                    errorPriceMessage(
+                                                                        index,
+                                                                        __index,
+                                                                        'sellingPrice',
+                                                                    )
                                                                 "
-                                                                v-optimistic
-                                                                v-numericOnly
                                                             />
-
                                                         </div>
-
-                                                        <ValidationError
-                                                            :errors="
-                                                                errorPriceMessage(
-                                                                    index,
-                                                                    __index,
-                                                                    'sellingPrice',
-                                                                )
-                                                            "
-                                                        />
-                                                    </div>
                                                     </div>
                                                     <ValidationError
                                                         :errors="
@@ -1796,9 +1816,17 @@ const dayNight = ref([
                                             />
                                         </template>
                                     </div>
-                                    <template v-if="dateNavigations[index]?.key === 'packages'">
+                                    <template
+                                        v-if="
+                                            dateNavigations[index]?.key ===
+                                            'packages'
+                                        "
+                                    >
                                         <div class="space-y-6 mt-5">
-                                            <TripDatePackage :currency="currency" :datePricing="date.pricing"/>
+                                            <TripDatePackage
+                                                :currency="currency"
+                                                :datePricing="date.pricing"
+                                            />
                                         </div>
                                     </template>
                                 </div>
@@ -1817,10 +1845,14 @@ const dayNight = ref([
             <div class="border-t border-base-30 mt-6"></div>
             <!-- Block Dates -->
             <div class="space-y-4 mt-6 border border-base-20 rounded-2xl p-1">
-                <h2 class="py-4 text-xl rounded-2xl bg-base-20 px-6">Block Dates</h2>
+                <h2 class="py-4 text-xl rounded-2xl bg-base-20 px-6">
+                    Block Dates
+                </h2>
 
                 <form @submit.prevent="saveBlockDates" class="px-6 pb-5">
-                    <div class="flex flex-col tablet-md:flex-row gap:4 md:gap-8">
+                    <div
+                        class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                    >
                         <div
                             class="basis-[280px] inline-flex items-center gap-1.5"
                         >
