@@ -1,17 +1,20 @@
 <script setup lang="ts">
 import EmailSvg from "@/svgs/EmailSvg.vue";
 import PhoneSvg from "@/svgs/PhoneSvg.vue";
+import WhatsappSvg from "@/svgs/WhatsappSvg.vue";
 
 interface PropsInterface {
     email_text: string;
     contact_text: string;
     icon_color: string;
+    linkWhatsapp: boolean;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     email_text: "",
     contact_text: "",
     icon_color: "",
+    linkWhatsapp: false,
 });
 </script>
 <template>
@@ -37,7 +40,8 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                 <span
                     class="inline-block align-middle text-[rgb(var(--headerIconColor))]"
                 >
-                    <PhoneSvg />
+                    <WhatsappSvg v-if="props.linkWhatsapp" />
+                    <PhoneSvg v-else />
                 </span>
                 <p>{{ props.contact_text }}</p>
             </div>

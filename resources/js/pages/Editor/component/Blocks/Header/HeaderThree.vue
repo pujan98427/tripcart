@@ -123,9 +123,11 @@ watch( props, () => {
         <div class="bg-[rgb(var(--topHeaderBackgroundColor))] hidden md:block">
             <div class="container-1320 mx-auto">
                 <div class="flex items-center justify-between flex-wrap gap-4">
-                    <Contact  :email_text="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields)?props.layout_settings[9].fields[0].value:null" :contact_text="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields)?props.layout_settings[9].fields[1].value:null"  />
+                    <Contact  :email_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[0].value:null" :contact_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[1].value:null" 
+                     :linkWhatsapp="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].value)?props.layout_settings[9].value:false"
+                    />
                     <div class="">
-                        <HeaderButton :button_text="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields)?props.layout_settings[11].fields[0].value:'Departure Calendar'" :button_link="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields)?props.layout_settings[11].fields[1].value:'#'"/>
+                        <HeaderButton :button_text="(props.layout_settings && props.layout_settings[12] && props.layout_settings[12].fields)?props.layout_settings[12].fields[0].value:'Departure Calendar'" :button_link="(props.layout_settings && props.layout_settings[12] && props.layout_settings[12].fields)?props.layout_settings[12].fields[1].value:'#'"/>
                     </div>
                 </div>
             </div>
@@ -148,7 +150,7 @@ watch( props, () => {
                     <Navigation
                         :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
                     />
-                    <SocialIcon :social_icons="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].value)?props.layout_settings[10].value:null" :urls="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].url)?props.layout_settings[10].url:null"/>
+                    <SocialIcon :social_icons="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].value)?props.layout_settings[11].value:null" :urls="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].url)?props.layout_settings[11].url:null"/>
                 </div>
             </div>
 
