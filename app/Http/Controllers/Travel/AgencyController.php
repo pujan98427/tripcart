@@ -9,7 +9,6 @@ use App\Http\Requests\MiscellaneousRequest;
 use App\Http\Requests\Travel\AgencyStoreRequest;
 use App\Http\Resources\InquiryFormResource;
 use App\Jobs\CheckDomainStatus;
-use App\Jobs\ProcessTripPriceCategoryJob;
 use App\Jobs\ResizeGalleryImageJob;
 use App\Models\Agency;
 use App\Models\AgencyValue;

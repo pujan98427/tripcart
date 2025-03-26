@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\PageType;
 use App\Enums\PaymentGatewayType;
+use App\Enums\UserType;
 use App\Models\BlockLayout;
 use App\Models\BlogPage;
 use App\Models\CustomForm as ModelsCustomForm;
@@ -15,6 +16,7 @@ use App\Models\PaymentGateway;
 use App\Models\PaymentLabel;
 use App\Models\Tour\ItineraryInfo;
 use App\Models\TripInfo;
+use App\Models\TripPriceCategory;
 use App\Models\Widget\AltitudeChartConfig;
 use App\Repositories\PageLayoutRepository;
 use Carbon\Carbon;
@@ -37,6 +39,7 @@ class InitialResourceCreatorService
         static::createTermsConditionPage($agency, $contactFormId);
         static::createDefaultHomePage($user, $agency);
         static::createItineraryInfo($agency);
+        static::createPriceCategory($user, $agency);
     }
 
     /*
@@ -643,5 +646,18 @@ class InitialResourceCreatorService
         }
         AltitudeChartConfig::updateOrCreate(['agency_id' => $agency->id], ['is_enabled' => false, 'title' => 'Altitude Chart', 'description' => 'Configure the settings for the Altitude chart for your tours.', 'position' => 'above-itinerary', 'theme_color' => 'rgba(1, 139, 255, 1)', 'altitude_unit' => 'meter']);
     }
-    
+    public static function createPriceCategory($user, $agency){
+        if ($user->user_type === UserType::TRAVELADMIN->value) {
+            $categories = ['Adult', 'Child'];
+            foreach ($categories as $category) {
+                TripPriceCategory::updateOrCreate(['agency_id' => $agency->id, 'slug' => strtolower($category)],[
+                    'user_id'             => $user->id,
+                    'label'               => $category,
+                    'is_default'          => $category === 'Adult',
+                    'is_system_populated' => 1,
+                    'status'              => $category === 'Adult' ? 1 : 0,
+                ]);
+            }
+        }
+    }
 }
