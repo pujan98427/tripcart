@@ -71,7 +71,6 @@ use App\Http\Controllers\Trip\{
 use App\Http\Controllers\UserPageBlock\UserPageBlockController;
 use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
-use App\Http\Controllers\WebhookController;
 use App\Http\Controllers\Widget\AltitudeChartController;
 use Illuminate\Support\Facades\Route;
 
@@ -613,8 +612,3 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
             Route::delete('/{id}', [ItineraryInfoController::class, 'destroy'])->name('destroy');
         });
 });
-
-/**
- * Webhook APIs
- */
-Route::get('/send-user', [WebhookController::class, 'store']);
