@@ -27,8 +27,8 @@ class TourTabSeeder extends Seeder
                 'order' => 2,
             ],
             [
-                'name' => 'Includes / Excludes',
-                'slug' => 'includes-excludes',
+                'name' => 'Cost',
+                'slug' => 'cost',
                 'status' => true,
                 'order' => 3,
             ],
@@ -51,14 +51,14 @@ class TourTabSeeder extends Seeder
                 'order' => 6,
             ],
             [
-                'name' => 'FAQ',
-                'slug' => 'faq',
+                'name' => 'FAQs',
+                'slug' => 'faqs',
                 'status' => true,
                 'order' => 7,
             ],
             [
-                'name' => 'Others',
-                'slug' => 'others',
+                'name' => 'Other',
+                'slug' => 'other',
                 'status' => true,
                 'order' => 8,
             ]
