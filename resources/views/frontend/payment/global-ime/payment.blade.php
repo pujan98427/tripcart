@@ -28,13 +28,10 @@
                     const anchorButton = document.createElement('a');
                     
                     // Copy attributes from span to anchor
-                    const spanButtonClasses = spanButton.className;
-                    anchorButton.classList.add(spanButtonClasses);
-                    anchorButton.setAttribute('tabindex', '0');
                     anchorButton.href = "{{ $failUrl }}";
                     
                     // Copy the inner content (img and text span)
-                    anchorButton.innerHTML = spanButton.innerHTML;
+                    anchorButton.innerHTML = "<span>Back</span>";
                     
                     // Replace the span with the anchor
                     spanButton.parentNode.replaceChild(anchorButton, spanButton);
