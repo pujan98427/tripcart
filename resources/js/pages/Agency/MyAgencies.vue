@@ -54,7 +54,7 @@ const openDashboard = async (agency, index) => {
     const response = await switchAgency(payload);
     await authStore.fetchUser();
     await router.push({ name: "dashboard" });
-    switch_agency_submitting.value = false;
+    switch_agency_submitting.value = -1;
 };
 
 const addNewAgency = async () => {
