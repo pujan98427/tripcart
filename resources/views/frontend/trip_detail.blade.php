@@ -790,7 +790,6 @@
 
         function removeOverflowHidden() {
             const body = document.body;
-            console.log("Cjhec");
             if (body.style.overflow == 'hidden') {
                 body.style.overflow = ''; // Remove overflow hidden style from body
             }
