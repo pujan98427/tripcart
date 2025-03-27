@@ -19,21 +19,20 @@
         $failUrl = $sessionData['failUrl'];
     ?>
     <script>
-        document.querySelectorAll('.back-button').forEach(spanButton => {
-            // Create new anchor element
-            const anchorButton = document.createElement('a');
-            
-            // Copy attributes from span to anchor
-            anchorButton.className = spanButton.className;
-            anchorButton.setAttribute('tabindex', '0');
-            anchorButton.href = "{{ $failUrl }}";
-            
-            // Copy the inner content (img and text span)
-            anchorButton.innerHTML = spanButton.innerHTML;
-            
-            // Replace the span with the anchor
-            spanButton.parentNode.replaceChild(anchorButton, spanButton);
-        });
+        const spanButton = document.querySelector('.back-button');
+        // Create new anchor element
+        const anchorButton = document.createElement('a');
+        
+        // Copy attributes from span to anchor
+        anchorButton.className = spanButton.className;
+        anchorButton.setAttribute('tabindex', '0');
+        anchorButton.href = "{{ $failUrl }}";
+        
+        // Copy the inner content (img and text span)
+        anchorButton.innerHTML = spanButton.innerHTML;
+        
+        // Replace the span with the anchor
+        spanButton.parentNode.replaceChild(anchorButton, spanButton);
     </script>
 </body>
 
