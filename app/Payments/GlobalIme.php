@@ -42,7 +42,7 @@ class GlobalIme extends Payment
         $agency = agency();
         $websiteDomain = env('APP_ENV') === "local" ?  "http://localhost:8000" : userDomain();
         $currency = BookingService::getCurrencyCode($booking, true);
-        $amount = (int) ($booking->deposit_amount ?: $booking->amount);
+        $amount = (int) $this->getPaymentAmount();
         $agencyImage = getAgencyLogo() ?? '';
         $options = [
             "userInfo" => [
