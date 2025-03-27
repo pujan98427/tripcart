@@ -31,51 +31,41 @@
         @endif
 
         {{-- Pagination Elements --}}
-        @foreach ($elements as $element)
-            @if (is_string($element))
-                <span class="text-[rgb(var(--base-color-70))] shadow-1 font-semibold text-tc_xs w-10 h-10 flex justify-center items-center">
-                    {{ $element }}
-                </span>
-            @endif
+        <div class="hidden md:flex justify-center items-center divide-x-[1px] divide-[rgb(var(--base-color-30))] ">
+            @foreach ($elements as $element)
+                {{-- "Three Dots" Separator --}}
+                @if (is_string($element))
+                    <span aria-disabled="true">
+                        <span
+                            class="text-[rgb(var(--base-color-70))] shadow-1 font-semibold text-tc_xs w-10 h-10 flex justify-center items-center">
+                            {{ $element }}
+                        </span>
+                    </span>
+                @endif
 
-            @if (is_array($element))
-                <div class="hidden md:flex justify-center items-center divide-x-[1px] divide-[rgb(var(--base-color-30))] ">
-                    @foreach ($elements as $element)
-                        {{-- "Three Dots" Separator --}}
-                        @if (is_string($element))
-                            <span aria-disabled="true">
+                {{-- Array Of Links --}}
+                @if (is_array($element))
+                    @foreach ($element as $page => $url)
+                        @if ($page == $paginator->currentPage())
+                            <span aria-current="page">
                                 <span
-                                    class="text-[rgb(var(--base-color-70))] shadow-1 font-semibold text-tc_xs w-10 h-10 flex justify-center items-center">
-                                    {{ $element }}
+                                    class="bg-[rgb(var(--base-color-20))] text-[rgb(var(--base-color-100))] shadow-1 font-semibold text-tc_xs w-10 h-10 flex justify-center items-center">
+                                    {{ $page }}
                                 </span>
                             </span>
-                        @endif
+                        @else
+                            <a href="{{ $url }}"
 
-                        {{-- Array Of Links --}}
-                        @if (is_array($element))
-                            @foreach ($element as $page => $url)
-                                @if ($page == $paginator->currentPage())
-                                    <span aria-current="page">
-                                        <span
-                                            class="bg-[rgb(var(--base-color-20))] text-[rgb(var(--base-color-100))] shadow-1 font-semibold text-tc_xs w-10 h-10 flex justify-center items-center">
-                                            {{ $page }}
-                                        </span>
-                                    </span>
-                                @else
-                                    <a href="{{ $url }}"
-
-                                        aria-label="link"
-                                        class="text-[rgb(var(--base-color-70))] cursor-pointer shadow-1 font-semibold text-tc_xs w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-[rgb(var(--base-color-100))] hover:shadow-1     :z-10 focus:outline-none focus:ring transition ease-in-out duration-150"
-                                        title="{{ __('Go to page :page', ['page' => $page]) }}">
-                                        {{ $page }}
-                                    </a>
-                                @endif
-                            @endforeach
+                                aria-label="link"
+                                class="text-[rgb(var(--base-color-70))] cursor-pointer shadow-1 font-semibold text-tc_xs w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-[rgb(var(--base-color-100))] hover:shadow-1 :z-10 focus:outline-none focus:ring transition ease-in-out duration-150"
+                                title="{{ __('Go to page :page', ['page' => $page]) }}">
+                                {{ $page }}
+                            </a>
                         @endif
                     @endforeach
-                </div>
-            @endif
-        @endforeach
+                @endif
+            @endforeach
+        </div>
 
         {{-- Next Page Link --}}
         @if ($paginator->hasMorePages())
@@ -97,7 +87,7 @@
         @else
             <button
                 aria-label="link"
-                class="flex items-center gap-2 justify-center bg-white cursor-pointer font-semibold text-tc_xs leading-5 text-[rgb(var(--base-color-70))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 px-4 py-2.5 h-full hover:text-white opacity-50 border rounded border-[rgb(var(--base-color-30))] md:border-none md:rounded-e md:rounded-s-none">
+                class="flex items-center gap-2 justify-center bg-white cursor-pointer font-semibold text-tc_xs leading-5 text-[rgb(var(--base-color-70))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 px-4 py-2.5 h-full hover:text-white opacity-50 border rounded border-[rgb(var(--base-color-30))] md:border-none md:rounded-e md:rounded-s-none"
                 disabled>
                 <span class="">{{ $translations["Next"] ?? "Next" }}</span>
 
