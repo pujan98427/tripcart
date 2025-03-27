@@ -31,6 +31,7 @@ const { emitEvent } = useEventBus();
 const expandDropdown = ref<boolean>(false);
 const toast = createToaster();
 const router = useRouter();
+const isSticky = ref(false);
 
 function showDropdown() {
     expandDropdown.value = true;
@@ -103,16 +104,18 @@ const props = defineProps<{
     authors?: [];
     postCategories?: [];
 }>();
-const publishedOn = ref(props.formData.published_on??new Date());
+const publishedOn = ref(props.formData.published_on ?? new Date());
 
 const postSettingDropdownRef = ref(null);
 onClickOutside(postSettingDropdownRef, (event) => {
     expandDropdown.value = false;
 });
 const updatePublishedOn = (date: string) => {
-    props.formData.published_on = moment(date).format('DD MMM, YYYY');
-}
-
+    props.formData.published_on = moment(date).format("DD MMM, YYYY");
+};
+const handleStickyChange = (value) => {
+    isSticky.value = value;
+};
 </script>
 
 <template>
@@ -130,8 +133,7 @@ const updatePublishedOn = (date: string) => {
         </router-link>
 
         <div class="flex items-center justify-end gap-4">
-            <PreviewLink v-if="!createMode" :url="postUrl" :darkColor="true"  />
-            
+            <PreviewLink v-if="!createMode" :url="postUrl" :darkColor="true" />
 
             <button
                 v-if="!createMode"
@@ -319,7 +321,9 @@ const updatePublishedOn = (date: string) => {
                                     <DateSvg class="text-base-50" />
                                     Date
                                 </label>
-                                <div class="flex items-center gap-1.5 flex-1 mt-2">
+                                <div
+                                    class="flex items-center gap-1.5 flex-1 mt-2"
+                                >
                                     <vue-date-picker
                                         :max-date="new Date()"
                                         placeholder="Select starting date..."
@@ -332,20 +336,20 @@ const updatePublishedOn = (date: string) => {
                                 </div>
                             </fieldset>
                             <div class="border-b border-base-20 my-4"></div>
-                    <fieldset class="flex items-center justify-between">
-                           <label
-                               class="text-sm flex-1 font-semibold text-base-100"
-                               for=""
-                           >
-                               Make Sticky
-                           </label>
-                           <div class="">
-                               <SwitchToggle
-                                   v-model="isSticky"
-                                   @update:modelValue="handleStickyChange"
-                              />
-                           </div>
-                       </fieldset>
+                            <fieldset class="flex items-center justify-between">
+                                <label
+                                    class="text-sm flex-1 font-semibold text-base-100"
+                                    for=""
+                                >
+                                    Make Sticky
+                                </label>
+                                <div class="">
+                                    <SwitchToggle
+                                        v-model="isSticky"
+                                        @update:modelValue="handleStickyChange"
+                                    />
+                                </div>
+                            </fieldset>
                             <div v-if="btnText == 'Update'">
                                 <div class="border-b border-base-20 my-4"></div>
                                 <button
