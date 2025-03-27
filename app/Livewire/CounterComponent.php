@@ -31,7 +31,7 @@ class CounterComponent extends Component
     public $categoryMaxPax = null;
     public $categoryMinPax = null;
 
-    public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount = 0, $counter=0): void
+    public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount = 0, $counter = 0): void
     {
         $priceCategory = collect($tripPrices)->where('trip_price_category_id', $categoryId)->first();
         $this->categoryMaxPax = optional($priceCategory)->max_pax;
@@ -45,7 +45,8 @@ class CounterComponent extends Component
         $this->categoryId = $categoryId;
         $this->title = $title;
 
-        for($i=0; $i<$counter;$i++){
+        $counter = $this->categoryMinPax;
+        for ($i = 0; $i < $counter; $i++) {
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
             $this->dispatch('update-traveller-count', type: 'add', id: $this->categoryId);

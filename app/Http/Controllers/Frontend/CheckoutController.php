@@ -78,7 +78,7 @@ class CheckoutController extends Controller
                     $authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
                 }
             }
-            if($paymentGateway->type == PaymentGatewayType::RAZOR_PAY){
+            if ($paymentGateway->type == PaymentGatewayType::RAZOR_PAY) {
                 $razor_pay_keys = [];
                 foreach ($paymentGateway->credentialFields as $credentialField) {
                     $razor_pay_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
@@ -214,7 +214,7 @@ class CheckoutController extends Controller
                 $isDepositBooking = true;
             }
         }
-
+        // dd($trip);
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'razor_pay_keys', 'currencySymbol'));
     }
 
@@ -396,7 +396,7 @@ class CheckoutController extends Controller
             $fullPaymentDiscount
         );
 
-        if($request->razorpay_payment_id){
+        if ($request->razorpay_payment_id) {
             Session::put("booking_razor_pay_$booking->id", $request->razorpay_payment_id);
         }
         if ($appliedCoupon) {

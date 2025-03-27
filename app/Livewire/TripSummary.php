@@ -105,6 +105,8 @@ class TripSummary extends Component
         $this->currency        = $currency;
         $this->bookingFee      = $bookingFee;
         $this->generateInitialPrice();
+
+
         if ($oldData && $oldData['category']) {
             foreach ($oldData['category'] as $category) {
                 for ($i = 0; $i < $category['quantity']; $i++) {
@@ -112,6 +114,14 @@ class TripSummary extends Component
                 }
             }
         } else {
+            $tripPrices = $this->trip->prices;
+            foreach ($tripPrices as $price) {
+                if ($price->min_pax > 1) {
+                    for ($i = 0; $i < $price->min_pax; $i++) {
+                        $this->updateTravelerCount($price->trip_price_category_id, 'add');
+                    }
+                }
+            }
             $this->updateTravelerCount($categories[0]['id'], 'update');
         }
         if ($oldData && isset($oldData['extra'])) {
@@ -145,6 +155,7 @@ class TripSummary extends Component
 
     #[On('update-traveller-count')] public function updateTravelerCount(int $id, string $type = 'add'): void
     {
+        \Log::info('update-traveller-count', ['id' => $id, 'type' => $type]);
         $this->dispatch('update-deposit-amount');
 
         if ($type === 'update') {
