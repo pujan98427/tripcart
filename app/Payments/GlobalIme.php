@@ -104,7 +104,7 @@ class GlobalIme extends Payment
         $encryptedOrderId = encrypt($orderId);
         return [
             'success_url' => secureURL(route('payments.success', ['paymentId' => $encryptedOrderId])),
-            'fail_url' => secureURL(route('payments.declined', ['paymentId' => $encryptedOrderId])),
+            'fail_url' => secureURL(route('payments.cancel', ['paymentId' => $encryptedOrderId])),
         ];
-    }
+    }   
 }
