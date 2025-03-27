@@ -23,7 +23,7 @@ class GlobalIme extends Payment
         $paymentId = $payment->id;
         $options = $this->getOptionsForPayload($this->booking, $redirectUrls);
 
-        Session::put("global_ime_payment_options_$paymentId", $options);
+        Session::put("global_ime_payment_options_$paymentId", ['options' => $options, 'failUrl' => $redirectUrls['fail_url']]);
         return route('global-ime-initialize', ['session_id' => $paymentId, 'endpoint_url' => $this->url]);
     }
 

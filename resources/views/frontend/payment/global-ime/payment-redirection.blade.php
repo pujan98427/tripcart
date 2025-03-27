@@ -48,7 +48,8 @@
     <div id="checkout" hidden></div>
 <?php
     $sessionId = request('session_id');
-    $options = Session::get("global_ime_payment_options_$sessionId");
+    $sessionData = Session::get("global_ime_payment_options_$sessionId");
+    $options = $sessionData['options'];
     $endpoint_url = request('endpoint_url');
 ?>
 <div class="fixed z-[99999] bg-base-100/50   inset-0  items-center justify-center flex loader"
