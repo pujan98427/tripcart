@@ -18,8 +18,6 @@ class TripCloneController extends Controller
 {
     public function clone($tripId)
     {
-        DB::enableQueryLog();
-
         $trip = Trip::with([
             'galleries' => function ($query) {
                 $query->orderBy('galleryables.id', 'asc');
@@ -133,12 +131,10 @@ class TripCloneController extends Controller
             $newTrip->update(['other_info' => $trip->other_info]);
 
             DB::commit();
-            logger(count(DB::getQueryLog()));
             return ApiResponse::success([], "Trip cloned successfully!");
 
         } catch (\Exception $e) {
             DB::rollBack();
-            dd($e);
             return ApiResponse::error([], "Could not clone contact system admin");
         }
 
