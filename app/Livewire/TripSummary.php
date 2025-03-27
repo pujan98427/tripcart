@@ -114,14 +114,6 @@ class TripSummary extends Component
                 }
             }
         } else {
-            $tripPrices = $this->trip->prices;
-            foreach ($tripPrices as $price) {
-                if ($price->min_pax > 1) {
-                    for ($i = 0; $i < $price->min_pax; $i++) {
-                        $this->updateTravelerCount($price->trip_price_category_id, 'add');
-                    }
-                }
-            }
             $this->updateTravelerCount($categories[0]['id'], 'update');
         }
         if ($oldData && isset($oldData['extra'])) {

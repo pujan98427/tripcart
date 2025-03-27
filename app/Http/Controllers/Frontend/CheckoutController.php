@@ -13,6 +13,7 @@ use App\Models\Payment;
 use App\Models\PaymentGateway;
 use App\Models\Trip;
 use App\Models\TripDate;
+use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
 use App\Services\Booking\AcceptedCurrencyService;
@@ -50,7 +51,6 @@ class CheckoutController extends Controller
                 return redirect(route('trip.detail', $requestTrip));
             }
         }
-
         $agency = agency();
         $currency = $agency->currency_symbol;
 
@@ -85,7 +85,7 @@ class CheckoutController extends Controller
                 }
             }
         }
-        $trip = Trip::with(["tripExtraServices", 'prices' => fn($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
+        $trip = Trip::with(["tripExtraServices", 'prices' => fn($query) => $query->with('groupDiscounts'), 'defaultImage.image', 'prices.TripPriceCategory'])
             ->where('slug', $request->query('trip'))
             ->where('agency_id', $agency->id)
             ->where('is_active', 1)
@@ -124,15 +124,17 @@ class CheckoutController extends Controller
         $counters = [];
         if ($request->has('counters')) {
             $counters = json_decode(urldecode($request->counters), true);
+        } else {
+            foreach ($trip->prices as $price) {
+                $counters[$price->TripPriceCategory->label] = $price->min_pax;
+            }
         }
-
         $caseStatement = !empty($counters)
             ? collect($counters)->map(function ($value, $label) {
                 $normalizedLabel = str_replace(' ', '', $label);
                 return "WHEN REPLACE(label, ' ', '') = '$normalizedLabel' THEN " . intval($value);
             })->implode(' ')
             : null;
-
         $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
             ->where('status', 1)
             ->where('agency_id', agency()->id)
@@ -150,8 +152,6 @@ class CheckoutController extends Controller
                 ),
             ])
             ->get();
-
-
 
         $params = $request->all();
 
