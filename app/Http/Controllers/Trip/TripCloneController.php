@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\Enums\TripPackageType;
 use App\Http\Controllers\Controller;
 use App\Models\Trip;
 use App\Models\TripGroupDiscount;
 use App\Models\TripItinerary;
 use App\Models\TripMap;
+use App\Models\TripPackage;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Support\Facades\DB;
@@ -72,39 +74,29 @@ class TripCloneController extends Controller
                 $newTrip->include_excludes()->create($trip->include_excludes->replicate()->toArray());
             }
 
-
-            //clone prices and group discounts
-            if ($trip->prices->count()) {
-                $trip->prices->map(function ($price) use ($newTrip) {
-                    $newPrice = $newTrip->prices()->create($price->replicate()->toArray());
-                    if ($price->groupDiscounts) {
-                        $price->groupDiscounts->map(function ($groupDiscount) use ($newPrice) {
-                            TripGroupDiscount::create($groupDiscount->replicate()->fill(["discountable_id" => $newPrice->id])->toArray());
-                        });
-                    }
+//            if trip is multi package
+            if($trip->package_type == TripPackageType::MULTIPLE->value){
+                $packageMapArray = [];
+                $trip->packages->map(function ($package) use ($newTrip, $trip, &$packageMapArray) {
+                    $newPackage = $newTrip->packages()->create($package->replicate()->fill(["slug" => Str::uuid()->toString()])->toArray());
+                    $package->galleries->map(function ($gallery) use ($newPackage) {
+                        GalleryService::updateOrCreateGalleryAssociations([
+                            'gallery_id' => $gallery->id,
+                            'galleryable_id' => $newPackage->id,
+                            'galleryable_type' => TripPackage::class
+                        ]);
+                    });
+                    $packageMapArray[$package->slug] = $newPackage->id;
+                    $this->clonePrices($newTrip, $package->tripPrices, $newPackage);
                 });
+                $this->clonedates($newTrip, $trip->dates, $packageMapArray);
+            }else{
+//                if trip is single package
+                $this->clonePrices($newTrip, $trip->prices);
+                $this->clonedates($newTrip, $trip->dates);
             }
 
-            //clone trip date infos
-            if ($trip->dates->count()) {
-                $trip->dates->map(function ($tripDate) use ($newTrip) {
-                    $newTripDate = $newTrip->dates()->create($tripDate->replicate()->fill(["slug" => $tripDate->slug . Str::random()])->toArray());
-
-                    //trip date prices
-                    if ($tripDate->prices->count()) {
-                        $tripDate->prices->map(function ($tripDatePrice) use ($newTripDate) {
-                            $newTripDatePrice = $newTripDate->prices()->create($tripDatePrice->replicate()->toArray());
-
-                            //trip group discounts
-                            if ($tripDatePrice->groupDiscounts->count()) {
-                                $tripDatePrice->groupDiscounts->map(function ($groupDiscount) use ($newTripDatePrice) {
-                                    TripGroupDiscount::create($groupDiscount->replicate()->fill(["discountable_id" => $newTripDatePrice->id])->toArray());
-                                });
-                            }
-                        });
-                    }
-                });
-            }
+            //clone trip prices
 
             //clone trip add-ons
             if ($trip->extraServices->count()) {
@@ -149,5 +141,45 @@ class TripCloneController extends Controller
             return ApiResponse::error([], "Could not clone contact system admin");
         }
 
+    }
+
+    private function clonePrices($newTrip, $tripPrices, TripPackage $newPackage = null)
+    {
+        //clone prices and group discounts
+        if ($tripPrices->count()) {
+            $tripPrices->map(function ($price) use ($newTrip, $newPackage) {
+                $newPrice = $newTrip->prices()->create($price->replicate()->fill(["trip_package_id" => $newPackage?->id])->toArray());
+                if ($price->groupDiscounts) {
+                    $price->groupDiscounts->map(function ($groupDiscount) use ($newPrice) {
+                        TripGroupDiscount::create($groupDiscount->replicate()->fill(["discountable_id" => $newPrice->id])->toArray());
+                    });
+                }
+            });
+        }
+    }
+
+    private function clonedates($newTrip, $tripDates, $packageMapArray = [])
+    {
+        //clone trip date infos
+        if ($tripDates->count()) {
+            $tripDates->map(function ($tripDate) use ($newTrip, $packageMapArray) {
+                $newTripDate = $newTrip->dates()->create($tripDate->replicate()->fill(["slug" => $tripDate->slug . Str::random()])->toArray());
+
+                //trip date prices
+                if ($tripDate->prices->count()) {
+                    $tripDate->prices->map(function ($tripDatePrice) use ($newTripDate, $packageMapArray) {
+                        $newPackageId = $packageMapArray[$tripDatePrice->tripPackage?->slug] ?? null;
+                        $newTripDatePrice = $newTripDate->prices()->create($tripDatePrice->replicate()->fill(["trip_package_id" => $newPackageId])->toArray());
+
+                        //trip group discounts
+                        if ($tripDatePrice->groupDiscounts->count()) {
+                            $tripDatePrice->groupDiscounts->map(function ($groupDiscount) use ($newTripDatePrice) {
+                                TripGroupDiscount::create($groupDiscount->replicate()->fill(["discountable_id" => $newTripDatePrice->id])->toArray());
+                            });
+                        }
+                    });
+                }
+            });
+        }
     }
 }
