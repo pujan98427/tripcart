@@ -11,7 +11,7 @@ $scrollIntoViewJsSnippet = ($scrollTo !== false)
 @endphp
 <div>
     @if ($paginator->hasPages())
-        <nav role="navigation" aria-label="Pagination Navigation" class="bg-white flex justify-between items-center leading-5 text-[rgb(var(--base-color-100))] md:border md:border-[rgb(var(--base-color-30))] md:rounded md:divide-x-[1px] md:divide-[rgb(var(--base-color-30))] md:mx-auto md:w-fit"">
+        <nav role="navigation" aria-label="Pagination Navigation" class="bg-white flex justify-between items-center leading-5 text-[rgb(var(--base-color-100))] md:border md:border-[rgb(var(--base-color-30))] md:rounded md:divide-x-[1px] md:divide-[rgb(var(--base-color-30))] md:mx-auto md:w-fit md:shadow-1">
             @if ($paginator->onFirstPage())
                 <button
                     aria-label="link"
