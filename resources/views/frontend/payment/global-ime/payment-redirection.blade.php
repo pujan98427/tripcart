@@ -67,7 +67,6 @@
         const options = @json($options);
         options.baseUrl = "{{ $endpoint_url }}";     
         function initializeGetPay(){
-            console.log(options);
             options.onSuccess = function(options) {
                 window.location.href = "{{ route('global-ime-payment-page', ['session_id' => $sessionId]) }}";
             }
