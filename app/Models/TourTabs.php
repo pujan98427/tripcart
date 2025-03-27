@@ -16,4 +16,9 @@ class TourTabs extends Model
         'status',
         'order',
     ];
+
+    public function scopeActive($query)
+    {
+        return $query->where('status', true);
+    }
 }

@@ -359,6 +359,6 @@ class TripFrontController extends Controller
 
     public function getTourTabs()
     {
-        return TourTabs::where('agency_id', agency('id'))->orderBy('order')->select('name', 'slug')->get() ?: [];
+        return TourTabs::where('agency_id', agency('id'))->active()->orderBy('order')->select('name', 'slug')->get() ?: [];
     }
 }
