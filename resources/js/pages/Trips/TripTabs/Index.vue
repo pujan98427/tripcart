@@ -127,9 +127,9 @@ function errorMessage(index: number, field: string): Array<string> {
                                                     <DragSvg />
                                                 </span>
                                                 <Input
-                                                    class="min-w-[200px]"
+                                                    class="min-w-[200px] pointer-events-none"
                                                     placeholder="Enter tab name"
-                                                    v-model="tab.name"
+                                                    v-model="tab.name" 
                                                 />
                                                 <ValidationError :errors="errorMessage(index, 'name')" />
                                             </td>
