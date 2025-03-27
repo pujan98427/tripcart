@@ -99,7 +99,9 @@
             <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" charset="utf-8" id="authorizenet-acceptui-js"></script>
         @endif
     @endif
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    @if ($show_razor_pay_button)
+        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    @endif
     <script>
         function bookingTabs() {
             return {
