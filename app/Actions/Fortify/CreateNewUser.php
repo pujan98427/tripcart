@@ -3,6 +3,7 @@
 namespace App\Actions\Fortify;
 
 use App\Enums\UserType;
+use App\Events\UserRegistered;
 use App\Jobs\ProcessBrevoJob;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
@@ -44,6 +45,7 @@ class CreateNewUser implements CreatesNewUsers
             'user_type' => UserType::TRAVELADMIN->value
         ]);
         // $user->createAsStripeCustomer();
+        event(new UserRegistered($user));
         ProcessBrevoJob::dispatch(config('travel-sass.trip_cart_user_list_id'), $user->email, $user->first_name, $user->last_name);
         return $user;
     }

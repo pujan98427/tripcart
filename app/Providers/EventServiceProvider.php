@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Events\UserRegistered;
+use App\Listeners\SendVerifiedUserToWebhook;
 use App\Listeners\UpdateLastLoginAt;
 use App\Listeners\UserVerified;
 use App\Models\User;
@@ -25,10 +27,13 @@ class EventServiceProvider extends ServiceProvider
             SendEmailVerificationNotification::class,
         ],
         Verified::class => [
-             UserVerified::class
+            UserVerified::class,
         ],
         Login::class => [
             UpdateLastLoginAt::class
+        ],
+        UserRegistered::class => [
+            SendVerifiedUserToWebhook::class,
         ],
     ];
 
