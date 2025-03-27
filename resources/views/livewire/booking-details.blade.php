@@ -264,7 +264,7 @@
                                                 </label>
                                             </span>
 
-                                            @if ($paymentGateway->name == 'Stripe' || $paymentGateway->name == 'Authorize.Net')
+                                            @if ($paymentGateway->name == 'Stripe' || $paymentGateway->name == 'Authorize.Net' || $paymentGateway->name == 'Himalayan Bank')
                                                 <img loading="lazy" width="125" height="125"
                                                      class="max-h-125"
                                                      src="{{ asset('images/payment/payByCard.png') }}"
@@ -277,18 +277,37 @@
                                                      alt="nabil bank image" />
                                             @endif
 
-                                            @if ($paymentGateway->name == 'Cybersource')
+                                            @if ($paymentGateway->name == 'Xendit')
+                                                <img loading="lazy" width="185" height="28"
+                                                    class="max-h-[28px] object-contain"
+                                                    src="{{ asset('images/payment/payWithXendit.png') }}"
+                                                    alt="xendit image" />
+                                            @endif
+
+                                            @if ($paymentGateway->name == 'Cybersource' || $paymentGateway->name == 'Global IME')
                                                 <img loading="lazy" width="85" height="28"
                                                      class="max-h-[28px] object-contain"
                                                      src="{{ asset('images/payment/visa&master.png') }}"
                                                      alt="cybersource image" />
                                             @endif
 
+                                            @if ($paymentGateway->name == 'Razor Pay')
+                                                <img loading="lazy" width="154" height="28"
+                                                    class="max-h-[28px] object-contain"
+                                                    src="{{ asset('images/payment/payWithRazorPay.png') }}"
+                                                    alt="razor pay image" />
+                                            @endif
+
                                             @if (
                                                 $paymentGateway->name != 'Stripe' &&
                                                 $paymentGateway->name != 'Nabil Bank' &&
                                                 $paymentGateway->name != 'Authorize.Net' &&
-                                                $paymentGateway->name != 'Cybersource')
+                                                $paymentGateway->name != 'Cybersource' &&
+                                                $paymentGateway->name != 'Himalayan Bank' &&
+                                                $paymentGateway->name != 'Xendit' &&
+                                                $paymentGateway->name != 'Global IME' &&
+                                                $paymentGateway->name != 'Razor Pay'
+                                            )
                                                 <img loading="lazy" width="32" height="32" class="max-h-32"
                                                      src="{{ asset($paymentGateway['icon']) }}"
                                                      alt="payment image" />
@@ -344,6 +363,7 @@
                             @endif
                         </form>
                         <x-button type="button" @click="showAuthorizeNetForm" class="py-3 w-full px-4" id="Authorize-net" style="display: none;">{{ $translations['Pay Now'] ?? "Pay Now" }}</x-button>
+                        <x-button type="button" @click="showRazorPayForm" class="py-3 w-full px-4" id="Razor-pay" style="display: none;">{{ $translations['Pay Now'] ?? "Pay Now" }}</x-button>
                     </div>
                     <div class="fixed z-[99999] bg-base-100/50   inset-0  items-center justify-center hidden loader"
                          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="transform opacity-0 scale-95"

@@ -232,10 +232,17 @@ class BookingService extends SetterService
         return $isCodeInUpperCase ? strtoupper($requiredFormattedCurrencyCode) : $requiredFormattedCurrencyCode;
     }
 
-    public static function getCodeBasedOnSymbol($symbol)
+    public static function getCodeBasedOnSymbol($symbol = null)
     {
-        $currency = Currency::where('symbol', $symbol)->first();
-        $currencyCode = $currency ? $currency->code : 'usd';
+        // Getting the currency code of agency's currency
+        $agency = auth()->check() ? userAgency() : agency();
+        $currencyId = data_get($agency, 'currencySetting.currency_id');
+        if($currencyId){
+            $currency = Currency::where('id', $currencyId)->first();
+            $currencyCode = $currency ? $currency->code : 'USD';
+        }else{
+            $currencyCode = 'USD';
+        }
         return $currencyCode;
     }
 
