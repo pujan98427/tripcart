@@ -166,6 +166,16 @@ export default [
         },
     },
     {
+        path: "/tours/custom-tabs",
+        name: "tour-tabs",
+        component: importFromTripsDir("TripTabs", "Index"),
+        meta: {
+            title: "Tour Tabs",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
+        },
+    },
+    {
         path: "/tours/settings/miscellaneous",
         name: "miscellaneous",
         component: importFromTripsDir("Setting", "Miscellaneous"),

@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\TourTabs;
+use App\Response\ApiResponse;
+use App\Http\Resources\Tour\TourTabResource;
+use App\Http\Requests\Tour\TourTabRequest;
+use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\Response;
+
+class GlobalTourTabController extends Controller
+{
+    /**
+     * Display a listing of the tour tabs.
+     */
+    public function index()
+    {
+        $tourTabs = TourTabs::where('agency_id', userAgency('id'))->get();
+        return ApiResponse::successObject(TourTabResource::collection($tourTabs), 'Tour tabs loaded successfully');
+    }
+
+    /**
+     * Store or update tour tabs.
+     */
+    public function store(TourTabRequest $request)
+    {
+        $agencyId = userAgency('id');
+        $tabs = $request->validated()['tabs'];
+
+        foreach ($tabs as $key => $tab) {
+            $slug = $tab['slug'] ?: Str::slug($tab['name']);
+            
+            TourTabs::updateOrCreate(
+                [
+                    'slug' => $slug,
+                    'agency_id' => $agencyId
+                ],
+                [
+                    'name' => $tab['name'],
+                    'order' => $tab['order'] ?? $key,
+                    'status' => $tab['status'] ?? true,
+                ]
+            );
+        }
+
+        return ApiResponse::created('Tour tabs created successfully');
+    }
+
+    /**
+     * Remove the specified tour tab.
+     */
+    public function destroy(string $slug)
+    {
+        $tourTab = TourTabs::where('slug', $slug)
+            ->where('agency_id', userAgency('id'))
+            ->first();
+
+        if (!$tourTab) {
+            return ApiResponse::error([], 'Tour tab not found', Response::HTTP_NOT_FOUND);
+        }
+
+        $tourTab->delete();
+        return ApiResponse::created('Tour tab deleted successfully', Response::HTTP_OK);
+    }
+}

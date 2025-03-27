@@ -42,6 +42,7 @@ use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayMethodsController;
 use App\Http\Controllers\GlobalRoomSettingController;
+use App\Http\Controllers\GlobalTourTabController;
 use App\Http\Controllers\NoticeBarController;
 use App\Http\Controllers\RatingReviewController;
 use App\Http\Controllers\ReviewController;
@@ -230,6 +231,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('create-trip-infos/{trip_slug}', [TripInfoController::class, 'createTripInfo']);
         Route::get('get-trip-info', [TripInfoController::class, 'index']);
         Route::apiResource('trip-infos', GlobalTripInfoController::class)->except(['show', 'create', 'edit']);
+        Route::apiResource('tour-tabs', GlobalTourTabController::class)->except(['show', 'create', 'edit']);
     });
     Route::prefix('trip/{slug}')->middleware('can:manage_tours')->group(function () {
         Route::post('publish', [TripController::class, 'publish']);

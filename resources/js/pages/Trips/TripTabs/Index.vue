@@ -1,0 +1,171 @@
+<script setup lang="ts">
+import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import Header from "@/components/Header.vue";
+import TableLoader from "@/components/TableLoader.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import { createToaster } from "@/toast";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { onMounted, ref } from "vue";
+import Input from "@/components/Input.vue";
+
+import {
+    getTourTabs,
+    saveTourTabs,
+} from "@/services/trip";
+
+interface TourTabInterface {
+    name: string;
+    slug?: string;
+    order?: number;
+    status: boolean;
+}
+
+interface TabError {
+    [key: string]: Array<string>;
+}
+
+const toast = createToaster();
+const tourTabs = ref<TourTabInterface[]>([]);
+const loading = ref(true);
+const saveLoading = ref(false);
+const tabErrors = ref<TabError>({});
+
+onMounted(fetchTourTabs);
+
+async function fetchTourTabs(): Promise<void> {
+    try {
+        loading.value = true;
+        const response = await getTourTabs();
+        tourTabs.value = response.data.data;
+    } catch (error) {
+        toast.error(error.response.data.message);
+    } finally {
+        loading.value = false;
+    }
+}
+
+async function saveTabs(): Promise<void> {
+    saveLoading.value = true;
+    try {
+        tabErrors.value = {};
+        await saveTourTabs({ tabs: tourTabs.value });
+        toast.success("Tour tabs saved successfully");
+        await fetchTourTabs();
+    } catch (error) {
+        toast.error("Please validate your data before saving");
+        tabErrors.value = error.response.data.errors;
+    } finally {
+        saveLoading.value = false;
+    }
+}
+
+function errorMessage(index: number, field: string): Array<string> {
+    const key = `tabs.${index}.${field}`;
+    return tabErrors.value[key] || [];
+}
+</script>
+
+<template>
+    <Layout>
+        <Header />
+        <AsideMenu />
+        <main class="pl-[282px] bg-white overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white mx-auto">
+                <h2 class="text-3xl">Tour Tabs</h2>
+                <div
+                    class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"
+                ></div>
+                <transition name="slide-up" appear>
+                    <div class="-mt-6" v-if="loading">
+                        <TableLoader />
+                    </div>
+                </transition>
+                <transition name="slide-up" appear>
+                    <div class="mt-8" v-if="tourTabs.length > 0 && !loading">
+                        <div
+                            class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-md:overflow-x-auto max-md:overflow-y-hidden"
+                        >
+                            <table class="w-full rounded-lg">
+                                <thead class="w-full rounded-lg">
+                                    <tr class="rounded-t-2xl bg-base-10">
+                                        <th
+                                            class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
+                                        >
+                                            Title
+                                        </th>
+                                        <th
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-[14px] text-right"
+                                        >
+                                            Action
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="w-full">
+                                    <template
+                                        v-for="(tab, index) in tourTabs"
+                                        :key="index"
+                                    >
+                                        <transition-group
+                                            name="slide-up"
+                                            appear
+                                        >
+                                            <tr
+                                                class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
+                                            >
+                                                <td
+                                                    class="px-6 py-4 md:w-[350px] relative font-medium text-base-100 text-left align-middle pointer-events-none"
+                                                >
+                                                    <Input
+                                                        class="min-w-[200px]"
+                                                        placeholder="Enter tab name"
+                                                        v-model="tab.name"
+                                                    />
+                                                    <ValidationError
+                                                        :errors="errorMessage(index, 'name')"
+                                                    />
+                                                </td>
+
+                                                <td class="px-6 py-4 text-right whitespace-nowrap">
+                                                    <span class="space-x-6">
+                                                        <SwitchToggle v-model="tab.status" />
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </transition-group>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="border-t border-base-20 mt-6 mb-8"></div>
+                        <Button classes="flex mt-1 py-[7px] px-6" @click="saveTabs" :disabled="saveLoading">
+                            <spinner-svg1 class="mr-1 mt-0.5" v-if="saveLoading"/> Save
+                        </Button>
+                    </div>
+                </transition>
+            </section>
+        </main>
+    </Layout>
+</template>
+
+<style scoped>
+.slide-up-enter {
+    transform: translateX(10px);
+    opacity: 0;
+}
+.slide-up-enter-active,
+.slide-up-leave-active {
+    transition: all 0.2s ease;
+}
+.slide-up-leave-to {
+    transform: translateX(-10px);
+    opacity: 0;
+}
+.slide-up-move {
+    transition: transform 0.5s ease-out;
+}
+</style>
