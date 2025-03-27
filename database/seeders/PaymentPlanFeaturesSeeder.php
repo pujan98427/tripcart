@@ -22,7 +22,6 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "title" => "Create Unlimited Tours",
                             "slug" => "create-tours", 
                             "size" => -1,
-                            "slug" => "create-tours",
                             "is_available" => true,
                             "order" => 1,
                             "tooltip" => "No limits on the number of tours you can create! Create as many as you want and your business requires.",
