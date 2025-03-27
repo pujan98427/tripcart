@@ -731,7 +731,6 @@ class InitialResourceCreatorService
             ]
         ];
         foreach ($tabs as $tab) {
-            TourTabs::updateOrCreate(['agency_id' => $agency->id, 'slug' => $tab['slug']], $tab);
             TourTabs::updateOrCreate(
                 [
                     'agency_id' => $agency->id,
