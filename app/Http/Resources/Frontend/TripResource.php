@@ -136,6 +136,7 @@ class TripResource extends JsonResource
             'custom_booking_link' => $this->customBookingLink,
             'rating_reviews'     => $this->ratingReviews,
             'show_review'        => $this->show_review,
+            'tour_label'         => $this->tour_label,
         ];
     }
 

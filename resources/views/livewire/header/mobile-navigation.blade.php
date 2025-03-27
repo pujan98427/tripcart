@@ -105,7 +105,7 @@
             </div>
             <div class="mt-10 space-y-8">
                 @if ($contactEmail || $contactPhone)
-                    <livewire:header.contact :contact_email="$contactEmail" :contact_phone="$contactPhone" :mobile_button="true" />
+                    <livewire:header.contact :contact_email="$contactEmail" :contact_phone="$contactPhone" :mobile_button="true" :linkWhatsapp="$linkWhatsapp" />
                 @endif
                 @if ($buttonLabel)
                     <livewire:header.button :button_label="$buttonLabel" :button_url="$buttonUrl ?? '#'" :mobile_button="true" />

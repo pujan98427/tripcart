@@ -60,6 +60,7 @@ class Trip extends Model
         'open_in_new_tab',
         'html_code',
         'package_type',
+        'tour_label',
         'published_on',
     ];
 
