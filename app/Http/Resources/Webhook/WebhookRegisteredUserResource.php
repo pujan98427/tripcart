@@ -20,9 +20,7 @@ class WebhookRegisteredUserResource extends JsonResource
             'email' => $this->email,
             'phone' => $this->phone,
             'user_type' => $this->user_type,
-            // 'active_status' => $this->is_active ? 'Active' : 'Inactive',
             'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
         ];
     }
 }
