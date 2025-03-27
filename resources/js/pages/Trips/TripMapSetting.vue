@@ -12,6 +12,7 @@ import {useRouter} from "vue-router";
 import { checkTripExists, deleteTripMap, getTripMap, updateTripMap } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import moment from "moment";
 
 const toast = createToaster();
 const router = useRouter();
@@ -91,6 +92,7 @@ const createMapSetting = async (payload:any): void => {
             showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
             form.append("is_published", objectKeys.includes('is_published')?payload.is_published:tripCheckerStack.value.is_published);
             is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+            form.append("published_on", objectKeys.includes('published_on')?payload.published_on:generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'');
         }
         const response = await updateTripMap(tripSlug, form, {headers: { "Content-Type": "multipart/form-data" }});
         if(!is_updated){

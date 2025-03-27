@@ -17,6 +17,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\File;
 use App\Services\Booking\BookingService;
+use Illuminate\Support\Facades\Session;
+
 class CustomPaymentController extends Controller
 {
     use AgencyHomePage;
@@ -63,7 +65,8 @@ class CustomPaymentController extends Controller
             }
             $show_authorize_button = false;
             $authorize_net_keys = null;
-            
+            $razor_pay_keys = null;
+            $currency = $bookingDetail['currency'];
             $defaultConsent = $this->credentialService->defaultConsent();
             $payment_gateway_id = $defaultConsent ? $defaultConsent->payment_gateway_id : 0;
             $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
@@ -75,11 +78,18 @@ class CustomPaymentController extends Controller
                     foreach ($paymentGateway->credentialFields as $credentialField) {
                         $authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
                     }
-                    break;
+                }
+                if ($paymentGateway->type == PaymentGatewayType::RAZOR_PAY) {
+                    $razor_pay_keys = [];
+                    foreach ($paymentGateway->credentialFields as $credentialField) {
+                        $razor_pay_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
+                    }
                 }
             }
+            $currencySymbol = BookingService::getCodeBasedOnSymbol($currency);
 
-            return view('frontend.custom-payments', compact('type', 'bookingDetail', 'paymentGateways', 'defaultConsent','show_authorize_button','authorize_net_keys'));
+
+            return view('frontend.custom-payments', compact('type', 'bookingDetail', 'paymentGateways', 'defaultConsent','show_authorize_button','authorize_net_keys', 'razor_pay_keys', 'currencySymbol'));
         }
         abort(404);
     }
@@ -120,7 +130,8 @@ class CustomPaymentController extends Controller
     {
         $agency = agency();
         $navigations = agency()->navigationMenuProvider();
-        $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol($agency->currency));
+        $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol($agency->currency_symbol));
+
         $checkCurrencyValidation = AcceptedCurrencyService::isCurrencyAccepted($currencyCode, $request->get('payment_type'));
         if (!$checkCurrencyValidation) {
             return view('frontend.payment.fail', [
@@ -129,6 +140,15 @@ class CustomPaymentController extends Controller
                 'navigations' => $navigations,
                 'home' => $this->useAgencyHomePage($agency)
             ]);
+        }
+        $sessionKey = "booking_razor_pay_$paymentID";
+
+        if ($request->razorpay_payment_id) {
+            if (Session::has($sessionKey)) {
+                // As same payment flag can be used for multiple bookings, so we need to clear the session key if it already exists
+                Session::forget($sessionKey);
+            }
+            Session::put($sessionKey, $request->razorpay_payment_id);
         }
         $bookingPayment = $this->customPaymentService->save($paymentID, $request);
         return redirect()->away($this->paymentService->processPayment($bookingPayment, $request->get('payment_type')));

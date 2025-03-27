@@ -31,7 +31,13 @@
             @yield('content')
         </div>
         @livewire("scroll-to-top")
+        @if(isCurrencySwitcherEnabled() && !str_contains($class ?? '', 'trip-detail-page'))
+            @livewire("currency-switcher", ['isSticky' => true])
+        @endif
         @livewire("cookie-consent")
+        @if(googleTranslateEnabled() && !\Agent::isMobile())
+            @livewire("google-translate", ['source' => 'main'])
+        @endif
         <footer class="footer m-[var(--section-spacing)]">
             @livewire("top-footer")
             @livewire("mid-footer")

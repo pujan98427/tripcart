@@ -4,6 +4,7 @@ import { getTrips } from "@/services/trip";
 import { getDomainData } from "@/services/domain";
 import { isWebsiteBuilderSaved } from "@/services/global_setting/index.ts";
 import { isGatewayConfigured } from "@/services/payment";
+import { checkSmtpConfig } from "@/services/trip";
 import FencyCheckedSvg from "@/svgs/FencyCheckedSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
@@ -19,7 +20,7 @@ onMounted(async () => {
         checkLandingPage(),
         checkPayment(),
         checkDomain(),
-        
+        checkEmailNotification(),
     ]);
 });
 const steps = ref([
@@ -50,6 +51,15 @@ const steps = ref([
         cta:"Payment Settings",
         label: "Connect",
     },
+    {
+        name: "Set Up Your Email Settings",
+        description:
+            "Configure your SMTP in Tripcart to ensure emails are sent from your own domain.",
+        href: "notifications",
+        status: "upcoming",
+        cta:"Email Settings",
+        label: "Connect",
+    },
 
     {
         name: "Set Up Your Custom Domain",
@@ -65,6 +75,7 @@ const setupWidget = ref({
     tripList: false,
     landingPage: false,
     paymentGateway: false,
+    emailNotification: false,
     domain: false,
 });
 const setupWidgetStatus = () => {
@@ -159,6 +170,18 @@ const checkPayment = async () => {
     }
 };
 
+//Check email notification
+const checkEmailNotification = async () => {
+    try {
+        const response = await checkSmtpConfig();
+        setupWidget.value.emailNotification =
+            response.data?.data?.integration !== null;
+    } catch (error) {
+        setupWidget.value.emailNotification = false;
+    } finally {
+        setupWidgetStatus();
+    }
+};
 
 
 </script>

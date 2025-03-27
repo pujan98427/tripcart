@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Enums\PaymentGatewayType;
 use App\Models\Agency;
+use App\Services\Booking\BookingService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
@@ -51,16 +52,26 @@ class Booking extends Component
 //        exclude book now and pay later payment gateway
         $show_authorize_button = false;
         $authorize_net_keys = [];
-        $paymentGateways = $paymentGateways->filter(function ($paymentGateway) use (&$show_authorize_button, &$authorize_net_keys) {
+        $show_razor_pay_button = false;
+        $razor_pay_keys = [];
+        $paymentGateways = $paymentGateways->filter(function ($paymentGateway) use (&$show_authorize_button, &$authorize_net_keys, &$razor_pay_keys, &$show_razor_pay_button) {
             if ( $paymentGateway->type == PaymentGatewayType::AUTHORIZE_NET){
                 $show_authorize_button = true;
                 foreach ($paymentGateway->credentialFields as $credentialField) {
                     $authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
                 }
             }
+            if($paymentGateway->type == PaymentGatewayType::RAZOR_PAY){
+                $show_razor_pay_button = true;
+                foreach ($paymentGateway->credentialFields as $credentialField) {
+                    $razor_pay_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
+                }
+            }
             return $paymentGateway->type?->value != 'book_now_and_pay_later';
         });
 
-        return view('livewire.booking', compact('activeBookings', 'bookings', 'defaultConsent', 'paymentGateways', 'payment_gateway_id', 'show_authorize_button', 'authorize_net_keys'));
+        $currencySymbol = BookingService::getCodeBasedOnSymbol($agency->currency_symbol);
+
+        return view('livewire.booking', compact('activeBookings', 'bookings', 'defaultConsent', 'paymentGateways', 'payment_gateway_id', 'show_authorize_button', 'authorize_net_keys', 'currencySymbol', 'show_razor_pay_button', 'razor_pay_keys'));
     }
 }

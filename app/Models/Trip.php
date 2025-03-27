@@ -60,6 +60,8 @@ class Trip extends Model
         'open_in_new_tab',
         'html_code',
         'package_type',
+        'tour_label',
+        'published_on',
     ];
 
     protected $hidden = [
@@ -207,7 +209,7 @@ class Trip extends Model
 
     public function galleries(): MorphToMany
     {
-        return $this->morphToMany(Gallery::class, 'galleryable')->withPivot('thumbnail_path');
+        return $this->morphToMany(Gallery::class, 'galleryable')->withPivot('thumbnail_path')->withTimestamps();
     }
 
     public function bookings(): HasMany

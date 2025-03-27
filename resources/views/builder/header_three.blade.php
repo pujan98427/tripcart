@@ -35,7 +35,7 @@
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4">
                 @if ($contact_email || $contact_phone)
-                    <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
+                    <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone"  :mobile_button="false"  :linkWhatsapp="$linkWhatsapp"/>
                 @endif
                 <div class="">
                     @if ($button_label)
@@ -73,6 +73,7 @@
                 :button_url="$button_url"
                 :social_icons="$social_icons"
                 :social_icon_urls="$social_icon_urls"
+                :linkWhatsapp="$linkWhatsapp"
             />
         </div>
     </div>
@@ -100,6 +101,7 @@
                 :button_url="$button_url"
                 :social_icons="$social_icons"
                 :social_icon_urls="$social_icon_urls"
+                :linkWhatsapp="$linkWhatsapp"
             />
         </x-sticky-header>
     @endif

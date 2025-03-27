@@ -9,6 +9,10 @@ use App\Models\Booking;
 use App\Models\BookingDate;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
+use App\Models\Coupon;
+use App\Models\Currency;
+use App\Models\Trip;
+use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use App\Services\TripDate\DateService;
 use Carbon\Carbon;
@@ -220,7 +224,7 @@ class BookingService extends SetterService
     public static function getCurrencyCode(Booking $booking, bool $isCodeInUpperCase)
     {
         $agency = Agency::where('id', $booking->agency_id)->first();
-        $currencySymbol = $agency->currency ?? '$';
+        $currencySymbol = $agency->currency_symbol ?? '$';
         $cacheKey = $agency->domain . '_currency_code';
 
         $requiredFormattedCurrencyCode = 'usd';
@@ -228,21 +232,17 @@ class BookingService extends SetterService
         return $isCodeInUpperCase ? strtoupper($requiredFormattedCurrencyCode) : $requiredFormattedCurrencyCode;
     }
 
-    public static function getCodeBasedOnSymbol($symbol)
+    public static function getCodeBasedOnSymbol($symbol = null)
     {
-        $path = public_path('js/currencies.json');
-        $currencies = \File::get($path);
-        $currencyJson = json_decode($currencies, true);
-
-        $currencyCode = 'usd';
-        foreach ($currencyJson as $currency) {
-            if ($currency['symbol'] === $symbol) {
-                $currencyCode = $currency['code'];
-                break;
-            }
+        // Getting the currency code of agency's currency
+        $agency = auth()->check() ? userAgency() : agency();
+        $currencyId = data_get($agency, 'currencySetting.currency_id');
+        if($currencyId){
+            $currency = Currency::where('id', $currencyId)->first();
+            $currencyCode = $currency ? $currency->code : 'USD';
+        }else{
+            $currencyCode = 'USD';
         }
-        $domain = auth()->check() ? userAgency('domain') : agency('domain');
-        $cacheKey = $domain . '_currency_code';
         return $currencyCode;
     }
 

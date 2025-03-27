@@ -650,7 +650,6 @@ class ImportController extends Controller
                             ]);
                         }
                     }
-
                 }
             }
             DB::commit();
@@ -883,7 +882,6 @@ class ImportController extends Controller
                                 $p->appendChild($fragment);
                                 $blocks = array_merge($blocks, $this->parseNodes([$p]));
                             }
-
                         } catch (\Exception $e) {
                             // Fallback: create a simple paragraph block with plain text
                             $blocks[] = [
@@ -897,7 +895,7 @@ class ImportController extends Controller
             }
             return $blocks;
         } catch (\Exception $e) {
-            // Log::alert('Error Message Apple: ' . $e->getMessage());
+            // Log::alert('Error Message: ' . $e->getMessage());
         }
     }
 

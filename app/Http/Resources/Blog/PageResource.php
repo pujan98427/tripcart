@@ -27,7 +27,7 @@ class PageResource extends JsonResource
             'image_id'     => $firstGallery ? $firstGallery->id : null,
             'status'       => (bool)$this->status,
             'published'    => (bool)$this->published,
-            'published_on' => Carbon::parse($this->published_on)->format("jS, M Y"),
+            'published_on' => Carbon::parse($this->published_on)->format("d M, Y"),
             'description'  => is_string($this->description) ? json_decode($this->description): $this->description,
             'parent_id'    => $this->parent_id,
             'parent_slug'  => $this->parent->slug ?? "",
