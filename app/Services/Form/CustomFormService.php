@@ -260,6 +260,7 @@ class CustomFormService
         $page = request()->has('page') ? request('page') : 1;
         $reviews = RatingReview::query()
             ->with(['images', 'trips'])
+            ->where('disable_review', false)
             ->where(['agency_id' => agency('id'), 'type' => $selectedReview])
             ->latest()
             ->paginate($perPage, ['*'], 'page', $page);
@@ -286,6 +287,7 @@ class CustomFormService
         $page = request()->has('page') ? request('page') : 1;
         $reviews = RatingReview::query()
             ->with(['images', 'trips'])
+            ->where('disable_review', false)
             ->where(['agency_id' => agency('id'), 'type' => $selectedReview])
             ->latest()
             ->paginate($perPage, ['*'], 'page', $page);
@@ -322,8 +324,8 @@ class CustomFormService
     public function emailDetail($agencyId)
     {
         $details = [[
-            'label'  => 'notification@tripcart.com',
-            'id' => 'notification@tripcart.com',
+            'label'  => 'notification@ontripcart.com',
+            'id' => 'notification@ontripcart.com',
         ]];
         $emailIntegration = EmailIntegration::query()
             ->select(['id', 'sender_email'])

@@ -19,6 +19,7 @@ use App\Models\Translation;
 use App\Models\TripPrice;
 use App\Models\User;
 use App\Models\AgencyCurrencySetting;
+use App\Models\UserAgency;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -407,12 +408,11 @@ if (!function_exists('planUsagesMapper')) {
             $email_used_percentage = round(($email_used / $email_size) * 100, 2);
         }
 
-
-        if ($agencyID) {
-            $team_used = User::where('agency_id', $agencyID)->count();
-        } else {
-            $team_used = User::filterByAgency()->count();
-        }
+        /**
+         * Get the team used by the agency
+         */
+        $agencyId = $agencyID ? $agencyID : userAgency('id');
+        $team_used = UserAgency::where('agency_id', $agencyId)->count();
         $team_used = $team_used ? $team_used - 1 : $team_used; // Exclude the owner
 
         $team_used_percentage = 0;
@@ -947,115 +947,182 @@ if (!function_exists('translation')) {
         // Return all translations if no specific word requested
         return $translations;
     }
-    if (!function_exists('setGeoLocation')) {
-        function setGeoLocation()
-        {
-            $ip = request()->ip();
-
-            $response = Http::get('https://api.country.is/' . $ip);
-            if ($response->successful()) {
-                $currencyInfo = null;
-                $data = $response->json();
-                if (isset($data['country'])) {
-                    $redisService = new ClientRedisService;
-                    $currencies = $redisService->get('currencies');
-                    if (!$currencies) {
-                        $currencyCacheService = new CurrencyCacheService;
-                        $currencyCacheService->updateCache('Currency');
-                        $currencies = $redisService->get('currencies');
-                    }
-                    $country = Country::where('iso2', $data['country'])->first();
-                    $redisService = new ClientRedisService;
-                    $currencies = $redisService->get('currencies');
-                    if (!$currencies) {
-                        $currencyCacheService = new CurrencyCacheService;
-                        $currencyCacheService->updateCache('Currency');
-                        $currencies = $redisService->get('currencies');
-                    }
-                    $currencyInfo = collect($currencies)->firstWhere('code', $country->currency);
-                }
-                session(['selectedCurrency' => $currencyInfo]);
-                return true;
-            }
-            return false;
+}
+if (!function_exists('updatePublishedOn')) {
+    function updatePublishedOn($publishedOn = '', $tripID = '')
+    {
+        if ($publishedOn && $tripID) {
+            DB::table('trips')
+                ->where('id', $tripID)
+                ->update(['published_on' => $publishedOn]);
         }
     }
+}
 
-    /**
-     * Format the given amount according to the agency's currency settings.
-     *
-     * This function retrieves the agency's currency settings and formats the given amount
-     * based on the selected currency, exchange rates, and display format. If no amount is provided,
-     * it returns the currency code and symbol. It also handles geolocation-based currency selection
-     * if enabled in the settings.
-     *
-     * @param float|null $amount The amount to be formatted. If null, only the currency code and symbol are returned.
-     * @return string The formatted currency string.
-     */
-    if (!function_exists('formatCurrency')) {
-        function formatCurrency($amount = null)
-        {
-            $agency = userAgency() ?: agency();
-            $currencySetting = $agency->currencySetting;
+if (!function_exists('setGeoLocation')) {
+    function setGeoLocation()
+    {
+        $ip = request()->ip();
 
-            if ($currencySetting && $currencySetting->geolocation && blank(session('selectedCurrency'))) {
-                setGeoLocation();
+        $response = Http::get('https://api.country.is/' . $ip);
+        if ($response->successful()) {
+            $currencyInfo = null;
+            $data = $response->json();
+            if (isset($data['country'])) {
+                $redisService = new ClientRedisService;
+                $currencies = $redisService->get('currencies');
+                if (!$currencies) {
+                    $currencyCacheService = new CurrencyCacheService;
+                    $currencyCacheService->updateCache('Currency');
+                    $currencies = $redisService->get('currencies');
+                }
+                $country = Country::where('iso2', $data['country'])->first();
+                $currencyInfo = collect($currencies)->firstWhere('code', $country->currency);
             }
-            if ($currencySetting) {
-                if (session('selectedCurrency')) {
-                    $currency = session('selectedCurrency');
-                } else {
-                    $currency = $currencySetting->currency;
-                }
-                // Get the display format from currency settings
-                $displayFormat = $currencySetting->display_format ?? '{currency_code} {currency_symbol}{amount}';
-                // If amount is null, only return currency
-                if ($amount === null) {
-                    return str_replace(
-                        ['{amount}', '{currency_code}', '{currency_symbol}'],
-                        ['', $currency->code ?? '', $currency->symbol ?? ''],
-                        $displayFormat
-                    );
-                }
+            session(['selectedCurrency' => $currencyInfo]);
+            return true;
+        }
+        return false;
+    }
+}
 
-                if ($currencySetting->currency_id != $currency->id) {
-                    $exchangeRates = json_decode($currencySetting->exchange_rate, true);
-                    // Find the exchange rate for the selected currency
-                    $exchangeRate = 1; // Default to 1 if no exchange rate found
-                    if (is_array($exchangeRates) && !empty($exchangeRates)) {
-                        foreach ($exchangeRates as $rateData) {
-                            if (isset($rateData['currency_id']) && $rateData['currency_id'] == $currency->id && isset($rateData['exchange_rate'])) {
-                                $exchangeRate = (float)$rateData['exchange_rate'];
-                                // Customize display format with position, decimal_separator, and thousand_separator
-                                if (isset($rateData['position'])) {
-                                    switch ($rateData['position']) {
-                                        case 'left':
-                                            $displayFormat = '{currency_symbol}{amount}';
-                                            break;
-                                        case 'right':
-                                            $displayFormat = '{amount}{currency_symbol}';
-                                            break;
-                                        case 'left-space':
-                                            $displayFormat = '{currency_symbol} {amount}';
-                                            break;
-                                        case 'right-space':
-                                            $displayFormat = '{amount} {currency_symbol}';
-                                            break;
-                                        default:
-                                            $displayFormat = '{currency_symbol}{amount}';
-                                    }
+/**
+ * Format the given amount according to the agency's currency settings.
+ *
+ * This function retrieves the agency's currency settings and formats the given amount
+ * based on the selected currency, exchange rates, and display format. If no amount is provided,
+ * it returns the currency code and symbol. It also handles geolocation-based currency selection
+ * if enabled in the settings.
+ *
+ * @param float|null $amount The amount to be formatted. If null, only the currency code and symbol are returned.
+ * @return string The formatted currency string.
+ */
+if (!function_exists('formatCurrency')) {
+    function formatCurrency($amount = null)
+    {
+        $agency = userAgency() ?: agency();
+        $currencySetting = $agency->currencySetting;
+
+        if ($currencySetting && $currencySetting->geolocation && blank(session('selectedCurrency'))) {
+            setGeoLocation();
+        }
+        if ($currencySetting) {
+            if (session('selectedCurrency')) {
+                $currency = session('selectedCurrency');
+            } else {
+                $currency = $currencySetting->currency;
+            }
+            // Get the display format from currency settings
+            $displayFormat = $currencySetting->display_format ?? '{currency_code} {currency_symbol}{amount}';
+            // If amount is null, only return currency
+            if ($amount === null) {
+                return str_replace(
+                    ['{amount}', '{currency_code}', '{currency_symbol}'],
+                    ['', $currency->code ?? '', $currency->symbol ?? ''],
+                    $displayFormat
+                );
+            }
+
+            if ($currencySetting->currency_id != $currency->id) {
+                $exchangeRates = json_decode($currencySetting->exchange_rate, true);
+                // Find the exchange rate for the selected currency
+                $exchangeRate = 1; // Default to 1 if no exchange rate found
+                if (is_array($exchangeRates) && !empty($exchangeRates)) {
+                    foreach ($exchangeRates as $rateData) {
+                        if (isset($rateData['currency_id']) && $rateData['currency_id'] == $currency->id && isset($rateData['exchange_rate'])) {
+                            $exchangeRate = (float)$rateData['exchange_rate'];
+                            // Customize display format with position, decimal_separator, and thousand_separator
+                            if (isset($rateData['position'])) {
+                                switch ($rateData['position']) {
+                                    case 'left':
+                                        $displayFormat = '{currency_symbol}{amount}';
+                                        break;
+                                    case 'right':
+                                        $displayFormat = '{amount}{currency_symbol}';
+                                        break;
+                                    case 'left-space':
+                                        $displayFormat = '{currency_symbol} {amount}';
+                                        break;
+                                    case 'right-space':
+                                        $displayFormat = '{amount} {currency_symbol}';
+                                        break;
+                                    default:
+                                        $displayFormat = '{currency_symbol}{amount}';
                                 }
-                                $decimalSeparator = $rateData['decimal_separator'] ?? $currencySetting->decimal_separator;
-                                $thousandSeparator = $rateData['thousand_separator'] ?? $currencySetting->thousand_separator;
-                                break;
                             }
+                            $decimalSeparator = $rateData['decimal_separator'] ?? $currencySetting->decimal_separator;
+                            $thousandSeparator = $rateData['thousand_separator'] ?? $currencySetting->thousand_separator;
+                            break;
                         }
                     }
-                    $amount = $amount * $exchangeRate;
                 }
+                $amount = $amount * $exchangeRate;
+            }
 
-                // Apply decimal rounding if enabled
-                if ($amount != null && isset($currencySetting->decimal_round) && $currencySetting->decimal_round) {
+            // Apply decimal rounding if enabled
+            if ($amount != null && isset($currencySetting->decimal_round) && $currencySetting->decimal_round) {
+                $amount = round($amount);
+            }
+
+            // Format the amount with proper separators if settings exist
+            if ($currencySetting->decimal_separator && $currencySetting->thousand_separator) {
+                $decimalSeparator = $currencySetting->decimal_separator;
+                $thousandSeparator = $currencySetting->thousand_separator;
+                $decimal = $currencySetting->decimal ?? 2;
+
+                // Format the number with specified separators and decimals
+                $formattedAmount = number_format(
+                    (float)$amount,
+                    $decimal,
+                    $decimalSeparator,
+                    $thousandSeparator
+                );
+            } else {
+                // Default formatting if no specific separators defined
+                $formattedAmount = number_format((float)$amount, 2);
+            }
+
+            // Replace placeholders in the display format
+            $formatted = str_replace(
+                ['{amount}', '{currency_code}', '{currency_symbol}'],
+                [$formattedAmount, $currency->code ?? '', $currency->symbol ?? ''],
+                $displayFormat
+            );
+
+            return $formatted;
+        }
+    }
+}
+
+if (!function_exists('formatUserCurrency')) {
+    /**
+     * Format the given amount based on user currency settings.
+     *
+     * @param float $amount
+     * @param string $currencyCode
+     * @return string
+     */
+    function formatUserCurrency($amount = null)
+    {
+        $agency = userAgency() ?: agency();
+        $currencySetting = $agency->currencySetting;
+
+        if ($currencySetting) {
+            $currency = $currencySetting->currency;
+            // Get the display format from currency settings
+            $displayFormat = $currencySetting->display_format ?? '{currency_code} {currency_symbol}{amount}';
+            // If amount is null, only return currency
+            if ($amount === null) {
+                return str_replace(
+                    ['{amount}', '{currency_code}', '{currency_symbol}'],
+                    ['', $currency->code ?? '', $currency->symbol ?? ''],
+                    $displayFormat
+                );
+            }
+
+            // Apply decimal rounding if enabled
+            if ($amount != null) {
+                if (isset($currencySetting->decimal_round) && $currencySetting->decimal_round) {
                     $amount = round($amount);
                 }
 
@@ -1076,82 +1143,20 @@ if (!function_exists('translation')) {
                     // Default formatting if no specific separators defined
                     $formattedAmount = number_format((float)$amount, 2);
                 }
-
-                // Replace placeholders in the display format
-                $formatted = str_replace(
-                    ['{amount}', '{currency_code}', '{currency_symbol}'],
-                    [$formattedAmount, $currency->code ?? '', $currency->symbol ?? ''],
-                    $displayFormat
-                );
-
-                return $formatted;
             }
-        }
-    }
 
-    if (!function_exists('formatUserCurrency')) {
-        /**
-         * Format the given amount based on user currency settings.
-         *
-         * @param float $amount
-         * @param string $currencyCode
-         * @return string
-         */
-        function formatUserCurrency($amount = null)
-        {
-            $agency = userAgency() ?: agency();
-            $currencySetting = $agency->currencySetting;
+            // Replace placeholders in the display format
+            $formatted = str_replace(
+                ['{amount}', '{currency_code}', '{currency_symbol}'],
+                [$formattedAmount, $currency->code ?? '', $currency->symbol ?? ''],
+                $displayFormat
+            );
 
-            if ($currencySetting) {
-                $currency = $currencySetting->currency;
-                // Get the display format from currency settings
-                $displayFormat = $currencySetting->display_format ?? '{currency_code} {currency_symbol}{amount}';
-                // If amount is null, only return currency
-                if ($amount === null) {
-                    return str_replace(
-                        ['{amount}', '{currency_code}', '{currency_symbol}'],
-                        ['', $currency->code ?? '', $currency->symbol ?? ''],
-                        $displayFormat
-                    );
-                }
-
-                // Apply decimal rounding if enabled
-                if ($amount != null) {
-                    if (isset($currencySetting->decimal_round) && $currencySetting->decimal_round) {
-                        $amount = round($amount);
-                    }
-
-                    // Format the amount with proper separators if settings exist
-                    if ($currencySetting->decimal_separator && $currencySetting->thousand_separator) {
-                        $decimalSeparator = $currencySetting->decimal_separator;
-                        $thousandSeparator = $currencySetting->thousand_separator;
-                        $decimal = $currencySetting->decimal ?? 2;
-
-                        // Format the number with specified separators and decimals
-                        $formattedAmount = number_format(
-                            (float)$amount,
-                            $decimal,
-                            $decimalSeparator,
-                            $thousandSeparator
-                        );
-                    } else {
-                        // Default formatting if no specific separators defined
-                        $formattedAmount = number_format((float)$amount, 2);
-                    }
-                }
-
-                // Replace placeholders in the display format
-                $formatted = str_replace(
-                    ['{amount}', '{currency_code}', '{currency_symbol}'],
-                    [$formattedAmount, $currency->code ?? '', $currency->symbol ?? ''],
-                    $displayFormat
-                );
-
-                return $formatted;
-            }
+            return $formatted;
         }
     }
 }
+
 
 
 if (!function_exists('googleTranslateEnabled')) {
@@ -1177,6 +1182,29 @@ if (!function_exists('isCurrencySwitcherEnabled')) {
         return AgencyCurrencySetting::where(['display_currency_switcher' => true, 'agency_id' => $agencyID])->exists();
     }
 }
+if (!function_exists('breadcrumbSchemaMapper')) {
+    function breadcrumbSchemaMapper($breadcrumbs = [])
+    {
+        return collect($breadcrumbs)
+            ->values()
+            ->map(function ($breadcrumb, $index) {
+                $url = ($breadcrumb['url'] === null || $breadcrumb['url'] === '#')
+                    ? url()->current()
+                    : $breadcrumb['url'];
+
+                return [
+                    '@type' => 'ListItem',
+                    'position' => $index + 1,
+                    'item' => [
+                        '@id' => $url,
+                        'name' => ucfirst($breadcrumb['label'])
+                    ]
+                ];
+            })
+            ->toArray();
+    }
+}
+
 if (!function_exists('breadcrumbSchemaMapper')) {
     function breadcrumbSchemaMapper($breadcrumbs = [])
     {

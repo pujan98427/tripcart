@@ -42,6 +42,7 @@ class ItineraryController extends Controller
             if (!$trip) {
                 ApiResponse::error([], 'Tour not found');
             }
+            updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
 
             if ($trip->itineraries()->count() > 0) {
                 $trip->itineraries()->get()->each(function ($tripItinerary) {
@@ -49,7 +50,7 @@ class ItineraryController extends Controller
                         ['galleryable_type', TripItinerary::class],
                         ['galleryable_id', $tripItinerary->id],
                     ])->delete();
-                    $tripItinerary->delete();
+                    // $tripItinerary->delete();
                 });
             }
 
@@ -106,7 +107,7 @@ class ItineraryController extends Controller
             }
             DB::commit();
         } catch (\Exception $e) {
-            
+
             \Log::info($e->getMessage());
             DB::rollBack();
 

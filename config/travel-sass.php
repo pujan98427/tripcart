@@ -25,7 +25,7 @@ return [
     /**
      * Search page per item count
      */
-    'search_per_page' => env('SEARCH_PER_PAGE', 3),
+    'search_per_page' => env('SEARCH_PER_PAGE', 9),
 
     /**
      * Local route subdomain or sub-domain usage
@@ -115,6 +115,7 @@ return [
         'encryption' => env('SECONDARY_MAIL_ENCRYPTION', 'tls'),
         'username' => env('SECONDARY_MAIL_USERNAME', 'notifications@ontripcart.com'),
         'password' => env('SECONDARY_MAIL_PASSWORD', '54b690df89e35fd360bbdde1'),
+        'from_address' => env('SECONDARY_MAIL_FROM_ADDRESS', 'notifications@ontripcart.com'),
     ],
     /**
      *     Google Tag Manager
@@ -122,7 +123,15 @@ return [
     'gtm' => [
         'id' => env('GTM_ID'),
     ],
-
+    /**
+     * Log viewer
+     */
+    'log_accessing_emails' => [
+        'amit.codewing@gmail.com',
+        'alok.codewing@gmail.com',
+        'vishal.codewing@gmail.com',
+        'krishna.codewing@gmail.com',
+    ],
     /**
      * Cybersource Checkout URL
      */

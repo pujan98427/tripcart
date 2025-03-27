@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\CacheService\TranslationCacheService;
 use App\Enums\UserType;
+use App\Events\UserRegistered;
 use App\Http\Requests\Account\UpdateAgencyProfileRequest;
 use App\Http\Requests\Account\UpdateProfileRequest;
 use App\Http\Requests\AgencyUserRequest;
@@ -19,7 +20,6 @@ use App\Notifications\UserAddedNotification;
 use App\Notifications\UserJoinedNotification;
 use App\Response\ApiResponse;
 use App\Http\Requests\PasswordUpdateRequest;
-use App\Jobs\ProcessBrevoJob;
 use App\Http\Resources\User\AuthUserResource;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -35,6 +35,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UserEmailRequest;
+use App\Http\Resources\Webhook\WebhookRegisteredUserResource;
 use App\Mail\NewUserEmailVerification;
 use App\Models\BlogPage;
 use App\Models\Country;
@@ -57,6 +58,7 @@ use Spatie\Permission\Models\Permission;
 use Stripe\OAuth;
 use Illuminate\Support\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Spatie\WebhookServer\WebhookCall;
 
 class AuthController extends Controller
 {
@@ -88,7 +90,6 @@ class AuthController extends Controller
             }
 
             return ApiResponse::success(['user' => new AuthUserResource($user)], 'Login successful', 200);
-
         } catch (ValidationException $e) {
             throw $e;
         } catch (\Exception $e) {
@@ -394,6 +395,7 @@ class AuthController extends Controller
                 $user->user_type = UserType::TRAVELAGENT;
                 $user->save();
                 $returnMessage = 'User added successfully.';
+                event(new UserRegistered($user));
             }
 
             /**
@@ -407,11 +409,6 @@ class AuthController extends Controller
                 $userAgency->designation = $request->designation;
                 $userAgency->save();
             }
-
-            /**
-             * Store user to Brevo
-             */
-            ProcessBrevoJob::dispatch(config('travel-sass.trip_cart_user_list_id'), $user->email, $user->first_name, $user->last_name);
 
             /*
              * Assign roles to user
@@ -467,7 +464,7 @@ class AuthController extends Controller
                 $reset->token = $token;
                 $reset->save();
                 $user->notify(new UserAddedNotification($authUser, $user, $agency, $url));
-                if(!$newUser){
+                if (!$newUser) {
                     $permissions = $user->getPermissionNames()->toArray();
                     $permissionName = $this->resolvePermissionName($permissions);
                     $permissionName = array_unique($permissionName);
@@ -660,6 +657,11 @@ class AuthController extends Controller
                 foreach ($users as $user) {
                     $userAgency = UserAgency::where('user_id', $user->id)->where('agency_id', $userAgency->id)->first();
                     $userAgency->delete();
+                    /**
+                     * Remove user's agencyID from users table
+                     */
+                    $user->agency_id = null;
+                    $user->save();
                 }
             } else {
                 /*
@@ -667,6 +669,12 @@ class AuthController extends Controller
                  */
                 $userAgency = UserAgency::where('user_id', $input)->where('agency_id', $userAgency->id)->first();
                 $userAgency->delete();
+                /**
+                 * Remove user's agencyID from users table
+                 */
+                $user = User::find($input);
+                $user->agency_id = null;
+                $user->save();
             }
 
             return ApiResponse::success([], 'User removed successfully.', 200);
@@ -943,7 +951,7 @@ class AuthController extends Controller
                 $translationCacheService = new TranslationCacheService();
                 $translationCacheService->updateCache($translation);
                 DB::commit();
-            }catch (\Exception $exception) {
+            } catch (\Exception $exception) {
                 DB::rollBack();
                 return ApiResponse::error([], $exception->getMessage(), 200);
             }

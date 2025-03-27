@@ -37,7 +37,7 @@ class CurrencyCacheService extends BaseCacheService
      */
     public function resetCache($userTripInfo): void
     {
-        $this->redisService->delete('currency');
+        $this->redisService->delete('currencies');
     }
 
     private function getCurrency()

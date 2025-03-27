@@ -40,36 +40,34 @@ class RepeatDateService
 
     public static ?Agency $agency = null;
 
+
     /**
      * Provide array containing data used for trip booking.
      *
      * @param  Carbon|string  $startingDate
-     * @param  string  $dateSlug
-     * @param  integer|null  $availability
+     * @param  TripDate  $tripDate
+     * @param  Collection  $tripDates
+     * @param  bool|null  $hasGroupDiscount
      * @return array
      */
     public static function straightDate(
         Carbon|string $startingDate,
-        string $dateSlug,
-        ?int $availability,
+        TripDate $tripDate,
+        Collection $tripDates,
         ?bool $hasGroupDiscount
     ): array {
         if (!$startingDate instanceof Carbon) {
             $startingDate = Carbon::parse($startingDate);
         }
 
-        $tripDate = TripDate::with(['timeSlot','prices.priceCategory', 'prices.tripPackage:id,slug'])->where('slug', $dateSlug)->first();
-        $trip = Trip::with(['defaultCategoryPrice', 'dates'])->where('id', $tripDate->trip_id)->first();
-
         // Get available and booked pax for the date
-        $bookingData       = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'), true);
+        $bookingData       = BookingService::getAvailablePax($tripDate->trip, $tripDate, $startingDate->format('Y-m-d'), true);
         $availabilityCount = $bookingData['availableSeats'];
         $bookingsCount     = $bookingData['bookedSeats'];
 
-        $timeSlots      = [];
+
         $timeSlotStatus = [];
-        $dayName        = strtolower($startingDate->format('l'));
-        if ($trip->type == "single day" && $tripDate->timeSlot && $tripDate->timeSlot->is_hours_enabled) {
+        if ($tripDate->trip->type == "single day" && $tripDate->timeSlot && $tripDate->timeSlot->is_hours_enabled) {
             $timeSlots = array_filter($tripDate->timeSlot->time_slots ?? [], function ($value) {
                 return $value !== '' && $value !== null;
             });
@@ -119,9 +117,9 @@ class RepeatDateService
                     }
                     $startsAt      = "$dateYMD $slot:00";
                     $bookingStatus = DB::table('trip_booking_status')->where([
-                        'trip_id' => $trip->id, 'trip_date_id' => $tripDate->id, 'starts_at' => $startsAt
+                        'trip_id' => $tripDate->trip->id, 'trip_date_id' => $tripDate->id, 'starts_at' => $startsAt
                     ])->first();
-                    $tripDates     = collect($trip->dates);
+//                    $tripDates     = collect($trip->dates);
 
                     $firstDate = $tripDates->first(function ($item) use ($dateYMD) {
                         $startingAt   = \Carbon\Carbon::parse($item['starting_at'])->format('Y-m-d');
@@ -132,7 +130,7 @@ class RepeatDateService
                     if ($firstDate) {
                         $totalPax = $firstDate->total_pax ?? '';
                     } else {
-                        if ($trip->defaultCategoryPrice) {
+                        if ($tripDate->trip->defaultCategoryPrice) {
                             $totalPax = $trip->defaultCategoryPrice->max_pax ?? '';
                         }
                     }
@@ -153,7 +151,7 @@ class RepeatDateService
         }
 
 
-        if ($trip->package_type == TripPackageType::MULTIPLE->value) {
+        if ($tripDate->trip->package_type == TripPackageType::MULTIPLE->value) {
             $priceCategories = $tripDate->prices->reduce(function ($carry, $price) {
                 if($price->tripPackage){
                     $packageSlug = $price->tripPackage->slug;
@@ -194,7 +192,7 @@ class RepeatDateService
             'booking'           => static::checkoutURIUsingStatic(
                 static::useStaticAgencyHomePage(static::$agency),
                 static::$tripSlug,
-                $dateSlug,
+                $tripDate->slug,
                 $startingDate->format('Y-m-d')
             ),
             'hasGroupDiscount' => $hasGroupDiscount,
@@ -210,7 +208,7 @@ class RepeatDateService
      * @param  TripDate  $date
      * @return array
      */
-    public static function repeatedDate(TripDate $date, bool $hasGroupDiscount = false): array
+    public static function repeatedDate(TripDate $date, $dates, bool $hasGroupDiscount = false): array
     {
         $decodedRepeat = json_decode($date->repeats);
 
@@ -243,11 +241,11 @@ class RepeatDateService
         }
 
         $repeatingDates = $recurrence->getOccurrences();
-
         $producedDates = [];
 
+
         foreach ($repeatingDates as $da) {
-            $producedDates[] = static::straightDate($da, $date->slug, $date->total_pax, $hasGroupDiscount);
+            $producedDates[] = static::straightDate($da, $date, $dates, $hasGroupDiscount);
         }
 
         return $producedDates;
@@ -285,31 +283,11 @@ class RepeatDateService
     /**
      * Provide array containing price according to the dates.
      *
-     * @param  integer  $id
+     * @param  TripDate  $tripDate
      * @return static
      */
-    public static function provisionDatePrice(int $id): static
+    public static function provisionDatePrice(TripDate $tripDate): static
     {
-        // Getting the trip date with prices and group discounts
-        $tripDate = TripDate::where('id', $id)->with([
-            'prices' => fn($query) => $query->with(['groupDiscounts', 'tripPackage:id,slug']),
-        ])->first();
-
-//        for multiple packages, get the default package id
-        $tripDefaultPackageId = $tripDate->trip->packages()->where('is_default', 1)->first()?->id ?? null;
-
-        $tripDateDefaultPrice = TripDatePrice::with("groupDiscounts")
-            ->where('trip_date_id', $id)
-            ->where('trip_price_category_id', static::$defaultPriceCategoryId)
-            ->where('trip_package_id', $tripDefaultPackageId) // filter by default package id, for single package it will be null
-            ->first();
-
-        $tripDefaultPrice = TripPrice::with("groupDiscounts")
-            ->where('trip_id', $tripDateDefaultPrice->tripDate->trip_id)
-            ->where('trip_price_category_id', static::$defaultPriceCategoryId)
-            ->where('trip_package_id', $tripDefaultPackageId)
-            ->first();
-
         // Added the date group discounts in a single variable
         $groupDiscounts = $tripDate->prices->flatMap(function ($price) {
             $groupDiscountData = [];
@@ -330,20 +308,18 @@ class RepeatDateService
             return $groupDiscountData;
         })->toArray();
 
-        // now implement where its, needed
         static::$dateGroupDiscounts = $groupDiscounts;
-        $sellingPrice               = (int) $tripDateDefaultPrice->selling_price;
-        $crossedPrice               = (int) $tripDateDefaultPrice->crossed_price;
+        $sellingPrice               = (int) $tripDate->defaultCategoryPrice->selling_price;
+        $crossedPrice               = (int) $tripDate->defaultCategoryPrice->crossed_price;
 //        assign group discount type and group size details for group size discount
-        [$group_discount_type, $group_size_details] = static::getGroupSizeDetails($tripDateDefaultPrice, $tripDefaultPrice, $crossedPrice);
-
+        [$group_discount_type, $group_size_details] = static::getGroupSizeDetails($tripDate->defaultCategoryPrice, DateService::$tripDefaultPrice, $crossedPrice);
         if ($tripDate->trip->package_type == TripPackageType::SINGLE->value) {
             static::$datePrice = [
                 'selling'             => $sellingPrice,
                 'crossed'             => $crossedPrice,
                 'discount'            => $crossedPrice > $sellingPrice ? $crossedPrice - $sellingPrice : null,
                 'discount_percentage' => $crossedPrice !== 0 ? roundOff((($crossedPrice - $sellingPrice) / $crossedPrice) * 100) : null,
-                'group_discount_type' => $group_discount_type ?? $tripDateDefaultPrice->group_discount_type,
+                'group_discount_type' => $group_discount_type ?? $tripDate->defaultCategoryPrice->group_discount_type,
                 'group_size_details'  => $group_size_details,
             ];
         }else{
@@ -371,7 +347,7 @@ class RepeatDateService
     private static function getGroupSizeDetails($tripDateDefaultPrice, $tripDefaultPrice, $crossedPrice)
     {
         if ($tripDateDefaultPrice->group_discount_type === GroupDiscountType::GROUP_SIZE_DISCOUNT->value ||
-            ($tripDefaultPrice->group_discount_type === GroupDiscountType::GROUP_SIZE_DISCOUNT->value && $tripDefaultPrice->selling_price == $tripDateDefaultPrice->selling_price)) {
+            ($tripDefaultPrice && $tripDefaultPrice->group_discount_type === GroupDiscountType::GROUP_SIZE_DISCOUNT->value && $tripDefaultPrice->selling_price == $tripDateDefaultPrice->selling_price)) {
 //            if selling price is not changed
             if ($tripDateDefaultPrice->selling_price == $tripDefaultPrice->selling_price) {
                 return [

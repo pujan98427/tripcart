@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, ref, onUnmounted } from "vue";
+import { onMounted, ref, onUnmounted, watch } from "vue";
 import Button from "@/components/Button.vue";
 import { storeToRefs } from "pinia";
 import { useTripStore } from "@/store/useTripStore";
@@ -20,7 +20,10 @@ import { useAccountStore } from "@/store/account.store";
 import PreviewLink from "@/components/PreviewLink.vue";
 import SeoAnalyzer from "@/pages/PageSeoSetting/SeoAnalyzer.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
-
+import moment from "moment";
+import VueDatePicker from "@vuepic/vue-datepicker";
+import "@vuepic/vue-datepicker/dist/main.css";
+import DateSvg from "@/svgs/DateSvg.vue";
 const expandDropdown = ref<boolean>(false);
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -57,7 +60,7 @@ const props = defineProps({
         default: true,
     },
 });
-
+const publishedOn = ref(new Date());
 const show_delete_modal = ref(false);
 const deleteSlug = ref("");
 
@@ -165,7 +168,9 @@ const emitAfterClickOutside = (event) => {
         expandDropdown.value = false;
     }
 };
-
+const updatePublishedOn = (date: string) => {
+    generalTrip.value.published_on = moment(date).format('DD MMM, YYYY');
+}
 onMounted(() => {
     window.addEventListener("click", emitAfterClickOutside, false);
 });
@@ -185,6 +190,13 @@ function toggleContentEditable() {
         }, 0);
     }
 }
+
+watch(() => generalTrip.value.published_on, (newValue) => {
+    if (newValue) {
+        publishedOn.value = newValue;
+    }
+});
+
 </script>
 
 <template>
@@ -268,9 +280,30 @@ function toggleContentEditable() {
                         v-if="expandDropdown"
                         :left="true"
                          :pointedArrow="false"
-                        class="min-w-[295px] top-[calc(100%_+_29px)] postSetting showSetting right-0 z-10 px-4 transition-[max-height] duration-10000 ease-in-out inline-flex"
+                        class="min-w-[295px] top-[calc(100%_+_29px)] postSetting showSetting right-0 z-10 px-4 transition-[max-height] duration-10000 ease-in-out inline-block"
                         :class="expandDropdown ? '' : 'hideSetting'"
                     >
+                    <fieldset>
+                        <label
+                            class="text-sm inline-flex gap-3 font-semibold text-base-100"
+                            for=""
+                        >
+                            <DateSvg class="text-base-50" />
+                            Date
+                        </label>
+                        <div class="flex items-center gap-1.5 flex-1 mt-2">
+                            <vue-date-picker
+                                :max-date="new Date()"
+                                placeholder="Select starting date..."
+                                :enable-time-picker="false"
+                                class="w-full max-w-[336px] text-sm"
+                                format="yyyy-MM-dd"
+                                v-model="publishedOn"
+                                @update:model-value="updatePublishedOn"
+                            />
+                        </div>
+                    </fieldset>
+                    <div class="border-b border-base-20 my-4"></div>
                         <div class="inline-flex">
                             <button
                                 class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red"

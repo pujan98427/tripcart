@@ -9,6 +9,7 @@ use App\Http\Requests\UserPaymentGatewayCredential\UserPaymentGatewayCredentialR
 use App\Http\Resources\UserPaymentGatewayCredential\UserPaymentGatewayCredentialResource;
 use App\Models\UserPaymentGatewayCredential;
 use App\Response\ApiResponse;
+use App\Services\BrevoService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use Illuminate\Http\JsonResponse;
 
@@ -49,6 +50,11 @@ class UserPaymentGatewayCredentialController extends Controller
     public function checkIfUserHasCredentials(): JsonResponse
     {
         $credentials_count = UserPaymentGatewayCredential::where('agency_id', userAgency('id'))->count();
+        if ($credentials_count >= 1 && $credentials_count < 2 && !userAgency()->setup_widget_complete) {
+            $brevo = new BrevoService(config('travel-sass.trip_cart_user_list_id'));
+            $agency = userAgency();
+            $res = $brevo->updatePaymentEnabled($agency->user->email);
+        }
         return ApiResponse::success(['credentials_count'=>$credentials_count]);
     }
 }

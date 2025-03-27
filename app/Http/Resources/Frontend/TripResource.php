@@ -13,19 +13,16 @@ use App\Traits\AgencyHomePage;
 class TripResource extends JsonResource
 {
     use AgencyHomePage;
+
     /**
      * Transform the resource into an array.
      *
+     * @param  Request  $request
      * @return array<string, mixed>
+     * @throws \Exception
      */
     public function toArray(Request $request): array
     {
-        // if ($this->type == "single day") {
-        //     $title = $this->name;
-        // } else {
-        //     $title = $this->name.' - '.$this->duration_value_day.' '.$this->duration_type.($this->duration_value_day > 1 ? 's' : '');
-        // }
-//        $agency = userAgency() ?? agency();
         $agency_path = $this->useAgencyHomePage();
         $pricing   = $this->prices->where('is_default', 1)->first();
         $galleries = $this->getGalleryImages($this, $agency_path);
@@ -139,6 +136,7 @@ class TripResource extends JsonResource
             'custom_booking_link' => $this->customBookingLink,
             'rating_reviews'     => $this->ratingReviews,
             'show_review'        => $this->show_review,
+            'tour_label'         => $this->tour_label,
         ];
     }
 

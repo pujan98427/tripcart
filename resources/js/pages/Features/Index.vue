@@ -26,7 +26,7 @@ import TripSvg from "@/svgs/TripSvg.vue";
 import NoticeSvg from "@/svgs/NoticeSvg.vue";
 import WhiteLabelSvg from "@/svgs/WhiteLabelSvg.vue";
 import ShareSvg from "@/svgs/ShareSvg.vue";
-
+import GoogleTranslateSvg from "@/svgs/GoogleTranslateSvg.vue";
 const authStore = useAuthStore();
 const toast = createToaster();
 const isLoading = ref(true);
@@ -243,7 +243,7 @@ const updateFeatureStatus = (section, value) => {
                             <!-- Google Translate -->
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
-                                    <TripSvg class="text-primary-100"/>
+                                    <GoogleTranslateSvg class="text-primary-100"/>
                                     <h3 class="mt-2">Google Translate</h3>
                                     <p class="mt-2 text-sm text-base-70">Add instant multilingual support with the Google Translation widget.</p>
                                 </div>

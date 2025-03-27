@@ -12,7 +12,7 @@ use App\Repositories\CurrencyExchange\CurrencyExchange;
 use App\Repositories\CurrencyExchange\ExchangeRateApi;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
-
+use Opcodes\LogViewer\Facades\LogViewer;
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -50,5 +50,10 @@ class AppServiceProvider extends ServiceProvider
             '*', // This means the composer will be applied to all views
             TranslationComposer::class
         );
+        // Log viewer permission to run in production
+        LogViewer::auth(function ($request) {
+            return $request->user()
+                && in_array($request->user()->email, config('travel-sass.log_accessing_emails'));
+        });
     }
 }
