@@ -17,50 +17,65 @@ class TourTabSeeder extends Seeder
             [
                 'name' => 'Overview',
                 'slug' => 'overview',
+                'target_id' => 'overview',
                 'status' => true,
                 'order' => 1,
             ],
             [
-                'name' => 'Itinerary',
+                'name' => 'Itinerary', 
                 'slug' => 'itinerary',
+                'target_id' => 'itinerary',
                 'status' => true,
                 'order' => 2,
             ],
             [
                 'name' => 'Cost',
                 'slug' => 'cost',
+                'target_id' => 'includeExclude', 
                 'status' => true,
                 'order' => 3,
             ],
             [
-                'name' => 'Booking',
-                'slug' => 'booking',
+                'name' => 'Packages',
+                'slug' => 'packages',
+                'target_id' => 'packages',
                 'status' => true,
                 'order' => 4,
             ],
             [
-                'name' => 'Map',
-                'slug' => 'map',
+                'name' => 'Booking',
+                'slug' => 'booking',
+                'target_id' => 'availability',
                 'status' => true,
                 'order' => 5,
             ],
             [
-                'name' => 'Reviews',
-                'slug' => 'reviews',
+                'name' => 'Map',
+                'slug' => 'map',
+                'target_id' => 'map',
                 'status' => true,
                 'order' => 6,
             ],
             [
-                'name' => 'FAQs',
-                'slug' => 'faqs',
+                'name' => 'Reviews',
+                'slug' => 'reviews',
+                'target_id' => 'reviews',
                 'status' => true,
                 'order' => 7,
             ],
             [
-                'name' => 'Other',
-                'slug' => 'other',
+                'name' => 'FAQs',
+                'slug' => 'faqs',
+                'target_id' => 'faq',
                 'status' => true,
                 'order' => 8,
+            ],
+            [
+                'name' => 'Other',
+                'slug' => 'other',
+                'target_id' => 'other_infos',
+                'status' => true,
+                'order' => 9,
             ]
         ];
 
@@ -74,6 +89,7 @@ class TourTabSeeder extends Seeder
                     ],
                     [
                         'name' => $tab['name'],
+                        'target_id' => $tab['target_id'],
                         'status' => $tab['status'],
                         'order' => $tab['order']
                     ]

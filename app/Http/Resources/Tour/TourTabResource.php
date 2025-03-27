@@ -15,10 +15,11 @@ class TourTabResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'target_id' => $this->target_id,
             'name' => $this->name,
             'slug' => $this->slug,
             'order' => $this->order,
-            'status' => $this->status ? true : false,
+            'status' => (bool) $this->status,
         ];
     }
 }

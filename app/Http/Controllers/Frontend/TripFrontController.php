@@ -10,6 +10,7 @@ use App\CacheService\TripInquiryFormCacheService;
 use App\CacheService\TripSoldOutFormCacheService;
 use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\Tour\TourNavResource;
 use App\Models\ContactNumber;
 use App\Models\Feature;
 use App\Models\PaymentGateway;
@@ -18,7 +19,6 @@ use App\Models\TourTabs;
 use App\Services\Redis\Client\RedisService;
 use App\Models\Trip;
 use App\Models\TripDate;
-use App\Models\TripDatePrice;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\TripPriceCategory;
@@ -359,6 +359,7 @@ class TripFrontController extends Controller
 
     public function getTourTabs()
     {
-        return TourTabs::where('agency_id', agency('id'))->active()->orderBy('order')->select('name', 'slug')->get() ?: [];
+        $tourTabs = TourTabs::where('agency_id', agency('id'))->active()->orderBy('order')->get() ?: [];
+        return $tourTabs?TourNavResource::collection($tourTabs)->resolve():[];
     }
 }

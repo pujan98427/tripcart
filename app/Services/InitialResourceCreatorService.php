@@ -666,17 +666,84 @@ class InitialResourceCreatorService
     public static function createTourTab($agency): void
     {
         $tabs = [
-            ['name' => 'Overview', 'slug' => 'overview', 'status' => true, 'order' => 1],
-            ['name' => 'Itinerary', 'slug' => 'itinerary', 'status' => true, 'order' => 2],
-            ['name' => 'Cost', 'slug' => 'cost', 'status' => true, 'order' => 3],
-            ['name' => 'Booking', 'slug' => 'booking', 'status' => true, 'order' => 4],
-            ['name' => 'Map', 'slug' => 'map', 'status' => true, 'order' => 5],
-            ['name' => 'Reviews', 'slug' => 'reviews', 'status' => true, 'order' => 6],
-            ['name' => 'FAQs', 'slug' => 'faqs', 'status' => true, 'order' => 7],
-            ['name' => 'Other', 'slug' => 'other', 'status' => true, 'order' => 8],
+            [
+                'name' => 'Overview',
+                'slug' => 'overview',
+                'target_id' => 'overview',
+                'status' => true,
+                'order' => 1,
+            ],
+            [
+                'name' => 'Itinerary', 
+                'slug' => 'itinerary',
+                'target_id' => 'itinerary',
+                'status' => true,
+                'order' => 2,
+            ],
+            [
+                'name' => 'Cost',
+                'slug' => 'cost',
+                'target_id' => 'includeExclude', 
+                'status' => true,
+                'order' => 3,
+            ],
+            [
+                'name' => 'Packages',
+                'slug' => 'packages',
+                'target_id' => 'packages',
+                'status' => true,
+                'order' => 4,
+            ],
+            [
+                'name' => 'Booking',
+                'slug' => 'booking',
+                'target_id' => 'availability',
+                'status' => true,
+                'order' => 5,
+            ],
+            [
+                'name' => 'Map',
+                'slug' => 'map',
+                'target_id' => 'map',
+                'status' => true,
+                'order' => 6,
+            ],
+            [
+                'name' => 'Reviews',
+                'slug' => 'reviews',
+                'target_id' => 'reviews',
+                'status' => true,
+                'order' => 7,
+            ],
+            [
+                'name' => 'FAQs',
+                'slug' => 'faqs',
+                'target_id' => 'faq',
+                'status' => true,
+                'order' => 8,
+            ],
+            [
+                'name' => 'Other',
+                'slug' => 'other',
+                'target_id' => 'other_infos',
+                'status' => true,
+                'order' => 9,
+            ]
         ];
         foreach ($tabs as $tab) {
             TourTabs::updateOrCreate(['agency_id' => $agency->id, 'slug' => $tab['slug']], $tab);
+            TourTabs::updateOrCreate(
+                [
+                    'agency_id' => $agency->id,
+                    'slug' => $tab['slug'],
+                ],
+                [
+                    'name' => $tab['name'],
+                    'target_id' => $tab['target_id'],
+                    'status' => $tab['status'],
+                    'order' => $tab['order']
+                ]
+            );
         }
     }
 }

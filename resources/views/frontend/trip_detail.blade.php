@@ -121,7 +121,7 @@
                                 'reviews' =>
                                     $tripadvisor_reviews || $google_reviews || $trustpilot_reviews ? true : false,
                                 'packages' => $packages && count($packages) && $tripType != 'single day' ? true : false,
-                            ]" />
+                            ]" :tourTabs="$tourTabs"/>
                         </div>
                         @if ($hasTripDescription)
                             <section id="overview" class="lg:mb-16 mb-8 scroll-mt-16">
