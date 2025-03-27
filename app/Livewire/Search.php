@@ -402,6 +402,7 @@ class Search extends Component
                         });
                 });
             })
+            ->orderBy('is_sticky', 'desc')
             ->orderBy($this->sortField, $this->sortDirection)
             ->paginate(config('travel-sass.search_per_page'));
             $this->handleScrollToTop();

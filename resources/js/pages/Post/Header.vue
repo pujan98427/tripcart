@@ -24,6 +24,8 @@ import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import moment from "moment";
 import DateSvg from "@/svgs/DateSvg.vue";
+import { onClickOutside } from "@vueuse/core";
+import SwitchToggle from "@/components/SwitchToggle.vue";
 
 const { emitEvent } = useEventBus();
 const expandDropdown = ref<boolean>(false);
@@ -103,33 +105,14 @@ const props = defineProps<{
 }>();
 const publishedOn = ref(props.formData.published_on??new Date());
 
-const emitAfterClickOutside = (event) => {
-    const classNames = [
-        ".postSetting",
-        ".postSettingIcon",
-        ".post-image-modal",
-        ".image-delete-button",
-        ".category-create-modal",
-        ".image-selector-modal",
-        ".delete-modal",
-    ];
-    const isOutside = classNames.every(
-        (className) => !event.target.closest(className),
-    );
-    if (isOutside) {
-        expandDropdown.value = false;
-    }
-};
+const postSettingDropdownRef = ref(null);
+onClickOutside(postSettingDropdownRef, (event) => {
+    expandDropdown.value = false;
+});
 const updatePublishedOn = (date: string) => {
     props.formData.published_on = moment(date).format('DD MMM, YYYY');
 }
-onMounted(() => {
-    window.addEventListener("click", emitAfterClickOutside, false);
-});
 
-onUnmounted(() => {
-    window.removeEventListener("click", emitAfterClickOutside, false);
-});
 </script>
 
 <template>
@@ -198,6 +181,7 @@ onUnmounted(() => {
                         :pointedArrow="false"
                         class="min-w-[295px] postSetting top-[calc(100%_+_29px)] showSetting right-0 z-10 px-4 transition-[max-height] duration-10000 ease-in-out"
                         :class="expandDropdown ? '' : 'hideSetting'"
+                        ref="postSettingDropdownRef"
                     >
                         <div class="post-sidebar">
                             <fieldset>
@@ -347,6 +331,21 @@ onUnmounted(() => {
                                     />
                                 </div>
                             </fieldset>
+                            <div class="border-b border-base-20 my-4"></div>
+                    <fieldset class="flex items-center justify-between">
+                           <label
+                               class="text-sm flex-1 font-semibold text-base-100"
+                               for=""
+                           >
+                               Make Sticky
+                           </label>
+                           <div class="">
+                               <SwitchToggle
+                                   v-model="isSticky"
+                                   @update:modelValue="handleStickyChange"
+                              />
+                           </div>
+                       </fieldset>
                             <div v-if="btnText == 'Update'">
                                 <div class="border-b border-base-20 my-4"></div>
                                 <button
