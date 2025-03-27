@@ -209,7 +209,7 @@ class Trip extends Model
 
     public function galleries(): MorphToMany
     {
-        return $this->morphToMany(Gallery::class, 'galleryable')->withPivot('thumbnail_path');
+        return $this->morphToMany(Gallery::class, 'galleryable')->withPivot('thumbnail_path')->withTimestamps();
     }
 
     public function bookings(): HasMany
