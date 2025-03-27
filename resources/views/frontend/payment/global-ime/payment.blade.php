@@ -19,20 +19,28 @@
         $failUrl = $sessionData['failUrl'];
     ?>
     <script>
-        const spanButton = document.querySelector('.back-button');
-        // Create new anchor element
-        const anchorButton = document.createElement('a');
-        
-        // Copy attributes from span to anchor
-        anchorButton.className = spanButton.className;
-        anchorButton.setAttribute('tabindex', '0');
-        anchorButton.href = "{{ $failUrl }}";
-        
-        // Copy the inner content (img and text span)
-        anchorButton.innerHTML = spanButton.innerHTML;
-        
-        // Replace the span with the anchor
-        spanButton.parentNode.replaceChild(anchorButton, spanButton);
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wait for a short delay to ensure dynamic content is loaded
+            setTimeout(() => {
+                const spanButton = document.querySelector('.back-button');
+                if (spanButton) {
+                    // Create new anchor element
+                    const anchorButton = document.createElement('a');
+                    
+                    // Copy attributes from span to anchor
+                    const spanButtonClasses = spanButton.className;
+                    anchorButton.classList.add(spanButtonClasses);
+                    anchorButton.setAttribute('tabindex', '0');
+                    anchorButton.href = "{{ $failUrl }}";
+                    
+                    // Copy the inner content (img and text span)
+                    anchorButton.innerHTML = spanButton.innerHTML;
+                    
+                    // Replace the span with the anchor
+                    spanButton.parentNode.replaceChild(anchorButton, spanButton);
+                }
+            }, 1000); // 1 second delay to ensure dynamic content is loaded
+        });
     </script>
 </body>
 

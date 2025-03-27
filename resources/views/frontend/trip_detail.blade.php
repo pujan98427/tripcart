@@ -295,7 +295,7 @@
                 x-transition:leave-end="transform opacity-0 scale-95" x-cloak x-init="modal" x-show="modal">
                 <div class="flex justify-center relative z-1 items-center h-full w-full p-4">
                     <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
-                        x-on:click="modal = !modal"></div>
+                        x-on:click="modal = !modal; removeOverflowHidden()"></div>
 
                     <div class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
                         <div class="bg-white relative rounded-2xl p-8 min-h-[440px]">
@@ -318,7 +318,7 @@
                             @endif
                         
                             <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
-                                x-on:click="modal = !modal">
+                                x-on:click="modal = !modal; removeOverflowHidden()">
                                 <x-svgs.CrossSvg />
                             </button>
                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
@@ -342,7 +342,7 @@
                 x-transition:leave-end="transform opacity-0 scale-95" x-cloak x-init="soldOutModal" x-show="soldOutModal">
                 <div class="flex justify-center relative z-1 items-center h-full w-full p-4">
                     <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
-                        x-on:click="soldOutModal = !soldOutModal"></div>
+                        x-on:click="soldOutModal = !soldOutModal; removeOverflowHidden()"></div>
 
                     <div class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
                         <div class="bg-white relative rounded-2xl p-8 min-h-[440px]">
@@ -364,7 +364,7 @@
                                 </div>
                             @endif
                             <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
-                                x-on:click="soldOutModal = !soldOutModal">
+                                x-on:click="soldOutModal = !soldOutModal; removeOverflowHidden()">
                                 <x-svgs.CrossSvg />
                             </button>
                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
@@ -809,6 +809,17 @@
                 script.defer = true;
                 document.body.appendChild(script);
                 recaptchaLoaded = true; // Ensure the script is only loaded once
+            }
+            const body = document.body;
+            if (!body.classList.contains('overflow-hidden')) {
+                body.style.overflow = 'hidden'; // Add overflow hidden style to body
+            }
+        }
+
+        function removeOverflowHidden() {
+            const body = document.body;
+            if (body.style.overflow == 'hidden') {
+                body.style.overflow = ''; // Remove overflow hidden style from body
             }
         }
 
