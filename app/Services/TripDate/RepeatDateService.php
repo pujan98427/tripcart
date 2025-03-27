@@ -333,7 +333,7 @@ class RepeatDateService
                         'crossed'             => $packageCrossedPrice,
                         'discount'            => $packageCrossedPrice > $packageSellingPrice ? $packageCrossedPrice - $packageSellingPrice : null,
                         'discount_percentage' => $packageCrossedPrice !== 0 ? roundOff((($packageCrossedPrice - $packageSellingPrice) / $packageCrossedPrice) * 100) : null,
-                        'group_discount_type' => GroupDiscountType::GROUP_RANGE_DISCOUNT->value,//group discount type will group range discount for multiple packages
+                        'group_discount_type' => GroupDiscountType::GROUP_RANGE_DISCOUNT->value,//group discount type will be group range discount for multiple packages
                         'group_size_details'  => [], //group size details will be empty for multiple packages
                     ]
                 ]:[];

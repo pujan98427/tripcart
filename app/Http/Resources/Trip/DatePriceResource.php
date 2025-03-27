@@ -26,7 +26,7 @@ class DatePriceResource extends JsonResource
             'sellingPrice'          => $this->selling_price,
             'sellingType'           => $this->selling_type,
             'groupDiscountType'     => $this->group_discount_type,
-            'isSellingPriceChanged' => $this->has_group_discount,
+            'isSellingPriceChanged' => count($this->groupDiscounts) > 0,
             'discounts'             => $isGroupRangeDiscountEnabled ? GroupDiscountResource::collection($this->groupDiscounts) : [],
             'groupSizeDiscounts'    => $isGroupSizeDiscountEnabled ? GroupSizeDiscountResource::collection($this->groupDiscounts) : []
         ];
