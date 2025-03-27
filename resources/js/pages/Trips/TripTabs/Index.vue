@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import Button from "@/components/Button.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import Header from "@/components/Header.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
@@ -10,7 +9,9 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import { createToaster } from "@/toast";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { onMounted, ref } from "vue";
+import draggable from "vuedraggable";
 import Input from "@/components/Input.vue";
+import DragSvg from "@/svgs/DragSvg.vue";
 
 import {
     getTourTabs,
@@ -33,6 +34,7 @@ const tourTabs = ref<TourTabInterface[]>([]);
 const loading = ref(true);
 const saveLoading = ref(false);
 const tabErrors = ref<TabError>({});
+const drag = ref(false);
 
 onMounted(fetchTourTabs);
 
@@ -49,6 +51,8 @@ async function fetchTourTabs(): Promise<void> {
 }
 
 async function saveTabs(): Promise<void> {
+    if (saveLoading.value) return;
+    
     saveLoading.value = true;
     try {
         tabErrors.value = {};
@@ -57,7 +61,9 @@ async function saveTabs(): Promise<void> {
         await fetchTourTabs();
     } catch (error) {
         toast.error("Please validate your data before saving");
-        tabErrors.value = error.response.data.errors;
+        if (error.response?.data?.errors) {
+            tabErrors.value = error.response.data.errors;
+        }
     } finally {
         saveLoading.value = false;
     }
@@ -76,74 +82,77 @@ function errorMessage(index: number, field: string): Array<string> {
         <main class="pl-[282px] bg-white overflow-hidden">
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <h2 class="text-3xl">Tour Tabs</h2>
-                <div
-                    class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"
-                ></div>
+                <div class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"></div>
+                
                 <transition name="slide-up" appear>
                     <div class="-mt-6" v-if="loading">
                         <TableLoader />
                     </div>
                 </transition>
+
                 <transition name="slide-up" appear>
                     <div class="mt-8" v-if="tourTabs.length > 0 && !loading">
-                        <div
-                            class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-md:overflow-x-auto max-md:overflow-y-hidden"
-                        >
+                        <div class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-md:overflow-x-auto max-md:overflow-y-hidden">
                             <table class="w-full rounded-lg">
                                 <thead class="w-full rounded-lg">
                                     <tr class="rounded-t-2xl bg-base-10">
-                                        <th
-                                            class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
-                                        >
+                                        <th class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]">
                                             Title
                                         </th>
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-[14px] text-right"
-                                        >
+                                        <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-[14px] text-right">
                                             Action
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody class="w-full">
-                                    <template
-                                        v-for="(tab, index) in tourTabs"
-                                        :key="index"
-                                    >
+                            
+                                <draggable
+                                    tag="tbody"
+                                    v-model="tourTabs"
+                                    class="w-full"
+                                    group="userBlockLayouts"
+                                    item-key="id"
+                                    @end="drag = false"
+                                    @start="drag = true"
+                                    handle=".handle"
+                                >
+                                    <template #item="{ element: tab, index }">
                                         <transition-group
+                                            tag="tr"
+                                            class="odd:bg-base-150 relative rounded-2xl border-b border-base-20 last:border-b-0"
                                             name="slide-up"
                                             appear
                                         >
-                                            <tr
-                                                class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
-                                            >
-                                                <td
-                                                    class="px-6 py-4 md:w-[350px] relative font-medium text-base-100 text-left align-middle pointer-events-none"
-                                                >
-                                                    <Input
-                                                        class="min-w-[200px]"
-                                                        placeholder="Enter tab name"
-                                                        v-model="tab.name"
-                                                    />
-                                                    <ValidationError
-                                                        :errors="errorMessage(index, 'name')"
-                                                    />
-                                                </td>
+                                            <td class="px-6 py-4 md:w-[350px] relative font-medium text-base-100 text-left align-middle">
+                                                <span class="text-base-50 handle hover:text-primary-100 absolute left-0 top-2/4 -translate-x-2/4 -translate-y-2/4 bg-white cursor-pointer">
+                                                    <DragSvg />
+                                                </span>
+                                                <Input
+                                                    class="min-w-[200px]"
+                                                    placeholder="Enter tab name"
+                                                    v-model="tab.name"
+                                                />
+                                                <ValidationError :errors="errorMessage(index, 'name')" />
+                                            </td>
 
-                                                <td class="px-6 py-4 text-right whitespace-nowrap">
-                                                    <span class="space-x-6">
-                                                        <SwitchToggle v-model="tab.status" />
-                                                    </span>
-                                                </td>
-                                            </tr>
+                                            <td class="px-6 py-4 text-right whitespace-nowrap">
+                                                <span class="space-x-6">
+                                                    <SwitchToggle v-model="tab.status" />
+                                                </span>
+                                            </td>
                                         </transition-group>
                                     </template>
-                                </tbody>
+                                </draggable>
                             </table>
                         </div>
 
                         <div class="border-t border-base-20 mt-6 mb-8"></div>
-                        <Button classes="flex mt-1 py-[7px] px-6" @click="saveTabs" :disabled="saveLoading">
-                            <spinner-svg1 class="mr-1 mt-0.5" v-if="saveLoading"/> Save
+                        <Button 
+                            classes="flex mt-1 py-[7px] px-6" 
+                            @click="saveTabs" 
+                            :disabled="saveLoading"
+                        >
+                            <SpinnerSvg1 class="mr-1 mt-0.5" v-if="saveLoading"/> 
+                            Save
                         </Button>
                     </div>
                 </transition>

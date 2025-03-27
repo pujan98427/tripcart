@@ -17,7 +17,7 @@ class GlobalTourTabController extends Controller
      */
     public function index()
     {
-        $tourTabs = TourTabs::where('agency_id', userAgency('id'))->get();
+        $tourTabs = TourTabs::where('agency_id', userAgency('id'))->orderBy('order')->get();
         return ApiResponse::successObject(TourTabResource::collection($tourTabs), 'Tour tabs loaded successfully');
     }
 
@@ -29,7 +29,7 @@ class GlobalTourTabController extends Controller
         $agencyId = userAgency('id');
         $tabs = $request->validated()['tabs'];
 
-        foreach ($tabs as $key => $tab) {
+        foreach ($tabs as $index => $tab) {
             $slug = $tab['slug'] ?: Str::slug($tab['name']);
             
             TourTabs::updateOrCreate(
@@ -39,7 +39,7 @@ class GlobalTourTabController extends Controller
                 ],
                 [
                     'name' => $tab['name'],
-                    'order' => $tab['order'] ?? $key,
+                    'order' => $index + 1,
                     'status' => $tab['status'] ?? true,
                 ]
             );
