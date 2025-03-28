@@ -430,9 +430,7 @@
                                     />
                                 @else
                                     <img
-                                        width="auto"
-                                        height="auto"
-                                        class=""
+                                        class="max-w-[150px] mx-auto"
                                         src="https://tripcart.com/wp-content/uploads/2024/08/final-logo.png"
                                         alt="Tripcart logo"
                                     />
