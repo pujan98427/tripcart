@@ -41,6 +41,7 @@ class GlobalTourTabController extends Controller
                     'name' => $tab['name'],
                     'order' => $index + 1,
                     'status' => $tab['status'] ?? true,
+                    'target_id' => $tab['target_id'] ?? $slug . '-' . rand(0, 999),
                 ]
             );
         }

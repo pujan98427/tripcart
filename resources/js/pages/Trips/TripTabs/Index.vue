@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
 import Header from "@/components/Header.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
@@ -12,17 +13,22 @@ import { onMounted, ref } from "vue";
 import draggable from "vuedraggable";
 import Input from "@/components/Input.vue";
 import DragSvg from "@/svgs/DragSvg.vue";
-
+import AddSvg from "@/svgs/AddSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import DeleteModal from "@/components/DeleteModal.vue";
 import {
     getTourTabs,
     saveTourTabs,
+    deleteTourTab,
 } from "@/services/trip";
 
 interface TourTabInterface {
+    target_id: string;
     name: string;
     slug?: string;
     order?: number;
     status: boolean;
+    is_default?: boolean;
 }
 
 interface TabError {
@@ -35,7 +41,7 @@ const loading = ref(true);
 const saveLoading = ref(false);
 const tabErrors = ref<TabError>({});
 const drag = ref(false);
-
+const show_delete_modal = ref(false);
 onMounted(fetchTourTabs);
 
 async function fetchTourTabs(): Promise<void> {
@@ -73,6 +79,35 @@ function errorMessage(index: number, field: string): Array<string> {
     const key = `tabs.${index}.${field}`;
     return tabErrors.value[key] || [];
 }
+
+const addTab = (): void => {
+    tourTabs.value.push({
+        target_id: "",
+        name: "",
+        slug: "",
+        order: tourTabs.value.length + 1,
+        status: true,
+        is_default: false
+    });
+};
+const deletableTab = ref<TourTabInterface | null>(null);
+const deletableTabIndex = ref<number>(0);
+const deleteTab = async (tab: TourTabInterface, index: number): Promise<void> => {
+    if (tab.is_default) return;
+    show_delete_modal.value = !show_delete_modal.value;
+    deletableTab.value = tab;
+    deletableTabIndex.value = index;    
+};
+const confirmDelete = async (): Promise<void> => {
+    show_delete_modal.value = false;
+    if (deletableTab.value) {
+        await deleteTourTab(deletableTab.value.slug);
+        tourTabs.value.splice(deletableTabIndex.value, 1);
+        toast.success("Tour tab deleted successfully");
+        await fetchTourTabs();
+        deletableTab.value = null;
+    }
+};
 </script>
 
 <template>
@@ -127,7 +162,8 @@ function errorMessage(index: number, field: string): Array<string> {
                                                     <DragSvg />
                                                 </span>
                                                 <Input
-                                                    class="min-w-[200px] pointer-events-none"
+                                                    class="min-w-[200px]"
+                                                    :class="{ 'pointer-events-none': tab.is_default }"
                                                     placeholder="Enter tab name"
                                                     v-model="tab.name" 
                                                 />
@@ -138,13 +174,44 @@ function errorMessage(index: number, field: string): Array<string> {
                                                 <span class="space-x-6">
                                                     <SwitchToggle v-model="tab.status" />
                                                 </span>
+                                                <span v-if="!tab.is_default"
+                                                        class="space-x-6 min-w-[48px] mx-auto text-center inline-block"
+                                                    >
+                                                        <span
+                                                            class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                                            @click="
+                                                                deleteTab(
+                                                                    tab,
+                                                                    index,
+                                                                )
+                                                            "
+                                                        >
+                                                            <DeleteSvg />
+                                                            <span
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                            >
+                                                                <span
+                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                                ></span>
+                                                                Delete
+                                                            </span>
+                                                    </span>
+                                                </span>
                                             </td>
                                         </transition-group>
                                     </template>
                                 </draggable>
                             </table>
                         </div>
-
+                        <ButtonOutline
+                            classes="py-[11px] gap-2 inline-flex  px-6 mt-6  text-sm"
+                            @click="addTab"
+                        >
+                            <span class="inline-flex">
+                                <AddSvg />
+                            </span>
+                            Add Tour Info
+                        </ButtonOutline>
                         <div class="border-t border-base-20 mt-6 mb-8"></div>
                         <Button 
                             classes="flex mt-1 py-[7px] px-6" 
@@ -155,6 +222,20 @@ function errorMessage(index: number, field: string): Array<string> {
                             Save
                         </Button>
                     </div>
+                </transition>
+                <transition
+                    enter-active-class="transition ease-out duration-100"
+                    enter-from-class="transform opacity-0 scale-95"
+                    enter-to-class="transform opacity-100 scale-100"
+                    leave-active-class="transition ease-in duration-75"
+                    leave-from-class="transform opacity-100 scale-100"
+                    leave-to-class="transform opacity-0 scale-95"
+                >
+                    <DeleteModal
+                        v-if="show_delete_modal"
+                        @confirmDelete="confirmDelete"
+                        @cancelDelete="show_delete_modal = false"
+                    />
                 </transition>
             </section>
         </main>
