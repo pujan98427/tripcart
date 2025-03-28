@@ -165,7 +165,7 @@ const cloneTrip = async (tripId) => {
     try {
         const response = await cloneTripData(tripId);
         await fetchTripList();
-        toast.success("Cloned Successfully !");
+        toast.success("Tour Duplicated Successfully!");
     } catch (error) {
         toast.error(error.response.data.message);
     }

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\CacheService\TripCacheService;
+use App\Enums\PaymentStatusType;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -98,7 +99,11 @@ class Trip extends Model
     {
         return Trip::with([
             'defaultImage.image', 'galleries', 'itineraries.galleries', 'include_excludes','map','map.galleries', 'prices' => fn($query) => $query->with('groupDiscounts')
-        ]);
+        ])->with(['bookings' => function($query){
+            $query->whereHas('payments', function ($q){
+                $q->where('status', PaymentStatusType::COMPLETED);
+            });
+        }]);
     }
 
     public function user(): BelongsTo
