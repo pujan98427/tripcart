@@ -130,7 +130,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile']);
         Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile'])->middleware('can:admin_access');
         Route::post('delete-agency-account', [AuthController::class, 'deleteAccount']);
-        Route::post('add-user', [AuthController::class, 'storeAgencyUser'])->middleware(['can:admin_access', 'throttle:1,1']);
+        Route::post('add-user', [AuthController::class, 'storeAgencyUser'])->middleware(['can:admin_access', 'throttle:5,1']);
         Route::get('list-users', [AuthController::class, 'listAgencyUsers'])->middleware('can:admin_access');
         Route::get('get-user-by-id/{userId}', [AuthController::class, 'getUserById']);
         Route::post('delete-agency-user', [AuthController::class, 'deleteAgencyUser'])->middleware('can:admin_access');
@@ -603,15 +603,15 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         });
 
     Route::prefix('itinerary-info')
-    ->as('itinerary-info.')
-    ->group(function () {
-        Route::get('/', [ItineraryInfoController::class, 'index'])->name('index');
-        Route::post('/', [ItineraryInfoController::class, 'store'])->name('store');
-        Route::delete('/{id}', [ItineraryInfoController::class, 'destroy'])->name('destroy');
-    });
+        ->as('itinerary-info.')
+        ->group(function () {
+            Route::get('/', [ItineraryInfoController::class, 'index'])->name('index');
+            Route::post('/', [ItineraryInfoController::class, 'store'])->name('store');
+            Route::delete('/{id}', [ItineraryInfoController::class, 'destroy'])->name('destroy');
+        });
 });
-
 
 Route::prefix('reviews')->group(function () {
     Route::get('/loadmore', [ReviewController::class, 'loadMoreReviews'])->name('reviews.loadmore');
 });
+
