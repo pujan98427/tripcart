@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import axios from "axios";
 import { defineStore } from "pinia";
 import { useAuthStore } from "@/store/useAuthStore";
+import { getTripDate } from "@/services/trip";
 
 export const useTripStore = defineStore("useTripStore", () => {
     /**
@@ -225,6 +226,11 @@ export const useTripStore = defineStore("useTripStore", () => {
             });
     }
 
+    async function fetchDates(){
+        const response = await getTripDate(oldSlug.value);
+        dates.value = response.data?.data;
+    }
+
     async function saveInfo() {
         return await axios.post(`/trip/${oldSlug.value}/save-trip-info`, {
             infos: infos.value,
@@ -388,5 +394,6 @@ export const useTripStore = defineStore("useTripStore", () => {
         extraService,
         extraServiceWithItems,
         selectExtraServices,
+        fetchDates,
     };
 });
