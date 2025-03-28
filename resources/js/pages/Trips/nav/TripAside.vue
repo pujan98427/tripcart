@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, onBeforeMount, computed, watch } from 'vue';
 import { storeToRefs } from "pinia";
 import DashboardSvg from '@/svgs/DashboardSvg.vue';
 import TripSvg from '@/svgs/TripSvg.vue';
@@ -14,6 +14,7 @@ import { useTripStore } from "@/store/useTripStore";
 import BedSvg from '@/svgs/BedSvg.vue';
 import CalenderPlusSvg from '@/svgs/CalenderPlusSvg.vue';
 import CustomBookingLinkSvg from '@/svgs/CustomBookingLinkSvg.vue';
+import { getTourExtraTabs } from "@/services/trip";
 import { useAuthStore } from "@/store/useAuthStore";
 const authStore = useAuthStore();
 import ReviewSvg from '@/svgs/ReviewSvg.vue';
@@ -36,7 +37,6 @@ function showProfileMenu(menu: string, index: number) {
     emits('click', menu);
     return activeTab;
 }
-
 const asideMenus = [
    {
        name: 'General',
@@ -113,7 +113,12 @@ const asideMenus = [
        type: 'menu',
 
    },
-
+   {
+       name: 'Tour Tabs',
+       icon: GridSvg,
+       event: 'CustomTourSetting',
+       type: 'menu',
+   },
 
    {
        name: 'Add-ons',
@@ -138,7 +143,15 @@ const asideMenus = [
 
     },
 ];
+const tourTabs = ref([]);
+onBeforeMount(async () => {
+    const response = await getTourExtraTabs();
+    tourTabs.value = response?.data?.data ?? [];
+});
 
+watch(tourTabs, (newVal) => {
+    console.log(newVal);
+});
 
 const activeTab = computed(() => {
     return asideMenus.findIndex((m) => m.event === props.active);

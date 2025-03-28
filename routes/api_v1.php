@@ -242,6 +242,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('get-trip-info', [TripInfoController::class, 'index']);
         Route::apiResource('trip-infos', GlobalTripInfoController::class)->except(['show', 'create', 'edit']);
         Route::apiResource('tour-tabs', GlobalTourTabController::class)->except(['show', 'create', 'edit']);
+        Route::get('tour-tabs/extra', [GlobalTourTabController::class, 'getTourExtraTabs']);
     });
     Route::prefix('trip/{slug}')->middleware('can:manage_tours')->group(function () {
         Route::post('publish', [TripController::class, 'publish']);

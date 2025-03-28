@@ -14,6 +14,7 @@ import TripInfoSetting from "./TripInfoSetting.vue";
 import TripItinerarySetting from "./TripItinerarySetting.vue";
 import TripMapSetting from "./TripMapSetting.vue";
 import TripOthersSetting from "./TripOthersSetting.vue";
+import CustomTourSetting from "./CustomTourSetting.vue";
 import TripRoomSetting from "./TripRoomSetting.vue";
 import TripPriceSetting from "./TripPriceSetting.vue";
 import ExtraServices from "./TripExtraServiceSetting.vue";
@@ -58,7 +59,9 @@ const customizeField = computed(() => {
             return TripFaqSetting;
         case "TripOthersSetting":
             return TripOthersSetting;
-            case "ExtraService":
+        case "CustomTourSetting":
+            return CustomTourSetting;
+        case "ExtraService":
             return ExtraServices;
         case "TripRoomSetting":
             return TripRoomSetting;
