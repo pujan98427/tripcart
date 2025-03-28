@@ -16,6 +16,7 @@ class TourTabs extends Model
         'status',
         'order',
         'target_id',
+        'is_default',
     ];
 
     public function scopeActive($query)

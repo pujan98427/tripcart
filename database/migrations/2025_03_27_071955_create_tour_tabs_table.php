@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('target_id')->nullable();
             $table->boolean('status')->default(1);
             $table->integer('order')->default(1);
+            $table->boolean('is_default')->default(0);
             $table->timestamps();
         });
     }

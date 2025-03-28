@@ -672,6 +672,7 @@ class InitialResourceCreatorService
                 'target_id' => 'overview',
                 'status' => true,
                 'order' => 1,
+                'is_default' => true,
             ],
             [
                 'name' => 'Itinerary', 
@@ -679,6 +680,7 @@ class InitialResourceCreatorService
                 'target_id' => 'itinerary',
                 'status' => true,
                 'order' => 2,
+                'is_default' => true,
             ],
             [
                 'name' => 'Cost',
@@ -686,6 +688,7 @@ class InitialResourceCreatorService
                 'target_id' => 'includeExclude', 
                 'status' => true,
                 'order' => 3,
+                'is_default' => true,
             ],
             [
                 'name' => 'Packages',
@@ -693,6 +696,7 @@ class InitialResourceCreatorService
                 'target_id' => 'packages',
                 'status' => true,
                 'order' => 4,
+                'is_default' => true,
             ],
             [
                 'name' => 'Booking',
@@ -700,6 +704,7 @@ class InitialResourceCreatorService
                 'target_id' => 'availability',
                 'status' => true,
                 'order' => 5,
+                'is_default' => true,
             ],
             [
                 'name' => 'Map',
@@ -707,6 +712,7 @@ class InitialResourceCreatorService
                 'target_id' => 'map',
                 'status' => true,
                 'order' => 6,
+                'is_default' => true,
             ],
             [
                 'name' => 'Reviews',
@@ -714,6 +720,7 @@ class InitialResourceCreatorService
                 'target_id' => 'reviews',
                 'status' => true,
                 'order' => 7,
+                'is_default' => true,
             ],
             [
                 'name' => 'FAQs',
@@ -721,6 +728,7 @@ class InitialResourceCreatorService
                 'target_id' => 'faq',
                 'status' => true,
                 'order' => 8,
+                'is_default' => true,
             ],
             [
                 'name' => 'Other',
@@ -728,6 +736,7 @@ class InitialResourceCreatorService
                 'target_id' => 'other_infos',
                 'status' => true,
                 'order' => 9,
+                'is_default' => true,
             ]
         ];
         foreach ($tabs as $tab) {
@@ -740,7 +749,8 @@ class InitialResourceCreatorService
                     'name' => $tab['name'],
                     'target_id' => $tab['target_id'],
                     'status' => $tab['status'],
-                    'order' => $tab['order']
+                    'order' => $tab['order'],
+                    'is_default' => $tab['is_default'],
                 ]
             );
         }

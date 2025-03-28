@@ -20,6 +20,7 @@ class TourTabSeeder extends Seeder
                 'target_id' => 'overview',
                 'status' => true,
                 'order' => 1,
+                'is_default' => true,
             ],
             [
                 'name' => 'Itinerary', 
@@ -27,6 +28,7 @@ class TourTabSeeder extends Seeder
                 'target_id' => 'itinerary',
                 'status' => true,
                 'order' => 2,
+                'is_default' => true,
             ],
             [
                 'name' => 'Cost',
@@ -34,6 +36,7 @@ class TourTabSeeder extends Seeder
                 'target_id' => 'includeExclude', 
                 'status' => true,
                 'order' => 3,
+                'is_default' => true,
             ],
             [
                 'name' => 'Packages',
@@ -41,6 +44,7 @@ class TourTabSeeder extends Seeder
                 'target_id' => 'packages',
                 'status' => true,
                 'order' => 4,
+                'is_default' => true,
             ],
             [
                 'name' => 'Booking',
@@ -48,6 +52,7 @@ class TourTabSeeder extends Seeder
                 'target_id' => 'availability',
                 'status' => true,
                 'order' => 5,
+                'is_default' => true,
             ],
             [
                 'name' => 'Map',
@@ -55,6 +60,7 @@ class TourTabSeeder extends Seeder
                 'target_id' => 'map',
                 'status' => true,
                 'order' => 6,
+                'is_default' => true,
             ],
             [
                 'name' => 'Reviews',
@@ -62,6 +68,7 @@ class TourTabSeeder extends Seeder
                 'target_id' => 'reviews',
                 'status' => true,
                 'order' => 7,
+                'is_default' => true,
             ],
             [
                 'name' => 'FAQs',
@@ -69,6 +76,7 @@ class TourTabSeeder extends Seeder
                 'target_id' => 'faq',
                 'status' => true,
                 'order' => 8,
+                'is_default' => true,
             ],
             [
                 'name' => 'Other',
@@ -76,6 +84,7 @@ class TourTabSeeder extends Seeder
                 'target_id' => 'other_infos',
                 'status' => true,
                 'order' => 9,
+                'is_default' => true,
             ]
         ];
 
@@ -91,7 +100,8 @@ class TourTabSeeder extends Seeder
                         'name' => $tab['name'],
                         'target_id' => $tab['target_id'],
                         'status' => $tab['status'],
-                        'order' => $tab['order']
+                        'order' => $tab['order'],
+                        'is_default' => $tab['is_default'],
                     ]
                 );
             }
