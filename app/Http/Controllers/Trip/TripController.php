@@ -209,6 +209,7 @@ class TripController extends Controller
                     $validatedData['difficulty_level_id'] = $difficulty->id;
                 }
             }
+            $validatedData['is_sticky']       = $request->has('is_sticky') ? $request->is_sticky : false;
             $validatedData['initial_factory'] = false;
             $validatedData['age_range']       = json_decode(
                 $request->age_range,

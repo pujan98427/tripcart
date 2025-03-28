@@ -22,7 +22,8 @@ class Trip extends Model
 
     protected $casts = [
         'age_range' => 'array',
-        'focus_keywords' => 'array'
+        'focus_keywords' => 'array',
+        'is_sticky' => 'boolean',
     ];
 
     protected $fillable = [
@@ -62,6 +63,7 @@ class Trip extends Model
         'package_type',
         'tour_label',
         'published_on',
+        'is_sticky'
     ];
 
     protected $hidden = [
@@ -79,7 +81,7 @@ class Trip extends Model
             ->getAllTrips()
             ->where('agency_id', userAgency('id'))
             ->whereInitialFactory(false)
-            ->select(['id', 'name', 'slug', 'type', 'duration_type', 'duration_value_day', 'hours', 'minutes', 'starting_date_time', 'age_range', 'is_active','is_published', 'description', 'created_at'])
+            ->select(['id', 'name', 'slug', 'type', 'duration_type', 'duration_value_day', 'hours', 'minutes', 'starting_date_time', 'age_range', 'is_active','is_published', 'description', 'created_at', 'is_sticky'])
             ->latest();
 
         return app(Pipeline::class)

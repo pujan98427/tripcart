@@ -18,6 +18,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         current_slug: "",
         is_back: false,
         is_published: false,
+        is_sticky: false,
         draft_loading:false,
         save_loading:false,
     });
@@ -68,6 +69,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         itinerary_title: "Itinerary",
         is_active: "1",
         is_published: false,
+        is_sticky: false,
         images: [],
         selectedImages: [],
         other_info: "",
@@ -154,7 +156,8 @@ export const useTripStore = defineStore("useTripStore", () => {
                     faqs: faqs.value,
                     title: faqTitle.value,
                     is_published: tripCheckerStack.value.is_published,
-                    published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):''
+                    published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
+                   
                 })
                 .then((response) => resolve(response))
                 .catch((error) => reject(error));
@@ -183,7 +186,7 @@ export const useTripStore = defineStore("useTripStore", () => {
                 is_published: tripCheckerStack.value.is_published,
                 deposit_type: depositType.value,
                 deposit_value: depositValue.value,
-                published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):''
+                published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
             };
 
             axios
@@ -226,7 +229,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         return await axios.post(`/trip/${oldSlug.value}/save-trip-info`, {
             infos: infos.value,
             is_published: tripCheckerStack.value.is_published,
-            published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):''
+            published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
         });
     }
 
@@ -259,6 +262,7 @@ export const useTripStore = defineStore("useTripStore", () => {
             itinerary_title: "Itinerary",
             is_active: "1",
             is_published: false,
+            is_sticky: false,
             images: [],
             selectedImages: [],
             other_info: "",
