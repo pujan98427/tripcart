@@ -532,7 +532,7 @@ const props = withDefaults(defineProps<Props>(), {
                                             </label>
                                             <Input
                                                 type="number"
-                                                placeholder="1"
+                                                placeholder="Unlimited"
                                                 class="max-w-[152px] mt-1.5"
                                                 min="1"
                                                 v-model.number="price.maxPax"

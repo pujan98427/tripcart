@@ -24,6 +24,8 @@ import moment from "moment";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import DateSvg from "@/svgs/DateSvg.vue";
+import { onClickOutside } from "@vueuse/core";
+import SwitchToggle from "@/components/SwitchToggle.vue";
 const expandDropdown = ref<boolean>(false);
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -61,6 +63,7 @@ const props = defineProps({
     },
 });
 const publishedOn = ref(new Date());
+const isSticky = ref(false);
 const show_delete_modal = ref(false);
 const deleteSlug = ref("");
 
@@ -131,6 +134,11 @@ async function savedAsDraft() {
         toast.error(error.response);
     }
 }
+const tourSettingDropdownRef = ref(null);
+onClickOutside(tourSettingDropdownRef, (event) => {
+    expandDropdown.value = false;
+});
+
 
 function toggleSeoModal() {
     tripSeo.value = !tripSeo.value;
@@ -159,25 +167,15 @@ function selectSeoImage(image, socialType = null) {
 function showDropdown() {
     expandDropdown.value = !expandDropdown.value;
 }
-const emitAfterClickOutside = (event) => {
-    if (
-        !event.target.closest(".postSetting") &&
-        !event.target.closest(".postSettingIcon") &&
-        !event.target.closest(".post-image-modal")
-    ) {
-        expandDropdown.value = false;
-    }
-};
+
 const updatePublishedOn = (date: string) => {
     generalTrip.value.published_on = moment(date).format('DD MMM, YYYY');
 }
-onMounted(() => {
-    window.addEventListener("click", emitAfterClickOutside, false);
-});
 
-onUnmounted(() => {
-    window.removeEventListener("click", emitAfterClickOutside, false);
-});
+const handleStickyChange = (value) => {
+    generalTrip.value.is_sticky = value;
+}
+
 function TripTitle(text) {
     useTrip.generalTrip.name = text;
 }
@@ -196,7 +194,9 @@ watch(() => generalTrip.value.published_on, (newValue) => {
         publishedOn.value = newValue;
     }
 });
-
+watch(() => generalTrip.value.is_sticky, (newValue) => {
+    isSticky.value = newValue;
+});
 </script>
 
 <template>
@@ -260,11 +260,12 @@ watch(() => generalTrip.value.published_on, (newValue) => {
             </Button>
             <span
                 class="border-l border-base-30 pl-4 relative"
-                @click="showDropdown"
+     
             >
                 <span
                     class="text-base-50 postSettingIcon cursor-pointer"
                     :class="expandDropdown ? 'text-primary-100' : ''"
+                               @click="showDropdown"
                 >
                     <SettingSvg />
                 </span>
@@ -282,6 +283,7 @@ watch(() => generalTrip.value.published_on, (newValue) => {
                          :pointedArrow="false"
                         class="min-w-[295px] top-[calc(100%_+_29px)] postSetting showSetting right-0 z-10 px-4 transition-[max-height] duration-10000 ease-in-out inline-block"
                         :class="expandDropdown ? '' : 'hideSetting'"
+                        ref="tourSettingDropdownRef"
                     >
                     <fieldset>
                         <label
@@ -303,6 +305,21 @@ watch(() => generalTrip.value.published_on, (newValue) => {
                             />
                         </div>
                     </fieldset>
+                    <div class="border-b border-base-20 my-4"></div>
+                    <fieldset class="flex items-center justify-between">
+                           <label
+                               class="text-sm flex-1 font-semibold text-base-100"
+                               for=""
+                           >
+                               Make Sticky
+                           </label>
+                           <div class="">
+                               <SwitchToggle
+                                   v-model="isSticky"
+                                   @update:modelValue="handleStickyChange"
+                              />
+                           </div>
+                       </fieldset>
                     <div class="border-b border-base-20 my-4"></div>
                         <div class="inline-flex">
                             <button

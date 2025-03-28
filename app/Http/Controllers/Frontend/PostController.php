@@ -65,18 +65,28 @@ class PostController extends Controller
         // Check if paginated posts listing is cached
         $paginatedCachedPosts = $this->redisService->get('paginated_posts_'.(request('page') ?? 1));
         $posts = $this->redisService->get('posts_'.($request->page ?? 1));
+        
         if (!$paginatedCachedPosts || !$posts) {
             $paginated_posts = Post::with(["galleries", "postCategories:id,parent_id,title,slug"])
                 ->where('agency_id', $agency->id)
                 ->wherePublished(true)
-                ->latest()
+                ->orderBy('is_sticky', 'desc')  // First order by sticky
+                ->orderBy('published_on', 'desc')  // First order by sticky
                 ->paginate(config('travel-sass.search_per_page'));
+            
+            // Cache the ordered results
+            $this->redisService->set('paginated_posts_'.(request('page') ?? 1), $paginated_posts);
+            $this->redisService->set('posts_'.($request->page ?? 1), $paginated_posts->items());
+            
             $this->postCacheService->updateCache($paginated_posts->first());
+            $posts = collect($paginated_posts->items());
         } else {
             $paginated_posts = $paginatedCachedPosts;
+            $posts = collect($posts);
         }
+
         $seoMataHeaders = $this->seoMetaHeaders();
-        $posts = $this->redisService->get('posts_'.($request->page ?? 1)) ?? collect([]);
+        
         return view('livewire.blogs',
             compact('domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts', 'seoMataHeaders'));
     }
