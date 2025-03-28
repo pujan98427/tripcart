@@ -108,8 +108,12 @@ class TripSummary extends Component
         if ($oldData && $oldData['category']) {
             foreach ($oldData['category'] as $index=>$category) {
                 if ($index == 0) {
-                    for ($i = 1; $i < $category['quantity']; $i++) {
-                        $this->updateTravelerCount($category['category']);
+                    if ($category['quantity']>1) {
+                        for ($i = 1; $i < $category['quantity']; $i++) {
+                            $this->updateTravelerCount($category['category']);
+                        }
+                    }else{
+                        $this->updateTravelerCount($categories[0]['id'], 'update');
                     }
                 }else{
                     for ($i = 0; $i < $category['quantity']; $i++) {
