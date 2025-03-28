@@ -163,7 +163,7 @@ const menus = computed(() => {
         menus= menus.filter(item => item.name !== 'Booking Link');
     }
     if (generalTrip.value?.type === 'single day') {
-        menus= menus.filter(item => item.name !== 'Accomodation');
+        menus= menus.filter(item => item.name !== 'Accommodation');
     }
     return menus;
 });
