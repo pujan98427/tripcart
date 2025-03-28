@@ -309,7 +309,7 @@
 </style>
 <div class="max-w-[590px] mx-auto p-8  bg-primary-10">
     <figure class="max-w-[211px] mx-auto my-0 ">
-        <img class="w-full" src="{{ asset('images/tripCartLogoPng.png') }}" alt="">
+        <img class="w-full" src="https://tripcart.com/wp-content/uploads/2024/08/final-logo.png" alt="Tripcart logo">
     </figure>
     <div class="bg-[rgb(var(--white-color))] py-8 px-6 rounded-2xl mt-6">
         <strong class="text-center block">Dear Pujan Chapagain</strong>

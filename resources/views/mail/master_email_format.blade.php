@@ -428,7 +428,7 @@
                                     @else
                                         <img
                                             class="max-w-[150px] mx-auto"
-                                            src="{{ asset('images/tripCartLogoPng.png') }}"
+                                            src="https://tripcart.com/wp-content/uploads/2024/08/final-logo.png"
                                             alt="Tripcart logo"
                                         />
                                     @endif
