@@ -31,7 +31,6 @@ const { emitEvent } = useEventBus();
 const expandDropdown = ref<boolean>(false);
 const toast = createToaster();
 const router = useRouter();
-const isSticky = ref(false);
 
 function showDropdown() {
     expandDropdown.value = true;
@@ -105,7 +104,7 @@ const props = defineProps<{
     postCategories?: [];
 }>();
 const publishedOn = ref(props.formData.published_on ?? new Date());
-
+const isSticky = ref(props.formData.is_sticky ?? false);
 const postSettingDropdownRef = ref(null);
 onClickOutside(postSettingDropdownRef, (event) => {
     expandDropdown.value = false;
@@ -114,8 +113,9 @@ const updatePublishedOn = (date: string) => {
     props.formData.published_on = moment(date).format("DD MMM, YYYY");
 };
 const handleStickyChange = (value) => {
-    isSticky.value = value;
+    props.formData.is_sticky = value;
 };
+
 </script>
 
 <template>

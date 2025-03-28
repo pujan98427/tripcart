@@ -131,6 +131,7 @@ interface FormDataInterface {
     author_id: number | null;
     post_category_id: [];
     published_on: string;
+    is_sticky: boolean;
 }
 
 interface ValidationErrorsInterface {
@@ -178,6 +179,7 @@ const formData = ref<FormDataInterface>({
     author_id: null,
     post_category_id: [],
     published_on: defaultPublishedDate(),
+    is_sticky: false,
 });
 
 const validationErrors = ref<ValidationErrorsInterface>({
