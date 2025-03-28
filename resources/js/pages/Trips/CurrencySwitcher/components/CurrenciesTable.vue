@@ -114,11 +114,11 @@ onClickOutside(dropdownRef, (event) => {
 const arrangeExchangeRate = () => {
     drag.value = false;
     // Emit the updated array to the parent
-    emits("update:exchangeRate", localExchangeRate.value);
+    emits("update:exchange-rate", localExchangeRate.value);
 };
 
 const resetCurrencyLoading = ref(-1);
-const emits = defineEmits(["currency-reset", "update:exchangeRate"]);
+const emits = defineEmits(["currency-reset", "update:exchange-rate"]);
 const resetCurrency = async (column: ExchangeRate, index: number) => {
     try {
         resetCurrencyLoading.value = index;
