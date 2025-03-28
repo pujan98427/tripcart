@@ -7,7 +7,7 @@ import RefreshSvg from "@/svgs/RefreshSvg.vue";
 import Button from "@/components/Button.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import DropdownCard from "@/components/DropdownCard.vue";
-import { ref, onMounted, onUnmounted, computed } from "vue";
+import { ref, onMounted, onUnmounted, computed, watch } from "vue";
 import { useCurrencyStore } from "@/store/currency.store";
 import { ExchangeRate } from "@/services/currency/type";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
@@ -26,6 +26,18 @@ const settingsButtonRef = ref<HTMLElement | null>(null);
 const activeButtonRef = ref<HTMLElement | null>(null);
 const dropdownPosition = ref({ x: 0, y: 0 });
 const selectedColumn = ref<ExchangeRate | null>(null);
+const drag = ref(false);
+
+// Create a local copy of the exchangeRate prop
+const localExchangeRate = ref([...props.exchangeRate]);
+// Watch for changes to the prop and update the local copy
+watch(
+    () => props.exchangeRate,
+    (newVal) => {
+        localExchangeRate.value = [...newVal];
+    },
+    { deep: true },
+);
 
 const symbolPositions = [
     {
@@ -98,8 +110,15 @@ onClickOutside(dropdownRef, (event) => {
     expandDropdown.value = false;
 });
 
+// Function to handle when dragging ends
+const arrangeExchangeRate = () => {
+    drag.value = false;
+    // Emit the updated array to the parent
+    emits("update:exchangeRate", localExchangeRate.value);
+};
+
 const resetCurrencyLoading = ref(-1);
-const emits = defineEmits(["currency-reset"]);
+const emits = defineEmits(["currency-reset", "update:exchangeRate"]);
 const resetCurrency = async (column: ExchangeRate, index: number) => {
     try {
         resetCurrencyLoading.value = index;
@@ -158,7 +177,9 @@ onUnmounted(() => {
         >
             <thead class="w-full">
                 <tr class="rounded-t-2xl bg-base-10 overflow-hidden">
-                    <th class="px-6 py-3 border-b border-base-30 text-base-70 font-medium text-sm"></th>
+                    <th
+                        class="px-6 py-3 border-b border-base-30 text-base-70 font-medium text-sm"
+                    ></th>
                     <th
                         class="px-6 py-3 border-b border-base-30 text-base-70 font-medium text-sm"
                     >
@@ -182,22 +203,22 @@ onUnmounted(() => {
                 </tr>
             </thead>
             <draggable
-                v-model="props.exchangeRate"
+                v-model="localExchangeRate"
                 tag="tbody"
-                :component-data="{
-                    tag: 'tbody'
-                }"
-                item-key="id"
+                item-key="currency_id"
                 handle=".handle"
+                @update="arrangeExchangeRate"
+                @end="drag = false"
+                @start="drag = true"
             >
-                <template #item="{element: column, index}">
-
+                <template #item="{ element: column, index }">
                     <transition-group
                         class="border-2xl border-b border-base-30 last:border-b-0"
                         tag="tr"
                         name="slide-up"
                         :animation="200"
                         appear
+                        :key="column.currency_id"
                     >
                         <td class="px-3 py-3.5">
                             <span
@@ -227,9 +248,11 @@ onUnmounted(() => {
                             <div
                                 class="rounded border border-base-30 px-3.5 py-2.5 flex items-center justify-center"
                             >
-                                <span class="rounded-full w-5 h-5 aspect-square overflow-hidden flex items-center justify-center">
+                                <span
+                                    class="rounded-full w-5 h-5 aspect-square overflow-hidden flex items-center justify-center"
+                                >
                                     <span class="text-[25px]">
-                                    {{ column.flag ?? "-" }}
+                                        {{ column.flag ?? "-" }}
                                     </span>
                                 </span>
                             </div>
@@ -239,7 +262,9 @@ onUnmounted(() => {
                                 <div
                                     class="flex-1 px-3.5 py-2.5 bg-base-10 border border-base-30 rounded-l border-r-0 h-[44px]"
                                 >
-                                    <span class="text-base text-base-50 leading-6">
+                                    <span
+                                        class="text-base text-base-50 leading-6"
+                                    >
                                         USD $1 =
                                     </span>
                                 </div>
@@ -259,7 +284,9 @@ onUnmounted(() => {
                                     class="relative group text-base-50 hover:text-primary-100"
                                     :aria-expanded="expandDropdown"
                                     aria-controls="currency-settings"
-                                    @click="toggleDropdown($event, index, column)"
+                                    @click="
+                                        toggleDropdown($event, index, column)
+                                    "
                                 >
                                     <SettingSvg />
                                     <span
@@ -273,7 +300,9 @@ onUnmounted(() => {
                                 </button>
                                 <button
                                     class="relative group text-base-50 hover:text-primary-100"
-                                    @click.prevent="resetCurrency(column, index)"
+                                    @click.prevent="
+                                        resetCurrency(column, index)
+                                    "
                                 >
                                     <SpinnerSvg1
                                         v-if="resetCurrencyLoading === index"
@@ -291,7 +320,9 @@ onUnmounted(() => {
                                 </button>
                                 <button
                                     class="relative group text-base-50 hover:text-alert-red"
-                                    @click="currencyStore.removeExchangeRate(index)"
+                                    @click="
+                                        currencyStore.removeExchangeRate(index)
+                                    "
                                 >
                                     <DeleteSvg />
                                     <span
@@ -347,7 +378,8 @@ onUnmounted(() => {
                     position: 'absolute',
                     left: `${dropdownPosition.x}px`,
                     top: `${dropdownPosition.y}px`,
-                    transform: 'translateX(-252px) translateY(calc(-100% - 10px))',
+                    transform:
+                        'translateX(-252px) translateY(calc(-100% - 10px))',
                 }"
                 ref="dropdownRef"
             >
