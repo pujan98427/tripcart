@@ -426,7 +426,6 @@ onUnmounted(() => {
                             v-model="selectedColumn.thousand_separator"
                         />
                     </div>
-                    <Button>Save Settings</Button>
                 </div>
             </DropdownCard>
         </transition>

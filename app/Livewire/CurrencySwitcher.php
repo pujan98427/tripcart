@@ -51,9 +51,9 @@ class CurrencySwitcher extends Component
         }
 
         // Fallback if no valid currencies found
-        if ($this->currencies->isEmpty()) {
-            $this->currencies = Currency::all()->take(1);
-        }
+        // if ($this->currencies->isEmpty()) {
+        //     $this->currencies = Currency::all()->take(1);
+        // }
 
         $this->selectedCurrency = session('selectedCurrency') ?? $agencyCurrency->currency;
     }
