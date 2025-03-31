@@ -137,7 +137,7 @@ class CheckoutController extends Controller
             : null;
         $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
             ->where('status', 1)
-            ->where('agency_id', agency()->id)
+            ->where('agency_id', $agency->id)
             ->orderByDesc('is_default')
             ->select([
                 'id',
@@ -178,7 +178,6 @@ class CheckoutController extends Controller
             abort(404, 'Departure date is not applicable');
         }
 
-        $agency = agency();
         $agencyUsages = agencyUsages($agency->id);
         $hasBookingFeeFeature = data_get($agencyUsages, 'booking_fee');
 
