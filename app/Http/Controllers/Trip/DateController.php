@@ -25,6 +25,7 @@ class DateController extends Controller
     {
         $trip = Trip::with([
             'dates.prices.groupDiscounts',
+            'dates.prices.tripPackage:id,slug',
             'dates.timeSlot',
             'dates.prices.priceCategory'
         ])

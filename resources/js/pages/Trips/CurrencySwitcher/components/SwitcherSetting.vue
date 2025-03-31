@@ -13,7 +13,7 @@ import { useCurrencyStore } from "@/store/currency.store";
 import { createToaster } from "@/toast";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { AgencyCurrency } from "@/services/currency/type";
-
+import { ExchangeRate } from "@/services/currency/type";
 const props = defineProps<{ agencyCurrency: AgencyCurrency }>();
 const agencyCurrency = ref<AgencyCurrency>(props.agencyCurrency);
 const oldProviderId = ref(null);
@@ -55,6 +55,11 @@ const setAgencyCurrency = async () => {
     const responseData = await currencyStore.dispatchGetCurrency();
     agencyCurrency.value = responseData.agency_currency;
 };
+
+const arrangeExchangeRates = (newRates: ExchangeRate[]) => {
+    agencyCurrency.value.exchange_rate = newRates;
+};
+
 
 const updateRates = async () => {
     try {
@@ -392,10 +397,11 @@ onMounted(() => {
                 <CurrenciesTable
                     :exchangeRate="agencyCurrency.exchange_rate"
                     @currency-reset="setAgencyCurrency"
+                    @update:exchange-rate="arrangeExchangeRates"
                 />
             </div>
             <div
-                class="mt-7 sticky bottom-0 left-0 z-[9998] bg-white shadow-[0px_-18px_54px_-30px_#0000001A]"
+                class="mt-7 sticky bottom-0 left-0 z-10 bg-white shadow-[0px_-18px_54px_-30px_#0000001A]"
             >
                 <div class="max-w-[1139px] mx-auto px-8 pt-4 pb-4">
                     <Button

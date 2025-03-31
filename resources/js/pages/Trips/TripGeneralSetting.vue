@@ -195,7 +195,6 @@ const fetchTripData = async () => {
         const response = await getTripBySlug(generalTrip.value.slug);
         showDescription.value = true;
         generalTrip.value = response.data.data.trip;
-        console.debug(generalTrip.value);
         tripStore.setOldSlug(generalTrip.value.slug);
         generalTrip.value.selectedImages.map((image) => {
             savedImageIds.value.push(image.id);
@@ -330,7 +329,7 @@ const updateTrip = async (payload: any): void => {
     form.append("is_active", generalTrip.value.is_active ? "1" : "0");
     form.append("tour_label", generalTrip.value.tour_label?generalTrip.value.tour_label:'');
     form.append("published_on", generalTrip.value.published_on ? moment(generalTrip.value.published_on).format("YYYY-MM-DD") : "");
-    
+    form.append("is_sticky", generalTrip.value.is_sticky ? "1" : "0");
     let is_updated = false;
     let isCatchError = false;
     if (typeof payload == "object") {

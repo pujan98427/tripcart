@@ -2,15 +2,13 @@
 
 namespace App\Listeners;
 
-use App\Events\UserRegistered;
+use Illuminate\Auth\Events\Verified;
 use App\Http\Resources\Webhook\WebhookRegisteredUserResource;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Support\Facades\Log;
-use PgSql\Lob;
 use Spatie\WebhookServer\WebhookCall;
 
-class SendVerifiedUserToWebhook
+class SendWebhookOnEmailVerified
 {
     /**
      * Create the event listener.
@@ -23,7 +21,7 @@ class SendVerifiedUserToWebhook
     /**
      * Handle the event.
      */
-    public function handle(UserRegistered $event): void
+    public function handle(Verified $event): void
     {
         $user = $event->user;
         WebhookCall::create()

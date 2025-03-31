@@ -25,6 +25,7 @@ class Post extends Model
     protected $casts = [
         'identifier'     => PageType::class,
         'focus_keywords' => 'array',
+        'is_sticky'      => 'boolean',
     ];
 
     public function user()
@@ -56,7 +57,7 @@ class Post extends Model
     {
         $posts = Post::query()
             ->with('galleries')
-            ->select(['id', 'title', 'published_on', 'published', 'slug', 'status', 'description', 'created_at'])
+            ->select(['id', 'title', 'published_on', 'published', 'slug', 'status', 'description', 'created_at' ])
             ->where('agency_id', userAgency('id'))
             ->orderBy('id', 'desc')
             ->latest();

@@ -9,6 +9,7 @@ use App\Services\Booking\BookingService;
 use App\Services\Payment\PaymentService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
 
 class PaymentController extends Controller
 {
@@ -35,6 +36,9 @@ class PaymentController extends Controller
             ]);
         }
         $booking->paying_due_amount = true;
+        if ($request->razorpay_payment_id) {
+            Session::put("booking_razor_pay_$booking->id", $request->razorpay_payment_id);
+        }
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
 
     }

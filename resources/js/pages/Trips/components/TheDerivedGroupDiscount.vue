@@ -44,7 +44,8 @@ function populateGroupDiscountField(): void {
     });
 }
 
-onMounted(() => {
+onMounted(async() => {
+    await useTrip.fetchDates();
     populateGroupDiscountField();
 });
 
@@ -163,6 +164,7 @@ function reUpdateDiscounts(
                             type="number"
                             min="0"
                             placeholder="Unlimited"
+                            readonly
                             @change="reUpdateDiscounts(index, discountIndex)"
                         />
                     </div>
@@ -185,6 +187,7 @@ function reUpdateDiscounts(
                             v-model="discount.amount"
                             type="number"
                             min="0"
+                            readonly
                             @change="pushToDepartureDate(index)"
                         />
                     </div>
