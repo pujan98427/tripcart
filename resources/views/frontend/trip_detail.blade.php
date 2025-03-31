@@ -568,7 +568,7 @@
                 }, 5000);
             </script>
         @endif
-
+{{ dd($priceCategories) }}
         <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
             x-cloak :class="toggleDate ? '' : 'translate-x-full'">
             <div class="max-w-[485px] w-screen pointer-events-auto">

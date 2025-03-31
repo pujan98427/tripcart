@@ -356,7 +356,7 @@ class CheckoutController extends Controller
         }
 
         // Validate that the requested currency code is accepted by the payment gateway
-        $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol($agency->currency));
+        $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol());
 
         $checkCurrencyValidation = AcceptedCurrencyService::isCurrencyAccepted($currencyCode, $request->get('payment_type'));
         if (!$checkCurrencyValidation) {
