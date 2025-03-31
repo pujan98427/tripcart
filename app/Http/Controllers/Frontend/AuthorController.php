@@ -69,8 +69,7 @@ class AuthorController extends Controller
                 ->where("author_id", $author->id)
                 ->wherePublished(true)
                 ->where('agency_id', $agency->id)
-                ->orderBy('is_sticky', 'desc')  // First order by sticky
-                ->orderBy('published_on', 'desc')  //
+                ->orderByRaw('CASE WHEN is_sticky = 1 THEN 0 ELSE 1 END, published_on DESC')
                 ->paginate(config('travel-sass.search_per_page'));
             $this->redisService->set("paginated_posts_author_{$author->id}_{$agency->id}_{$page}", $paginated_posts);
         }
