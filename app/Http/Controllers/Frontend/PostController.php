@@ -70,8 +70,7 @@ class PostController extends Controller
             $paginated_posts = Post::with(["galleries", "postCategories:id,parent_id,title,slug"])
                 ->where('agency_id', $agency->id)
                 ->wherePublished(true)
-                ->orderBy('is_sticky', 'desc')  // First order by sticky
-                ->orderBy('published_on', 'desc')  // First order by sticky
+                ->orderByRaw('CASE WHEN is_sticky = 1 THEN 0 ELSE 1 END, published_on DESC')
                 ->paginate(config('travel-sass.search_per_page'));
             
             // Cache the ordered results
