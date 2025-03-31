@@ -35,9 +35,9 @@ export const usePackageStore = defineStore("package", () => {
     };
 
     const initializePackageType = async (tripSlug) => {
-        if (packageType.value) {
-            return;
-        }
+        // if (packageType.value) {
+        //     return;
+        // }
         const response = await fetchPackageType(tripSlug);
         // Check if trip has multiple packages
         if (response.data.data.type === "multiple") {

@@ -123,68 +123,73 @@
                                 'reviews' =>
                                     $tripadvisor_reviews || $google_reviews || $trustpilot_reviews ? true : false,
                                 'packages' => $packages && count($packages) && $tripType != 'single day' ? true : false,
-                            ]" />
+                            ]" :tourTabs="$tourTabs"/>
                         </div>
-                        @if ($hasTripDescription)
-                            <section id="overview" class="lg:mb-16 mb-8 scroll-mt-16">
-                                <x-overview :content="$tripDescription" title="" page="trip_description" />
+                        @foreach ($tourTabs as $tourTab)
+                            @if ($tourTab['id']=='overview')
+                                @if ($hasTripDescription)
+                                <section id="overview" class="lg:mb-16 mb-8 scroll-mt-16">
+                                    <x-overview :content="$tripDescription" title="" page="trip_description" />
 
-                            </section>
-                        @endif
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='itinerary')
+                                @if ($itineraries && count($itineraries))
+                                <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-16 trip-itinerary">
+                                    <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title ?: 'Tour Itinerary'" :tripType="$tripType" :itineraries="$itineraries"
+                                        :durationType="$durationType" :galleries="$galleries" :agency="$agency" :altitudeChart="$altitudeChart" :isItineraryInfoEnabled="$is_itinerary_info_enabled" />
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='includeExclude')
+                                @if ($hasIncludeExcludes)
+                                <section id="includeExclude" class="include-exclude lg:mb-16 mb-8 scroll-mt-16">
+                                    <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='packages')
+                                @if ($packages && count($packages) && $tripType != 'single day')
+                                <section id="packages" class="packages lg:mb-16 mb-8 scroll-mt-16">
+                                    <x-package :packages="$packages" :currency="$currency" />
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='availability')
+                                @if ($dates && count($dates['dates']) > 0 && $tripType != 'single day')
+                                <section id="availability" class="lg:mb-16 mb-8 scroll-mt-16 trip-availability">
+                                    <livewire:departure-availability :pricing="$pricing" :dates="$dates" :currency="$currency"
+                                        :groupDiscounts="$groupDiscounts" :cutOfTime="$cutOfDetail['cutoff_time']" :cutOfUnit="$cutOfDetail['cutoff_type']" :isPreview="isset($preview) ? $preview : false"
+                                        :inquiryFormInfo="$inquiryFormInfo" :soldOutFormInfo="$soldOutFormInfo" :groupSizeTitles="$groupSizeTitles" :show_custom_booking_link="$show_custom_booking_link"
+                                        :custom_booking_link="$custom_booking_link" :tripPackages="$packages" />
 
-                        @if ($itineraries && count($itineraries))
-                            <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-16 trip-itinerary">
-                                <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title ?: 'Tour Itinerary'" :tripType="$tripType" :itineraries="$itineraries"
-                                    :durationType="$durationType" :galleries="$galleries" :agency="$agency" :altitudeChart="$altitudeChart" :isItineraryInfoEnabled="$is_itinerary_info_enabled" />
-                            </section>
-                        @endif
-
-                        @if ($hasIncludeExcludes)
-                            <section id="includeExclude" class="include-exclude lg:mb-16 mb-8 scroll-mt-16">
-                                <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
-                            </section>
-                        @endif
-
-                        @if ($packages && count($packages) && $tripType != 'single day')
-                            <section id="packages" class="packages lg:mb-16 mb-8 scroll-mt-16">
-                                <x-package :packages="$packages" :currency="$currency" />
-                            </section>
-                        @endif
-
-                        @if ($dates && count($dates['dates']) > 0 && $tripType != 'single day')
-                            <section id="availability" class="lg:mb-16 mb-8 scroll-mt-16 trip-availability">
-                                <livewire:departure-availability :pricing="$pricing" :dates="$dates" :currency="$currency"
-                                    :groupDiscounts="$groupDiscounts" :cutOfTime="$cutOfDetail['cutoff_time']" :cutOfUnit="$cutOfDetail['cutoff_type']" :isPreview="isset($preview) ? $preview : false"
-                                    :inquiryFormInfo="$inquiryFormInfo" :soldOutFormInfo="$soldOutFormInfo" :groupSizeTitles="$groupSizeTitles" :show_custom_booking_link="$show_custom_booking_link"
-                                    :custom_booking_link="$custom_booking_link" :tripPackages="$packages" />
-
-                            </section>
-                        @endif
-
-                        @if ($map && ($map['map_image'] || $map['iframe']))
-                            <section id="map" class="lg:mb-16 mb-8 scroll-mt-16">
-                                <livewire:trip-map :map="$map" />
-                            </section>
-                        @endif
-
-                        @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
-                            <section id="reviews" class="lg:mb-16 mb-8 scroll-mt-16">
-                                <livewire:trip-review :review_label="$review_label" :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews"
-                                    :trustpilot_reviews="$trustpilot_reviews" />
-                            </section>
-                        @endif
-
-                        @if ($faqs && count($faqs))
-                            <section id="faq" class="lg:mb-16 mb-8 scroll-mt-16">
-                                <livewire:trip-faqs :faqs="$faqs" :faqSectionTitle="$faq_section_title" />
-                            </section>
-                        @endif
-
-                        @if ($other_info)
-                            <section id="other_infos" class="lg:mb-16 mb-8 scroll-mt-16">
-                                <x-overview :content="$other_info" title="" page="other_info" />
-                            </section>
-                        @endif
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='map')
+                                @if ($map && ($map['map_image'] || $map['iframe']))
+                                <section id="map" class="lg:mb-16 mb-8 scroll-mt-16">
+                                    <livewire:trip-map :map="$map" />
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='reviews')
+                                @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
+                                <section id="reviews" class="lg:mb-16 mb-8 scroll-mt-16">
+                                    <livewire:trip-review :review_label="$review_label" :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews"
+                                        :trustpilot_reviews="$trustpilot_reviews" />
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='faq')
+                                @if ($faqs && count($faqs))
+                                <section id="faq" class="lg:mb-16 mb-8 scroll-mt-16">
+                                    <livewire:trip-faqs :faqs="$faqs" :faqSectionTitle="$faq_section_title" />
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='other_infos')
+                                @if ($other_info)
+                                <section id="other_infos" class="lg:mb-16 mb-8 scroll-mt-16">
+                                    <x-overview :content="$other_info" title="" page="other_info" />
+                                </section>
+                                @endif
+                            @endif
+                        @endforeach 
+                        {{-- <livewire:social-media :trip="$trip" /> --}}
                     </div>
                 </div>
 

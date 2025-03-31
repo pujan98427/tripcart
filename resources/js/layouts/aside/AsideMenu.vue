@@ -195,6 +195,14 @@ const allMenuItems = [
                 onboarding: false,
             },
             {
+                label: "Tour Tabs",
+                icon: false,
+                to: { name: "tour-tabs" },
+                title: "Tour Tabs",
+                description: "Manage tour tabs",
+                onboarding: false,
+            },
+            {
                 label: "Miscellaneous",
                 icon: false,
                 to: { name: "miscellaneous" },
