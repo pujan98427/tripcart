@@ -508,7 +508,9 @@ const fetchDestinations = async () => {
                                                             }"
                                                         >
                                                             {{ trip.name }}
+                                                            <span v-if="trip.is_sticky"  class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100">   Sticky</span>
                                                         </router-link>
+                                                        
                                                     </span>
                                                 </div>
                                             </td>
@@ -516,6 +518,7 @@ const fetchDestinations = async () => {
                                                 class="px-6 py-4 text-center whitespace-nowrap capitalize text-base-70 text-sm"
                                             >
                                                 {{ trip.type }}
+                                                <span v-if="trip.package_type" class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100">   {{ trip.package_type }}</span>
                                             </td>
                                             <td
                                                 class="px-6 py-4 text-center whitespace-nowrap capitalize text-base-70 text-sm"
