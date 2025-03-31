@@ -261,7 +261,7 @@ watch(
                                     <div class="">
                                         <div class="mt-2">
                                             <div v-if="map.selectedImage" class="group mx-auto relative h-[198px] rounded-md overflow-hidden">
-                                                <img :src="map.selectedImage.path" class="rounded-lg w-full h-full object-cover" />
+                                                <img :src="map.selectedImage.path" class="rounded-lg  h-full mx-auto" />
                                             </div>
                                             <div class="mt-4 flex items-center justify-center gap-4" v-if="map.selectedImage">
                                                 <Button class="py-[7px] px-6" @click.prevent="$refs.mapImage.openDialog()">
