@@ -23,7 +23,7 @@ class SocialSharingSeeder extends Seeder
         ];
         $agencies = Agency::all();
         foreach ($agencies as $agency) {
-            if (count($agency->socialSharing) < 1) {
+            if (!isset($agency->socialSharing) || count($agency->socialSharing) < 1) {
                 foreach ($platforms as $platform) {
                     SocialSharing::updateOrCreate([
                         'agency_id' => $agency->id,
