@@ -16,6 +16,7 @@ import {
     type CustomCategory,
 } from "@/services/custom-tour-category";
 import AddSvg from "@/svgs/AddSvg.vue";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 
 const toast = createToaster();
 const loading = ref(false);
@@ -109,10 +110,20 @@ onMounted(async () => {
         <main class="bg-white min-h-full">
             <section class="pl-[282px] pb-8">
                 <div class="max-w-[1139px] pt-8 px-8 bg-white mx-auto">
-                    <h2 class="text-3xl text-base-90">Custom Category</h2>
-                    <Subdued>
-                        This features add custom category on your tours.
-                    </Subdued>
+                    <div class="flex items-center">
+                        <router-link
+                            :to="{ name: 'custom-category' }"
+                            class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
+                        >
+                            <ArrowLeftSvg />
+                        </router-link>
+                        <input
+                            type="text"
+                            class="text-3xl openInput text-base-100 font-medium p-1"
+                            placeholder="Category Name"
+                            autofocus
+                        />
+                    </div>
                 </div>
                 <div class="border-t border-base-30 my-6"></div>
                 <div class="max-w-[1139px] mx-auto px-8">
@@ -148,12 +159,10 @@ onMounted(async () => {
                                     >
                                         <tr
                                             class="odd:bg-base-150 relative rounded-2xl border-b border-base-20 last:border-b-0"
-                                          
                                         >
                                             <td
                                                 class="px-6 py-4 font-medium text-base-100 text-left align-middle xl:w-[50%] whitespace-nowrap"
                                             >
-                                              
                                                 <Input
                                                     class="min-w-[200px]"
                                                     placeholder="Enter category title"
