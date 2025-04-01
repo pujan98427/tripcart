@@ -37,8 +37,10 @@
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
         </div>
-        <div class="min-w-[800px] laptop-xl:min-w-full mx-auto">
-            <canvas id="altitudeChart" wire:ignore></canvas>
+        <div class="w-full overflow-x-scroll">
+            <div class="min-h-[500px] altitude-chart-body min-w-[800px] laptop-xl:min-w-full mx-auto">
+                <canvas id="altitudeChart" wire:ignore></canvas>
+            </div>
         </div>
     </div>
 </div>
@@ -63,6 +65,11 @@
     document.addEventListener('DOMContentLoaded', function() {
         const chartContainer = document.querySelector('.altitude-chart-container');
         const loadingSpinner = document.querySelector('.loading-spinner');
+        const chartBody = document.querySelector('.altitude-chart-body');
+        const chartData = JSON.parse('{!! json_encode($chartData, JSON_HEX_TAG) !!}');
+        if (chartData.datasets[0].data.length > 10) {
+            chartBody.style.width = `${chartData.datasets[0].data.length * 80}px`;
+        }
         let chart = null;
         let loading = false;
         let unit = '{{ $chartData["unit"] }}';
@@ -134,7 +141,6 @@
                 const ctx = document
                     .getElementById('altitudeChart')
                     .getContext('2d');
-                const chartData = JSON.parse('{!! json_encode($chartData, JSON_HEX_TAG) !!}');
                 createChart(ctx, chartData);
             } catch (error) {
                 console.error('Error initializing chart:', error);
@@ -293,8 +299,7 @@
                 plugins: plugins,
                 options: {
                     showAllTooltips: true,
-                    responsive: true,
-                    maintainAspectRatio: true,
+                    maintainAspectRatio: false,
                     layout: {
                         padding: {
                             top: 60,
