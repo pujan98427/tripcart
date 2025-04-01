@@ -135,8 +135,8 @@ function closeModal() {
             </Button>
         </div>
         <div
+            v-if="useAuth.user?.is_subscribed === false && useAuth.user?.trial_remaining_days > 0"
             class="bg-[#FFF5EB] border border-[#E3B98E] mt-12 px-6 py-4 rounded-lg mb-6"
-            v-if="useAuth.user?.is_subscribed === false"
         >
             <div class="space-y-1">
                 <p class="text-sm pl-9 relative text-base-100">
@@ -156,21 +156,23 @@ function closeModal() {
                             />
                         </svg>
                     </span>
-                    <span v-if="useAuth.user?.trial_remaining_days > 0">
+                    <span>
                         Your free trial will expire in
                         {{ useAuth.user?.trial_remaining_days }} days.
                     </span>
-                    <span v-else
-                        >Your
-                        <span
-                            v-text="
-                                useAuth.user?.has_subscription
-                                    ? 'subscription'
-                                    : 'free trial'
-                            "
-                        ></span>
-                        has been expired.</span
-                    >
+                </p>
+            </div>
+        </div>
+        <div
+            v-if="useAuth.user?.is_subscribed === false && useAuth.user?.trial_remaining_days <= 0"
+            class="bg-[#F5DF3A] border border-black border-opacity-[16%] mt-9 px-8 py-6 rounded-xl mb-6"
+        >
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold">
+                    Your Free Trial Has Expired
+                </h2>
+                <p class="text-base text-base-100 leading-6">
+                    Your trial period has ended. To continue enjoying Tripcart’s features, subscribe to one of our plans today. <a href="#" class="font-bold">Upgrade now</a> and keep your travel business running smoothly!
                 </p>
             </div>
         </div>
