@@ -61,7 +61,7 @@ class GlobalTripInfoController extends Controller
                 ]);
             }
         }
-        $this->redisService->flushAll();
+        $this->redisService->flushAll('*', true);
     }
     /**
      * Update the specified resource in storage.
