@@ -372,12 +372,14 @@
 @endsection
 
 @push('scripts')
-    @if (env('APP_DEBUG') == false)
-        <script type="text/javascript" src="https://js.authorize.net/v3/AcceptUI.js" charset="utf-8"
-            id="authorizenet-acceptui-js"></script>
-    @else
-        <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" charset="utf-8" id="authorizenet-acceptui-js">
-        </script>
+    @if ($show_authorize_button)
+        @if (env('APP_DEBUG') == false)
+            <script type="text/javascript" src="https://js.authorize.net/v3/AcceptUI.js" charset="utf-8"
+                id="authorizenet-acceptui-js"></script>
+        @else
+            <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" charset="utf-8" id="authorizenet-acceptui-js">
+            </script>
+        @endif
     @endif
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script>
