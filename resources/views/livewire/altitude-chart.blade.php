@@ -11,6 +11,7 @@
                 id="meter"
                 name="altitude_unit"
                 value="meter"
+                class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                 {{ $chartData["unit"] === "meter" ? 'checked' : '' }} />
             <span
                 class="text-tc_sm font-bold text-[rgb(var(--base-color-100))]">
@@ -23,6 +24,7 @@
                 id="feet"
                 name="altitude_unit"
                 value="feet"
+                class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                 {{ $chartData["unit"] === "feet" ? 'checked' : '' }} />
             <span
                 class="text-tc_sm font-bold text-[rgb(var(--base-color-100))]">
