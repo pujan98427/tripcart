@@ -49,9 +49,9 @@ const navItems = [
                 <a
                     :href="item.href"
                     target="_blank"
-            class="text-xs xl:text-[13px] flex flex-col gap-2 items-center font-semibold transition-all text-base-60 hover:bg-white hover:text-base-100 rounded-full py-4 xl:py-6 px-1 xl:px-2.5 shadow-none hover:shadow-[-2px_0px_3px_0px_#00000014]"
+            class="text-xs xl:text-[13px] flex flex-col gap-2 items-center font-semibold transition-all text-base-60 hover:bg-white hover:text-base-100 rounded-full py-4 xl:py-6 px-0.5 xl:px-2.5 shadow-none hover:shadow-[-2px_0px_3px_0px_#00000014]"
         >
-            <span v-html="item.icon"></span>
+            <span class="max-xl:w-4 inline-flex" v-html="item.icon"></span>
             <span class="[writing-mode:vertical-rl] rotate-[360deg]">
                 {{ item.label }}
                     </span>
