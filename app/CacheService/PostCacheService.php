@@ -104,8 +104,8 @@ class PostCacheService extends BaseCacheService
                 $q->whereIn('post_categories.id', $post->postCategories->pluck('id'));
             })
             ->where('posts.id', '!=', $post->id)
-            ->latest('created_at')
-            ->limit(6)
+            ->orderByRaw('CASE WHEN is_sticky = 1 THEN 0 ELSE 1 END, published_on DESC')
+            ->limit(3)
             ->get()
             ->map(function ($post) {
                 $post->featured_image = $post->galleries->count() ? GalleryService::getFullStorageImagePath($post->galleries->first()->full_path) : null;
@@ -126,7 +126,7 @@ class PostCacheService extends BaseCacheService
         $paginated_posts = Post::with(["galleries", "postCategories:id,parent_id,title,slug", "author"])
             ->where('agency_id', $agencyId)
             ->wherePublished(true)
-            ->latest()
+            ->orderByRaw('CASE WHEN is_sticky = 1 THEN 0 ELSE 1 END, published_on DESC')
             ->paginate(config('travel-sass.search_per_page'))->withPath($blogUrl);
 
         $this->redisService->set('paginated_posts_'.(request('page') ?? 1), $paginated_posts);

@@ -6,7 +6,7 @@ import { getFeature } from "@/services/features";
 export const usePackageStore = defineStore("package", () => {
     // State
     const packageType = ref("");
-    const currency = ref([]);
+    const currency = ref("");
     const packages = ref([]);
     const groupSizeDiscountEnabled = ref(false);
     const depositType = ref("");
@@ -28,25 +28,16 @@ export const usePackageStore = defineStore("package", () => {
     };
     const fetchCurrency = async (userCurrency) => {
         try {
-            const response = await getCurrency();
-            let currencies = response.data;
-
-            if (userCurrency) {
-                currencies.map((data) => {
-                    if (data.symbol === userCurrency) {
-                        currency.value = data.code.toUpperCase() + " " + data.symbol;
-                    }
-                });
-            }
+            currency.value = userCurrency;
         } catch (error) {
             console.error("Error fetching currency:", error);
         }
     };
 
-    const initializePackageType = async (tripSlug)  => {
-        if(packageType.value) {
-            return;
-        }
+    const initializePackageType = async (tripSlug) => {
+        // if (packageType.value) {
+        //     return;
+        // }
         const response = await fetchPackageType(tripSlug);
         // Check if trip has multiple packages
         if (response.data.data.type === "multiple") {
@@ -86,7 +77,7 @@ export const usePackageStore = defineStore("package", () => {
     };
 
     return {
-    // State
+        // State
         packageType,
         currency,
         packages,

@@ -1,32 +1,19 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from "vue";
 import Input from "@/components/Input.vue";
-import Button from "@/components/Button.vue";
-import SelectField from "@/components/SelectField.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
-import sellingTypes from "@/config/sellingTypes.js";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
-import Subdued from "@/components/Subdued.vue";
 import { useTripStore } from "@/store/useTripStore.js";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
-import { AxiosError, AxiosResponse } from "axios";
 import useLocalization from "@/composables/useLocalization";
 import messages from "@/lang/tripPrice.json";
 import ValidationError from "@/components/ValidationError.vue";
 import TheDerivedGroupDiscount from "@/pages/Trips/components/TheDerivedGroupDiscount.vue";
 import { useRoute, useRouter } from "vue-router";
-import { useAuthStore } from "@/store/useAuthStore";
-import {
-    checkTripExists,
-    getCurrency,
-    getTripPriceCategory,
-} from "@/services/trip";
+import { checkTripExists, getTripPriceCategory } from "@/services/trip";
 import { useEventBus } from "@/eventBus";
-import RadioToggle from "@/components/RadioToggle.vue";
-import { useAccountStore } from "@/store/account.store";
-import { getFeature } from "@/services/features";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { usePackageStore } from "@/store/usePackageStore.js";
 import AddSvg from "@/svgs/AddSvg.vue";
@@ -39,11 +26,7 @@ const { generalTrip, pricing } = storeToRefs(useTrip);
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
-const useAuth = useAuthStore();
 const { emitEvent, onEvent, offEvent } = useEventBus();
-
-// Add currency ref
-const currency = ref("");
 
 /**
  * Pricing
@@ -206,7 +189,7 @@ onMounted(async () => {
 });
 
 onUnmounted(() => {
-    // Keep any cleanup code that's not related to saving
+    //     any cleanup
 });
 
 const emits = defineEmits<{
@@ -337,13 +320,13 @@ const currentPackageCategory = ref(0);
 
 // Add to component props
 interface Props {
-  priceError?: {
-    [key: string]: string[];
-  };
+    priceError?: {
+        [key: string]: string[];
+    };
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  priceError: () => ({})
+    priceError: () => ({}),
 });
 </script>
 
@@ -412,9 +395,14 @@ const props = withDefaults(defineProps<Props>(), {
                                                 class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
                                             >
                                                 <span
-                                                    v-if="packageStore.currency.length > 0"
+                                                    v-if="
+                                                        packageStore.currency
+                                                            .length > 0
+                                                    "
                                                     class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                                    >({{ packageStore.currency }})</span
+                                                    >{{
+                                                        packageStore.currency
+                                                    }}</span
                                                 >
                                                 <Input
                                                     class="w-full border-transparent"
@@ -427,7 +415,11 @@ const props = withDefaults(defineProps<Props>(), {
                                                 />
                                             </div>
                                             <ValidationError
-                                                :errors="props.priceError[`pricing.${index}.sellingPrice`]"
+                                                :errors="
+                                                    props.priceError[
+                                                        `pricing.${index}.sellingPrice`
+                                                    ]
+                                                "
                                             />
                                         </div>
                                     </div>
@@ -436,7 +428,6 @@ const props = withDefaults(defineProps<Props>(), {
                                 <div
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
-
                                     <div
                                         class="basis-[280px] inline-flex items-center gap-1.5"
                                     >
@@ -467,27 +458,35 @@ const props = withDefaults(defineProps<Props>(), {
                                     </div>
                                     <div class="flex-1">
                                         <div
-                                                class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
+                                            class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
+                                        >
+                                            <span
+                                                v-if="
+                                                    packageStore.currency
+                                                        .length > 0
+                                                "
+                                                class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                                >{{
+                                                    packageStore.currency
+                                                }}</span
                                             >
-                                                <span
-                                                    v-if="packageStore.currency.length > 0"
-                                                    class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                                    >({{ packageStore.currency }})</span
-                                                >
-                                                <Input
-                                                    class="w-full border-transparent"
-                                                    type="text"
-                                                    min="1"
-                                                    placeholder="320"
-                                                    v-model="price.crossedPrice"
-                                                    v-optimistic
-                                                    v-numericOnly
-                                                />
-
-                                            </div>
+                                            <Input
+                                                class="w-full border-transparent"
+                                                type="text"
+                                                min="1"
+                                                placeholder="320"
+                                                v-model="price.crossedPrice"
+                                                v-optimistic
+                                                v-numericOnly
+                                            />
+                                        </div>
 
                                         <ValidationError
-                                            :errors="props.priceError[`pricing.${index}.crossedPrice`]"
+                                            :errors="
+                                                props.priceError[
+                                                    `pricing.${index}.crossedPrice`
+                                                ]
+                                            "
                                         />
                                     </div>
                                 </div>
@@ -503,46 +502,45 @@ const props = withDefaults(defineProps<Props>(), {
                                             for="email_address"
                                             class="text-sm font-semibold text-base-100"
                                         >
-                                        Number of Pax. </label
-                                        >
+                                            Number of Pax.
+                                        </label>
                                     </div>
 
-
                                     <div class="flex-1 flex items-center gap-4">
-                                    <div class="">
-                                        <label
-                                            class="text-sm block font-medium text-base-100"
-                                            for="package_type"
-                                            >{{ t("min_pax") }}
-                                        </label>
-                                        <Input
-                                        type="number"
+                                        <div class="">
+                                            <label
+                                                class="text-sm block font-medium text-base-100"
+                                                for="package_type"
+                                                >{{ t("min_pax") }}
+                                            </label>
+                                            <Input
+                                                type="number"
                                                 placeholder="1"
                                                 class="max-w-[152px] mt-1.5"
                                                 min="1"
                                                 v-model.number="price.minPax"
                                                 v-optimistic
                                                 v-numericOnly
-
-                                        />
-                                    </div>
-                                    <div class="">
-                                        <label
-                                            class="text-sm block font-medium text-base-100"
-                                            for="package_type"
-                                            > {{ t("max_pax") }}
-                                        </label>
-                                        <Input
-                                        type="number"
-                                                placeholder="1"
+                                            />
+                                        </div>
+                                        <div class="">
+                                            <label
+                                                class="text-sm block font-medium text-base-100"
+                                                for="package_type"
+                                            >
+                                                {{ t("max_pax") }}
+                                            </label>
+                                            <Input
+                                                type="number"
+                                                placeholder="Unlimited"
                                                 class="max-w-[152px] mt-1.5"
                                                 min="1"
                                                 v-model.number="price.maxPax"
                                                 v-optimistic
                                                 v-numericOnly
-                                        />
+                                            />
+                                        </div>
                                     </div>
-                                </div>
                                 </div>
                                 <!-- field -->
 
@@ -833,7 +831,8 @@ const props = withDefaults(defineProps<Props>(), {
                                                         />
                                                         <ValidationError
                                                             :errors="
-                                                                props.priceError[
+                                                                props
+                                                                    .priceError[
                                                                     `pricing.${index}.groupSizeDiscounts.${discountIndex}.group_name`
                                                                 ]
                                                             "
@@ -851,7 +850,8 @@ const props = withDefaults(defineProps<Props>(), {
                                                         />
                                                         <ValidationError
                                                             :errors="
-                                                                props.priceError[
+                                                                props
+                                                                    .priceError[
                                                                     `pricing.${index}.groupSizeDiscounts.${discountIndex}.group_size`
                                                                 ]
                                                             "
@@ -871,7 +871,8 @@ const props = withDefaults(defineProps<Props>(), {
                                                         />
                                                         <ValidationError
                                                             :errors="
-                                                                props.priceError[
+                                                                props
+                                                                    .priceError[
                                                                     `pricing.${index}.groupSizeDiscounts.${discountIndex}.amount`
                                                                 ]
                                                             "

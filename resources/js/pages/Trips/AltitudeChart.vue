@@ -85,7 +85,7 @@ const deleteLocation = (index, locationIndex) => {
                                                 class="pr-20"
                                             />
                                             <span class="absolute right-1 top-1/2 transform -translate-y-1/2 z-10 text-base-100 text-sm leading-6 bg-base-20 px-3 py-1.5 capitalize">
-                                                {{ location?.altitude_unit || altitudeChartConfig?.altitude_unit || '' }}
+                                                {{ altitudeChartConfig?.altitude_unit || '' }}
                                             </span>
                                         </div>
                                         <button v-if="location?.delete" @click="deleteLocation(index, locationIndex)"

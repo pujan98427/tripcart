@@ -14,7 +14,7 @@
                 @endif
                 {{ $title }}
             </h3>
-            @if($description || $images_count > 0 || $accommodation || $meals->count() > 0)
+            @if($description || (isset($itineraryInfos) && count($itineraryInfos) > 0) || $images_count > 0 || $accommodation || $meals->count() > 0)
             <span
                 class="text-[rgb(var(--base-color-50))] transition-all duration-300 ease-in-out"
                 :class="{ 'rotate-0': open, 'rotate-180': !open }"
@@ -23,7 +23,7 @@
             </span>
             @endif
         </div>
-        @if($description || $images_count > 0 || $accommodation || $meals->count() > 0)
+        @if($description || (isset($itineraryInfos) && count($itineraryInfos) > 0) || $images_count > 0 || $accommodation || $meals->count() > 0)
             <div class="transition-all ease-in-out itinerary-accordion-content" x-show="open" x-transition:enter="transition ease-out duration-300 transform opacity-0 scale-95"
                 x-transition:enter-start="opacity-0 scale-95"
                 x-transition:enter-end="opacity-100 scale-100"
@@ -33,7 +33,7 @@
                 <div class="mt-6 md:pr-8">
                     <div class="space-y-6">
                         <!-- Itinerary Info -->
-                        @if (isset($itineraryInfos) && !empty($itineraryInfos) && count($itineraryInfos) > 0)                             
+                        @if ($isItineraryInfoEnabled && isset($itineraryInfos) && !empty($itineraryInfos) && count($itineraryInfos) > 0)                             
                             <div class="flex items-center flex-wrap gap-6 itinerary-infos">
                                 @foreach($itineraryInfos as $info)
                                 <div class="space-y-1">

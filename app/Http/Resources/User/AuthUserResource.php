@@ -27,7 +27,8 @@ class AuthUserResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $agency = userAgency();
+        //        $agency = userAgency();
+        $agency = Agency::find($this->agency_id);
         $permissionsArray = new \stdClass();
         if ($agency) {
             $permissions = auth()->check() ? auth()->user()->permissions()->where('agency_id', $agency->id)->pluck('name')->toArray() : 0;
@@ -37,17 +38,21 @@ class AuthUserResource extends JsonResource
             /**
              * if user is super admin then add travel_admin permission
              */
-            // dd($this->id, $agency->user_id);
             if ($this->id === $agency->user_id) {
                 $permissionsArray->permissions[] = UserType::TRAVELADMIN;
             }
         }
 
         $isDefaultPassword = Hash::check(config('travel-sass.default_password'), $this->password);
-
         if ($agency) {
             if ($agency->trial_ends_at) {
-                $trial_remaining_days = Carbon::parse($agency->trial_ends_at)->isPast() ? 0 : (Carbon::now()->diffInDays(Carbon::parse($agency->trial_ends_at)) + 1);
+                $trialEndDate = is_string($agency->trial_ends_at) ?
+                    Carbon::parse($agency->trial_ends_at)->startOfDay() :
+                    Carbon::parse($agency->trial_ends_at->format('Y-m-d'))->startOfDay();
+
+                $today = Carbon::now()->startOfDay();
+                $daysLeft = $today->diffInDays($trialEndDate, false);
+                $trial_remaining_days = max(0, $daysLeft);
             } else {
                 $trial_remaining_days = config('travel-sass.trip_cart_user_expired_days');
                 $agency->update([
@@ -56,7 +61,13 @@ class AuthUserResource extends JsonResource
             }
         } else {
             if ($this->trial_ends_at) {
-                $trial_remaining_days = Carbon::parse($this->trial_ends_at)->isPast() ? 0 : (Carbon::now()->diffInDays(Carbon::parse($this->trial_ends_at)) + 1);
+                $trialEndDate = is_string($this->trial_ends_at) ?
+                    Carbon::parse($this->trial_ends_at)->startOfDay() :
+                    Carbon::parse($this->trial_ends_at->format('Y-m-d'))->startOfDay();
+
+                $today = Carbon::now()->startOfDay();
+                $daysLeft = $today->diffInDays($trialEndDate, false);
+                $trial_remaining_days = max(0, $daysLeft);
             } else {
                 $trial_remaining_days = config('travel-sass.trip_cart_user_expired_days');
                 $this->update([
@@ -65,7 +76,6 @@ class AuthUserResource extends JsonResource
             }
         }
         $hasSubscription = $this->agencySubscriptions()->count() > 0;
-        $currencDetails = $agency && $agency->currency ? currencyDetails($agency->currency):[];
         return [
             'id' => $this->id,
             '_agency_key' => sha1($this->agency_id),
@@ -83,8 +93,7 @@ class AuthUserResource extends JsonResource
             'domain' => $agency ? $agency->domain : '',
             'has_custom_domain' => $agency ? $agency->has_custom_domain : 0,
             'custom_domain' => $agency ? $agency->custom_domain : '',
-            'currency' => $agency ? $agency->currency : '',
-            'currencDetails' => $currencDetails,
+            'currency' => $agency ? formatUserCurrency() : '',
             'agency_domain' => $this->useAgencyHomePage($agency),
             'subdomain_url' => $agency?->getSubDomainAttribute(),
             'bio' => $this->bio,

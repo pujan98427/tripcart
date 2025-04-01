@@ -133,7 +133,7 @@ const fetchSeo = async (): void => {
             },
             blog: {
                 url: `${finalUrl.value}/${seoData.value.post ?? ''}/`,
-                title: 'Blogs',
+                title: 'Blog',
                 type: 'post',
                 description: 'blog',
                 slug: seoData.value.post,

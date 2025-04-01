@@ -8,6 +8,7 @@
                 --siteTaglineFontSize:{{$siteTaglineFont}};
                 --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
                 --siteNavigationSubMenuWidth:{{$siteNavigationSubMenuWidth}};
+                --siteNavigationStickyLogoWidth:{{$siteNavigationStickyLogoWidth}};
                 --siteTitleColor:{{ $siteTitleColor }};
                 --siteTaglineColor:{{ $siteTaglineColor }};
                 --navigationMenuColor:{{ $navigationMenuColor }};
@@ -44,7 +45,7 @@
                         class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
                     >
                         @if ($contact_email || $contact_phone)
-                            <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
+                            <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone"  :mobile_button="false"  :linkWhatsapp="$linkWhatsapp"/>
                         @endif
                         <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
                     </div>
@@ -78,6 +79,7 @@
                 :button_url="$button_url"
                 :social_icons="$social_icons"
                 :social_icon_urls="$social_icon_urls"
+                :linkWhatsapp="$linkWhatsapp"
             />
         </div>
     </div>
@@ -105,6 +107,7 @@
                 :button_url="$button_url"
                 :social_icons="$social_icons"
                 :social_icon_urls="$social_icon_urls"
+                :linkWhatsapp="$linkWhatsapp"
             />
         </x-sticky-header>
     @endif

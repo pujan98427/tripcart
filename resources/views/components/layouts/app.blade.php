@@ -31,6 +31,12 @@
             {{ $slot }}
         </div>
         @livewire("scroll-to-top")
+        @if(googleTranslateEnabled() && !\Agent::isMobile())
+            @livewire("google-translate", ['source' => 'main'])
+        @endif
+        @if(isCurrencySwitcherEnabled())
+            @livewire("currency-switcher", ['isSticky' => true])
+        @endif
         <footer class="footer m-[var(--section-spacing)]">
             @livewire("top-footer")
             @livewire("mid-footer")
@@ -38,7 +44,7 @@
         </footer>
     </div>
 @livewireScripts
-@vite("resources/js/instant.js");
+@vite("resources/js/instant.js")
 @stack('scripts')
 @if($customHeaders && $customHeaders->custom_scripts_footer)
     {!! json_decode($customHeaders->custom_scripts_footer) !!}

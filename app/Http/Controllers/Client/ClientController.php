@@ -7,6 +7,7 @@ use App\Http\Requests\Client\EmailRequest;
 use App\Http\Requests\Client\PasswordRequest;
 use App\Http\Resources\SeoMapper;
 use App\Models\Client\ClientUser;
+use App\Models\EmailIntegration;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
 use App\Models\Seo;
@@ -14,6 +15,7 @@ use App\Notifications\Client\ForgetPasswordNotification;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 
@@ -114,6 +116,35 @@ class ClientController extends Controller
                 $clientUser->update([
                     'remember_token' => $rememberToken,
                 ]);
+                $agency = agency();
+                $userIntegration = EmailIntegration::select([
+                    'integration_type', 'sender_name', 'sender_email'
+                ])->where('agency_id', $agency->id)->first();
+                if ($userIntegration) {
+                    if ($userIntegration && $userIntegration->integration_type == 'other') {
+                        $smtpConfig                           = $agency->smtp;
+                        $sender_information['sender_address'] = $userIntegration->sender_email;
+                        Config::set('mail.mailers.smtp', [
+                            'transport'  => 'smtp',
+                            'host'       => $smtpConfig->host,
+                            'port'       => $smtpConfig->port,
+                            'encryption' => $smtpConfig->encryption,
+                            'username'   => $smtpConfig->username,
+                            'password'   => $smtpConfig->password,
+                        ]);
+                    } else {
+                        $mail_config = config('travel-sass.secondary_smtp_config');
+                        $sender_information['sender_address'] = $mail_config['from_address'];
+                        Config::set('mail.mailers.smtp', [
+                            'transport'  => $mail_config['transport'],
+                            'host'       => $mail_config['host'],
+                            'port'       => $mail_config['port'],
+                            'encryption' => $mail_config['encryption'],
+                            'username'   => $mail_config['username'],
+                            'password'   => $mail_config['password'],
+                        ]);
+                    }
+                }
                 $clientUser->refresh()->notify(new ForgetPasswordNotification($clientUser->agency));
                 return response()->json([
                     'status' => 'success',

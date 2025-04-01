@@ -10,15 +10,19 @@ use App\Models\BookingDate;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
 use App\Models\Coupon;
+use App\Models\Currency;
 use App\Models\Trip;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
+use App\Services\TripDate\DateService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class BookingService extends SetterService
 {
+    private static \Illuminate\Support\Collection $dateAvailableBookingCount;
+
     /**
      * Verify the tour total price from the client matches the server-side resource amounts.
      *
@@ -66,7 +70,7 @@ class BookingService extends SetterService
      * @return Booking
      */
 
-    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId, $customerNote, $coupon_discount, $group_size = null, $package_name = null): Booking
+    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId, $customerNote, $coupon_discount, $group_size = null, $package_name = null, $fullPaymentDiscount = 0): Booking
     {
         $booking = Booking::create([
             'user_id'            => static::$userId,
@@ -88,6 +92,7 @@ class BookingService extends SetterService
             'customer_note'      => $customerNote,
             'group_size'         => $group_size,
             'package_name'       => $package_name,
+            'discount_on_full_payment' => $fullPaymentDiscount
         ]);
         static::bookingDate($booking, $dateId);
         static::bookkeeping($booking);
@@ -219,7 +224,7 @@ class BookingService extends SetterService
     public static function getCurrencyCode(Booking $booking, bool $isCodeInUpperCase)
     {
         $agency = Agency::where('id', $booking->agency_id)->first();
-        $currencySymbol = $agency->currency ?? '$';
+        $currencySymbol = $agency->currency_symbol ?? '$';
         $cacheKey = $agency->domain . '_currency_code';
 
         $requiredFormattedCurrencyCode = 'usd';
@@ -227,21 +232,17 @@ class BookingService extends SetterService
         return $isCodeInUpperCase ? strtoupper($requiredFormattedCurrencyCode) : $requiredFormattedCurrencyCode;
     }
 
-    public static function getCodeBasedOnSymbol($symbol)
+    public static function getCodeBasedOnSymbol($symbol = null)
     {
-        $path = public_path('js/currencies.json');
-        $currencies = \File::get($path);
-        $currencyJson = json_decode($currencies, true);
-
-        $currencyCode = 'usd';
-        foreach ($currencyJson as $currency) {
-            if ($currency['symbol'] === $symbol) {
-                $currencyCode = $currency['code'];
-                break;
-            }
+        // Getting the currency code of agency's currency
+        $agency = auth()->check() ? userAgency() : agency();
+        $currencyId = data_get($agency, 'currencySetting.currency_id');
+        if($currencyId){
+            $currency = Currency::where('id', $currencyId)->first();
+            $currencyCode = $currency ? $currency->code : 'USD';
+        }else{
+            $currencyCode = 'USD';
         }
-        $domain = auth()->check() ? userAgency('domain') : agency('domain');
-        $cacheKey = $domain . '_currency_code';
         return $currencyCode;
     }
 
@@ -259,18 +260,29 @@ class BookingService extends SetterService
 
     public static function getAvailablePax($trip, $tripDate, $startingDate, $getBookedCount = false)
     {
-        $bookingsCount = self::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate);
-        $totalPax = $tripDate->total_pax;
+//        $bookingsCount = self::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate);
+        $startAt       = $startingDate."00:00:00";
+
+        if (!isset(static::$dateAvailableBookingCount)) {
+            static::$dateAvailableBookingCount = DB::table('trip_booking_status')
+                ->where([
+                    'trip_id' => $tripDate->trip_id,
+                    'trip_date_id' => $tripDate->id,
+                ])
+                ->get();
+        }
+
+        $bookingsCount = static::$dateAvailableBookingCount
+            ->where('starts_at', $startAt)
+            ->first()
+            ->booking_count ?? 0;
+        $totalPax      = $tripDate->total_pax;
+
         // Setting the max pax of primary category if max pax of date is not set
         if (!isset($tripDate->total_pax)) {
-            $primaryCategory = TripPriceCategory::where('agency_id', auth()->check() ? userAgency('id') : agency('id'))
-                ->where('is_default', true)
-                ->first();
-            $primaryCategoryPrice = $primaryCategory ? TripPrice::where('trip_price_category_id', $primaryCategory->id)
-                ->where('trip_id', $trip->id)
-                ->first() : null;
-            $totalPax = $primaryCategoryPrice ? $primaryCategoryPrice->max_pax : null;
+            $totalPax = $trip->defaultCategoryPrice ? $trip->defaultCategoryPrice->max_pax : null;
         }
+
         // If total pax is 0, then availability count is 0
         if ($tripDate->total_pax == 0) {
             $availabilityCount = $tripDate->total_pax;

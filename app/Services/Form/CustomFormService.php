@@ -53,7 +53,7 @@ class CustomFormService
         }
     }
 
-    public function showClient($inquiryForm, $soldOutForm=null)
+    public function showClient($inquiryForm, $soldOutForm=null, $button_label='Submit')
     {
         try {
             $form = CustomForm::query()
@@ -75,8 +75,9 @@ class CustomFormService
                     ->with('siteKey',$siteKey)
                     ->with('recaptchaVersion',$recaptchaVersion)
                     ->with('soldOutForm',$soldOutForm)
+                    ->with('button_label',$button_label)
                     ->render();
-                return ['siteKey'=>$siteKey, 'recaptchaVersion'=>$recaptchaVersion, 'title'=>$form->title, 'form'=>$formData, 'button_label'=>$inquiryForm->button_label];
+                return ['siteKey'=>$siteKey, 'recaptchaVersion'=>$recaptchaVersion, 'title'=>$form->title, 'form'=>$formData, 'button_label'=>$inquiryForm->button_label, 'button_label_mobile'=>$inquiryForm->button_label_mobile];
             }
         } catch (\Exception $e) {
             DB::rollBack();
@@ -207,7 +208,13 @@ class CustomFormService
 
         $blocks              = collect(data_get($description, 'blocks'))->each(function ($block) use ($agencyId, $renderForFrontend) {
             if ($block->type === "customForm") {
-                $customFormFields = $this->customFormFields("id", $block->data?->customFormId, $agencyId);
+                $customFormId = $block->data?->customFormId;
+                $customFormFields = $this->customFormFields("id", $customFormId, $agencyId);
+                $customForm = CustomForm::select('button_label')->find($customFormId);
+                $button_label = 'Submit';
+                if($customForm){
+                    $button_label = $customForm->button_label;
+                }
                 $siteKey          = null;
                 $recaptchaVersion = null;
                 if ($renderForFrontend) {
@@ -217,7 +224,7 @@ class CustomFormService
                         $recaptchaVersion = $feature->is_reCaptcha_enabled ? json_decode($feature->reCaptcha_version)->value : null;
                     }
                 }
-                $block->data->html = view("fields", compact('customFormFields', 'renderForFrontend', 'siteKey', 'recaptchaVersion'))->render();
+                $block->data->html = view("fields", compact('customFormFields', 'renderForFrontend', 'siteKey', 'recaptchaVersion', 'button_label'))->render();
             }
             if ($block->type === "customerReview") {
                 $selectedReviews = $block->data?->customerReviewIds??[];
@@ -253,6 +260,7 @@ class CustomFormService
         $page = request()->has('page') ? request('page') : 1;
         $reviews = RatingReview::query()
             ->with(['images', 'trips'])
+            ->where('disable_review', false)
             ->where(['agency_id' => agency('id'), 'type' => $selectedReview])
             ->latest()
             ->paginate($perPage, ['*'], 'page', $page);
@@ -279,6 +287,7 @@ class CustomFormService
         $page = request()->has('page') ? request('page') : 1;
         $reviews = RatingReview::query()
             ->with(['images', 'trips'])
+            ->where('disable_review', false)
             ->where(['agency_id' => agency('id'), 'type' => $selectedReview])
             ->latest()
             ->paginate($perPage, ['*'], 'page', $page);
@@ -315,8 +324,8 @@ class CustomFormService
     public function emailDetail($agencyId)
     {
         $details = [[
-            'label'  => 'notification@tripcart.com',
-            'id' => 'notification@tripcart.com',
+            'label'  => 'notification@ontripcart.com',
+            'id' => 'notification@ontripcart.com',
         ]];
         $emailIntegration = EmailIntegration::query()
             ->select(['id', 'sender_email'])

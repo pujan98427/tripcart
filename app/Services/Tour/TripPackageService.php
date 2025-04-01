@@ -2,6 +2,7 @@
 
 namespace App\Services\Tour;
 
+use App\CacheService\TripCacheService;
 use App\Enums\GroupDiscountType;
 use App\Enums\TripPackageType;
 use App\Models\Galleryable;
@@ -46,8 +47,7 @@ class TripPackageService
                 }
 
                 $package = TripPackage::query()->updateOrCreate([
-//                    'id'   => $packageData['general']['slug'],
-                    'slug' => ($packageData['general']['slug']) ??  Str::random(),
+                    'slug' => ($packageData['general']['slug']) ?? Str::uuid()->toString(),
                 ],[
                     'trip_id'     => $trip->id,
                     'name'        => $packageData['general']['name'],
@@ -125,6 +125,9 @@ class TripPackageService
             ]);
 
             DB::commit();
+            if (!$trip->wasRecentlyUpdated) {
+                app(TripCacheService::class)->updateCache($trip);
+            }
             return true;
         } catch (\Exception $e) {
             DB::rollBack();
@@ -160,7 +163,7 @@ class TripPackageService
                 'slug' => Str::random(),
                 'starting_at' => now(),
                 'total_pax' => null,
-                'cutoff_time' => 2,
+                'cutoff_time' => '',
                 'cutoff_type' => 'day',
                 'repeat_enabled' => true,
                 'repeats' => json_encode([

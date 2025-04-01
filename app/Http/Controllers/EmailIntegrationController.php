@@ -55,6 +55,7 @@ class EmailIntegrationController extends Controller
                 'port'      => $request->integration_data['port'],
                 'username'  => $request->integration_data['username'],
                 'password'  => $request->integration_data['password'],
+                'encryption' => $request->integration_data['encryption'],
             ]);
             // add sendGrid after adding it
         } elseif ($request->integration_type == 'sendgrid') {
@@ -94,7 +95,7 @@ class EmailIntegrationController extends Controller
             Config::set('mail.mailers.smtp.port', $smtpConfig["port"]);
             Config::set('mail.mailers.smtp.username', $smtpConfig["username"]);
             Config::set('mail.mailers.smtp.password', $smtpConfig["password"]);
-            Config::set('mail.mailers.smtp.encryption', 'tls');
+            Config::set('mail.mailers.smtp.encryption', $smtpConfig["encryption"]);
             Config::set('mail.from.address', $request->sender_email ?? auth()->user()->email);
             Config::set('mail.from.name', $request->sender_name ?? auth()->user()->name);
         } else {

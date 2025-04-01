@@ -66,13 +66,13 @@
                 </h2>
             @endif
 
-            <div
-                class="space-y-6 mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description"
-            >
+           
                 @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-                    <p>{{ $layout_settings[4]->value }}</p>
+                    <p class="mt-6 textarea-content about-description ">
+                        {!! nl2br(e($layout_settings[4]->value)) !!}
+                    </p>
                 @endif
-            </div>
+            
             @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
                 <x-button
                     link="true"

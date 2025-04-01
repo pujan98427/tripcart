@@ -23,6 +23,7 @@ use App\Models\TripExtraService;
 use App\Models\TripRoomSetting;
 use App\Repositories\TripRepository;
 use App\Response\ApiResponse;
+use App\Services\BrevoService;
 use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
@@ -44,6 +45,13 @@ class TripController extends Controller
 
     public function index(Request $request)
     {
+        $tripCount = Trip::where('agency_id', userAgency('id'))->where('initial_factory', 0)->count();
+
+        if ($tripCount >= 1 && $tripCount < 2 && !userAgency()->setup_widget_complete) {
+            $brevo = new BrevoService(config('travel-sass.trip_cart_user_list_id'));
+            $agency = userAgency();
+            $res = $brevo->updateTourStatus($agency->user->email);
+        }
         return TripResource::collection(Trip::filteredTripList());
     }
 
@@ -79,7 +87,7 @@ class TripController extends Controller
 
     public function checkIfTripExists(string $slug)
     {
-        $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
+        $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->exists();
 
         if (!$trip) {
             return ApiResponse::error([], "Trip Not Found");
@@ -201,6 +209,7 @@ class TripController extends Controller
                     $validatedData['difficulty_level_id'] = $difficulty->id;
                 }
             }
+            $validatedData['is_sticky']       = $request->has('is_sticky') ? $request->is_sticky : false;
             $validatedData['initial_factory'] = false;
             $validatedData['age_range']       = json_decode(
                 $request->age_range,
@@ -310,6 +319,7 @@ class TripController extends Controller
             if (request()->has('services')) {
                 $services = request()->services;
                 if ($trip = Trip::where(['slug' => $trip_slug, 'agency_id' => userAgency('id')])->first()) {
+                    updatePublishedOn(request()->has('published_on') ? request()->published_on : '', $trip->id);
                     DB::table('trip_extra_services')->where('trip_id', $trip->id)->delete();
                     foreach ($services as $index => $service) {
                         if ($extraService = ExtraService::where(['slug' => $service, 'agency_id' => userAgency('id')])->first()) {
@@ -375,7 +385,8 @@ class TripController extends Controller
         if ($trip) {
             $trip->fill([
                 'other_info'   => $request->other_info,
-                'is_published' => booleanValToNum($request->is_published)
+                'is_published' => booleanValToNum($request->is_published),
+                'published_on' => $request->has('published_on') ? $request->published_on : ''
             ])->save();
             return ApiResponse::created('Other info stored successfully', Response::HTTP_OK);
         } else {
@@ -503,8 +514,8 @@ class TripController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
-
-        foreach ($request->all() as $room) {
+        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
+        foreach ($request->tripRooms as $room) {
             TripRoomSetting::updateOrCreate([
                 'trip_id'                => $trip->id,
                 'global_room_setting_id' => $room['global_room_setting_id'],
@@ -565,7 +576,7 @@ class TripController extends Controller
             'checkout_message' => $request->checkoutMessage,
             'deposit_for_late_bookings' => $request->depositForLateBookings,
             'discount_on_full_payment' => $request->discountOnFullPayment,
-            'discount_on_full_payment_value' => $request->discountOnFullPaymentValue,
+            'discount_on_full_payment_value' => $request->discountOnFullPaymentValue ?? 0,
             'discount_on_full_payment_description' => $request->discountOnFullPaymentDescription,
         ]);
         return ApiResponse::success([], 'Deposit payment settings saved successfully.');

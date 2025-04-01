@@ -20,6 +20,12 @@ import { createToaster } from "@/toast";
 import { deleteSinglePost } from "@/services/post";
 import { Image } from "@/services/gallery/types";
 import PreviewLink from "@/components/PreviewLink.vue";
+import VueDatePicker from "@vuepic/vue-datepicker";
+import "@vuepic/vue-datepicker/dist/main.css";
+import moment from "moment";
+import DateSvg from "@/svgs/DateSvg.vue";
+import { onClickOutside } from "@vueuse/core";
+import SwitchToggle from "@/components/SwitchToggle.vue";
 
 const { emitEvent } = useEventBus();
 const expandDropdown = ref<boolean>(false);
@@ -97,32 +103,19 @@ const props = defineProps<{
     authors?: [];
     postCategories?: [];
 }>();
-
-const emitAfterClickOutside = (event) => {
-    const classNames = [
-        ".postSetting",
-        ".postSettingIcon",
-        ".post-image-modal",
-        ".image-delete-button",
-        ".category-create-modal",
-        ".image-selector-modal",
-        ".delete-modal",
-    ];
-    const isOutside = classNames.every(
-        (className) => !event.target.closest(className),
-    );
-    if (isOutside) {
-        expandDropdown.value = false;
-    }
+const publishedOn = ref(props.formData.published_on ?? new Date());
+const isSticky = ref(props.formData.is_sticky ?? false);
+const postSettingDropdownRef = ref(null);
+onClickOutside(postSettingDropdownRef, (event) => {
+    expandDropdown.value = false;
+});
+const updatePublishedOn = (date: string) => {
+    props.formData.published_on = moment(date).format("DD MMM, YYYY");
+};
+const handleStickyChange = (value) => {
+    props.formData.is_sticky = value;
 };
 
-onMounted(() => {
-    window.addEventListener("click", emitAfterClickOutside, false);
-});
-
-onUnmounted(() => {
-    window.removeEventListener("click", emitAfterClickOutside, false);
-});
 </script>
 
 <template>
@@ -140,8 +133,7 @@ onUnmounted(() => {
         </router-link>
 
         <div class="flex items-center justify-end gap-4">
-            <PreviewLink v-if="!createMode" :url="postUrl" :darkColor="true"  />
-            
+            <PreviewLink v-if="!createMode" :url="postUrl" :darkColor="true" />
 
             <button
                 v-if="!createMode"
@@ -191,6 +183,7 @@ onUnmounted(() => {
                         :pointedArrow="false"
                         class="min-w-[295px] postSetting top-[calc(100%_+_29px)] showSetting right-0 z-10 px-4 transition-[max-height] duration-10000 ease-in-out"
                         :class="expandDropdown ? '' : 'hideSetting'"
+                        ref="postSettingDropdownRef"
                     >
                         <div class="post-sidebar">
                             <fieldset>
@@ -318,6 +311,44 @@ onUnmounted(() => {
                                         <span></span>
                                     </template>
                                 </v-select>
+                            </fieldset>
+                            <div class="border-b border-base-20 my-4"></div>
+                            <fieldset>
+                                <label
+                                    class="text-sm inline-flex gap-3 font-semibold text-base-100"
+                                    for=""
+                                >
+                                    <DateSvg class="text-base-50" />
+                                    Date
+                                </label>
+                                <div
+                                    class="flex items-center gap-1.5 flex-1 mt-2"
+                                >
+                                    <vue-date-picker
+                                        :max-date="new Date()"
+                                        placeholder="Select starting date..."
+                                        :enable-time-picker="false"
+                                        class="w-full max-w-[336px] text-sm"
+                                        format="yyyy-MM-dd"
+                                        v-model="publishedOn"
+                                        @update:model-value="updatePublishedOn"
+                                    />
+                                </div>
+                            </fieldset>
+                            <div class="border-b border-base-20 my-4"></div>
+                            <fieldset class="flex items-center justify-between">
+                                <label
+                                    class="text-sm flex-1 font-semibold text-base-100"
+                                    for=""
+                                >
+                                    Make Sticky
+                                </label>
+                                <div class="">
+                                    <SwitchToggle
+                                        v-model="isSticky"
+                                        @update:modelValue="handleStickyChange"
+                                    />
+                                </div>
                             </fieldset>
                             <div v-if="btnText == 'Update'">
                                 <div class="border-b border-base-20 my-4"></div>

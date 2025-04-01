@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\CacheService\TripCacheService;
 use App\Enums\GroupDiscountType;
 use App\Enums\TripPackageType;
 use App\Http\Controllers\Controller;
@@ -74,6 +75,7 @@ class PriceController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
+        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
 
         $success = $this->packageService->storePackages($trip, $request->all());
 
@@ -94,6 +96,7 @@ class PriceController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
+        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
 
         try {
             DB::beginTransaction();
@@ -196,10 +199,13 @@ class PriceController extends Controller
             $trip->update([
                 'is_published' => booleanValToNum($request->is_published),
                 'deposit_type' => $request->deposit_type,
-                'deposit_value' => $request->deposit_value
+                'deposit_value' => $request->deposit_value,
+                'package_type' => TripPackageType::SINGLE->value
             ]);
-
             DB::commit();
+            if (!$trip->wasRecentlyUpdated) {
+                app(TripCacheService::class)->updateCache($trip);
+            }
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Trip price creation failed: ' . $e->getMessage());

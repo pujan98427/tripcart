@@ -46,6 +46,8 @@ class Payment extends ActionRequest
                 ],
             ];
 
+            \Log::info("Request: " . json_encode($request));
+
             $payload = [
                 "request" => $request,
                 "iss" => SecurityData::$AccessToken,
@@ -55,6 +57,8 @@ class Payment extends ActionRequest
                 "nbf" => $now->unix(),
                 "exp" => $now->addHour()->unix(),
             ];
+
+            \Log::info("Payload: " . json_encode($payload));
 
             $stringPayload = json_encode($payload);
             $signingKey = $this->GetPrivateKey($merchantSigningPrivateKey);

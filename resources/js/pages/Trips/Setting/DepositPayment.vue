@@ -209,7 +209,7 @@ interface validationErrorsType {
                     >
                         <div class="flex flex-col tablet-md:flex-row gap-4">
                             <div
-                                class="basis-[250px] inline-flex items-center gap-1.5"
+                                class="min-w-[280px]"
                             >
                                 <label
                                     for="currency"
@@ -218,224 +218,197 @@ interface validationErrorsType {
                                     Accept Deposit Payment
                                 </label>
                             </div>
-                            <div class="w-full flex items-center space-x-4">
+                            <div class="flex-1">
                                 <switch-toggle v-model="acceptDepositPayment" />
                             </div>
                         </div>
 
-                        <div
-                            class="flex flex-col tablet-md:flex-row gap-4"
-                            v-if="acceptDepositPayment"
-                        >
+                        <div v-if="acceptDepositPayment">
                             <div
-                                class="basis-[250px] inline-flex items-center gap-1.5"
+                                class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg"
                             >
-                                <label
-                                    for="currency"
-                                    class="text-sm font-semibold text-base-100"
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap-4"
                                 >
-                                    Select Deposit Type
-                                </label>
-                            </div>
-                            <div class="w-full flex items-center space-x-4">
-                                <RadioToggle
-                                    v-model="depositType"
-                                    name="customForm"
-                                    label="Percentage"
-                                    value="percentage"
-                                ></RadioToggle>
-                                <RadioToggle
-                                    v-model="depositType"
-                                    name="customForm"
-                                    label="Fixed Amount"
-                                    value="fixed_amount"
-                                ></RadioToggle>
-
-                                <ValidationError
-                                    :errors="validationErrors.depositType"
-                                />
-                            </div>
-                        </div>
-
-                        <div
-                            class="flex flex-col tablet-md:flex-row gap-4"
-                            v-if="acceptDepositPayment"
-                        >
-                            <div
-                                class="basis-[250px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    for="currency"
-                                    class="text-sm font-semibold text-base-100"
-                                >
-                                    Deposit
-                                    <span
-                                        v-text="
-                                            depositType === 'percentage'
-                                                ? 'Percentage'
-                                                : 'Fixed Amount'
-                                        "
-                                    ></span>
-                                </label>
-                            </div>
-                            <div class="w-full">
-                                <div class="flex max-w-[155px]">
-                                    <span
-                                        class="border border-base-30 rounded-l-lg px-3 font-medium py-2"
-                                        v-if="depositType !== 'percentage'"
-                                        >{{ currency }}</span
+                                    <div
+                                        class="basis-[250px] inline-flex items-center gap-1.5"
                                     >
-                                    <Input
-                                        v-model.number="depositValue"
-                                        class="remove-spin-button"
-                                        type="number"
-                                        :class="
-                                            depositType === 'percentage'
-                                                ? 'rounded-r-[0]'
-                                                : 'rounded-l-[0]'
-                                        "
-                                    />
-                                    <span
-                                        class="border border-base-30 rounded-r px-3 font-medium py-2"
-                                        v-if="depositType === 'percentage'"
-                                        >%</span
-                                    >
-                                </div>
-                                <ValidationError
-                                    :errors="validationErrors.depositValue"
-                                />
-                            </div>
-                        </div>
-
-                        <div
-                            class="flex flex-col tablet-md:flex-row gap-4"
-                            v-if="acceptDepositPayment"
-                        >
-                            <div
-                                class="basis-[250px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    for="currency"
-                                    class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
-                                >
-                                    Due Payment Reminder
-                                    <span
-                                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                    >
-                                        <HelpToolSvg />
-                                        <ToolTip
-                                            class="!z-[99999]"
-                                            :centerMode="true"
-                                            :bottomMode="true"
-                                        >
-                                            This feature sets when automated
-                                            reminders are sent before a payment
-                                            is due.
-                                        </ToolTip>
-                                    </span>
-                                </label>
-                            </div>
-                            <div class="w-full">
-                                <div class="flex max-w-[155px]">
-                                    <div class="bg-base-20 rounded w-full">
-                                        <Input
-                                            v-model.number="duePaymentReminder"
-                                            class="remove-spin-button max-w-[80px] !rounded border-r-0 !rounded-r-[0]"
-                                            type="number"
-                                        />
                                         <label
-                                            class="text-sm py-2.5 px-3.5"
-                                            for=""
-                                            >Day(s)</label
+                                            for="currency"
+                                            class="text-sm font-semibold text-base-100"
                                         >
+                                            Select Deposit Type
+                                        </label>
+                                    </div>
+                                    <div
+                                        class="w-full flex items-center space-x-4"
+                                    >
+                                        <RadioToggle
+                                            v-model="depositType"
+                                            name="customForm"
+                                            label="Percentage"
+                                            value="percentage"
+                                        ></RadioToggle>
+                                        <RadioToggle
+                                            v-model="depositType"
+                                            name="customForm"
+                                            label="Fixed Amount"
+                                            value="fixed_amount"
+                                        ></RadioToggle>
+                                        <ValidationError
+                                            :errors="
+                                                validationErrors.depositType
+                                            "
+                                        />
                                     </div>
                                 </div>
-                                <ValidationError
-                                    :errors="
-                                        validationErrors.duePaymentReminder
-                                    "
-                                />
-                            </div>
-                        </div>
-
-                        <div
-                            class="flex flex-col tablet-md:flex-row gap-4"
-                            v-if="acceptDepositPayment"
-                        >
-                            <div
-                                class="basis-[250px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    for="currency"
-                                    class="text-sm font-semibold text-base-100"
-                                >
-                                    Checkout Message
-                                </label>
-                            </div>
-                            <div class="w-full">
-                                <Input
-                                    v-model.text="checkoutMessage"
-                                    class="remove-spin-button rounded-r-[0]"
-                                    type="text"
-                                />
-                                <ValidationError
-                                    :errors="validationErrors.checkoutMessage"
-                                />
-                            </div>
-                        </div>
-
-                        <div
-                            class="flex flex-col tablet-md:flex-row gap-4"
-                            v-if="acceptDepositPayment"
-                        >
-                            <div
-                                class="basis-[250px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    for="currency"
-                                    class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
-                                >
-                                    Deposit for Late Bookings
-                                    <span
-                                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                    >
-                                        <HelpToolSvg />
-                                        <ToolTip
-                                            class="!z-[99999]"
-                                            :centerMode="true"
-                                            :bottomMode="true"
-                                        >
-                                            This feature hides the deposit
-                                            payment option for bookings made
-                                            within the set due payment reminder
-                                            days, ensuring full payment is
-                                            required.
-                                        </ToolTip>
-                                    </span>
-                                </label>
-                            </div>
-                            <div class="flex items-center w-full space-x-4">
-                                <switch-toggle
-                                    v-model="depositForLateBookings"
-                                />
-                            </div>
-                        </div>
-
-                        <div class="border-t border-base-20 mt-6 mb-8"></div>
-
-                        <div
-                            class="relative border border-base-20 rounded-2xl p-1"
-                        >
-                            <!--v-if-->
-                            <div class="space-y-5 px-6 pt-4 pb-6">
                                 <div
-                                    class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                    class="flex flex-col tablet-md:flex-row gap-4"
                                 >
-                                    <div class="basis-[280px]">
+                                    <div
+                                        class="basis-[250px] inline-flex items-center gap-1.5"
+                                    >
                                         <label
-                                            class="text-sm font-medium text-base-100"
-                                            for="package_type"
-                                            >Discount on Full Payment
+                                            for="currency"
+                                            class="text-sm font-semibold text-base-100"
+                                        >
+                                            Deposit
+                                            <span
+                                                v-text="
+                                                    depositType === 'percentage'
+                                                        ? 'Percentage'
+                                                        : 'Fixed Amount'
+                                                "
+                                            ></span>
+                                        </label>
+                                    </div>
+                                    <div class="w-full">
+                                        <div class="flex max-w-[155px]">
+                                            <span
+                                                class="border border-base-30 rounded-l-lg px-3 font-medium py-2"
+                                                v-if="
+                                                    depositType !== 'percentage'
+                                                "
+                                                >{{ currency }}</span
+                                            >
+                                            <Input
+                                                v-model.number="depositValue"
+                                                class="remove-spin-button"
+                                                type="number"
+                                                :class="
+                                                    depositType === 'percentage'
+                                                        ? 'rounded-r-[0]'
+                                                        : 'rounded-l-[0]'
+                                                "
+                                            />
+                                            <span
+                                                class="border border-base-30 rounded-r px-3 font-medium py-2"
+                                                v-if="
+                                                    depositType === 'percentage'
+                                                "
+                                                >%</span
+                                            >
+                                        </div>
+                                        <ValidationError
+                                            :errors="
+                                                validationErrors.depositValue
+                                            "
+                                        />
+                                    </div>
+                                </div>
+                                <div
+                                    class="border-t border-base-20 mt-6 mb-8"
+                                ></div>
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap-4"
+                                >
+                                    <div
+                                        class="basis-[250px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="currency"
+                                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                                        >
+                                            Due Payment Reminder
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="!z-[99999]"
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >
+                                                    This feature sets when
+                                                    automated reminders are sent
+                                                    before a payment is due.
+                                                </ToolTip>
+                                            </span>
+                                        </label>
+                                    </div>
+                                    <div class="w-full">
+                                        <div class="flex max-w-[155px]">
+                                            <div
+                                                class="bg-base-20 rounded w-full"
+                                            >
+                                                <Input
+                                                    v-model.number="
+                                                        duePaymentReminder
+                                                    "
+                                                    class="remove-spin-button max-w-[80px] !rounded border-r-0 !rounded-r-[0]"
+                                                    type="number"
+                                                />
+                                                <label
+                                                    class="text-sm py-2.5 px-3.5"
+                                                    for=""
+                                                    >Day(s)</label
+                                                >
+                                            </div>
+                                        </div>
+                                        <ValidationError
+                                            :errors="
+                                                validationErrors.duePaymentReminder
+                                            "
+                                        />
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap-4"
+                                >
+                                    <div
+                                        class="basis-[250px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="currency"
+                                            class="text-sm font-semibold text-base-100"
+                                        >
+                                            Checkout Message
+                                        </label>
+                                    </div>
+                                    <div class="w-full">
+                                        <Input
+                                            v-model.text="checkoutMessage"
+                                            class="remove-spin-button rounded-r-[0]"
+                                            type="text"
+                                        />
+                                        <ValidationError
+                                            :errors="
+                                                validationErrors.checkoutMessage
+                                            "
+                                        />
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap-4"
+                                >
+                                    <div
+                                        class="basis-[250px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="currency"
+                                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                                        >
+                                            Deposit for Late Bookings
                                             <span
                                                 class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                             >
@@ -446,119 +419,158 @@ interface validationErrorsType {
                                                     :bottomMode="true"
                                                 >
                                                     This feature hides the
-                                                    discount on full payment
-                                                    option for bookings,
+                                                    deposit payment option for
+                                                    bookings made within the set
+                                                    due payment reminder days,
                                                     ensuring full payment is
                                                     required.
                                                 </ToolTip>
                                             </span>
                                         </label>
                                     </div>
-                                    <div class="flex-1 space-x-4">
-                                        <SwitchToggle
-                                            v-model="discountOnFullPayment"
+                                    <div
+                                        class="flex items-center w-full space-x-4"
+                                    >
+                                        <switch-toggle
+                                            v-model="depositForLateBookings"
                                         />
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-base-20 mt-6 mb-8"></div>
+
+                        <div
+                            class="flex flex-col tablet-md:flex-row gap-4"
+                        >
+                            <div class="min-w-[280px]">
+                                <label
+                                    class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                                    for="package_type"
+                                    >Discount on Full Payment
+                                    <span
+                                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                    >
+                                        <HelpToolSvg />
+                                        <ToolTip
+                                            class="!z-[99999]"
+                                            :centerMode="true"
+                                            :bottomMode="true"
+                                        >
+                                            Offer travelers a discount when they
+                                            pay the full trip amount while
+                                            booking. Enable to set a discount
+                                            percentage.
+                                        </ToolTip>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="flex-1">
+                                <SwitchToggle v-model="discountOnFullPayment" />
+                            </div>
+                        </div>
+                        <div
+                            class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg"
+                            v-if="discountOnFullPayment"
+                        >
+                            <div
+                                class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                            >
                                 <div
-                                    class="bg-base-20 space-y-4 p-6 rounded-2xl"
-                                    v-if="discountOnFullPayment"
+                                    class="basis-[280px] inline-flex items-center gap-1.5"
                                 >
-                                    <div
-                                        class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                    <label
+                                        for="currency"
+                                        class="flex items-center gap-1 text-sm font-semibold text-base-100"
                                     >
-                                        <div
-                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                        Discount
+                                        <span
+                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                         >
-                                            <label
-                                                for="currency"
-                                                class="text-sm font-medium text-base-100"
+                                            <HelpToolSvg />
+                                            <ToolTip
+                                                class="!z-[99999]"
+                                                :centerMode="true"
+                                                :bottomMode="true"
                                             >
-                                                Discount
-                                                <span
-                                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                                >
-                                                    <HelpToolSvg />
-                                                    <ToolTip
-                                                        class="!z-[99999]"
-                                                        :centerMode="true"
-                                                        :bottomMode="true"
-                                                    >
-                                                    </ToolTip>
-                                                </span>
-                                            </label>
-                                        </div>
-                                        <div class="flex-1">
-                                            <div
-                                                class="flex items-center bg-white gap-1.5 max-w-[320px] px-1 rounded border border-base-30"
-                                            >
-                                                <span
-                                                    v-if="
-                                                        depositType !==
-                                                            'percentage' &&
-                                                        currency.length > 0
-                                                    "
-                                                    class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                                    >{{ currency }}</span
-                                                >
-                                                <Input
-                                                    id="full_payment_discount"
-                                                    class="w-full border-transparent h-[42px] remove-spin-button"
-                                                    type="number"
-                                                    v-model="
-                                                        discountOnFullPaymentValue
-                                                    "
-                                                />
-                                                <span
-                                                    class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                                    >%</span
-                                                >
-                                            </div>
-                                            <ValidationError
-                                                :errors="
-                                                    validationErrors.discountOnFullPaymentValue
-                                                "
-                                            />
-                                        </div>
+                                                Enter the full payment discount
+                                                percentage travelers will
+                                                receive.
+                                            </ToolTip>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="flex-1">
+                                    <div
+                                        class="flex items-center bg-white gap-1.5 max-w-[320px] px-1 rounded border border-base-30"
+                                    >
+                                        <span
+                                            v-if="
+                                                depositType !== 'percentage' &&
+                                                currency.length > 0
+                                            "
+                                            class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                            >{{ currency }}</span
+                                        >
+                                        <Input
+                                            id="full_payment_discount"
+                                            class="w-full border-transparent h-[42px] remove-spin-button"
+                                            type="number"
+                                            v-model="discountOnFullPaymentValue"
+                                        />
+                                        <span
+                                            class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                            >%</span
+                                        >
                                     </div>
-                                    <div
-                                        class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                    <ValidationError
+                                        :errors="
+                                            validationErrors.discountOnFullPaymentValue
+                                        "
+                                    />
+                                </div>
+                            </div>
+                            <div
+                                class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                            >
+                                <div
+                                    class="basis-[280px] inline-flex items-center gap-1.5"
+                                >
+                                    <label
+                                        for="currency"
+                                        class="flex items-center gap-1 text-sm font-medium text-base-100"
                                     >
-                                        <div
-                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                        Description
+                                        <span
+                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                         >
-                                            <label
-                                                for="currency"
-                                                class="text-sm font-medium text-base-100"
+                                            <HelpToolSvg />
+                                            <ToolTip
+                                                class="!z-[99999]"
+                                                :centerMode="true"
+                                                :bottomMode="true"
                                             >
-                                                Description
-                                                <span
-                                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                                >
-                                                    <HelpToolSvg />
-                                                    <ToolTip
-                                                        class="!z-[99999]"
-                                                        :centerMode="true"
-                                                        :bottomMode="true"
-                                                    >
-                                                    </ToolTip>
-                                                </span>
-                                            </label>
-                                        </div>
-                                        <div class="flex-1">
-                                            <div
-                                                class="flex items-center bg-white gap-1.5 px-1 rounded border border-base-30"
-                                            >
-                                                <Input
-                                                    id="full_payment_discount"
-                                                    class="w-full border-transparent h-[42px] remove-spin-button"
-                                                    type="text"
-                                                    v-model="
-                                                        discountOnFullPaymentDescription
-                                                    "
-                                                />
-                                            </div>
-                                        </div>
+                                                Provide additional details about
+                                                the discount, such as
+                                                eligibility, terms, or
+                                                restrictions.
+                                            </ToolTip>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="flex-1">
+                                    <div
+                                        class="flex items-center bg-white gap-1.5 px-1 rounded border border-base-30"
+                                    >
+                                        <Input
+                                            id="full_payment_discount"
+                                            class="w-full border-transparent h-[42px] remove-spin-button"
+                                            type="text"
+                                            v-model="
+                                                discountOnFullPaymentDescription
+                                            "
+                                        />
                                     </div>
                                 </div>
                             </div>

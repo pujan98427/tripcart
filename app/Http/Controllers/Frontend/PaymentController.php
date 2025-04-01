@@ -13,6 +13,8 @@ use App\Models\Bookkeeping;
 use App\Models\Client\ClientUser;
 use App\Models\Coupon;
 use App\Models\CouponUseLog;
+use App\Models\EmailIntegration;
+use Illuminate\Support\Facades\Config;
 use App\Models\ExtraServiceItem;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
@@ -99,7 +101,7 @@ class PaymentController extends Controller
             return redirect(route('trip.detail', $payment->booking->trip->slug));
         }
 
-//        if payment is due payment, then update the booking as paid and redirect to client dashboard
+        //        if payment is due payment, then update the booking as paid and redirect to client dashboard
         if ($paymentDetail && $paymentDetail->is_due_payment) {
             return $this->handleDuePaymentSuccess($paymentDetail);
         }
@@ -139,7 +141,7 @@ class PaymentController extends Controller
             // if payment is PayPal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
             $paymentGatewayType = $paymentDetail->paymentGateway->type;
 
-            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource", "authorize_net", "himalayan_bank","xendit"]))) {
+            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource", "authorize_net", "himalayan_bank", "xendit", "global_ime", "razor_pay"]))) {
                 $booking->paid_amount = $booking->deposit_amount;
                 if ($booking->deposit_amount == 0) {
                     $booking->paid_amount = $booking->amount;
@@ -188,11 +190,11 @@ class PaymentController extends Controller
                 return redirect()->to(route('payments.fail'));
             }
 
-            $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->select('name','id')->first();
+            $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->select('name', 'id')->first();
             $paymentLabelData = PaymentLabel::where('payment_gateway_id', $paymentProcessor->id)->where('agency_id', $agency->id)->first();
             if ($paymentLabelData) {
                 $paymentLabel = $paymentLabelData->payment_label;
-            }else{
+            } else {
                 $paymentLabel = $paymentProcessor->name;
             }
             $currency = $agency->currency;
@@ -235,17 +237,48 @@ class PaymentController extends Controller
         }
     }
 
-    private function makeClientUser($booking=[])
+    private function makeClientUser($booking = [])
     {
         try {
-            if($booking){
+            if ($booking) {
                 $agency = $booking->agency;
                 $traveler = $booking->travellers->first();
-                $clientUser = ClientUser::where(['agency_id'=>$agency->id, 'email'=>$traveler->email])->first();
-                if(!$clientUser){
-                    $slug = sha1(Str::beforeLast($traveler->email, '@')."-$agency->id");
-                    $user = ClientUser::create(['agency_id'=>$agency->id,'name'=>$traveler->full_name, 'email'=>$traveler->email, 'slug'=>$slug, 'phone'=>$traveler->phone, 'is_active'=>false]);
-                    $user->notify(new AccountCreationNotification($booking->agency));
+                $clientUser = ClientUser::where(['agency_id' => $agency->id, 'email' => $traveler->email])->first();
+                if (!$clientUser) {
+                    $slug = sha1(Str::beforeLast($traveler->email, '@') . "-$agency->id");
+                    $user = ClientUser::create(['agency_id' => $agency->id, 'name' => $traveler->full_name, 'email' => $traveler->email, 'slug' => $slug, 'phone' => $traveler->phone, 'is_active' => false]);
+                    $userIntegration = EmailIntegration::select([
+                        'integration_type', 'sender_name', 'sender_email'
+                    ])->where('agency_id', $agency->id)->first();
+                    if ($userIntegration) {
+                        if ($userIntegration && $userIntegration->integration_type == 'other') {
+                            $smtpConfig                           = $agency->smtp;
+                            $sender_information['sender_address'] = $userIntegration->sender_email;
+                            Config::set('mail.mailers.smtp', [
+                                'transport'  => 'smtp',
+                                'host'       => $smtpConfig->host,
+                                'port'       => $smtpConfig->port,
+                                'encryption' => $smtpConfig->encryption,
+                                'username'   => $smtpConfig->username,
+                                'password'   => $smtpConfig->password,
+                            ]);
+                        } else {
+                            $mail_config = config('travel-sass.secondary_smtp_config');
+                            $sender_information['sender_address'] = $mail_config['from_address'];
+                            Config::set('mail.mailers.smtp', [
+                                'transport'  => $mail_config['transport'],
+                                'host'       => $mail_config['host'],
+                                'port'       => $mail_config['port'],
+                                'encryption' => $mail_config['encryption'],
+                                'username'   => $mail_config['username'],
+                                'password'   => $mail_config['password'],
+                            ]);
+                            Config::set('mail.from', [
+                                'address' => $sender_information['sender_address'],
+                            ]);
+                        }
+                    }
+                    $user->notify(new AccountCreationNotification($booking->agency, $sender_information));
                 }
             }
         } catch (\Exception $e) {
@@ -277,16 +310,16 @@ class PaymentController extends Controller
     private function handleDuePaymentSuccess(Payment $payment): View
     {
         $booking = $payment->booking;
-//            remove paying_due_amount flag
+        //            remove paying_due_amount flag
         unset($booking->paying_due_amount);
         $booking->update(['is_payment_settled' => 1, 'paid_amount' => $booking->amount]);
         $agency = agency();
         $currency = $agency->currency;
-        $paymentProcessor = PaymentGateway::where('id', $payment->payment_gateway_id)->select('name','id')->first();
+        $paymentProcessor = PaymentGateway::where('id', $payment->payment_gateway_id)->select('name', 'id')->first();
         $paymentLabelData = PaymentLabel::where('payment_gateway_id', $paymentProcessor->id)->where('agency_id', $agency->id)->first();
         if ($paymentLabelData) {
             $paymentLabel = $paymentLabelData->payment_label;
-        }else{
+        } else {
             $paymentLabel = $paymentProcessor->name;
         }
         $trip = $booking->trip;
@@ -299,7 +332,7 @@ class PaymentController extends Controller
             $endsOn->addHours($trip->duration_value_day - 1);
         }
 
-//        fire DuePayment notification$notificationData = [
+        //        fire DuePayment notification$notificationData = [
         $notificationData = [
             $booking->leadTraveller->full_name,
             $payment,

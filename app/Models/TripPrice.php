@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class TripPrice extends Model
 {
-    use HasFactory, Cacheable;
+    use HasFactory;
 
     protected $table = 'trip_prices';
 

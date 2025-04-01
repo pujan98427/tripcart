@@ -976,6 +976,18 @@
                                         <div class="px-6">
                                             <div class="flex md:flex-row flex-col gap-6">
                                                 <div class="relative md:max-w-[321px] w-full">
+                                                    @if ($trip->tour_label)
+                                                        <div class="absolute top-2 right-2 bg-[#FF754C] px-2.5 py-[5px] rounded-full tour-label z-10 max-w-[calc(100%-120px)]">
+                                                            <div
+                                                                class="flex items-center gap-1.5 text-center text-[12px] font-semibold text-[rgb(var(--white-color))] leading-3 "
+                                                                >
+                                                                <span class="flex-shrink-0">
+                                                                    <x-svgs.CrownSvg />
+                                                                </span>
+                                                                <span class="truncate">{{ $trip->tour_label }}</span>
+                                                            </div>
+                                                        </div>
+                                                    @endif
                                                     @if ($trip->galleries->count() > 0)
                                                         <div id="carouselExampleCaptions{{ $trip->id }}"
                                                             class="relative slider-wrapper group z-[1] "
@@ -1069,7 +1081,7 @@
 
                                                     @if ($trip->defaultPrice !== null && $trip->defaultPrice->crossed_price)
                                                         <span
-                                                            class=" absolute top-[20px] price-badge font-semibold -left-[7px] text-[rgb(var(--white-color))] text-center text-[12px] inline-block rounded-bl-[8px]
+                                                            class=" absolute top-[20px] price-badge font-semibold -left-[7px] text-[rgb(var(--white-color))] text-[12px] inline-block rounded-bl-[8px]
                                                         before:-top-[5px] before:left-0 before:absolute before:-z-[1] before:block before:border-[4px] before:rounded-l-[30px] before:border-[#B44828] before:box-content
                                                         ">
                                                             <span
@@ -1077,7 +1089,7 @@
                                                         before:absolute before:top-[-3px] before:left-0  before:z-[2]  before:w-[7px] before:h-[5px] before:rounded-l-[20px] before:bg-[#B44828] before:box-content
                                                         "></span>
                                                             <span
-                                                                class="bg-[#FF754C] max-w-[85px] relative z-[1] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
+                                                                class="bg-[#FF754C] max-w-[150px] relative z-[1] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
                                                                 <span
                                                                     x-text="
                                                                     calculateSavingPercentage(
@@ -1091,7 +1103,7 @@
                                                     @endif
                                                 </div>
 
-                                                <div class="md:max-w-[330px] flex-1">
+                                                <div class=" flex-1">
                                                     <h2 class="text-tc_2xl tour-title">
                                                         <a href="{{ "/$seoTripSlug/$trip->slug/" }}"
                                                             aria-label="{{ $trip->name }}"
@@ -1175,7 +1187,9 @@
                                                                     <strong
                                                                         class="text-tc_sm actual-price text-[rgb(var(--base-color-100))] mb-2">
                                                                         @if ($trip->defaultPrice !== null && $trip->duration_value_day)
-                                                                            {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
+                                                                        @php $pricePerDay = ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) @endphp
+                                                                        {{ formatCurrency($pricePerDay) }}
+                                                                            {{-- {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }} --}}
                                                                         @endif
                                                                     </strong>
                                                                 @endif
@@ -1210,7 +1224,8 @@
                                                                         {{ $translations['From'] }}
                                                                         <del class="text-[#DE2D2D]">
                                                                             @if ($trip->defaultPrice !== null)
-                                                                                {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
+                                                                            {{ formatCurrency($trip->defaultPrice->crossed_price) }}
+                                                                                {{-- {{ $currency }}{{ $trip->defaultPrice->crossed_price }} --}}
                                                                             @endif
                                                                         </del>
                                                                     </p>
@@ -1218,7 +1233,8 @@
                                                                 <strong
                                                                     class="text-tc_lg price text-[rgb(var(--base-color-100))]">
                                                                     @if ($trip->defaultPrice !== null)
-                                                                        {{ $currency }}{{ $trip->defaultPrice->selling_price }}
+                                                                        {{ formatCurrency($trip->defaultPrice->selling_price) }}
+                                                                        {{-- {{ $currency }}{{ $trip->defaultPrice->selling_price }} --}}
                                                                     @endif
                                                                 </strong>
                                                                 @if ($trip->defaultPrice->crossed_price)
@@ -1226,7 +1242,8 @@
                                                                         class="text-tc_xxs cross-price font-medium text-[rgb(var(--base-color-100))]">
                                                                         {{ $translations['You save'] }}
                                                                         @if ($trip->defaultPrice !== null)
-                                                                            {{ $currency }}{{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }}
+                                                                        {{ formatCurrency($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) }}
+                                                                            {{-- {{ $currency }}{{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }} --}}
                                                                         @endif
                                                                     </p>
                                                                 @endif
@@ -1310,16 +1327,24 @@
     (function() {
         let isInitialized = false;
         const roundOffDiscount = parseInt("{{ $roundOffDiscount }}");
-    
+        window.calculateSavingPercentage = function(firstPrice, SecondPrice) {
+            if (firstPrice && SecondPrice) {
+                if (roundOffDiscount === 1) {
+                    return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
+                }
+                return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
+            }
+            return 0;
+        };
         // Function to check URL parameters
         function hasFilterParams() {
             const urlParams = new URLSearchParams(window.location.search);
-            return urlParams.has('minPrice') || 
-                   urlParams.has('maxPrice') || 
-                   urlParams.has('startDuration') || 
+            return urlParams.has('minPrice') ||
+                   urlParams.has('maxPrice') ||
+                   urlParams.has('startDuration') ||
                    urlParams.has('endDuration');
         }
-    
+
         // Function to get URL parameter values with defaults
         function getUrlParams() {
             const urlParams = new URLSearchParams(window.location.search);
@@ -1330,37 +1355,37 @@
                 endDuration: parseInt(urlParams.get('endDuration')) || {{ $durations->last() }}
             };
         }
-    
+
         function initializeFilters() {
             if (isInitialized) return;
-    
+
             // First load noUiSlider script
             const script = document.createElement('script');
             script.src = "{{ isDevEnv() ? asset('noUiSlider/dist/nouislider.min.js') :  secure_asset('noUiSlider/dist/nouislider.min.js') }}";
-            
+
             script.onload = function() {
                 isInitialized = true;
                 initializeFilterComponents();
             };
-    
+
             script.onerror = function() {
                 console.error('Failed to load noUiSlider');
                 isInitialized = false;
             };
-    
+
             document.head.appendChild(script);
         }
-    
+
         function initializeFilterComponents() {
             // Get URL parameters if they exist
             const params = getUrlParams();
-    
+
             // Mobile filter functionality
             const filter = {
                 init: function() {
                     const mobileFilterToggle = document.querySelector('.mobile-filter-toggle');
                     const removemMobileFilter = document.querySelector('.remove-mobile-filter');
-                    
+
                     if (mobileFilterToggle) {
                         mobileFilterToggle.addEventListener('click', () => {
                             this.showMobileFilter(mobileFilterToggle);
@@ -1383,20 +1408,20 @@
                     mobileFilterContent.classList.add('translate-x-full');
                 }
             };
-    
+
             filter.init();
-    
+
             try {
                 // Initialize Duration Sliders
                 const durationSliders = document.querySelectorAll('.durationSlider');
                 window.durationSliders = [];
-    
+
                 durationSliders.forEach(function(durationSlider) {
                     const parentElement = durationSlider.closest('.duration-section');
                     const leastDurationElement = parentElement.querySelector('.least-duration');
                     const maxDurationElement = parentElement.querySelector('.max-duration');
                     const maxDuration = {{ $durations->last() }};
-    
+
                     noUiSlider.create(durationSlider, {
                         start: [params.startDuration, params.endDuration], // Use URL params if available
                         step: 1,
@@ -1406,29 +1431,29 @@
                             max: maxDuration
                         }
                     });
-    
+
                     window.durationSliders.push(durationSlider);
-    
+
                     durationSlider.noUiSlider.on('update', function(values) {
                         if (leastDurationElement) leastDurationElement.textContent = Math.round(values[0]);
                         if (maxDurationElement) maxDurationElement.textContent = Math.round(values[1]);
                     });
-    
+
                     durationSlider.noUiSlider.on('set', function(values) {
                         Livewire.dispatch('set-filter-durations', { filterDurations: values });
                     });
                 });
-    
+
                 // Initialize Price Sliders
                 const priceSliders = document.querySelectorAll('.priceSlider');
                 window.priceSliders = [];
-    
+
                 priceSliders.forEach(function(priceSlider) {
                     const parentElement = priceSlider.closest('.price-section');
                     const leastPriceElement = parentElement.querySelector('.least-price');
                     const maxPriceElement = parentElement.querySelector('.max-price');
                     const maxPrice = {{ $maxPrice }};
-    
+
                     noUiSlider.create(priceSlider, {
                         start: [params.minPrice, params.maxPrice], // Use URL params if available
                         step: 50,
@@ -1438,14 +1463,14 @@
                             max: maxPrice
                         }
                     });
-    
+
                     window.priceSliders.push(priceSlider);
-    
+
                     priceSlider.noUiSlider.on('update', function(values) {
                         if (leastPriceElement) leastPriceElement.textContent = Math.round(values[0]);
                         if (maxPriceElement) maxPriceElement.textContent = Math.round(values[1]);
                     });
-    
+
                     priceSlider.noUiSlider.on('set', function(values) {
                         Livewire.dispatch('set-filter-prices', { filterPrices: values });
                     });
@@ -1453,7 +1478,7 @@
             } catch (error) {
                 console.error('Error initializing sliders:', error);
             }
-    
+
             // Global functions
             window.clearFilters = function() {
                 if (window.durationSliders) {
@@ -1464,17 +1489,9 @@
                 }
                 Livewire.dispatch('clear-filters');
             };
-    
-            window.calculateSavingPercentage = function(firstPrice, SecondPrice) {
-                if (firstPrice && SecondPrice) {
-                    if (roundOffDiscount === 1) {
-                        return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
-                    }
-                    return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
-                }
-                return 0;
-            };
-    
+
+
+
             // Scroll to top functionality
             Livewire.on('scroll-to-top', () => {
                 window.scrollTo({
@@ -1483,7 +1500,7 @@
                 });
             });
         }
-    
+
         // Check if we should initialize immediately
         if (hasFilterParams()) {
             initializeFilters(); // Initialize immediately if URL has filter parameters
@@ -1496,7 +1513,7 @@
                     document.removeEventListener(event, handleInteraction);
                 });
             };
-    
+
             // Add interaction listeners
             ['mousemove', 'click', 'scroll', 'touchstart'].forEach(event => {
                 document.addEventListener(event, handleInteraction, { once: true });

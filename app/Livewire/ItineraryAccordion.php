@@ -23,7 +23,8 @@ class ItineraryAccordion extends Component
     protected $listeners = ['toggleSwitchUpdatedItinerary' => 'updateExpandItinerary'];
     public $slide_images;
     public $itineraryInfos = [];
-    public function mount($index, $total_itineraries, $title, $description, $day, $images, $images_count, $meals, $accommodation, $activeAccordion, $durationType, $tripType, $galleries, $itineraryInfos): void
+    public $isItineraryInfoEnabled = false;
+    public function mount($index, $total_itineraries, $title, $description, $day, $images, $images_count, $meals, $accommodation, $activeAccordion, $durationType, $tripType, $galleries, $itineraryInfos, $isItineraryInfoEnabled=false): void
     {
         $this->index             = $index;
         $this->itinerary_index   = $index;
@@ -41,6 +42,7 @@ class ItineraryAccordion extends Component
         $this->tripType          = $tripType;
         $this->galleries         = $galleries;
         $this->itineraryInfos    = $itineraryInfos;
+        $this->isItineraryInfoEnabled = $isItineraryInfoEnabled;
         if (isset($itineraryInfos) && $itineraryInfos && $itineraryInfos->count() > 0) {
             $iconList = file_get_contents(public_path('icons/icons.json'));
             $icons = json_decode($iconList, true);

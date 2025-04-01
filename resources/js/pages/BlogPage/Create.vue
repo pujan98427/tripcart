@@ -23,6 +23,7 @@ import { useEventBus } from "@/eventBus";
 import { Image } from "@/services/gallery/types.ts";
 import PreviewLink from "@/components/PreviewLink.vue";
 import SeoAnalyzer from "../PageSeoSetting/SeoAnalyzer.vue";
+import moment from "moment";
 const { onEvent, offEvent } = useEventBus();
 
 const editTitle = ref(false);
@@ -265,7 +266,7 @@ const updatePage = (): void => {
         formData.value.previous_image_id = originalImageId.value ?? "";
     }
     Api()
-        .put(`/blog-pages/${slug.value}`, { ...formData.value })
+        .put(`/blog-pages/${slug.value}`, { ...formData.value, published_on: moment(formData.value.published_on).format("YYYY-MM-DD") })
         .then((response: AxiosResponse) => {
             router.push({
                 name: "update-blog-page",

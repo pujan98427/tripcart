@@ -14,15 +14,16 @@ class TripRoomRequest extends FormRequest
     public function rules(): array
     {
         return [
-            '*.price' => ['required', 'numeric'],
+            'tripRooms.*.price' => ['required', 'numeric'],
+            'published_on' => ['nullable', 'date'],
         ];
     }
 
     public function messages(): array
     {
         return [
-            '*.price.required' => 'Price is required',
-            '*.price.numeric'  => 'Please enter a valid price',
+            'tripRooms.*.price.required' => 'Price is required',
+            'tripRooms.*.price.numeric'  => 'Please enter a valid price',
         ];
     }
 }

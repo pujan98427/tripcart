@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 
 import { fetchUserData } from "@/services/account";
 import routes from "./routes";
+import posthog from 'posthog-js'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -49,6 +50,10 @@ router.beforeEach(async (to, from, next) => {
         await checkSubscription(to) ? next() : next({ name: "plans" });
     }
 });
+// Automatically track page views
+router.afterEach((to) => {
+    posthog.capture('$pageview', { current_url: to.fullPath })
+})
 
 async function checkSubscription(to) {
     const trialRemainingDays = JSON.parse(localStorage.getItem("trialRemainingDays"));

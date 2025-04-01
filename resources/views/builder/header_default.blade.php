@@ -9,6 +9,7 @@
                 --siteTaglineFontSize:{{$siteTaglineFont}};
                 --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
                 --siteNavigationSubMenuWidth:{{$siteNavigationSubMenuWidth}};
+                --siteNavigationStickyLogoWidth:{{$siteNavigationStickyLogoWidth}};
                 --siteTitleColor:{{ $siteTitleColor }};
                 --siteTaglineColor:{{ $siteTaglineColor }};
                 --navigationMenuColor:{{ $navigationMenuColor }};
@@ -36,7 +37,7 @@
             <div class="container-1320 mx-auto">
                 <div class="flex items-center justify-between flex-wrap gap-4">
                     @if ($contact_email || $contact_phone)
-                        <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
+                        <livewire:header.contact :contact_email="$contact_email"  :contact_phone="$contact_phone"    :mobile_button="false"     :linkWhatsapp="$linkWhatsapp" />
                     @endif
                     <div class="flex items-center gap-8">
                         <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
@@ -73,7 +74,8 @@
                 :button_url="$button_url"
                 :social_icons="$social_icons"
                 :social_icon_urls="$social_icon_urls"
-            />
+                :linkWhatsapp="$linkWhatsapp"
+                />
         </div>
     </div>
     @if ($stickyMenu)
@@ -81,7 +83,7 @@
             <nav class="hidden lg:flex items-center justify-between" aria-label="Global">
                 <div class="flex lg:flex-1" >
                     @if ($siteLogo || $siteTitle || $siteTagline)
-                        <livewire:site-branding :site_logo="$siteLogo" :sticky_menu="true"  :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
+                        <livewire:site-branding : :site_logo="$siteLogo" :sticky_menu="true"  :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                     @endif
                 </div>
                 <livewire:header.navigation :navigations="$navigations" :layout="$render_page" :sticky_menu="true"/>
@@ -100,6 +102,7 @@
                 :button_url="$button_url"
                 :social_icons="$social_icons"
                 :social_icon_urls="$social_icon_urls"
+                :linkWhatsapp="$linkWhatsapp"
             />
             </x-sticky-header>
         @endif

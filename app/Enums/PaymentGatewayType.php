@@ -14,4 +14,6 @@ enum PaymentGatewayType: string
     case XENDIT = 'xendit';
     case HIMALAYAN_BANK = 'himalayan_bank';
     case CUSTOM_BOOKING_LINK = 'custom_booking_link';
+    case GLOBAL_IME = 'global_ime';
+    case RAZOR_PAY = 'razor_pay';
 }

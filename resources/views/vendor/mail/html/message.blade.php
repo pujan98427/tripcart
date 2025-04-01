@@ -2,7 +2,7 @@
 {{-- Header --}}
 <x-slot:header>
 <x-mail::header :url="config('app.url')">
-    <img class="max-w-[150px] mx-auto" src="{{ asset('images/tripCartLogoPng.png') }}" alt="Tripcart logo" />
+    <img class="max-w-[150px] mx-auto" src="https://tripcart.com/wp-content/uploads/2024/08/final-logo.png" alt="Tripcart logo" />
 </x-mail::header>
 </x-slot:header>
 

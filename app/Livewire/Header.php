@@ -24,6 +24,7 @@ class Header extends Component
     public $siteFavicon = '/images/fav-icon.svg';
     public $menu_id = 'default';
     public $stickyMenu = false;
+    public $linkWhatsapp = false;
     public $contact_email = 'email@domain.com';
     public $contact_phone = '+1234567890';
     public $social_icons = [];
@@ -35,6 +36,7 @@ class Header extends Component
     public $siteTaglineFont='14px';
     public $siteNavigationMenuFont='16px';
     public $siteNavigationSubMenuWidth='344px';
+    public $siteNavigationStickyLogoWidth='50px';
 
     public $siteTitleColor='255, 255, 255';
     public $siteTaglineColor='255, 255, 255';
@@ -75,18 +77,20 @@ class Header extends Component
             $this->siteFavicon = $layout_settings && $layout_settings[6]->options && $layout_settings[6]->options->image && $layout_settings[6]->options->image->value?$layout_settings[6]->options->image->value->path:'/images/fav-icon.svg';
             $this->menu_id = $layout_settings && $layout_settings[7] && $layout_settings[7]->menu_id && property_exists($layout_settings[7]->menu_id, 'slug') && $layout_settings[7]->menu_id->slug?$layout_settings[7]->menu_id->slug:null;
             $this->stickyMenu = $layout_settings && $layout_settings[8]->value?$layout_settings[8]->value:false;
-            $this->contact_email = $layout_settings && $layout_settings[9]->fields && $layout_settings[9]->fields[0]->value?$layout_settings[9]->fields[0]->value:null;
-            $this->contact_phone = $layout_settings && $layout_settings[9]->fields && $layout_settings[9]->fields[1]->value?$layout_settings[9]->fields[1]->value:null;
-            $this->social_icons = $layout_settings && $layout_settings[10]->value?$layout_settings[10]->value:[];
-            $this->social_icon_urls = $layout_settings && $layout_settings[10]->url?$layout_settings[10]->url:[];
-            $this->button_label =  $layout_settings && $layout_settings[11]->fields && $layout_settings[11]->fields[0]->value?$layout_settings[11]->fields[0]->value:null;
-            $this->button_url =$layout_settings && $layout_settings[11]->fields && $layout_settings[11]->fields[1]->value?$layout_settings[11]->fields[1]->value:null;
+            $this->linkWhatsapp = $layout_settings && $layout_settings[9]->value?$layout_settings[9]->value:false;
+            $this->contact_email = $layout_settings && $layout_settings[10]->fields && $layout_settings[10]->fields[0]->value?$layout_settings[10]->fields[0]->value:null;
+            $this->contact_phone = $layout_settings && $layout_settings[10]->fields && $layout_settings[10]->fields[1]->value?$layout_settings[10]->fields[1]->value:null;
+            $this->social_icons = $layout_settings && $layout_settings[11]->value?$layout_settings[11]->value:[];
+            $this->social_icon_urls = $layout_settings && $layout_settings[11]->url?$layout_settings[11]->url:[];
+            $this->button_label =  $layout_settings && $layout_settings[12]->fields && $layout_settings[12]->fields[0]->value?$layout_settings[12]->fields[0]->value:null;
+            $this->button_url =$layout_settings && $layout_settings[12]->fields && $layout_settings[12]->fields[1]->value?$layout_settings[12]->fields[1]->value:null;
         }
         if ($style_settings) {
             $this->siteTitleFont= $style_settings && $style_settings[0] && $style_settings[0]->options?$style_settings[0]->options->site_title_font->value.'px':'26px';
             $this->siteTaglineFont= $style_settings && $style_settings[0] && $style_settings[0]->options?$style_settings[0]->options->site_tagline_font->value.'px':'14px';
             $this->siteNavigationMenuFont=$style_settings && $style_settings[0] && $style_settings[0]->options?$style_settings[0]->options->navigation_menu_font->value.'px':'16px';
             $this->siteNavigationSubMenuWidth=$style_settings && $style_settings[0] && $style_settings[0]->options?$style_settings[0]->options->submenu_width->value.'px':'344px';
+            $this->siteNavigationStickyLogoWidth=$style_settings && $style_settings[0] && $style_settings[0]->options?$style_settings[0]->options->sticky_logo_width->value.'px':'50px';
             $this->siteTitleColor= $style_settings && $style_settings[1] && $style_settings[1]->value? $this->hexToRgb($style_settings[1]->value) :'0, 0, 0';
             $this->siteTaglineColor=$style_settings && $style_settings[2] && $style_settings[2]->value? $this->hexToRgb($style_settings[2]->value) :'0, 0, 0';
             $this->navigationMenuColor=$style_settings && $style_settings[3] && $style_settings[3]->value? $this->hexToRgb($style_settings[3]->value) :'0, 0, 0';
@@ -141,6 +145,7 @@ class Header extends Component
                     'siteTaglineFont'=>$this->siteTaglineFont,
                     'siteNavigationMenuFont'=>$this->siteNavigationMenuFont,
                     'siteNavigationSubMenuWidth'=>$this->siteNavigationSubMenuWidth,
+                    'siteNavigationStickyLogoWidth'=>$this->siteNavigationStickyLogoWidth,
                     'siteTitleColor'=>$this->siteTitleColor,
                     'siteTaglineColor'=>$this->siteTaglineColor,
                     'navigationMenuColor'=>$this->navigationMenuColor,
@@ -156,6 +161,7 @@ class Header extends Component
                     'render_page'=>$this->pageToRender,
                     'componentIndex'=>$this->componentIndex,
                     'customcss'=>$this->customcss,
+                    'linkWhatsapp'=>$this->linkWhatsapp,
                 ]
         );
         // return view('livewire.header');

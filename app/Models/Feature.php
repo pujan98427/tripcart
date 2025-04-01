@@ -24,6 +24,7 @@ class Feature extends Model
         'is_altitude_chart_enabled',
         'is_itinerary_info_enabled',
         'is_notice_bar_enabled',
+        'is_google_translate_enabled',
         'custom_scripts_header',
         'custom_scripts_body',
         'custom_scripts_footer',
@@ -32,6 +33,8 @@ class Feature extends Model
         'reCaptcha_site_key',
         'reCaptcha_callback',
         'reCaptcha_secret_key',
+        'is_white_label_enabled',
+        'is_social_sharing_enabled',
     ];
     protected $casts = [
         'is_redirection_enabled' => 'boolean',

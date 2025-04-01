@@ -80,14 +80,10 @@ class StripeCheckoutController extends Controller
         $planID = "";
         $planName = "";
         $priceKey = "";
-        $trialPriceKey = "";
-        $discount = [];
-
         if (str_ends_with($planString, 'monthly')) {
             $plan = PaymentPlan::whereMonthlyStripeString($planString)->first();
             $planID = $plan->id;
             $planName = $plan->title;
-            $trialPriceKey = $plan->trial_price_key;
             $priceKey = $plan->monthly_price_key;
         } else if (str_ends_with($planString, 'annual')) {
             $plan = PaymentPlan::whereAnnualStripeString($planString)->first();
@@ -109,30 +105,6 @@ class StripeCheckoutController extends Controller
          * Create a Stripe customer if not already created
          */
         $customer = $this->createStripeCustomer($user, $planString, $planID);
-
-        /**
-         * Calculating Discount Amount for first annual subscription($1 for first three month)
-         * Using trial price key ($1) for monthly subscription (First 3 months)
-         */
-        if (agencySubscriptionTime() <= 3) {
-            if (str_ends_with($planString, 'annual')) {
-                $planAmount = $stripePlan->amount;
-                $discountAmount = ($planAmount / 12 * 3);
-                $discountAmount =  $discountAmount - 300;
-
-                $coupon = \Stripe\Coupon::create([
-                    'name' => '$1 for first 3 months',
-                    'duration' => 'once',
-                    'amount_off' => round($discountAmount, 2),
-                    'currency' => 'usd',
-                ]);
-
-                $discount = ['discounts' => [['coupon' => $coupon->id]]];
-            } else if (str_ends_with($planString, 'monthly')) {
-                $priceKey = $trialPriceKey;
-            }
-        }
-
         /**
          * Create the Stripe Checkout Session and redirect
          */
@@ -142,7 +114,6 @@ class StripeCheckoutController extends Controller
             'proration_behavior' => 'create_prorations'
         ]));
         $session = Session::create([
-            ...$discount,
             'payment_method_types' => ['card'],
             'customer' => $customer->id,
             'line_items' => [
@@ -152,7 +123,7 @@ class StripeCheckoutController extends Controller
                 ]
             ],
             'mode' => 'subscription',
-            // 'allow_promotion_codes' => true,
+            'allow_promotion_codes' => true,
             'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
             'cancel_url' => route('stripe-checkout-error', $plan) . '?session_id={CHECKOUT_SESSION_ID}',
         ]);
@@ -207,6 +178,18 @@ class StripeCheckoutController extends Controller
         $user = Auth::user();
         $user->stripe_id = $customerID;
         $user->save();
+        $pro_plan = PaymentPlan::where('title', 'Scale')->first();
+        if ($subscriptionData['plan_id'] != $pro_plan->id) {
+            $user->agency->feature()->updateOrCreate(
+                [
+                    'agency_id' => $user->agency->id
+                ],
+                [
+                    'is_white_label_enabled' => false,
+                    'user_id' => $user->id
+                ]
+            );
+        }
         // Send email notification
         $this->paymentMailService->subscriptionNotification($subscription);
         return view('stripe.success', compact('session'));

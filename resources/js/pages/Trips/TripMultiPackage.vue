@@ -25,6 +25,7 @@ import List from "@editorjs/list";
 import {getSelectedTools} from "@/editorjs/editorTools.ts";
 import DeleteModal from "@/components/DeleteModal.vue";
 import ValidationError from "@/components/ValidationError.vue";
+import TheDerivedGroupDiscountMultiPackage from "@/pages/Trips/components/TheDerivedGroupDiscountMultiPackage.vue";
 
 // Add interfaces for type safety
 interface PackageGeneral {
@@ -533,6 +534,7 @@ defineExpose({
                                             v-model="tourPackage.general.is_default"
                                             class="hidden simple-checkbox"
                                             type="checkbox"
+                                            :disabled="tourPackage.general.is_default"
                                             @click="handleDefaultPackageChange"
                                         />
                                         <label
@@ -837,7 +839,13 @@ defineExpose({
                                         </div>
                                     </div>
 
-                                    
+                                    <the-derived-group-discount-multi-package
+                                        v-if="priceCategory.is_group_discount_enabled"
+                                        :price-slug="priceCategory.key"
+                                        :package-slug="tourPackage.general.slug"
+                                    />
+
+
                                 </div>
                             </template>
 

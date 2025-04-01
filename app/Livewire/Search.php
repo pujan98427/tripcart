@@ -69,9 +69,9 @@ class Search extends Component
     public $userId;
 
     public $searchKey = '';
-    public $sortField = 'created_at';
+    public $sortField = 'published_on';
     public $sortDirection = 'desc';
-    public $sorting = 'created_at,desc';
+    public $sorting = 'published_on,desc';
 
     public $showAllActivityFilters = false;
     public $showAllActivityFiltersText = 'Show All';
@@ -402,7 +402,7 @@ class Search extends Component
                         });
                 });
             })
-            ->orderBy($this->sortField, $this->sortDirection)
+            ->orderByRaw('CASE WHEN is_sticky = 1 THEN 0 ELSE 1 END, ' . $this->sortField . ' ' . $this->sortDirection)
             ->paginate(config('travel-sass.search_per_page'));
             $this->handleScrollToTop();
             return $query;

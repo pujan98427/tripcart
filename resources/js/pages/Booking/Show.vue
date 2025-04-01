@@ -112,6 +112,7 @@ const booking = ref<Booking>({
         updated: ""
     },
     coupon_discount: null,
+    discount_on_full_payment: null,
 });
 const payment = ref({});
 const loading = ref(false);
@@ -211,6 +212,7 @@ interface Booking {
         updated: string;
     };
     coupon_discount: null;
+    discount_on_full_payment: null;
 }
 
 // watch booking.value.travelers.list.length and update total travellers
@@ -1279,15 +1281,15 @@ const markAsComplete = (): void => {
                                                             class="bg-alert-green py-[1px] inline-block px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
                                                         >
                                                             <span v-if="roundOffDiscount == 0">
-                                                                {{ parseFloat(Number((price_detail.discount / price_detail.base_price) * 100).toFixed(2)) }}% Off
+                                                                {{ parseFloat(Number((price_detail.discount / (price_detail.base_price + price_detail.discount)) * 100).toFixed(2)) }}% Off
                                                             </span>
                                                             <span v-else>
-                                                                {{ Math.ceil(Number((price_detail.discount / price_detail.base_price) * 100)) }}% Off
+                                                                {{ Math.ceil(Number((price_detail.discount / (price_detail.base_price + price_detail.discount)) * 100)) }}% Off
                                                             </span>
                                                         </span>
                                                         </span>
                                                         <strong class="font-semibold text-base-100 text-sm">
-                                                            {{ currency }}{{ (price_detail.base_price - price_detail.discount) * price_detail.quantity }}
+                                                            {{ currency }}{{ (price_detail.base_price) * price_detail.quantity }}
                                                         </strong>
                                                     </div>
                                                 </p>
@@ -1360,6 +1362,13 @@ const markAsComplete = (): void => {
                                                     Coupon Discount</span>
                                                         <strong class="font-semibold text-base-100 text-sm">
                                                             -{{ currency }}{{ booking.coupon_discount }}
+                                                        </strong>
+                                                </div>
+                                                <div v-if="booking.discount_on_full_payment" class="flex items-center justify-between">
+                                                    <span class="inline-flex gap-2 text-sm text-[rgb(var(--base-color-70))]">
+                                                    Discount</span>
+                                                        <strong class="font-semibold text-base-100 text-sm">
+                                                            -{{ currency }}{{ booking.discount_on_full_payment }}
                                                         </strong>
                                                 </div>
                                             </div>

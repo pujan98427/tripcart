@@ -12,6 +12,7 @@ import { useTripStore } from "@/store/useTripStore";
 import { createToaster } from "@/toast";
 import { useEventBus } from "@/eventBus";
 import { getTripReviews, storeTripReviews, deleteTripReview } from "@/services/trip";
+import moment from "moment";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const tripStore = useTripStore();
@@ -55,6 +56,7 @@ async function storeReviews(payload:any){
         const form = new FormData();
         form.append("show_review", reviews.value.show_review ? "true" : "false");
         form.append("selected_reviews", reviews.value.selected_reviews);
+        form.append("published_on", generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'');
         const response = await storeTripReviews(tripSlug, form);
         const showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
