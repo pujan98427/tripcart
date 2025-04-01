@@ -72,7 +72,7 @@ class Revolut extends Payment
         $this->setPaymentGatewayType(PaymentGatewayType::REVOLUT);
         $userCredentials = $this->getUserCredentials();
         $this->config = [
-        'public_key' => $userCredentials['public_key'],
+            'public_key' => $userCredentials['public_key'],
             'secret_key' => $userCredentials['secret_key'],
         ];
     }
