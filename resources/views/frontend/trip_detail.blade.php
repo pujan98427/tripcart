@@ -155,7 +155,7 @@
                             @elseif ($tourTab['id']=='availability')
                                 @if ($dates && count($dates['dates']) > 0 && $tripType != 'single day')
                                 <section id="availability" class="lg:mb-16 mb-8 scroll-mt-16 trip-availability">
-                                    <livewire:departure-availability :pricing="$pricing" :dates="$dates" :currency="$currency"
+                                    <livewire:departure-availability :pricing="$pricing" :multiPackagePricing="$multiPackagePricing" :dates="$dates" :currency="$currency"
                                         :groupDiscounts="$groupDiscounts" :cutOfTime="$cutOfDetail['cutoff_time']" :cutOfUnit="$cutOfDetail['cutoff_type']" :isPreview="isset($preview) ? $preview : false"
                                         :inquiryFormInfo="$inquiryFormInfo" :soldOutFormInfo="$soldOutFormInfo" :groupSizeTitles="$groupSizeTitles" :show_custom_booking_link="$show_custom_booking_link"
                                         :custom_booking_link="$custom_booking_link" :tripPackages="$packages" />
@@ -188,7 +188,7 @@
                                 </section>
                                 @endif
                             @endif
-                        @endforeach 
+                        @endforeach
                         {{-- <livewire:social-media :trip="$trip" /> --}}
                     </div>
                 </div>
@@ -198,7 +198,7 @@
                     <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
                         :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0" :index="2"
                         :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews" :trustpilot_reviews="$trustpilot_reviews" :review_count="$review_count" :rating_value="$rating_value"
-                        :contact_numbers="$contactNumbers"  :priceCategories="$priceCategories" :show_custom_booking_link="$show_custom_booking_link" :custom_booking_link="$custom_booking_link" 
+                        :contact_numbers="$contactNumbers"  :priceCategories="$priceCategories" :show_custom_booking_link="$show_custom_booking_link" :custom_booking_link="$custom_booking_link"
                         :booking_button_label="$agency->getValue('booking_button_label')" />
 
                 </div>
@@ -239,7 +239,7 @@
                         @endif
                         <span class="text-tc_sm font-bold text-[rgb(var(--base-color-100))] leading-5">
                             {{formatCurrency($defaultPriceCategory['selling_price']) }}
-                         
+
                         </span>
                         <span class="text-tc_xxs font-medium text-[rgb(var(--base-color-70))] leading-5">
                             / {{ $defaultPriceCategory['label'] }}
@@ -305,7 +305,7 @@
                     <div class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
                         <div class="bg-white relative rounded-2xl p-8 min-h-[440px]">
                             <h3 class="text-tc_lg">
-                                {{ $inquiryFormInfo['title'] }}      
+                                {{ $inquiryFormInfo['title'] }}
                             </h3>
                             @if ($errors->any())
                                 <div class="alert alert-danger">
@@ -321,14 +321,14 @@
                                     </ul>
                                 </div>
                             @endif
-                        
+
                             <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
                                 x-on:click="modal = !modal; removeOverflowHidden()">
                                 <x-svgs.CrossSvg />
                             </button>
                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                             {!! $inquiryFormInfo['form'] !!}
-                            
+
                             <input type="hidden" name="pageable_id" form="CustomForm{{ $formId }}"
                                 value="{{ $pageable['id'] }}" />
                             <input type="hidden" name="pageable_type" form="CustomForm{{ $formId }}"
@@ -352,7 +352,7 @@
                     <div class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
                         <div class="bg-white relative rounded-2xl p-8 min-h-[440px]">
                             <h3 class="text-tc_lg">
-                                {{ $soldOutFormInfo['title'] }} 
+                                {{ $soldOutFormInfo['title'] }}
                             </h3>
                             @if ($errors->any())
                                 <div class="alert alert-danger">

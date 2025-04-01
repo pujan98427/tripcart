@@ -27,8 +27,8 @@ class DepartureAvailability extends Component
     public $custom_booking_link;
     public $tripPackages = [];
     public $isTripMultiPackage = false;
-
-    public function mount($pricing, $dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit, $isPreview, $inquiryFormInfo, $soldOutFormInfo, $groupSizeTitles, $customBookingLink = null, $tripPackages)
+    public $multiPackagePricing = [];
+    public function mount($pricing, $dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit, $isPreview, $inquiryFormInfo, $soldOutFormInfo, $groupSizeTitles, $customBookingLink = null, $tripPackages, $multiPackagePricing)
     {
         $this->pricing         = $pricing;
         $this->dates           = $dates;
@@ -42,6 +42,7 @@ class DepartureAvailability extends Component
         $this->groupSizeTitles = $groupSizeTitles;
         $this->tripPackages    = $tripPackages ? $tripPackages->toArray() : [];
         $this->isTripMultiPackage = count($this->tripPackages) > 0;
+        $this->multiPackagePricing = $multiPackagePricing;
         $redisService = new RedisService();
         $translations = $redisService->get('translations');
         if (empty($translations)) {
