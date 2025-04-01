@@ -348,9 +348,9 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     /**
      * Social Sharing APIs
      */
-    Route::middleware(['auth:sanctum'])->group(function () {
-        Route::get('/social-sharing', [SocialSharingController::class, 'index']);
-        Route::post('/social-sharing', [SocialSharingController::class, 'update']);
+    Route::middleware(['auth'])->group(function () {
+        Route::get('/custom-tour-categories', [CustomTourCategoryController::class, 'index']);
+        Route::post('/custom-tour-categories', [CustomTourCategoryController::class, 'store']);
     });
 
     /**

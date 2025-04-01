@@ -22,14 +22,13 @@
     ]);
 
     const addNewCategory = () => {
-        const newId = Math.max(0, ...customCategories.value.map(c => c.id || 0)) + 1;
-        customCategories.value.push({ 
-            id: newId,
-            title: '',
-            order: customCategories.value.length 
-        });
-    };
-
+    const newId = Math.max(0, ...customCategories.value.map(c => c.id || 0)) + 1;
+    customCategories.value.push({ 
+        id: newId,
+        title: '',
+        order: customCategories.value.length 
+    });
+};
     // Delete category
     const deleteCategory = (index: number) => {
         if (customCategories.value.length === 1) {
@@ -46,40 +45,55 @@
         }));
     };
     const saveCategories = async () => {
-        try {
-            loading.value = true;
-            // Filter out empty categories
-            const validCategories = customCategories.value.filter(cat => cat.title.trim());
-            
-            if (validCategories.length === 0) {
-                toast.error("Please add at least one category");
-                return;
-            }
-
-            const response = await updateCustomCategories(validCategories);
-            toast.success("Categories saved successfully");
-            
-            // Refresh the list with saved data
-            const { data } = await getCustomCategories();
-            customCategories.value = data.length ? data : [{ title: '' }];
-        } catch (error) {
-            toast.error("Failed to save categories");
-        } finally {
-            loading.value = false;
+    try {
+        loading.value = true;
+        // Filter out empty categories and ensure proper order
+        const validCategories = customCategories.value
+            .filter(cat => cat.title.trim())
+            .map((cat, index) => ({
+                ...cat,
+                order: index
+            }));
+        
+        if (validCategories.length === 0) {
+            toast.error("Please add at least one category");
+            return;
         }
-    };
-    // onMounted(async () => {
-    //     try {
-    //         loading.value = true;
-    //         const { data } = await getCustomCategories();
-    //         customCategories.value = data.length ? data : [{id:1,title:''}];
-    //     } catch (error) {
-    //         toast.error("Failed to load custom categories");
-    //         console.error(error);
-    //     } finally {
-    //         loading.value = false;
-    //     }
-    // });
+
+        const response = await updateCustomCategories(validCategories);
+        
+        if (response.data) {
+            toast.success("Categories saved successfully");
+            // Update the list with saved data
+            customCategories.value = response.data.data.length 
+                ? response.data.data 
+                : [{ id: 1, title: '', order: 0 }];
+        }
+    } catch (error) {
+        console.error('Save error:', error);
+        toast.error("Failed to save categories");
+    } finally {
+        loading.value = false;
+    }
+};
+// Update onMounted function
+onMounted(async () => {
+    try {
+        loading.value = true;
+        const response = await getCustomCategories();
+        
+        if (response.data) {
+            customCategories.value = response.data.data.length 
+                ? response.data.data 
+                : [{ id: 1, title: '', order: 0 }];
+        }
+    } catch (error) {
+        console.error('Fetch error:', error);
+        toast.error("Failed to load custom categories");
+    } finally {
+        loading.value = false;
+    }
+});
 
     </script>
 
