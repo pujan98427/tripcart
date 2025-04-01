@@ -58,3 +58,4 @@ public function store(Request $request)
         return ApiResponse::error([], 'Failed to update categories: ' . $e->getMessage());
     }
 }
+}
