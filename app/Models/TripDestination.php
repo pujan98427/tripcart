@@ -46,6 +46,7 @@ class TripDestination extends Model
             }, 'childDestinations.galleries', 'parentDestination'])
             ->withCount(['trips as trips_count' => function ($query) {
                 $query->where('is_published', 1)
+                    ->where('agency_id', userAgency('id'))
                     ->whereInitialFactory(false);
             }])
             ->where('agency_id', userAgency('id'))

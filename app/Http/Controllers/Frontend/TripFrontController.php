@@ -180,7 +180,7 @@ class TripFrontController extends Controller
                         ->select([
                             'id',
                             'label',
-                            'age_group', 
+                            'age_group',
                             'description',
                             'localized',
                             'is_default',
@@ -213,7 +213,7 @@ class TripFrontController extends Controller
                     $altitudeChart = $this->getAltitudeChart($trip['id'],$agency->id);
                     $whatsapp_info = $contactNumbers->where('type', 'whatsapp')->first();
 
-                    
+
 
                     $isItineraryInfoEnabled  = Feature::where(['agency_id'=> $agency->id, 'is_itinerary_info_enabled'=> true])->exists();
                     $tourTabs = $this->getTourTabs();
@@ -235,6 +235,7 @@ class TripFrontController extends Controller
                         'tripDescription'     => $trip['description'],
                         'tripInfos'           => $savedInfos,
                         'pricing'             => $trip['pricing'],
+                        'multiPackagePricing' => $trip['multiPackagePricing'],
                         'galleries'           => $trip['galleries'],
                         'slide_galleries'     => $trip['slide_galleries'],
                         'hasIncludeExcludes'  => $trip['hasIncludeExcludes'],

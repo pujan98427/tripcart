@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Frontend;
 
+use App\Enums\TripPackageType;
 use App\Services\BuilderFrontendService;
 use App\Services\GalleryService;
 use App\Services\TripDate\DateService as TripDateService;
@@ -24,31 +25,60 @@ class TripResource extends JsonResource
     public function toArray(Request $request): array
     {
         $agency_path = $this->useAgencyHomePage();
-        $pricing   = $this->prices->where('is_default', 1)->first();
+        $tripDefaultPrice   = $this->prices->where('is_default', 1)->first();
         $galleries = $this->getGalleryImages($this, $agency_path);
-
+        $multiPackagePricing = [];
         $groupDiscounts = [];
-        if ($this->prices && $this->prices->count() > 0 && $this->prices->first()->groupDiscounts) {
-            $groupDiscounts = $this->prices->flatMap(function ($price) {
-                return $price->groupDiscounts
-                    ->filter(fn($groupDiscount) => $groupDiscount->is_active)
-                    ->map(function ($groupDiscount) {
-                    return [
-                        'id'         => $groupDiscount->discountable_id,
-                        'min_person' => $groupDiscount->min_person,
-                        'max_person' => $groupDiscount->max_person,
-                        'price'      => $groupDiscount->price,
-                        'group_name' => $groupDiscount->group_name,
-                    ];
+
+        if ($this->package_type == TripPackageType::SINGLE->value){
+            if ($this->prices && $this->prices->count() > 0 && $this->prices->first()->groupDiscounts) {
+                $groupDiscounts = $this->prices->flatMap(function ($price) {
+                    return $price->groupDiscounts
+                        ->filter(fn($groupDiscount) => $groupDiscount->is_active)
+                        ->map(function ($groupDiscount) {
+                            return [
+                                'id'         => $groupDiscount->discountable_id,
+                                'min_person' => $groupDiscount->min_person,
+                                'max_person' => $groupDiscount->max_person,
+                                'price'      => $groupDiscount->price,
+                                'group_name' => $groupDiscount->group_name,
+                            ];
+                        });
                 });
-            });
+            }
+
+        }else{
+            if ($this->prices && $this->prices->count() > 0) {
+                foreach ($this->prices as $price) {
+//                    fetch group discounts for default price category only group by trip package slug
+                    if ($price->groupDiscounts->count() > 0 && $price->trip_price_category_id == $tripDefaultPrice->trip_price_category_id) {
+                        $groupDiscounts[$price->tripPackage->slug] = $price->groupDiscounts
+                            ->filter(fn($groupDiscount) => $groupDiscount->is_active)
+                            ->map(function ($groupDiscount) {
+                                return [
+                                    'id'         => $groupDiscount->discountable_id,
+                                    'min_person' => $groupDiscount->min_person,
+                                    'max_person' => $groupDiscount->max_person,
+                                    'price'      => $groupDiscount->price,
+                                    'group_name' => $groupDiscount->group_name,
+                                ];
+                            });
+                        $multiPackagePricing[$price->tripPackage->slug] = [
+                            'starting_price'      => $price->crossed_price ?? $price->selling_price,
+                            'discount_price'      => $price->selling_price,
+                            'discount_percentage' => $price->crossed_price && $price->selling_price ? roundOff(($price->crossed_price - $price->selling_price) / $price->crossed_price * 100) : 0
+                        ];
+                    }
+                }
+            }
         }
 
-        $trip_date_service = $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
+
+        $trip_date_service = $tripDefaultPrice ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
             ->setBufferTime($this->buffer_time)
             ->setTripSlug($this->slug)
             ->queryDomain($this->agency_id)
-            ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
+            ->setDefaultPriceCategoryId($tripDefaultPrice->trip_price_category_id)
             ->dates($this->id) : '';
 
         $trip_group_size_titles = $this->prices->first() ? $this->prices->first()->groupSizeTitles() : [];
@@ -100,11 +130,12 @@ class TripResource extends JsonResource
                     'infos' => $infos
                 ];
             }),
-            'pricing'            => [
-                'starting_price'      => $pricing ? ($pricing->crossed_price ?? $pricing->selling_price) : null,
-                'discount_price'      => $pricing ? $pricing->selling_price : null,
-                'discount_percentage' => $pricing && $pricing->crossed_price && $pricing->selling_price ? roundOff(($pricing->crossed_price - $pricing->selling_price) / $pricing->crossed_price * 100) : 0
+            'pricing' => [
+                'starting_price'      => $tripDefaultPrice ? ($tripDefaultPrice->crossed_price ?? $tripDefaultPrice->selling_price) : null,
+                'discount_price'      => $tripDefaultPrice ? $tripDefaultPrice->selling_price : null,
+                'discount_percentage' => $tripDefaultPrice && $tripDefaultPrice->crossed_price && $tripDefaultPrice->selling_price ? roundOff(($tripDefaultPrice->crossed_price - $tripDefaultPrice->selling_price) / $tripDefaultPrice->crossed_price * 100) : 0
             ],
+            'multiPackagePricing' => $multiPackagePricing ?? [],
             'hasIncludeExcludes' => $this->include_excludes && ($this->listHasItems($this->include_excludes->includes_list) || $this->listHasItems($this->include_excludes->excludes_list)),
             'includeExcludes'    => $this->include_excludes ?
                 [
