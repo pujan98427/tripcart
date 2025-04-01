@@ -71,12 +71,6 @@ const allMenuItems = [
         to: { name: "accountUsage" },
         permission: "admin_access | travel_admin",
     },
-    {
-        type: "ITEM",
-        label: "Cache Settings",
-        to: { name: "cache-settings" },
-        permission: "admin_access | travel_admin",
-    },
 ];
 
 const route = useRoute();
