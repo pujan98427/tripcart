@@ -11,10 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('custom_tour_category', function (Blueprint $table) {
+        Schema::create('custom_tour_categories', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
             $table->string('title');
+            $table->integer('order');
+            $table->foreignId('agency_id')->constrained('agencies');
         });
     }
 
@@ -23,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('custom_tour_category');
+        Schema::dropIfExists('custom_tour_categories');
     }
 };
