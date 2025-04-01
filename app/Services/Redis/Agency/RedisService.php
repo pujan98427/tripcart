@@ -100,4 +100,8 @@ class RedisService extends AgencyRedisService
         $key = authUserDomainKey() .'_'. $key;
         return Str::snake(str_replace('-', '_', $key));
     }
+    public function getKey(): string
+    {
+        return Str::snake(str_replace('-', '_', authUserDomainKey()));
+    }
 }
