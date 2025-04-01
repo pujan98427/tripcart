@@ -135,7 +135,7 @@ function reUpdateDiscounts(
 <template>
     <template v-for="(price, index) in groupDiscounts">
         <p class="mt-4 text-sm text-base-70">
-            Group discount for selling price - ${{ price.sellingPrice ?? 0 }}
+            Group discount for selling price - {{ price.sellingPrice ?? 0 }}
         </p>
         <div class="max-w-[527px] flex gap-5 mt-6">
             <div class="">
