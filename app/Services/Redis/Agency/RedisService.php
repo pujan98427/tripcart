@@ -75,8 +75,8 @@ class RedisService extends AgencyRedisService
      */
     public function flushAll(string $key=null): int
     {
-        $key = $key?$this->serviceKey($key):authUserDomainKey().'*';
-        return parent::flushAll($key);
+        parent::flushAll($key?$this->serviceKey($key):clientDomainKey().'*');
+        return parent::flushAll($key?$this->serviceKey($key):authUserDomainKey().'*');
     }
      /**
      * Delete all keys matching a specific pattern.

@@ -68,6 +68,16 @@ class RedisService extends ClientRedisService
         return parent::getInfo($this->serviceKey($key));
     }
     /**
+     * Clear all agency cache from Redis.
+     *
+     * @return int The number of keys deleted.
+     */
+    public function flushAll(string $key=null): int
+    {
+        parent::flushAll($key?$this->serviceKey($key):authUserDomainKey().'*');
+        return parent::flushAll($key?$this->serviceKey($key):clientDomainKey().'*');
+    }
+    /**
      * Delete all keys matching a specific pattern.
      *
      * @param string $pattern The pattern to match keys.
