@@ -20,6 +20,7 @@ use App\Http\Controllers\CustomBookingLinkController;
 use App\Http\Controllers\CustomFormController;
 use App\Http\Controllers\CustomPayment\CustomBookingController;
 use App\Http\Controllers\CustomPayment\CustomPaymentController;
+use App\Http\Controllers\CustomTourCategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\Email\EmailSequenceGlobalController;
@@ -351,6 +352,12 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('/social-sharing', [SocialSharingController::class, 'index']);
         Route::post('/social-sharing', [SocialSharingController::class, 'update']);
     });
+
+    /**
+     * Custom Tour Category APIs
+     */
+    Route::get('/custom-tour-category', [CustomTourCategoryController::class, 'index']);
+    Route::post('/custom-tour-category', [CustomTourCategoryController::class, 'store']);
 
     /**
      * Payment Gateway APIs

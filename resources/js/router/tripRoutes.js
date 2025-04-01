@@ -186,6 +186,16 @@ export default [
         },
     },
     {
+        path: "/custom-category",
+        name: "custom-category",
+        component: importFromTripsDir("Setting", "CustomCategory"),
+        meta: {
+            title: "Custom Category",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
+        },
+    },
+    {
         path: "/tours/trip-name",
         name: "trip-name",
         component: importFromTrips("TripDetail"),

@@ -1216,6 +1216,44 @@ const selectedEditorTools = getAllTools();
                         </div>
                     </div>
                     <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div
+                            class="basis-[200px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                class="text-sm font-semibold text-base-100"
+                                for="email_address"
+                                >Custom Category</label
+                            >
+                        </div>
+                        <div class="flex-1">
+                            <v-select
+                                v-model="generalTrip.activities"
+                                :options="activitiesData"
+                                class="w-full text-[12px] font-medium"
+                                clearable
+                                multiple
+                                placeholder="Select Trip Activities"
+                                selectOnTab
+                            >
+                                <template v-slot:no-options>
+                                    <span></span>
+                                </template>
+                                <template #search="{ attributes, events }">
+                                    <input
+                                        v-bind="attributes"
+                                        v-on="events"
+                                        placeholder="search"
+                                        class="vs__search !bg-white"
+                                    />
+                                </template>
+                               
+                            </v-select>
+                            <ValidationError
+                                :errors="validationErrors.activities"
+                            />
+                        </div>
+                    </div>
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div class="basis-[200px] inline-flex items-center gap-1.5">
                             <label
                                 class="text-sm font-semibold text-base-100"
