@@ -348,17 +348,18 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     /**
      * Social Sharing APIs
      */
-    Route::middleware(['auth'])->group(function () {
-        Route::get('/custom-tour-categories', [CustomTourCategoryController::class, 'index']);
-        Route::post('/custom-tour-categories', [CustomTourCategoryController::class, 'store']);
+    Route::middleware(['auth:sanctum'])->group(function () {
+        Route::get('/social-sharing', [SocialSharingController::class, 'index']);
+        Route::post('/social-sharing', [SocialSharingController::class, 'update']);
     });
 
     /**
      * Custom Tour Category APIs
      */
-    Route::get('/custom-tour-category', [CustomTourCategoryController::class, 'index']);
-    Route::post('/custom-tour-category', [CustomTourCategoryController::class, 'store']);
-
+    Route::middleware(['auth'])->group(function () {
+        Route::get('/custom-tour-categories', [CustomTourCategoryController::class, 'index']);
+        Route::post('/custom-tour-categories', [CustomTourCategoryController::class, 'store']);
+    });
     /**
      * Payment Gateway APIs
      */
