@@ -43,7 +43,7 @@ const navItems = [
     <div class="bg-white min-h-full">
         <slot></slot>
     </div>
-    <div class="fixed right-0 top-0 bottom-0">
+    <div class="fixed right-0 top-0 bottom-0 z-[999]">
         <div class="bg-[#EFF1F5] pt-20 pb-2 px-1  h-full">
             <template v-for="item in navItems" :key="item.href">
                 <a
