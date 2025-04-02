@@ -140,7 +140,6 @@ class TripFrontController extends Controller
                     if ($savedInfos && count($savedInfos) < 1) {
                         $savedInfos = $this->redisService->get("$slug-custom-trip-info");
                     }
-                    \Log::info('savedInfos FlushKey: ' . $this->redisService->getKey());
                     $related_trips = $this->redisService->get("$slug-related-tours");
                     $packages = $this->redisService->get("$slug-packages");
                     // Get the data for the inquiry form and sold out form
@@ -164,7 +163,6 @@ class TripFrontController extends Controller
                         $reviews = $this->redisService->get("$slug-review");
                     }
                     $priceCategories = [];
-                    // if($trip['type']=='single day'){
                     $dateIDs = TripDate::where('trip_id', $trip['id'])->pluck('id');
                     $priceCategories = TripPriceCategory::whereIn('id', function ($query) use ($dateIDs) {
                         $query->select('trip_price_category_id')
@@ -201,8 +199,6 @@ class TripFrontController extends Controller
                                 'max_pax' => $category->tripPrice->max_pax ?? null,
                             ];
                         });
-                    // }
-                    // dd($priceCategories);
 
                     $agencyUsages = agencyUsages($agency->id);
                     $show_custom_booking_link = false;
