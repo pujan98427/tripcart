@@ -66,7 +66,7 @@ class CustomFormRequest extends FormRequest
     public function messages()
     {
         return [
-            'g-recaptcha-response.required' => 'Please complete the reCAPTCHA challenge.',
+            'g-recaptcha-response.required' => "reCaptcha verification failed. Please try again to confirm you’re not a robot.",
         ];
     }
 }

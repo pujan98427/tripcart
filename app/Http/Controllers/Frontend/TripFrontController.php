@@ -10,10 +10,12 @@ use App\CacheService\TripInquiryFormCacheService;
 use App\CacheService\TripSoldOutFormCacheService;
 use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\Tour\TourNavResource;
 use App\Models\ContactNumber;
 use App\Models\Feature;
 use App\Models\PaymentGateway;
 use App\Models\Tour\TourAltitudeChart;
+use App\Models\TourTabs;
 use App\Services\Redis\Client\RedisService;
 use App\Models\Trip;
 use App\Models\TripDate;
@@ -137,6 +139,7 @@ class TripFrontController extends Controller
                     if ($savedInfos && count($savedInfos) < 1) {
                         $savedInfos = $this->redisService->get("$slug-custom-trip-info");
                     }
+                    \Log::info('savedInfos FlushKey: '.$this->redisService->getKey());
                     $related_trips = $this->redisService->get("$slug-related-tours");
                     $packages = $this->redisService->get("$slug-packages");
                     // Get the data for the inquiry form and sold out form
@@ -177,7 +180,7 @@ class TripFrontController extends Controller
                         ->select([
                             'id',
                             'label',
-                            'age_group', 
+                            'age_group',
                             'description',
                             'localized',
                             'is_default',
@@ -210,9 +213,10 @@ class TripFrontController extends Controller
                     $altitudeChart = $this->getAltitudeChart($trip['id'],$agency->id);
                     $whatsapp_info = $contactNumbers->where('type', 'whatsapp')->first();
 
-                    
+
 
                     $isItineraryInfoEnabled  = Feature::where(['agency_id'=> $agency->id, 'is_itinerary_info_enabled'=> true])->exists();
+                    $tourTabs = $this->getTourTabs();
 
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
@@ -231,6 +235,7 @@ class TripFrontController extends Controller
                         'tripDescription'     => $trip['description'],
                         'tripInfos'           => $savedInfos,
                         'pricing'             => $trip['pricing'],
+                        'multiPackagePricing' => $trip['multiPackagePricing'],
                         'galleries'           => $trip['galleries'],
                         'slide_galleries'     => $trip['slide_galleries'],
                         'hasIncludeExcludes'  => $trip['hasIncludeExcludes'],
@@ -274,7 +279,7 @@ class TripFrontController extends Controller
                         "altitudeChart"       => $altitudeChart,
                         "whatsapp_info"       => $whatsapp_info,
                         "is_itinerary_info_enabled" => $isItineraryInfoEnabled,
-
+                        "tourTabs"            => $tourTabs
                     ]);
                 }
             }
@@ -374,5 +379,11 @@ class TripFrontController extends Controller
             ];
         }
         return [];
+    }
+
+    public function getTourTabs()
+    {
+        $tourTabs = TourTabs::where('agency_id', agency('id'))->active()->orderBy('order')->get() ?: [];
+        return $tourTabs?TourNavResource::collection($tourTabs)->resolve():[];
     }
 }

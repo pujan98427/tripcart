@@ -51,6 +51,7 @@ class TripSingleResource extends JsonResource
             'itinerary_title' => $this->itinerary_title ?? 'Itinerary',
             'is_active' => $this->is_active,
             'is_published' => $this->is_published,
+            'is_sticky' => $this->is_sticky,
             'other_info' => $this->other_info ? json_decode($this->other_info, false, 512, JSON_THROW_ON_ERROR) : null,
             'selectedImages' => $this->galleries ? $this->galleries()->get()->map(
                 (function ($image) {

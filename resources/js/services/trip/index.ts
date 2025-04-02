@@ -465,3 +465,15 @@ export async function getTripFilterDestinations() {
 export async function getTripFilterActivities() {
     return await Api().get("/trips/get-trip-filter-activities");
 }
+
+export async function getTourTabs() {
+    return await Api().get("/trip/tour-tabs");
+}
+
+export async function saveTourTabs(formData) {
+    return await Api().post("/trip/tour-tabs", formData);
+}
+
+export async function deleteTourTab(slug) {
+    return await Api().delete(`/trip/tour-tabs/${slug}`);
+}

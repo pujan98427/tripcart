@@ -1035,19 +1035,19 @@ if (!function_exists('formatCurrency')) {
                             if (isset($rateData['position'])) {
                                 switch ($rateData['position']) {
                                     case 'left':
-                                        $displayFormat = '{currency_symbol}{amount}';
+                                        $displayFormat = '{currency_code}{currency_symbol}{amount}';
                                         break;
                                     case 'right':
-                                        $displayFormat = '{amount}{currency_symbol}';
+                                        $displayFormat = '{amount}{currency_code}{currency_symbol}';
                                         break;
                                     case 'left-space':
-                                        $displayFormat = '{currency_symbol} {amount}';
+                                        $displayFormat = '{currency_code}{currency_symbol} {amount}';
                                         break;
                                     case 'right-space':
-                                        $displayFormat = '{amount} {currency_symbol}';
+                                        $displayFormat = '{amount} {currency_code}{currency_symbol}';
                                         break;
                                     default:
-                                        $displayFormat = '{currency_symbol}{amount}';
+                                        $displayFormat = '{currency_code}{currency_symbol}{amount}';
                                 }
                             }
                             $decimalSeparator = $rateData['decimal_separator'] ?? $currencySetting->decimal_separator;
@@ -1066,8 +1066,8 @@ if (!function_exists('formatCurrency')) {
 
             // Format the amount with proper separators if settings exist
             if ($currencySetting->decimal_separator && $currencySetting->thousand_separator) {
-                $decimalSeparator = $currencySetting->decimal_separator;
-                $thousandSeparator = $currencySetting->thousand_separator;
+                $decimalSeparator = $decimalSeparator ?? $currencySetting->decimal_separator;
+                $thousandSeparator = $thousandSeparator ?? $currencySetting->thousand_separator;
                 $decimal = $currencySetting->decimal ?? 2;
 
                 // Format the number with specified separators and decimals

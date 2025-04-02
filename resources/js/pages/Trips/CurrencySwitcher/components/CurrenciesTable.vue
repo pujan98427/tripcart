@@ -7,12 +7,14 @@ import RefreshSvg from "@/svgs/RefreshSvg.vue";
 import Button from "@/components/Button.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import DropdownCard from "@/components/DropdownCard.vue";
-import { ref, onMounted, onUnmounted, computed } from "vue";
+import { ref, onMounted, onUnmounted, computed, watch } from "vue";
 import { useCurrencyStore } from "@/store/currency.store";
 import { ExchangeRate } from "@/services/currency/type";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { createToaster } from "@/toast";
 import { onClickOutside } from "@vueuse/core";
+import draggable from "vuedraggable";
+import DragSvg from "@/svgs/DragSvg.vue";
 
 const props = defineProps<{
     exchangeRate: ExchangeRate[];
@@ -24,6 +26,18 @@ const settingsButtonRef = ref<HTMLElement | null>(null);
 const activeButtonRef = ref<HTMLElement | null>(null);
 const dropdownPosition = ref({ x: 0, y: 0 });
 const selectedColumn = ref<ExchangeRate | null>(null);
+const drag = ref(false);
+
+// Create a local copy of the exchangeRate prop
+const localExchangeRate = ref([...props.exchangeRate]);
+// Watch for changes to the prop and update the local copy
+watch(
+    () => props.exchangeRate,
+    (newVal) => {
+        localExchangeRate.value = [...newVal];
+    },
+    { deep: true },
+);
 
 const symbolPositions = [
     {
@@ -96,8 +110,15 @@ onClickOutside(dropdownRef, (event) => {
     expandDropdown.value = false;
 });
 
+// Function to handle when dragging ends
+const arrangeExchangeRate = () => {
+    drag.value = false;
+    // Emit the updated array to the parent
+    emits("update:exchange-rate", localExchangeRate.value);
+};
+
 const resetCurrencyLoading = ref(-1);
-const emits = defineEmits(["currency-reset"]);
+const emits = defineEmits(["currency-reset", "update:exchange-rate"]);
 const resetCurrency = async (column: ExchangeRate, index: number) => {
     try {
         resetCurrencyLoading.value = index;
@@ -158,6 +179,9 @@ onUnmounted(() => {
                 <tr class="rounded-t-2xl bg-base-10 overflow-hidden">
                     <th
                         class="px-6 py-3 border-b border-base-30 text-base-70 font-medium text-sm"
+                    ></th>
+                    <th
+                        class="px-6 py-3 border-b border-base-30 text-base-70 font-medium text-sm"
                     >
                         Currency
                     </th>
@@ -178,113 +202,143 @@ onUnmounted(() => {
                     </th>
                 </tr>
             </thead>
-            <tbody class="w-full">
-                <tr
-                    v-for="(column, index) in props.exchangeRate"
-                    :key="index"
-                    class="border-2xl border-b border-base-30 last:border-b-0"
-                >
-                    <td class="px-6 py-3.5 w-[368px]">
-                        <v-select
-                            v-model="column.currency_id"
-                            :options="currencyStore.currencies"
-                            label="label"
-                            :reduce="(currency) => currency.id"
-                            :clearable="true"
-                            @update:model-value="updateCurrency(column)"
-                            class="max-w-[320px] text-sm bg-white"
-                            placeholder="Select Currency"
-                            required
-                        >
-                            <template #no-options>
-                                <span></span>
-                            </template>
-                        </v-select>
-                    </td>
-                    <td class="px-6 py-3 5 w-[94px]">
-                        <div
-                            class="rounded border border-base-30 px-3.5 py-2.5 flex items-center justify-center"
-                        >   
-                            <span class="rounded-full w-5 h-5 aspect-square overflow-hidden flex items-center justify-center">
-                                <span class="text-[25px]">
-                                {{ column.flag ?? "-" }}
-                                </span>
+            <draggable
+                v-model="localExchangeRate"
+                tag="tbody"
+                item-key="currency_id"
+                handle=".handle"
+                @update="arrangeExchangeRate"
+                @end="drag = false"
+                @start="drag = true"
+            >
+                <template #item="{ element: column, index }">
+                    <transition-group
+                        class="border-2xl border-b border-base-30 last:border-b-0"
+                        tag="tr"
+                        name="slide-up"
+                        :animation="200"
+                        appear
+                        :key="column.currency_id"
+                    >
+                        <td class="px-3 py-3.5">
+                            <span
+                                class="handle text-base-50 hover:text-primary-100 cursor-move"
+                            >
+                                <DragSvg />
                             </span>
-                        </div>
-                    </td>
-                    <td class="px-6 py-3 5 w-[500px]">
-                        <div class="flex items-center">
+                        </td>
+                        <td class="pr-6 py-3.5 w-[368px]">
+                            <v-select
+                                v-model="column.currency_id"
+                                :options="currencyStore.currencies"
+                                label="label"
+                                :reduce="(currency) => currency.id"
+                                :clearable="true"
+                                @update:model-value="updateCurrency(column)"
+                                class="max-w-[320px] text-sm bg-white"
+                                placeholder="Select Currency"
+                                required
+                            >
+                                <template #no-options>
+                                    <span></span>
+                                </template>
+                            </v-select>
+                        </td>
+                        <td class="px-6 py-3 5 w-[94px]">
                             <div
-                                class="flex-1 px-3.5 py-2.5 bg-base-10 border border-base-30 rounded-l border-r-0 h-[44px]"
+                                class="rounded border border-base-30 px-3.5 py-2.5 flex items-center justify-center"
                             >
-                                <span class="text-base text-base-50 leading-6">
-                                    USD $1 =
+                                <span
+                                    class="rounded-full w-5 h-5 aspect-square overflow-hidden flex items-center justify-center"
+                                >
+                                    <span class="text-[25px]">
+                                        {{ column.flag ?? "-" }}
+                                    </span>
                                 </span>
                             </div>
-                            <div class="flex-1">
-                                <Input
-                                    class="rounded-l-none"
-                                    v-model="column.exchange_rate"
-                                    placeholder="Enter Rate"
-                                />
+                        </td>
+                        <td class="px-6 py-3 5 w-[500px]">
+                            <div class="flex items-center">
+                                <div
+                                    class="flex-1 px-3.5 py-2.5 bg-base-10 border border-base-30 rounded-l border-r-0 h-[44px]"
+                                >
+                                    <span
+                                        class="text-base text-base-50 leading-6"
+                                    >
+                                        USD $1 =
+                                    </span>
+                                </div>
+                                <div class="flex-1">
+                                    <Input
+                                        class="rounded-l-none"
+                                        v-model="column.exchange_rate"
+                                        placeholder="Enter Rate"
+                                    />
+                                </div>
                             </div>
-                        </div>
-                    </td>
-                    <td class="px-6 py-3 5">
-                        <div class="flex items-center justify-center gap-4">
-                            <button
-                                ref="settingsButtonRef"
-                                class="relative group text-base-50 hover:text-primary-100"
-                                :aria-expanded="expandDropdown"
-                                aria-controls="currency-settings"
-                                @click="toggleDropdown($event, index, column)"
-                            >
-                                <SettingSvg />
-                                <span
-                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                        </td>
+                        <td class="px-6 py-3 5">
+                            <div class="flex items-center justify-center gap-4">
+                                <button
+                                    ref="settingsButtonRef"
+                                    class="relative group text-base-50 hover:text-primary-100"
+                                    :aria-expanded="expandDropdown"
+                                    aria-controls="currency-settings"
+                                    @click="
+                                        toggleDropdown($event, index, column)
+                                    "
                                 >
+                                    <SettingSvg />
                                     <span
-                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                    ></span>
-                                    Settings
-                                </span>
-                            </button>
-                            <button
-                                class="relative group text-base-50 hover:text-primary-100"
-                                @click.prevent="resetCurrency(column, index)"
-                            >
-                                <SpinnerSvg1
-                                    v-if="resetCurrencyLoading === index"
-                                    class="w-5 h-5"
-                                />
-                                <RefreshSvg v-else />
-                                <span
-                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                    >
+                                        <span
+                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                        ></span>
+                                        Settings
+                                    </span>
+                                </button>
+                                <button
+                                    class="relative group text-base-50 hover:text-primary-100"
+                                    @click.prevent="
+                                        resetCurrency(column, index)
+                                    "
                                 >
+                                    <SpinnerSvg1
+                                        v-if="resetCurrencyLoading === index"
+                                        class="w-5 h-5"
+                                    />
+                                    <RefreshSvg v-else />
                                     <span
-                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                    ></span>
-                                    Reset
-                                </span>
-                            </button>
-                            <button
-                                class="relative group text-base-50 hover:text-alert-red"
-                                @click="currencyStore.removeExchangeRate(index)"
-                            >
-                                <DeleteSvg />
-                                <span
-                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                    >
+                                        <span
+                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                        ></span>
+                                        Reset
+                                    </span>
+                                </button>
+                                <button
+                                    class="relative group text-base-50 hover:text-alert-red"
+                                    @click="
+                                        currencyStore.removeExchangeRate(index)
+                                    "
                                 >
+                                    <DeleteSvg />
                                     <span
-                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                    ></span>
-                                    Remove
-                                </span>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-            </tbody>
+                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                    >
+                                        <span
+                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                        ></span>
+                                        Remove
+                                    </span>
+                                </button>
+                            </div>
+                        </td>
+                    </transition-group>
+                </template>
+            </draggable>
         </table>
         <!-- <div class="flex justify-between items-center mt-4">
             <button
@@ -324,7 +378,8 @@ onUnmounted(() => {
                     position: 'absolute',
                     left: `${dropdownPosition.x}px`,
                     top: `${dropdownPosition.y}px`,
-                    transform: 'translateX(-252px) translateY(calc(-100% - 10px))',
+                    transform:
+                        'translateX(-252px) translateY(calc(-100% - 10px))',
                 }"
                 ref="dropdownRef"
             >
@@ -371,7 +426,6 @@ onUnmounted(() => {
                             v-model="selectedColumn.thousand_separator"
                         />
                     </div>
-                    <Button>Save Settings</Button>
                 </div>
             </DropdownCard>
         </transition>

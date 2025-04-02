@@ -89,4 +89,8 @@ class RedisService extends ClientRedisService
         $key = clientDomainKey() .'_'. $key;
         return Str::snake(str_replace('-', '_', $key));
     }
+    public function getKey(): string
+    {
+        return Str::snake(str_replace('-', '_', clientDomainKey()));
+    }
 }

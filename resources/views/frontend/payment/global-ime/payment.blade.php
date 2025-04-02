@@ -13,6 +13,32 @@
 
 <body>
     <div id="checkout"></div>
+    <?php
+        $sessionId = request('session_id');
+        $sessionData = Session::get("global_ime_payment_options_$sessionId");
+        $failUrl = $sessionData['failUrl'];
+    ?>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wait for a short delay to ensure dynamic content is loaded
+            setTimeout(() => {
+                const spanButton = document.querySelector('.back-button');
+                if (spanButton) {
+                    // Create new anchor element
+                    const anchorButton = document.createElement('a');
+                    
+                    // Copy attributes from span to anchor
+                    anchorButton.href = "{{ $failUrl }}";
+                    
+                    // Copy the inner content (img and text span)
+                    anchorButton.innerHTML = "<span>Back</span>";
+                    
+                    // Replace the span with the anchor
+                    spanButton.parentNode.replaceChild(anchorButton, spanButton);
+                }
+            }, 1000); // 1 second delay to ensure dynamic content is loaded
+        });
+    </script>
 </body>
 
 </html>

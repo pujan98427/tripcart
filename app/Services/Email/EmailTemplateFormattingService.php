@@ -238,7 +238,7 @@ class EmailTemplateFormattingService
                 'reply_to' => 'support@tripcart.com',
                 'sender_address'=> 'notifications@ontripcart.com',
             ];
-            $headerImage = 'https://app.tripcart.com/images/tripCartLogoPng.png';
+            $headerImage = 'https://tripcart.com/wp-content/uploads/2024/08/final-logo.png';
             $footerNote = "This is an automated email from Tripcart. Please do not reply to this email.";
         }else{
             $sender_information = [

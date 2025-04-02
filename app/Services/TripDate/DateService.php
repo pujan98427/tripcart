@@ -165,14 +165,14 @@ class DateService extends RepeatDateService
 
 
         // Process each date
-        $dates->each(function ($date) use (&$expandedDates, &$hasGroupDiscount, $bufferDate, $dates) {
+        $dates->each(function ($date) use (&$expandedDates, &$hasGroupDiscount, $bufferDate, $dates, $trip) {
             // Check for group discounts
             if (!$hasGroupDiscount) {
                 $hasGroupDiscount = $date->prices->contains(function ($price) {
                     return $price->groupDiscounts->isNotEmpty();
                 });
             }
-            $dateProcessor = static::provisionDatePrice($date);
+            $dateProcessor = static::provisionDatePrice($trip, $date);
 //            static::$dateAvailableBookingCount = DB::table('trip_booking_status')
 //                ->where([
 //                    'trip_id' => $date->trip_id,

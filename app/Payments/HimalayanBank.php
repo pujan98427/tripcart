@@ -21,7 +21,7 @@ class HimalayanBank extends Payment
         $payment  = $this->createPayment(PaymentStatusType::STARTED);
         $redirectUrls = $this->getPaymentUrls($payment->id);
         $currency        = BookingService::getCurrencyCode($this->booking, true);
-        $amount          = $this->booking->deposit_amount ?: $this->booking->amount;
+        $amount          = $this->getPaymentAmount();
         SecurityData::$AccessToken = $this->config['apiKey'];
         SecurityData::$EncryptionKeyId = $this->config['encryptionKeyId'];
         $hblPayment = new HBLPayment();
