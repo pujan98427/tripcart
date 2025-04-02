@@ -19,11 +19,12 @@ class SocialMediaMobile extends Component
     public function mount($data)
     {
         $this->data = $data;
-        $feature = Feature::filterByAgency()
-            ->where('is_social_sharing_enabled', true)
-            ->first();
-
-        $this->is_social_sharing_enabled = $feature ? true : false;
+        $feature = Feature::filterByAgency()->first();
+        if ($feature) {
+            $this->is_social_sharing_enabled = $feature->is_social_sharing_enabled ? true : false;
+        }else{
+            $this->is_social_sharing_enabled = true;
+        }
 
         $this->socialSharing = SocialSharing::where('agency_id', agency('id'))
         ->where('enabled', true)
