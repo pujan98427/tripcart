@@ -81,7 +81,7 @@
         <div class="flex-1">
             @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
                 <h2
-                    class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title"
+                    class="text-5xl md:[font-size:var(--titleFontSize,40px)] about-title"
                 >
                     {{ $layout_settings[3]->value }}
                 </h2>

@@ -32,7 +32,7 @@
                 <p class="leading-none">
                     @if ($show_site_title && $site_title)
                         <a
-                            class="{{ $sticky_menu ? "text-base-100" : "text-[rgb(var(--siteTitleColor))]" }} leading-none font-semibold text-[clamp(24px,5vw,var(--siteTitleFontSize))]"
+                            class="{{ $sticky_menu ? "text-base-100" : "text-[rgb(var(--siteTitleColor))]" }} leading-none font-semibold  text-3xl [font-size:var(--siteTitleFontSize)]"
                             aria-label="link"
                             href="{{ trailSlash($location) }}"
                         >
