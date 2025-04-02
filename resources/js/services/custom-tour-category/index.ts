@@ -8,6 +8,10 @@ export async function createCustomCategory(payload) {
     return await Api().post(`/custom-tour-categories`, payload);
 }
 
+export async function arrangeCustomCategory(payload) {
+    return await Api().post(`/custom-tour-categories/arrange`, payload);
+}
+
 export async function updateCustomCategory(id: number, payload) {
     return await Api().patch(`/custom-tour-categories/${id}`, payload);
 }

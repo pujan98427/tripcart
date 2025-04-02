@@ -18,7 +18,7 @@ class CustomTourCategoryController extends Controller
     public function index()
     {
         try {
-            $categories = CustomTourCategory::userAgency()->orderBy('order')->get();
+            $categories = CustomTourCategory::userAgency()->orderBy('order')->select('id', 'title', 'slug')->get();
             return ApiResponse::success($categories);
         } catch (\Exception $e) {
             Log::error($e->getMessage());
@@ -56,6 +56,22 @@ class CustomTourCategoryController extends Controller
             Log::error($e->getMessage());
             DB::rollBack();
             return ApiResponse::error([], 'Failed to create category');
+        }
+    }
+
+    public function arrange(Request $request)
+    {
+        try {
+            DB::beginTransaction();
+            foreach ($request->categories as $index => $category) {
+                CustomTourCategory::where('id', $category['id'])->update(['order' => $index + 1]);
+            }
+            DB::commit();
+            return ApiResponse::success([], 'Categories arranged successfully');
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            DB::rollBack();
+            return ApiResponse::error([], 'Failed to arrange categories');
         }
     }
 

@@ -12,8 +12,7 @@ import Input from "@/components/Input.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import {
     getCustomCategories,
-    updateCustomCategories,
-    type CustomCategory,
+    arrangeCustomCategory
 } from "@/services/custom-tour-category";
 import EditSvg from "@/svgs/EditSvg.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
@@ -29,78 +28,42 @@ function addNewCategory() {
         name: "custom-category-create",
     });
 }
-
-// Initialize with one empty category
-const customCategories = ref<CustomCategory[]>([
-    { id: 1, title: "", order: 0 },
-]);
-
-
-// Delete category
-const deleteCategory = (index: number) => {
-    if (customCategories.value.length === 1) {
-        // If it's the last item, just clear it instead of removing
-        customCategories.value[0].title = "";
-        return;
-    }
-    customCategories.value.splice(index, 1);
-};
-const arrangeItemServices = () => {
-    customCategories.value = customCategories.value.map((category, index) => ({
-        ...category,
-        order: index,
-    }));
-};
-const saveCategories = async () => {
-    try {
-        loading.value = true;
-        // Filter out empty categories and ensure proper order
-        const validCategories = customCategories.value
-            .filter((cat) => cat.title.trim())
-            .map((cat, index) => ({
-                ...cat,
-                order: index,
-            }));
-
-        if (validCategories.length === 0) {
-            toast.error("Please add at least one category");
-            return;
-        }
-
-        const response = await updateCustomCategories(validCategories);
-
-        if (response.data) {
-            toast.success("Categories saved successfully");
-            // Update the list with saved data
-            customCategories.value = response.data.data.length
-                ? response.data.data
-                : [{ id: 1, title: "", order: 0 }];
-        }
-    } catch (error) {
-        console.error("Save error:", error);
-        toast.error("Failed to save categories");
-    } finally {
-        loading.value = false;
+const customCategories = ref([]);
+const arrangeItemServices = async () => {
+    const response = await arrangeCustomCategory({
+        categories: customCategories.value
+    });
+    if (response.status == 200) {
+        toast.success(response.data.message??'Categories arranged successfully');
+    } else {
+        toast.error(response.data.message??'Failed to arrange categories');
     }
 };
-// Update onMounted function
 onMounted(async () => {
+    await fetchCategories();
+});
+const fetchCategories = async () => {
     try {
         loading.value = true;
         const response = await getCustomCategories();
-
         if (response.data) {
-            customCategories.value = response.data.data.length
-                ? response.data.data
-                : [{ id: 1, title: "", order: 0 }];
+            customCategories.value = response.data.data;
         }
     } catch (error) {
-        console.error("Fetch error:", error);
         toast.error("Failed to load custom categories");
     } finally {
         loading.value = false;
     }
-});
+};
+const deleteCategory = async (category, index) => {
+    try {
+        console.log(category, index);
+        // await deleteCustomCategory(category.id);
+        // customCategories.value.splice(index, 1);
+    } catch (error) {
+        toast.error("Failed to delete category");   
+    }
+};
 </script>
 
 <template>
@@ -112,7 +75,6 @@ onMounted(async () => {
                 <div class="max-w-[1139px] pt-8 px-8 bg-white mx-auto" >
                     <div
                         class="flex items-center justify-between gap-4"
-                     
                     >
                         <h2 class="text-3xl">Custom Category</h2>
 
@@ -128,7 +90,7 @@ onMounted(async () => {
 
                 <div class="border-t border-base-30 my-6"></div>
                 <div class="max-w-[1139px] mx-auto px-8">
-                    <form class="space-y-6" @submit.prevent="saveCategories">
+                    <div class="space-y-6" >
                         <div
                             class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
@@ -187,7 +149,8 @@ onMounted(async () => {
                                                 <router-link
                                                     class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                     :to="{
-                                                        name: 'custom-category-create',
+                                                        name: 'custom-category-edit',
+                                                        params: { slug: element.slug },
                                                     }"
                                                 >
                                                     <EditSvg />
@@ -203,7 +166,7 @@ onMounted(async () => {
                                                 <span
                                                     class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                     @click="
-                                                        deleteCategory(index)
+                                                        deleteCategory(element, index)
                                                     "
                                                 >
                                                     <DeleteSvg />
@@ -230,7 +193,7 @@ onMounted(async () => {
                                 {{ loading ? "Saving..." : "Save" }}
                             </Button>
                         </div>
-                    </form>
+                    </div>
                 </div>
             </section>
         </main>

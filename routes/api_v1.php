@@ -359,6 +359,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::prefix('custom-tour-categories')->group(function () {
         Route::get('/', [CustomTourCategoryController::class, 'index']);
         Route::post('/', [CustomTourCategoryController::class, 'store']);
+        Route::post('/arrange', [CustomTourCategoryController::class, 'arrange']);
         Route::get('/{slug}', [CustomTourCategoryController::class, 'show']);
         Route::patch('/{id}', [CustomTourCategoryController::class, 'update']);
         Route::delete('/{id}', [CustomTourCategoryController::class, 'destroy']);
