@@ -175,7 +175,7 @@ class TripFrontController extends Controller
                         ->orderByDesc('is_default')
                         ->with(['tripPrice' => function ($query) use ($trip) {
                             $query->where('trip_id', $trip['id'])
-                                ->select(['id', 'trip_price_category_id', 'selling_price', 'crossed_price']);
+                                ->select(['id', 'trip_price_category_id', 'selling_price', 'crossed_price', 'min_pax']);
                         }])
                         ->select([
                             'id',
@@ -184,7 +184,6 @@ class TripFrontController extends Controller
                             'description',
                             'localized',
                             'is_default',
-                            DB::raw('CASE WHEN ROW_NUMBER() OVER (ORDER BY is_default DESC) = 1 THEN 1 ELSE 0 END as counter')
                         ])
                         ->get()
                         ->map(function ($category) {
@@ -193,7 +192,7 @@ class TripFrontController extends Controller
                                 'age_group' => $category->age_group,
                                 'description' => $category->description,
                                 'localized' => $category->localized,
-                                'counter' => $category->counter,
+                                'counter' => $category->tripPrice->min_pax ?? 0,
                                 'selling_price' => $category->tripPrice->selling_price ?? null,
                                 'crossed_price' => $category->tripPrice->crossed_price ?? null,
                                 'is_default' => $category->is_default
