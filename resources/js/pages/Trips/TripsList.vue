@@ -32,6 +32,7 @@ import {
     getTripFilterDestinations,
     getTripFilterActivities,
 } from "@/services/trip";
+import StarSvg from "@/svgs/StarSvg.vue";
 const authStore = useAuthStore();
 const toast = createToaster();
 const trips = ref<Array<any>>([]);
@@ -452,7 +453,7 @@ const fetchDestinations = async () => {
                                                     class="flex items-center pl-8"
                                                 >
                                                     <span
-                                                        class="align-middle basis-10 inline-block mr-3"
+                                                        class="align-middle rounded-lg overflow-hidden relative basis-10 inline-block mr-3"
                                                         v-if="trip.thumbnail"
                                                     >
                                                         <img
@@ -485,6 +486,11 @@ const fetchDestinations = async () => {
                                                             "
                                                             class="w-10 h-10 rounded-lg"
                                                         />
+                                                        <span v-if="trip.is_sticky"  class="inline-flex  rounded-tr-lg absolute top-0 right-0 before:content-[''] before:absolute before:-top-6 before:-right-3.5 before:border-alert-yellow before:rounded-tr-lg before:border-transparent  rotate-[45deg] before:border-b-alert-yellow before:border-[20px] before:-z-10   text-white">  
+                                                            <span class="relative top-1">
+                                                                <StarSvg class="w-2.5 h-2.5"/>
+                                                            </span>
+                                                        </span>
                                                     </span>
                                                     <span
                                                         class="align-middle basis-10 inline-block mr-3"
@@ -508,7 +514,7 @@ const fetchDestinations = async () => {
                                                             }"
                                                         >
                                                             {{ trip.name }}
-                                                            <span v-if="trip.is_sticky"  class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100">   Sticky</span>
+                                                           
                                                         </router-link>
                                                         
                                                     </span>
@@ -517,8 +523,14 @@ const fetchDestinations = async () => {
                                             <td
                                                 class="px-6 py-4 text-center whitespace-nowrap capitalize text-base-70 text-sm"
                                             >
-                                                {{ trip.type }}
-                                                <span v-if="trip.package_type" class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100">   {{ trip.package_type }}</span>
+                                            <span class="relative group">
+                                                {{ trip.type == 'single day' ? 'S-DAY' : 'M-DAY' }}
+                                                <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-[14px] font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"><span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>  {{ trip.type}} </span>
+                                            </span>
+                                                <span v-if="trip.package_type" class="inline-block relative group border shadow-1 border-[#D5D7DA] px-1.5 py-0.5 rounded-md  text-[12px] font-medium  whitespace-nowrap  capitalize ">   {{ trip.package_type == 'single' ? 'S-PKG' : 'M-PKG' }}
+
+                                                    <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-[14px] font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"><span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>  {{ trip.package_type == 'single' ? 'Single Package' : 'Multiple Package' }} </span>
+                                                </span>
                                             </td>
                                             <td
                                                 class="px-6 py-4 text-center whitespace-nowrap capitalize text-base-70 text-sm"
