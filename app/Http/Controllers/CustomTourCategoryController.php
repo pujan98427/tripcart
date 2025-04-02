@@ -3,59 +3,103 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\Tour\TourCategoryResource;
 use App\Models\CustomTourCategory;
+use App\Models\CustomTourSubCategory;
 use App\Response\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class CustomTourCategoryController extends Controller
 {
     public function index()
-{
-    try {
-        $categories = CustomTourCategory::where('agency_id', userAgency('id'))
-            ->orderBy('order')
-            ->get();
-            
-        return ApiResponse::success($categories);
-    } catch (\Exception $e) {
-        return ApiResponse::error([], 'Failed to fetch categories');
+    {
+        try {
+            $categories = CustomTourCategory::userAgency()->orderBy('order')->get();
+            return ApiResponse::success($categories);
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'Failed to fetch categories');
+        }
     }
-}
 
- 
-public function store(Request $request)
-{
-    $request->validate([
-        'categories' => 'required|array',
-        'categories.*.title' => 'required|string|max:255',
-        'categories.*.order' => 'nullable|integer'
-    ]);
+    public function show($slug)
+    {
+        $category = CustomTourCategory::userAgency()->with(['subCategories' => function ($query) {
+            $query->orderBy('order');
+        }])->where('slug', $slug)->first();
+        if (!$category) {
+            return ApiResponse::error([], 'Category not found');
+        }
+        $category = TourCategoryResource::collection([$category])->resolve();
+        return ApiResponse::successObject($category[0]);
+    }
 
-    try {
-        DB::beginTransaction();
 
-        // Delete existing categories
-        CustomTourCategory::where('agency_id', userAgency('id'))->delete();
-
-        // Create new categories
-        $newCategories = collect($request->categories)->map(function ($category, $index) {
-            return CustomTourCategory::create([
-                'title' => $category['title'],
-                'order' => $category['order'] ?? $index,
-                'agency_id' => userAgency('id')
+    public function store(Request $request)
+    {
+        try {
+            DB::beginTransaction();
+            $category = CustomTourCategory::create([
+                'title' => $request->title,
+                'slug' => Str::slug($request->title),
+                'agency_id' => userAgency('id'),
+                'order' => CustomTourCategory::max('order') + 1
             ]);
-        });
-
-        DB::commit();
-        
-        // Return the newly created categories
-        return ApiResponse::success($newCategories, 'Categories updated successfully');
-    } catch (\Exception $e) {
-        DB::rollBack();
-        return ApiResponse::error([], 'Failed to update categories: ' . $e->getMessage());
+            $category->subCategories()->createMany($request->subCategories);
+            DB::commit();
+            return ApiResponse::successObject($category, 'Category created successfully');
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            DB::rollBack();
+            return ApiResponse::error([], 'Failed to create category');
+        }
     }
-}
+
+    public function update(Request $request, $id)
+    {
+        try {
+            $category = CustomTourCategory::userAgency()->find($id);
+            if (!$category) {
+                return ApiResponse::error([], 'Category not found');
+            }
+            $category->update([
+                'title' => $request->title,
+                'slug' => Str::slug($request->title),
+            ]);
+            foreach ($request->subCategories as $index => $subCategory) {
+                CustomTourSubCategory::updateOrCreate([
+                    'id' => $subCategory['id'],
+                    'custom_tour_category_id' => $category->id,
+                ], [
+                    'title' => $subCategory['title'],
+                    'order' => $subCategory['order'] ?? $index + 1,
+                ]);
+            }
+            return ApiResponse::successObject($category, 'Category updated successfully');
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'Failed to update category');
+        }
+    }
+
+    public function subCategoryDestroy($id)
+    {
+        try {
+            $subCategory = CustomTourSubCategory::whereHas('customTourCategory', function ($query) {
+                $query->userAgency();
+            })->find($id);
+            if (!$subCategory) {
+                return ApiResponse::error([], 'Sub category not found');
+            }
+            $subCategory->delete();
+            return ApiResponse::success([], 'Sub category deleted successfully');
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'Failed to delete sub category');
+        }
+    }
 }

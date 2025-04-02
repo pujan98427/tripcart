@@ -10,10 +10,15 @@ import draggable from "vuedraggable";
 import DragSvg from "@/svgs/DragSvg.vue";
 import Input from "@/components/Input.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import { useRoute, useRouter } from "vue-router";
+const route = useRoute();
+const router = useRouter();
 import {
-    getCustomCategories,
-    updateCustomCategories,
-    type CustomCategory,
+    getCustomCategory,
+    createCustomCategory,
+    updateCustomCategory,
+    deleteCustomCategory,
+    dropSubCategory
 } from "@/services/custom-tour-category";
 import AddSvg from "@/svgs/AddSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
@@ -22,85 +27,82 @@ const toast = createToaster();
 const loading = ref(false);
 const drag = ref(false);
 
-// Initialize with one empty category
-const customCategories = ref<CustomCategory[]>([
-    { id: 1, title: "", order: 0 },
-]);
+const customTourCategory = ref(
+    {
+        id: '',
+        title: "",
+        subCategories: [
+            {
+                id: '',         
+                title: "",
+                order: 1,
+            },
+        ],
+    },
+);
 
 const addNewCategory = () => {
-    const newId =
-        Math.max(0, ...customCategories.value.map((c) => c.id || 0)) + 1;
-    customCategories.value.push({
-        id: newId,
-        title: "",
-        order: customCategories.value.length,
-    });
-};
-// Delete category
-const deleteCategory = (index: number) => {
-    if (customCategories.value.length === 1) {
-        // If it's the last item, just clear it instead of removing
-        customCategories.value[0].title = "";
-        return;
+    if(customTourCategory.value.subCategories?.length){
+        customTourCategory.value.subCategories.push({
+            id: '',
+            title: "",
+            order: customTourCategory.value.subCategories.length + 1,
+        });
+    }else{
+        customTourCategory.value.subCategories = [{
+            id: '',
+            title: "",
+            order: 1,
+        }];
     }
-    customCategories.value.splice(index, 1);
 };
-const arrangeItemServices = () => {
-    customCategories.value = customCategories.value.map((category, index) => ({
-        ...category,
-        order: index,
-    }));
+
+const deleteSubCategory = async (subCategory: any, index: number) => {
+    if(subCategory.id){
+        await dropSubCategory(subCategory.id);
+    }
+    customTourCategory.value.subCategories.splice(index, 1);
+    toast.success('Sub category deleted successfully');
 };
-const saveCategories = async () => {
+
+const saveCategory = async () => {
     try {
         loading.value = true;
-        // Filter out empty categories and ensure proper order
-        const validCategories = customCategories.value
-            .filter((cat) => cat.title.trim())
-            .map((cat, index) => ({
-                ...cat,
-                order: index,
-            }));
-
-        if (validCategories.length === 0) {
-            toast.error("Please add at least one category");
-            return;
-        }
-
-        const response = await updateCustomCategories(validCategories);
-
-        if (response.data) {
-            toast.success("Categories saved successfully");
-            // Update the list with saved data
-            customCategories.value = response.data.data.length
-                ? response.data.data
-                : [{ id: 1, title: "", order: 0 }];
-        }
+        if(route.name=='custom-category-create'){
+            const response = await createCustomCategory(customTourCategory.value);
+            if(response.status==200){
+                toast.success(response.data.message??'Category created successfully');
+                router.push({ name: 'custom-category-edit', params: { slug: response.data.data.slug } });
+            }else{
+                toast.error(response.data.message??'Failed to create category');
+            }
+        }else{
+            const response = await updateCustomCategory(customTourCategory.value.id, customTourCategory.value);
+            if(response.status==200){
+                toast.success(response.data.message??'Category updated successfully');
+            }else{
+                toast.error(response.data.message??'Failed to update category');
+            }
+        }     
     } catch (error) {
-        console.error("Save error:", error);
-        toast.error("Failed to save categories");
+        toast.error(error.response.data.message??'Failed to create category');
     } finally {
         loading.value = false;
     }
 };
-// Update onMounted function
+
 onMounted(async () => {
-    try {
-        loading.value = true;
-        const response = await getCustomCategories();
-
-        if (response.data) {
-            customCategories.value = response.data.data.length
-                ? response.data.data
-                : [{ id: 1, title: "", order: 0 }];
-        }
-    } catch (error) {
-        console.error("Fetch error:", error);
-        toast.error("Failed to load custom categories");
-    } finally {
-        loading.value = false;
+    if(route.name=='custom-category-edit'){
+        await getCategory();
     }
 });
+
+const getCategory = async () => {
+    const response = await getCustomCategory(route.params.slug);
+    if(response.status==200){
+        customTourCategory.value = response.data.data;
+    }
+}
 </script>
 
 <template>
@@ -118,6 +120,7 @@ onMounted(async () => {
                             <ArrowLeftSvg />
                         </router-link>
                         <input
+                            v-model="customTourCategory.title"
                             type="text"
                             class="text-3xl openInput text-base-100 font-medium p-1"
                             placeholder="Category Name"
@@ -127,7 +130,7 @@ onMounted(async () => {
                 </div>
                 <div class="border-t border-base-30 my-6"></div>
                 <div class="max-w-[1139px] mx-auto px-8">
-                    <form class="space-y-6" @submit.prevent="saveCategories">
+                    <form class="space-y-6" @submit.prevent="saveCategory">
                         <div
                             class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
@@ -153,9 +156,9 @@ onMounted(async () => {
                                 <tbody>
                                     <template
                                         v-for="(
-                                            element, index
-                                        ) in customCategories"
-                                        :key="element.id"
+                                            subCategory, subCategoryIndex
+                                        ) in customTourCategory.subCategories"
+                                        :key="subCategoryIndex"
                                     >
                                         <tr
                                             class="odd:bg-base-150 relative rounded-2xl border-b border-base-20 last:border-b-0"
@@ -166,7 +169,7 @@ onMounted(async () => {
                                                 <Input
                                                     class="min-w-[200px]"
                                                     placeholder="Enter category title"
-                                                    v-model="element.title"
+                                                    v-model="subCategory.title"
                                                 />
                                             </td>
 
@@ -174,7 +177,10 @@ onMounted(async () => {
                                                 <span
                                                     class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                     @click="
-                                                        deleteCategory(index)
+                                                        deleteSubCategory(
+                                                            subCategory,
+                                                            subCategoryIndex
+                                                        )
                                                     "
                                                 >
                                                     <DeleteSvg />

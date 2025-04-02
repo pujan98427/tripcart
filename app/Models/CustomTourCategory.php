@@ -9,10 +9,19 @@ class CustomTourCategory extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'order', 'agency_id'];
+    protected $fillable = ['title', 'slug', 'order', 'agency_id'];
 
-    public function trips()
+    public function agency()
     {
-        return $this->hasMany(Trip::class);
+        return $this->belongsTo(Agency::class);
+    }
+
+    public function subCategories()
+    {
+        return $this->hasMany(CustomTourSubCategory::class);
+    }
+    public function scopeUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
     }
 }

@@ -206,11 +206,11 @@ export default [
         },
     },
     {
-        path: "/custom-category",
-        name: "custom-category",
-        component: importFromTripsSettingDir("CustomCategory", "Index"),
+        path: "/custom-category/edit/:slug",
+        name: "custom-category-edit",
+        component: importFromTripsSettingDir("CustomCategory", "Create"),
         meta: {
-            title: "Custom Category",
+            title: "Edit Custom Category",
             middleware: [checkPermission],
             permissions: ["manage_tours"],
         },

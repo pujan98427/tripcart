@@ -348,18 +348,25 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     /**
      * Social Sharing APIs
      */
-    Route::middleware(['auth:sanctum'])->group(function () {
-        Route::get('/social-sharing', [SocialSharingController::class, 'index']);
-        Route::post('/social-sharing', [SocialSharingController::class, 'update']);
+    Route::prefix('social-sharing')->group(function () {
+        Route::get('/', [SocialSharingController::class, 'index']);
+        Route::post('/', [SocialSharingController::class, 'update']);
     });
 
     /**
      * Custom Tour Category APIs
      */
-    Route::middleware(['auth'])->group(function () {
-        Route::get('/custom-tour-categories', [CustomTourCategoryController::class, 'index']);
-        Route::post('/custom-tour-categories', [CustomTourCategoryController::class, 'store']);
+    Route::prefix('custom-tour-categories')->group(function () {
+        Route::get('/', [CustomTourCategoryController::class, 'index']);
+        Route::post('/', [CustomTourCategoryController::class, 'store']);
+        Route::get('/{slug}', [CustomTourCategoryController::class, 'show']);
+        Route::patch('/{id}', [CustomTourCategoryController::class, 'update']);
+        Route::delete('/{id}', [CustomTourCategoryController::class, 'destroy']);
+        Route::prefix('sub-categories')->group(function () {
+            Route::delete('/{id}', [CustomTourCategoryController::class, 'subCategoryDestroy']);
+        });
     });
+    
     /**
      * Payment Gateway APIs
      */
