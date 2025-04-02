@@ -35,7 +35,7 @@ class TourService
             'itineraries.galleries',
             'include_excludes',
             'prices' => function ($query) {
-                $query->with('groupDiscounts');
+                $query->with(['groupDiscounts', 'tripPackage:id,slug']);
             },
             'cutOfDetail',
             'destinations.parentDestination',

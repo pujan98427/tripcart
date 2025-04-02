@@ -534,6 +534,7 @@ defineExpose({
                                             v-model="tourPackage.general.is_default"
                                             class="hidden simple-checkbox"
                                             type="checkbox"
+                                            :disabled="tourPackage.general.is_default"
                                             @click="handleDefaultPackageChange"
                                         />
                                         <label

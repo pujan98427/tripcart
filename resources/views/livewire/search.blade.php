@@ -1103,7 +1103,7 @@
                                                     @endif
                                                 </div>
 
-                                                <div class="md:max-w-[330px] flex-1">
+                                                <div class=" flex-1">
                                                     <h2 class="text-tc_2xl tour-title">
                                                         <a href="{{ "/$seoTripSlug/$trip->slug/" }}"
                                                             aria-label="{{ $trip->name }}"

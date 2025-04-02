@@ -731,7 +731,7 @@ class InitialResourceCreatorService
                 'is_default' => true,
             ],
             [
-                'name' => 'Other',
+                'name' => 'Others',
                 'slug' => 'other',
                 'target_id' => 'other_infos',
                 'status' => true,
