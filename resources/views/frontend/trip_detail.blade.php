@@ -93,7 +93,6 @@
                                 :index="1" :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews" :trustpilot_reviews="$trustpilot_reviews"
                                 :review_count="$review_count" :rating_value="$rating_value" :contact_numbers="$contactNumbers" :priceCategories="$priceCategories"
                                 :booking_button_label="$agency->getValue('booking_button_label')"/>
-                                />
                         </div>
                     </div>
 
