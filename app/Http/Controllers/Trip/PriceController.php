@@ -107,7 +107,7 @@ class PriceController extends Controller
             $this->redisService->flushAll('homepage-tour-list');
             // Prepare category mappings in a single query
             $categories = TripPriceCategory::where('agency_id', userAgency('id'))
-                ->get(['id', 'slug', 'is_default']);
+                ->get(['id', 'slug', 'is_default', 'status']);
 
             $categoryArray = $categories->mapWithKeys(fn($category) => [$category->slug => $category->id])->all();
             $defaultCategory = $categories->firstWhere('is_default', 1);
@@ -128,7 +128,9 @@ class PriceController extends Controller
                 if (!empty($price['crossedPrice']) && ($price['crossedPrice'] <= $price['sellingPrice'])) {
                     return response()->json(['errors' => ["pricing.{$key}.sellingPrice" => ["Crossed price cannot be less than or equal to selling price for {$price['for']}"]]], 422);
                 }
-
+                if (!$defaultCategory) {
+                    $defaultCategory = $categories->where('status', 1)->first();
+                }
                 // Create trip price individually to trigger cache events
                 $tripPrice = TripPrice::create([
                     'trip_id' => $trip->id,
