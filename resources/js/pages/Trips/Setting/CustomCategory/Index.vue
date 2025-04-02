@@ -140,7 +140,16 @@ const deleteCategory = async (category, index) => {
                                                     <DragSvg />
                                                 </span>
                                              
-                                                <p>{{ element.title }}</p>
+                                                <p>
+                                                    <router-link class="no-underline"
+                                                    :to="{
+                                                        name: 'custom-category-edit',
+                                                        params: { slug: element.slug },
+                                                    }"
+                                                    >
+                                                        {{ element.title }}
+                                                    </router-link>
+                                                </p>
                                             </td>
 
                                             <td
