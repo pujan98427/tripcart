@@ -204,14 +204,6 @@ const confirmDelete = async (): Promise<void> => {
                                 </draggable>
                             </table>
                         </div>
-
-                        <!-- Submit Button -->
-                        <div class="">
-                      
-                            <Button type="submit" :disabled="loading">
-                                {{ loading ? "Saving..." : "Save" }}
-                            </Button>
-                        </div>
                     </div>
                 </div>
             </section>

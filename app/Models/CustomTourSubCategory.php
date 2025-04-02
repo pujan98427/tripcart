@@ -15,4 +15,9 @@ class CustomTourSubCategory extends Model
     {
         return $this->belongsTo(CustomTourCategory::class);
     }
+
+    public function trips()
+    {
+        return $this->belongsToMany(Trip::class, 'category_tours', 'custom_tour_sub_category_id', 'trip_id');
+    }
 }

@@ -18,7 +18,9 @@ class TripSingleResource extends JsonResource
     public function toArray(Request $request): array
     {
         $customCategories = CustomTourCategory::userAgency()->with(['subCategories' => function ($query) {
-            $query->orderBy('order');
+            $query->whereHas('trips', function ($query) {
+                $query->where('trip_id', $this->id);
+            })->orderBy('order');
         }])->get();
         return [
             'id' => $this->id,
