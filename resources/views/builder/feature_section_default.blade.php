@@ -65,7 +65,7 @@
                     </span>
                     @if ($feature[2] && $feature[2]->value)
                         <h3
-                            class="text-[clamp(1.375em,5vw,_var(--titleFontSize))] feature-title mt-4 md:mt-8"
+                            class="text-2xl md:[font-size:var(--titleFontSize,24px)] feature-title mt-4 md:mt-8"
                         >
                             {{ $feature[2]->value }}
                         </h3>
