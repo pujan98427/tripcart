@@ -225,61 +225,63 @@
                 @php
                     $defaultPriceCategory = $priceCategories->where('is_default', 1)->first();
                 @endphp
-                <div
-                    class="flex pt-3 pb-2 px-3 items-center  {{ $defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'] ? 'justify-between' : 'justify-center' }}">
-                    @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
-                    <div class="flex gap-0.5 flex-col">
+                @if ($defaultPriceCategory)
+                    <div
+                        class="flex pt-3 pb-2 px-3 items-center  {{ $defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'] ? 'justify-between' : 'justify-center' }}">
                         @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
-                            <span class="text-tc_xxs font-medium text-red-500 leading-5">
-                                <del>
-                                  {{formatCurrency($defaultPriceCategory['crossed_price']) }}
-                                </del>
-                            </span>
-                        @endif
-                        <span class="text-tc_sm font-bold text-[rgb(var(--base-color-100))] leading-5">
-                            {{formatCurrency($defaultPriceCategory['selling_price']) }}
+                        <div class="flex gap-0.5 flex-col">
+                            @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
+                                <span class="text-tc_xxs font-medium text-red-500 leading-5">
+                                    <del>
+                                    {{formatCurrency($defaultPriceCategory['crossed_price']) }}
+                                    </del>
+                                </span>
+                            @endif
+                            <span class="text-tc_sm font-bold text-[rgb(var(--base-color-100))] leading-5">
+                                {{formatCurrency($defaultPriceCategory['selling_price']) }}
 
-                        </span>
-                        <span class="text-tc_xxs font-medium text-[rgb(var(--base-color-70))] leading-5">
-                            / {{ $defaultPriceCategory['label'] }}
-                        </span>
-                    </div>
-                    @endif
-                    @if (!$show_custom_booking_link)
-                        @if ($dates && count($dates['dates']) > 0)
-                            <div class="flex items-center gap-2">
-                                @if ($whatsapp_info)
-                                    <a href="{{ $whatsapp_info->whatsapp_link }}" target="_blank" rel="nofollow noopener" class="flex items-center justify-center [&>svg]:w-8 [&>svg]:h-8">
-                                        <x-svgs.WhatsappSvg class="w-10 h-10"/>
-                                    </a>
-                                @endif
-                                @if ($tripType == 'single day')
-                                    @if ($preview == true)
-                                        <x-button
-                                            class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                            {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
-                                        </x-button>
+                            </span>
+                            <span class="text-tc_xxs font-medium text-[rgb(var(--base-color-70))] leading-5">
+                                / {{ $defaultPriceCategory['label'] }}
+                            </span>
+                        </div>
+                        @endif
+                        @if (!$show_custom_booking_link)
+                            @if ($dates && count($dates['dates']) > 0)
+                                <div class="flex items-center gap-2">
+                                    @if ($whatsapp_info)
+                                        <a href="{{ $whatsapp_info->whatsapp_link }}" target="_blank" rel="nofollow noopener" class="flex items-center justify-center [&>svg]:w-8 [&>svg]:h-8">
+                                            <x-svgs.WhatsappSvg class="w-10 h-10"/>
+                                        </a>
+                                    @endif
+                                    @if ($tripType == 'single day')
+                                        @if ($preview == true)
+                                            <x-button
+                                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                                {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
+                                            </x-button>
+                                        @else
+                                            <x-button x-on:click="toggleDate = !toggleDate"
+                                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                                {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
+                                            </x-button>
+                                        @endif
                                     @else
-                                        <x-button x-on:click="toggleDate = !toggleDate"
+                                        <x-button link="true" href="#availability"
                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
                                             {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                         </x-button>
                                     @endif
-                                @else
-                                    <x-button link="true" href="#availability"
-                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                        {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
-                                    </x-button>
-                                @endif
 
-                            </div>
+                                </div>
+                            @endif
+                        @else
+                            <livewire:custom-booking-link :custom_booking_link="$custom_booking_link" :translations="$translations" :show_custom_booking_link="$show_custom_booking_link"
+                                :custom_booking_link="$custom_booking_link" />
+
                         @endif
-                    @else
-                        <livewire:custom-booking-link :custom_booking_link="$custom_booking_link" :translations="$translations" :show_custom_booking_link="$show_custom_booking_link"
-                            :custom_booking_link="$custom_booking_link" />
-
-                    @endif
-                </div>
+                    </div>
+                @endif
                 <div class="text-center mb-3 font-medium leading-3">
                     <span class="text-tc_xxs text-[rgba(var(--base-color-100),0.64)]">
                         {{$inquiryFormInfo['button_label_mobile']??'Need help with booking?'}}
