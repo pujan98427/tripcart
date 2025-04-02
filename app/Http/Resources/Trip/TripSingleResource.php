@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Trip;
 
+use App\Models\CustomTourCategory;
 use App\Services\GalleryService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -16,6 +17,9 @@ class TripSingleResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $customCategories = CustomTourCategory::userAgency()->with(['subCategories' => function ($query) {
+            $query->orderBy('order');
+        }])->get();
         return [
             'id' => $this->id,
             'type' => $this->type,
@@ -70,6 +74,18 @@ class TripSingleResource extends JsonResource
             'deposit_type' => $this->deposit_type,
             'deposit_value' => $this->deposit_value,
             'published_on' => $this->published_on ? Carbon::parse($this->published_on)->format('d M, Y') : null,
+            'custom_category' => $customCategories? $customCategories->map(function ($category) {
+                return [
+                    'id' => $category->id,
+                    'title' => $category->title,
+                    'subCategories' => $category->subCategories->map(function ($subCategory) {
+                        return [
+                            'id' => $subCategory->id,
+                            'title' => $subCategory->title,
+                        ];
+                    }),
+                ];
+            }) : [],
         ];
     }
 
