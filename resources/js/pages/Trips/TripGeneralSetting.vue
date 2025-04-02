@@ -42,6 +42,7 @@ import {
     getParentChildDestination,
     getParentDestination,
     getTripActivities,
+    fetchCustomCategories,
     getTripBySlug,
     getTripDifficulties,
     saveDefaultTrip,
@@ -67,6 +68,7 @@ const toast = createToaster();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const activitiesData = ref([]);
+const customCategoriesData = ref([]);
 const difficultyLevelsData = ref([]);
 const duration = ref([]);
 const savedDestinations = ref<Array<any>>([]);
@@ -93,6 +95,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
     video_url: [],
     images: [],
     tour_label: [],
+    custom_category: [],
 });
 
 const checkingSlugAvailability = ref(false);
@@ -136,6 +139,7 @@ onMounted(async () => {
         }
         createInitialTrip();
     }
+    await getCustomCategories();
     await getDurations();
     await getActivities();
     await getDifficultyLevels();
@@ -185,6 +189,7 @@ interface ValidationErrorsInterface {
     video_url?: Array<string>;
     images?: Array<string>;
     tour_label?: Array<string>;
+    custom_category?: Array<string>;
 }
 
 const tempSelectedImages = ref([]);
@@ -204,14 +209,6 @@ const fetchTripData = async () => {
     }
 };
 
-// watchEffect(() => {
-//     if (authStore.user.agency_domain && generalTrip.value.slug && (seoData.value.trip ?? "")) {
-//         generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
-//             seoData.value.trip ?? ""
-//         }/${generalTrip.value.slug}/`;
-//     }
-// });
-
 const getDurations = async () => {
     try {
         const response = await getDuration();
@@ -227,6 +224,14 @@ const getActivities = async () => {
         activitiesData.value = response.data.data.activities;
     } catch (error) {
         toast.error("Unable to fetch activities");
+    }
+};
+const getCustomCategories = async () => {
+    try {
+        const response = await fetchCustomCategories();
+        customCategoriesData.value = response.data.data;
+    } catch (error) {
+        toast.error("Unable to fetch custom categories");
     }
 };
 
@@ -298,6 +303,7 @@ const resetValidationErrors = () => {
         video_url: [],
         images: [],
         tour_label: [],
+        custom_category: [],
     };
 };
 
@@ -1227,12 +1233,12 @@ const selectedEditorTools = getAllTools();
                         </div>
                         <div class="flex-1">
                             <v-select
-                                v-model="generalTrip.activities"
-                                :options="activitiesData"
+                                v-model="generalTrip.custom_category"
+                                :options="customCategoriesData"
                                 class="w-full text-[12px] font-medium"
                                 clearable
                                 multiple
-                                placeholder="Select Trip Activities"
+                                placeholder="Select Custom Category"
                                 selectOnTab
                             >
                                 <template v-slot:no-options>
@@ -1242,14 +1248,14 @@ const selectedEditorTools = getAllTools();
                                     <input
                                         v-bind="attributes"
                                         v-on="events"
-                                        placeholder="search"
+                                        placeholder="Tour Category"
                                         class="vs__search !bg-white"
                                     />
                                 </template>
                                
                             </v-select>
                             <ValidationError
-                                :errors="validationErrors.activities"
+                                :errors="validationErrors.custom_category"
                             />
                         </div>
                     </div>

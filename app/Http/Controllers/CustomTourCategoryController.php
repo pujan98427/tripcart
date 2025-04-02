@@ -25,6 +25,12 @@ class CustomTourCategoryController extends Controller
         }
     }
 
+    public function lists()
+    {
+        $categories = CustomTourCategory::userAgency()->orderBy('order')->select('id', 'title', 'slug')->get();
+        return ApiResponse::success($categories);
+    }
+
     public function show($slug)
     {
         $category = CustomTourCategory::userAgency()->with(['subCategories' => function ($query) {
