@@ -41,13 +41,13 @@ const props = withDefaults(defineProps<PropsInterface>(), {
         </a>
         <div class="">
             <p class="leading-none">
-                <a class="inline-block leading-none text-[clamp(24px,5vw,var(--siteTitleFontSize))] font-semibold no-underline"
+                <a class="inline-block leading-none text-4xl [font-size:var(--siteTitleFontSize)] font-semibold no-underline"
                 :class="props.stickyMenu ? 'text-base-100':'text-[rgb(var(--siteTitleColor))]'"
                 v-if="props.show_title">
                     {{ props.site_title }}
                 </a>
             </p>
-            <p class="mt-1.5  text-[clamp(14px,5vw,var(--siteTaglineFontSize))]"
+            <p class="mt-1.5 text-sm md:[font-size:var(--siteTaglineFontSize)] "
             :class="props.stickyMenu ? 'text-base-80':'text-[rgb(var(--siteTaglineColor))]'"
             v-if="props.show_tagline">{{ props.site_tagline }}</p>
 
