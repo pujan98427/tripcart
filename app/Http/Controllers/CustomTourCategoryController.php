@@ -8,7 +8,6 @@ use App\Models\CustomTourCategory;
 use App\Models\CustomTourSubCategory;
 use App\Response\ApiResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -99,6 +98,21 @@ class CustomTourCategoryController extends Controller
         } catch (\Exception $e) {
             Log::error($e->getMessage());
             return ApiResponse::error([], 'Failed to update category');
+        }
+    }
+
+    public function destroy($id)
+    {
+        try {
+            $category = CustomTourCategory::userAgency()->find($id);
+            if (!$category) {
+                return ApiResponse::error([], 'Category not found');
+            }
+            $category->delete();
+            return ApiResponse::success([], 'Category deleted successfully');
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'Failed to delete category');
         }
     }
 

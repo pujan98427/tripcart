@@ -10,9 +10,11 @@ import draggable from "vuedraggable";
 import DragSvg from "@/svgs/DragSvg.vue";
 import Input from "@/components/Input.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import DeleteModal from "@/components/DeleteModal.vue";
 import {
     getCustomCategories,
-    arrangeCustomCategory
+    arrangeCustomCategory,
+    deleteCustomCategory
 } from "@/services/custom-tour-category";
 import EditSvg from "@/svgs/EditSvg.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
@@ -22,7 +24,7 @@ const router = useRouter();
 const toast = createToaster();
 const loading = ref(false);
 const drag = ref(false);
-
+const show_delete_modal = ref(false);
 function addNewCategory() {
     router.push({
         name: "custom-category-create",
@@ -55,13 +57,21 @@ const fetchCategories = async () => {
         loading.value = false;
     }
 };
-const deleteCategory = async (category, index) => {
-    try {
-        console.log(category, index);
-        // await deleteCustomCategory(category.id);
-        // customCategories.value.splice(index, 1);
-    } catch (error) {
-        toast.error("Failed to delete category");   
+
+const deletableCategory = ref<any | null>(null);
+const deletableCategoryIndex = ref<number>(0);
+const deleteCategory = async (category: any, index: number): Promise<void> => {
+    show_delete_modal.value = !show_delete_modal.value;
+    deletableCategory.value = category;
+    deletableCategoryIndex.value = index;    
+};
+const confirmDelete = async (): Promise<void> => {
+    show_delete_modal.value = false;
+    if (deletableCategory.value) {
+        await deleteCustomCategory(deletableCategory.value.id);
+        customCategories.value.splice(deletableCategoryIndex.value, 1);
+        deletableCategory.value = null;
+        toast.success("Category deleted successfully");
     }
 };
 </script>
@@ -205,6 +215,20 @@ const deleteCategory = async (category, index) => {
                     </div>
                 </div>
             </section>
+            <transition
+                enter-active-class="transition ease-out duration-100"
+                enter-from-class="transform opacity-0 scale-95"
+                enter-to-class="transform opacity-100 scale-100"
+                leave-active-class="transition ease-in duration-75"
+                leave-from-class="transform opacity-100 scale-100"
+                leave-to-class="transform opacity-0 scale-95"
+            >
+                <DeleteModal
+                    v-if="show_delete_modal"
+                    @confirmDelete="confirmDelete"
+                    @cancelDelete="show_delete_modal = false"
+                />
+            </transition>
         </main>
     </Layout>
 </template>
