@@ -96,10 +96,10 @@ class TripFrontController extends Controller
             $trip = $this->redisService->get($slug);
             if (!$trip) {
                 $trip = Trip::where('agency_id', $agency->id)->whereSlug($slug)->first();
-                if ($trip){
+                if ($trip) {
                     $this->tourCacheService->updateCache($trip);
                     $trip = $this->redisService->get($slug);
-                }else{
+                } else {
                     abort(404, 'Tour does not exist');
                 }
             }
@@ -116,7 +116,7 @@ class TripFrontController extends Controller
                     }
                     $breadcrumbSettings = $this->redisService->get("breadcrumb-settings");
                     $home_page_url = $this->redisService->get("home-page-url");
-                    if(!$home_page_url){
+                    if (!$home_page_url) {
                         $this->redisService->set('home-page-url', $this->useAgencyHomePage($agency));
                         $home_page_url = $this->redisService->get("home-page-url");
                     }
@@ -139,7 +139,7 @@ class TripFrontController extends Controller
                     if ($savedInfos && count($savedInfos) < 1) {
                         $savedInfos = $this->redisService->get("$slug-custom-trip-info");
                     }
-                    \Log::info('savedInfos FlushKey: '.$this->redisService->getKey());
+                    \Log::info('savedInfos FlushKey: ' . $this->redisService->getKey());
                     $related_trips = $this->redisService->get("$slug-related-tours");
                     $packages = $this->redisService->get("$slug-packages");
                     // Get the data for the inquiry form and sold out form
@@ -159,23 +159,23 @@ class TripFrontController extends Controller
 
                     $reviews = $this->redisService->get("$slug-review");
                     if (!$reviews) {
-                        $this->tourCacheService->updateReviewCache($trip,$agency);
+                        $this->tourCacheService->updateReviewCache($trip, $agency);
                         $reviews = $this->redisService->get("$slug-review");
                     }
-                    $priceCategories=[];
+                    $priceCategories = [];
                     // if($trip['type']=='single day'){
-                        $dateIDs = TripDate::where('trip_id', $trip['id'])->pluck('id');
-                        $priceCategories = TripPriceCategory::whereIn('id', function ($query) use ($dateIDs) {
-                            $query->select('trip_price_category_id')
-                                ->from('trip_date_prices')
-                                ->whereIn('trip_date_id', $dateIDs);
-                        })
+                    $dateIDs = TripDate::where('trip_id', $trip['id'])->pluck('id');
+                    $priceCategories = TripPriceCategory::whereIn('id', function ($query) use ($dateIDs) {
+                        $query->select('trip_price_category_id')
+                            ->from('trip_date_prices')
+                            ->whereIn('trip_date_id', $dateIDs);
+                    })
                         ->where('status', 1)
                         ->where('agency_id', agency()->id)
                         ->orderByDesc('is_default')
-                        ->with(['tripPrice' => function($query) use($trip) {
+                        ->with(['tripPrice' => function ($query) use ($trip) {
                             $query->where('trip_id', $trip['id'])
-                                 ->select(['id', 'trip_price_category_id', 'selling_price','crossed_price']);
+                                ->select(['id', 'trip_price_category_id', 'selling_price', 'crossed_price']);
                         }])
                         ->select([
                             'id',
@@ -187,7 +187,7 @@ class TripFrontController extends Controller
                             DB::raw('CASE WHEN ROW_NUMBER() OVER (ORDER BY is_default DESC) = 1 THEN 1 ELSE 0 END as counter')
                         ])
                         ->get()
-                        ->map(function($category) {
+                        ->map(function ($category) {
                             return [
                                 'label' => $category->label,
                                 'age_group' => $category->age_group,
@@ -200,22 +200,23 @@ class TripFrontController extends Controller
                             ];
                         });
                     // }
+                    // dd($priceCategories);
                     $agencyUsages = agencyUsages($agency->id);
                     $show_custom_booking_link = false;
                     $custom_booking_link = null;
-                    if(PaymentGateway::with('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->exists()){
+                    if (PaymentGateway::with('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->exists()) {
                         $gatewayStatus = PaymentGateway::with('label')->whereHas('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->first();
-                        if($gatewayStatus){
-                            $show_custom_booking_link = (bool) $gatewayStatus->label->is_active && ($agencyUsages['custom_booking_link']?(bool)$agencyUsages['custom_booking_link']:false) && ($trip['custom_booking_link']->enabled??false);
+                        if ($gatewayStatus) {
+                            $show_custom_booking_link = (bool) $gatewayStatus->label->is_active && ($agencyUsages['custom_booking_link'] ? (bool)$agencyUsages['custom_booking_link'] : false) && ($trip['custom_booking_link']->enabled ?? false);
                             $custom_booking_link = $show_custom_booking_link ? $trip['custom_booking_link'] : null;
                         }
                     }
-                    $altitudeChart = $this->getAltitudeChart($trip['id'],$agency->id);
+                    $altitudeChart = $this->getAltitudeChart($trip['id'], $agency->id);
                     $whatsapp_info = $contactNumbers->where('type', 'whatsapp')->first();
 
 
 
-                    $isItineraryInfoEnabled  = Feature::where(['agency_id'=> $agency->id, 'is_itinerary_info_enabled'=> true])->exists();
+                    $isItineraryInfoEnabled  = Feature::where(['agency_id' => $agency->id, 'is_itinerary_info_enabled' => true])->exists();
                     $tourTabs = $this->getTourTabs();
 
                     return view('frontend.trip_detail', [
@@ -315,16 +316,17 @@ class TripFrontController extends Controller
         return $contactNumbers;
     }
 
-    public function getAltitudeChart($tripId, $agencyId){
-        $altitudeChartConfigs = AltitudeChartConfig::select('position','theme_color','altitude_unit')->where(['agency_id'=> $agencyId, 'is_enabled'=> true])->first();
-        if($altitudeChartConfigs){
+    public function getAltitudeChart($tripId, $agencyId)
+    {
+        $altitudeChartConfigs = AltitudeChartConfig::select('position', 'theme_color', 'altitude_unit')->where(['agency_id' => $agencyId, 'is_enabled' => true])->first();
+        if ($altitudeChartConfigs) {
             $altitudeCharts = TourAltitudeChart::with([
                 'itinerary:id,day',
                 'itinerary.infos.itineraryInfo' => fn($query) => $query->whereIn('slug', ['trek-distance', 'trek-duration'])->where('status', true)
             ])
-            ->select('trip_itinerary_id', 'locations')
-            ->where(['trip_id' => $tripId, 'agency_id' => $agencyId])
-            ->get();
+                ->select('trip_itinerary_id', 'locations')
+                ->where(['trip_id' => $tripId, 'agency_id' => $agencyId])
+                ->get();
 
             // Group altitude chart locations by day
             $dayGroups = [];
@@ -356,7 +358,7 @@ class TripFrontController extends Controller
 
                 foreach ($locations as $item) {
                     $location = $item['location'];
-                    if(isset($location['name']) && $location['name']){
+                    if (isset($location['name']) && $location['name']) {
                         // Add location name only if there are multiple locations for this day
                         $xLabel = $singleLocation
                             ? "Day {$day}"
@@ -384,6 +386,6 @@ class TripFrontController extends Controller
     public function getTourTabs()
     {
         $tourTabs = TourTabs::where('agency_id', agency('id'))->active()->orderBy('order')->get() ?: [];
-        return $tourTabs?TourNavResource::collection($tourTabs)->resolve():[];
+        return $tourTabs ? TourNavResource::collection($tourTabs)->resolve() : [];
     }
 }
