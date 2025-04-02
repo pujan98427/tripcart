@@ -1171,7 +1171,11 @@ if (!function_exists('isSocialSharingEnabled')) {
     function isSocialSharingEnabled($agencyID = null)
     {
         $agencyID = $agencyID ? $agencyID : agency('id');
-        return Feature::where(['is_social_sharing_enabled' => true, 'agency_id' => $agencyID])->exists();
+        $feature = Feature::filterByAgency()->first();
+        if ($feature) {
+            return $feature->is_social_sharing_enabled ? true : false;
+        }
+        return true;
     }
 }
 
