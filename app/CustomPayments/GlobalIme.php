@@ -23,7 +23,7 @@ class GlobalIme extends Payment
         $paymentId = $payment->id;
         $options = $this->getOptionsForPayload($this->booking, $redirectUrls);
 
-        Session::put("global_ime_payment_options_$paymentId", $options);
+        Session::put("global_ime_payment_options_$paymentId", ['options' => $options, 'failUrl' => $redirectUrls['fail_url']]);
         return route('global-ime-initialize', ['session_id' => $paymentId, 'endpoint_url' => $this->url]);
     }
 
@@ -43,7 +43,7 @@ class GlobalIme extends Payment
         $websiteDomain = env('APP_ENV') === "local" ?  "http://localhost:8000" : userDomain();
         $currency = BookingService::getCurrencyCode($booking, true);
         $amount = (int) ($booking->deposit_amount ?: $booking->amount);
-        $agencyImage = $this->getAgencyImage() ?? '';
+        $agencyImage = getAgencyLogo() ?? '';
         $options = [
             "userInfo" => [
                 "name" => "",
@@ -61,7 +61,7 @@ class GlobalIme extends Payment
             "websiteDomain" =>  rtrim($websiteDomain, '/'),
             "price" => $amount,
             "businessName" => $agency->title,
-            "imageUrl" => $agencyImage,
+            "imageUrl" => "",
             "currency" => $currency,
             "prefill" => [
                 "name" => true,
@@ -77,15 +77,15 @@ class GlobalIme extends Payment
                 "failUrl" => $redirectUrls['fail_url'],
             ],
             "themeColor" => "#5662FF",
-            "orderInformationUI" => '<div>
-                    <h3>' . $agency->title . '</h3>
-                    <div class="item" style="margin-bottom: 20px;">
-                        <div class="item">
-                            ' . ($agencyImage ? '<img style="max-width: 50px; margin-right: 10px;" src="' . $agencyImage . '" alt="logo">' : '') . '
-                            <p>' . $booking->trip->name . '</p>
-                            <span>' . $currency . ' ' . $amount . '</span>
-                        </div>
+            "orderInformationUI" => '<div style="margin-block-end: 24px; max-width: 600px; margin-block-start: clamp(50px, 5vw, 100px);">
+                    <div style="margin-block-end: 24px; display: flex; align-items: center; gap: 8px;">' .
+                        ($agencyImage ? '<img alt="logo" src="' . $agencyImage . '" style="object-fit: contain; max-width: clamp(50px, 5vw, 120px);">' : "")
+                        . '<h1 style="font-family: Inter, sans-serif; font-size: clamp(1.5rem, 1.234rem + 0.8511vw, 2rem); font-weight: 600; line-height: 1.4; margin: 0;">' . $agency->title . '</h1>
                     </div>
+                    <p style="font-family: Inter, sans-serif; margin-block-start: 0; margin-block-end: 16px; font-size: clamp(1.5rem, 1.234rem + 0.8511vw, 2rem); font-weight: 600; line-height: 1.4;">' . $booking->trip->name . '</p>
+                    <span style="font-family: Inter, sans-serif; font-size: clamp(1.125rem, 0.9255rem + 0.6383vw, 1.5rem); font-weight: 600; line-height: 1.4; color: #2A85FF;">
+                        ' . $currency . ' ' . $amount . '
+                    </span>
                 </div>',
         ];
 
@@ -104,21 +104,7 @@ class GlobalIme extends Payment
     {
         return [
             'success_url' => secureURL(route('payments.custom.success', ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag])),
-            'fail_url' => secureURL(route('payments.custom.declined', ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag])),
+            'fail_url' => secureURL(route('payments.custom.cancel', ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag])),
         ];
-    }
-
-    private function getAgencyImage(): string|null
-    {
-        $ls = layoutSettings();
-        $logo = null;
-        if (
-            $siteLogo = collect($ls)
-            ->where("slug", "site_logo")
-            ->first()
-        ) {
-            $logo = $siteLogo["options"]["path"];
-        }
-        return $logo;
     }
 }

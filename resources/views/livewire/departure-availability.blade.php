@@ -102,9 +102,9 @@
                                 >
                                     <template
                                         x-if="
-                                            (date.datePriceDiscount.length > 0 ||
-                                                (groupDiscounts.length > 0 &&
-                                                    pricing.discount_price == getDatePrice(date).selling)) &&
+                                            (getDatePriceDiscount(date).length > 0 ||
+                                                (getTripPriceGroupDiscounts()?.length > 0 &&
+                                                    getTripDefaultSellingPrice() == getDatePrice(date).selling)) &&
                                                 date.available != 0 &&
                                                 getDatePrice(date).group_discount_type == 'group_range_discount'
                                         "
@@ -141,14 +141,14 @@
                                                     ></div>
                                                     <div class="space-y-4">
                                                         <template
-                                                            x-if="groupDiscounts.length > 0 && date.datePriceDiscount.length < 1"
+                                                            x-if="getTripPriceGroupDiscounts()?.length > 0 && getDatePriceDiscount(date).length < 1"
                                                         >
                                                             <template
-                                                                x-for="(discount, discountIndex) in groupDiscounts"
+                                                                x-for="(discount, discountIndex) in getTripPriceGroupDiscounts()"
                                                                 :key="discountIndex"
                                                             >
                                                                 <template
-                                                                    x-if="groupDiscounts[0].id == discount.id"
+                                                                    x-if="getTripPriceGroupDiscounts()[0].id == discount.id"
                                                                 >
                                                                     <div
                                                                         class="flex items-center justify-between"
@@ -169,17 +169,17 @@
                                                                             class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"
                                                                         ></span>
                                                                         <span
-                                                                            x-text="currency + discount.price"
+                                                                            x-text="getPriceWithCurrency(discount.price)"
                                                                         ></span>
                                                                     </div>
                                                                 </template>
                                                             </template>
                                                         </template>
                                                         <template
-                                                            x-if="date.datePriceDiscount.length > 0"
+                                                            x-if="getDatePriceDiscount(date).length > 0"
                                                         >
                                                             <template
-                                                                x-for="(discount, indexDiscount) in date.datePriceDiscount"
+                                                                x-for="(discount, indexDiscount) in getDatePriceDiscount(date)"
                                                             >
                                                                 <div
                                                                     class="flex items-center justify-between"
@@ -272,19 +272,19 @@
                                                     <span
                                                         class="break-normal"
                                                         x-text="
-                                                        currency +
                                                             (getDatePrice(date).group_discount_type == 'group_range_discount'
-                                                                ? getDatePrice(date).selling
-                                                                : getDatePrice(date)?.group_size_details[
+                                                                ? getPriceWithCurrency(getDatePrice(date).selling)
+                                                                : getPriceWithCurrency(getDatePrice(date)?.group_size_details[
                                                                       groupSizeTitles[selectedGroupSizeIndex]?.group_name
-                                                                  ]?.price)
+                                                                  ]?.price))
                                                     "
                                                     ></span>
                                                 </strong>
                                                 <span
                                                     x-show="getDatePrice(date).crossed != 0"
                                                     class="inline-block text-[rgb(var(--base-color-100))] lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
-                                                    x-text="currency + getDatePrice(date).crossed"
+{{--                                                    x-text="currency + getDatePrice(date).crossed"--}}
+                                                    x-text="getPriceWithCurrency(getDatePrice(date).crossed)"
                                                 ></span>
                                             </div>
                                             <div
@@ -410,12 +410,14 @@
 <script>
     function bookingComponent() {
         return {
-            pricing: @json($pricing),
+            tripDefaultPrice: @json($pricing),
+            tripMultiPackageDefaultPrices: @json($multiPackagePricing),
             dates: @json($dates),
             groupSizeTitles: @json($groupSizeTitles),
-            groupDiscounts: @json($groupDiscounts),
+            tripPriceGroupDiscounts: @json($groupDiscounts),
             tripPackages: @json($tripPackages),
             currency: @json($currency),
+            formattedCurrency: "{{ formatCurrency(100) }}",
             // bookingButtonSelfClass: 'block',
             selectedIndex: 0,
             selectedGroupSizeIndex: 0,
@@ -481,8 +483,32 @@
                 if (@json($isTripMultiPackage)) {
                     return date.price[this.selectedTripPackageSlug];
                 }
+                // console.log(date.price)
                 return date.price;
             },
-        };
+            getTripDefaultSellingPrice(){
+                if (@json($isTripMultiPackage)) {
+                    return this.tripMultiPackageDefaultPrices[this.selectedTripPackageSlug].discount_price;
+                }
+
+                return this.tripDefaultPrice.discount_price;
+            },
+            getTripPriceGroupDiscounts(){
+                if (@json($isTripMultiPackage)) {
+                    return this.tripPriceGroupDiscounts[this.selectedTripPackageSlug];
+                }
+
+                return this.tripPriceGroupDiscounts;
+            },
+            getDatePriceDiscount(date){
+            if (@json($isTripMultiPackage)) {
+                return date.datePriceDiscount[this.selectedTripPackageSlug];
+            }
+                return date.datePriceDiscount;
+            },
+            getPriceWithCurrency(price) {
+                return this.formattedCurrency.replace("100", price);
+            },
+        }
     }
 </script>

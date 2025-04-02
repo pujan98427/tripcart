@@ -3,6 +3,7 @@
 namespace App\Http;
 
 use App\Http\Middleware\DomainValidation;
+use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\ExcludeVueRoutes;
 use App\Http\Middleware\GuestSession;
 use App\Http\Middleware\LoginProtector;
@@ -75,6 +76,7 @@ class Kernel extends HttpKernel
         'redirection' => \App\Http\Middleware\Redirection::class,
         'exclude_vue_routes' => ExcludeVueRoutes::class,
         'guest.auth' => GuestSession::class,
-        'seen-time' => SeenTimeRequest::class
+        'seen-time' => SeenTimeRequest::class,
+        'active.user' => EnsureUserIsActive::class
     ];
 }

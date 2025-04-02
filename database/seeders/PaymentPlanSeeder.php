@@ -321,7 +321,7 @@ class PaymentPlanSeeder extends Seeder
                     'annual_charge' => '149',
                     'trial_price_key' => 'price_1QP0wqKxjqwIuBDw2sP2ohyR',
                     'monthly_price_key' => 'price_1QP0wGKxjqwIuBDwbPOBVnHA',
-                    'annual_price_key' => 'price_1QP0wdKxjqwIuBDwv7F9rtbW',
+                    'annual_price_key' => 'price_1R2SpxKxjqwIuBDwLVQJzRqP',
                     'plan_order' => 3,
                     'features' =>
                     [

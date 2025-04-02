@@ -11,9 +11,15 @@ use App\Http\Requests\Trip\GlobalInfoRequest;
 use Symfony\Component\HttpFoundation\Response;
 use App\Http\Resources\Trip\GlobalTripInfoResource;
 use App\Models\Trip;
+use App\Services\Redis\Agency\RedisService;
 
 class GlobalTripInfoController extends Controller
 {
+    protected RedisService $redisService;
+    public function __construct()
+    {
+        $this->redisService = new RedisService();
+    }
     /**
      * Display a listing of the resource.
      */
@@ -55,6 +61,8 @@ class GlobalTripInfoController extends Controller
                 ]);
             }
         }
+        \Log::info('store FlushKey: '.$this->redisService->getKey());
+        $this->redisService->flushAll();
     }
     /**
      * Update the specified resource in storage.

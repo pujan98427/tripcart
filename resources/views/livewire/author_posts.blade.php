@@ -11,9 +11,8 @@
         }
     }
 </style>
-
-@section("title")
-    {{ $author->full_name ?? $author->user_name }}
+@section("meta")
+    @include("frontend.partials.meta-headers", ["section_title" => ucwords($author->full_name ?? $author->username)])
 @endsection
 
 @section("content")

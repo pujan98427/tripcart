@@ -17,6 +17,7 @@ import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import ArticleLoader from "@/components/ArticleLoader.vue";
 import Api from "@/services/Api.ts";
 import { useEventBus } from "@/eventBus";
+import moment from "moment";
 const { onEvent, offEvent } = useEventBus();
 import {
     deletePostImage,
@@ -130,6 +131,7 @@ interface FormDataInterface {
     author_id: number | null;
     post_category_id: [];
     published_on: string;
+    is_sticky: boolean;
 }
 
 interface ValidationErrorsInterface {
@@ -177,6 +179,7 @@ const formData = ref<FormDataInterface>({
     author_id: null,
     post_category_id: [],
     published_on: defaultPublishedDate(),
+    is_sticky: false,
 });
 
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -308,7 +311,7 @@ const updatePost = async () => {
             formData.value.previous_image_id = originalImageId.value ?? "";
         }
 
-        const response = await modifyPost(slug.value, { ...formData.value });
+        const response = await modifyPost(slug.value, { ...formData.value, published_on: moment(formData.value.published_on).format("YYYY-MM-DD") });
         //slug might have changed so update url
         router.push({
             name: "update-post",

@@ -166,6 +166,16 @@ export default [
         },
     },
     {
+        path: "/tours/custom-tabs",
+        name: "tour-tabs",
+        component: importFromTripsDir("TripTabs", "Index"),
+        meta: {
+            title: "Tour Tabs",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
+        },
+    },
+    {
         path: "/tours/settings/miscellaneous",
         name: "miscellaneous",
         component: importFromTripsDir("Setting", "Miscellaneous"),
@@ -196,7 +206,7 @@ export default [
     {
         path: "/tours/settings/currency",
         name: "currency-setting",
-        component: importFromTrips("CurrencySetting"),
+        component: importFromTripsDir("CurrencySwitcher", "Index"),
         meta: {
             title: "Currency",
             middleware: [checkPermission],

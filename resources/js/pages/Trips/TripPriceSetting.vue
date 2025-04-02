@@ -3,18 +3,22 @@ import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import TripSinglePackage from "./TripSinglePackage.vue";
 import TripMultiPackage from "./TripMultiPackage.vue";
-import {usePackageStore} from "@/store/usePackageStore";
+import { usePackageStore } from "@/store/usePackageStore";
 import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import { useEventBus } from "@/eventBus";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
 import { createToaster } from "@/toast";
-import { checkTripExists,  saveMultiPackages, getDepositAmount } from "@/services/trip";
+import {
+    checkTripExists,
+    saveMultiPackages,
+    getDepositAmount,
+} from "@/services/trip";
 import { useRouter } from "vue-router";
 import TripDepositAmout from "./TripDepositAmout.vue";
 import { useAccountStore } from "@/store/account.store";
 import { useAuthStore } from "@/store/useAuthStore";
-
+import moment from "moment";
 const router = useRouter();
 const toast = createToaster();
 const packageStore = usePackageStore();
@@ -56,8 +60,12 @@ async function saveSinglePackage(payload: any = { is_toster: false }) {
 
     if (typeof payload == "object") {
         const objectKeys = Object.keys(payload);
-        showToast = objectKeys.includes("is_toster") ? payload.is_toster : false;
-        is_updated = objectKeys.includes("is_updated") ? payload.is_updated : is_updated;
+        showToast = objectKeys.includes("is_toster")
+            ? payload.is_toster
+            : false;
+        is_updated = objectKeys.includes("is_updated")
+            ? payload.is_updated
+            : is_updated;
     }
 
     try {
@@ -88,32 +96,39 @@ async function saveMultiPackage(payload: any = {}) {
 
     if (typeof payload == "object") {
         const objectKeys = Object.keys(payload);
-        showToast = objectKeys.includes("is_toster") ? payload.is_toster : false;
-        is_updated = objectKeys.includes("is_updated") ? payload.is_updated : is_updated;
+        showToast = objectKeys.includes("is_toster")
+            ? payload.is_toster
+            : false;
+        is_updated = objectKeys.includes("is_updated")
+            ? payload.is_updated
+            : is_updated;
     }
 
     try {
         if (!multiPackageRef.value?.tourPackages) {
-            throw new Error('Tour packages data not available');
+            throw new Error("Tour packages data not available");
         }
 
         // Filter out price categories with null selling_price
-        const filteredTourPackages = multiPackageRef.value.tourPackages.map(pkg => ({
-            ...pkg,
-            priceCategories: pkg.priceCategories.filter(category =>
-                category.selling_price !== null && category.selling_price !== '' && category.selling_price !== undefined
-            )
-        }));
-
-        const response = await saveMultiPackages(
-            generalTrip.value.slug,
-            {
-                packages: filteredTourPackages,
-                is_published: tripCheckerStack.value.is_published,
-                deposit_type: useTrip.depositType,
-                deposit_value: useTrip.depositValue,
-            }
+        const filteredTourPackages = multiPackageRef.value.tourPackages.map(
+            (pkg) => ({
+                ...pkg,
+                priceCategories: pkg.priceCategories.filter(
+                    (category) =>
+                        category.selling_price !== null &&
+                        category.selling_price !== "" &&
+                        category.selling_price !== undefined,
+                ),
+            }),
         );
+
+        const response = await saveMultiPackages(generalTrip.value.slug, {
+            packages: filteredTourPackages,
+            is_published: tripCheckerStack.value.is_published,
+            deposit_type: useTrip.depositType,
+            deposit_value: useTrip.depositValue,
+            published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):''
+        });
 
         await multiPackageRef.value?.fetchPackages();
 
@@ -130,7 +145,7 @@ async function saveMultiPackage(payload: any = {}) {
             toast.error(error.response?.data?.message);
             priceError.value = error.response.data.errors;
         } else {
-            toast.error('Failed to save packages');
+            toast.error("Failed to save packages");
         }
     } finally {
         useTrip.$resetLoading();
@@ -139,7 +154,7 @@ async function saveMultiPackage(payload: any = {}) {
 
 // Combined save function
 async function savePackageData(payload: any = {}) {
-    if (packageStore.packageType === 'single') {
+    if (packageStore.packageType === "single") {
         await saveSinglePackage(payload);
     } else {
         await saveMultiPackage(payload);
@@ -192,6 +207,7 @@ const priceError = ref<PriceError>({});
 onMounted(async () => {
     await store.dispatchGetAgencyProfile();
     await initializePackageType();
+    console.log(useAuth.user.currency);
     await packageStore.fetchCurrency(useAuth.user.currency);
     await packageStore.fetchFeatures();
     onEvent("tripChangeEventHandler", (data) => {
@@ -230,7 +246,8 @@ onBeforeUnmount(() => {
                         class="!z-[99999]"
                         :centerMode="true"
                         :bottomMode="true"
-                        >Choose between a single or multiple package type for your trip.</ToolTip
+                        >Choose between a single or multiple package type for
+                        your trip.</ToolTip
                     >
                 </span>
             </div>
@@ -255,21 +272,21 @@ onBeforeUnmount(() => {
                         </label>
                     </span>
                     <span class="block flex-1">
-                    <input
-                        id="package_type_multiple"
-                        v-model="packageStore.packageType"
-                        name="package_type"
-                        class="hidden peer"
-                        type="radio"
-                        value="multiple"
-                    />
-                    <label
-                        for="package_type_multiple"
-                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                    >
-                        Multiple
-                    </label>
-                </span>
+                        <input
+                            id="package_type_multiple"
+                            v-model="packageStore.packageType"
+                            name="package_type"
+                            class="hidden peer"
+                            type="radio"
+                            value="multiple"
+                        />
+                        <label
+                            for="package_type_multiple"
+                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                        >
+                            Multiple
+                        </label>
+                    </span>
                 </fieldset>
             </div>
         </div>
@@ -291,9 +308,12 @@ onBeforeUnmount(() => {
             v-model:globalDepositValue="globalDepositValue"
             :currency="packageStore.currency"
             :priceError="priceError"
-            :isDepositPaymentEnabled="store.companyProfile.accept_deposit_payment"
-            :hasDepositPaymentFeature="useAuth.user.plansAndUsages.deposit_payment"
+            :isDepositPaymentEnabled="
+                store.companyProfile.accept_deposit_payment
+            "
+            :hasDepositPaymentFeature="
+                useAuth.user.plansAndUsages.deposit_payment
+            "
         />
     </div>
 </template>
-

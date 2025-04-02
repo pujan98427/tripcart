@@ -66,7 +66,7 @@ class Xendit extends Payment
 
         return [
             'external_id' => "Tour Booking",
-            'amount' => $this->booking->deposit_amount ?: $this->booking->amount,
+            'amount' => $this->getPaymentAmount(),
             'description' => 'Booking',
             'invoice_duration' => 86400, // 1 day
             'success_redirect_url' => $redirectUrls['success_redirect_url'],

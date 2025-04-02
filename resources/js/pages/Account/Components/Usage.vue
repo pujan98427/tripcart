@@ -43,7 +43,7 @@ async function fetchAgencyUsages(){
     <div class="">
         <h2 class="text-3xl">Usage Overview</h2>
         <p class="text-base-70 text-sm mt-1">
-            Track media storage usage and email activity metrics to manage
+            Track media storage usage to manage
             resources effectively.
         </p>
         <div
@@ -77,35 +77,6 @@ async function fetchAgencyUsages(){
                             <p class="text-base-60 text-xs">Used</p>
                             <strong class="text-3xl mt-1 usageValue">{{agencyUsages.storage_used_percentage}}%</strong
                             >
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="border border-base-30 rounded-lg usage-grid">
-                <div class="p-6 flex items-center justify-between">
-                    <div class="">
-                        <div class="inline-flex items-center gap-3">
-                            <span
-                                class="inline-flex text-base-80 items-center justify-center border border-base-20 w-10 h-10 rounded-lg shadow-1"
-                            >
-                                <EmailSvg />
-                            </span>
-                            <span class="font-semibold">Email Sent</span>
-                        </div>
-                        <h3 class="mt-4 text-5xl">{{ agencyUsages.email_used }}</h3>
-                        <p class="mt-1 text-base-60">/ {{ agencyUsages.email_size }} Emails</p>
-                    </div>
-                    <div class="relative text-center">
-                        <div
-                            class="relative overflow-hidden w-[160px] h-[80px]"
-                        >
-                            <div
-                                class="absolute top-0 transition-all duration-1000 ease-in-out left-0 w-[160px] h-[160px] rounded-full border-[16px] border-primary-10 border-b-primary-100 border-r-primary-100 rotate-45 progressBar"
-                            ></div>
-                        </div>
-                        <div class="text-center -mt-[50px]">
-                            <p class="text-base-60 text-xs">Used</p>
-                            <strong class="text-3xl mt-1 usageValue">{{agencyUsages.email_used_percentage}}%</strong>
                         </div>
                     </div>
                 </div>

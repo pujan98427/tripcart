@@ -253,6 +253,9 @@ class AddIndexesToTablesCommand extends Command
             ], [
                 'table' => 'timezones',
                 'columns' => ['text', 'value','abbr', 'offset', 'isdst']
+            ], [
+                'table' => 'tour_tabs',
+                'columns' => ['name', 'slug', 'target_id','order','status']
             ]
         ];
         foreach ($indexes as $index) {

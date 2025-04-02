@@ -22,11 +22,12 @@ class DatePriceResource extends JsonResource
             'for'                   => $this->priceCategory?->slug,
             'name'                  => $this->priceCategory?->label,
             'tripPackageId'         => $this->trip_package_id,
+            'tripPackageSlug'       => $this->tripPackage?->slug,
             'crossedPrice'          => $this->crossed_price,
             'sellingPrice'          => $this->selling_price,
             'sellingType'           => $this->selling_type,
             'groupDiscountType'     => $this->group_discount_type,
-            'isSellingPriceChanged' => $this->has_group_discount,
+            'isSellingPriceChanged' => count($this->groupDiscounts) > 0,
             'discounts'             => $isGroupRangeDiscountEnabled ? GroupDiscountResource::collection($this->groupDiscounts) : [],
             'groupSizeDiscounts'    => $isGroupSizeDiscountEnabled ? GroupSizeDiscountResource::collection($this->groupDiscounts) : []
         ];

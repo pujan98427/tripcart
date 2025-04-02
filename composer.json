@@ -30,10 +30,12 @@
     "laravel/tinker": "^2.8",
     "lexo/defer-vite": "^1.0",
     "livewire/livewire": "^3.4",
+    "opcodesio/log-viewer": "^3.15",
     "predis/predis": "^2.3",
     "spatie/eloquent-sortable": "^4.2",
     "spatie/laravel-permission": "^6.7",
     "spatie/laravel-sitemap": "^7.2",
+    "spatie/laravel-webhook-server": "*",
     "srmklive/paypal": "~3.0",
     "web-token/jwt-framework": "^3.4"
   },

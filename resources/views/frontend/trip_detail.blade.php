@@ -91,11 +91,13 @@
                             <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
                                 :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                                 :index="1" :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews" :trustpilot_reviews="$trustpilot_reviews"
-                                :review_count="$review_count" :rating_value="$rating_value" :contact_numbers="$contactNumbers" />
+                                :review_count="$review_count" :rating_value="$rating_value" :contact_numbers="$contactNumbers" :priceCategories="$priceCategories"
+                                :booking_button_label="$agency->getValue('booking_button_label')"/>
+                                />
                         </div>
                     </div>
 
-                    <div class="relative lg:pl-10 laptop-xl:pl-0 trip-detail-container">
+                    <div class="relative  page-container {{ isSocialSharingEnabled() ? 'lg:pl-10 laptop-xl:pl-0' : '' }}">
                         @php
                             $hasTripDescription =
                                 $tripDescription !== '' &&
@@ -121,69 +123,72 @@
                                 'reviews' =>
                                     $tripadvisor_reviews || $google_reviews || $trustpilot_reviews ? true : false,
                                 'packages' => $packages && count($packages) && $tripType != 'single day' ? true : false,
-                            ]" />
+                            ]" :tourTabs="$tourTabs"/>
                         </div>
-                        @if ($hasTripDescription)
-                            <section id="overview" class="lg:mb-16 mb-8 scroll-mt-16">
-                                <x-overview :content="$tripDescription" title="" page="trip_description" />
+                        @foreach ($tourTabs as $tourTab)
+                            @if ($tourTab['id']=='overview')
+                                @if ($hasTripDescription)
+                                <section id="overview" class="lg:mb-16 mb-8 scroll-mt-16">
+                                    <x-overview :content="$tripDescription" title="" page="trip_description" />
 
-                            </section>
-                        @endif
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='itinerary')
+                                @if ($itineraries && count($itineraries))
+                                <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-16 trip-itinerary">
+                                    <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title ?: 'Tour Itinerary'" :tripType="$tripType" :itineraries="$itineraries"
+                                        :durationType="$durationType" :galleries="$galleries" :agency="$agency" :altitudeChart="$altitudeChart" :isItineraryInfoEnabled="$is_itinerary_info_enabled" />
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='includeExclude')
+                                @if ($hasIncludeExcludes)
+                                <section id="includeExclude" class="include-exclude lg:mb-16 mb-8 scroll-mt-16">
+                                    <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='packages')
+                                @if ($packages && count($packages) && $tripType != 'single day')
+                                <section id="packages" class="packages lg:mb-16 mb-8 scroll-mt-16">
+                                    <x-package :packages="$packages" :currency="$currency" />
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='availability')
+                                @if ($dates && count($dates['dates']) > 0 && $tripType != 'single day')
+                                <section id="availability" class="lg:mb-16 mb-8 scroll-mt-16 trip-availability">
+                                    <livewire:departure-availability :pricing="$pricing" :multiPackagePricing="$multiPackagePricing" :dates="$dates" :currency="$currency"
+                                        :groupDiscounts="$groupDiscounts" :cutOfTime="$cutOfDetail['cutoff_time']" :cutOfUnit="$cutOfDetail['cutoff_type']" :isPreview="isset($preview) ? $preview : false"
+                                        :inquiryFormInfo="$inquiryFormInfo" :soldOutFormInfo="$soldOutFormInfo" :groupSizeTitles="$groupSizeTitles" :show_custom_booking_link="$show_custom_booking_link"
+                                        :custom_booking_link="$custom_booking_link" :tripPackages="$packages" />
 
-                        @if ($itineraries && count($itineraries))
-                            <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-16 trip-itinerary">
-                                <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title ?: 'Tour Itinerary'" :tripType="$tripType" :itineraries="$itineraries"
-                                    :durationType="$durationType" :galleries="$galleries" :agency="$agency" :altitudeChart="$altitudeChart" :isItineraryInfoEnabled="$is_itinerary_info_enabled" />
-                            </section>
-                        @endif
-
-                        @if ($hasIncludeExcludes)
-                            <section id="includeExclude" class="include-exclude lg:mb-16 mb-8 scroll-mt-16">
-                                <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
-                            </section>
-                        @endif
-
-                        @if ($packages && count($packages) && $tripType != 'single day')
-                            <section id="packages" class="packages lg:mb-16 mb-8 scroll-mt-16">
-                                <x-package :packages="$packages" :currency="$currency" />
-                            </section>
-                        @endif
-
-                        @if ($dates && count($dates['dates']) > 0 && $tripType != 'single day')
-                            <section id="availability" class="lg:mb-16 mb-8 scroll-mt-16 trip-availability">
-                                <livewire:departure-availability :pricing="$pricing" :dates="$dates" :currency="$currency"
-                                    :groupDiscounts="$groupDiscounts" :cutOfTime="$cutOfDetail['cutoff_time']" :cutOfUnit="$cutOfDetail['cutoff_type']" :isPreview="isset($preview) ? $preview : false"
-                                    :inquiryFormInfo="$inquiryFormInfo" :soldOutFormInfo="$soldOutFormInfo" :groupSizeTitles="$groupSizeTitles" :show_custom_booking_link="$show_custom_booking_link"
-                                    :custom_booking_link="$custom_booking_link" :tripPackages="$packages" />
-
-                            </section>
-                        @endif
-
-                        @if ($map && ($map['map_image'] || $map['iframe']))
-                            <section id="map" class="lg:mb-16 mb-8 scroll-mt-16">
-                                <livewire:trip-map :map="$map" />
-                            </section>
-                        @endif
-
-                        @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
-                            <section id="reviews" class="lg:mb-16 mb-8 scroll-mt-16">
-                                <livewire:trip-review :review_label="$review_label" :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews"
-                                    :trustpilot_reviews="$trustpilot_reviews" />
-                            </section>
-                        @endif
-
-                        @if ($faqs && count($faqs))
-                            <section id="faq" class="lg:mb-16 mb-8 scroll-mt-16">
-                                <livewire:trip-faqs :faqs="$faqs" :faqSectionTitle="$faq_section_title" />
-                            </section>
-                        @endif
-
-                        @if ($other_info)
-                            <section id="other_infos" class="lg:mb-16 mb-8 scroll-mt-16">
-                                <x-overview :content="$other_info" title="" page="other_info" />
-                            </section>
-                        @endif
-
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='map')
+                                @if ($map && ($map['map_image'] || $map['iframe']))
+                                <section id="map" class="lg:mb-16 mb-8 scroll-mt-16">
+                                    <livewire:trip-map :map="$map" />
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='reviews')
+                                @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
+                                <section id="reviews" class="lg:mb-16 mb-8 scroll-mt-16">
+                                    <livewire:trip-review :review_label="$review_label" :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews"
+                                        :trustpilot_reviews="$trustpilot_reviews" />
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='faq')
+                                @if ($faqs && count($faqs))
+                                <section id="faq" class="lg:mb-16 mb-8 scroll-mt-16">
+                                    <livewire:trip-faqs :faqs="$faqs" :faqSectionTitle="$faq_section_title" />
+                                </section>
+                                @endif
+                            @elseif ($tourTab['id']=='other_infos')
+                                @if ($other_info)
+                                <section id="other_infos" class="lg:mb-16 mb-8 scroll-mt-16">
+                                    <x-overview :content="$other_info" title="" page="other_info" />
+                                </section>
+                                @endif
+                            @endif
+                        @endforeach
                         {{-- <livewire:social-media :trip="$trip" /> --}}
                     </div>
                 </div>
@@ -193,16 +198,24 @@
                     <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
                         :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0" :index="2"
                         :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews" :trustpilot_reviews="$trustpilot_reviews" :review_count="$review_count" :rating_value="$rating_value"
-                        :contact_numbers="$contactNumbers" :show_custom_booking_link="$show_custom_booking_link" :custom_booking_link="$custom_booking_link" />
+                        :contact_numbers="$contactNumbers"  :priceCategories="$priceCategories" :show_custom_booking_link="$show_custom_booking_link" :custom_booking_link="$custom_booking_link"
+                        :booking_button_label="$agency->getValue('booking_button_label')" />
 
                 </div>
             </div>
-            <livewire:social-media-mobile :trip="$trip" />
+            @if( isSocialSharingEnabled() )
+            <livewire:social-media-mobile :data="[
+                    'type' => 'trip',
+                    'slug' => $trip['slug'],
+                    'title' => $trip['title'],
+                    'pageType' => 'trip'
+                ]" />
+            @endif
 
 
         </div>
         @if (($dates && count($dates['dates']) > 0) || $pricing['discount_price'] || $pricing['starting_price'])
-            <div class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
+            <div class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[24px] rounded-tr-[24px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
                 x-data="{ pricingBox: false }" @scroll.window="pricingBox = true" x-show="pricingBox"
                 x-transition:enter="transition-transform duration-300 ease-in-out"
                 x-transition:enter-start="opacity-0 transform translate-y-full"
@@ -210,23 +223,28 @@
                 x-transition:leave="transition-transform duration-700 ease"
                 x-transition:leave-start="opacity-100 transform translate-y-0"
                 x-transition:leave-end="opacity-0 transform translate-y-full" x-cloak>
+                @php
+                    $defaultPriceCategory = $priceCategories->where('is_default', 1)->first();
+                @endphp
                 <div
-                    class="flex py-4 px-5 items-center  {{ $pricing['discount_price'] || $pricing['starting_price'] ? 'justify-between' : 'justify-center' }}">
+                    class="flex pt-3 pb-2 px-3 items-center  {{ $defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'] ? 'justify-between' : 'justify-center' }}">
+                    @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
+                    <div class="flex gap-0.5 flex-col">
+                        @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
+                            <span class="text-tc_xxs font-medium text-red-500 leading-5">
+                                <del>
+                                  {{formatCurrency($defaultPriceCategory['crossed_price']) }}
+                                </del>
+                            </span>
+                        @endif
+                        <span class="text-tc_sm font-bold text-[rgb(var(--base-color-100))] leading-5">
+                            {{formatCurrency($defaultPriceCategory['selling_price']) }}
 
-                    @if ($pricing['discount_price'] || $pricing['starting_price'])
-                        <div class="">
-                            @if ($pricing['starting_price'] > $pricing['discount_price'])
-                                <span class="text-tc_xs font-semibold mb-1">
-                                    {{ $translations['From'] }}
-                                    <del class="text-[rgb(var(--base-color-40))]">
-                                        {{ $currency }}{{ $pricing['starting_price'] }}
-                                    </del>
-                                </span>
-                            @endif
-                            <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
-                                {{ $currency }}{{ $pricing['discount_price'] }}
-                            </strong>
-                        </div>
+                        </span>
+                        <span class="text-tc_xxs font-medium text-[rgb(var(--base-color-70))] leading-5">
+                            / {{ $defaultPriceCategory['label'] }}
+                        </span>
+                    </div>
                     @endif
                     @if (!$show_custom_booking_link)
                         @if ($dates && count($dates['dates']) > 0)
@@ -240,41 +258,21 @@
                                     @if ($preview == true)
                                         <x-button
                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                            {{ $translations['Choose your date'] }}
+                                            {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                         </x-button>
                                     @else
                                         <x-button x-on:click="toggleDate = !toggleDate"
                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                            {{ $translations['Choose your date'] }}
+                                            {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                         </x-button>
                                     @endif
                                 @else
                                     <x-button link="true" href="#availability"
                                         class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                        {{ $translations['Choose your date'] }}
+                                        {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                     </x-button>
                                 @endif
 
-                                {{--
-                                        @if ($isChooseDateButtonEnabled)
-                                        @if ($tripType == 'single day')
-                                        <x-button
-                                        x-on:click="toggleDate = !toggleDate"
-                                        class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
-                                        >
-                                        {{ $translations['Choose your date'] }}
-                                        </x-button>
-                                        @else
-                                        <x-button
-                                        link="true"
-                                        href="#availability"
-                                        class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
-                                        >
-                                        {{ $translations['Choose your date'] }}
-                                        </x-button>
-                                        @endif
-                                        @endif
-                                    --}}
                             </div>
                         @endif
                     @else
@@ -283,9 +281,18 @@
 
                     @endif
                 </div>
+                <div class="text-center mb-3 font-medium leading-3">
+                    <span class="text-tc_xxs text-[rgba(var(--base-color-100),0.64)]">
+                        {{$inquiryFormInfo['button_label_mobile']??'Need help with booking?'}}
+                    </span>
+                    <button type="button" id="ask-qstn-btn" x-on:click="loadRecaptcha(); modal = !modal" outline="true"
+                            class="inquire-btn-mobile text-tc_xxs font-medium text-[rgb(var(--primary-color-100))] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out ">
+                                {{$inquiryFormInfo['button_label']??'Ask a Question'}}
+                    </button>
+                </div>
             </div>
         @endif
-        @if ($inquiryFormInfo)
+        @if ($inquiryFormInfo && (!old('custom_form_id') || old('custom_form_id')==$formId))
             <div class="fixed z-[99999] top-0 left-0 bottom-0 right-0" x-transition:enter="transition ease-out duration-100"
                 x-transition:enter-start="transform opacity-0 scale-95"
                 x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75"
@@ -293,20 +300,35 @@
                 x-transition:leave-end="transform opacity-0 scale-95" x-cloak x-init="modal" x-show="modal">
                 <div class="flex justify-center relative z-1 items-center h-full w-full p-4">
                     <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
-                        x-on:click="modal = !modal"></div>
+                        x-on:click="modal = !modal; removeOverflowHidden()"></div>
 
                     <div class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
                         <div class="bg-white relative rounded-2xl p-8 min-h-[440px]">
                             <h3 class="text-tc_lg">
                                 {{ $inquiryFormInfo['title'] }}
                             </h3>
+                            @if ($errors->any())
+                                <div class="alert alert-danger">
+                                    <ul>
+                                        @foreach ($errors->all() as $error)
+                                        <li class="text-alert-red text-tc_xs flex items-start my-2">
+                                            <span class="inline-block mr-2 align-middle">
+                                                <x-svgs.ErrorSvg />
+                                            </span>
+                                            <span>{{ $error }}</span>
+                                        </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+
                             <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
-                                x-on:click="modal = !modal">
+                                x-on:click="modal = !modal; removeOverflowHidden()">
                                 <x-svgs.CrossSvg />
                             </button>
                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-
                             {!! $inquiryFormInfo['form'] !!}
+
                             <input type="hidden" name="pageable_id" form="CustomForm{{ $formId }}"
                                 value="{{ $pageable['id'] }}" />
                             <input type="hidden" name="pageable_type" form="CustomForm{{ $formId }}"
@@ -317,7 +339,7 @@
             </div>
         @endif
 
-        @if ($soldOutFormInfo)
+        @if ($soldOutFormInfo && (!old('custom_form_id') || old('custom_form_id')==$soldOutFormId))
             <div class="fixed z-[99999] top-0 left-0 bottom-0 right-0" x-transition:enter="transition ease-out duration-100"
                 x-transition:enter-start="transform opacity-0 scale-95"
                 x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75"
@@ -325,19 +347,32 @@
                 x-transition:leave-end="transform opacity-0 scale-95" x-cloak x-init="soldOutModal" x-show="soldOutModal">
                 <div class="flex justify-center relative z-1 items-center h-full w-full p-4">
                     <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
-                        x-on:click="soldOutModal = !soldOutModal"></div>
+                        x-on:click="soldOutModal = !soldOutModal; removeOverflowHidden()"></div>
 
                     <div class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
                         <div class="bg-white relative rounded-2xl p-8 min-h-[440px]">
                             <h3 class="text-tc_lg">
                                 {{ $soldOutFormInfo['title'] }}
                             </h3>
+                            @if ($errors->any())
+                                <div class="alert alert-danger">
+                                    <ul>
+                                        @foreach ($errors->all() as $error)
+                                        <li class="text-alert-red text-tc_xs flex items-start my-2">
+                                            <span class="inline-block mr-2 align-middle">
+                                                <x-svgs.ErrorSvg />
+                                            </span>
+                                            <span>{{ $error }}</span>
+                                        </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
                             <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
-                                x-on:click="soldOutModal = !soldOutModal">
+                                x-on:click="soldOutModal = !soldOutModal; removeOverflowHidden()">
                                 <x-svgs.CrossSvg />
                             </button>
                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-
                             {!! $soldOutFormInfo['form'] !!}
                             <input type="hidden" name="pageable_id" form="CustomForm{{ $soldOutFormId }}"
                                 value="{{ $pageable['id'] }}" />
@@ -618,7 +653,9 @@
                                     <template x-if="pCategories[category.label.replaceAll(' ', '')]">
                                         <span class="text-tc_xs block">
                                             from <span
-                                                x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>
+{{--                                                x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>--}}
+                                                x-text="$store.packageStore.getPriceWithCurrency(pCategories[category.label.replaceAll(' ', '')].selling_price)"></span>
+
                                         </span>
                                     </template>
                                 </div>
@@ -746,7 +783,7 @@
                     <template x-if="selectedPrice">
                         <div class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4">
                             <strong class="font-semibold">{{ $translations['Price'] }}</strong>
-                            <strong x-text="selectedPrice" class="font-semibold whitespace-nowrap"></strong>
+                            <strong x-text="$store.packageStore.getPriceWithCurrency(selectedPrice)" class="font-semibold whitespace-nowrap"></strong>
                         </div>
                     </template>
                     <div class="px-8 mt-5">
@@ -777,6 +814,17 @@
                 script.defer = true;
                 document.body.appendChild(script);
                 recaptchaLoaded = true; // Ensure the script is only loaded once
+            }
+            const body = document.body;
+            if (!body.classList.contains('overflow-hidden')) {
+                body.style.overflow = 'hidden'; // Add overflow hidden style to body
+            }
+        }
+
+        function removeOverflowHidden() {
+            const body = document.body;
+            if (body.style.overflow == 'hidden') {
+                body.style.overflow = ''; // Remove overflow hidden style from body
             }
         }
 
@@ -905,15 +953,19 @@
             }, {});
         }
     </script>
-{{--    multi package--}}
+
     <script>
         document.addEventListener('alpine:init', () => {
             Alpine.store('packageStore', {
                 selectedPackage: @js($packages->where('is_default')->first() ?? $packages->first()),
                 selectedPackageForDetail: null,
+                formattedCurrency: "{{ formatCurrency(100) }}",
                 setSelectedPackage(package) {
                     this.selectedPackage = package;
-                }
+                },
+                getPriceWithCurrency(price) {
+                    return this.formattedCurrency.replace("100", price);
+                },
             });
         });
 

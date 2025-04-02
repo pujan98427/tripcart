@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, reactive, ref, watch } from "vue";
 import { getTrip } from "@/services/editor";
+import CrownSvg from "@/svgs/CrownSvg.vue";
 
 interface PropsInterface {
     name: string;
@@ -469,6 +470,17 @@ function showMoreDestinations(index) {
                         <div
                             class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
                         >
+                            <div
+                                class="absolute -top-3 left-6 z-10 bg-[var(--batchBackgroundColor)] px-2.5 py-[5px] rounded-full tour-label max-w-[calc(100%-50px)]"
+                                v-if="trip.tour_label"
+                            >
+                                <div class="flex items-center gap-1.5 text-center text-[12px] font-semibold text-[rgb(var(--white-color))] leading-3">
+                                    <span class="flex-shrink-0">
+                                        <CrownSvg />
+                                    </span>
+                                    <span class="truncate">{{ trip.tour_label }}</span>
+                                </div>
+                            </div>
                             <div
                                 class="text-tc_sm inline-flex items-center flex-wrap dest-list"
                             >

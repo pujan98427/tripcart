@@ -44,7 +44,11 @@ class TripDestination extends Model
                     $query->orWhere('name', 'like', "%$search_destination%");
                 });
             }, 'childDestinations.galleries', 'parentDestination'])
-            ->withCount('trips')
+            ->withCount(['trips as trips_count' => function ($query) {
+                $query->where('is_published', 1)
+                    ->where('agency_id', userAgency('id'))
+                    ->whereInitialFactory(false);
+            }])
             ->where('agency_id', userAgency('id'))
             ->where('parent_id', null)
             ->orderBy('created_at', 'asc');

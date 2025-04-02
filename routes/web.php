@@ -22,6 +22,8 @@ Route::get('/generate-missing-thumbnail', [GalleryController::class, 'generateMi
 Route::get('/reset-password/{token}', [\App\Http\Controllers\Auth\AuthController::class, 'getResetPassword'])->name('password.reset')->middleware('guest');
 Route::post('/reset-password', [\App\Http\Controllers\Auth\AuthController::class, 'resetPassword'])->name('password.reset')->middleware('throttle:1,5');
 
+Route::post('/login', [\App\Http\Controllers\Auth\AuthController::class, 'login']);
+
 Route::middleware('auth')->group(function () {
     Route::get('/{planString}/stripe/checkout', [StripeCheckoutController::class, 'create'])->middleware('auth');
     Route::get('/checkout-success', [StripeCheckoutController::class, 'success'])->name('stripe-checkout-success');

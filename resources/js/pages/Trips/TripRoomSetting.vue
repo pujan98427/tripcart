@@ -19,6 +19,7 @@ import Input from "@/components/Input.vue";
 import AlertBox from "@/components/AlertBox.vue";
 import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 import YoutubeSvg from "@/svgs/YoutubeSvg.vue";
+import moment from "moment";
 const useAuth = useAuthStore();
 
 const toast = createToaster();
@@ -64,25 +65,11 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         update(false);
     }
-    tripStore.$resetLoading()
+    tripStore.$resetLoading();
 });
 
 const getCurrencies = async () => {
-    try {
-        const response = await getCurrency();
-        let currencies = response.data;
-
-        if (useAuth.user.currency != null) {
-            currencies.map((data) => {
-                if (data.symbol === useAuth.user.currency) {
-                    currency.value =
-                        data.code.toUpperCase() + " " + data.symbol;
-                }
-            });
-        }
-    } catch (error) {
-        // console.log(error);
-    }
+    currency.value = useAuth.user.currency;
 };
 const fetchTripRooms = async (tripSlug) => {
     try {
@@ -133,7 +120,7 @@ async function update(is_toaster = true) {
     try {
         const response = await updateTripRoomSetting(
             tripSlug,
-            tripRooms.value,
+            {tripRooms:tripRooms.value, published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):''},
         );
         if (is_toaster) {
             toast.success("Room setting updated successfully");
@@ -147,7 +134,7 @@ async function update(is_toaster = true) {
             }
         }
     } finally {
-        tripStore.$resetLoading()
+        tripStore.$resetLoading();
     }
 }
 </script>
@@ -169,15 +156,17 @@ async function update(is_toaster = true) {
         </div>
         <div class="border-t border-base-30 my-2"></div>
         <Subdued>
-        
             Provide flexible lodging options to suit every guest's preference.
-            From budget to luxury, let customers upgrade their experience at 
-            checkout and increase your revenue with upsells.
-            You can add accommodation from 
-            <router-link :to="{ name: 'trip-global-room-setting' }"
-                class="text-primary-100" target="_blank">
-                <b>Global Accommodation Settings</b>
-            </router-link>.
+            From budget to luxury, let customers upgrade their experience at
+            checkout and increase your revenue with upsells. You can add
+            accommodation from
+            <router-link
+                :to="{ name: 'trip-global-room-setting' }"
+                class="text-primary-100"
+                target="_blank"
+            >
+                <b>Global Accommodation Settings</b> </router-link
+            >.
         </Subdued>
         <AlertBox class="mt-4">
             The price you set here is for the entire room. However, on the
@@ -249,23 +238,23 @@ async function update(is_toaster = true) {
                             class="border-b border-base-30 last:border-b-0"
                         >
                             <td
-                                class="px-6 py-4 font-medium w-[300px] sm:w-[416px]  text-base-100 text-left align-middle"
+                                class="px-6 py-4 font-medium w-[300px] sm:w-[416px] text-base-100 text-left align-middle"
                             >
                                 {{ tripRoom.room_type }}
                             </td>
 
                             <td
-                                class="px-6 py-4 font-medium w-[240px]  text-base-100 text-center align-middle"
+                                class="px-6 py-4 font-medium w-[240px] text-base-100 text-center align-middle"
                             >
                                 {{ tripRoom.no_of_guests }}
                             </td>
 
                             <td
-                                class="px-6 py-4 font-medium  w-[240px] text-base-100 text-center align-middle"
+                                class="px-6 py-4 font-medium w-[240px] text-base-100 text-center align-middle"
                             >
                                 <Input
                                     type="number"
-                                    class="w-[192px]  font-medium remove-spin-button"
+                                    class="w-[192px] font-medium remove-spin-button"
                                     placeholder="250"
                                     v-model="tripRoom.price"
                                     v-numericOnly

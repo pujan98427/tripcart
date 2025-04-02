@@ -48,7 +48,7 @@ class CustomPaymentResource extends JsonResource
             'general_traveler' => TravelerResource::collection($this->whenLoaded('generalTravelers')),
             'payment_link' => trailSlash($this->useAgencyHomePage(userAgency())) . "payments/$this->payment_flag",
             'admin_notes' => $this->admin_notes,
-            'currency' => agency('currency'),
+            'currency' => agency('currency_symbol'),
         ];
     }
 }
