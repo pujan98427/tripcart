@@ -27,7 +27,10 @@ class CustomTourCategoryController extends Controller
 
     public function lists()
     {
-        $categories = CustomTourCategory::userAgency()->orderBy('order')->select('id', 'title', 'slug')->get();
+        $categories = CustomTourCategory::userAgency()->with(['subCategories' => function ($query) {
+            $query->orderBy('order');
+        }])->get();
+        $categories = TourCategoryResource::collection($categories)->resolve();
         return ApiResponse::success($categories);
     }
 

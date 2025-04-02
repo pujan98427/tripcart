@@ -1221,20 +1221,20 @@ const selectedEditorTools = getAllTools();
                             <ValidationError :errors="validationErrors.tour_label" />
                         </div>
                     </div>
-                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="flex flex-col tablet-md:flex-row gap-4" v-for="(category,catIndex) in customCategoriesData" :key="catIndex">
                         <div
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
-                                >Custom Category</label
+                                >{{ category.title }}</label
                             >
                         </div>
                         <div class="flex-1">
                             <v-select
                                 v-model="generalTrip.custom_category"
-                                :options="customCategoriesData"
+                                :options="category.subCategories"
                                 class="w-full text-[12px] font-medium"
                                 clearable
                                 multiple
