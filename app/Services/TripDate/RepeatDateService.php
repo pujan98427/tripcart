@@ -390,7 +390,7 @@ class RepeatDateService
             }  elseif ($tripDateDefaultPrice->crossed_price == $tripDefaultPrice->crossed_price) {
                 return [
                     $tripDateDefaultPrice->group_discount_type,
-                    self::getGroupDiscountDetails($tripDateDefaultPrice, $crossedPrice)
+                    self::getGroupDiscountDetails($tripDefaultPrice, $crossedPrice)
                 ];
             }else{
                 return [
