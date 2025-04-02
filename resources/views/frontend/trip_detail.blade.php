@@ -659,12 +659,13 @@
                                         </span>
                                     </template>
                                 </div>
+                                
                                 <div>
                                     <div class="flex items-center gap-3">
                                         <!-- Decrease Button -->
                                         <button
                                             class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] font-semibold hover:border-[rgb(var(--primary-color-100))]"
-                                            @click="changeCounter(category.label, Math.max(0, counterEvent[category.label.replaceAll(' ', '')] - 1))"
+                                            @click="changeCounter(category.label, Math.max(0, counterEvent[category.label.replaceAll(' ', '')] - 1), category.min_pax, category.max_pax)"
                                             :disabled="counterEvent[category.label.replaceAll(' ', '')] <= 0"
                                             :class="{ 'opacity-50 cursor-not-allowed': counterEvent[category.label.replaceAll(
                                                     ' ', '')] ===
@@ -682,7 +683,7 @@
                                         <!-- Increase Button -->
                                         <button
                                             class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                                            @click="changeCounter(category.label, counterEvent[category.label.replaceAll(' ', '')] + 1)">
+                                            @click="changeCounter(category.label, counterEvent[category.label.replaceAll(' ', '')] + 1, category.min_pax, category.max_pax)">
                                             <span class="w-4 h-4 inline-flex items-center justify-center">
                                                 <x-svgs.AddSvg />
                                             </span>
@@ -914,10 +915,16 @@
                         this.$dispatch('counter-event-updated', this.counterEvent);
                     }, 300);
                 },
-                changeCounter(label, value) {
+                changeCounter(label, value, min_pax, max_pax) {
                     const normalizedLabel = label.replaceAll(' ', '');
                     if (this.counterEvent[normalizedLabel] !== undefined) {
                         this.counterEvent[normalizedLabel] = value;
+                        if (min_pax && value < min_pax) {
+                            this.counterEvent[normalizedLabel] = min_pax;
+                        }
+                        if (max_pax && value > max_pax) {
+                            this.counterEvent[normalizedLabel] = max_pax;
+                        }
                         this.animating = true;
                         setTimeout(() => {
                             this.animating = false;

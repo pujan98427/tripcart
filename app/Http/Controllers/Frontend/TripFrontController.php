@@ -21,6 +21,7 @@ use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
+use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use App\Models\TripSoldOutForm;
 use App\Models\Widget\AltitudeChartConfig;
@@ -175,7 +176,7 @@ class TripFrontController extends Controller
                         ->orderByDesc('is_default')
                         ->with(['tripPrice' => function ($query) use ($trip) {
                             $query->where('trip_id', $trip['id'])
-                                ->select(['id', 'trip_price_category_id', 'selling_price', 'crossed_price', 'min_pax']);
+                                ->select(['id', 'trip_price_category_id', 'selling_price', 'crossed_price', 'min_pax', 'max_pax']);
                         }])
                         ->select([
                             'id',
@@ -195,11 +196,14 @@ class TripFrontController extends Controller
                                 'counter' => $category->tripPrice->min_pax ?? 0,
                                 'selling_price' => $category->tripPrice->selling_price ?? null,
                                 'crossed_price' => $category->tripPrice->crossed_price ?? null,
-                                'is_default' => $category->is_default
+                                'is_default' => $category->is_default,
+                                'min_pax' => $category->tripPrice->min_pax ?? null,
+                                'max_pax' => $category->tripPrice->max_pax ?? null,
                             ];
                         });
                     // }
                     // dd($priceCategories);
+
                     $agencyUsages = agencyUsages($agency->id);
                     $show_custom_booking_link = false;
                     $custom_booking_link = null;

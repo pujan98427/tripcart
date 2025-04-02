@@ -30,9 +30,12 @@ class CounterComponent extends Component
     public $oldCount = 0;
     public $categoryMaxPax = null;
     public $categoryMinPax = null;
+    public $min_pax = null;
 
-    public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount = 0, $counter = 0): void
+    public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount = 0, $counter = 0, $category = null): void
     {
+        $this->min_pax = $category->tripPrice->min_pax;
+        $this->max_pax = $category->tripPrice->max_pax;
         $priceCategory = collect($tripPrices)->where('trip_price_category_id', $categoryId)->first();
         $this->categoryMaxPax = optional($priceCategory)->max_pax;
         $this->categoryMinPax = optional($priceCategory)->min_pax;

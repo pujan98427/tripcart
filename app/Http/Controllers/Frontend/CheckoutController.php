@@ -139,6 +139,10 @@ class CheckoutController extends Controller
             ->where('status', 1)
             ->where('agency_id', $agency->id)
             ->orderByDesc('is_default')
+            ->with(['tripPrice' => function ($query) use ($trip) {
+                $query->where('trip_id', $trip['id'])
+                    ->select(['id', 'trip_price_category_id', 'min_pax', 'max_pax']);
+            }])
             ->select([
                 'id',
                 'label',
