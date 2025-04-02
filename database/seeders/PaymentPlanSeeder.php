@@ -30,8 +30,8 @@ class PaymentPlanSeeder extends Seeder
                     'monthly_charge' => '69',
                     'annual_charge' => '49',
                     'trial_price_key' => 'price_1QP0roKxjqwIuBDwW8gYceXW',
-                    'monthly_price_key' => 'price_1QP0rFKxjqwIuBDwhuKesvfW',
-                    'annual_price_key' => 'price_1QP0rgKxjqwIuBDwMjYNQHms',
+                    'monthly_price_key' => 'price_1R2SlAKxjqwIuBDwMT8C99tz',
+                    'annual_price_key' => 'price_1R2SmaKxjqwIuBDw6I7Wmmnp',
                     'plan_order' => 1,
                     'features' =>
                     [
@@ -175,8 +175,8 @@ class PaymentPlanSeeder extends Seeder
                     'monthly_charge' => '129',
                     'annual_charge' => '99',
                     'trial_price_key' => 'price_1QP0uxKxjqwIuBDwZqRUPSqK',
-                    'monthly_price_key' => 'price_1QP0tuKxjqwIuBDwwYSq5gEF',
-                    'annual_price_key' => 'price_1QP0ukKxjqwIuBDww5gdnUqT',
+                    'monthly_price_key' => 'price_1R2SlvKxjqwIuBDwdQLCuIie',
+                    'annual_price_key' => 'price_1R2SodKxjqwIuBDwjhbngnTb',
                     'plan_order' => 2,
                     'features' =>
                     [

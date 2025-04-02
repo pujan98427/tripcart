@@ -28,7 +28,7 @@ class StripeCheckoutController extends Controller
         $this->stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
     }
 
-    private function createStripeCustomer($user, $planString, $planID)
+    private function getStripeCustomer($user, $planString, $planID)
     {
         if (!$user->stripe_id) {
             $customer = $this->stripe->customers->create([
@@ -36,8 +36,11 @@ class StripeCheckoutController extends Controller
                 'name' => $user->name,
                 'metadata' => ['user_id' => $user->id, 'stripe_string' => $planString, 'plan_id' => $planID],
             ]);
+            $user->stripe_id = $customer->id;
+            $user->save();
         } else {
             $customer = $this->stripe->customers->retrieve($user->stripe_id);
+
             $this->stripe->customers->update(
                 $user->stripe_id,
                 [
@@ -59,8 +62,8 @@ class StripeCheckoutController extends Controller
         /**
          * Authenticated User
          */
-        $user = Auth::user();
-        $agency = $user->agency;
+        $agency = userAgency();
+        $user = $agency->user ?? Auth::user();
         $currentDate = Carbon::now();
 
         /**
@@ -104,7 +107,8 @@ class StripeCheckoutController extends Controller
         /**
          * Create a Stripe customer if not already created
          */
-        $customer = $this->createStripeCustomer($user, $planString, $planID);
+        $customer = $this->getStripeCustomer($user, $planString, $planID);
+
         /**
          * Create the Stripe Checkout Session and redirect
          */
@@ -124,6 +128,10 @@ class StripeCheckoutController extends Controller
             ],
             'mode' => 'subscription',
             'allow_promotion_codes' => true,
+            'subscription_data' => [
+                'proration_behavior' => 'create_prorations',
+                'billing_cycle_anchor' => Carbon::now()->addMonth()->timestamp,
+            ],
             'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
             'cancel_url' => route('stripe-checkout-error', $plan) . '?session_id={CHECKOUT_SESSION_ID}',
         ]);
