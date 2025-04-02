@@ -12,12 +12,15 @@ import ChevronFatDownSvg from "@/svgs/ChevronFatDownSvg.vue";
 import FatCrossSvg from "@/svgs/FatCrossSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
 import { createToaster } from "@/toast";
 import Slider from "@vueform/slider";
 import "@vueform/slider/themes/default.css";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useDebounceFn } from "@vueuse/core";
+import moment from "moment";
 import { storeToRefs } from "pinia";
 import draggable from "vuedraggable";
 import {
@@ -89,6 +92,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
     activities: [],
     video_url: [],
     images: [],
+    tour_label: [],
 });
 
 const checkingSlugAvailability = ref(false);
@@ -180,6 +184,7 @@ interface ValidationErrorsInterface {
     activities?: Array<string>;
     video_url?: Array<string>;
     images?: Array<string>;
+    tour_label?: Array<string>;
 }
 
 const tempSelectedImages = ref([]);
@@ -292,10 +297,12 @@ const resetValidationErrors = () => {
         activities: [],
         video_url: [],
         images: [],
+        tour_label: [],
     };
 };
 
 const updateTrip = async (payload: any): void => {
+    console.debug(generalTrip.value);
     slugAvailableMessage.value = null;
     let showToast = true;
     resetValidationErrors();
@@ -320,6 +327,9 @@ const updateTrip = async (payload: any): void => {
     form.append("activities", JSON.stringify(generalTrip.value.activities));
     form.append("destinations", JSON.stringify(generalTrip.value.destinations));
     form.append("is_active", generalTrip.value.is_active ? "1" : "0");
+    form.append("tour_label", generalTrip.value.tour_label?generalTrip.value.tour_label:'');
+    form.append("published_on", generalTrip.value.published_on ? moment(generalTrip.value.published_on).format("YYYY-MM-DD") : "");
+    form.append("is_sticky", generalTrip.value.is_sticky ? "1" : "0");
     let is_updated = false;
     let isCatchError = false;
     if (typeof payload == "object") {
@@ -1173,6 +1183,36 @@ const selectedEditorTools = getAllTools();
                             <ValidationError
                                 :errors="validationErrors.video_url"
                             />
+                        </div>
+                    </div>
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="basis-[200px] inline-flex items-center gap-1.5">
+                            <label
+                                class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
+                            >
+                                Tour Label
+                                <span
+                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                >
+                                    <HelpToolSvg />
+                                    <ToolTip
+                                        class="!z-[99999]"
+                                        :centerMode="true"
+                                        :bottomMode="true"
+                                    >
+                                    Add a unique label to highlight key aspects of this tour, such as 'Special Offerings' or 'Limited,' making it easier for customers to recognize.
+                                    </ToolTip>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="flex-1">
+                            <Input
+                                v-model="generalTrip.tour_label"
+                                class="w-full"
+                                placeholder="Tour label"
+                                type="string"
+                            />
+                            <ValidationError :errors="validationErrors.tour_label" />
                         </div>
                     </div>
                     <div class="flex flex-col tablet-md:flex-row gap-4">

@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Livewire;
+
+use App\Models\AgencyCurrencySetting;
+use App\Models\Currency;
+use Livewire\Attributes\On;
+use Livewire\Component;
+
+class CurrencySwitcher extends Component
+{
+    public $currencies;
+    public $selectedCurrency;
+    public $isSticky = false;
+    public $exchangeCurrency;
+    public $displayCurrencySwitcher = false;
+    public $displayStickyCurrencySwitcher = false;
+    public function mount()
+    {
+        $agency = userAgency() ?? agency();
+        $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
+        $this->displayCurrencySwitcher = $agencyCurrency->display_currency_switcher ?? false;
+        $this->displayStickyCurrencySwitcher = $agencyCurrency->sticky_switcher ?? false;
+        $this->exchangeCurrency = $agencyCurrency->exchange_rate ?? null;
+
+        // Initialize currencies as an empty collection
+        $this->currencies = collect();
+
+        if ($this->exchangeCurrency) {
+            $exchangeRates = json_decode($this->exchangeCurrency, true) ?? [];
+
+            // Filter out exchange rates with null values
+            $filteredExchangeRates = array_filter($exchangeRates, function ($rate) {
+                return isset($rate['exchange_rate']) && $rate['exchange_rate'] !== null;
+            });
+
+            // Extract currency IDs in original order after filtering
+            $orderedCurrencyIds = array_column($filteredExchangeRates, 'currency_id');
+
+            if (!empty($orderedCurrencyIds)) {
+                // Fetch currencies preserving the order from filtered exchange rates
+                $currencies = Currency::whereIn('id', $orderedCurrencyIds)->get();
+                $currencyMap = $currencies->keyBy('id');
+
+                $this->currencies = collect($orderedCurrencyIds)
+                    ->map(function ($id) use ($currencyMap) {
+                        return $currencyMap->get($id);
+                    })
+                    ->filter(); // Remove null entries in case of invalid IDs
+            }
+        }
+
+        // Fallback if no valid currencies found
+        // if ($this->currencies->isEmpty()) {
+        //     $this->currencies = Currency::all()->take(1);
+        // }
+
+        $this->selectedCurrency = session('selectedCurrency') ?? $agencyCurrency->currency;
+    }
+
+    public function render()
+    {
+        return view('livewire.currency-switcher');
+    }
+
+    #[On('set-currency')]
+    public function handleSetCurrency($currency)
+    {
+        $selectedCurrency = collect($this->currencies)->firstWhere('code', $currency);
+        if ($selectedCurrency) {
+            $this->selectedCurrency = $selectedCurrency;
+            session(['selectedCurrency' => $selectedCurrency]);
+        }
+    }
+}

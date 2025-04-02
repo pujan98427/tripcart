@@ -43,6 +43,7 @@ class PostController extends Controller
         $validatedData["user_id"] = auth()->id();
         $validatedData["agency_id"] = $agency->id;
         $validatedData["published_on"] = now();
+        $validatedData["is_sticky"] = $request->is_sticky ?? false;
         try {
             DB::beginTransaction();
             $post = Post::create($validatedData);
@@ -90,7 +91,7 @@ class PostController extends Controller
     {
         $post = Post::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
         $validatedData = $request->validated();
-
+        $validatedData["is_sticky"] = $request->is_sticky ?? false;
         // Create redirection if the slug is changed
         if ($post && $post->slug != $validatedData['slug']) {
             BulkImportRedirectionService::addNewRediretcion($post->slug, $validatedData['slug']);

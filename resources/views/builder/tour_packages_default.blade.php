@@ -83,6 +83,18 @@
                                     </span>
                                 </div>
                             @endif
+                            @if ($trip->tour_label)
+                                <div class="absolute -top-2.5 right-4 bg-[var(--batchBackgroundColor)] px-2.5 py-[5px] rounded-full tour-label  max-w-[calc(100%-120px)]">
+                                    <div
+                                            class="flex items-center gap-1.5 text-center text-[12px] font-semibold text-[rgb(var(--white-color))] leading-3"
+                                        >
+                                        <span class="flex-shrink-0">
+                                            <x-svgs.CrownSvg />
+                                        </span>
+                                        <span class="truncate">{{ $trip->tour_label }}</span>
+                                    </div>
+                                </div>
+                            @endif
                         </figure>
                         <div class="px-6 pt-4 pb-8">
                             <div class="inline-flex items-center">
@@ -142,7 +154,8 @@
                                                         <del
                                                             class="text-tc_xs text-alert-red block crossed-price"
                                                         >
-                                                            {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
+                                                        {{ formatCurrency($trip->defaultPrice->crossed_price) }}
+                                                            {{-- {{ $currency }}{{ $trip->defaultPrice->crossed_price }} --}}
                                                         </del>
                                                     @endif
 
@@ -150,7 +163,8 @@
                                                         <strong
                                                             class="text-tc_xl block selling-price"
                                                         >
-                                                            {{ $currency }}{{ $trip->defaultPrice->selling_price }}
+                                                        {{ formatCurrency($trip->defaultPrice->selling_price) }}
+                                                            {{-- {{ $currency }}{{ $trip->defaultPrice->selling_price }} --}}
                                                         </strong>
                                                     @endif
                                                 </span>

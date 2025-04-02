@@ -9,50 +9,13 @@ class TripDetailNav extends Component
     public $currentSection;
     public $sticking = false;
     public $trip;
-    public $tripDetailMenu = [
-        [
-            'name' => 'Overview',
-            'id' => 'overview',
-        ],
-        [
-            'name' => 'Itinerary',
-            'id' => 'itinerary',
-        ],
-        [
-            'name' => 'Cost',
-            'id' => 'includeExclude',
-        ],
-        [
-            'name' => 'Packages',
-            'id' => 'packages',
-        ],
-        [
-            'name' => 'Booking',
-            'id' => 'availability',
-        ],
-        [
-            'name' => 'Map',
-            'id' => 'map',
-        ],
-        [
-            'name' => 'Reviews',
-            'id' => 'reviews',
-        ],
-        [
-            'name' => 'FAQs',
-            'id' => 'faq',
-        ],
-        [
-            'name' => 'Other',
-            'id' => 'other_infos',
-        ],
-    ];
+    public $tripDetailMenu = [];
     public $finalMenu = [];
 
-    public function mount($trip): void
+    public function mount($trip, $tourTabs = []): void
     {
         $this->trip = $trip;
-
+        $this->tripDetailMenu = $tourTabs;
         // Filter out "Booking" if trip type is "single day"
         foreach ($this->tripDetailMenu as $menu) {
             if ($trip['tripType'] == 'single day' && $menu['id'] == 'availability') {

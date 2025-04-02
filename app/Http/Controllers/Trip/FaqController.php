@@ -49,7 +49,7 @@ class FaqController extends Controller
         if (!$trip) {
             ApiResponse::error([], 'Tour not found', Response::HTTP_NOT_FOUND);
         }
-
+        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
         try {
             DB::beginTransaction();
 

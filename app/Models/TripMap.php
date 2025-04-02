@@ -21,7 +21,7 @@ class TripMap extends Model
 
     public function galleries(): MorphToMany
     {
-        return $this->morphToMany(Gallery::class, 'galleryable');
+        return $this->morphToMany(Gallery::class, 'galleryable')->withTimestamps();
     }
     public function trip(): BelongsTo
     {

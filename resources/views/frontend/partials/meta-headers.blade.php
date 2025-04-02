@@ -1,6 +1,6 @@
 @php
     $agency = agency();
-    $currency_code = isset($currency_code)?$currency_code:'';
+    $currency_code = isset($currency_code) ? $currency_code : "";
     $countryCode = isset($agency->countryDetails) ? $agency->countryDetails->iso2 : "";
     $siteName = $creator = $agency ? $agency->title : env("APP_NAME", "Tripcart");
     $generator = env("APP_NAME", "Tripcart");
@@ -154,42 +154,45 @@
     $paymentGateways = $paymentGateways ? $paymentGateways->map(fn ($item) => $item->payment_label)->implode(", ") : "";
     $priceRange = agencyPriceRange();
 
-    $appUrl = str_replace(array("http://", "https://"), "", env("APP_URL"));
-    $siteUrl = str_replace(array("http://", "https://"), "", hostOrigin());
+    $appUrl = str_replace(["http://", "https://"], "", env("APP_URL"));
+    $siteUrl = str_replace(["http://", "https://"], "", hostOrigin());
     $logo = str_replace($appUrl, $siteUrl, $logo);
 @endphp
 
-@if (request()->route()->getName() === "trip.detail" )
+@if (request()->route()->getName() === "trip.detail")
     @php
-        $tripName = $trip['name'] ?? $trip['title'] ?? '';
-        $tripExcerpt = $trip['excerpt'] ?? $description ?? '';
+        $tripName = $trip["name"] ?? ($trip["title"] ?? "");
+        $tripExcerpt = $trip["excerpt"] ?? ($description ?? "");
 
-        $galleryImages = isset($galleries) && count($galleries) > 0
-            ? collect($galleries)
-                ->pluck("image")
-                ->toArray()
-            : [$logo];
-        $slideGalleryImages = isset($slide_galleries) && count($slide_galleries) > 0
-            ? collect($slide_galleries)
-                ->pluck("image")
-                ->toArray()
-            : [$logo];
-        $itineraryImages = isset($itineraries) && count($itineraries) > 0
-            ? collect(
-                flatten(
-                    collect($itineraries)
-                        ->pluck("images")
-                        ->toArray(),
-                ),
-            )
-                ->pluck("image")
-                ->toArray()
-            : [$logo];
-        if($galleryImages || $slideGalleryImages || $itineraryImages){
+        $galleryImages =
+            isset($galleries) && count($galleries) > 0
+                ? collect($galleries)
+                    ->pluck("image")
+                    ->toArray()
+                : [$logo];
+        $slideGalleryImages =
+            isset($slide_galleries) && count($slide_galleries) > 0
+                ? collect($slide_galleries)
+                    ->pluck("image")
+                    ->toArray()
+                : [$logo];
+        $itineraryImages =
+            isset($itineraries) && count($itineraries) > 0
+                ? collect(
+                    flatten(
+                        collect($itineraries)
+                            ->pluck("images")
+                            ->toArray(),
+                    ),
+                )
+                    ->pluck("image")
+                    ->toArray()
+                : [$logo];
+        if ($galleryImages || $slideGalleryImages || $itineraryImages) {
             $galleryImages = array_merge($galleryImages, $slideGalleryImages, $itineraryImages);
             $galleryImages = array_unique($galleryImages);
         }
-        
+
         $priceValidUntil = null;
         if (isset($dates) && is_array($dates) && count($dates) > 0) {
             $lastDates = last($dates); // Get the last element of $dates
@@ -204,21 +207,22 @@
             }
         }
 
-        $itineraryItems = isset($itineraries) && count($itineraries) > 0
-            ? collect($itineraries)
-                ->map(function ($day, $index) {
-                    return [
-                        "@type" => "ListItem",
-                        "position" => $index + 1,
-                        "item" => [
-                            "@type" => "TouristAttraction",
-                            "name" => $day["title"],
-                            "description" => strip_tags(json_decode($day["description"], true)["blocks"][0]["data"]["text"] ?? ""),
-                        ],
-                    ];
-                })
-                ->values()
-            : [];
+        $itineraryItems =
+            isset($itineraries) && count($itineraries) > 0
+                ? collect($itineraries)
+                    ->map(function ($day, $index) {
+                        return [
+                            "@type" => "ListItem",
+                            "position" => $index + 1,
+                            "item" => [
+                                "@type" => "TouristAttraction",
+                                "name" => $day["title"],
+                                "description" => strip_tags(json_decode($day["description"], true)["blocks"][0]["data"]["text"] ?? ""),
+                            ],
+                        ];
+                    })
+                    ->values()
+                : [];
     @endphp
 
     <script type="application/ld+json">
@@ -245,7 +249,7 @@
                 "@type": "Offer",
                 "url": "{{ trailSlash(secureURL($canonical_url)) }}",
                 "priceCurrency": "{{ $currency_code }}",
-                "price": "{{ $pricing['discount_price'] ?? '0.00'}}",
+                "price": "{{ $pricing['discount_price'] ?? '0.00' }}",
                 "priceValidUntil": "{{ $priceValidUntil }}",
                 "availability": "https://schema.org/InStock",
                 "shippingDetails": {
@@ -281,7 +285,7 @@
                 "@type": "Offer",
                 "url": "{{ trailSlash(secureURL($canonical_url)) }}",
                 "priceCurrency": "{{ $currency_code }}",
-                "price": "{{ $pricing["discount_price"]??'0.00' }}",
+                "price": "{{ $pricing["discount_price"] ?? "0.00" }}",
                 "priceValidUntil": "{{ $priceValidUntil }}",
                 "availability": "https://schema.org/InStock"
             },
@@ -414,6 +418,16 @@
     }
 </script>
 
+@if(isset($breadcrumbs) && count($breadcrumbs) > 0)
+
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": @json(breadcrumbSchemaMapper($breadcrumbs))
+    }
+</script>
+@endif
 <!-- Title and Description Meta Tags -->
 @section("title")
     {{ $title }}

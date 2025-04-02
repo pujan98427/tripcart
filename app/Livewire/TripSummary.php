@@ -106,9 +106,19 @@ class TripSummary extends Component
         $this->bookingFee      = $bookingFee;
         $this->generateInitialPrice();
         if ($oldData && $oldData['category']) {
-            foreach ($oldData['category'] as $category) {
-                for ($i = 0; $i < $category['quantity']; $i++) {
-                    $this->updateTravelerCount($category['category']);
+            foreach ($oldData['category'] as $index=>$category) {
+                if ($index == 0) {
+                    if ($category['quantity']>1) {
+                        for ($i = 1; $i < $category['quantity']; $i++) {
+                            $this->updateTravelerCount($category['category']);
+                        }
+                    }else{
+                        $this->updateTravelerCount($categories[0]['id'], 'update');
+                    }
+                }else{
+                    for ($i = 0; $i < $category['quantity']; $i++) {
+                        $this->updateTravelerCount($category['category']);
+                    }
                 }
             }
         } else {
@@ -275,7 +285,9 @@ class TripSummary extends Component
 
     #[Computed] public function travellerTotalGrandPrice(): int
     {
-        return $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->travellerBookingFee + $this->tripRoomPriceTotal;
+        $total = $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->travellerBookingFee + $this->tripRoomPriceTotal;
+        $this->dispatch('totalPriceCalculated', $total);
+        return $total;
     }
 
     public function generateInitialPrice(): void

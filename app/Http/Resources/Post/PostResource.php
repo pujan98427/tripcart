@@ -27,13 +27,14 @@ class PostResource extends JsonResource
             'image_id'         => $firstGallery ? $firstGallery->id : null,
             'status'           => (bool)$this->status,
             'published'        => (bool)$this->published,
-            'published_on'     => Carbon::parse($this->published_on)->format("jS, M Y"),
+            'published_on'     => Carbon::parse($this->published_on)->format("d M, Y"),
             'description'      => is_string($this->description) ? json_decode($this->description): $this->description,
             'post_categories'  => $this->postCategories,
             'post_category_id' => $this->postCategories->pluck("id"),
             'author'           => $this->author,
             'author_id'        => $this->author_id,
             'created_at'       => $this->created_at->format("d M, Y"),
+            'is_sticky'        => $this->is_sticky,
         ];
     }
 }

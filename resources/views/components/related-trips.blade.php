@@ -44,7 +44,7 @@
                 </div>
                 @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
                     <span
-                        class="bg-[#FF754C] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center inline-block max-w-[83px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[#FF754C] before:[filter:brightness(0.8)] tour-badge"
+                        class="bg-[#FF754C] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center inline-block min-w-[83px] px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[#FF754C] before:[filter:brightness(0.8)] tour-badge"
                     >
                         <span>
                             {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price)}}% {{ $translations['Off'] }}
@@ -55,6 +55,18 @@
             <div
                 class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
             >
+                @if ($trip->tour_label)
+                    <div class="absolute -top-3 left-6 z-10 bg-[#FF754C] px-2.5 py-[5px] rounded-full tour-label max-w-[calc(100%-50px)]">
+                        <div
+                            class="flex items-center gap-1.5 text-center text-[12px] font-semibold text-[rgb(var(--white-color))] leading-3 "
+                            >
+                            <span class="flex-shrink-0">
+                                <x-svgs.CrownSvg />
+                            </span>
+                            <span class="truncate">{{ $trip->tour_label }}</span>
+                        </div>
+                    </div>
+                @endif
                 <div class="inline-flex items-center">
                     <x-destinations-comma-separated
                         :showLabel="false"
@@ -195,11 +207,13 @@
                                 <del
                                     class="text-tc_sm text-alert-red crossed-price"
                                 >
-                                    {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
+                                    {{ formatCurrency($trip->defaultPrice->crossed_price) }}
+                                    {{-- {{ $currency }}{{ $trip->defaultPrice->crossed_price }} --}}
                                 </del>
                             @endif
                             <strong class="text-tc_4xl selling-price">
-                                {{ $currency }}{{ $trip->defaultPrice->selling_price }}
+                                {{ formatCurrency($trip->defaultPrice->selling_price) }}
+                                {{-- {{ $currency }}{{ $trip->defaultPrice->selling_price }} --}}
                             </strong>
                         </span>
                     @endif

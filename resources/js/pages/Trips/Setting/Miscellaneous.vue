@@ -23,6 +23,8 @@ import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import ValidationError from "@/components/ValidationError.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
 
 const toast = createToaster();
 const submitting = ref(false);
@@ -36,6 +38,8 @@ const roundOffDiscount = ref(1);
 const itineraryToggle = ref(0);
 const soldOutButtonLabel = ref("Sold Out");
 const buttonLabel = ref("Ask a Question");
+const bookingButtonLabel = ref("Choose Your Date");
+const inquiryFormLabelMobile = ref("Need help with booking?");
 const displayWhatsAppInfo = ref(false);
 const whatsAppInfo = ref({
     name: "",
@@ -43,6 +47,7 @@ const whatsAppInfo = ref({
     tagline: "Need help? Talk to an expert.",
     initial_message: "Hello, how can I help you?",
     number: "",
+    sticky: false,
 });
 
 const validationErrors = ref({
@@ -50,6 +55,7 @@ const validationErrors = ref({
     "whatsAppInfo.initial_message": [],
     "whatsAppInfo.number": [],
     "whatsAppInfo.tagline": [],
+    "whatsAppInfo.sticky": [],
 });
 
 const selectedImage = ref(null);
@@ -81,6 +87,7 @@ async function fetchInquiryForm() {
             customForms.value = response.data.data?.customForms;
             roundOffDiscount.value = response.data.data?.roundOffDiscount;
             itineraryToggle.value = response.data.data?.itineraryToggle;
+            bookingButtonLabel.value = response.data.data?.bookingButtonLabel;
             const inquiryData = response.data.data?.inquiryForm.form;
             if (response.data.data?.whatsAppInfo){
                 whatsAppInfo.value = response.data.data?.whatsAppInfo;
@@ -94,6 +101,7 @@ async function fetchInquiryForm() {
                     slug: inquiryData.slug
                 };
                 buttonLabel.value = inquiryData.button_label;
+                inquiryFormLabelMobile.value = inquiryData.button_label_mobile;
             } else {
                 inquiryForm.value = customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {};
             }
@@ -122,12 +130,14 @@ async function submitForm() {
             description: description.value,
             inquiryForm: inquiryForm.value,
             button_label: buttonLabel.value,
+            button_label_mobile: inquiryFormLabelMobile.value,
             soldOutForm: soldOutForm.value,
             sold_out_button_label: soldOutButtonLabel.value,
             roundOffDiscount: roundOffDiscount.value,
             itineraryToggle: itineraryToggle.value,
             displayWhatsAppInfo: displayWhatsAppInfo.value,
             whatsAppInfo: whatsAppInfo.value,
+            bookingButtonLabel: bookingButtonLabel.value,
         });
         if (response) {
             toast.success("Saved!");
@@ -195,7 +205,25 @@ onBeforeMount(async () => {
                                 />
                             </div>
                         </div>
-
+                        <div class="border-t border-base-30"></div>
+                        <div
+                            class="flex flex-col items-center tablet-md:flex-row gap-4"
+                        >
+                            <div class="basis-[248px]">
+                                <label
+                                    class="text-sm font-semibold text-base-100 block"
+                                >
+                                    Booking Button Label
+                                </label>
+                            </div>
+                            <div class=" w-full">
+                                <Input
+                                    v-model="bookingButtonLabel"
+                                    type="text"
+                                    placeholder="Enter Booking Button Label"
+                                />
+                            </div>
+                        </div>
                         <div class="border-t border-base-30"></div>
                         <div class="">
                             <label
@@ -252,7 +280,25 @@ onBeforeMount(async () => {
                                 />
                             </div>
                         </div>
-
+                        <div
+                            class="flex flex-col items-center tablet-md:flex-row gap-4"
+                        >
+                            <div class="basis-[248px]">
+                                <label
+                                    class="text-sm font-semibold text-base-100 block"
+                                    for="email_address"
+                                >
+                                Inquiry Form Label (Mobile)
+                                </label>
+                            </div>
+                            <div class=" w-full">
+                                <Input
+                                    v-model="inquiryFormLabelMobile"
+                                    type="text"
+                                    placeholder="Enter Inquiry Form Label (Mobile)"
+                                />
+                            </div>
+                        </div>
                         <!-- sold out form-->
                         <div class="border-t border-base-30"></div>
                         <div class="">
@@ -537,6 +583,34 @@ onBeforeMount(async () => {
                                     Please add the phone number with country code like +1-2345679081
                                     </span>
                                     <ValidationError :errors="validationErrors['whatsAppInfo.number']" />
+                                </div>
+                            </div>
+                            <div
+                            class="flex flex-col items-center tablet-md:flex-row gap-4"
+                            >
+                                <div class="basis-[248px]">
+                                    <label
+                                        class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                                    >
+                                        Make Sticky
+                                        <span
+                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                        >
+                                            <HelpToolSvg />
+                                            <ToolTip
+                                                class="!z-[99999]"
+                                                :centerMode="true"
+                                                :bottomMode="true"
+                                            >
+                                            This feature makes the WhatsApp section sticky along with the pricing widget on your tour page.
+                                            </ToolTip>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class=" w-full">
+                                    <switch-toggle
+                                        v-model="whatsAppInfo.sticky"/>
+                                    <ValidationError :errors="validationErrors['whatsAppInfo.sticky']" />
                                 </div>
                             </div>
 

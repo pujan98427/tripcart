@@ -44,7 +44,8 @@ function populateGroupDiscountField(): void {
     });
 }
 
-onMounted(() => {
+onMounted(async() => {
+    await useTrip.fetchDates();
     populateGroupDiscountField();
 });
 
@@ -134,7 +135,7 @@ function reUpdateDiscounts(
 <template>
     <template v-for="(price, index) in groupDiscounts">
         <p class="mt-4 text-sm text-base-70">
-            Group discount for selling price - ${{ price.sellingPrice ?? 0 }}
+            Group discount for selling price - {{ price.sellingPrice ?? 0 }}
         </p>
         <div class="max-w-[527px] flex gap-5 mt-6">
             <div class="">
@@ -163,6 +164,7 @@ function reUpdateDiscounts(
                             type="number"
                             min="0"
                             placeholder="Unlimited"
+                            readonly
                             @change="reUpdateDiscounts(index, discountIndex)"
                         />
                     </div>
@@ -185,6 +187,7 @@ function reUpdateDiscounts(
                             v-model="discount.amount"
                             type="number"
                             min="0"
+                            readonly
                             @change="pushToDepartureDate(index)"
                         />
                     </div>

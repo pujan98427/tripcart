@@ -839,7 +839,7 @@ const checkValidation = (block,max) => {
                                 </div>
                                 <fieldset class="mt-1.5">
                                     <textarea
-                                        class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded shadow-1 py-2.5 px-4  min-h-[68px] [field-sizing:content]  "
+                                        class="w-full break-word border border-base-30 text-sm placeholder:text-base-40 rounded shadow-1 py-2.5 px-4  min-h-[68px] [field-sizing:content]  "
                                         v-model="block.value"
                                         cols="50"
                                         placeholder="Enter text here"

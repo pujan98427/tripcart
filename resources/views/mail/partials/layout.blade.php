@@ -63,7 +63,7 @@
                             @elseif(isset($headerText) && $headerText)
                             <span class="text-tc_xl text-[rgb(var(--base-color-80))] font-medium" style="font-size: 1.25em">{{ $headerText }}</span>
                             @else
-                                <img class="" src="{{ asset('images/tripCartLogoPng.png') }}" alt="Site logo" />
+                                <img class="" src="https://tripcart.com/wp-content/uploads/2024/08/final-logo.png" alt="Site logo" />
                             @endif
                         </a>
                     </h1>
