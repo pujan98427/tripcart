@@ -40,7 +40,7 @@ class Revolut extends Payment
                 "amount" => $unitAmount,
                 "currency" => $currency,
                 "merchant_order_ext_ref" => uniqid(),
-                "description" => "Test Payment",
+                "description" => "Payment",
                 "merchant_checkout_url" => route('initialize-payment', ['session_id' => $payment->id]),
                 "merchant_cancel_url" => $redirectUrls['fail_url'],
                 "merchant_return_url" => $redirectUrls['success_url'],
@@ -85,25 +85,25 @@ class Revolut extends Payment
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-        CURLOPT_URL => $this->url . "/" . $sessionData['id'],
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_ENCODING => '',
-        CURLOPT_MAXREDIRS => 10,
-        CURLOPT_TIMEOUT => 0,
-        CURLOPT_FOLLOWLOCATION => true,
-        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-        CURLOPT_CUSTOMREQUEST => 'GET',
-        CURLOPT_HTTPHEADER => array(
-            'Accept: application/json',
-            'Authorization: Bearer ' . $this->config['secret_key'],
-            'Revolut-Api-Version: 2024-09-01',
-        ),
+            CURLOPT_URL => $this->url . "/" . $sessionData['id'],
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'GET',
+            CURLOPT_HTTPHEADER => array(
+                'Accept: application/json',
+                'Authorization: Bearer ' . $this->config['secret_key'],
+                'Revolut-Api-Version: 2024-09-01',
+            ),
         ));
 
         $response = curl_exec($curl);
         $responseData = json_decode($response, true);
         curl_close($curl);
-        if($responseData && $responseData['state'] == 'completed'){
+        if($responseData && in_array($responseData['state'], ['completed', 'confirmed'])){
             $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, $this->booking->user_id);
         } else {
             $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, $this->booking->user_id);

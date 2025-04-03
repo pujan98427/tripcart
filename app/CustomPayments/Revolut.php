@@ -40,7 +40,7 @@ class Revolut extends Payment
                 "amount" => $unitAmount,
                 "currency" => $currency,
                 "merchant_order_ext_ref" => uniqid(),
-                "description" => "Test Payment",
+                "description" => "Payment",
                 "merchant_checkout_url" => route('initialize-payment', ['session_id' => $payment->id]),
                 "merchant_cancel_url" => $redirectUrls['fail_url'],
                 "merchant_return_url" => $redirectUrls['success_url'],
@@ -140,7 +140,7 @@ class Revolut extends Payment
         $response = curl_exec($curl);
         $responseData = json_decode($response, true);
         curl_close($curl);
-        if ($responseData && $responseData['state'] == 'completed') {
+        if ($responseData && in_array($responseData['state'], ['completed', 'confirmed'])) {
             $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
         }
         parent::incrementBookingCounter($payment);
