@@ -479,7 +479,7 @@
                         @foreach($tourCustomFilters as $customFilter)
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
-                            $isCustomFilterAvailable = true;
+                            $isCustomFilterAvailable = 'false';
                         @endphp
                         <div class="filter-item" x-data="{ activeCustomFilter: {{ $isCustomFilterAvailable }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
