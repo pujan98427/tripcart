@@ -528,6 +528,7 @@ class Search extends Component
         $this->reset('filterDurations');
         $this->reset('filterPrices');
         $this->reset('minPrice');
+        $this->reset('customTourCategoryFilters');
         $price = $redisService->get('trip-prices');
         if($price){
             $this->maxPrice = $price->maxPrice;
