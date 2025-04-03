@@ -153,11 +153,16 @@ const fetchSeo = async (): void => {
     }
 };
 
+const fetchAgencyProfile = async () => {
+    await accountStore.dispatchGetAgencyProfile();
+}
+
 onMounted(() => {
     onEvent("removeDefaultSeoSelectedImage", (data) => {
         removeDefaultSeoSelectedImage(data?.socialType);
     });
     fetchSeo();
+    fetchAgencyProfile();
 });
 
 
