@@ -140,7 +140,7 @@ class Revolut extends Payment
         $response = curl_exec($curl);
         $responseData = json_decode($response, true);
         curl_close($curl);
-        if ($responseData && in_array($responseData['state'], ['completed', 'confirmed'])) {
+        if ($responseData && $responseData['state'] && in_array($responseData['state'], ['completed', 'confirmed'])) {
             $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
         }
         parent::incrementBookingCounter($payment);

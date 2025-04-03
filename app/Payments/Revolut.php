@@ -103,7 +103,7 @@ class Revolut extends Payment
         $response = curl_exec($curl);
         $responseData = json_decode($response, true);
         curl_close($curl);
-        if($responseData && in_array($responseData['state'], ['completed', 'confirmed'])){
+        if($responseData && $responseData['state'] && in_array($responseData['state'], ['completed', 'confirmed'])){
             $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, $this->booking->user_id);
         } else {
             $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, $this->booking->user_id);
