@@ -173,7 +173,7 @@ async function deleteCategory(slug: string): void {
     try {
         await deletePriceCategory(slug);
         fetchPriceCategories();
-        toast.success("Deleted successfully67");
+        toast.success("Deleted successfully");
     } catch (error) {
         toast.error(error.response?.data?.message ?? "Unable to delete");
     }
