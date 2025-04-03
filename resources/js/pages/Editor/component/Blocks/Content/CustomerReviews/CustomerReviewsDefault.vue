@@ -137,9 +137,9 @@ console.log(platformReviews, "platformReviews");
                 {{ props.layout_settings[1].value }}
             </p>
         </div>
-        <div class="container-1320 mx-auto">
+        <div class="container-1320 mx-auto mt-8 md:mt-14">
             <TabGroup>
-                <TabList class="flex space-x-1 rounded-[60px] bg-base-100 bg-opacity-[0.02] border border-base-100 border-opacity-10 p-1 max-w-[874px] mx-auto">
+                <TabList class="flex space-x-1 rounded-[60px] bg-base-100 bg-opacity-[0.02] border border-base-30 p-1 max-w-[874px] mx-auto">
                     <Tab
                         v-for="platformReview in Object.keys(platformReviews)"
                         as="template"
@@ -157,42 +157,80 @@ console.log(platformReviews, "platformReviews");
                         >
                             <component :is="platformReview === 'Google' ? GoogleSvg : platformReview === 'TripAdvisor' ? TripadvisorSvg : TrustpilotSvg" />
                             <span class="font-semibold leading-5">{{ platformReview }}</span>
-                            <span class="rounded-2xl bg-[#FAFAFA] px-2 border border-base-100 border-opacity-10">
+                            <span class="rounded-2xl bg-[#FAFAFA] px-2 border border-base-30">
                                 {{ platformReviews[platformReview].meta.average_rating }}
                             </span>
                         </button>
                     </Tab>
                 </TabList>
-                <TabPanels class="mt-2">
+                <TabPanels class="mt-10">
                     <TabPanel
                         v-for="(platformReview, idx) in Object.entries(platformReviews)"
                         :key="idx"
                         :class="[
-                            'rounded-xl bg-white p-3',
+                            'sm:columns-2 gap-[22px] lg:columns-3',
                             'ring-white/60 ring-offset-2 ring-offset-blue-400 focus:outline-none focus:ring-2',
                         ]"
                     >
                         <div
                             v-for="review in platformReview[1].data"
                             :key="review.id"
-                            class="relative rounded-md p-3 hover:bg-gray-100"
+                            class="p-6 bg-white border border-base-30 rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]"
                         >
-                            <div class="flex">
-                                <div class="relative ">
-                                    <component :is="platformReview[0] === 'Google' ? GoogleRating : platformReview[0] === 'TripAdvisor' ? TripadvisorRating : TrustpilotRating" :rating="parseFloat(review.rating)" />
+                            <div class="flex gap-3 items-center">
+                                <img v-if="review.user_avatar" :src="review.user_avatar" alt="avatar" class="rounded-full w-12 h-12 aspect-square" loading="lazy" width="48" height="48">
+                                <div class="flex flex-col gap-0.5">
+                                    <span class="text-base text-base-100 font-semibold leading-7" v-if="review.username">{{ review.username }}</span>
+                                    <div class="relative " v-if="review.rating">
+                                        <component :is="platformReview[0] === 'Google' ? GoogleRating : platformReview[0] === 'TripAdvisor' ? TripadvisorRating : TrustpilotRating" :rating="parseFloat(review.rating)" />
+                                    </div>
                                 </div>
                             </div>
-                            <h3 class="text-sm font-medium leading-5">
-                                {{ review.username }}
-                            </h3>
-
-                            <p>
-                                {{ review.description }}
-                            </p>
+                            <div class="space-y-2" v-if="review.title || review.description">
+                                <h3 class="text-base font-semibold leading-7" v-if="review.title">
+                                    {{ review.title }}
+                                </h3>
+                                <p v-if="review.description">
+                                    {{ review.description }}
+                                </p>
+                            </div>
                         </div>
                     </TabPanel>
                 </TabPanels>
             </TabGroup>
+        </div>
+        <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
+            <a
+                v-if="
+                    props.layout_settings &&
+                    props.layout_settings[4] &&
+                    props.layout_settings[4].value
+                "
+                class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
+                :class="
+                    props.style_settings &&
+                    props.style_settings[0] &&
+                    props.style_settings[0].value &&
+                    props.style_settings[0].value == 'filled'
+                        ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                        : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
+                "
+                :target="
+                    props.layout_settings &&
+                    props.layout_settings[6] &&
+                    props.layout_settings[6].value
+                        ? '_blank'
+                        : '_self'
+                "
+                :href="
+                    props.layout_settings &&
+                    props.layout_settings[6] &&
+                    props.layout_settings[6].value
+                        ? props.layout_settings[6].value
+                        : 'javascript:void(0);'
+                "
+                >{{ props.layout_settings[5].value }}</a
+            >
         </div>
     </div>
 </template>
