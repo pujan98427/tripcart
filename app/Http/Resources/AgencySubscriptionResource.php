@@ -5,6 +5,8 @@ namespace App\Http\Resources;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Laravel\Cashier\Cashier;
+use Stripe\Stripe;
 
 class AgencySubscriptionResource extends JsonResource
 {
@@ -21,10 +23,11 @@ class AgencySubscriptionResource extends JsonResource
 
         $priceKey = $this->determinePriceKey();
 
-        $bill = nextBill($this->stripe_string, $priceKey, $this->expires_at);
+        $bill = $this->nextBill($priceKey, $this->expires_at);
 
         $features = $this->extractFeatures();
 
+        $subscriptionType = str_contains($this->stripe_string, 'monthly') ? 'Monthly' : 'Annual';
         return array_merge([
             'title' => $this->plan->title ?? '',
             'description' => $this->plan->description ?? '',
@@ -32,6 +35,8 @@ class AgencySubscriptionResource extends JsonResource
             'is_expired' => $expirationDate->isPast(),
             'days' => $daysRemaining,
             'subscription_string' => $this->stripe_string,
+            'amount' => $this->amount,
+            'subscription_type' => $subscriptionType,
             'is_canceled' => $this->is_canceled,
         ], $bill, $features);
     }
@@ -46,16 +51,16 @@ class AgencySubscriptionResource extends JsonResource
         return Carbon::parse($this->expires_at);
     }
 
-    /**
-     * Determine the current date based on expiration status.
-     *
-     * @param Carbon $expirationDate
-     * @return Carbon
-     */
-    private function getCurrentDate(Carbon $expirationDate): Carbon
-    {
-        return $expirationDate->isPast() ? Carbon::now() : $expirationDate;
-    }
+    // /**
+    //  * Determine the current date based on expiration status.
+    //  *
+    //  * @param Carbon $expirationDate
+    //  * @return Carbon
+    //  */
+    // private function getCurrentDate(Carbon $expirationDate): Carbon
+    // {
+    //     return $expirationDate->isPast() ? Carbon::now() : $expirationDate;
+    // }
 
     /**
      * Calculate the remaining days until expiration.
@@ -117,5 +122,33 @@ class AgencySubscriptionResource extends JsonResource
                 ];
             })
             ->toArray();
+    }
+
+    private function nextBill($priceKey, $expiresAt)
+    {
+        Stripe::setApiKey(env('STRIPE_SECRET'));
+        $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
+
+        /**
+         * Retrieve plan from stripe
+         */
+        $plan = $stripe->plans->retrieve($priceKey);
+
+        /**
+         * if plan is monthly and subscription is within 3 months of subscription
+         * change next bill amount to $1
+         */
+        $nextBillAmount = $plan->amount ? Cashier::formatAmount($plan->amount) : '';
+
+        if ($expiresAt) {
+            $date = Carbon::parse($expiresAt)->addDay();
+            $nextBillDate = $date->format('d M, Y');
+        }
+
+        return [
+            'plan' => $plan,
+            'next_bill_amount' => $nextBillAmount,
+            'next_bill_date' => $nextBillDate
+        ];
     }
 }

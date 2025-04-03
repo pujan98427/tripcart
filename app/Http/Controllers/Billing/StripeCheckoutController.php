@@ -51,6 +51,26 @@ class StripeCheckoutController extends Controller
         return $customer;
     }
 
+    private function getSubscriptionPlan($planString)
+    {
+        if (str_ends_with($planString, 'monthly')) {
+            $plan = PaymentPlan::whereMonthlyStripeString($planString)->first();
+            $priceKey = $plan->monthly_price_key;
+            $billingCycleAnchor = Carbon::now()->addMonth()->timestamp;
+        } else if (str_ends_with($planString, 'annual')) {
+            $plan = PaymentPlan::whereAnnualStripeString($planString)->first();
+            $priceKey = $plan->annual_price_key;
+            $billingCycleAnchor = Carbon::now()->addYear()->timestamp;
+        } else {
+            abort(404);
+        }
+        return [
+            'plan' => $plan,
+            'priceKey' => $priceKey,
+            'billingCycleAnchor' => $billingCycleAnchor,
+        ];
+    }
+
     /**
      * Create the strip payment entry for the agency.
      *
@@ -64,7 +84,6 @@ class StripeCheckoutController extends Controller
          */
         $agency = userAgency();
         $user = $agency->user ?? Auth::user();
-        $currentDate = Carbon::now();
 
         /**
          * Check active subscription
@@ -80,43 +99,34 @@ class StripeCheckoutController extends Controller
          * Initiating subscription
          * Setting required parameters for subscription
          */
-        $planID = "";
-        $planName = "";
         $priceKey = "";
-        if (str_ends_with($planString, 'monthly')) {
-            $plan = PaymentPlan::whereMonthlyStripeString($planString)->first();
-            $planID = $plan->id;
-            $planName = $plan->title;
-            $priceKey = $plan->monthly_price_key;
-        } else if (str_ends_with($planString, 'annual')) {
-            $plan = PaymentPlan::whereAnnualStripeString($planString)->first();
-            $planID = $plan->id;
-            $planName = $plan->title;
-            $priceKey = $plan->annual_price_key;
-        } else {
-            abort(404);
-        }
+
+        $subscriptionPlan = $this->getSubscriptionPlan($planString);
+        $priceKey = $subscriptionPlan['priceKey'];
+        $billingCycleAnchor = $subscriptionPlan['billingCycleAnchor'];
+        $plan = $subscriptionPlan['plan'];
 
         /**
          * Retrieving plan from Stripe
          */
         Stripe::setApiKey(env('STRIPE_SECRET'));
-        $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
-        $stripePlan = $stripe->plans->retrieve($priceKey);
+        // $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
+        // $stripePlan = $stripe->plans->retrieve($priceKey);
 
         /**
-         * Create a Stripe customer if not already created
+         * Create New or Get Stripe customer
          */
-        $customer = $this->getStripeCustomer($user, $planString, $planID);
+        $customer = $this->getStripeCustomer($user, $planString, $plan->id);
 
         /**
          * Create the Stripe Checkout Session and redirect
          */
         $plan = base64_encode(json_encode([
-            'plan_id' => $planID,
-            'plan_name' => $planName,
+            'plan_id' => $plan->id,
+            'plan_name' => $plan->title,
             'proration_behavior' => 'create_prorations'
         ]));
+
         $session = Session::create([
             'payment_method_types' => ['card'],
             'customer' => $customer->id,
@@ -130,13 +140,55 @@ class StripeCheckoutController extends Controller
             'allow_promotion_codes' => true,
             'subscription_data' => [
                 'proration_behavior' => 'create_prorations',
-                'billing_cycle_anchor' => Carbon::now()->addMonth()->timestamp,
+                'billing_cycle_anchor' => $billingCycleAnchor,
             ],
             'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
             'cancel_url' => route('stripe-checkout-error', $plan) . '?session_id={CHECKOUT_SESSION_ID}',
         ]);
         return redirect($session->url);
     }
+
+    public function updateSubscription(Request $request)
+    {
+        // dd($request->all());
+        try {
+            $agency = userAgency();
+            $planString = $request['value'];
+
+            $subscriptionPlan = $this->getSubscriptionPlan($planString);
+            $priceKey = $subscriptionPlan['priceKey'];
+
+            $subscription = $agency->subscriptions()->latest()->first();
+
+            Stripe::setApiKey(env('STRIPE_SECRET'));
+            $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
+
+            $stripeSubscription = $stripe->subscriptions->retrieve($subscription->subscription_id);
+            $updateSubscription = \Stripe\Subscription::update(
+                $stripeSubscription->id,
+                [
+                    'items' => [
+                        [
+                            'id' => $stripeSubscription->items->data[0]->id,
+                            'price' => $priceKey,
+                        ],
+                    ],
+                    'proration_behavior' => 'create_prorations'
+                ]
+            );
+
+            // Update the local subscription record with the new price key
+            $subscription->update([
+                'subscription_id' => $stripeSubscription->id,
+                'stripe_string' => $planString,
+            ]);
+
+            return ApiResponse::success([], 'Subscription updated successfully', 200);
+        } catch (\Exception $e) {
+            return ApiResponse::error([], 'Failed to cancel subscription: ' . $e->getMessage(), 500);
+        }
+    }
+
 
     /**
      * Return the success page after the payment is successful.
@@ -181,7 +233,7 @@ class StripeCheckoutController extends Controller
                 'invoice' => $checkoutSession->invoice
             ],
             $subscriptionData
-        );;
+        );
 
         $user = Auth::user();
         $user->stripe_id = $customerID;

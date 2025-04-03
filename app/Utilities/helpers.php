@@ -778,43 +778,40 @@ if (!function_exists('currentSubscription')) {
         new \Stripe\StripeClient(env('STRIPE_SECRET'));
         $agencyID = $agencyID ? $agencyID : userAgency('id');
         $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => $agencyID])->orderBy('id', 'desc')->first();
+        // dd($subscription);
         return $subscription ? AgencySubscriptionResource::make($subscription)->resolve() : null;
     }
 }
 
-if (!function_exists('nextBill')) {
-    function nextBill($stripe_string, $priceKey, $expiresAt)
-    {
-        Stripe::setApiKey(env('STRIPE_SECRET'));
-        $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
+// if (!function_exists('nextBill')) {
+//     function nextBill($priceKey, $expiresAt)
+//     {
+//         Stripe::setApiKey(env('STRIPE_SECRET'));
+//         $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
 
-        /**
-         * Retrieve plan from stripe
-         */
-        $plan = $stripe->plans->retrieve($priceKey);
+//         /**
+//          * Retrieve plan from stripe
+//          */
+//         $plan = $stripe->plans->retrieve($priceKey);
 
-        /**
-         * if plan is monthly and subscription is within 3 months of subscription
-         * change next bill amount to $1
-         */
-        if (str_ends_with($stripe_string, 'monthly') and agencySubscriptionTime() <= 3) {
-            $nextBillAmount = Cashier::formatAmount(100);
-        } else {
-            $nextBillAmount = $plan->amount ? Cashier::formatAmount($plan->amount) : '';
-        }
+//         /**
+//          * if plan is monthly and subscription is within 3 months of subscription
+//          * change next bill amount to $1
+//          */
+//         $nextBillAmount = $plan->amount ? Cashier::formatAmount($plan->amount) : '';
 
-        if ($expiresAt) {
-            $date = Carbon::parse($expiresAt)->addDay();
-            $nextBillDate = $date->format('d M, Y');
-        }
+//         if ($expiresAt) {
+//             $date = Carbon::parse($expiresAt)->addDay();
+//             $nextBillDate = $date->format('d M, Y');
+//         }
 
-        return [
-            'plan' => $plan,
-            'next_bill_amount' => $nextBillAmount,
-            'next_bill_date' => $nextBillDate
-        ];
-    }
-}
+//         return [
+//             'plan' => $plan,
+//             'next_bill_amount' => $nextBillAmount,
+//             'next_bill_date' => $nextBillDate
+//         ];
+//     }
+// }
 
 if (!function_exists('roundOff')) {
     function roundOff($field = 0, $agency = null): float
