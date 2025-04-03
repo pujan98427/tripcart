@@ -423,7 +423,7 @@ class Search extends Component
                 });
             })
             ->when(!empty($this->customTourCategoryFilters), function ($query) {
-                $query->whereHas('customSubCategory', function ($q) {
+                $query->whereHas('customCategory', function ($q) {
                     $q->whereIn('custom_tour_sub_category_id', $this->customTourCategoryFilters);
                 });
             })
