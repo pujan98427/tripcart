@@ -493,12 +493,17 @@ const fetchDestinations = async () => {
                                                         </span>
                                                     </span>
                                                     <span
-                                                        class="align-middle basis-10 inline-block mr-3"
+                                                        class="align-middle rounded-lg overflow-hidden relative basis-10 inline-block mr-3"
                                                         v-else
                                                     >
                                                         <PlaceholderSvg
                                                             class="w-10 h-10 rounded-lg"
                                                         />
+                                                        <span v-if="trip.is_sticky"  class="inline-flex  rounded-tr-lg absolute top-0 right-0 before:content-[''] before:absolute before:-top-6 before:-right-3.5 before:border-alert-yellow before:rounded-tr-lg before:border-transparent  rotate-[45deg] before:border-b-alert-yellow before:border-[20px] before:-z-10   text-white">  
+                                                            <span class="relative top-1">
+                                                                <StarSvg class="w-2.5 h-2.5"/>
+                                                            </span>
+                                                        </span>
                                                     </span>
 
                                                     <span
