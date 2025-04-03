@@ -505,7 +505,9 @@
                                         <div class="flex items-center justify-between">
                                             <div class="inline-flex items-center">
                                                 <span class="inline-flex items-center">
-                                                    <input wire:model.live="filterCustomFilter"
+                                                    <input wire:model.live="customTourCategoryFilters"
+                                                        :key="{{ $subCategory['id'] }}" 
+                                                        name="custom-tour-categories"
                                                         value="{{ $subCategory['id'] }}"
                                                         class="hidden simple-checkbox" type="checkbox"
                                                         {{ $subCategory['id'] == ($params[$customFilter['slug']] ?? null) ? 'checked' : '' }}"

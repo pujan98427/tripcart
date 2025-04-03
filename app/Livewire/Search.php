@@ -52,6 +52,7 @@ class Search extends Component
     public $parentFilterDestinations = [];
     public $filterDestinations = [];
     public $filterActivities = [];
+    public $customTourCategoryFilters = [];
     public $filterDifficultyLevels = [];
     public $filterDates = "";
     public $filterDurations = [];
@@ -419,6 +420,11 @@ class Search extends Component
                             $q->where('name', 'LIKE', $searchTerm)
                                 ->orWhere('slug', 'LIKE', $searchTerm);
                         });
+                });
+            })
+            ->when(!empty($this->customTourCategoryFilters), function ($query) {
+                $query->whereHas('customSubCategory', function ($q) {
+                    $q->whereIn('custom_tour_sub_category_id', $this->customTourCategoryFilters);
                 });
             })
             ->orderByRaw('CASE WHEN is_sticky = 1 THEN 0 ELSE 1 END, ' . $this->sortField . ' ' . $this->sortDirection)
