@@ -13,6 +13,7 @@ use App\Models\Payment;
 use App\Models\PaymentGateway;
 use App\Models\Trip;
 use App\Models\TripDate;
+use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
 use App\Services\Booking\AcceptedCurrencyService;
@@ -50,7 +51,6 @@ class CheckoutController extends Controller
                 return redirect(route('trip.detail', $requestTrip));
             }
         }
-
         $agency = agency();
         $currency = $agency->currency_symbol;
 
@@ -78,14 +78,14 @@ class CheckoutController extends Controller
                     $authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
                 }
             }
-            if($paymentGateway->type == PaymentGatewayType::RAZOR_PAY){
+            if ($paymentGateway->type == PaymentGatewayType::RAZOR_PAY) {
                 $razor_pay_keys = [];
                 foreach ($paymentGateway->credentialFields as $credentialField) {
                     $razor_pay_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
                 }
             }
         }
-        $trip = Trip::with(["tripExtraServices", 'prices' => fn($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
+        $trip = Trip::with(["tripExtraServices", 'prices' => fn($query) => $query->with('groupDiscounts'), 'defaultImage.image', 'prices.TripPriceCategory'])
             ->where('slug', $request->query('trip'))
             ->where('agency_id', $agency->id)
             ->where('is_active', 1)
@@ -124,19 +124,25 @@ class CheckoutController extends Controller
         $counters = [];
         if ($request->has('counters')) {
             $counters = json_decode(urldecode($request->counters), true);
+        } else {
+            foreach ($trip->prices as $price) {
+                $counters[$price->TripPriceCategory->label] = $price->min_pax;
+            }
         }
-
         $caseStatement = !empty($counters)
             ? collect($counters)->map(function ($value, $label) {
                 $normalizedLabel = str_replace(' ', '', $label);
                 return "WHEN REPLACE(label, ' ', '') = '$normalizedLabel' THEN " . intval($value);
             })->implode(' ')
             : null;
-
         $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
             ->where('status', 1)
-            ->where('agency_id', agency()->id)
+            ->where('agency_id', $agency->id)
             ->orderByDesc('is_default')
+            ->with(['tripPrice' => function ($query) use ($trip) {
+                $query->where('trip_id', $trip['id'])
+                    ->select(['id', 'trip_price_category_id', 'min_pax', 'max_pax']);
+            }])
             ->select([
                 'id',
                 'label',
@@ -150,8 +156,6 @@ class CheckoutController extends Controller
                 ),
             ])
             ->get();
-
-
 
         $params = $request->all();
 
@@ -178,7 +182,6 @@ class CheckoutController extends Controller
             abort(404, 'Departure date is not applicable');
         }
 
-        $agency = agency();
         $agencyUsages = agencyUsages($agency->id);
         $hasBookingFeeFeature = data_get($agencyUsages, 'booking_fee');
 
@@ -214,7 +217,6 @@ class CheckoutController extends Controller
                 $isDepositBooking = true;
             }
         }
-
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'razor_pay_keys', 'currencySymbol'));
     }
 
@@ -357,7 +359,7 @@ class CheckoutController extends Controller
         }
 
         // Validate that the requested currency code is accepted by the payment gateway
-        $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol($agency->currency));
+        $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol());
 
         $checkCurrencyValidation = AcceptedCurrencyService::isCurrencyAccepted($currencyCode, $request->get('payment_type'));
         if (!$checkCurrencyValidation) {
@@ -396,7 +398,7 @@ class CheckoutController extends Controller
             $fullPaymentDiscount
         );
 
-        if($request->razorpay_payment_id){
+        if ($request->razorpay_payment_id) {
             Session::put("booking_razor_pay_$booking->id", $request->razorpay_payment_id);
         }
         if ($appliedCoupon) {

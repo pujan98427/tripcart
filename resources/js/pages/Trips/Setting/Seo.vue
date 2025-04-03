@@ -633,68 +633,70 @@ function toggleSeoImageDialog(socialType) {
                                         />
                                     </div>
                                 </div>
-                                <!--    field -->
-                                <div
-                                    class="flex flex-col tablet-md:flex-row gap-4"
-                                    v-if="seoData.is_breadcrumb_enabled"
-                                >
-                                    <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            for="enable_breadcrumb"
-                                            class="text-sm font-semibold text-base-100"
+                                <template v-if="seoData.is_breadcrumb_enabled">
+                                    <!--    field -->
+                                    <div class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg">
+                                        <div
+                                            class="flex flex-col tablet-md:flex-row gap-4"
                                         >
-                                            Separator</label
+                                            <div
+                                                class="basis-[248px] inline-flex items-center gap-1.5"
+                                            >
+                                                <label
+                                                    for="enable_breadcrumb"
+                                                    class="text-sm font-semibold text-base-100"
+                                                >
+                                                    Separator</label
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex content-between gap-4"
+                                            >
+                                                <RadioHiddenToggle
+                                                    v-model="
+                                                        seoData.breadcrumb_separator
+                                                    "
+                                                    value="chevron_right"
+                                                    name="breadcrumb_separator"
+                                                >
+                                                    <ChevronRightSvg />
+                                                </RadioHiddenToggle>
+                                                <RadioHiddenToggle
+                                                    v-model="
+                                                        seoData.breadcrumb_separator
+                                                    "
+                                                    value="slash_divider"
+                                                    name="breadcrumb_separator2"
+                                                >
+                                                    <SlashDividerSvg />
+                                                </RadioHiddenToggle>
+                                            </div>
+                                        </div>
+                                        <!--    field -->
+                                        <div
+                                            class="flex flex-col tablet-md:flex-row gap-4"
                                         >
+                                            <div
+                                                class="basis-[248px] inline-flex items-center gap-1.5"
+                                            >
+                                                <label
+                                                    for="enable_breadcrumb"
+                                                    class="text-sm font-semibold text-base-100"
+                                                >
+                                                    Homepage Settings</label
+                                                >
+                                            </div>
+                                            <div class="flex-1">
+                                                <Input
+                                                    type="text"
+                                                    placeholder="Home"
+                                                    class="w-full max-w-[262px] w-full flex-1"
+                                                    v-model="seoData.homepage_label"
+                                                />
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div
-                                        class="flex content-between gap-4 mt-4"
-                                    >
-                                        <RadioHiddenToggle
-                                            v-model="
-                                                seoData.breadcrumb_separator
-                                            "
-                                            value="chevron_right"
-                                            name="breadcrumb_separator"
-                                        >
-                                            <ChevronRightSvg />
-                                        </RadioHiddenToggle>
-                                        <RadioHiddenToggle
-                                            v-model="
-                                                seoData.breadcrumb_separator
-                                            "
-                                            value="slash_divider"
-                                            name="breadcrumb_separator2"
-                                        >
-                                            <SlashDividerSvg />
-                                        </RadioHiddenToggle>
-                                    </div>
-                                </div>
-                                <!--    field -->
-                                <div
-                                    class="flex flex-col tablet-md:flex-row gap-4"
-                                    v-if="seoData.is_breadcrumb_enabled"
-                                >
-                                    <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            for="enable_breadcrumb"
-                                            class="text-sm font-semibold text-base-100"
-                                        >
-                                            Homepage Settings</label
-                                        >
-                                    </div>
-                                    <div class="flex-1">
-                                        <Input
-                                            type="text"
-                                            placeholder="Home"
-                                            class="w-full max-w-[262px] w-full flex-1"
-                                            v-model="seoData.homepage_label"
-                                        />
-                                    </div>
-                                </div>
+                                </template>
                             </div>
                         </div>
                         <div class="border-t border-base-20 pb-2"></div>

@@ -49,7 +49,7 @@
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[874px] cta-alignment" style="">
                         @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value )
-                            <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] text-[rgb(var(--white-color))] cta-title" >
+                            <h2 class="text-tc_4xl md:[font-size:var(--titleFontSize,40px)] text-[rgb(var(--white-color))] cta-title" >
                                 {{ $layout_settings[2]->value }}
                             </h2>
                         @endif
@@ -57,7 +57,7 @@
                             @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
                             
                                 <p
-                                    class="description  textarea-content mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-[rgb(var(--white-color))]"
+                                    class="description  textarea-content  text-tc_sm md:[font-size:var(--descriptionFontSize,18px)] mt-6 text-[rgb(var(--white-color))]"
                                 >
                                     {!! nl2br(e($layout_settings[3]->value)) !!}
                                 </p>
