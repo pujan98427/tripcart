@@ -31,28 +31,12 @@ class TripResource extends JsonResource
         $groupDiscounts = [];
 
         if ($this->package_type == TripPackageType::SINGLE->value){
-            if ($this->prices && $this->prices->count() > 0 && $this->prices->first()->groupDiscounts) {
-                $groupDiscounts = $this->prices->flatMap(function ($price) {
-                    return $price->groupDiscounts
-                        ->filter(fn($groupDiscount) => $groupDiscount->is_active)
-                        ->map(function ($groupDiscount) {
-                            return [
-                                'id'         => $groupDiscount->discountable_id,
-                                'min_person' => $groupDiscount->min_person,
-                                'max_person' => $groupDiscount->max_person,
-                                'price'      => $groupDiscount->price,
-                                'group_name' => $groupDiscount->group_name,
-                            ];
-                        });
-                });
-            }
-
-        }else{
             if ($this->prices && $this->prices->count() > 0) {
+                // Group discounts by price category label
                 foreach ($this->prices as $price) {
-//                    fetch group discounts for default price category only group by trip package slug
-                    if ($price->groupDiscounts->count() > 0 && $price->trip_price_category_id == $tripDefaultPrice->trip_price_category_id) {
-                        $groupDiscounts[$price->tripPackage->slug] = $price->groupDiscounts
+                    if ($price->groupDiscounts->count() > 0 && $price->TripPriceCategory) {
+                        $categorySlug = $price->TripPriceCategory->slug;
+                        $groupDiscounts[$categorySlug] = $price->groupDiscounts
                             ->filter(fn($groupDiscount) => $groupDiscount->is_active)
                             ->map(function ($groupDiscount) {
                                 return [
@@ -63,16 +47,46 @@ class TripResource extends JsonResource
                                     'group_name' => $groupDiscount->group_name,
                                 ];
                             });
-                        $multiPackagePricing[$price->tripPackage->slug] = [
-                            'starting_price'      => $price->crossed_price ?? $price->selling_price,
-                            'discount_price'      => $price->selling_price,
-                            'discount_percentage' => $price->crossed_price && $price->selling_price ? roundOff(($price->crossed_price - $price->selling_price) / $price->crossed_price * 100) : 0
-                        ];
+                    }
+                }
+            }
+        }else{
+            if ($this->prices && $this->prices->count() > 0) {
+                foreach ($this->prices as $price) {
+                    if ($price->groupDiscounts->count() > 0 && $price->tripPackage && $price->tripPriceCategory) {
+                        $packageSlug = $price->tripPackage->slug;
+                        $categorySlug = $price->tripPriceCategory->slug;
+
+                        // Initialize package array if not exists
+                        if (!isset($groupDiscounts[$packageSlug])) {
+                            $groupDiscounts[$packageSlug] = [];
+                        }
+
+                        // Add group discounts for this price category
+                        $groupDiscounts[$packageSlug][$categorySlug] = $price->groupDiscounts
+                            ->filter(fn($groupDiscount) => $groupDiscount->is_active)
+                            ->map(function ($groupDiscount) {
+                                return [
+                                    'id'         => $groupDiscount->discountable_id,
+                                    'min_person' => $groupDiscount->min_person,
+                                    'max_person' => $groupDiscount->max_person,
+                                    'price'      => $groupDiscount->price,
+                                    'group_name' => $groupDiscount->group_name,
+                                ];
+                            });
+
+                        // Only set pricing for default price category
+                        if ($price->trip_price_category_id == $tripDefaultPrice->trip_price_category_id) {
+                            $multiPackagePricing[$packageSlug] = [
+                                'starting_price'      => $price->crossed_price ?? $price->selling_price,
+                                'discount_price'      => $price->selling_price,
+                                'discount_percentage' => $price->crossed_price && $price->selling_price ? roundOff(($price->crossed_price - $price->selling_price) / $price->crossed_price * 100) : 0
+                            ];
+                        }
                     }
                 }
             }
         }
-
 
         $trip_date_service = $tripDefaultPrice ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
             ->setBufferTime($this->buffer_time)
@@ -133,7 +147,8 @@ class TripResource extends JsonResource
             'pricing' => [
                 'starting_price'      => $tripDefaultPrice ? ($tripDefaultPrice->crossed_price ?? $tripDefaultPrice->selling_price) : null,
                 'discount_price'      => $tripDefaultPrice ? $tripDefaultPrice->selling_price : null,
-                'discount_percentage' => $tripDefaultPrice && $tripDefaultPrice->crossed_price && $tripDefaultPrice->selling_price ? roundOff(($tripDefaultPrice->crossed_price - $tripDefaultPrice->selling_price) / $tripDefaultPrice->crossed_price * 100) : 0
+                'discount_percentage' => $tripDefaultPrice && $tripDefaultPrice->crossed_price && $tripDefaultPrice->selling_price ? roundOff(($tripDefaultPrice->crossed_price - $tripDefaultPrice->selling_price) / $tripDefaultPrice->crossed_price * 100) : 0,
+                'categorySlug' => $tripDefaultPrice ? $tripDefaultPrice->TripPriceCategory->slug : null,
             ],
             'multiPackagePricing' => $multiPackagePricing ?? [],
             'hasIncludeExcludes' => $this->include_excludes && ($this->listHasItems($this->include_excludes->includes_list) || $this->listHasItems($this->include_excludes->excludes_list)),

@@ -178,6 +178,7 @@
             blankdays: [],
             prices: {},
             datePricesFlatMap: [],
+            tripPriceGroupDiscounts: @json($groupDiscounts),
             getFormattedPrice(year, month, day) {
                 const formattedMonth = ('0' + month).slice(-2);
                 const formattedDay = ('0' + day).slice(-2);
@@ -259,7 +260,10 @@
                 let priceDispatch=''
                 if (matchedDate) {
                     this.price = Object.entries(counterEvent).reduce((acc, [category, count]) => {
-                        const sellingPrice = parseFloat(matchedDate.priceCategories?.[category]?.selling_price || 1);
+                        let sellingPrice = parseFloat(matchedDate.priceCategories?.[category]?.selling_price || 1);
+
+                        // if group discount is available
+
                         acc += sellingPrice * count;
                         return acc;
                     }, 0);

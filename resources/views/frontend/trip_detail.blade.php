@@ -654,7 +654,6 @@
                                     <template x-if="pCategories[category.label.replaceAll(' ', '')]">
                                         <span class="text-tc_xs block">
                                             from <span
-{{--                                                x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>--}}
                                                 x-text="$store.packageStore.getPriceWithCurrency(pCategories[category.label.replaceAll(' ', '')].selling_price)"></span>
 
                                         </span>
@@ -665,7 +664,7 @@
                                         <!-- Decrease Button -->
                                         <button
                                             class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] font-semibold hover:border-[rgb(var(--primary-color-100))]"
-                                            @click="changeCounter(category.label, Math.max(0, counterEvent[category.label.replaceAll(' ', '')] - 1))"
+                                            @click="changeCounter(category, Math.max(0, counterEvent[category.label.replaceAll(' ', '')] - 1))"
                                             :disabled="counterEvent[category.label.replaceAll(' ', '')] <= 0"
                                             :class="{ 'opacity-50 cursor-not-allowed': counterEvent[category.label.replaceAll(
                                                     ' ', '')] ===
@@ -683,7 +682,7 @@
                                         <!-- Increase Button -->
                                         <button
                                             class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                                            @click="changeCounter(category.label, counterEvent[category.label.replaceAll(' ', '')] + 1)">
+                                            @click="changeCounter(category, counterEvent[category.label.replaceAll(' ', '')] + 1)">
                                             <span class="w-4 h-4 inline-flex items-center justify-center">
                                                 <x-svgs.AddSvg />
                                             </span>
@@ -702,7 +701,11 @@
                             <span class="text-alert-red">*</span>
                         </label>
                         <div class="mt-3">
-                            <x-date-picker :dates="isset($dates['dates']) ? $dates['dates'] : []" :currency="$currency" x-bind:counter-event="counterEvent" />
+                            <x-date-picker
+                                :dates="isset($dates['dates']) ? $dates['dates'] : []"
+                                :currency="$currency"
+                                :groupDiscounts="$groupDiscounts"
+                                x-bind:counter-event="counterEvent" />
                         </div>
                     </div>
 
@@ -915,7 +918,8 @@
                         this.$dispatch('counter-event-updated', this.counterEvent);
                     }, 300);
                 },
-                changeCounter(label, value) {
+                changeCounter(category, value) {
+                    let label = category.label;
                     const normalizedLabel = label.replaceAll(' ', '');
                     if (this.counterEvent[normalizedLabel] !== undefined) {
                         this.counterEvent[normalizedLabel] = value;
