@@ -286,4 +286,9 @@ class Trip extends Model
         return $this->belongsToMany(RatingReview::class, 'rating_review_trips')
             ->withTimestamps();
     }
+
+    public function customCategory(): BelongsToMany
+    {
+        return $this->belongsToMany(CustomTourSubCategory::class, 'category_tours', 'trip_id', 'custom_tour_sub_category_id');
+    }
 }
