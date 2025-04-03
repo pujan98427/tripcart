@@ -210,6 +210,14 @@ const allMenuItems = [
                 description: "Miscellaneous settings",
                 onboarding: false,
             },
+            {
+                label: "Custom Category",
+                icon: false,
+                to: { name: "custom-category" },
+                title: "Custom Category",
+                description: "Custom category settings",
+                onboarding: false,
+            },
         ],
     },
     {
