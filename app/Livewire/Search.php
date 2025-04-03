@@ -327,7 +327,7 @@ class Search extends Component
             $query->withCount(['trips' => function ($builder) use ($agency) {
                 $builder->where('is_published', true)->where('agency_id', $agency->id);
             }]);
-        }])->where('agency_id', $agency->id)->get()->map(function ($category) {
+        }])->where('agency_id', $agency->id)->orderBy('order')->get()->map(function ($category) {
             return [
                 'title' => $category->title,
                 'slug' => $category->slug,
