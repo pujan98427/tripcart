@@ -67,7 +67,9 @@ class ItineraryController extends Controller
                     ['id' => $data['id'] ?? null],
                     $data
                 );
-                $tripItinerary->meals()->attach($data['meals']);
+                $data['meals'] = array_unique($data['meals']);
+                $tripItinerary->meals()->detach();
+                $tripItinerary->meals()->sync($data['meals']);
                 $tripItinerary->info()->delete();
                 if (isset($data['info']) && !empty($data['info']) && $data['info'] != null) {
                     collect($data['info'])
