@@ -329,7 +329,7 @@
                     }, 0);
 
                     return {
-                        [date.start.start_at.split(' ')[0]]: `${currency}${totalPrice}`, // Format the calculated price
+                        [date.start.start_at.split(' ')[0]]: `${totalPrice}`, // Format the calculated price
                     };
                 });
 
@@ -350,17 +350,22 @@
                         priceCategories: item.priceCategories[package.slug] ? item.priceCategories[package.slug] : {},
                     }));
 
+                    // Calculate prices based on current counter values
+                    const totalTravelers = Math.max(Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0), 1);
+                    const filteredDates = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers);
+                    const datePricesByTravelers = filteredDates.map(date => {
+                        const totalPrice = Object.entries(this.counterEvent).reduce((acc, [category, count]) => {
+                            const sellingPrice = parseFloat(date.priceCategories?.[category]?.selling_price || 1);
+                            acc += sellingPrice * count;
+                            return acc;
+                        }, 0);
 
-                    // Update the prices object based on the new datePricesFlatMap
-                    let datePrices = this.datePricesFlatMap.map((date) => {
                         return {
-                            [date.start.start_at.split(' ')[0]]:
-                                `${date.price.selling || ''}`,
+                            [date.start.start_at.split(' ')[0]]: `${totalPrice}`, // Format the calculated price
                         };
                     });
-                    this.prices = Object.assign({}, ...datePrices);
-                    // Calculate availability based on current counter values
-                    // this.validateAvailability(this.counterEvent);
+
+                    this.prices = Object.assign({}, ...datePricesByTravelers);
 
                     // Re-dispatch date data to ensure UI updates
                     this.dispatchData();

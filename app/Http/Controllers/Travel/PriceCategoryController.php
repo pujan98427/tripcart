@@ -38,9 +38,9 @@ class PriceCategoryController extends Controller
         ]);
 
         $agency = userAgency();
-        
+
         TripPriceCategory::updateOrCreate(['agency_id' => $agency->id, 'slug' => Str::slugify(TripPriceCategory::class, $request->name)],[
-            'user_id' => auth()->id(),            
+            'user_id' => auth()->id(),
             'label' => $request->name,
             'age_group' => $request->age_group,
             'description' => $request->description,
@@ -110,6 +110,10 @@ class PriceCategoryController extends Controller
         $agency = userAgency();
         $category = TripPriceCategory::where('agency_id', $agency->id)->where('slug', $slug)->first();
 
+//        does not allow to delete default category
+        if ($category->is_default) {
+            return ApiResponse::error(message: 'Cannot delete default category', statusCode: 400);
+        }
         if (!$category) {
             return ApiResponse::error(message: 'Price category not found');
         }

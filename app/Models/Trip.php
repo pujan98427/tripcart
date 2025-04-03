@@ -181,6 +181,9 @@ class Trip extends Model
         return $this->hasOne(TripPrice::class)
             ->whereHas('TripPriceCategory', function($query) {
                 $query->where('is_default', true);
+            })
+            ->orWhereHas('TripPriceCategory', function ($query) {
+                $query->orderBy('id');
             });
     }
 

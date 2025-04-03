@@ -72,7 +72,7 @@ class TrustpilotReviewJob implements ShouldQueue
         }
         $this->page++;
         if ($this->page <= $total_pages) {
-            sleep(180);
+            // sleep(180);
             TrustpilotReviewJob::dispatch($this->businessId, $this->rapidapikey, $total_pages, $this->page, $this->agency);
         }
     }
