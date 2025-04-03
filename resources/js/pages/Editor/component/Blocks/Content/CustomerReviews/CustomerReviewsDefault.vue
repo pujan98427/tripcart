@@ -168,38 +168,42 @@ console.log(platformReviews, "platformReviews");
                         v-for="(platformReview, idx) in Object.entries(platformReviews)"
                         :key="idx"
                         :class="[
-                            'sm:columns-2 gap-[22px] lg:columns-3',
                             'ring-white/60 ring-offset-2 ring-offset-blue-400 focus:outline-none focus:ring-2',
                         ]"
                     >
-                        <div
-                            v-for="review in platformReview[1].data"
-                            :key="review.id"
-                            class="p-6 bg-white border border-base-30 rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]"
+                        <div 
+                            class="sm:columns-2 gap-[22px] lg:columns-3 relative"
                         >
-                            <div class="flex gap-3 items-center">
-                                <img v-if="review.user_avatar" :src="review.user_avatar" alt="avatar" class="rounded-full w-12 h-12 aspect-square" loading="lazy" width="48" height="48">
-                                <div class="flex flex-col gap-0.5">
-                                    <span class="text-base text-base-100 font-semibold leading-7" v-if="review.username">{{ review.username }}</span>
-                                    <div class="relative " v-if="review.rating">
-                                        <component :is="platformReview[0] === 'Google' ? GoogleRating : platformReview[0] === 'TripAdvisor' ? TripadvisorRating : TrustpilotRating" :rating="parseFloat(review.rating)" />
+                            <div
+                                v-for="review in platformReview[1].data"
+                                :key="review.id"
+                                class="p-6 bg-white border border-base-30 rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]"
+                            >
+                                <div class="flex gap-3 items-center">
+                                    <img v-if="review.user_avatar" :src="review.user_avatar" alt="avatar" class="rounded-full w-12 h-12 aspect-square" loading="lazy" width="48" height="48">
+                                    <div class="flex flex-col gap-0.5">
+                                        <span class="text-base text-base-100 font-semibold leading-7" v-if="review.username">{{ review.username }}</span>
+                                        <div class="relative " v-if="review.rating">
+                                            <component :is="platformReview[0] === 'Google' ? GoogleRating : platformReview[0] === 'TripAdvisor' ? TripadvisorRating : TrustpilotRating" :rating="parseFloat(review.rating)" />
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="space-y-2" v-if="review.title || review.description">
-                                <h3 class="text-base font-semibold leading-7" v-if="review.title">
-                                    {{ review.title }}
-                                </h3>
-                                <p v-if="review.description">
-                                    {{ review.description }}
-                                </p>
+                                <div class="space-y-2" v-if="review.title || review.description">
+                                    <h3 class="text-base font-semibold leading-7" v-if="review.title">
+                                        {{ review.title }}
+                                    </h3>
+                                    <p class="font-normal" v-if="review.description">
+                                        {{ review.description }}
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </TabPanel>
                 </TabPanels>
             </TabGroup>
         </div>
-        <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
+
+        <div class="mt-2.5 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
                 v-if="
                     props.layout_settings &&
