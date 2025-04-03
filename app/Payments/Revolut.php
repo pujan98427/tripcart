@@ -40,7 +40,7 @@ class Revolut extends Payment
                 "amount" => $unitAmount,
                 "currency" => $currency,
                 "merchant_order_ext_ref" => uniqid(),
-                "description" => "Payment",
+                "description" => "Payment of: " . $this->booking->trip->name,
                 "merchant_checkout_url" => route('initialize-payment', ['session_id' => $payment->id]),
                 "merchant_cancel_url" => $redirectUrls['fail_url'],
                 "merchant_return_url" => $redirectUrls['success_url'],
