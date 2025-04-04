@@ -28,10 +28,14 @@ class ProcessSequence extends Command
      */
     public function handle()
     {
-        $entries = SequenceEntry::where('execute_at', '<=', Carbon::now())
-        ->where('is_executed', false)
-        ->orderBy('execute_at')
-        ->get();
+        $startOfMarch = Carbon::now()->startOfMonth()->subMonths(Carbon::now()->month - 3);
+        $now = Carbon::now();
+
+        $entries = SequenceEntry::where('execute_at', '<=', $now)
+            ->where('processed', false)
+            ->whereBetween('execute_at', [$startOfMarch, $now])
+            ->orderBy('execute_at')
+            ->get();
 
         foreach ($entries as $entry) {
             try {
