@@ -326,7 +326,7 @@ watch(
                                         name="exclude_type"
                                         class="hidden peer"
                                         type="radio"
-                                        :value="0"
+                                        :value="'custom'"
                                         v-model="excludeType"
                                     />
                                     <label
@@ -342,7 +342,7 @@ watch(
                                         name="exclude_type"
                                         class="hidden peer"
                                         type="radio"
-                                        :value="1"
+                                        :value="'predefined'"
                                         v-model="excludeType"
                                     />
                                     <label
