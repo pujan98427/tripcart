@@ -147,8 +147,8 @@ class Revolut extends Payment
         curl_close($curl);
         if ($responseData && $responseData['state'] && in_array($responseData['state'], ['completed', 'confirmed'])) {
             $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+            parent::incrementBookingCounter($payment);
         }
-        parent::incrementBookingCounter($payment);
         return $payment->refresh();
     }
 
