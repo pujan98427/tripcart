@@ -16,6 +16,7 @@ import {
     getTripIncludesExcludes,
 } from "@/services/trip";
 import List from "@editorjs/list";
+import CheckBox from "@/components/CheckBox.vue";
 
 const toast = createToaster();
 const router = useRouter();
@@ -25,7 +26,7 @@ const { generalTrip, tripCheckerStack, includesExcludes } =
     storeToRefs(tripStore);
 const tripSlug = tripStore.getOldSlug;
 const showdescription = ref(false);
-const includeType = ref(0);
+const includeType = ref('custom');
 interface validationErrorInterface {
     includes_title: Array<string>;
     includes_list: Array<string>;
@@ -196,7 +197,7 @@ watch(
                                         name="include_type"
                                         class="hidden peer"
                                         type="radio"
-                                        :value="0"
+                                        :value="'custom'"
                                         v-model="includeType"
                                     />
                                     <label
@@ -212,7 +213,7 @@ watch(
                                         name="include_type"
                                         class="hidden peer"
                                         type="radio"
-                                        :value="1"
+                                        :value="'predefined'"
                                         v-model="includeType"
                                     />
                                     <label
@@ -223,7 +224,7 @@ watch(
                                     </label>
                                 </span>
                             </fieldset>
-                            <div class="mt-4" v-if="showdescription">
+                            <div class="mt-4" v-if="showdescription && includeType == 'custom'">
                                 <Editor
                                     :note="includesExcludes.includes_list"
                                     @saveNote="
@@ -241,6 +242,16 @@ watch(
                                         paragraph: false,
                                     }"
                                 />
+                            </div>
+                            <div class="mt-4" v-if="includeType == 'predefined'">
+                                <ul class="space-y-4">
+                                    <li class="flex items-center gap-2">
+                                        <CheckBox />
+                                        <span>
+                                            pujan
+                                        </span>
+                                    </li>
+                                </ul>
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.includes_list"/> -->
                             <ValidationError
