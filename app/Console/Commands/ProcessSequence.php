@@ -32,7 +32,7 @@ class ProcessSequence extends Command
         $now = Carbon::now();
 
         $entries = SequenceEntry::where('execute_at', '<=', $now)
-            ->where('processed', false)
+            ->where('is_executed', false)
             ->whereBetween('execute_at', [$startOfMarch, $now])
             ->orderBy('execute_at')
             ->get();
