@@ -9,7 +9,8 @@ import draggable from "vuedraggable";
 import DragSvg from "@/svgs/DragSvg.vue";
 import Input from "@/components/Input.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import { saveGlobalInclude, saveGlobalExclude, getGlobalInclude, getGlobalExclude } from "@/services/global-include-exclude";
+import { saveGlobalInclude, saveGlobalExclude, getGlobalInclude, getGlobalExclude, deleteGlobalInclude, deleteGlobalExclude } from "@/services/global-include-exclude";
+import DeleteModal from "@/components/DeleteModal.vue";
 const toast = createToaster();
 const loading = ref({
     include: false,
@@ -39,12 +40,28 @@ const addNewItem = () => {
         order: items.value.length+1,
     });
 };
-const deleteItem = (index: number) => {
-    if (items.value.length === 1) {
-        items.value[0].title = "";
-        return;
+const show_delete_modal = ref(false);
+const deletableItem = ref<any | null>(null);
+const deletableItemIndex = ref<number>(0);
+const deleteItem = async (item: any, index: number): Promise<void> => {
+    show_delete_modal.value = !show_delete_modal.value;
+    deletableItem.value = item;
+    deletableItemIndex.value = index;    
+};
+const confirmDelete = async (): Promise<void> => {
+    show_delete_modal.value = false;
+    if (deletableItem.value) {
+        const response = props.type === 'include' 
+            ? await deleteGlobalInclude(deletableItem.value.id) 
+            : await deleteGlobalExclude(deletableItem.value.id);
+        if(response.data.status){            
+            toast.success(response.data.message || "Item deleted successfully");
+        }else{
+            toast.error(response.data.message || "Failed to delete item");
+        }
+        items.value.splice(deletableItemIndex.value, 1);
+        deletableItem.value = null;
     }
-    items.value.splice(index, 1);
 };
 
 const arrangeItems = async () => {
@@ -182,7 +199,7 @@ const saveIncludeExcludeItems = async () => {
                                 <td class="px-6 py-4 text-right">
                                     <span
                                         class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
-                                        @click="deleteItem(index)"
+                                        @click="deleteItem(element, index)"
                                     >
                                         <DeleteSvg />
                                         <span
@@ -223,5 +240,19 @@ const saveIncludeExcludeItems = async () => {
                 </Button>
             </div>
         </div>
+        <transition
+            enter-active-class="transition ease-out duration-100"
+            enter-from-class="transform opacity-0 scale-95"
+            enter-to-class="transform opacity-100 scale-100"
+            leave-active-class="transition ease-in duration-75"
+            leave-from-class="transform opacity-100 scale-100"
+            leave-to-class="transform opacity-0 scale-95"
+        >
+            <DeleteModal
+                v-if="show_delete_modal"
+                @confirmDelete="confirmDelete"
+                @cancelDelete="show_delete_modal = false"
+            />
+        </transition>
     </div>
 </template>
