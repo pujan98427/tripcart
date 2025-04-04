@@ -15,6 +15,7 @@ import {
     createTripIncludesExcludes,
     getTripIncludesExcludes,
 } from "@/services/trip";
+import { getGlobalInclude, getGlobalExclude } from "@/services/global-include-exclude";
 import List from "@editorjs/list";
 import CheckBox from "@/components/CheckBox.vue";
 
@@ -27,6 +28,7 @@ const { generalTrip, tripCheckerStack, includesExcludes } =
 const tripSlug = tripStore.getOldSlug;
 const showdescription = ref(false);
 const includeType = ref('custom');
+const excludeType = ref('custom');
 interface validationErrorInterface {
     includes_title: Array<string>;
     includes_list: Array<string>;
@@ -44,7 +46,8 @@ const validationError = ref<validationErrorInterface>({
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
-
+const globalIncludes = ref([]);
+const globalExcludes = ref([]);
 const createIncludeExcludes = async (payload: any): void => {
     let showToast = true;
     let isCatchError = false;
@@ -111,9 +114,24 @@ const getIncludesExcludes = async () => {
         }
     } catch (error) {}
 };
+const fetchGlobalIncludes = async () => {
+    try {
+        const response = await getGlobalInclude();
+        globalIncludes.value = response.data.data;
+    } catch (error) {}
+};
+const fetchGlobalExcludes = async () => {
+    try {
+        const response = await getGlobalExclude();
+        globalExcludes.value = response.data.data;
+    } catch (error) {}
+};
+
 
 onMounted(async () => {
     await getIncludesExcludes();
+    await fetchGlobalIncludes();
+    await fetchGlobalExcludes();
     onEvent("tripChangeEventHandler", (data) => {
         if (data.component == "TripIncludesSetting") {
             createIncludeExcludes({ ...data, is_toster: true });
@@ -245,10 +263,10 @@ watch(
                             </div>
                             <div class="mt-4" v-if="includeType == 'predefined'">
                                 <ul class="space-y-4">
-                                    <li class="flex items-center gap-2">
+                                    <li class="flex items-center gap-2" v-for="include in globalIncludes" :key="include.id">
                                         <CheckBox />
                                         <span>
-                                            pujan
+                                            {{ include.title }}
                                         </span>
                                     </li>
                                 </ul>
@@ -304,15 +322,15 @@ watch(
                             >
                                 <span class="block flex-1">
                                     <input
-                                        id="include_type_custom"
-                                        name="include_type"
+                                        id="exclude_type_custom"
+                                        name="exclude_type"
                                         class="hidden peer"
                                         type="radio"
                                         :value="0"
-                                        v-model="includeType"
+                                        v-model="excludeType"
                                     />
                                     <label
-                                        for="include_type_custom"
+                                        for="exclude_type_custom"
                                         class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                     >
                                         Custom
@@ -320,22 +338,22 @@ watch(
                                 </span>
                                 <span class="block flex-1">
                                     <input
-                                        id="include_type_predefined"
-                                        name="include_type"
+                                        id="exclude_type_predefined"
+                                        name="exclude_type"
                                         class="hidden peer"
                                         type="radio"
                                         :value="1"
-                                        v-model="includeType"
+                                        v-model="excludeType"
                                     />
                                     <label
-                                        for="include_type_predefined"
+                                        for="exclude_type_predefined"
                                         class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                     >
-                                        Predefined Includes
+                                        Predefined Excludes
                                     </label>
                                 </span>
                             </fieldset>
-                            <div class="mt-4" v-if="showdescription">
+                            <div class="mt-4" v-if="showdescription && excludeType == 'custom'">
                                 <Editor
                                     :note="includesExcludes.excludes_list"
                                     @saveNote="
@@ -352,6 +370,16 @@ watch(
                                         paragraph: false,
                                     }"
                                 />
+                            </div>
+                            <div class="mt-4" v-if="excludeType == 'predefined'">
+                                <ul class="space-y-4">
+                                    <li class="flex items-center gap-2" v-for="exclude in globalExcludes" :key="exclude.id">
+                                        <CheckBox />
+                                        <span>
+                                            {{ exclude.title }}
+                                        </span>
+                                    </li>
+                                </ul>
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.excludes_list"/> -->
                             <ValidationError
