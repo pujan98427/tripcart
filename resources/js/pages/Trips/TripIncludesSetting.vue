@@ -261,7 +261,7 @@ watch(
                                     }"
                                 />
                             </div>
-                            <div class="mt-4" v-if="includeType == 'predefined'">
+                            <div class="mt-4 pl-6" v-if="includeType == 'predefined'">
                                 <ul class="space-y-4">
                                     <li class="flex items-center gap-2" v-for="include in globalIncludes" :key="include.id">
                                         <CheckBox />
@@ -326,7 +326,7 @@ watch(
                                         name="exclude_type"
                                         class="hidden peer"
                                         type="radio"
-                                        :value="'custom'"
+                                        value="custom"
                                         v-model="excludeType"
                                     />
                                     <label
@@ -342,7 +342,7 @@ watch(
                                         name="exclude_type"
                                         class="hidden peer"
                                         type="radio"
-                                        :value="'predefined'"
+                                        value="predefined"
                                         v-model="excludeType"
                                     />
                                     <label
@@ -371,7 +371,7 @@ watch(
                                     }"
                                 />
                             </div>
-                            <div class="mt-4" v-if="excludeType == 'predefined'">
+                            <div class="mt-4 pl-6" v-if="excludeType == 'predefined'">
                                 <ul class="space-y-4">
                                     <li class="flex items-center gap-2" v-for="exclude in globalExcludes" :key="exclude.id">
                                         <CheckBox />
