@@ -57,13 +57,13 @@ class MidtransPaymentGateway extends Seeder
                 'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::MIDTRANS)->value('id'),
                 'label' => 'Client Key',
                 'field_name' => 'client_key',
-                'key_type' => PaymentGatewayCredentialFieldKeyType::CLIENT_KEY,
+                'key_type' => PaymentGatewayCredentialFieldKeyType::PUBLIC,
             ],
             [
                 'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::MIDTRANS)->value('id'),
                 'label' => 'Server Key',
                 'field_name' => 'server_key',
-                'key_type' => PaymentGatewayCredentialFieldKeyType::SERVER_KEY,
+                'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET,
             ],
         ];
 

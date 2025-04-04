@@ -18,6 +18,4 @@ enum PaymentGatewayCredentialFieldKeyType: string
     case OPR_KEY = 'opr_key';
     case KEY_ID = 'key_id';
     case MERCHANT_ID = 'merchant_id';
-    case CLIENT_KEY = 'client_key';
-    case SERVER_KEY = 'server_key';
 }
