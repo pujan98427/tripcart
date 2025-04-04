@@ -963,7 +963,6 @@ if (!function_exists('setGeoLocation')) {
     function setGeoLocation()
     {
         $ip = request()->ip();
-        $ip = "219.100.37.163";
         $response = Http::get('https://api.country.is/' . $ip);
         if ($response->successful()) {
             $currencyInfo = null;
