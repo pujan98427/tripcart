@@ -69,7 +69,10 @@ async function fetchBookings() {
     }
 }
 
-onMounted(fetchBookings);
+onMounted(async () => {
+    await accountStore.dispatchGetAgencyProfile();
+    fetchBookings();
+});
 
 function paginationData(pagination_param, page_no) {
     switch (pagination_param) {

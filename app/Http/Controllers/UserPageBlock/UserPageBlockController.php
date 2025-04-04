@@ -26,7 +26,7 @@ class UserPageBlockController extends Controller
     {
         if (! userAgency('website_configured')) {
             userAgency()->update(['website_configured' => true]);
-            $brevo = new BrevoService(config('travel-sass.trip_cart_user_list_id'));
+            $brevo = new BrevoService(intval(config('travel-sass.trip_cart_user_list_id')));
             $res = $brevo->updateWebsiteCustomized(userAgency()->user->email);
         }
         $this->redisService->flushAll('homepage-activities-list');
