@@ -23,7 +23,7 @@ class GlobalIncludeExcludeRequest extends FormRequest
     {
         return [
             'items.*.id' => 'nullable|integer',
-            'items.*.title' => 'required|string',
+            'items.*.title' => 'nullable|string',
             'items.*.order' => 'nullable|integer',
         ];
     }

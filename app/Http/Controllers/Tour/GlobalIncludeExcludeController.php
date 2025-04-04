@@ -37,13 +37,15 @@ class GlobalIncludeExcludeController extends Controller
         try {
             if ($request->has('items')) {
                 foreach ($request->items as $index => $item) {
-                    GlobalIncludes::updateOrCreate([
-                        'id' => $item['id'] ?? null,
-                        'agency_id' => userAgency('id'),
-                    ], [
-                        'title' => $item['title'],
-                        'order' => $index+1,
-                    ]);
+                    if (isset($item['title']) && !empty($item['title'])) {
+                        GlobalIncludes::updateOrCreate([
+                            'id' => $item['id'] ?? null,
+                            'agency_id' => userAgency('id'),
+                        ], [
+                            'title' => $item['title'],
+                            'order' => $index + 1,
+                        ]);
+                    }
                 }
             }
             return ApiResponse::successObject([], "Global include data saved successfully.", Response::HTTP_OK);
@@ -57,13 +59,15 @@ class GlobalIncludeExcludeController extends Controller
         try {
             if ($request->has('items')) {
                 foreach ($request->items as $index => $item) {
-                    GlobalExcludes::updateOrCreate([
-                        'id' => $item['id'] ?? null,
-                        'agency_id' => userAgency('id'),
-                    ], [
+                    if (isset($item['title']) && !empty($item['title'])) {
+                        GlobalExcludes::updateOrCreate([
+                            'id' => $item['id'] ?? null,
+                            'agency_id' => userAgency('id'),
+                        ], [
                         'title' => $item['title'],
-                        'order' => $index+1,
-                    ]);
+                            'order' => $index + 1,
+                        ]);
+                    }
                 }
             }
             return ApiResponse::successObject([], "Global exclude data saved successfully.", Response::HTTP_OK);
@@ -76,10 +80,10 @@ class GlobalIncludeExcludeController extends Controller
     {
         try {
             $includes = GlobalIncludes::userAgency()->find($request->id);
-            if($includes){
+            if ($includes) {
                 $includes->delete();
                 return ApiResponse::successObject([], "Global include data deleted successfully.", Response::HTTP_OK);
-            }else{
+            } else {
                 return ApiResponse::error([], 'Global include data not found.');
             }
         } catch (\Exception $e) {
@@ -91,10 +95,10 @@ class GlobalIncludeExcludeController extends Controller
     {
         try {
             $excludes = GlobalExcludes::userAgency()->find($request->id);
-            if($excludes){
+            if ($excludes) {
                 $excludes->delete();
                 return ApiResponse::successObject([], "Global exclude data deleted successfully.", Response::HTTP_OK);
-            }else{
+            } else {
                 return ApiResponse::error([], 'Global exclude data not found.');
             }
         } catch (\Exception $e) {
