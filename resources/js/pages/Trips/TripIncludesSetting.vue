@@ -5,11 +5,11 @@ import { storeToRefs } from "pinia";
 import { useTripStore } from "@/store/useTripStore";
 import ValidationError from "@/components/ValidationError.vue";
 import { createToaster } from "@/toast";
-import { onMounted,onUnmounted, ref, watch } from "vue";
+import { onMounted, onUnmounted, ref, watch } from "vue";
 import moment from "moment";
 import { useRouter } from "vue-router";
 import Editor from "@/components/Editor.vue";
-import { useEventBus } from '@/eventBus';
+import { useEventBus } from "@/eventBus";
 import {
     checkTripExists,
     createTripIncludesExcludes,
@@ -21,9 +21,11 @@ const toast = createToaster();
 const router = useRouter();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const tripStore = useTripStore();
-const { generalTrip,tripCheckerStack, includesExcludes } = storeToRefs(tripStore);
+const { generalTrip, tripCheckerStack, includesExcludes } =
+    storeToRefs(tripStore);
 const tripSlug = tripStore.getOldSlug;
 const showdescription = ref(false);
+const includeType = ref(0);
 interface validationErrorInterface {
     includes_title: Array<string>;
     includes_list: Array<string>;
@@ -42,41 +44,49 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const createIncludeExcludes = async (payload:any): void => {
+const createIncludeExcludes = async (payload: any): void => {
     let showToast = true;
     let isCatchError = false;
     try {
         let is_published = tripCheckerStack.value.is_published;
         let is_updated = false;
-        if(typeof payload=='object'){
+        if (typeof payload == "object") {
             const objectKeys = Object.keys(payload);
-            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
-            is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
-            is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+            showToast = objectKeys.includes("is_toster")
+                ? payload.is_toster
+                : true;
+            is_published = objectKeys.includes("is_published")
+                ? payload.is_published
+                : is_published;
+            is_updated = objectKeys.includes("is_updated")
+                ? payload.is_updated
+                : is_updated;
         }
         const response = await createTripIncludesExcludes(tripSlug, {
             includes_title: includesExcludes.value.includes_title,
             includes_list: includesExcludes.value.includes_list,
             excludes_title: includesExcludes.value.excludes_title,
             excludes_list: includesExcludes.value.excludes_list,
-            is_published:is_published,
-            published_on:generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):''
+            is_published: is_published,
+            published_on: generalTrip.value.published_on
+                ? moment(generalTrip.value.published_on).format("YYYY-MM-DD")
+                : "",
         });
-        if(!is_updated){
+        if (!is_updated) {
             checkIfTripExists(generalTrip.value.slug);
-        }        
+        }
     } catch (error) {
-        isCatchError=true;
+        isCatchError = true;
         validationError.value = error.response.data.errors;
     } finally {
-        tripStore.$resetLoading()
+        tripStore.$resetLoading();
         if (showToast && !isCatchError) {
-            emitEvent('tripSavedEventHandler');
+            emitEvent("tripSavedEventHandler");
         }
     }
 };
 const checkIfTripExists = async (slug = "") => {
-    try{
+    try {
         const response = await checkTripExists(slug);
         if (response.status === 200) {
             await router.push({
@@ -86,7 +96,7 @@ const checkIfTripExists = async (slug = "") => {
                 },
             });
         }
-    }catch (error) {
+    } catch (error) {
         console.log(error);
     }
 };
@@ -103,24 +113,30 @@ const getIncludesExcludes = async () => {
 
 onMounted(async () => {
     await getIncludesExcludes();
-    onEvent('tripChangeEventHandler', (data) => {
-        if(data.component== 'TripIncludesSetting'){
-            createIncludeExcludes({...data,is_toster:true});
+    onEvent("tripChangeEventHandler", (data) => {
+        if (data.component == "TripIncludesSetting") {
+            createIncludeExcludes({ ...data, is_toster: true });
         }
-      });
+    });
 });
 onUnmounted(() => {
-    offEvent('tripChangeEventHandler');
+    offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        createIncludeExcludes({is_toster:false});
+        createIncludeExcludes({ is_toster: false });
     }
-    tripStore.$resetLoading()
+    tripStore.$resetLoading();
 });
 watch(
     includesExcludes,
     () => {
-        emitEvent("trip-detail-event-handler",{type:"includes_list", blocks: includesExcludes.value?.includes_list?.blocks});
-        emitEvent("trip-detail-event-handler",{type:"excludes_list", blocks: includesExcludes.value.excludes_list?.blocks});
+        emitEvent("trip-detail-event-handler", {
+            type: "includes_list",
+            blocks: includesExcludes.value?.includes_list?.blocks,
+        });
+        emitEvent("trip-detail-event-handler", {
+            type: "excludes_list",
+            blocks: includesExcludes.value.excludes_list?.blocks,
+        });
     },
     { deep: true },
 );
@@ -128,7 +144,10 @@ watch(
 <template>
     <div class="">
         <div class="  ">
-            <form @submit.prevent="createIncludeExcludes" class="include-exclude">
+            <form
+                @submit.prevent="createIncludeExcludes"
+                class="include-exclude"
+            >
                 <div class="space-y-6">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
@@ -168,7 +187,43 @@ watch(
                             >
                         </div>
                         <div class="flex-1">
-                            <div class="" v-if="showdescription">
+                            <fieldset
+                                class="p-1 rounded flex items-center bg-base-20 space-x-1 max-w-md"
+                            >
+                                <span class="block flex-1">
+                                    <input
+                                        id="include_type_custom"
+                                        name="include_type"
+                                        class="hidden peer"
+                                        type="radio"
+                                        :value="0"
+                                        v-model="includeType"
+                                    />
+                                    <label
+                                        for="include_type_custom"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                    >
+                                        Custom
+                                    </label>
+                                </span>
+                                <span class="block flex-1">
+                                    <input
+                                        id="include_type_predefined"
+                                        name="include_type"
+                                        class="hidden peer"
+                                        type="radio"
+                                        :value="1"
+                                        v-model="includeType"
+                                    />
+                                    <label
+                                        for="include_type_predefined"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                    >
+                                        Predefined Includes
+                                    </label>
+                                </span>
+                            </fieldset>
+                            <div class="mt-4" v-if="showdescription">
                                 <Editor
                                     :note="includesExcludes.includes_list"
                                     @saveNote="
@@ -178,9 +233,14 @@ watch(
                                     "
                                     :autofocus="true"
                                     default-block="unorderedList"
-                                    :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
+                                    :tools="{
+                                        unorderedList: {
+                                            class: List,
+                                            inlineToolbar: true,
+                                        },
+                                        paragraph: false,
+                                    }"
                                 />
-
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.includes_list"/> -->
                             <ValidationError
@@ -228,7 +288,43 @@ watch(
                             >
                         </div>
                         <div class="flex-1">
-                            <div class="" v-if="showdescription">
+                            <fieldset
+                                class="p-1 rounded flex items-center bg-base-20 space-x-1 max-w-md"
+                            >
+                                <span class="block flex-1">
+                                    <input
+                                        id="include_type_custom"
+                                        name="include_type"
+                                        class="hidden peer"
+                                        type="radio"
+                                        :value="0"
+                                        v-model="includeType"
+                                    />
+                                    <label
+                                        for="include_type_custom"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                    >
+                                        Custom
+                                    </label>
+                                </span>
+                                <span class="block flex-1">
+                                    <input
+                                        id="include_type_predefined"
+                                        name="include_type"
+                                        class="hidden peer"
+                                        type="radio"
+                                        :value="1"
+                                        v-model="includeType"
+                                    />
+                                    <label
+                                        for="include_type_predefined"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                    >
+                                        Predefined Includes
+                                    </label>
+                                </span>
+                            </fieldset>
+                            <div class="mt-4" v-if="showdescription">
                                 <Editor
                                     :note="includesExcludes.excludes_list"
                                     @saveNote="
@@ -237,7 +333,13 @@ watch(
                                                 data)
                                     "
                                     default-block="unorderedList"
-                                    :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
+                                    :tools="{
+                                        unorderedList: {
+                                            class: List,
+                                            inlineToolbar: true,
+                                        },
+                                        paragraph: false,
+                                    }"
                                 />
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.excludes_list"/> -->
@@ -259,12 +361,11 @@ watch(
 <style>
 .ct--bottom,
 .include-exclude .ce-toolbar__settings-btn,
-.include-exclude .ce-toolbar__plus{
+.include-exclude .ce-toolbar__plus {
     display: none;
 }
 
-.include-exclude .codex-editor__redactor{
+.include-exclude .codex-editor__redactor {
     padding-bottom: 50px !important;
 }
-
 </style>
