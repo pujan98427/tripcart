@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('agency_id')->constrained('agencies')->onDelete('cascade');
             $table->text('title');
-            $table->integer('sort_order')->default(0);
+            $table->integer('order')->default(0);
             $table->timestamps();
         });
     }

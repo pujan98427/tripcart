@@ -8,5 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class GlobalIncludes extends Model
 {
     use HasFactory;
-    protected $fillable = ['agency_id', 'title', 'sort_order'];
+    protected $fillable = ['agency_id', 'title', 'order'];
+
+    public function scopeUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
+    }
 }

@@ -9,30 +9,34 @@ import draggable from "vuedraggable";
 import DragSvg from "@/svgs/DragSvg.vue";
 import Input from "@/components/Input.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
-
+import { saveGlobalInclude, saveGlobalExclude, getGlobalInclude, getGlobalExclude } from "@/services/global-include-exclude";
 const toast = createToaster();
-const loading = ref(false);
+const loading = ref({
+    include: false,
+    exclude: false,
+});
 const drag = ref(false);
 
 interface Props {
     title?: string;
+    type?: string;
 }
 const props = withDefaults(defineProps<Props>(), {
     title: 'Global Cost Include/Exclude',
+    type: 'include',
 });
 
 interface IncludeExcludeItem {
-    id: number;
+    id?: number | null;
     title: string;
     order: number;
 }
-const items = ref<IncludeExcludeItem[]>([{ id: 1, title: "", order: 0 }]);
+const items = ref<IncludeExcludeItem[]>([{ id: null, title: "", order: 0 }]);
 const addNewItem = () => {
-    const newId = Math.max(0, ...items.value.map((item) => item.id)) + 1;
     items.value.push({
-        id: newId,
+        id: null,
         title: "",
-        order: items.value.length,
+        order: items.value.length+1,
     });
 };
 const deleteItem = (index: number) => {
@@ -43,34 +47,71 @@ const deleteItem = (index: number) => {
     items.value.splice(index, 1);
 };
 
-const arrangeItems = () => {
-    items.value = items.value.map((item, index) => ({
-        ...item,
-        order: index,
-    }));
+const arrangeItems = async () => {
+    await saveIncludeExcludeItems();
 };
 
-const saveItems = async () => {
+onMounted(async () => {
+    switch (props.type) {
+        case 'include':
+            await fetchInclude();
+            break;
+        case 'exclude':
+            await fetchExclude();
+            break;
+        default:
+            console.warn(`Unknown type: ${props.type}`);
+    }
+});
+
+const fetchInclude = async () => {
     try {
-        loading.value = true;
-
-        // Filter out empty items
-        const validItems = items.value.filter((item) => item.title.trim());
-
-        if (validItems.length === 0) {
-            toast.error("Please add at least one item");
-            return;
+        loading.value.include = true;
+        const response = await getGlobalInclude();
+        if(response.data.data.length > 0){
+            items.value = response.data.data;
         }
+    } catch (error) {
+        console.error("Error fetching global include items:", error);
+    } finally {
+        loading.value.include = false;
+    }
+};
 
-        // TODO: Add API call here to save items
-        // const response = await saveGlobalIncludeExclude(validItems);
+const fetchExclude = async () => {
+    try {
+        loading.value.exclude = true;
+        const response = await getGlobalExclude();
+        if(response.data.data.length > 0){
+            items.value = response.data.data;
+        }
+    } catch (error) {
+        console.error("Error fetching global exclude items:", error);
+    } finally {
+        loading.value.exclude = false;
+    }
+};
 
-        toast.success("Items saved successfully");
+const saveIncludeExcludeItems = async () => {
+    try {
+        const isInclude = props.type === 'include';
+        const isExclude = props.type === 'exclude';
+
+        if (isInclude || isExclude) {
+            loading.value[props.type] = true;
+            const saveFunction = isInclude ? saveGlobalInclude : saveGlobalExclude;
+            const response = await saveFunction({ items: items.value });
+            const message = response.data.message;
+            response.data.status ? toast.success(message) : toast.error(message);
+        } else {
+            console.warn(`Unknown type: ${props.type}`);
+        }
     } catch (error) {
         console.error("Save error:", error);
         toast.error("Failed to save items");
     } finally {
-        loading.value = false;
+        loading.value.include = false;
+        loading.value.exclude = false;
     }
 };
 </script>
@@ -81,7 +122,7 @@ const saveItems = async () => {
             {{ props.title }}
         </h2>
 
-        <form class="space-y-6 mt-6" @submit.prevent="saveItems">
+        <div class="space-y-6 mt-6">
             <div
                 class="text-left border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
             >
@@ -159,8 +200,6 @@ const saveItems = async () => {
                     </draggable>
                 </table>
             </div>
-
-            <!-- Submit Button -->
             <div class="">
                 <Button
                     :outline="true"
@@ -172,7 +211,17 @@ const saveItems = async () => {
                     </span>
                     Add Item
                 </Button>
+                <Button
+                    :outline="true"
+                    classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                    @click="saveIncludeExcludeItems"
+                >
+                    <span class="inline-flex">
+                        <AddSvg />
+                    </span>
+                    Save
+                </Button>
             </div>
-        </form>
+        </div>
     </div>
 </template>

@@ -658,9 +658,9 @@ onBeforeMount(async () => {
                         </template>
                         <!--end whats app-->
                         <div class="border-t border-base-30"></div>
-                        <GlobalIncludeExclude title="Global Cost Include" />
+                        <GlobalIncludeExclude title="Global Cost Include" type="include"/>
                         <div class="border-t border-base-30"></div>
-                        <GlobalIncludeExclude title="Global Cost Exclude" />
+                        <GlobalIncludeExclude title="Global Cost Exclude" type="exclude"/>
                         <div class="border-t border-base-30"></div>
                         <Button type="submit" classes="py-[11px] px-6 ">
                             <spinner-svg1
