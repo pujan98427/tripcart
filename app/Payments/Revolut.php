@@ -153,7 +153,6 @@ class Revolut extends Payment
             });
         JS;
 
-        // Add loader in the initializing page
         return [
             'title' => 'Checkout',
             'header_scripts' => $headerScripts,
