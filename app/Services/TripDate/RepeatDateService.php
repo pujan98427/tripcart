@@ -292,7 +292,7 @@ class RepeatDateService
         // Added the date group discounts in a single variable
         if ($trip->package_type == TripPackageType::SINGLE->value){
             $groupDiscounts = $tripDate->prices->mapToGroups(function ($price) {
-                $categorySlug = $price->priceCategory->slug;
+                $categoryLabel = $price->priceCategory->label;
                 $groupDiscountData = [];
 
                 foreach ($price->groupDiscounts as $discount) {
@@ -307,7 +307,7 @@ class RepeatDateService
                     }
                 }
 
-                return [$categorySlug => $groupDiscountData];
+                return [$categoryLabel => $groupDiscountData];
             })->map(function ($discounts) {
                 return collect($discounts)->flatten(1)->toArray();
             })->toArray();
@@ -322,7 +322,7 @@ class RepeatDateService
                 })
                 ->map(function ($packagePrices) {
                     return $packagePrices->mapToGroups(function ($price) {
-                        $categorySlug = $price->priceCategory->slug;
+                        $categoryLabel = $price->priceCategory->label;
                         $discountData = collect($price->groupDiscounts)
                             ->filter(function ($discount) {
                                 return $discount->is_active;
@@ -338,7 +338,7 @@ class RepeatDateService
                             })
                             ->toArray();
 
-                        return [$categorySlug => $discountData];
+                        return [$categoryLabel => $discountData];
                     })->map(function ($discounts) {
                         return collect($discounts)->flatten(1)->toArray();
                     })->toArray();

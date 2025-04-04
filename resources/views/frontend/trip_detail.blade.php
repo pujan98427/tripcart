@@ -649,6 +649,9 @@
                                                 </span>
                                             </span>
                                         </template>
+{{--                                        <template x-if="pCategories[category.label.replaceAll(' ', '')]?.discounts?.length">--}}
+{{--add group discount button and modal here--}}
+{{--                                        </template>--}}
 
                                     </label>
                                     <template x-if="pCategories[category.label.replaceAll(' ', '')]">

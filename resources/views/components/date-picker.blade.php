@@ -249,10 +249,42 @@
                 const [day, month, year] = this.datepickerValue.split('-');
                 let generatedDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
                 const totalTravelers = Math.max(Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0), 1);
+                
+                // Update selling prices for all dates in datePricesFlatMap
+                this.datePricesFlatMap.forEach(date => {
+                    Object.entries(this.counterEvent).forEach(([category, count]) => {
+                        if (date.priceCategories?.[category]) {
+                            let selectedGroupDiscount;
+                            const selectedPackage = Alpine.store('packageStore').selectedPackage;
+                            
+                            if (selectedPackage) {
+                                selectedGroupDiscount = date.datePriceDiscount?.[selectedPackage.slug]?.[category]?.length ?
+                                    date.datePriceDiscount?.[selectedPackage.slug]?.[category] :
+                                    this.tripPriceGroupDiscounts?.[selectedPackage.slug]?.[category];
+                            } else {
+                                selectedGroupDiscount = date.datePriceDiscount?.[category]?.length ?
+                                    date.datePriceDiscount?.[category] :
+                                    this.tripPriceGroupDiscounts?.[category];
+                            }
+                            
+                            if (selectedGroupDiscount?.length) {
+                                const discount = selectedGroupDiscount.find(discount => {
+                                    return count >= discount.min_person && (count <= discount.max_person || discount.max_person === null);
+                                });
+                                
+                                if (discount) {
+                                    date.priceCategories[category].selling_price = discount.price;
+                                }
+                            }
+                        }
+                    });
+                });
+                
                 let matchedDate = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers).find((item) => {
                     let startDate = item.start.start_at.split(' ')[0];
                     return startDate === generatedDate;
                 });
+
                 let timeSlots = [];
                 let booking = '';
                 let priceCategories = {};
@@ -262,13 +294,33 @@
                     this.price = Object.entries(counterEvent).reduce((acc, [category, count]) => {
                         let sellingPrice = parseFloat(matchedDate.priceCategories?.[category]?.selling_price || 1);
 
-                        // if group discount is available
+                        // Check if group discount is available
+                        let selectedGroupDiscount;
+                        const selectedPackage = Alpine.store('packageStore').selectedPackage;
+                        if (selectedPackage) {
+                            selectedGroupDiscount = matchedDate.datePriceDiscount?.[selectedPackage.slug]?.[category]?.length ?
+                                matchedDate.datePriceDiscount?.[selectedPackage.slug]?.[category] :
+                                this.tripPriceGroupDiscounts?.[selectedPackage.slug]?.[category];
+                        }else{
+                            selectedGroupDiscount = matchedDate.datePriceDiscount?.[category]?.length ?
+                                matchedDate.datePriceDiscount?.[category] :
+                                this.tripPriceGroupDiscounts?.[category];
+                        }
+                        if (selectedGroupDiscount.length) {
+                            const discount = selectedGroupDiscount.find(discount => {
+                                return count >= discount.min_person && (count <= discount.max_person || discount.max_person === null);
+                            });
+                            if (discount) {
+                                sellingPrice = discount.price;
+                                matchedDate.priceCategories[category].selling_price = discount.price;
+                            }
+                        }
+
 
                         acc += sellingPrice * count;
                         return acc;
                     }, 0);
                     priceDispatch = `${this.price}`;
-                    let selectedDate = new Date(`${year}-${month}-${day}`);
                     timeSlots = matchedDate.timeSlots;
                     booking = matchedDate.booking;
                     priceCategories = matchedDate.priceCategories;
@@ -327,7 +379,31 @@
                 // Step 3: Calculate prices for each date based on priceCategories
                 const datePricesByTravelers = filteredDates.map(date => {
                     const totalPrice = Object.entries(counterEvent).reduce((acc, [category, count]) => {
-                        const sellingPrice = parseFloat(date.priceCategories?.[category]?.selling_price || 1);
+                        let sellingPrice = parseFloat(date.priceCategories?.[category]?.selling_price || 1);
+                        
+                        // Apply group discount logic
+                        let selectedGroupDiscount;
+                        const selectedPackage = Alpine.store('packageStore').selectedPackage;
+                        if (selectedPackage) {
+                            selectedGroupDiscount = date.datePriceDiscount?.[selectedPackage.slug]?.[category]?.length ?
+                                date.datePriceDiscount?.[selectedPackage.slug]?.[category] :
+                                this.tripPriceGroupDiscounts?.[selectedPackage.slug]?.[category];
+                        } else {
+                            selectedGroupDiscount = date.datePriceDiscount?.[category]?.length ?
+                                date.datePriceDiscount?.[category] :
+                                this.tripPriceGroupDiscounts?.[category];
+                        }
+                        
+                        if (selectedGroupDiscount?.length) {
+                            const discount = selectedGroupDiscount.find(discount => {
+                                return count >= discount.min_person && (count <= discount.max_person || discount.max_person === null);
+                            });
+                            if (discount) {
+                                sellingPrice = discount.price;
+                                date.priceCategories[category].selling_price = discount.price;
+                            }
+                        }
+                        
                         acc += sellingPrice * count;
                         return acc;
                     }, 0);
@@ -359,7 +435,30 @@
                     const filteredDates = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers);
                     const datePricesByTravelers = filteredDates.map(date => {
                         const totalPrice = Object.entries(this.counterEvent).reduce((acc, [category, count]) => {
-                            const sellingPrice = parseFloat(date.priceCategories?.[category]?.selling_price || 1);
+                            let sellingPrice = parseFloat(date.priceCategories?.[category]?.selling_price || 1);
+                            
+                            // Apply group discount logic
+                            let selectedGroupDiscount;
+                            if (package) {
+                                selectedGroupDiscount = date.datePriceDiscount?.[package.slug]?.[category]?.length ?
+                                    date.datePriceDiscount?.[package.slug]?.[category] :
+                                    this.tripPriceGroupDiscounts?.[package.slug]?.[category];
+                            } else {
+                                selectedGroupDiscount = date.datePriceDiscount?.[category]?.length ?
+                                    date.datePriceDiscount?.[category] :
+                                    this.tripPriceGroupDiscounts?.[category];
+                            }
+                            
+                            if (selectedGroupDiscount?.length) {
+                                const discount = selectedGroupDiscount.find(discount => {
+                                    return count >= discount.min_person && (count <= discount.max_person || discount.max_person === null);
+                                });
+                                if (discount) {
+                                    sellingPrice = discount.price;
+                                    date.priceCategories[category].selling_price = discount.price;
+                                }
+                            }
+                            
                             acc += sellingPrice * count;
                             return acc;
                         }, 0);

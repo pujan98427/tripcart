@@ -35,8 +35,8 @@ class TripResource extends JsonResource
                 // Group discounts by price category label
                 foreach ($this->prices as $price) {
                     if ($price->groupDiscounts->count() > 0 && $price->TripPriceCategory) {
-                        $categorySlug = $price->TripPriceCategory->slug;
-                        $groupDiscounts[$categorySlug] = $price->groupDiscounts
+                        $categoryLabel = $price->TripPriceCategory->label;
+                        $groupDiscounts[$categoryLabel] = $price->groupDiscounts
                             ->filter(fn($groupDiscount) => $groupDiscount->is_active)
                             ->map(function ($groupDiscount) {
                                 return [
@@ -55,7 +55,7 @@ class TripResource extends JsonResource
                 foreach ($this->prices as $price) {
                     if ($price->groupDiscounts->count() > 0 && $price->tripPackage && $price->tripPriceCategory) {
                         $packageSlug = $price->tripPackage->slug;
-                        $categorySlug = $price->tripPriceCategory->slug;
+                        $categoryLabel = $price->tripPriceCategory->label;
 
                         // Initialize package array if not exists
                         if (!isset($groupDiscounts[$packageSlug])) {
@@ -63,7 +63,7 @@ class TripResource extends JsonResource
                         }
 
                         // Add group discounts for this price category
-                        $groupDiscounts[$packageSlug][$categorySlug] = $price->groupDiscounts
+                        $groupDiscounts[$packageSlug][$categoryLabel] = $price->groupDiscounts
                             ->filter(fn($groupDiscount) => $groupDiscount->is_active)
                             ->map(function ($groupDiscount) {
                                 return [
@@ -148,7 +148,7 @@ class TripResource extends JsonResource
                 'starting_price'      => $tripDefaultPrice ? ($tripDefaultPrice->crossed_price ?? $tripDefaultPrice->selling_price) : null,
                 'discount_price'      => $tripDefaultPrice ? $tripDefaultPrice->selling_price : null,
                 'discount_percentage' => $tripDefaultPrice && $tripDefaultPrice->crossed_price && $tripDefaultPrice->selling_price ? roundOff(($tripDefaultPrice->crossed_price - $tripDefaultPrice->selling_price) / $tripDefaultPrice->crossed_price * 100) : 0,
-                'categorySlug' => $tripDefaultPrice ? $tripDefaultPrice->TripPriceCategory->slug : null,
+                'categoryLabel' => $tripDefaultPrice ? $tripDefaultPrice->TripPriceCategory->label : null,
             ],
             'multiPackagePricing' => $multiPackagePricing ?? [],
             'hasIncludeExcludes' => $this->include_excludes && ($this->listHasItems($this->include_excludes->includes_list) || $this->listHasItems($this->include_excludes->excludes_list)),
