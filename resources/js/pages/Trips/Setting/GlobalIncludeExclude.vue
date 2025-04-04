@@ -1,0 +1,166 @@
+<script setup lang="ts">
+import { onMounted, ref } from "vue";
+
+import Subdued from "@/components/Subdued.vue";
+import { createToaster } from "@/toast";
+import Button from "@/components/Button.vue";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import draggable from "vuedraggable";
+import DragSvg from "@/svgs/DragSvg.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import Input from "@/components/Input.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+
+const toast = createToaster();
+const loading = ref(false);
+const drag = ref(false);
+
+interface IncludeExcludeItem {
+    id: number;
+    title: string;
+    order: number;
+}
+const items = ref<IncludeExcludeItem[]>([{ id: 1, title: "", order: 0 }]);
+const addNewItem = () => {
+    const newId = Math.max(0, ...items.value.map((item) => item.id)) + 1;
+    items.value.push({
+        id: newId,
+        title: "",
+        order: items.value.length,
+    });
+};
+const deleteItem = (index: number) => {
+    if (items.value.length === 1) {
+        items.value[0].title = "";
+        return;
+    }
+    items.value.splice(index, 1);
+};
+
+const arrangeItems = () => {
+    items.value = items.value.map((item, index) => ({
+        ...item,
+        order: index,
+    }));
+};
+
+const saveItems = async () => {
+    try {
+        loading.value = true;
+
+        // Filter out empty items
+        const validItems = items.value.filter((item) => item.title.trim());
+
+        if (validItems.length === 0) {
+            toast.error("Please add at least one item");
+            return;
+        }
+
+        // TODO: Add API call here to save items
+        // const response = await saveGlobalIncludeExclude(validItems);
+
+        toast.success("Items saved successfully");
+    } catch (error) {
+        console.error("Save error:", error);
+        toast.error("Failed to save items");
+    } finally {
+        loading.value = false;
+    }
+};
+</script>
+
+<template>
+    <div class="">
+        <h2 class="text-base font-semibold text-base-100 block">Global Include/Exclude</h2>
+    
+        <form class="space-y-6 mt-6" @submit.prevent="saveItems">
+            <div
+                class="text-left  border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+            >
+                <table class="w-full rounded-lg">
+                    <thead class="w-full">
+                        <tr class="rounded-t-2xl bg-base-10">
+                            <th
+                                class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-[14px]"
+                            >
+                                <span
+                                    class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                                    >Title
+                                </span>
+                            </th>
+    
+                            <th
+                                class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-[14px] text-right"
+                            >
+                                Action
+                            </th>
+                        </tr>
+                    </thead>
+                 
+                        <draggable
+                            tag="tbody"
+                            v-model="items"
+                            class="w-full"
+                            group="userBlockLayouts"
+                            item-key="id"
+                            @update="arrangeItems"
+                            @end="drag = false"
+                            @start="drag = true"
+                            handle=".handle"
+                        >
+                            <template #item="{ element, index }">
+                                <transition-group
+                                    tag="tr"
+                                    class="odd:bg-base-150 relative rounded-2xl border-b border-base-20 last:border-b-0"
+                                    name="slide-up"
+                                    appear
+                                >
+                                    <td
+                                        class="px-6 py-4 font-medium text-base-100 text-left align-middle xl:w-[50%] whitespace-nowrap"
+                                    >
+                                        <Input
+                                            class="min-w-[200px]"
+                                            placeholder="Enter item title"
+                                            v-model="element.title"
+                                        />
+                                    </td>
+    
+                                    <td class="px-6 py-4 text-right">
+                                        <span
+                                            class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                            @click="deleteItem(index)"
+                                        >
+                                            <DeleteSvg />
+                                            <span
+                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                            >
+                                                <span
+                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                ></span>
+                                                Delete
+                                            </span>
+                                        </span>
+                                    </td>
+                                </transition-group>
+                            </template>
+                        </draggable>
+                
+                </table>
+            </div>
+    
+            <!-- Submit Button -->
+            <div class="">
+                <Button
+                    :outline="true"
+                    classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                    @click="addNewItem"
+                >
+                    <span class="inline-flex">
+                        <AddSvg />
+                    </span>
+                    Add Item
+                </Button>
+            </div>
+        </form>
+    </div>
+</template>

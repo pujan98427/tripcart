@@ -25,6 +25,7 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
+import GlobalIncludeExclude from "./GlobalIncludeExclude.vue";
 
 const toast = createToaster();
 const submitting = ref(false);
@@ -584,6 +585,7 @@ onBeforeMount(async () => {
                                         <ValidationError :errors="validationErrors['whatsAppInfo.number']" />
                                     </div>
                                 </div>
+                                
                                 <div
                                 class="flex flex-col items-center tablet-md:flex-row gap-4"
                                 >
@@ -655,7 +657,9 @@ onBeforeMount(async () => {
                             </div>
                         </template>
                         <!--end whats app-->
-
+                        <div class="border-t border-base-30"></div>
+                        <GlobalIncludeExclude />
+                        <div class="border-t border-base-30"></div>
                         <Button type="submit" classes="py-[11px] px-6 ">
                             <spinner-svg1
                                 v-if="submitting"
