@@ -119,14 +119,14 @@ const saveIncludeExcludeItems = async () => {
             loading.value[props.type] = true;
             const saveFunction = isInclude ? saveGlobalInclude : saveGlobalExclude;
             const response = await saveFunction({ items: items.value });
-            const message = response.data.message;
-            response.data.status ? toast.success(message) : toast.error(message);
+            // const message = response.data.message;
+            // response.data.status ? toast.success(message) : toast.error(message);
         } else {
             console.warn(`Unknown type: ${props.type}`);
         }
     } catch (error) {
         console.error("Save error:", error);
-        toast.error("Failed to save items");
+        toast.error(`Failed to save ${props.type} items`);
     } finally {
         loading.value.include = false;
         loading.value.exclude = false;
