@@ -11,6 +11,7 @@ import Input from "@/components/Input.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { saveGlobalInclude, saveGlobalExclude, getGlobalInclude, getGlobalExclude, deleteGlobalInclude, deleteGlobalExclude } from "@/services/global-include-exclude";
 import DeleteModal from "@/components/DeleteModal.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
 const toast = createToaster();
 const loading = ref({
     include: false,
@@ -131,6 +132,9 @@ const saveIncludeExcludeItems = async () => {
         loading.value.exclude = false;
     }
 };
+defineExpose({
+    saveIncludeExcludeItems
+});
 </script>
 
 <template>
@@ -228,16 +232,7 @@ const saveIncludeExcludeItems = async () => {
                     </span>
                     Add Item
                 </Button>
-                <Button
-                    :outline="true"
-                    classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                    @click="saveIncludeExcludeItems"
-                >
-                    <span class="inline-flex">
-                        <AddSvg />
-                    </span>
-                    Save
-                </Button>
+              
             </div>
         </div>
         <transition

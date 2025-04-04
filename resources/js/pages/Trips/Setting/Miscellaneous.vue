@@ -42,6 +42,8 @@ const buttonLabel = ref("Ask a Question");
 const bookingButtonLabel = ref("Choose Your Date");
 const inquiryFormLabelMobile = ref("Need help with booking?");
 const displayWhatsAppInfo = ref(false);
+const includeRef = ref();
+const excludeRef = ref();
 const whatsAppInfo = ref({
     name: "",
     photoId: "",
@@ -140,6 +142,11 @@ async function submitForm() {
             whatsAppInfo: whatsAppInfo.value,
             bookingButtonLabel: bookingButtonLabel.value,
         });
+          // Save include/exclude items
+          await Promise.all([
+            includeRef.value?.saveIncludeExcludeItems(),
+            excludeRef.value?.saveIncludeExcludeItems()
+        ]);
         if (response) {
             toast.success("Saved!");
             validationErrors.value = {};
@@ -658,9 +665,9 @@ onBeforeMount(async () => {
                         </template>
                         <!--end whats app-->
                         <div class="border-t border-base-30"></div>
-                        <GlobalIncludeExclude title="Global Cost Include" type="include"/>
+                        <GlobalIncludeExclude ref="includeRef" title="Global Cost Include" type="include"  />
                         <div class="border-t border-base-30"></div>
-                        <GlobalIncludeExclude title="Global Cost Exclude" type="exclude"/>
+                        <GlobalIncludeExclude ref="excludeRef" title="Global Cost Exclude" type="exclude" />
                         <div class="border-t border-base-30"></div>
                         <Button type="submit" classes="py-[11px] px-6 ">
                             <spinner-svg1
