@@ -79,7 +79,12 @@ class Revolut extends Payment
 
     private function getInitializeData($token, $successUrl, $failUrl)
     {
-        $headerScripts = [env('APP_DEBUG') == false ? 'https://merchant.revolut.com/embed.js' : 'https://sandbox-merchant.revolut.com/embed.js']; // Load Revolut Checkout Script
+        $headerScripts = [
+            [
+                'src' => env('APP_DEBUG') == false ? 'https://merchant.revolut.com/embed.js' : 'https://sandbox-merchant.revolut.com/embed.js',
+                'attributes' => ''
+            ]
+        ]; // Load Revolut Checkout Script
 
         $footerScript = <<<JS
             document.addEventListener('DOMContentLoaded', function() {
@@ -104,7 +109,6 @@ class Revolut extends Payment
             });
         JS;
 
-        // Add loader in the initializing page
         return [
             'title' => 'Checkout',
             'header_scripts' => $headerScripts,
@@ -142,8 +146,8 @@ class Revolut extends Payment
         curl_close($curl);
         if ($responseData && $responseData['state'] && in_array($responseData['state'], ['completed', 'confirmed'])) {
             $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+            parent::incrementBookingCounter($payment);
         }
-        parent::incrementBookingCounter($payment);
         return $payment->refresh();
     }
 
