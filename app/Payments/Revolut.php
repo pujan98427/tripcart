@@ -123,7 +123,12 @@ class Revolut extends Payment
 
     private function getInitializeData($token, $successUrl, $failUrl)
     {
-        $headerScripts = [env('APP_DEBUG') == false ? 'https://merchant.revolut.com/embed.js' : 'https://sandbox-merchant.revolut.com/embed.js']; // Load Revolut Checkout Script
+        $headerScripts = [
+            [
+                'src' => env('APP_DEBUG') == false ? 'https://merchant.revolut.com/embed.js' : 'https://sandbox-merchant.revolut.com/embed.js',
+                'attributes' => ''
+            ]
+        ]; // Load Revolut Checkout Script
 
         $footerScript = <<<JS
             document.addEventListener('DOMContentLoaded', function() {
