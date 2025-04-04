@@ -24,7 +24,7 @@ class Midtrans extends Payment
         $authKey = base64_encode($this->config['server_key'] . ':');
         $transaction = [
             'transaction_details' => [
-                'order_id' => 'booking-' . $this->booking->id,
+                'order_id' => 'booking-' . $payment->id,
                 'gross_amount' => $amount,
             ]
         ];
