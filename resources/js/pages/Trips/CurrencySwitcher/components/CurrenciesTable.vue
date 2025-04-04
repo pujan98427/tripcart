@@ -265,7 +265,14 @@ onUnmounted(() => {
                                     <span
                                         class="text-base text-base-50 leading-6"
                                     >
-                                        USD $1 =
+                                        {{
+                                            currencyStore.agencyCurrency
+                                                .currency?.code
+                                        }}
+                                        {{
+                                            currencyStore.agencyCurrency
+                                                .currency?.symbol
+                                        }}1 =
                                     </span>
                                 </div>
                                 <div class="flex-1">
@@ -443,3 +450,11 @@ onUnmounted(() => {
     <!-- <pre>{{ selectedColumn }}</pre>
     <pre>{{ currencyStore.agencyCurrency.exchange_rate }}</pre> -->
 </template>
+<style scoped lang="scss">
+.emoji-flag {
+    font-family:
+        "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif;
+    /* Optional: Explicitly enable emoji rendering */
+    font-feature-settings: "emoji";
+}
+</style>

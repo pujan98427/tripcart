@@ -1003,9 +1003,14 @@ if (!function_exists('formatCurrency')) {
         $agency = userAgency() ?: agency();
         $currencySetting = $agency->currencySetting;
 
+        if ($currencySetting && !$currencySetting->display_currency_switcher) {
+            session()->forget('selectedCurrency');
+        }
+
         if ($currencySetting && $currencySetting->geolocation && blank(session('selectedCurrency'))) {
             setGeoLocation();
         }
+
         if ($currencySetting) {
             if (session('selectedCurrency')) {
                 $currency = session('selectedCurrency');
