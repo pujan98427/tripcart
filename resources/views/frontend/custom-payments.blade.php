@@ -223,7 +223,7 @@
                                                             />
                                                         @endif
 
-                                                        @if ($paymentGateway->name == 'Xendit')
+                                                        @if ($paymentGateway->name == 'Xendit' || $paymentGateway->name == 'Midtrans')
                                                             <img loading="lazy" width="185" height="28"
                                                                 class="max-h-[28px] object-contain"
                                                                 src="{{ asset('images/payment/payWithXendit.png') }}"
@@ -245,7 +245,8 @@
                                                             $paymentGateway->name != 'Authorize.Net' &&
                                                             $paymentGateway->name != 'Himalayan Bank' &&
                                                             $paymentGateway->name != 'Xendit' &&
-                                                            $paymentGateway->name != 'Revolut')
+                                                            $paymentGateway->name != 'Revolut' &&
+                                                            $paymentGateway->name != 'Midtrans')
                                                             <img
                                                                 loading="lazy"
                                                                 width="32"

@@ -51,7 +51,7 @@ class UserPaymentGatewayCredentialController extends Controller
     {
         $credentials_count = UserPaymentGatewayCredential::where('agency_id', userAgency('id'))->count();
         if ($credentials_count >= 1 && $credentials_count < 2 && !userAgency()->setup_widget_complete) {
-            $brevo = new BrevoService(config('travel-sass.trip_cart_user_list_id'));
+            $brevo = new BrevoService(intval(config('travel-sass.trip_cart_user_list_id')));
             $agency = userAgency();
             $res = $brevo->updatePaymentEnabled($agency->user->email);
         }

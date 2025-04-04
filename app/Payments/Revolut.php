@@ -40,7 +40,7 @@ class Revolut extends Payment
                 "amount" => $unitAmount,
                 "currency" => $currency,
                 "merchant_order_ext_ref" => uniqid(),
-                "description" => "Payment",
+                "description" => "Payment of: " . $this->booking->trip->name,
                 "merchant_checkout_url" => route('initialize-payment', ['session_id' => $payment->id]),
                 "merchant_cancel_url" => $redirectUrls['fail_url'],
                 "merchant_return_url" => $redirectUrls['success_url'],
@@ -123,7 +123,12 @@ class Revolut extends Payment
 
     private function getInitializeData($token, $successUrl, $failUrl)
     {
-        $headerScripts = [env('APP_DEBUG') == false ? 'https://merchant.revolut.com/embed.js' : 'https://sandbox-merchant.revolut.com/embed.js']; // Load Revolut Checkout Script
+        $headerScripts = [
+            [
+                'src' => env('APP_DEBUG') == false ? 'https://merchant.revolut.com/embed.js' : 'https://sandbox-merchant.revolut.com/embed.js',
+                'attributes' => ''
+            ]
+        ]; // Load Revolut Checkout Script
 
         $footerScript = <<<JS
             document.addEventListener('DOMContentLoaded', function() {
@@ -148,7 +153,6 @@ class Revolut extends Payment
             });
         JS;
 
-        // Add loader in the initializing page
         return [
             'title' => 'Checkout',
             'header_scripts' => $headerScripts,

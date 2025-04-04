@@ -19,6 +19,8 @@ import {
 import EditSvg from "@/svgs/EditSvg.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import { useRouter } from "vue-router";
+import EmptyCase from "@/components/EmptyCase.vue";
+import TableLoader from "@/components/TableLoader.vue";
 
 const router = useRouter();
 const toast = createToaster();
@@ -100,8 +102,17 @@ const confirmDelete = async (): Promise<void> => {
 
                 <div class="border-t border-base-30 my-6"></div>
                 <div class="max-w-[1139px] mx-auto px-8">
-                    <div class="space-y-6" >
+                    <div class="" v-if="loading">
+                        <TableLoader />
+                    </div>
+                    <template v-else>
+                        <EmptyCase
+                            v-if="customCategories.length < 1"
+                            title="You don't have any Custom Categories yet"
+                        >
+                        </EmptyCase>
                         <div
+                            v-if="customCategories.length > 0"
                             class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
                             <table class="w-full rounded-lg">
@@ -204,7 +215,7 @@ const confirmDelete = async (): Promise<void> => {
                                 </draggable>
                             </table>
                         </div>
-                    </div>
+                    </template>
                 </div>
             </section>
             <transition

@@ -261,7 +261,7 @@ class BookingService extends SetterService
     public static function getAvailablePax($trip, $tripDate, $startingDate, $getBookedCount = false)
     {
 //        $bookingsCount = self::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate);
-        $startAt       = $startingDate."00:00:00";
+        $startAt       = $startingDate." 00:00:00";
 
         if (!isset(static::$dateAvailableBookingCount)) {
             static::$dateAvailableBookingCount = DB::table('trip_booking_status')

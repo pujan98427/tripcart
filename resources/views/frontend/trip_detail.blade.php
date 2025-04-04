@@ -227,8 +227,7 @@
                 @endphp
                 @if ($defaultPriceCategory)
                     <div
-                        class="flex pt-3 pb-2 px-3 items-center  {{ $defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'] ? 'justify-between' : 'justify-center' }}">
-                        @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
+                        class="flex pt-3 pb-2 px-3 items-center  {{  $defaultPriceCategory['selling_price'] ? 'justify-between' : 'justify-center' }}">
                         <div class="flex gap-0.5 flex-col">
                             @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
                                 <span class="text-tc_xxs font-medium text-red-500 leading-5">
@@ -245,7 +244,6 @@
                                 / {{ $defaultPriceCategory['label'] }}
                             </span>
                         </div>
-                        @endif
                         @if (!$show_custom_booking_link)
                             @if ($dates && count($dates['dates']) > 0)
                                 <div class="flex items-center gap-2">
@@ -257,18 +255,18 @@
                                     @if ($tripType == 'single day')
                                         @if ($preview == true)
                                             <x-button
-                                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))]  font-medium transition-all z-[9999]">
                                                 {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                             </x-button>
                                         @else
                                             <x-button x-on:click="toggleDate = !toggleDate"
-                                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))]  font-medium transition-all z-[9999]">
                                                 {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                             </x-button>
                                         @endif
                                     @else
                                         <x-button link="true" href="#availability"
-                                            class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                            class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))]  font-medium transition-all z-[9999]">
                                             {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                         </x-button>
                                     @endif
