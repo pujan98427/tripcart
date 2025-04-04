@@ -34,14 +34,18 @@ class ProcessSequence extends Command
         ->get();
 
         foreach ($entries as $entry) {
-            EmailTemplateFormattingService::sendFormattedEmail(
-                $entry
-            );
-            $entry->executed_at = now();
-            $entry->is_pending = 0;
-            $entry->is_executed = 1;
-            $entry->save();
-            sleep(10);
+            try {
+                EmailTemplateFormattingService::sendFormattedEmail(
+                    $entry
+                );
+                $entry->executed_at = now();
+                $entry->is_pending = 0;
+                $entry->is_executed = 1;
+                $entry->save();
+                sleep(10);
+            } catch (\Throwable $th) {
+                \Log::error($th);
+            }
         }
     }
 }
