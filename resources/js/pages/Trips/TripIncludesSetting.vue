@@ -196,7 +196,7 @@ watch(
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
                     >
                         <div
-                            class="basis-[248px] inline-flex items-center gap-1.5"
+                            class="basis-[248px] inline-flex items-center mt-2.5  gap-1.5"
                         >
                             <label
                                 for="email_address"
@@ -307,7 +307,7 @@ watch(
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
                     >
                         <div
-                            class="basis-[248px] inline-flex items-center gap-1.5"
+                            class="basis-[248px] inline-flex items-center mt-2.5 gap-1.5"
                         >
                             <label
                                 for="email_address"
