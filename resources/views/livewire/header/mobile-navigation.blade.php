@@ -50,7 +50,7 @@
                                                     aria-label="{{ $navigation['link'] }}">
                                                     {{ $navigation['name'] }}
                                                 </a>
-                                                <span class="inline-block cursor-pointer touch-manipulation rotate-180 menu-toggle"
+                                                <span class="inline-block cursor-pointer p-2.5 touch-manipulation rotate-180 menu-toggle"
                                                 x-on:click="$nextTick(() => showSubmenu = !showSubmenu)">
                                                     <x-svgs.ChevronDownSvg />
                                                 </span>
@@ -67,7 +67,7 @@
                                                                     aria-label="{{ $secondLevel['name'] }}">
                                                                     {{ $secondLevel['name'] }}
                                                                 </a>
-                                                                <span class="inline-block rotate-180 cursor-pointer touch-manipulation menu-toggle"
+                                                                <span class="inline-block rotate-180 p-2.5 cursor-pointer touch-manipulation menu-toggle"
                                                                 x-on:click="$nextTick(() => secondSubmenu = !secondSubmenu)">
                                                                     <x-svgs.ChevronDownSvg />
                                                                 </span>
