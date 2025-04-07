@@ -1,10 +1,32 @@
 apps:
-  - name: laravel-queue-worker
+  - name: laravel-queue-worker-1
     script: artisan
     args: queue:work --tries=3 --timeout=60 --sleep=3
     interpreter: php
     exec_mode: fork
     cwd: /var/www/tripcart # Replace with your Laravel project path
+    env:
+      APP_ENV: production
+      APP_DEBUG: false
+      QUEUE_CONNECTION: redis
+
+  - name: laravel-queue-worker-2
+    script: artisan
+    args: queue:work --tries=3 --timeout=60 --sleep=3
+    interpreter: php
+    exec_mode: fork
+    cwd: /var/www/tripcart
+    env:
+      APP_ENV: production
+      APP_DEBUG: false
+      QUEUE_CONNECTION: redis
+
+  - name: laravel-queue-worker-3
+    script: artisan
+    args: queue:work --tries=3 --timeout=60 --sleep=3
+    interpreter: php
+    exec_mode: fork
+    cwd: /var/www/tripcart
     env:
       APP_ENV: production
       APP_DEBUG: false
