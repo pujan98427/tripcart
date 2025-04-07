@@ -87,11 +87,12 @@ class CheckoutController extends Controller
             }
         }
 
+        $tripPackage = TripPackage::where('slug', $request->query('pkg'))
+            ->first();
 
-        $trip = Trip::with(["tripExtraServices", 'prices' => function ($q) {
-            $q->whereHas('tripPackage', function ($query) {
-                $query->where('slug', request()->query('pkg'));
-            })->with('groupDiscounts');
+        $trip = Trip::with(["tripExtraServices", 'prices' => function ($q) use ($tripPackage) {
+            $q->where('trip_package_id', $tripPackage->id ?? null)
+                ->with('groupDiscounts');
         }, 'defaultImage.image'])
             ->where('slug', $request->query('trip'))
             ->where('agency_id', $agency->id)
@@ -119,10 +120,8 @@ class CheckoutController extends Controller
             })->values();
         }
 
-        $date = TripDate::with(['prices' => function ($q) {
-                $q->whereHas('tripPackage', function ($query) {
-                    $query->where('slug', request()->query('pkg'));
-                })->with('groupDiscounts');
+        $date = TripDate::with(['prices' => function ($q) use($tripPackage) {
+                $q->where('trip_package_id', $tripPackage->id ?? null)->with('groupDiscounts');
             }])
             ->where('trip_id', $trip->id)
             ->where('slug', $request->query('reference'))
