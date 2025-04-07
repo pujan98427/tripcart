@@ -138,13 +138,17 @@ defineExpose({
 </script>
 
 <template>
-    <div class="">
-        <h2 class="text-base font-semibold text-base-100 block">
-            {{ props.title }}
-        </h2>
-
-        <div class="space-y-6 mt-6">
-            <div
+ <div class="relative border border-base-20 rounded-2xl p-1" >
+            <div class="py-4 rounded-2xl bg-base-20 px-6">
+                <h4 class="text-xl">{{ props.title }}</h4>
+                <Subdued class="!mt-1">
+                    Changes made here will override global {{ props.title }}
+                    settings.
+                </Subdued>
+            </div>
+            
+            <div class="space-y-5 px-6 pt-4 pb-6">
+                <div
                 class="text-left border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
             >
                 <table class="w-full rounded-lg">
@@ -234,7 +238,10 @@ defineExpose({
                 </Button>
               
             </div>
-        </div>
+            </div>
+    </div>
+
+
         <transition
             enter-active-class="transition ease-out duration-100"
             enter-from-class="transform opacity-0 scale-95"
@@ -249,5 +256,5 @@ defineExpose({
                 @cancelDelete="show_delete_modal = false"
             />
         </transition>
-    </div>
+
 </template>
