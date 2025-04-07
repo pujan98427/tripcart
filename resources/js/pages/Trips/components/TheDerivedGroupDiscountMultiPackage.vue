@@ -142,69 +142,71 @@ function reUpdateDiscounts(
 
 <template>
     <template v-for="(price, index) in groupDiscounts">
-        <p class="mt-4 text-sm text-base-70">
-            Group discount for selling price - {{ price.sellingPrice ?? 0 }}
-        </p>
-        <div class="max-w-[527px] flex gap-5 mt-6">
-            <div class="">
-                <div class="inline-flex items-center gap-1.5 mb-1.5">
-                    <label
-                        for="email_address"
-                        class="text-sm font-semibold text-base-500"
-                        >Number of person</label
-                    >
-                </div>
-                <div class="space-y-4">
-                    <div
-                        class="flex items-center"
-                        v-for="(discount, discountIndex) in price.discounts"
-                    >
-                        <Input
-                            v-model="discount.min"
-                            type="number"
-                            min="0"
-                            readonly
-                            tabindex="-1"
-                        />
-                        <span class="text-black inline-block mx-3"> - </span>
-                        <Input
-                            v-model="discount.max"
-                            type="number"
-                            min="0"
-                            placeholder="Unlimited"
-                            @change="reUpdateDiscounts(index, discountIndex)"
-                            readonly
-                        />
+        <div class="bg-base-10 p-6 mt-6 rounded-lg border border-base-20">
+            <p class="mt-4 text-sm text-base-70">
+                Group discount for selling price - {{ price.sellingPrice ?? 0 }}
+            </p>
+            <div class="max-w-[527px] flex gap-5 mt-6">
+                <div class="">
+                    <div class="inline-flex items-center gap-1.5 mb-1.5">
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-500"
+                            >Number of person</label
+                        >
+                    </div>
+                    <div class="space-y-4">
+                        <div
+                            class="flex items-center"
+                            v-for="(discount, discountIndex) in price.discounts"
+                        >
+                            <Input
+                                v-model="discount.min"
+                                type="number"
+                                min="0"
+                                readonly
+                                tabindex="-1"
+                            />
+                            <span class="text-black inline-block mx-3"> - </span>
+                            <Input
+                                v-model="discount.max"
+                                type="number"
+                                min="0"
+                                placeholder="Unlimited"
+                                @change="reUpdateDiscounts(index, discountIndex)"
+                                readonly
+                            />
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="">
-                <div class="inline-flex items-center gap-1.5 mb-1.5">
-                    <label
-                        for="email_address"
-                        class="text-sm font-semibold text-base-500"
-                        >Price/person</label
-                    >
-                </div>
-                <div class="space-y-4">
-                    <div
-                        class="flex-1 flex items-center bg-white gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
-                        v-for="discount in price.discounts"
-                    >
-                        <span
-                            class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                <div class="">
+                    <div class="inline-flex items-center gap-1.5 mb-1.5">
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-500"
+                            >Price/person</label
                         >
-                            {{ packageStore.currency }}
-                        </span>
-                        <Input
-                            class="w-full border-transparent h-[42px]"
-                            v-model="discount.amount"
-                            type="number"
-                            min="0"
-                            readonly
-                            @change="pushToDepartureDate(index)"
-                            v-numericOnly
-                        />
+                    </div>
+                    <div class="space-y-4">
+                        <div
+                            class="flex-1 flex items-center bg-white gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
+                            v-for="discount in price.discounts"
+                        >
+                            <span
+                                class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                            >
+                                {{ packageStore.currency }}
+                            </span>
+                            <Input
+                                class="w-full border-transparent h-[42px]"
+                                v-model="discount.amount"
+                                type="number"
+                                min="0"
+                                readonly
+                                @change="pushToDepartureDate(index)"
+                                v-numericOnly
+                            />
+                        </div>
                     </div>
                 </div>
             </div>
