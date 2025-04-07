@@ -495,16 +495,15 @@
             },
             getTripPriceGroupDiscounts(){
                 if (@json($isTripMultiPackage)) {
-                    return this.tripPriceGroupDiscounts[this.selectedTripPackageSlug];
+                    return this.tripPriceGroupDiscounts[this.selectedTripPackageSlug][this.tripDefaultPrice.categoryLabel];
                 }
-
-                return this.tripPriceGroupDiscounts;
+                return this.tripPriceGroupDiscounts[this.tripDefaultPrice.categoryLabel];
             },
             getDatePriceDiscount(date){
             if (@json($isTripMultiPackage)) {
-                return date.datePriceDiscount[this.selectedTripPackageSlug];
+                return date.datePriceDiscount[this.selectedTripPackageSlug][this.tripDefaultPrice.categoryLabel];
             }
-                return date.datePriceDiscount;
+                return date.datePriceDiscount[this.tripDefaultPrice.categoryLabel];
             },
             getPriceWithCurrency(price) {
                 return this.formattedCurrency.replace("100", price);
