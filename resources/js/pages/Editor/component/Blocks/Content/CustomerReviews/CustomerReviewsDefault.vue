@@ -139,30 +139,32 @@ onMounted(() => {
         </div>
         <div class="container-1320 mx-auto mt-8 md:mt-14">
             <TabGroup>
-                <TabList class="flex space-x-1 rounded-[60px] bg-base-100 bg-opacity-[0.02] border border-base-30 p-1 max-w-[874px] mx-auto">
-                    <Tab
-                        v-for="platformReview in Object.keys(platformReviews)"
-                        as="template"
-                        :key="platformReview"
-                        v-slot="{ selected }"
-                    >
-                        <button
-                            :class="[
-                                'w-full rounded-[60px] py-2 text-sm flex items-center justify-center gap-2',
-                                'focus:bg-white',
-                                selected
-                                    ? 'bg-white shadow-1 text-base-100'
-                                    : 'text-base-100 text-opacity-50 hover:bg-white hover:shadow-1 hover:text-base-100',
-                            ]"
+                <div class="overflow-hidden">
+                    <TabList class="flex gap-3 space-x-1 rounded-[60px] bg-base-100 bg-opacity-[0.02] border border-base-30 p-1 max-w-[874px] mx-auto max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto">
+                        <Tab
+                            v-for="platformReview in Object.keys(platformReviews)"
+                            as="template"
+                            :key="platformReview"
+                            v-slot="{ selected }"
                         >
-                            <component :is="platformReview === 'Google' ? GoogleSvg : platformReview === 'TripAdvisor' ? TripadvisorSvg : TrustpilotSvg" />
-                            <span class="font-semibold leading-5">{{ platformReview }}</span>
-                            <span class="rounded-2xl bg-[#FAFAFA] px-2 border border-base-30">
-                                {{ platformReviews[platformReview].meta.average_rating }}
-                            </span>
-                        </button>
-                    </Tab>
-                </TabList>
+                            <button
+                                :class="[
+                                    'w-full rounded-[60px] py-2 px-4 text-sm flex items-center justify-center gap-2',
+                                    'focus:bg-white',
+                                    selected
+                                        ? 'bg-white shadow-1 text-base-100'
+                                        : 'text-base-100 text-opacity-50 hover:bg-white hover:shadow-1 hover:text-base-100',
+                                ]"
+                            >
+                                <component :is="platformReview === 'Google' ? GoogleSvg : platformReview === 'TripAdvisor' ? TripadvisorSvg : TrustpilotSvg" />
+                                <span class="font-semibold leading-5">{{ platformReview }}</span>
+                                <span class="rounded-2xl bg-[#FAFAFA] px-2 border border-base-30">
+                                    {{ platformReviews[platformReview].meta.average_rating }}
+                                </span>
+                            </button>
+                        </Tab>
+                    </TabList>
+                </div>
                 <TabPanels class="mt-10">
                     <TabPanel
                         v-for="(platformReview, idx) in Object.entries(platformReviews)"

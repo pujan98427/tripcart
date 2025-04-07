@@ -24,67 +24,111 @@
             <div
                 x-on:keydown.right.prevent="$focus.wrap().next()"
                 x-on:keydown.left.prevent="$focus.wrap().previous()"
-                class="flex space-x-1 rounded-[60px] bg-[rgba(var(--base-color-100),0.02)] border border-bg-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto">
-                @foreach ($reviews as $key => $review)
-                <button x-on:click="selectedTab = '{{ $key }}'" x-bind:aria-selected="selectedTab === '{{ $key }}'" x-bind:tabindex="selectedTab === '{{ $key }}' ? '0' : '-1'" x-bind:class="selectedTab === '{{ $key }}' ? 'bg-white shadow-1 text-[rgb(var(--base-color-100))]' : 'text-[rgba(var(--base-color-100),0.5)] hover:bg-white hover:shadow-1 hover:text-[rgb(var(--base-color-100))]'" class="w-full rounded-[60px] py-2 text-sm flex items-center justify-center gap-2 focus:bg-white" type="button" role="tab" aria-controls="tabpanel{{ $key }}">
-                    @if ($key == "google")
-                    <x-svgs.GoogleSvg />
-                    @elseif ($key == "tripadvisor")
-                    <x-svgs.TripadvisorSvg />
-                    @elseif ($key == "trustpilot")
-                    <x-svgs.TrustpilotSvg />
-                    @endif
-                    <span class="font-semibold leading-5 capitalize">{{ $key }}</span>
-                    <span class="rounded-2xl bg-[#FAFAFA] px-2 border border-base-30">{{ round($reviews[$key]->avg('rating'), 1) }}</span>
-                </button>
-                @endforeach
+                class="overflow-hidden">
+                <div class="flex gap-3 space-x-1 rounded-[60px] bg-[rgba(var(--base-color-100),0.02)] border border-bg-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto">
+                    @foreach ($reviews as $key => $review)
+                    <button x-on:click="selectedTab = '{{ $key }}'" x-bind:aria-selected="selectedTab === '{{ $key }}'" x-bind:tabindex="selectedTab === '{{ $key }}' ? '0' : '-1'" x-bind:class="selectedTab === '{{ $key }}' ? 'bg-white shadow-1 text-[rgb(var(--base-color-100))]' : 'text-[rgba(var(--base-color-100),0.5)] hover:bg-white hover:shadow-1 hover:text-[rgb(var(--base-color-100))]'" class="whitespace-nowrap w-full rounded-[60px] py-2 px-4 text-sm flex items-center justify-center gap-2 focus:bg-white" type="button" role="tab" aria-controls="tabpanel{{ $key }}">
+                        @if ($key == "google")
+                        <x-svgs.GoogleSvg />
+                        @elseif ($key == "tripadvisor")
+                        <x-svgs.TripadvisorSvg />
+                        @elseif ($key == "trustpilot")
+                        <x-svgs.TrustpilotSvg />
+                        @endif
+                        <span class="font-semibold leading-5 capitalize">{{ $key }}</span>
+                        <span class="rounded-2xl bg-[#FAFAFA] px-2 border border-base-30">{{ round($reviews[$key]->avg('rating'), 1) }}</span>
+                    </button>
+                    @endforeach
+                </div>
             </div>
             <div class="mt-10">
                 @foreach ($reviews as $key => $review)
-                <div x-cloak x-show="selectedTab === '{{ $key }}'" id="tabpanel{{ $key }}" role="tabpanel" aria-label="tab{{ $key }}" class="sm:columns-2 gap-[22px] lg:columns-3 relative">
-                    @foreach ($review as $item)
-                    <div class="p-6 bg-white border border-base-30 rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]">
-                        <div class="flex gap-3 items-center">
-                            <img src="{{ $item->user_avatar }}" alt="avatar" class="rounded-full w-12 h-12 aspect-square" loading="lazy" width="48" height="48">
-                            <div class="flex flex-col gap-0.5">
-                                <span class="text-base text-[rgb(var(--base-color-100))] font-semibold leading-7" v-if="item.username">{{ $item->username }}</span>
-                                <div class="relative">
-                                    @if ($key == "google")
-                                    <x-custom-review.google-rating
-                                        :rating="(float)$item['rating']" />
-                                    @elseif ($key == "tripadvisor")
-                                    <x-custom-review.tripadvisor-rating
-                                        :rating="(float)$item['rating']" />
-                                    @elseif ($key == "trustpilot")
-                                    <x-custom-review.trustpilot-rating
-                                        :rating="(float)$item['rating']" />
-                                    @endif
+                <div x-cloak x-show="selectedTab === '{{ $key }}'"
+                    x-data="{ 
+                        currentSlideIndex: 1,
+                        slides: @js($review),
+                        previous() {                
+                            if (this.currentSlideIndex > 1) {                    
+                                this.currentSlideIndex = this.currentSlideIndex - 1                
+                            } else {              
+                                this.currentSlideIndex = this.slides.length                
+                            }            
+                        },            
+                        next() {                
+                            if (this.currentSlideIndex < this.slides.length) {                    
+                                this.currentSlideIndex = this.currentSlideIndex + 1                
+                            } else {                    
+                                this.currentSlideIndex = 1                
+                            }            
+                        }
+                     }"
+                    id="tabpanel{{ $key }}"
+                    role="tabpanel"
+                    aria-label="tab{{ $key }}"
+                    class="relative w-full overflow-hidden">
+
+                    <!-- Previous button -->
+                    <button type="button" class="md:hidden  h-[calc(100%-32px)] absolute outline-none btn-prev -left-0 top-0 z-[1] flex w-8 text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center" aria-label="previous slide" x-on:click="previous()">
+                        <span
+                            class="flex items-center justify-center -rotate-90 [&>svg]:w-5 [&>svg]:h-5">
+                            <x-svgs.ChevronDownSvg />
+                        </span>
+                        <span
+                            class="sr-only">
+                            {{ $translations['Previous'] }}
+                        </span>
+                    </button>
+
+                    <!-- Next button -->
+                    <button type="button" class="md:hidden h-[calc(100%-32px)] absolute outline-none btn-next -right-0 top-0 z-[1] flex w-8 text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center" aria-label="next slide" x-on:click="next()">
+                        <span
+                            class="flex items-center rounded-full rotate-90 [&>svg]:w-5 [&>svg]:h-5">
+                            <x-svgs.ChevronDownSvg />
+                        </span>
+                        <span
+                            class="sr-only">
+                            {{ $translations['Next'] }}
+                        </span>
+                    </button>
+
+                    <!-- Reviews slides -->
+                    <div class="relative w-full md:columns-2 gap-[22px] lg:columns-3">
+                        <template x-for="(item, index) in slides" :key="index">
+                            <div x-show="currentSlideIndex === index + 1"
+                                class="md:!block">
+                                <div class="p-8 md:p-6 bg-white border border-base-30 rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]">
+                                    <div class="flex gap-3 items-center">
+                                        <img :src="item.user_avatar" alt="avatar" class="rounded-full w-12 h-12 aspect-square" loading="lazy" width="48" height="48">
+                                        <div class="flex flex-col gap-0.5">
+                                            <span class="text-base text-[rgb(var(--base-color-100))] font-semibold leading-7" x-text="item.username"></span>
+                                            <div class="relative" x-html="item.rating_html"></div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2" x-show="item.title || item.description">
+                                        <h3 class="text-base font-semibold leading-7" x-show="item.title" x-text="item.title"></h3>
+                                        <p class="font-normal" x-show="item.description" x-text="item.description"></p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        @if ($item->title || $item->description)
-                        <div class="space-y-2">
-                            @if ($item->title)
-                            <h3 class="text-base font-semibold leading-7">
-                                {{ $item->title }}
-                            </h3>
-                            @endif
-                            @if ($item->description)
-                            <p class="font-normal">
-                                {{ $item->description }}
-                            </p>
-                            @endif
-                        </div>
-                        @endif
+                        </template>
                     </div>
-                    @endforeach
+
+                    <!-- Indicators -->
+                    <div class="flex justify-center items-center flex-wrap">
+                        <template x-for="(slide, index) in slides" :key="index">
+                            <button class="mx-[3px] box-content rounded-full h-3 w-3 flex-initial cursor-pointer transition-colors shadow-1"
+                                x-on:click="currentSlideIndex = index + 1"
+                                :class="[currentSlideIndex === index + 1 ? 'bg-[rgba(var(--primary-color-100),1)]' : 'bg-[rgba(var(--primary-color-100),0.4)]']"
+                                :aria-label="'slide ' + (index + 1)"></button>
+                        </template>
+                    </div>
                 </div>
                 @endforeach
             </div>
         </div>
     </div>
     @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-    <div class="mt-2.5 md:mt-14 text-center max-w-[326px] w-full mx-auto">
+    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <x-button link="true" href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}" class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn">
             {{ $layout_settings[5]->value }}
         </x-button>

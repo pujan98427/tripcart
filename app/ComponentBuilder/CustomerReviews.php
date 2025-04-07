@@ -31,8 +31,19 @@ class CustomerReviews extends ComponentBuilder
                 ->where('type', $platform)
                 ->latest()
                 ->limit(6)
-                ->get();
+                ->get()
+                ->map(function ($review) use ($platform) {
+                    $component = match ($platform) {
+                        'google' => 'custom-review.google-rating',
+                        'tripadvisor' => 'custom-review.tripadvisor-rating',
+                        'trustpilot' => 'custom-review.trustpilot-rating',
+                    };
+        
+                    $review->rating_html = Blade::render("<x-{$component} :rating=\"{$review->rating}\" />");
+                    return $review;
+                });
         }
+        
 
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         return Blade::render(
