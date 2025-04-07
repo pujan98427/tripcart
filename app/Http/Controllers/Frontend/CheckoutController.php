@@ -88,6 +88,9 @@ class CheckoutController extends Controller
         }
 
         $tripPackage = TripPackage::where('slug', $request->query('pkg'))
+            ->whereHas('trip', function ($query) use ($request) {
+                $query->where('slug', $request->query('trip'));
+            })
             ->first();
 
         $trip = Trip::with(["tripExtraServices", 'prices' => function ($q) use ($tripPackage) {
