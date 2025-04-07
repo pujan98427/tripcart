@@ -1235,7 +1235,7 @@ const selectedEditorTools = getAllTools();
                         <div class="flex-1">
                             <v-select
                                 v-model="generalTrip.custom_category[catIndex].subCategories"
-                                :options="category.subCategories"
+                                :options="category?.subCategories || []"
                                 label="title"
                                 class="w-full text-[12px] font-medium"
                                 clearable
