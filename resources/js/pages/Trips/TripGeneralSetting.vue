@@ -229,6 +229,15 @@ const getActivities = async () => {
 const getCustomCategories = async () => {
     try {
         const response = await fetchCustomCategories();
+        if(route.name=='trips-create'){
+            generalTrip.value.custom_category = response.data?.data?.map((category:any)=>{
+                return {
+                    id:category.id,
+                    name:category.name,
+                    subCategories:[]
+                }
+            });
+        }
         customCategoriesData.value = response.data.data;
     } catch (error) {
         toast.error("Unable to fetch custom categories");
