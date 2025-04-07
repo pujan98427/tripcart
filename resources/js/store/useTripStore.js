@@ -79,6 +79,7 @@ export const useTripStore = defineStore("useTripStore", () => {
             duration: "day",
         },
         tour_label: "",
+        custom_category: [],
     });
 
     const getGeneralTripSlug = computed(() => {
@@ -277,6 +278,7 @@ export const useTripStore = defineStore("useTripStore", () => {
                 duration: "day",
             },
             tour_label: "",
+            custom_category: [],
         };
         itinerariesList.value = [
             {

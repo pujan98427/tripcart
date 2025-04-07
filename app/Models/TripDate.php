@@ -51,6 +51,9 @@ class TripDate extends Model
         return $this->hasOne(TripDatePrice::class)
            ->whereHas('priceCategory', function ($query) {
                $query->where('is_default', 1);
-           });
+           })
+            ->orWhereHas('priceCategory', function ($query) {
+                $query->orderBy('id');
+            });
     }
 }

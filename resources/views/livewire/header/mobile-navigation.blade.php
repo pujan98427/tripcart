@@ -20,7 +20,7 @@
         x-transition:leave-start="translate-x-100 opacity-100 scale-100"
         x-transition:leave-end="translate-x-0 opacity-0 scale-90" x-cloak class="lg:hidden overflow-y-auto">
         <div
-            class="fixed left-0 inset-y-0 z-[9999] w-full h-screen bg-[rgb(var(--white-color))] px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
+            class="fixed left-0 inset-y-0 overflow-y-auto z-[9999] w-full h-screen bg-[rgb(var(--white-color))] px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
             <div class="flex items-center justify-end">
                 <button type="button" class="-m-2.5 rounded-md p-2.5 text-[rgb(var(--base-color-100))]"
                     @click="toggleNav" aria-label="close menu">

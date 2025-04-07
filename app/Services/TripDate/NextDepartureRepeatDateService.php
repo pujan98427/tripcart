@@ -157,8 +157,8 @@ class NextDepartureRepeatDateService
      */
     public static function provisionDatePrice(TripDate $tripDate): static
     {
-        $sellingPrice = (int)$tripDate->defaultCategoryPrice->selling_price;
-        $crossedPrice = (int)$tripDate->defaultCategoryPrice->crossed_price;
+        $sellingPrice = (int)$tripDate->defaultCategoryPrice?->selling_price ?? 0;
+        $crossedPrice = (int)$tripDate->defaultCategoryPrice?->crossed_price ?? 0;
 
         static::$datePrice = [
             'selling' => $sellingPrice,

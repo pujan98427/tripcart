@@ -58,6 +58,7 @@
                             <textarea type="hidden" id="blocksItinerary{{$itinerary_index}}" class="hidden" name="blocks"
                                       hidden>{{ $description }}</textarea>
                         </div>
+                        @if($images_count > 0)
                         <div>
                             <div class="relative ">
                                 <div
@@ -115,6 +116,7 @@
                                 @endif
                             </div>
                         </div>
+                        @endif
                         @if ($tripType!='single day' && ($meals->count() > 0 || $accommodation))
                             <div
                                 class="bg-[#F8F8F8] space-y-4 border border-[rgb(var(--base-color-30))] px-4 py-5 md:px-8 md:py-6 rounded-3xl mt-6"

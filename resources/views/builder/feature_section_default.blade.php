@@ -65,7 +65,7 @@
                     </span>
                     @if ($feature[2] && $feature[2]->value)
                         <h3
-                            class="text-[clamp(1.375em,5vw,_var(--titleFontSize))] feature-title mt-4 md:mt-8"
+                            class="text-2xl md:[font-size:var(--titleFontSize,24px)] feature-title mt-4 md:mt-8"
                         >
                             {{ $feature[2]->value }}
                         </h3>
@@ -73,7 +73,7 @@
 
                     @if ($feature[3] && $feature[3]->value)
                     
-                        <p class="mt-2 text-[clamp(16px,5vw,_var(--descriptionFontSize))] textarea-content feature-description ">
+                        <p class="mt-2 text-tc_sm md:[font-size:var(--descriptionFontSize,18px)] textarea-content feature-description ">
                             {!! nl2br(e($feature[3]->value)) !!}
                         </p>
                    

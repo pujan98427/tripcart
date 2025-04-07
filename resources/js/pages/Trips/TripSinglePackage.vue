@@ -662,11 +662,9 @@ const props = withDefaults(defineProps<Props>(), {
                                         price.groupDiscountType ===
                                             'group_range_discount'
                                     "
+                                    class="bg-base-10 p-6 mt-6 rounded-lg border border-base-20"
                                 >
-                                    <div
-                                        class="border-b border-base-30 my-4"
-                                    ></div>
-                                    <p class="mt-4 text-sm text-base-70">
+                                    <p class="text-sm text-base-70">
                                         Group discount for selling price -
                                         {{ price.sellingPrice ?? 0 }}
                                     </p>
