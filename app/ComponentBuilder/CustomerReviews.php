@@ -20,12 +20,24 @@ class CustomerReviews extends ComponentBuilder
         $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
 
         $agency = $userPageBlock->agency;
-        $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'tripadvisor')->get();
-        
+
+        $platforms = ['tripadvisor', 'google', 'trustpilot'];
+        $reviews = [];
+
+        foreach ($platforms as $platform) {
+            $reviews[$platform] = RatingReview::where('agency_id', $agency->id)
+                ->where('disable_review', false)
+                ->with('images')
+                ->where('type', $platform)
+                ->latest()
+                ->limit(6)
+                ->get();
+        }
+
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         return Blade::render(
             'builder.' . $pageToRender,
-            compact('settings', 'layout_settings','style_settings','componentIndex','tripadvisor_reviews')
+            compact('settings', 'layout_settings','style_settings','componentIndex','reviews')
         );
     }
 }

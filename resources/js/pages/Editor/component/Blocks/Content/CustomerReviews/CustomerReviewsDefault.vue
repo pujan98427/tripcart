@@ -107,7 +107,7 @@ const fetchReviews = async () => {
 onMounted(() => {
     fetchReviews();
 });
-console.log(platformReviews, "platformReviews");
+
 </script>
 
 <template>
@@ -149,7 +149,7 @@ console.log(platformReviews, "platformReviews");
                         <button
                             :class="[
                                 'w-full rounded-[60px] py-2 text-sm flex items-center justify-center gap-2',
-                                'focus:outline-none focus:bg-white',
+                                'focus:bg-white',
                                 selected
                                     ? 'bg-white shadow-1 text-base-100'
                                     : 'text-base-100 text-opacity-50 hover:bg-white hover:shadow-1 hover:text-base-100',
