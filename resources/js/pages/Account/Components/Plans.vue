@@ -50,15 +50,6 @@ const upgradablePlans = computed(() => {
 });
 const useAuth = useAuthStore();
 
-// watch(
-//     () => changePlan.value,
-//     () => {
-//         if (changePlan.value) {
-//             window.location.href = `/${changePlan.value.value}/stripe/update-subscription`;
-//         }
-//     },
-// );
-
 const CheckoutTo = (url) => {
     const plan_info = plans.value.find(
         (plan) =>
@@ -107,52 +98,12 @@ const cancelSubscriptionPlan = async (payload) => {
 
 async function updateSubscription() {
     const payload = changePlan.value;
-    const currentPlan = activePlan.value;
-    const newPlan = plans.value.find((plan) => plan.name === payload.name);
-    let upgradeOrDowngrade = "";
-
-    // Get the current plan's level (Growth, Accelerate, Scale)
-    const currentPlanLevel = plans.value.find(
-        (plan) => plan.name === currentPlan.title,
-    );
-
-    // Compare plan levels
-    const planLevels = ["Growth", "Accelerate", "Scale"];
-    const currentLevelIndex = planLevels.indexOf(currentPlanLevel.name);
-    const newLevelIndex = planLevels.indexOf(newPlan.name);
-
-    if (currentLevelIndex < newLevelIndex) {
-        // Moving to a higher tier plan
-        upgradeOrDowngrade = "upgrade";
-    } else if (currentLevelIndex > newLevelIndex) {
-        // Moving to a lower tier plan
-        upgradeOrDowngrade = "downgrade";
-    } else {
-        // Same plan level, check subscription type
-        if (currentPlan.subscription_type === "Monthly" && isYearlyPlan) {
-            upgradeOrDowngrade = "upgrade";
-        } else if (
-            currentPlan.subscription_type === "Annual" &&
-            !isYearlyPlan
-        ) {
-            upgradeOrDowngrade = "downgrade";
-        } else {
-            upgradeOrDowngrade = "same";
-        }
+    const response = await updateSubscriptionPlan(payload);
+    if (response.status === 200) {
+        getPlans();
+        window.scrollTo(0, 0);
     }
-
-    console.log(`The plan change is an ${upgradeOrDowngrade}`);
-
-    if (upgradeOrDowngrade === "upgrade") {
-        window.location.href = `/${changePlan.value.value}/stripe/checkout`;
-    } else {
-        const response = await updateSubscriptionPlan(payload);
-        if (response.status === 200) {
-            getPlans();
-            window.scrollTo(0, 0);
-        }
-        toast.success(response.data.message);
-    }
+    toast.success(response.data.message);
 }
 
 function closeModal() {

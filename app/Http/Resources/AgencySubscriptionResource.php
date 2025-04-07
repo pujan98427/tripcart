@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
+use Stripe\Subscription;
 
 class AgencySubscriptionResource extends JsonResource
 {
@@ -128,12 +129,17 @@ class AgencySubscriptionResource extends JsonResource
     {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
+        $subscription = Subscription::retrieve($this->subscription_id);
 
+        // Get the next billing date (UNIX timestamp)
+        $nextBillingDate = $subscription->current_period_end;
+        $nextBillingDateFormatted = date('d M, Y', $nextBillingDate);
+        // dd($nextBillingDateFormatted);
         /**
          * Retrieve plan from stripe
          */
         $plan = $stripe->plans->retrieve($priceKey);
-
+        // dd($plan);
         /**
          * if plan is monthly and subscription is within 3 months of subscription
          * change next bill amount to $1
@@ -142,7 +148,8 @@ class AgencySubscriptionResource extends JsonResource
 
         if ($expiresAt) {
             $date = Carbon::parse($expiresAt)->addDay();
-            $nextBillDate = $date->format('d M, Y');
+            // $nextBillDate = $date->format('d M, Y');
+            $nextBillDate = $nextBillingDateFormatted;
         }
 
         return [
