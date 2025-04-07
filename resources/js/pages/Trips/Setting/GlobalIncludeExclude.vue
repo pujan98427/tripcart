@@ -51,7 +51,7 @@ const deleteItem = async (item: any, index: number): Promise<void> => {
 };
 const confirmDelete = async (): Promise<void> => {
     show_delete_modal.value = false;
-    if (deletableItem.value) {
+    if (deletableItem.value?.id) {
         const response = props.type === 'include' 
             ? await deleteGlobalInclude(deletableItem.value.id) 
             : await deleteGlobalExclude(deletableItem.value.id);
@@ -60,9 +60,9 @@ const confirmDelete = async (): Promise<void> => {
         }else{
             toast.error(response.data.message || "Failed to delete item");
         }
-        items.value.splice(deletableItemIndex.value, 1);
-        deletableItem.value = null;
     }
+    items.value.splice(deletableItemIndex.value, 1);
+    deletableItem.value = null;
 };
 
 const arrangeItems = async () => {
@@ -70,6 +70,10 @@ const arrangeItems = async () => {
 };
 
 onMounted(async () => {
+    await fetchIncludeExclude();
+});
+
+const fetchIncludeExclude = async () => {
     switch (props.type) {
         case 'include':
             await fetchInclude();
@@ -80,7 +84,7 @@ onMounted(async () => {
         default:
             console.warn(`Unknown type: ${props.type}`);
     }
-});
+}
 
 const fetchInclude = async () => {
     try {
@@ -119,6 +123,7 @@ const saveIncludeExcludeItems = async () => {
             loading.value[props.type] = true;
             const saveFunction = isInclude ? saveGlobalInclude : saveGlobalExclude;
             const response = await saveFunction({ items: items.value });
+            await fetchIncludeExclude();
             // const message = response.data.message;
             // response.data.status ? toast.success(message) : toast.error(message);
         } else {

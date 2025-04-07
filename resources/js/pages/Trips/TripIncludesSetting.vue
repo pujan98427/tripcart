@@ -222,7 +222,7 @@ watch(
                                         for="include_type_custom"
                                         class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                     >
-                                        Custom
+                                        Add Your Own
                                     </label>
                                 </span>
                                 <span class="block flex-1">
@@ -333,7 +333,7 @@ watch(
                                         for="exclude_type_custom"
                                         class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                     >
-                                        Custom
+                                        Add Your Own
                                     </label>
                                 </span>
                                 <span class="block flex-1">
