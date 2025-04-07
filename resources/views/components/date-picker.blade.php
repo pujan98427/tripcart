@@ -249,14 +249,14 @@
                 const [day, month, year] = this.datepickerValue.split('-');
                 let generatedDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
                 const totalTravelers = Math.max(Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0), 1);
-                
+
                 // Update selling prices for all dates in datePricesFlatMap
                 this.datePricesFlatMap.forEach(date => {
                     Object.entries(this.counterEvent).forEach(([category, count]) => {
                         if (date.priceCategories?.[category]) {
                             let selectedGroupDiscount;
                             const selectedPackage = Alpine.store('packageStore').selectedPackage;
-                            
+
                             if (selectedPackage) {
                                 selectedGroupDiscount = date.datePriceDiscount?.[selectedPackage.slug]?.[category]?.length ?
                                     date.datePriceDiscount?.[selectedPackage.slug]?.[category] :
@@ -266,12 +266,14 @@
                                     date.datePriceDiscount?.[category] :
                                     this.tripPriceGroupDiscounts?.[category];
                             }
-                            
+
                             if (selectedGroupDiscount?.length) {
                                 const discount = selectedGroupDiscount.find(discount => {
                                     return count >= discount.min_person && (count <= discount.max_person || discount.max_person === null);
                                 });
-                                
+
+                                date.priceCategories[category].discounts = selectedGroupDiscount;
+
                                 if (discount) {
                                     date.priceCategories[category].selling_price = discount.price;
                                 }
@@ -279,7 +281,7 @@
                         }
                     });
                 });
-                
+
                 let matchedDate = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers).find((item) => {
                     let startDate = item.start.start_at.split(' ')[0];
                     return startDate === generatedDate;
@@ -380,7 +382,7 @@
                 const datePricesByTravelers = filteredDates.map(date => {
                     const totalPrice = Object.entries(counterEvent).reduce((acc, [category, count]) => {
                         let sellingPrice = parseFloat(date.priceCategories?.[category]?.selling_price || 1);
-                        
+
                         // Apply group discount logic
                         let selectedGroupDiscount;
                         const selectedPackage = Alpine.store('packageStore').selectedPackage;
@@ -393,7 +395,7 @@
                                 date.datePriceDiscount?.[category] :
                                 this.tripPriceGroupDiscounts?.[category];
                         }
-                        
+
                         if (selectedGroupDiscount?.length) {
                             const discount = selectedGroupDiscount.find(discount => {
                                 return count >= discount.min_person && (count <= discount.max_person || discount.max_person === null);
@@ -403,7 +405,7 @@
                                 date.priceCategories[category].selling_price = discount.price;
                             }
                         }
-                        
+
                         acc += sellingPrice * count;
                         return acc;
                     }, 0);
@@ -436,7 +438,7 @@
                     const datePricesByTravelers = filteredDates.map(date => {
                         const totalPrice = Object.entries(this.counterEvent).reduce((acc, [category, count]) => {
                             let sellingPrice = parseFloat(date.priceCategories?.[category]?.selling_price || 1);
-                            
+
                             // Apply group discount logic
                             let selectedGroupDiscount;
                             if (package) {
@@ -448,7 +450,7 @@
                                     date.datePriceDiscount?.[category] :
                                     this.tripPriceGroupDiscounts?.[category];
                             }
-                            
+
                             if (selectedGroupDiscount?.length) {
                                 const discount = selectedGroupDiscount.find(discount => {
                                     return count >= discount.min_person && (count <= discount.max_person || discount.max_person === null);
@@ -458,7 +460,7 @@
                                     date.priceCategories[category].selling_price = discount.price;
                                 }
                             }
-                            
+
                             acc += sellingPrice * count;
                             return acc;
                         }, 0);
