@@ -36,7 +36,7 @@
                                     <li class="relative group text-base-90 {{ count($navigation['links']) ? 'has-children' : '' }}"
                                         @if (count($navigation['links'])) x-data="{ showSubmenu: false }" @endif>
                                         @if (count($navigation['links']) < 1)
-                                            <a href="{{ $navigation['link'] }}"
+                                            <a href="{{ $navigation['link'] ? str_replace('//', '/', "$navigation[link]/") : ($navigation['custom_link'] ?: '#') }}"
                                                 class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]"
                                                 aria-label="{{ $navigation['link'] }}">
                                                 {{ $navigation['name'] }}
@@ -44,13 +44,13 @@
                                         @else
                                             <span
                                                 class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer">
-                                                <a href="{{ $navigation['link'] }}"
+                                                <a href="{{ $navigation['link'] ? "$navigation[link]/" : ($navigation['custom_link'] ?: '#') }}"
                                                     class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]"
                                                     aria-label="{{ $navigation['link'] }}">
                                                     {{ $navigation['name'] }}
                                                 </a>
                                                 <button type="button" class="inline-block cursor-pointer p-2.5 touch-manipulation rotate-180 menu-toggle"
-                                                x-on:click="$event.preventDefault();$nextTick(() => showSubmenu = !showSubmenu)">
+                                                @click.prevent.stop="showSubmenu = !showSubmenu">
                                                     <x-svgs.ChevronDownSvg />
                                                 </button>
                                             </span>
@@ -61,13 +61,13 @@
                                                         @if (count($secondLevel['links']) > 0)
                                                             <span
                                                                 class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer">
-                                                                <a href="{{ $secondLevel['link'] }}"
+                                                                <a href="{{ $secondLevel['link'] ? "$secondLevel[link]/" : ($secondLevel['custom_link'] ?: '#') }}"
                                                                     class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
                                                                     aria-label="{{ $secondLevel['name'] }}">
                                                                     {{ $secondLevel['name'] }}
                                                                 </a>
                                                                 <button type="button" class="inline-block rotate-180 p-2.5 cursor-pointer touch-manipulation menu-toggle"
-                                                                x-on:click="$event.preventDefault();$nextTick(() => secondSubmenu = !secondSubmenu)">
+                                                                @click.prevent.stop="secondSubmenu = !secondSubmenu">
                                                                     <x-svgs.ChevronDownSvg />
                                                                 </button>
                                                             </span>
@@ -76,7 +76,7 @@
                                                                 role="list">
                                                                 @foreach ($secondLevel['links'] as $thirdLevel)
                                                                     <li class="relative group text-tc_sm">
-                                                                        <a href="{{ $thirdLevel['link'] }}"
+                                                                        <a href="{{ $thirdLevel['link'] ? "$thirdLevel[link]/" : ($thirdLevel['custom_link'] ?: '#') }}"
                                                                             class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
                                                                             aria-label="{{ $thirdLevel['link'] }}">
                                                                             {{ $thirdLevel['name'] }}
@@ -85,7 +85,7 @@
                                                                 @endforeach
                                                             </ul>
                                                         @else
-                                                            <a href="{{ $secondLevel['link'] }}"
+                                                            <a href="{{ $secondLevel['link'] ? "$secondLevel[link]/" : ($secondLevel['custom_link'] ?: '#') }}"
                                                                 class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
                                                                 aria-label="{{ $secondLevel['name'] }}">
                                                                 {{ $secondLevel['name'] }}
