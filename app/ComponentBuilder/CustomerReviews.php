@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\ComponentBuilder;
+
+use App\Models\UserPageBlock;
+use Illuminate\Support\Facades\Blade;
+use App\Models\RatingReview;
+
+
+class CustomerReviews extends ComponentBuilder
+{
+    public function renderPage(UserPageBlock $userPageBlock): string
+    {
+        $settings = $userPageBlock->settings;
+        $decoded_settings = json_decode($settings);
+        $layout_settings = $decoded_settings[0]->layout_settings ?? null;
+        $style_settings = $decoded_settings[1]->style_settings ?? null;
+        $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
+
+        $agency = $userPageBlock->agency;
+        $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'tripadvisor')->get();
+        
+        $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
+        return Blade::render(
+            'builder.' . $pageToRender,
+            compact('settings', 'layout_settings','style_settings','componentIndex','tripadvisor_reviews')
+        );
+    }
+}
