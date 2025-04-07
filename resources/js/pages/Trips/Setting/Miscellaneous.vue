@@ -664,9 +664,7 @@ onBeforeMount(async () => {
                             </div>
                         </template>
                         <!--end whats app-->
-                        <div class="border-t border-base-30"></div>
                         <GlobalIncludeExclude ref="includeRef" title="Global Cost Include" type="include"  />
-                        <div class="border-t border-base-30"></div>
                         <GlobalIncludeExclude ref="excludeRef" title="Global Cost Exclude" type="exclude" />
                         <div class="border-t border-base-30"></div>
                         <Button type="submit" classes="py-[11px] px-6 ">
