@@ -248,7 +248,7 @@ class AgencyController extends Controller
             'nameserver_2'      => $agency->cloudflare_nameserver_2,
         ], 'Domain information fetched');
         if ($agency->has_custom_domain && !$agency->setup_widget_complete) {
-           $brevo = new BrevoService(config('travel-sass.trip_cart_user_list_id'));
+           $brevo = new BrevoService(intval(config('travel-sass.trip_cart_user_list_id')));
            $brevo->updateWebsiteCustomized(userAgency()->user->email);
         }
     }

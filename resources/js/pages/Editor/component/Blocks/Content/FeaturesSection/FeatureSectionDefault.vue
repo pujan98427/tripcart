@@ -93,10 +93,10 @@ watch( props, () => {
                     :class="`fas fa-${feature[0].value}`"
                 ></i>
                 </span>
-                <h2 class="text-[clamp(1.375rem,5vw,_var(--titleFontSize))] mt-4 md:mt-8 feature-title" v-if="feature[2] && feature[2].value ">
+                <h2 class="text-2xl md:[font-size:var(--titleFontSize,24px)]  mt-4 md:mt-8 feature-title" v-if="feature[2] && feature[2].value ">
                     {{ feature[2].value }}
                 </h2>
-                <p class="mt-2 text-[clamp(16px,5vw,_var(--descriptionFontSize))] feature-description" v-if="feature[3] && feature[3].value">
+                <p class="mt-2 text-base md:[font-size:var(--descriptionFontSize,18px)]  feature-description" v-if="feature[3] && feature[3].value">
                     {{  feature[3].value }}
                 </p>
             </div>

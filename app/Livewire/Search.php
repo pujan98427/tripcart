@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Http\Resources\DefaultSeoMapper;
 use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
+use App\Models\CustomTourCategory;
 use App\Models\DifficultyLevel;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
@@ -51,6 +52,7 @@ class Search extends Component
     public $parentFilterDestinations = [];
     public $filterDestinations = [];
     public $filterActivities = [];
+    public $customTourCategoryFilters = [];
     public $filterDifficultyLevels = [];
     public $filterDates = "";
     public $filterDurations = [];
@@ -77,7 +79,7 @@ class Search extends Component
     public $showAllActivityFiltersText = 'Show All';
     public $currency = '';
     public $params = [];
-
+    public $tourCustomFilters=[];
     public function mount(): void
     {
         $redisService = new RedisService();
@@ -321,6 +323,24 @@ class Search extends Component
             $difficulty_level = $this->difficultyLevels->where('slug', request('difficulty'))->first();
             $this->filterDifficultyLevels = [$difficulty_level->id];
         }
+        $this->tourCustomFilters = CustomTourCategory::with(['subCategories'=>function($query) use ($agency){
+            $query->withCount(['trips' => function ($builder) use ($agency) {
+                $builder->where('is_published', true)->where('agency_id', $agency->id);
+            }]);
+        }])->where('agency_id', $agency->id)->orderBy('order')->get()->map(function ($category) {
+            return [
+                'title' => $category->title,
+                'slug' => $category->slug,
+                'subCategories' => $category->subCategories->map(function ($subCategory) {
+                    return [
+                        'id' => $subCategory->id,
+                        'title' => $subCategory->title,
+                        'slug' => $subCategory->slug,
+                        'trips_count' => $subCategory->trips_count,
+                    ];
+                }),
+            ];
+        });
     }
 
     private function setDefaultTitle(): void
@@ -400,6 +420,11 @@ class Search extends Component
                             $q->where('name', 'LIKE', $searchTerm)
                                 ->orWhere('slug', 'LIKE', $searchTerm);
                         });
+                });
+            })
+            ->when(!empty($this->customTourCategoryFilters), function ($query) {
+                $query->whereHas('customCategory', function ($q) {
+                    $q->whereIn('custom_tour_sub_category_id', $this->customTourCategoryFilters);
                 });
             })
             ->orderByRaw('CASE WHEN is_sticky = 1 THEN 0 ELSE 1 END, ' . $this->sortField . ' ' . $this->sortDirection)
@@ -503,6 +528,7 @@ class Search extends Component
         $this->reset('filterDurations');
         $this->reset('filterPrices');
         $this->reset('minPrice');
+        $this->reset('customTourCategoryFilters');
         $price = $redisService->get('trip-prices');
         if($price){
             $this->maxPrice = $price->maxPrice;

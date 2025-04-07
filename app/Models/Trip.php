@@ -82,7 +82,7 @@ class Trip extends Model
             ->getAllTrips()
             ->where('agency_id', userAgency('id'))
             ->whereInitialFactory(false)
-            ->select(['id', 'name', 'slug', 'type', 'duration_type', 'duration_value_day', 'hours', 'minutes', 'starting_date_time', 'age_range', 'is_active','is_published', 'description', 'created_at', 'is_sticky'])
+            ->select(['id', 'name', 'slug', 'type', 'duration_type', 'duration_value_day', 'hours', 'minutes', 'starting_date_time', 'age_range', 'is_active','is_published', 'description', 'created_at', 'is_sticky', 'package_type'])
             ->latest();
 
         return app(Pipeline::class)
@@ -285,5 +285,10 @@ class Trip extends Model
     {
         return $this->belongsToMany(RatingReview::class, 'rating_review_trips')
             ->withTimestamps();
+    }
+
+    public function customCategory(): BelongsToMany
+    {
+        return $this->belongsToMany(CustomTourSubCategory::class, 'category_tours', 'trip_id', 'custom_tour_sub_category_id');
     }
 }

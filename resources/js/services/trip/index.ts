@@ -59,6 +59,9 @@ export async function getDuration() {
 export async function getTripActivities() {
     return await Api().get("/get-trip-activities");
 }
+export async function fetchCustomCategories() {
+    return await Api().get("/custom-tour-categories/lists");
+}
 
 export async function getTripDifficulties() {
     return await Api().get("/get-difficulty-level");
