@@ -5,9 +5,8 @@
                 :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
         @endif
 
-        <div class=""></div>
         <button type="button"
-            class="inline-flex items-center justify-center rounded-md p-2.5 text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))]"
+            class="inline-flex items-center justify-center mobile-menu-toggle rounded-md p-2.5 text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))]"
             @click="toggleNav" aria-label="menu">
             <span class="sr-only">Open main menu</span>
             <x-svgs.Bars3IconSvg />
@@ -22,7 +21,7 @@
         <div
             class="fixed left-0 inset-y-0 overflow-y-auto z-[9999] w-full h-screen bg-[rgb(var(--white-color))] px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
             <div class="flex items-center justify-end">
-                <button type="button" class="-m-2.5 rounded-md p-2.5 text-[rgb(var(--base-color-100))]"
+                <button type="button" class="-m-2.5 rounded-md p-2.5 text-[rgb(var(--base-color-100))] hover:text-alert-red "
                     @click="toggleNav" aria-label="close menu">
                     <span class="sr-only">Close menu</span>
                     <x-svgs.CrossSvg aria-hidden="true" />
@@ -50,10 +49,10 @@
                                                     aria-label="{{ $navigation['link'] }}">
                                                     {{ $navigation['name'] }}
                                                 </a>
-                                                <span class="inline-block rotate-180 menu-toggle"
-                                                    x-on:click="showSubmenu = !showSubmenu">
+                                                <button type="button" class="inline-block cursor-pointer p-2.5 touch-manipulation rotate-180 menu-toggle"
+                                                x-on:click="$event.preventDefault();$nextTick(() => showSubmenu = !showSubmenu)">
                                                     <x-svgs.ChevronDownSvg />
-                                                </span>
+                                                </button>
                                             </span>
                                             <ul class="sub-menu" :class="showSubmenu ? 'show-list' : ''" role="list">
                                                 @foreach ($navigation['links'] as $secondLevel)
@@ -67,10 +66,10 @@
                                                                     aria-label="{{ $secondLevel['name'] }}">
                                                                     {{ $secondLevel['name'] }}
                                                                 </a>
-                                                                <span class="inline-block rotate-180 menu-toggle"
-                                                                    x-on:click="secondSubmenu = !secondSubmenu">
+                                                                <button type="button" class="inline-block rotate-180 p-2.5 cursor-pointer touch-manipulation menu-toggle"
+                                                                x-on:click="$event.preventDefault();$nextTick(() => secondSubmenu = !secondSubmenu)">
                                                                     <x-svgs.ChevronDownSvg />
-                                                                </span>
+                                                                </button>
                                                             </span>
                                                             <ul class="sub-menu"
                                                                 :class="secondSubmenu ? 'show-list' : ''"
