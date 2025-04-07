@@ -13,6 +13,7 @@ use App\Models\Payment;
 use App\Models\PaymentGateway;
 use App\Models\Trip;
 use App\Models\TripDate;
+use App\Models\TripPackage;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
 use App\Services\Booking\AcceptedCurrencyService;
@@ -85,7 +86,13 @@ class CheckoutController extends Controller
                 }
             }
         }
-        $trip = Trip::with(["tripExtraServices", 'prices' => fn($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
+
+
+        $trip = Trip::with(["tripExtraServices", 'prices' => function ($q) {
+            $q->whereHas('tripPackage', function ($query) {
+                $query->where('slug', request()->query('pkg'));
+            })->with('groupDiscounts');
+        }, 'defaultImage.image'])
             ->where('slug', $request->query('trip'))
             ->where('agency_id', $agency->id)
             ->where('is_active', 1)
@@ -112,7 +119,11 @@ class CheckoutController extends Controller
             })->values();
         }
 
-        $date = TripDate::with(['prices' => fn($query) => $query->with('groupDiscounts')])
+        $date = TripDate::with(['prices' => function ($q) {
+                $q->whereHas('tripPackage', function ($query) {
+                    $query->where('slug', request()->query('pkg'));
+                })->with('groupDiscounts');
+            }])
             ->where('trip_id', $trip->id)
             ->where('slug', $request->query('reference'))
             ->first();
