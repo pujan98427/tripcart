@@ -50,10 +50,10 @@
                                                     aria-label="{{ $navigation['link'] }}">
                                                     {{ $navigation['name'] }}
                                                 </a>
-                                                <span class="inline-block cursor-pointer p-2.5 touch-manipulation rotate-180 menu-toggle"
+                                                <button type="button" class="inline-block cursor-pointer p-2.5 touch-manipulation rotate-180 menu-toggle"
                                                 x-on:click="$nextTick(() => showSubmenu = !showSubmenu)">
                                                     <x-svgs.ChevronDownSvg />
-                                                </span>
+                                                </button>
                                             </span>
                                             <ul class="sub-menu" :class="showSubmenu ? 'show-list' : ''" role="list">
                                                 @foreach ($navigation['links'] as $secondLevel)
@@ -67,10 +67,10 @@
                                                                     aria-label="{{ $secondLevel['name'] }}">
                                                                     {{ $secondLevel['name'] }}
                                                                 </a>
-                                                                <span class="inline-block rotate-180 p-2.5 cursor-pointer touch-manipulation menu-toggle"
+                                                                <button type="button" class="inline-block rotate-180 p-2.5 cursor-pointer touch-manipulation menu-toggle"
                                                                 x-on:click="$nextTick(() => secondSubmenu = !secondSubmenu)">
                                                                     <x-svgs.ChevronDownSvg />
-                                                                </span>
+                                                                </button>
                                                             </span>
                                                             <ul class="sub-menu"
                                                                 :class="secondSubmenu ? 'show-list' : ''"
