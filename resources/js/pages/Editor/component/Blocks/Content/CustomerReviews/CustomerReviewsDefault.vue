@@ -8,6 +8,7 @@ import GoogleSvg from "@/svgs/GoogleSvg.vue";
 import TripadvisorRating from "@/pages/Reviews/components/TripadvisorRating.vue";
 import TrustpilotRating from "@/pages/Reviews/components/TrustpilotRating.vue";
 import GoogleRating from "@/pages/Reviews/components/GoogleRating.vue";
+import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 
 interface PropsInterface {
     name: string;
@@ -107,6 +108,35 @@ const fetchReviews = async () => {
 onMounted(() => {
     fetchReviews();
 });
+
+const currentSlideIndex = ref(1);
+const slides = ref([]);
+
+const previous = () => {
+    if (currentSlideIndex.value > 1) {
+        currentSlideIndex.value = currentSlideIndex.value - 1;
+    } else {
+        currentSlideIndex.value = slides.value.length;
+    }
+};
+
+const next = () => {
+    if (currentSlideIndex.value < slides.value.length) {
+        currentSlideIndex.value = currentSlideIndex.value + 1;
+    } else {
+        currentSlideIndex.value = 1;
+    }
+};
+
+function changeTab(index) {
+    const platforms = Object.keys(platformReviews);
+    const platformName = platforms[index];
+    if (platformName && platformReviews[platformName]) {
+        slides.value = platformReviews[platformName].data;
+    } else {
+        slides.value = [];
+    }
+}
 </script>
 
 <template>
@@ -126,7 +156,7 @@ onMounted(() => {
                 {{ props.layout_settings[0].value }}
             </h2>
             <p
-                class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+                class="mt-2 sm:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
                 v-if="
                     props.layout_settings &&
                     props.layout_settings[1] &&
@@ -136,8 +166,8 @@ onMounted(() => {
                 {{ props.layout_settings[1].value }}
             </p>
         </div>
-        <div class="container-1320 mx-auto mt-8 md:mt-14">
-            <TabGroup>
+        <div class="container-1320 mx-auto mt-8 sm:mt-14">
+            <TabGroup @change="changeTab">
                 <div class="overflow-hidden">
                     <TabList
                         class="flex gap-3 space-x-1 rounded-[60px] bg-base-100 bg-opacity-[0.02] border border-base-30 p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto small-scroll small-v-scroll"
@@ -190,79 +220,146 @@ onMounted(() => {
                         )"
                         :key="idx"
                         :class="[
+                            'relative w-full overflow-hidden',
                             'ring-white/60 ring-offset-2 ring-offset-blue-400 focus:outline-none focus:ring-2',
                         ]"
                     >
-                        <div
-                            class="sm:columns-2 gap-[22px] lg:columns-3 relative"
+                        <!-- Previous button -->
+                        <button
+                            type="button"
+                            class="sm:hidden h-[calc(100%-32px)] absolute outline-none btn-prev -left-0 top-0 z-[1] flex w-8 text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center"
+                            aria-label="previous slide"
+                            @click="previous"
                         >
-                            <div
-                                v-for="review in platformReview[1].data"
-                                :key="review.id"
-                                class="p-6 bg-white border border-base-30 rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]"
+                            <span
+                                class="flex items-center justify-center -rotate-90 [&>svg]:w-5 [&>svg]:h-5"
                             >
-                                <div class="flex gap-3 items-center">
-                                    <img
-                                        v-if="review.user_avatar"
-                                        :src="review.user_avatar"
-                                        alt="avatar"
-                                        class="rounded-full w-12 h-12 aspect-square"
-                                        loading="lazy"
-                                        width="48"
-                                        height="48"
-                                    />
-                                    <div class="flex flex-col gap-0.5">
-                                        <span
-                                            class="text-base text-base-100 font-semibold leading-7"
-                                            v-if="review.username"
-                                            >{{ review.username }}</span
-                                        >
-                                        <div
-                                            class="relative"
-                                            v-if="review.rating"
-                                        >
-                                            <component
-                                                :is="
-                                                    platformReview[0] ===
-                                                    'Google'
-                                                        ? GoogleRating
-                                                        : platformReview[0] ===
-                                                            'TripAdvisor'
-                                                          ? TripadvisorRating
-                                                          : TrustpilotRating
-                                                "
-                                                :rating="
-                                                    parseFloat(review.rating)
-                                                "
+                                <ChevronDownSvg />
+                            </span>
+                            <span class="sr-only"> Previous </span>
+                        </button>
+                        <!-- Next button -->
+                        <button
+                            type="button"
+                            class="sm:hidden h-[calc(100%-32px)] absolute outline-none btn-next -right-0 top-0 z-[1] flex w-8 text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center"
+                            aria-label="next slide"
+                            @click="next()"
+                        >
+                            <span
+                                class="flex items-center rounded-full rotate-90 [&>svg]:w-5 [&>svg]:h-5"
+                            >
+                                <ChevronDownSvg />
+                            </span>
+                            <span class="sr-only"> Next </span>
+                        </button>
+                        <!-- Reviews slides -->
+                        <div
+                            class="relative w-full sm:columns-2 gap-[22px] lg:columns-3"
+                        >
+                            <template
+                                v-for="(review, index) in platformReview[1]
+                                    .data"
+                                :key="review.id"
+                            >
+                                <div
+                                    :class="[
+                                        currentSlideIndex === index + 1
+                                            ? 'block'
+                                            : 'max-[640px]:hidden',
+                                    ]"
+                                >
+                                    <div
+                                        class="p-8 sm:p-6 bg-white border border-base-30 rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]"
+                                    >
+                                        <div class="flex gap-3 items-center">
+                                            <img
+                                                v-if="review.user_avatar"
+                                                :src="review.user_avatar"
+                                                alt="avatar"
+                                                class="rounded-full w-12 h-12 aspect-square"
+                                                loading="lazy"
+                                                width="48"
+                                                height="48"
                                             />
+                                            <div class="flex flex-col gap-0.5">
+                                                <span
+                                                    class="text-base text-base-100 font-semibold leading-7"
+                                                    v-if="review.username"
+                                                    >{{ review.username }}</span
+                                                >
+                                                <div
+                                                    class="relative"
+                                                    v-if="review.rating"
+                                                >
+                                                    <component
+                                                        :is="
+                                                            platformReview[0] ===
+                                                            'Google'
+                                                                ? GoogleRating
+                                                                : platformReview[0] ===
+                                                                    'TripAdvisor'
+                                                                  ? TripadvisorRating
+                                                                  : TrustpilotRating
+                                                        "
+                                                        :rating="
+                                                            parseFloat(
+                                                                review.rating,
+                                                            )
+                                                        "
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="space-y-2"
+                                            v-if="
+                                                review.title ||
+                                                review.description
+                                            "
+                                        >
+                                            <h3
+                                                class="text-base font-semibold leading-7"
+                                                v-if="review.title"
+                                            >
+                                                {{ review.title }}
+                                            </h3>
+                                            <p
+                                                class="font-normal"
+                                                v-if="review.description"
+                                            >
+                                                {{ review.description }}
+                                            </p>
                                         </div>
                                     </div>
                                 </div>
-                                <div
-                                    class="space-y-2"
-                                    v-if="review.title || review.description"
-                                >
-                                    <h3
-                                        class="text-base font-semibold leading-7"
-                                        v-if="review.title"
-                                    >
-                                        {{ review.title }}
-                                    </h3>
-                                    <p
-                                        class="font-normal"
-                                        v-if="review.description"
-                                    >
-                                        {{ review.description }}
-                                    </p>
-                                </div>
-                            </div>
+                            </template>
+                        </div>
+                        <!-- Indicators -->
+                        <div
+                            class="sm:hidden flex justify-center items-center flex-wrap"
+                        >
+                            <template
+                                v-for="(slide, index) in slides"
+                                :key="index"
+                            >
+                                <button
+                                    class="mx-[3px] box-content rounded-full h-3 w-3 flex-initial cursor-pointer transition-colors shadow-2"
+                                    @click="currentSlideIndex = index + 1"
+                                    :class="[
+                                        currentSlideIndex === index + 1
+                                            ? 'bg-[rgba(var(--primary-color-100),1)]'
+                                            : 'bg-[rgba(var(--primary-color-100),0.4)]',
+                                    ]"
+                                    :aria-label="'slide ' + (index + 1)"
+                                ></button>
+                            </template>
                         </div>
                     </TabPanel>
                 </TabPanels>
             </TabGroup>
         </div>
 
-        <div class="mt-2.5 md:mt-14 text-center max-w-[326px] w-full mx-auto">
+        <div class="mt-8 sm:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
                 v-if="
                     props.layout_settings &&

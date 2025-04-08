@@ -13,13 +13,13 @@
         @endif
         @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
         <p
-            class="mt-2 md:mt-4 text-center textarea-content lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto">
+            class="mt-2 sm:mt-4 text-center textarea-content lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto">
             {!! nl2br(e($layout_settings[1]->value)) !!}
         </p>
         @endif
     </div>
     <div
-        class="container-1320 mx-auto mt-8 md:mt-14">
+        class="container-1320 mx-auto mt-8 sm:mt-14">
         <div x-data="{ selectedTab: '{{ $reviews['tripadvisor']->count() ? 'tripadvisor' : ($reviews['google']->count() ? 'google' : ($reviews['trustpilot']->count() ? 'trustpilot' : 'tripadvisor')) }}' }">
             <div
                 x-on:keydown.right.prevent="$focus.wrap().next()"
@@ -68,7 +68,7 @@
                     class="relative w-full overflow-hidden">
 
                     <!-- Previous button -->
-                    <button type="button" class="md:hidden  h-[calc(100%-32px)] absolute outline-none btn-prev -left-0 top-0 z-[1] flex w-8 text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center" aria-label="previous slide" x-on:click="previous()">
+                    <button type="button" class="sm:hidden  h-[calc(100%-32px)] absolute outline-none btn-prev -left-0 top-0 z-[1] flex w-8 text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center" aria-label="previous slide" x-on:click="previous()">
                         <span
                             class="flex items-center justify-center -rotate-90 [&>svg]:w-5 [&>svg]:h-5">
                             <x-svgs.ChevronDownSvg />
@@ -80,7 +80,7 @@
                     </button>
 
                     <!-- Next button -->
-                    <button type="button" class="md:hidden h-[calc(100%-32px)] absolute outline-none btn-next -right-0 top-0 z-[1] flex w-8 text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center" aria-label="next slide" x-on:click="next()">
+                    <button type="button" class="sm:hidden h-[calc(100%-32px)] absolute outline-none btn-next -right-0 top-0 z-[1] flex w-8 text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center" aria-label="next slide" x-on:click="next()">
                         <span
                             class="flex items-center rounded-full rotate-90 [&>svg]:w-5 [&>svg]:h-5">
                             <x-svgs.ChevronDownSvg />
@@ -92,11 +92,11 @@
                     </button>
 
                     <!-- Reviews slides -->
-                    <div class="relative w-full md:columns-2 gap-[22px] lg:columns-3">
+                    <div class="relative w-full sm:columns-2 gap-[22px] lg:columns-3">
                         <template x-for="(item, index) in slides" :key="index">
                             <div x-show="currentSlideIndex === index + 1"
-                                class="md:!block">
-                                <div class="p-8 md:p-6 bg-white border border-base-30 rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]">
+                                class="sm:!block">
+                                <div class="p-8 sm:p-6 bg-white border border-base-30 rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]">
                                     <div class="flex gap-3 items-center">
                                         <img :src="item.user_avatar" alt="avatar" class="rounded-full w-12 h-12 aspect-square" loading="lazy" width="48" height="48">
                                         <div class="flex flex-col gap-0.5">
@@ -114,7 +114,7 @@
                     </div>
 
                     <!-- Indicators -->
-                    <div class="md:hidden flex justify-center items-center flex-wrap">
+                    <div class="sm:hidden flex justify-center items-center flex-wrap">
                         <template x-for="(slide, index) in slides" :key="index">
                             <button class="mx-[3px] box-content rounded-full h-3 w-3 flex-initial cursor-pointer transition-colors shadow-2"
                                 x-on:click="currentSlideIndex = index + 1"
@@ -128,7 +128,7 @@
         </div>
     </div>
     @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
+    <div class="mt-8 sm:mt-14 text-center max-w-[326px] w-full mx-auto">
         <x-button link="true" href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}" class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn">
             {{ $layout_settings[5]->value }}
         </x-button>
