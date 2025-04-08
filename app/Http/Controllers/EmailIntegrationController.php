@@ -113,7 +113,7 @@ class EmailIntegrationController extends Controller
             return response()->json(['status' => 'success', 'message' => 'Email sent successfully.']);
         } catch (\Exception $e) {
             return response()->json([
-                'status' => 'error', 'message' => 'Failed to send email.', 'error' => $e->getMessage()
+                'status' => 'error', 'message' => $e->getMessage(), 'error' => $e->getMessage()
             ], 400);
         }
     }
