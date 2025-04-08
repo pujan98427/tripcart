@@ -406,7 +406,8 @@ watch(
     color: #dcdfea;
 }
 .faq-editor .codex-editor__redactor{
-    padding-bottom: 100px !important;
+    padding-bottom: 0 !important;
+    min-height: 30px !important;
 }
 </style>
 <style scoped>

@@ -26,6 +26,7 @@ import ValidationError from "@/components/ValidationError.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import GlobalIncludeExclude from "./GlobalIncludeExclude.vue";
+import GlobalFaq from "./GlobalFaq.vue";
 
 const toast = createToaster();
 const submitting = ref(false);
@@ -666,6 +667,9 @@ onBeforeMount(async () => {
                         <!--end whats app-->
                         <GlobalIncludeExclude ref="includeRef" title="Global Cost Include" type="include"  />
                         <GlobalIncludeExclude ref="excludeRef" title="Global Cost Exclude" type="exclude" />
+                        <div class="border-t border-base-30"></div>
+                        <GlobalFaq ref="faqRef" title="Global FAQ" type="faq"  />
+                      
                         <div class="border-t border-base-30"></div>
                         <Button type="submit" classes="py-[11px] px-6 ">
                             <spinner-svg1
