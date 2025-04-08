@@ -24,35 +24,29 @@ class GlobalIncludeExcludeController extends Controller
     public function includes()
     {
         try {
-            $predefinedOrder = [];
+            $predefinedIncludes = collect();
 
             if (request()->has('trip-slug') && !empty(request('trip-slug'))) {
-                $trip = Trip::select('id')->with(['predefinedIncludes' => function($query){
+                $trip = Trip::filterByUserAgency()->select('id')->with(['predefinedIncludes' => function($query){
                     $query->orderBy('order');
                 }])->whereSlug(request('trip-slug'))->first();
 
-                $predefinedOrder = $trip && $trip->predefinedIncludes
-                    ? $trip->predefinedIncludes->pluck('id')->toArray()
-                    : [];
+                $predefinedIncludes = $trip && $trip->predefinedIncludes
+                    ? $trip->predefinedIncludes
+                    : collect();
             }
-            $includes = GlobalIncludes::select('id', 'title', 'order')
+
+            $predefinedIncludeIds = $predefinedIncludes->pluck('id')->toArray();
+            $globalIncludesQuery = GlobalIncludes::select('id', 'title', 'order')
                 ->userAgency()
-                ->orderBy('order', 'asc')
-                ->get();
-            if (!empty($predefinedOrder)) {
-                $includes = $includes->sort(function ($a, $b) use ($predefinedOrder) {
-                    $aIndex = array_search($a->id, $predefinedOrder);
-                    $bIndex = array_search($b->id, $predefinedOrder);
-                    if ($aIndex !== false && $bIndex !== false) {
-                        return $aIndex <=> $bIndex;
-                    } elseif ($aIndex !== false) {
-                        return -1;
-                    } elseif ($bIndex !== false) {
-                        return 1;
-                    }
-                    return $a->order <=> $b->order;
-                })->values();
+                ->orderBy('order', 'asc');
+
+            if (!empty($predefinedIncludeIds)) {
+                $globalIncludesQuery->whereNotIn('id', $predefinedIncludeIds);
             }
+
+            $globalIncludes = $globalIncludesQuery->get();
+            $includes = $predefinedIncludes->merge($globalIncludes);
 
             return ApiResponse::success($includes, "Global include data fetched successfully.", Response::HTTP_OK);
         } catch (\Exception $e) {
@@ -63,35 +57,29 @@ class GlobalIncludeExcludeController extends Controller
     public function excludes()
     {
         try {
-            $predefinedOrder = [];
+            $predefinedExcludes = collect();
 
             if (request()->has('trip-slug') && !empty(request('trip-slug'))) {
-                $trip = Trip::select('id')->with(['predefinedExcludes' => function($query){
+                $trip = Trip::filterByUserAgency()->select('id')->with(['predefinedExcludes' => function($query){
                     $query->orderBy('order');
                 }])->whereSlug(request('trip-slug'))->first();
 
-                $predefinedOrder = $trip && $trip->predefinedExcludes
-                    ? $trip->predefinedExcludes->pluck('id')->toArray()
-                    : [];
+                $predefinedExcludes = $trip && $trip->predefinedExcludes
+                    ? $trip->predefinedExcludes
+                    : collect();
             }
-            $excludes = GlobalExcludes::select('id', 'title', 'order')
+
+            $predefinedExcludeIds = $predefinedExcludes->pluck('id')->toArray();
+            $globalExcludesQuery = GlobalExcludes::select('id', 'title', 'order')
                 ->userAgency()
-                ->orderBy('order', 'asc')
-                ->get();
-            if (!empty($predefinedOrder)) {
-                $excludes = $excludes->sort(function ($a, $b) use ($predefinedOrder) {
-                    $aIndex = array_search($a->id, $predefinedOrder);
-                    $bIndex = array_search($b->id, $predefinedOrder);
-                    if ($aIndex !== false && $bIndex !== false) {
-                        return $aIndex <=> $bIndex;
-                    } elseif ($aIndex !== false) {
-                        return -1;
-                    } elseif ($bIndex !== false) {
-                        return 1;
-                    }
-                    return $a->order <=> $b->order;
-                })->values();
+                ->orderBy('order', 'asc');
+
+            if (!empty($predefinedExcludeIds)) {
+                $globalExcludesQuery->whereNotIn('id', $predefinedExcludeIds);
             }
+
+            $globalExcludes = $globalExcludesQuery->get();
+            $excludes = $predefinedExcludes->merge($globalExcludes);
 
             return ApiResponse::success($excludes, "Global exclude data fetched successfully.", Response::HTTP_OK);
         } catch (\Exception $e) {
