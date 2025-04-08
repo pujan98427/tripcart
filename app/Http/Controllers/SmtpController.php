@@ -10,7 +10,7 @@ class SmtpController extends Controller
 {
     public function index()
     {
-        $integration = auth()->user()->agency()->smtp()->select(['host', 'port', 'username', 'password', 'encryption'])->first();
+        $integration = auth()->user()->agency->smtp()->select(['host', 'port', 'username', 'password', 'encryption'])->first();
         $integration = [
             'host' => $integration->host ?? null,
             'port' => $integration->port ?? null,
