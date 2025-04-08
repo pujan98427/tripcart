@@ -60,9 +60,10 @@ class IncludeExcludeController extends Controller
 
         return ApiResponse::success([
             'includes_excludes' => new IncludeExcludeSingleResource($includes_excludes),
-            'inclusion_type' => $trip->inclusion_type,
-            'predefined_includes' => $trip->predefined_includes,
-            'predefined_excludes' => $trip->predefined_excludes,
+            'inclusion_type' => $trip->inclusion_type??'custom',
+            'exclude_type' => $trip->exclude_type??'custom',
+            'predefined_includes' => $trip->predefined_includes??[],
+            'predefined_excludes' => $trip->predefined_excludes??[],
         ]);
     }
 

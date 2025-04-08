@@ -27,13 +27,16 @@ const { generalTrip, tripCheckerStack, includesExcludes } =
     storeToRefs(tripStore);
 const tripSlug = tripStore.getOldSlug;
 const showdescription = ref(false);
-const includeType = ref('custom');
-const excludeType = ref('custom');
+
 interface validationErrorInterface {
     includes_title: Array<string>;
     includes_list: Array<string>;
     excludes_title: Array<string>;
     excludes_list: Array<string>;
+    inclusion_type: string;
+    exclude_type: string;
+    predefined_includes: Array<string>;
+    predefined_excludes: Array<string>;
 }
 
 const validationError = ref<validationErrorInterface>({
@@ -41,6 +44,10 @@ const validationError = ref<validationErrorInterface>({
     includes_list: [],
     excludes_title: [],
     excludes_list: [],
+    inclusion_type: 'custom',
+    exclude_type: 'custom',
+    predefined_includes: [],
+    predefined_excludes: [],
 });
 
 const emits = defineEmits<{
@@ -75,6 +82,10 @@ const createIncludeExcludes = async (payload: any): void => {
             published_on: generalTrip.value.published_on
                 ? moment(generalTrip.value.published_on).format("YYYY-MM-DD")
                 : "",
+            inclusion_type: includesExcludes.value.inclusion_type,
+            predefined_includes: includesExcludes.value.predefined_includes,
+            exclude_type: includesExcludes.value.exclude_type,
+            predefined_excludes: includesExcludes.value.predefined_excludes,
         });
         if (!is_updated) {
             checkIfTripExists(generalTrip.value.slug);
@@ -110,7 +121,13 @@ const getIncludesExcludes = async () => {
         showdescription.value = true;
         const res = response.data.data.includes_excludes;
         if (res !== null) {
-            includesExcludes.value = res;
+            includesExcludes.value = {
+                ...res,
+                inclusion_type: response.data.data.inclusion_type ?? 'custom',
+                exclude_type: response.data.data.exclude_type ?? 'custom',
+                predefined_includes: response.data.data.predefined_includes ?? [],
+                predefined_excludes: response.data.data.predefined_excludes ?? [],
+            };
         }
     } catch (error) {}
 };
@@ -125,6 +142,23 @@ const fetchGlobalExcludes = async () => {
         const response = await getGlobalExclude();
         globalExcludes.value = response.data.data;
     } catch (error) {}
+};
+const togglePredefinedInclude = (id: any) => {
+    const index = includesExcludes.value.predefined_includes.indexOf(id);
+    if (index !== -1) {
+        includesExcludes.value.predefined_includes.splice(index, 1);
+    } else {
+        includesExcludes.value.predefined_includes.push(id);
+    }
+};
+
+const togglePredefinedExclude = (id: any) => {
+    const index = includesExcludes.value.predefined_excludes.indexOf(id);
+    if (index !== -1) {
+        includesExcludes.value.predefined_excludes.splice(index, 1);
+    } else {
+        includesExcludes.value.predefined_excludes.push(id);
+    }
 };
 
 
@@ -216,7 +250,7 @@ watch(
                                         class="hidden peer"
                                         type="radio"
                                         :value="'custom'"
-                                        v-model="includeType"
+                                        v-model="includesExcludes.inclusion_type"
                                     />
                                     <label
                                         for="include_type_custom"
@@ -232,7 +266,7 @@ watch(
                                         class="hidden peer"
                                         type="radio"
                                         :value="'predefined'"
-                                        v-model="includeType"
+                                        v-model="includesExcludes.inclusion_type"
                                     />
                                     <label
                                         for="include_type_predefined"
@@ -242,7 +276,7 @@ watch(
                                     </label>
                                 </span>
                             </fieldset>
-                            <div class="mt-4 -ml-4" v-if="showdescription && includeType == 'custom'">
+                            <div class="mt-4 -ml-4" v-if="showdescription && includesExcludes.inclusion_type == 'custom'">
                                 <Editor
                                     :note="includesExcludes.includes_list"
                                     @saveNote="
@@ -261,10 +295,10 @@ watch(
                                     }"
                                 />
                             </div>
-                            <div class="mt-4 " v-if="includeType == 'predefined'">
+                            <div class="mt-4 " v-if="includesExcludes.inclusion_type == 'predefined'">
                                 <ul class="space-y-4">
                                     <li class="flex items-center gap-2" v-for="include in globalIncludes" :key="include.id">
-                                        <CheckBox />
+                                        <CheckBox @click.prevent="togglePredefinedInclude(include.id)" :checked="includesExcludes.predefined_includes.includes(include.id)" />
                                         <span>
                                             {{ include.title }}
                                         </span>
@@ -327,7 +361,7 @@ watch(
                                         class="hidden peer"
                                         type="radio"
                                         value="custom"
-                                        v-model="excludeType"
+                                        v-model="includesExcludes.exclude_type"
                                     />
                                     <label
                                         for="exclude_type_custom"
@@ -343,7 +377,7 @@ watch(
                                         class="hidden peer"
                                         type="radio"
                                         value="predefined"
-                                        v-model="excludeType"
+                                        v-model="includesExcludes.exclude_type"
                                     />
                                     <label
                                         for="exclude_type_predefined"
@@ -353,7 +387,7 @@ watch(
                                     </label>
                                 </span>
                             </fieldset>
-                            <div class="mt-4 -ml-4" v-if="showdescription && excludeType == 'custom'">
+                            <div class="mt-4 -ml-4" v-if="showdescription && includesExcludes.exclude_type == 'custom'">
                                 <Editor
                                     :note="includesExcludes.excludes_list"
                                     @saveNote="
@@ -371,10 +405,10 @@ watch(
                                     }"
                                 />
                             </div>
-                            <div class="mt-4" v-if="excludeType == 'predefined'">
+                            <div class="mt-4" v-if="includesExcludes.exclude_type == 'predefined'">
                                 <ul class="space-y-4">
                                     <li class="flex items-baseline gap-2" v-for="exclude in globalExcludes" :key="exclude.id">
-                                        <CheckBox />
+                                        <CheckBox @click.prevent="togglePredefinedExclude(exclude.id)" :checked="includesExcludes.predefined_excludes.includes(exclude.id)" />
                                         <span>
                                             {{ exclude.title }}
                                         </span>
