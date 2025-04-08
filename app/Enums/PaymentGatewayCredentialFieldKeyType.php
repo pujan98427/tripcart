@@ -17,4 +17,5 @@ enum PaymentGatewayCredentialFieldKeyType: string
     case PAP_INFO = 'pap_info';
     case OPR_KEY = 'opr_key';
     case KEY_ID = 'key_id';
+    case MERCHANT_ID = 'merchant_id';
 }
