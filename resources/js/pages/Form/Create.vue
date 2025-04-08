@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, computed } from "vue";
+import { ref, onMounted, computed, watch } from "vue";
 import ListLoader from "@/components/ListLoader.vue";
 import Header from "./Header.vue";
 import Layout from "@/layouts/Layout.vue";
@@ -45,6 +45,10 @@ const selectedMenu = (menu: string) => {
 function toggleProfileControl() {
     ProfileControl.value = !ProfileControl.value;
 }
+
+watch(() => accountStore.companyProfile.id, async () => {
+    await formStore.getFormAddress(accountStore.companyProfile.id);
+});
 </script>
 
 <template>
