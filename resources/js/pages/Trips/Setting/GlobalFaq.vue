@@ -13,6 +13,7 @@ import DeleteModal from "@/components/DeleteModal.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import Accordion from "@/components/Accordion.vue";
 import Editor from "@/components/Editor.vue";
+import { saveGlobalFaq, getGlobalFaqs, deleteGlobalFaq } from "@/services/global-faq";
 const toast = createToaster();
 const loading = ref(false);
 const drag = ref(false);
@@ -70,15 +71,8 @@ const arrangeItems = () => {
     }));
 };
 
-// Update FAQ question
-const updateQuestion = (index: number, value: string) => {
-    if (items.value[index]) {
-        items.value[index].question = value;
-    }
-};
-
 // Update FAQ answer
-const updateAnswer = (index: number, value: string) => {
+const updateAnswer = (index: number, value: any) => {
     if (items.value[index]) {
         items.value[index].answer = value;
     }
@@ -87,11 +81,10 @@ const updateAnswer = (index: number, value: string) => {
 const saveFaqs = async () => {
     try {
         loading.value = true;
-        alert("saveFaqs");
-        // API call would go here
-        toast.success("FAQs saved successfully");
+        const response = await saveGlobalFaq({faqs: items.value});
+        console.log("FAQs saved successfully", response.data);
     } catch (error) {
-        toast.error("Failed to save FAQs");
+        console.log("Failed to save FAQs");
     } finally {
         loading.value = false;
     }
@@ -252,7 +245,7 @@ defineExpose({
                                                                         :note="
                                                                             element.answer
                                                                         "
-                                                                        @update:note="
+                                                                        @saveNote="
                                                                             (
                                                                                 value,
                                                                             ) =>

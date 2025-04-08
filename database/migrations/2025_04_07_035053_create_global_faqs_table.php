@@ -14,6 +14,7 @@ return new class extends Migration
     {
         Schema::create('global_faqs', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('agency_id')->constrained('agencies')->cascadeOnDelete();
             $table->string('faqable_type')->default(Faq::class);
             $table->string('faqable_id');
             $table->integer('order')->default(0);
