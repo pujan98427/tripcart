@@ -24,15 +24,13 @@ class GlobalIncludeExcludeController extends Controller
     public function includes()
     {
         try {
-            $tripSlug = request()->has('trip-slug') ? request('trip-slug') : null;
+            $tripSlug = request('trip-slug', null);
             $predefinedIncludes = $tripSlug ? $this->getPredefinedItems($tripSlug, 'predefinedIncludes') : collect();
 
             $globalIncludes = GlobalIncludes::select('id', 'title', 'order')
                 ->userAgency()
-                ->orderBy('order', 'asc')
-                ->when($predefinedIncludes->isNotEmpty(), function ($query) use ($predefinedIncludes) {
-                    $query->whereNotIn('id', $predefinedIncludes->pluck('id')->toArray());
-                })
+                ->orderBy('order')
+                ->when($predefinedIncludes->isNotEmpty(), fn($query) => $query->whereNotIn('id', $predefinedIncludes->pluck('id')))
                 ->get();
 
             $includes = $tripSlug ? $predefinedIncludes->merge($globalIncludes) : $globalIncludes;
@@ -46,15 +44,13 @@ class GlobalIncludeExcludeController extends Controller
     public function excludes()
     {
         try {
-            $tripSlug = request()->has('trip-slug') ? request('trip-slug') : null;
+            $tripSlug = request('trip-slug', null);
             $predefinedExcludes = $tripSlug ? $this->getPredefinedItems($tripSlug, 'predefinedExcludes') : collect();
 
             $globalExcludes = GlobalExcludes::select('id', 'title', 'order')
                 ->userAgency()
-                ->orderBy('order', 'asc')
-                ->when($predefinedExcludes->isNotEmpty(), function ($query) use ($predefinedExcludes) {
-                    $query->whereNotIn('id', $predefinedExcludes->pluck('id')->toArray());
-                })
+                ->orderBy('order')
+                ->when($predefinedExcludes->isNotEmpty(), fn($query) => $query->whereNotIn('id', $predefinedExcludes->pluck('id')))
                 ->get();
 
             $excludes = $tripSlug ? $predefinedExcludes->merge($globalExcludes) : $globalExcludes;
