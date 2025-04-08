@@ -58,6 +58,7 @@ class CustomerReviewBlockSeeder extends Seeder
                     "text" => "Reviews per Row",
                     "value"=>3,
                     "default"=>3,
+                    "max"=>4,
                     "classes"=>'border-b my-4',
                 ],
                 [
@@ -94,7 +95,29 @@ class CustomerReviewBlockSeeder extends Seeder
                     "name" => "background_color",
                     "value" => "#FFFFFF",
                     "default" => "#FFFFFF",
-                    "classes" => 'py-3',
+                    "classes" => 'border-b my-4',
+                ],
+                [
+                    "type"=>"slider",
+                    "text" => "Padding",
+                    "name"=>"padding",
+                    "options" => [
+                        "top" => ["text" => "Top", "value" => 16, "default"=>16,"name"=>"padding"],
+                        "right" => ["text" => "Right", "value" => 16, "default"=>16,"name"=>"padding"],
+                        "bottom" => ["text" => "Bottom", "value" => 16, "default"=>16,"name"=>"padding"],
+                        "left" => ["text" => "Left", "value" => 16, "default"=>16,"name"=>"padding"],
+                    ],
+                    "classes"=>'border-b my-4',
+                ],
+                [
+                    "type"=>"slider",
+                    "text" => "Margin",
+                    "name"=>"margin",
+                    "options" => [
+                        "top" => ["text" => "Top", "value" => 16, "default"=>16,"name"=>"margin"],
+                        "bottom" => ["text" => "Bottom", "value" => 16, "default"=>16,"name"=>"margin"],
+                    ],
+                    "classes"=>'border-b my-4',
                 ],
                 // Add more style settings as needed
             ]),
