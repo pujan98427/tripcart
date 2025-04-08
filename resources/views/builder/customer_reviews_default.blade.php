@@ -33,7 +33,7 @@
                     x-on:keydown.right.prevent="$focus.wrap().next()"
                     x-on:keydown.left.prevent="$focus.wrap().previous()"
                     class="overflow-hidden">
-                    <div class="flex gap-3 space-x-1 rounded-[60px] bg-[rgb(var(--base-color-10))] border border-bg-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto">
+                    <div class="flex gap-3 space-x-1 rounded-[60px] bg-[#FAFAFB] border border-bg-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto">
                         @foreach ($reviews as $key => $review)
                         <button x-on:click="selectedTab = '{{ $key }}'" x-bind:aria-selected="selectedTab === '{{ $key }}'" x-bind:tabindex="selectedTab === '{{ $key }}' ? '0' : '-1'" x-bind:class="selectedTab === '{{ $key }}' ? 'bg-white shadow-2 text-[rgb(var(--base-color-100))]' : 'text-[rgba(var(--base-color-100),0.5)] hover:bg-white hover:shadow-2 hover:text-[rgb(var(--base-color-100))]'" class="snap-center whitespace-nowrap w-full rounded-[60px] py-2 px-4 text-sm flex items-center justify-center gap-2 focus:bg-white" type="button" role="tab" aria-controls="tabpanel{{ $key }}">
                             @if ($key == "google")

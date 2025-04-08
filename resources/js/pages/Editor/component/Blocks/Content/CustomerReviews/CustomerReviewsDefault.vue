@@ -429,7 +429,7 @@ function changeTab(index: number) {
                 <TabGroup @change="changeTab">
                     <div class="overflow-hidden">
                         <TabList
-                            class="flex gap-3 space-x-1 rounded-[60px] bg-base-100 bg-opacity-[0.02] border border-base-30 p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto small-scroll small-v-scroll"
+                            class="flex gap-3 space-x-1 rounded-[60px] bg-[#FAFAFB] border border-base-30 p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto small-scroll small-v-scroll"
                         >
                             <Tab
                                 v-for="platformReview in Object.keys(
