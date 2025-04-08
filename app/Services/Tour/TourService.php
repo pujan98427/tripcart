@@ -47,8 +47,12 @@ class TourService
             'ratingReviews',
             'packages.tripPrices.TripPriceCategory',
             'packages.galleries',
-            'predefinedIncludes',
-            'predefinedExcludes'
+            'predefinedIncludes'=>function($query){
+                $query->orderBy('order');
+            },
+            'predefinedExcludes'=>function($query){
+                $query->orderBy('order');
+            }
             ]);
     }
 

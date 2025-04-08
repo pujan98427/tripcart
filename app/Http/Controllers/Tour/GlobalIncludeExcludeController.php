@@ -9,9 +9,14 @@ use App\Models\Tour\GlobalIncludes;
 use Illuminate\Http\Request;
 use App\Response\ApiResponse;
 use Symfony\Component\HttpFoundation\Response;
-
+use App\Services\Redis\Agency\RedisService;
 class GlobalIncludeExcludeController extends Controller
 {
+    protected RedisService $redisService;
+    public function __construct()
+    {
+        $this->redisService = new RedisService();
+    }
     public function includes()
     {
         try {
@@ -48,6 +53,7 @@ class GlobalIncludeExcludeController extends Controller
                     }
                 }
             }
+            $this->redisService->flushAll();
             return ApiResponse::successObject([], "Global include data saved successfully.", Response::HTTP_OK);
         } catch (\Exception $e) {
             return ApiResponse::error([], 'Failed to save global include data.');
@@ -70,6 +76,7 @@ class GlobalIncludeExcludeController extends Controller
                     }
                 }
             }
+            $this->redisService->flushAll();
             return ApiResponse::successObject([], "Global exclude data saved successfully.", Response::HTTP_OK);
         } catch (\Exception $e) {
             return ApiResponse::error([], 'Failed to save global exclude data.');
