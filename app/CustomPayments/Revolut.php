@@ -96,6 +96,10 @@ class Revolut extends Payment
                         onError(error) {
                             // Handle payment error
                             window.location.href = "{$failUrl}";
+                        },
+                        onCancel() {
+                            // Handle close button click
+                            window.location.href = "{$failUrl}";
                         }
                     });
                 }).catch(function(error) {
