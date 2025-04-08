@@ -10,114 +10,114 @@ import TrustpilotRating from "@/pages/Reviews/components/TrustpilotRating.vue";
 import GoogleRating from "@/pages/Reviews/components/GoogleRating.vue";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 
-const defaultLayoutSettings = ref([
-    {
-        type: "text",
-        name: "title",
-        text: "Title",
-        value: "Trusted by Thousands of Explorers",
-        classes: "my-2",
-    },
-    {
-        type: "description",
-        name: "description",
-        text: "Description",
-        value: "Hear directly from our travelers - real experiences, honest feedback, and memories that last a lifetime.",
-        classes: "border-b my-4",
-    },
-    {
-        type: "select",
-        name: "review_platforms",
-        text: "Review Platforms",
-        value: "custom",
-        options: ["custom"],
-        platform_id: null,
-        classes: "my-4",
-    },
-    {
-        type: "slider",
-        name: "no_of_reviews",
-        text: "No. of Reviews",
-        value: 6,
-        default: 6,
-        max: 12,
-        classes: "my-4",
-    },
-    {
-        type: "slider",
-        name: "reviews_per_row",
-        text: "Reviews per Row",
-        value: 3,
-        default: 3,
-        max: 4,
-        classes: "border-b my-4",
-    },
-    {
-        type: "text",
-        name: "button_label",
-        text: "Button Label",
-        value: "View All Reviews",
-        classes: "my-2",
-    },
-    {
-        type: "url",
-        name: "button_url",
-        text: "Button URL",
-        value: null,
-        classes: "border-b my-4",
-    },
-]);
+// const defaultLayoutSettings = ref([
+//     {
+//         type: "text",
+//         name: "title",
+//         text: "Title",
+//         value: "Trusted by Thousands of Explorers",
+//         classes: "my-2",
+//     },
+//     {
+//         type: "description",
+//         name: "description",
+//         text: "Description",
+//         value: "Hear directly from our travelers - real experiences, honest feedback, and memories that last a lifetime.",
+//         classes: "border-b my-4",
+//     },
+//     {
+//         type: "select",
+//         name: "review_platforms",
+//         text: "Review Platforms",
+//         value: "custom",
+//         options: ["custom"],
+//         platform_id: null,
+//         classes: "my-4",
+//     },
+//     {
+//         type: "slider",
+//         name: "no_of_reviews",
+//         text: "No. of Reviews",
+//         value: 6,
+//         default: 6,
+//         max: 12,
+//         classes: "my-4",
+//     },
+//     {
+//         type: "slider",
+//         name: "reviews_per_row",
+//         text: "Reviews per Row",
+//         value: 3,
+//         default: 3,
+//         max: 4,
+//         classes: "border-b my-4",
+//     },
+//     {
+//         type: "text",
+//         name: "button_label",
+//         text: "Button Label",
+//         value: "View All Reviews",
+//         classes: "my-2",
+//     },
+//     {
+//         type: "url",
+//         name: "button_url",
+//         text: "Button URL",
+//         value: null,
+//         classes: "border-b my-4",
+//     },
+// ]);
 
-const defaultStyleSettings = ref([
-    {
-        type: "selection_option",
-        text: "Button Type",
-        name: "button_type",
-        value: "ghost",
-        options: {
-            filled: {
-                text: "Filled",
-                value: null,
-            },
-            ghost: {
-                text: "Ghost",
-                value: null,
-            },
-        },
-        classes: "border-b my-4",
-    },
-    {
-        type: "color_picker",
-        text: "Background Color",
-        name: "background_color",
-        value: "#FFFFFF",
-        default: "#FFFFFF",
-        classes: "py-3",
-    },
-    {
-        type: "slider",
-        text: "Padding",
-        name: "padding",
-        options: {
-            top: { text: "Top", value: 24, default: 24, name: "padding" },
-            right: { text: "Right", value: 24, default: 24, name: "padding" },
-            bottom: { text: "Bottom", value: 24, default: 24, name: "padding" },
-            left: { text: "Left", value: 24, default: 24, name: "padding" },
-        },
-        classes: "border-b my-4",
-    },
-    {
-        type: "slider",
-        text: "Margin",
-        name: "margin",
-        options: {
-            top: { text: "Top", value: 24, default: 24, name: "margin" },
-            bottom: { text: "Bottom", value: 24, default: 24, name: "margin" },
-        },
-        classes: "border-b my-4",
-    },
-    // Add more style settings as needed
-]);
+// const defaultStyleSettings = ref([
+//     {
+//         type: "selection_option",
+//         text: "Button Type",
+//         name: "button_type",
+//         value: "ghost",
+//         options: {
+//             filled: {
+//                 text: "Filled",
+//                 value: null,
+//             },
+//             ghost: {
+//                 text: "Ghost",
+//                 value: null,
+//             },
+//         },
+//         classes: "border-b my-4",
+//     },
+//     {
+//         type: "color_picker",
+//         text: "Background Color",
+//         name: "background_color",
+//         value: "#FFFFFF",
+//         default: "#FFFFFF",
+//         classes: "py-3",
+//     },
+//     {
+//         type: "slider",
+//         text: "Padding",
+//         name: "padding",
+//         options: {
+//             top: { text: "Top", value: 24, default: 24, name: "padding" },
+//             right: { text: "Right", value: 24, default: 24, name: "padding" },
+//             bottom: { text: "Bottom", value: 24, default: 24, name: "padding" },
+//             left: { text: "Left", value: 24, default: 24, name: "padding" },
+//         },
+//         classes: "border-b my-4",
+//     },
+//     {
+//         type: "slider",
+//         text: "Margin",
+//         name: "margin",
+//         options: {
+//             top: { text: "Top", value: 24, default: 24, name: "margin" },
+//             bottom: { text: "Bottom", value: 24, default: 24, name: "margin" },
+//         },
+//         classes: "border-b my-4",
+//     },
+//     // Add more style settings as needed
+// ]);
 
 interface PropsInterface {
     name: string;
@@ -128,6 +128,7 @@ interface PropsInterface {
 }
 
 interface Style {
+    reviewsPerRow: string;
     buttonType: string;
     sectionBackgroundColor: string;
     paddingTop: string;
@@ -146,6 +147,10 @@ interface Reviews {
     };
 }
 
+interface Layout {
+    noOfReviews: string;
+}
+
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
     index: 0,
@@ -155,6 +160,12 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 
 const styles = reactive<Style>({
+    reviewsPerRow:
+        props.layout_settings &&
+        props.layout_settings[4] &&
+        props.layout_settings[4].value
+            ? props.layout_settings[4].value
+            : 3,
     buttonType:
         props.style_settings &&
         props.style_settings[0] &&
@@ -205,9 +216,30 @@ const styles = reactive<Style>({
             : "24px",
 });
 
+const layouts = reactive<Layout>({
+    noOfReviews:
+        props.layout_settings &&
+        props.layout_settings[3] &&
+        props.layout_settings[3].value
+            ? props.layout_settings[3].value
+            : 6,
+});
+
 watch(
     props,
     () => {
+        layouts.noOfReviews =
+            props.layout_settings &&
+            props.layout_settings[3] &&
+            props.layout_settings[3].value
+                ? props.layout_settings[3].value
+                : 6;
+        styles.reviewsPerRow =
+            props.layout_settings &&
+            props.layout_settings[4] &&
+            props.layout_settings[4].value
+                ? props.layout_settings[4].value
+                : 3;
         styles.sectionBackgroundColor =
             props.style_settings &&
             props.style_settings[1] &&
@@ -256,6 +288,7 @@ watch(
             props.style_settings[3].options
                 ? props.style_settings[3].options["bottom"].value + "px"
                 : "24px";
+        filters.value.perPage = layouts.noOfReviews;
         fetchReviews();
     },
     { deep: true },
@@ -359,6 +392,7 @@ function changeTab(index: number) {
             --sectionBackgroundColor:{{styles.sectionBackgroundColor}};
             --sectionPadding:{{styles.paddingTop}} {{styles.paddingRight}} {{styles.paddingBottom}} {{styles.paddingLeft}};
             --sectionMargin:{{styles.marginTop}} auto {{styles.marginBottom}} auto;
+            --reviewsPerRow:{{styles.reviewsPerRow}};
         }
     </component>
     <div class="m-[var(--section-spacing)] relative customer-reviews-section">
@@ -475,7 +509,7 @@ function changeTab(index: number) {
                             </button>
                             <!-- Reviews slides -->
                             <div
-                                class="relative w-full sm:columns-2 gap-[22px] lg:columns-3"
+                                class="relative w-full sm:columns-2 gap-[22px] lg:columns-[var(--reviewsPerRow)]"
                             >
                                 <template
                                     v-for="(review, index) in platformReview[1]

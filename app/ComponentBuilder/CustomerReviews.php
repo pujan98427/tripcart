@@ -30,7 +30,7 @@ class CustomerReviews extends ComponentBuilder
                 ->with('images')
                 ->where('type', $platform)
                 ->latest()
-                ->limit(6)
+                ->limit($layout_settings[3]->value)
                 ->get()
                 ->map(function ($review) use ($platform) {
                     $component = match ($platform) {

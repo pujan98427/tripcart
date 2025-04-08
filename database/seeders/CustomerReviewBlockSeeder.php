@@ -41,7 +41,7 @@ class CustomerReviewBlockSeeder extends Seeder
                         "custom"
                     ],
                     "platform_id"=> null,
-                    "classes"=> 'my-4',
+                    "classes"=> 'border-b my-4',
                 ],
                 [
                     "type"=>"slider",

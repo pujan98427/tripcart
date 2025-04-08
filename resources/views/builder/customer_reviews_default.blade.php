@@ -1,6 +1,7 @@
 <style>
     [id='userBlockLayout-{{ $componentIndex }}'] {
         --sectionBackgroundColor: {{ $style_settings && $style_settings[1] && $style_settings[1]->value ? $style_settings[1]->value : "#f2f7fc" }};
+        --reviewsPerRow: {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value ? $layout_settings[4]->value : "3" }};
     }
 </style>
 
@@ -90,7 +91,7 @@
                             </span>
                         </button>
                         <!-- Reviews slides -->
-                        <div class="relative w-full sm:columns-2 gap-[22px] lg:columns-3">
+                        <div class="relative w-full sm:columns-2 gap-[22px] lg:columns-[var(--reviewsPerRow)]">
                             <template x-for="(item, index) in slides" :key="index">
                                 <div x-show="currentSlideIndex === index + 1"
                                     class="sm:!block">
