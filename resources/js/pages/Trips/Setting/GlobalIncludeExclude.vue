@@ -195,18 +195,27 @@ defineExpose({
                                 appear
                             >
                                 <td
-                                    class="px-6 py-4 font-medium text-base-100 text-left align-middle xl:w-[50%] whitespace-nowrap"
+                                    class="px-6 py-4 font-medium text-base-100 text-left align-middle  "
                                 >
                                 <span
                                         class="text-base-50 handle hover:text-primary-100 absolute left-0 top-2/4 -translate-x-2/4 -translate-y-2/4 bg-white cursor-pointer"
                                     >
                                         <DragSvg />
                                     </span>
-                                    <Input
-                                        class="min-w-[200px]"
+                                    <!-- <Input
+                                        class="min-w-[200px] [field-sizing:content] "
                                         placeholder="Enter item title"
                                         v-model="element.title"
-                                    />
+                                    /> -->
+                                    <div
+                                        class="rounded shadow-1 customFocus max-w-[700px] focus:border-primary-100 outline-none border border-base-30 w-full text-base-100 placeholder-base-50 text-sm py-2.5 px-4  "
+                                        contenteditable="true"
+                                        @input="element.title = ($event.target as HTMLInputElement).value"
+                                        placeholder="Enter item title"
+                                    >
+                                        {{ element.title }}
+                                    </div>
+                                    
                                 </td>
 
                                 <td class="px-6 py-4 text-right">

@@ -373,7 +373,7 @@ watch(
                             </div>
                             <div class="mt-4" v-if="excludeType == 'predefined'">
                                 <ul class="space-y-4">
-                                    <li class="flex items-center gap-2" v-for="exclude in globalExcludes" :key="exclude.id">
+                                    <li class="flex items-baseline gap-2" v-for="exclude in globalExcludes" :key="exclude.id">
                                         <CheckBox />
                                         <span>
                                             {{ exclude.title }}
