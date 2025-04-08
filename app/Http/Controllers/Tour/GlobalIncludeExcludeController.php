@@ -24,8 +24,8 @@ class GlobalIncludeExcludeController extends Controller
     public function includes()
     {
         try {
-            $tripSlug = request('trip-slug');
-            $predefinedIncludes = $this->getPredefinedItems($tripSlug, 'predefinedIncludes');
+            $tripSlug = request()->has('trip-slug') ? request('trip-slug') : null;
+            $predefinedIncludes = $tripSlug ? $this->getPredefinedItems($tripSlug, 'predefinedIncludes') : collect();
 
             $globalIncludes = GlobalIncludes::select('id', 'title', 'order')
                 ->userAgency()
@@ -35,7 +35,7 @@ class GlobalIncludeExcludeController extends Controller
                 })
                 ->get();
 
-            $includes = $predefinedIncludes->merge($globalIncludes);
+            $includes = $tripSlug ? $predefinedIncludes->merge($globalIncludes) : $globalIncludes;
 
             return ApiResponse::success($includes, "Global include data fetched successfully.", Response::HTTP_OK);
         } catch (\Exception $e) {
@@ -46,8 +46,8 @@ class GlobalIncludeExcludeController extends Controller
     public function excludes()
     {
         try {
-            $tripSlug = request('trip-slug');
-            $predefinedExcludes = $this->getPredefinedItems($tripSlug, 'predefinedExcludes');
+            $tripSlug = request()->has('trip-slug') ? request('trip-slug') : null;
+            $predefinedExcludes = $tripSlug ? $this->getPredefinedItems($tripSlug, 'predefinedExcludes') : collect();
 
             $globalExcludes = GlobalExcludes::select('id', 'title', 'order')
                 ->userAgency()
@@ -57,7 +57,7 @@ class GlobalIncludeExcludeController extends Controller
                 })
                 ->get();
 
-            $excludes = $predefinedExcludes->merge($globalExcludes);
+            $excludes = $tripSlug ? $predefinedExcludes->merge($globalExcludes) : $globalExcludes;
 
             return ApiResponse::success($excludes, "Global exclude data fetched successfully.", Response::HTTP_OK);
         } catch (\Exception $e) {
