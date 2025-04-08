@@ -140,9 +140,9 @@ class TripResource extends JsonResource
             'includeExcludes'    => $this->include_excludes ?
                 [
                     'includes_title' => $this->include_excludes->includes_title ?? ($this->listHasItems($this->include_excludes->includes_list) ? 'Includes' : null),
-                    'includes_list'  => $this->include_excludes->includes_list,
+                    'includes_list'  => $this->inclusion_type=='custom' ? $this->include_excludes->includes_list : $this->predefinedInclusions(),
                     'excludes_title' => $this->include_excludes->excludes_title ?? ($this->listHasItems($this->include_excludes->excludes_list) ? 'Excludes' : null),
-                    'excludes_list'  => $this->include_excludes->excludes_list,
+                    'excludes_list'  => $this->exclude_type=='custom' ? $this->include_excludes->excludes_list : $this->predefinedExclusions(),
                 ]
                 : null,
             'faq_section_title'  => $this->faq_section_title,
@@ -294,5 +294,46 @@ class TripResource extends JsonResource
         $list = json_decode($excludes_list);
 //        return $list && count($list->blocks[0]->data->items) > 0;
         return $list && count(array_filter($list->blocks[0]->data->items, fn($item) => $item !== null)) > 0;
+    }
+    private function predefinedInclusions(): string
+    {
+        $items = $this->predefinedIncludes ? $this->predefinedIncludes->pluck('title')->toArray() : [];
+        $blocks = array_map(function($item) {
+            return [
+                "id" => uniqid(),
+                "type" => "unorderedList",
+                "data" => [
+                    "style" => "unordered",
+                    "items" => [$item]
+                ]
+            ];
+        }, $items);
+
+        return $blocks ? json_encode([
+            "time" => now()->timestamp,
+            "blocks" => $blocks,
+            "version" => "2.30.6"
+        ]) : '';
+    }
+
+    private function predefinedExclusions(): string
+    {
+        $items = $this->predefinedExcludes ? $this->predefinedExcludes->pluck('title')->toArray() : [];
+        $blocks = array_map(function($item) {
+            return [
+                "id" => uniqid(),
+                "type" => "unorderedList",
+                "data" => [
+                    "style" => "unordered",
+                    "items" => [$item]
+                ]
+            ];
+        }, $items);
+
+        return $blocks ? json_encode([
+            "time" => now()->timestamp,
+            "blocks" => $blocks,
+            "version" => "2.30.6"
+        ]) : '';
     }
 }

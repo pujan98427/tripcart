@@ -46,7 +46,9 @@ class TourService
             'customBookingLink',
             'ratingReviews',
             'packages.tripPrices.TripPriceCategory',
-            'packages.galleries'
+            'packages.galleries',
+            'predefinedIncludes',
+            'predefinedExcludes'
             ]);
     }
 
