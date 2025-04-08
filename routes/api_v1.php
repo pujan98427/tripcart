@@ -508,6 +508,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('invoices/{id}/download', [InvoiceController::class, 'pdf'])->middleware('throttle:export');
         Route::get('upcoming', [InvoiceController::class, 'upcoming']);
         Route::post('/cancel-subscription', [StripeCheckoutController::class, 'cancelSubscription']);
+        Route::post('/update-subscription', [StripeCheckoutController::class, 'updateSubscription']);
     });
 
     /**
@@ -610,7 +611,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::post('/import/trips', [\App\Http\Controllers\ImportController::class, 'importTrips']);
     Route::post('/fetch-data', [\App\Http\Controllers\ImportController::class, 'fetchPostPageData']);
     Route::post('/fetch-tour-data', [\App\Http\Controllers\ImportController::class, 'fetchTourData']);
-    
+
 
     Route::prefix('altitude-chart')
         ->as('altitude-chart.')
@@ -633,4 +634,3 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
 Route::prefix('reviews')->group(function () {
     Route::get('/loadmore', [ReviewController::class, 'loadMoreReviews'])->name('reviews.loadmore');
 });
-

@@ -446,7 +446,7 @@ function PostTitle(text) {
                             <h2
                                 class="text-48 openInput postTitle"
                                 contenteditable="true"
-                                @input="PostTitle($event.target.innerText)"
+                                @blur="PostTitle($event.target.innerText)"
                                 autofocus
                             >
                                 {{ formData.title }}
