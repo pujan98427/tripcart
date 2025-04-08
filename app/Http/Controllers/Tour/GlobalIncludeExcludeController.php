@@ -6,21 +6,54 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Tour\GlobalIncludeExcludeRequest;
 use App\Models\Tour\GlobalExcludes;
 use App\Models\Tour\GlobalIncludes;
+use App\Models\Trip;
 use Illuminate\Http\Request;
 use App\Response\ApiResponse;
 use Symfony\Component\HttpFoundation\Response;
 use App\Services\Redis\Agency\RedisService;
+
 class GlobalIncludeExcludeController extends Controller
 {
     protected RedisService $redisService;
+
     public function __construct()
     {
         $this->redisService = new RedisService();
     }
+
     public function includes()
     {
         try {
-            $includes = GlobalIncludes::select('id', 'title', 'order')->userAgency()->orderBy('order', 'asc')->get();
+            $predefinedOrder = [];
+
+            if (request()->has('trip-slug') && !empty(request('trip-slug'))) {
+                $trip = Trip::select('id')->with(['predefinedIncludes' => function($query){
+                    $query->orderBy('order');
+                }])->whereSlug(request('trip-slug'))->first();
+
+                $predefinedOrder = $trip && $trip->predefinedIncludes
+                    ? $trip->predefinedIncludes->pluck('id')->toArray()
+                    : [];
+            }
+            $includes = GlobalIncludes::select('id', 'title', 'order')
+                ->userAgency()
+                ->orderBy('order', 'asc')
+                ->get();
+            if (!empty($predefinedOrder)) {
+                $includes = $includes->sort(function ($a, $b) use ($predefinedOrder) {
+                    $aIndex = array_search($a->id, $predefinedOrder);
+                    $bIndex = array_search($b->id, $predefinedOrder);
+                    if ($aIndex !== false && $bIndex !== false) {
+                        return $aIndex <=> $bIndex;
+                    } elseif ($aIndex !== false) {
+                        return -1;
+                    } elseif ($bIndex !== false) {
+                        return 1;
+                    }
+                    return $a->order <=> $b->order;
+                })->values();
+            }
+
             return ApiResponse::success($includes, "Global include data fetched successfully.", Response::HTTP_OK);
         } catch (\Exception $e) {
             return ApiResponse::error([], 'Failed to fetch global include data.');
@@ -30,7 +63,36 @@ class GlobalIncludeExcludeController extends Controller
     public function excludes()
     {
         try {
-            $excludes = GlobalExcludes::select('id', 'title', 'order')->userAgency()->orderBy('order', 'asc')->get();
+            $predefinedOrder = [];
+
+            if (request()->has('trip-slug') && !empty(request('trip-slug'))) {
+                $trip = Trip::select('id')->with(['predefinedExcludes' => function($query){
+                    $query->orderBy('order');
+                }])->whereSlug(request('trip-slug'))->first();
+
+                $predefinedOrder = $trip && $trip->predefinedExcludes
+                    ? $trip->predefinedExcludes->pluck('id')->toArray()
+                    : [];
+            }
+            $excludes = GlobalExcludes::select('id', 'title', 'order')
+                ->userAgency()
+                ->orderBy('order', 'asc')
+                ->get();
+            if (!empty($predefinedOrder)) {
+                $excludes = $excludes->sort(function ($a, $b) use ($predefinedOrder) {
+                    $aIndex = array_search($a->id, $predefinedOrder);
+                    $bIndex = array_search($b->id, $predefinedOrder);
+                    if ($aIndex !== false && $bIndex !== false) {
+                        return $aIndex <=> $bIndex;
+                    } elseif ($aIndex !== false) {
+                        return -1;
+                    } elseif ($bIndex !== false) {
+                        return 1;
+                    }
+                    return $a->order <=> $b->order;
+                })->values();
+            }
+
             return ApiResponse::success($excludes, "Global exclude data fetched successfully.", Response::HTTP_OK);
         } catch (\Exception $e) {
             return ApiResponse::error([], 'Failed to fetch global exclude data.');
@@ -70,7 +132,7 @@ class GlobalIncludeExcludeController extends Controller
                             'id' => $item['id'] ?? null,
                             'agency_id' => userAgency('id'),
                         ], [
-                        'title' => $item['title'],
+                            'title' => $item['title'],
                             'order' => $index + 1,
                         ]);
                     }
