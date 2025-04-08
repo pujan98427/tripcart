@@ -87,6 +87,7 @@ const updateAnswer = (index: number, value: string) => {
 const saveFaqs = async () => {
     try {
         loading.value = true;
+        alert("saveFaqs");
         // API call would go here
         toast.success("FAQs saved successfully");
     } catch (error) {
@@ -105,6 +106,11 @@ const addNewFaqSection = () => {
     });
     toast.success("New FAQ section added");
 };
+
+defineExpose({
+    saveFaqs
+});
+
 </script>
 
 <template>

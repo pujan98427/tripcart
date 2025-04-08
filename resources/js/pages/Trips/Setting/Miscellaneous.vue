@@ -45,6 +45,7 @@ const inquiryFormLabelMobile = ref("Need help with booking?");
 const displayWhatsAppInfo = ref(false);
 const includeRef = ref();
 const excludeRef = ref();
+const faqRef = ref();
 const whatsAppInfo = ref({
     name: "",
     photoId: "",
@@ -146,7 +147,8 @@ async function submitForm() {
           // Save include/exclude items
           await Promise.all([
             includeRef.value?.saveIncludeExcludeItems(),
-            excludeRef.value?.saveIncludeExcludeItems()
+            excludeRef.value?.saveIncludeExcludeItems(),
+            faqRef.value?.saveFaqs()
         ]);
         if (response) {
             toast.success("Saved!");
