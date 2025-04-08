@@ -33,7 +33,7 @@
                     x-on:keydown.right.prevent="$focus.wrap().next()"
                     x-on:keydown.left.prevent="$focus.wrap().previous()"
                     class="overflow-hidden">
-                    <div class="flex gap-3 space-x-1 rounded-[60px] bg-[#FAFAFB] border border-bg-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto">
+                    <div class="flex gap-3 space-x-1 rounded-[60px] bg-[#FAFAFB] border border-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto">
                         @foreach ($reviews as $key => $review)
                         <button x-on:click="selectedTab = '{{ $key }}'" x-bind:aria-selected="selectedTab === '{{ $key }}'" x-bind:tabindex="selectedTab === '{{ $key }}' ? '0' : '-1'" x-bind:class="selectedTab === '{{ $key }}' ? 'bg-white shadow-2 text-[rgb(var(--base-color-100))]' : 'text-[rgba(var(--base-color-100),0.5)] hover:bg-white hover:shadow-2 hover:text-[rgb(var(--base-color-100))]'" class="snap-center whitespace-nowrap w-full rounded-[60px] py-2 px-4 text-sm flex items-center justify-center gap-2 focus:bg-white" type="button" role="tab" aria-controls="tabpanel{{ $key }}">
                             @if ($key == "google")
@@ -44,7 +44,7 @@
                             <x-svgs.TrustpilotColorSvg />
                             @endif
                             <span class="font-semibold leading-5 capitalize">{{ $key }}</span>
-                            <span class="rounded-2xl bg-[#FAFAFA] px-2 border font-medium border-base-30 text-tc_xs">{{ round($reviews[$key]->avg('rating'), 1) }}</span>
+                            <span class="rounded-2xl bg-[#FAFAFA] px-2 border font-medium border-[rgb(var(--base-color-30))] text-tc_xs">{{ round($reviews[$key]->avg('rating'), 1) }}</span>
                         </button>
                         @endforeach
                     </div>
@@ -101,7 +101,7 @@
                             <template x-for="(item, index) in slides" :key="index">
                                 <div x-show="currentSlideIndex === index + 1"
                                     class="sm:!block">
-                                    <div class="p-8 sm:p-6 bg-white border border-base-30 rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]">
+                                    <div class="p-8 sm:p-6 bg-white border border-[rgb(var(--base-color-30))] rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]">
                                         <div class="flex gap-3 items-center">
                                             <img :src="item.user_avatar" alt="avatar" class="rounded-full w-12 h-12 aspect-square" loading="lazy" width="48" height="48">
                                             <div class="flex flex-col gap-0.5">

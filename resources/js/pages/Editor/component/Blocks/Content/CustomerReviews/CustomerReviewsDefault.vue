@@ -429,7 +429,7 @@ function changeTab(index: number) {
                 <TabGroup @change="changeTab">
                     <div class="overflow-hidden">
                         <TabList
-                            class="flex gap-3 space-x-1 rounded-[60px] bg-[#FAFAFB] border border-base-30 p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto small-scroll small-v-scroll"
+                            class="flex gap-3 space-x-1 rounded-[60px] bg-[#FAFAFB] border border-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto small-scroll small-v-scroll"
                         >
                             <Tab
                                 v-for="platformReview in Object.keys(
@@ -462,7 +462,7 @@ function changeTab(index: number) {
                                         platformReview
                                     }}</span>
                                     <span
-                                        class="rounded-2xl bg-[#FAFAFA] px-2 border font-medium border-base-30 text-xs"
+                                        class="rounded-2xl bg-[#FAFAFA] px-2 border font-medium border-[rgb(var(--base-color-30))] text-xs"
                                     >
                                         {{
                                             platformReviews[platformReview].meta
@@ -528,7 +528,7 @@ function changeTab(index: number) {
                                         ]"
                                     >
                                         <div
-                                            class="p-8 sm:p-6 bg-white border border-base-30 rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]"
+                                            class="p-8 sm:p-6 bg-white border border-[rgb(var(--base-color-30))] rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]"
                                         >
                                             <div
                                                 class="flex gap-3 items-center"
