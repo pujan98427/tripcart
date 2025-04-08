@@ -61,7 +61,7 @@ class Revolut extends Payment
         if ($responseData && $responseData['token']) {
             $initializeData = $this->getInitializeData($responseData['token'], $redirectUrls['success_url'], $redirectUrls['fail_url']);
             Session::put("payment_data_$payment->id", ['id' => $responseData['id'], 'token' => $responseData['token'], 'initializeData' => $initializeData]);
-            return route('initialize-payment', ['session_id' => $payment->id, 'initializeData' => $initializeData]);
+            return route('initialize-payment', ['session_id' => $payment->id]);
         } else {
             return $redirectUrls['declined_url'];
         }
