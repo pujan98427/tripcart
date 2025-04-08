@@ -532,7 +532,7 @@ const props = withDefaults(defineProps<Props>(), {
                                             </label>
                                             <Input
                                                 type="number"
-                                                placeholder="Unlimited"
+                                                placeholder="∞"
                                                 class="max-w-[152px] mt-1.5"
                                                 min="1"
                                                 v-model.number="price.maxPax"
@@ -706,7 +706,7 @@ const props = withDefaults(defineProps<Props>(), {
                                                         v-model="discount.max"
                                                         type="number"
                                                         min="0"
-                                                        placeholder="Unlimited"
+                                                        placeholder="∞"
                                                         @update:model-value="
                                                             updateDiscounts(
                                                                 index,

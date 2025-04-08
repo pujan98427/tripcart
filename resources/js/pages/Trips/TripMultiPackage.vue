@@ -690,7 +690,7 @@ defineExpose({
                                                 <Input
                                                     v-model="priceCategory.max_pax"
                                                     type="number"
-                                                    placeholder="Unlimited"
+                                                    placeholder="∞"
                                                     class="max-w-[152px] mt-1.5"
                                                 />
                                                 <ValidationError
@@ -773,7 +773,7 @@ defineExpose({
                                                             v-model="discount.max_person"
                                                             type="number"
                                                             min="0"
-                                                            placeholder="Unlimited"
+                                                            placeholder="∞"
                                                             @update:model-value="updateDiscounts(packageIndex, categoryIndex, discountIndex)"
                                                             v-numericOnly
                                                         />
