@@ -83,6 +83,13 @@ class TripResource extends JsonResource
 
         $trip_group_size_titles = $this->prices->first() ? $this->prices->first()->groupSizeTitles() : [];
         $mapGallery = ($this->map && $this->map->galleries && count($this->map->galleries)) ? $this->map->galleries[0] : null;
+        $includeExcludes = $this->include_excludes ? [
+                            'includes_title' => $this->include_excludes->includes_title ?? ($this->listHasItems($this->include_excludes->includes_list) ? 'Includes' : null),
+                            'includes_list'  => $this->inclusion_type=='custom' ? $this->include_excludes->includes_list : $this->predefinedInclusions(),
+                            'excludes_title' => $this->include_excludes->excludes_title ?? ($this->listHasItems($this->include_excludes->excludes_list) ? 'Excludes' : null),
+                            'excludes_list'  => $this->exclude_type=='custom' ? $this->include_excludes->excludes_list : $this->predefinedExclusions(),
+                        ]: null;
+        $hasIncludeExcludes = $includeExcludes && ($this->listHasItems($includeExcludes['includes_list']) || $this->listHasItems($includeExcludes['excludes_list']));
         return [
             'id'                 => $this->id,
             'name'               => $this->name,
@@ -136,15 +143,8 @@ class TripResource extends JsonResource
                 'discount_percentage' => $tripDefaultPrice && $tripDefaultPrice->crossed_price && $tripDefaultPrice->selling_price ? roundOff(($tripDefaultPrice->crossed_price - $tripDefaultPrice->selling_price) / $tripDefaultPrice->crossed_price * 100) : 0
             ],
             'multiPackagePricing' => $multiPackagePricing ?? [],
-            'hasIncludeExcludes' => $this->include_excludes && ($this->listHasItems($this->include_excludes->includes_list) || $this->listHasItems($this->include_excludes->excludes_list)),
-            'includeExcludes'    => $this->include_excludes ?
-                [
-                    'includes_title' => $this->include_excludes->includes_title ?? ($this->listHasItems($this->include_excludes->includes_list) ? 'Includes' : null),
-                    'includes_list'  => $this->inclusion_type=='custom' ? $this->include_excludes->includes_list : $this->predefinedInclusions(),
-                    'excludes_title' => $this->include_excludes->excludes_title ?? ($this->listHasItems($this->include_excludes->excludes_list) ? 'Excludes' : null),
-                    'excludes_list'  => $this->exclude_type=='custom' ? $this->include_excludes->excludes_list : $this->predefinedExclusions(),
-                ]
-                : null,
+            'hasIncludeExcludes' => $hasIncludeExcludes,
+            'includeExcludes'    => $includeExcludes,
             'faq_section_title'  => $this->faq_section_title,
             'faqs'               => $this->faqFormat($this->faqs),
             'map'                => $this->map ? [
