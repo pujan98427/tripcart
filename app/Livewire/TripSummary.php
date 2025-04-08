@@ -81,7 +81,10 @@ class TripSummary extends Component
         $tripRooms,
         $coupon_count,
     ): void {
-        $this->trip          = $trip;
+        // Create a clone of the trip to avoid modifying the original
+        $this->trip = clone $trip;
+        $this->trip->setRelation('prices', $trip->prices->map(fn($price) => clone $price));
+        
         $this->params          = $params;
         $this->tripDates     = $tripDates;
         $this->dateWithPrice = $date;
@@ -293,7 +296,9 @@ class TripSummary extends Component
     public function generateInitialPrice(): void
     {
         $tempPrice = [];
-        $datePrices = $this->dateWithPrice->prices;
+        // Create a clone of the prices collection to avoid modifying the original
+        $datePrices = collect($this->dateWithPrice->prices->toArray());
+        
         //        if multi package
         if (isset($this->params['pkg'])) {
             $tripPackage = $this->trip->packages->where('slug', $this->params['pkg'])->first();
@@ -306,18 +311,18 @@ class TripSummary extends Component
         if ($datePrices->count() > 0) {
             foreach ($datePrices as $price) {
                 $tempPrice[] = [
-                    'category_id'   => $price->trip_price_category_id,
-                    'selling_price' => $price->selling_price,
-                    'crossed_price' => $price->crossed_price
+                    'category_id'   => $price['trip_price_category_id'],
+                    'selling_price' => $price['selling_price'],
+                    'crossed_price' => $price['crossed_price']
                 ];
             }
             foreach ($tempPrice as $temp) {
                 foreach ($this->priceCategories as $category) {
-                    if ($category->id === $temp['category_id']) {
+                    if ($category['id'] === $temp['category_id']) {
                         $discount_condition_check         = $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0;
                         $this->initialPriceForReference[] = [
-                            'label'                 => $category->localized ?? $category->label,
-                            'category'              => $category->id,
+                            'label'                 => $category['localized'] ?? $category['label'],
+                            'category'              => $category['id'],
                             'initial_selling_price' => $temp["crossed_price"] ?? $temp['selling_price'],
                             'selling_price'         => $temp['selling_price'],
                             'crossed_price'         => $temp['crossed_price'],
@@ -333,18 +338,18 @@ class TripSummary extends Component
         //        if there is no price for the date
         foreach ($this->trip->prices as $price) {
             $tempPrice[] = [
-                'category_id'   => $price->trip_price_category_id,
-                'selling_price' => $price->selling_price,
-                'crossed_price' => $price->crossed_price
+                'category_id'   => $price['trip_price_category_id'],
+                'selling_price' => $price['selling_price'],
+                'crossed_price' => $price['crossed_price']
             ];
         }
         foreach ($tempPrice as $temp) {
             foreach ($this->priceCategories as $category) {
-                if ($category->id === $temp['category_id']) {
+                if ($category['id'] === $temp['category_id']) {
                     $discount_condition_check         = $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0;
                     $this->initialPriceForReference[] = [
-                        'label'                 => $category->localized ?? $category->label,
-                        'category'              => $category->id,
+                        'label'                 => $category['localized'] ?? $category['label'],
+                        'category'              => $category['id'],
                         'initial_selling_price' => $temp['selling_price'],
                         'selling_price'         => $temp['selling_price'],
                         'crossed_price'         => $temp['crossed_price'],
