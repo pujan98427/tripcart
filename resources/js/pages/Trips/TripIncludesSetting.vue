@@ -242,7 +242,7 @@ watch(
                                     </label>
                                 </span>
                             </fieldset>
-                            <div class="mt-4" v-if="showdescription && includeType == 'custom'">
+                            <div class="mt-4 -ml-4" v-if="showdescription && includeType == 'custom'">
                                 <Editor
                                     :note="includesExcludes.includes_list"
                                     @saveNote="
@@ -261,7 +261,7 @@ watch(
                                     }"
                                 />
                             </div>
-                            <div class="mt-4 pl-6" v-if="includeType == 'predefined'">
+                            <div class="mt-4 " v-if="includeType == 'predefined'">
                                 <ul class="space-y-4">
                                     <li class="flex items-center gap-2" v-for="include in globalIncludes" :key="include.id">
                                         <CheckBox />
@@ -353,7 +353,7 @@ watch(
                                     </label>
                                 </span>
                             </fieldset>
-                            <div class="mt-4" v-if="showdescription && excludeType == 'custom'">
+                            <div class="mt-4 -ml-4" v-if="showdescription && excludeType == 'custom'">
                                 <Editor
                                     :note="includesExcludes.excludes_list"
                                     @saveNote="
@@ -371,7 +371,7 @@ watch(
                                     }"
                                 />
                             </div>
-                            <div class="mt-4 pl-6" v-if="excludeType == 'predefined'">
+                            <div class="mt-4" v-if="excludeType == 'predefined'">
                                 <ul class="space-y-4">
                                     <li class="flex items-center gap-2" v-for="exclude in globalExcludes" :key="exclude.id">
                                         <CheckBox />
