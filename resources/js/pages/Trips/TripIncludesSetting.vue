@@ -133,13 +133,13 @@ const getIncludesExcludes = async () => {
 };
 const fetchGlobalIncludes = async () => {
     try {
-        const response = await getGlobalInclude();
+        const response = await getGlobalInclude(tripSlug);
         globalIncludes.value = response.data.data;
     } catch (error) {}
 };
 const fetchGlobalExcludes = async () => {
     try {
-        const response = await getGlobalExclude();
+        const response = await getGlobalExclude(tripSlug);
         globalExcludes.value = response.data.data;
     } catch (error) {}
 };
