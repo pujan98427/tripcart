@@ -63,6 +63,7 @@
             @endif
             <div class="flex gap-x-5 gap-y-3 flex-wrap">
                 @foreach($priceCategories as $priceCategory)
+                    @if($priceCategory['selling_price'])
                         <div class="trip-price">
                             @if($priceCategory['crossed_price'] > $priceCategory['selling_price'])
                             <span class="text-tc_sm font-semibold mb-1"> {{ $translations['From'] }} <del
@@ -74,6 +75,7 @@
                                 {{ formatCurrency($priceCategory['selling_price']) }} <span class="text-[rgba(var(--base-color-70),0.4)] align-middle font-normal text-[16px]"> /{{ $priceCategory['label'] }}</span>
                             </strong>
                         </div>
+                    @endif
                 @endforeach
             </div>
             @if ($rating_value && $review_count)
