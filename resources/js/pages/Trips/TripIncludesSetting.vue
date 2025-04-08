@@ -5,7 +5,7 @@ import { storeToRefs } from "pinia";
 import { useTripStore } from "@/store/useTripStore";
 import ValidationError from "@/components/ValidationError.vue";
 import { createToaster } from "@/toast";
-import { onMounted, onUnmounted, ref, watch } from "vue";
+import { onMounted, onUnmounted, computed, ref, watch } from "vue";
 import moment from "moment";
 import { useRouter } from "vue-router";
 import Editor from "@/components/Editor.vue";
@@ -15,10 +15,24 @@ import {
     createTripIncludesExcludes,
     getTripIncludesExcludes,
 } from "@/services/trip";
-import { getGlobalInclude, getGlobalExclude } from "@/services/global-include-exclude";
+import {
+    getGlobalInclude,
+    getGlobalExclude,
+} from "@/services/global-include-exclude";
 import List from "@editorjs/list";
 import CheckBox from "@/components/CheckBox.vue";
-
+const pagination = ref({
+    includes: {
+        currentPage: 1,
+        showingAll: false,
+        itemsPerPage: 10,
+    },
+    excludes: {
+        currentPage: 1,
+        showingAll: false,
+        itemsPerPage: 10,
+    },
+});
 const toast = createToaster();
 const router = useRouter();
 const { emitEvent, onEvent, offEvent } = useEventBus();
@@ -44,8 +58,8 @@ const validationError = ref<validationErrorInterface>({
     includes_list: [],
     excludes_title: [],
     excludes_list: [],
-    inclusion_type: 'custom',
-    exclude_type: 'custom',
+    inclusion_type: "custom",
+    exclude_type: "custom",
     predefined_includes: [],
     predefined_excludes: [],
 });
@@ -123,10 +137,12 @@ const getIncludesExcludes = async () => {
         if (res !== null) {
             includesExcludes.value = {
                 ...res,
-                inclusion_type: response.data.data.inclusion_type ?? 'custom',
-                exclude_type: response.data.data.exclude_type ?? 'custom',
-                predefined_includes: response.data.data.predefined_includes ?? [],
-                predefined_excludes: response.data.data.predefined_excludes ?? [],
+                inclusion_type: response.data.data.inclusion_type ?? "custom",
+                exclude_type: response.data.data.exclude_type ?? "custom",
+                predefined_includes:
+                    response.data.data.predefined_includes ?? [],
+                predefined_excludes:
+                    response.data.data.predefined_excludes ?? [],
             };
         }
     } catch (error) {}
@@ -143,6 +159,7 @@ const fetchGlobalExcludes = async () => {
         globalExcludes.value = response.data.data;
     } catch (error) {}
 };
+
 const togglePredefinedInclude = (id: any) => {
     const index = includesExcludes.value.predefined_includes.indexOf(id);
     if (index !== -1) {
@@ -160,7 +177,6 @@ const togglePredefinedExclude = (id: any) => {
         includesExcludes.value.predefined_excludes.push(id);
     }
 };
-
 
 onMounted(async () => {
     await getIncludesExcludes();
@@ -193,6 +209,48 @@ watch(
     },
     { deep: true },
 );
+// Computed property for displayed items
+const displayedIncludes = computed(() => {
+    const { currentPage, showingAll, itemsPerPage } = pagination.value.includes;
+    const endIndex = showingAll
+        ? globalIncludes.value.length
+        : itemsPerPage * currentPage;
+    return globalIncludes.value.slice(0, endIndex);
+});
+
+const displayedExcludes = computed(() => {
+    const { currentPage, showingAll, itemsPerPage } = pagination.value.excludes;
+    const endIndex = showingAll
+        ? globalExcludes.value.length
+        : itemsPerPage * currentPage;
+    return globalExcludes.value.slice(0, endIndex);
+});
+// Load more items
+const loadMoreIncludes = () => {
+    const { currentPage, itemsPerPage } = pagination.value.includes;
+    if ((currentPage + 1) * itemsPerPage >= globalIncludes.value.length) {
+        pagination.value.includes.showingAll = true;
+    }
+    pagination.value.includes.currentPage++;
+};
+const loadMoreExcludes = () => {
+    const { currentPage, itemsPerPage } = pagination.value.excludes;
+    if ((currentPage + 1) * itemsPerPage >= globalExcludes.value.length) {
+        pagination.value.excludes.showingAll = true;
+    }
+    pagination.value.excludes.currentPage++;
+};
+
+// Separate show less functions
+const showLessIncludes = () => {
+    pagination.value.includes.currentPage = 1;
+    pagination.value.includes.showingAll = false;
+};
+
+const showLessExcludes = () => {
+    pagination.value.excludes.currentPage = 1;
+    pagination.value.excludes.showingAll = false;
+};
 </script>
 <template>
     <div class="">
@@ -230,7 +288,7 @@ watch(
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
                     >
                         <div
-                            class="basis-[248px] inline-flex items-center mt-2.5  gap-1.5"
+                            class="basis-[248px] inline-flex items-center mt-2.5 gap-1.5"
                         >
                             <label
                                 for="email_address"
@@ -250,7 +308,9 @@ watch(
                                         class="hidden peer"
                                         type="radio"
                                         :value="'custom'"
-                                        v-model="includesExcludes.inclusion_type"
+                                        v-model="
+                                            includesExcludes.inclusion_type
+                                        "
                                     />
                                     <label
                                         for="include_type_custom"
@@ -266,7 +326,9 @@ watch(
                                         class="hidden peer"
                                         type="radio"
                                         :value="'predefined'"
-                                        v-model="includesExcludes.inclusion_type"
+                                        v-model="
+                                            includesExcludes.inclusion_type
+                                        "
                                     />
                                     <label
                                         for="include_type_predefined"
@@ -276,7 +338,13 @@ watch(
                                     </label>
                                 </span>
                             </fieldset>
-                            <div class="mt-4 -ml-4" v-if="showdescription && includesExcludes.inclusion_type == 'custom'">
+                            <div
+                                class="mt-4 -ml-4"
+                                v-if="
+                                    showdescription &&
+                                    includesExcludes.inclusion_type == 'custom'
+                                "
+                            >
                                 <Editor
                                     :note="includesExcludes.includes_list"
                                     @saveNote="
@@ -295,15 +363,63 @@ watch(
                                     }"
                                 />
                             </div>
-                            <div class="mt-4 " v-if="includesExcludes.inclusion_type == 'predefined'">
-                                <ul class="space-y-4">
-                                    <li class="flex items-center gap-2" v-for="include in globalIncludes" :key="include.id">
-                                        <CheckBox @click.prevent="togglePredefinedInclude(include.id)" :checked="includesExcludes.predefined_includes.includes(include.id)" />
-                                        <span>
-                                            {{ include.title }}
-                                        </span>
+                            <div
+                                class="mt-4"
+                                v-if="
+                                    includesExcludes.inclusion_type ==
+                                    'predefined'
+                                "
+                            >
+                                <TransitionGroup
+                                    name="list"
+                                    tag="ul"
+                                    class="space-y-4"
+                                >
+                                    <li
+                                        class="flex items-start gap-2"
+                                        v-for="include in displayedIncludes"
+                                        :key="include.id"
+                                    >
+                                        <CheckBox
+                                            :cssClass="'!text-base !font-normal '"
+                                            :label="include.title"
+                                            @click.prevent="
+                                                togglePredefinedInclude(
+                                                    include.id,
+                                                )
+                                            "
+                                            :checked="
+                                                includesExcludes.predefined_includes.includes(
+                                                    include.id,
+                                                )
+                                            "
+                                        />
                                     </li>
-                                </ul>
+                                </TransitionGroup>
+                                <div
+                                    v-if="
+                                        globalIncludes.length >
+                                        pagination.includes.itemsPerPage
+                                    "
+                                    class="mt-6"
+                                >
+                                    <Button
+                                        v-if="!pagination.includes.showingAll"
+                                        :outline="true"
+                                        classes="py-2 px-4 text-sm"
+                                        @click="loadMoreIncludes"
+                                    >
+                                        Load More
+                                    </Button>
+                                    <Button
+                                        v-else
+                                        :outline="true"
+                                        classes="py-2 px-4 text-sm"
+                                        @click="showLessIncludes"
+                                    >
+                                        Show Less
+                                    </Button>
+                                </div>
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.includes_list"/> -->
                             <ValidationError
@@ -387,7 +503,13 @@ watch(
                                     </label>
                                 </span>
                             </fieldset>
-                            <div class="mt-4 -ml-4" v-if="showdescription && includesExcludes.exclude_type == 'custom'">
+                            <div
+                                class="mt-4 -ml-4"
+                                v-if="
+                                    showdescription &&
+                                    includesExcludes.exclude_type == 'custom'
+                                "
+                            >
                                 <Editor
                                     :note="includesExcludes.excludes_list"
                                     @saveNote="
@@ -405,15 +527,63 @@ watch(
                                     }"
                                 />
                             </div>
-                            <div class="mt-4" v-if="includesExcludes.exclude_type == 'predefined'">
-                                <ul class="space-y-4">
-                                    <li class="flex items-baseline gap-2" v-for="exclude in globalExcludes" :key="exclude.id">
-                                        <CheckBox @click.prevent="togglePredefinedExclude(exclude.id)" :checked="includesExcludes.predefined_excludes.includes(exclude.id)" />
-                                        <span>
-                                            {{ exclude.title }}
-                                        </span>
+                            <div
+                                class="mt-4"
+                                v-if="
+                                    includesExcludes.exclude_type ==
+                                    'predefined'
+                                "
+                            >
+                                <transition-group
+                                    name="list"
+                                    tag="ul"
+                                    class="space-y-4"
+                                >
+                                    <li
+                                        class="flex items-start gap-2"
+                                        v-for="exclude in displayedExcludes"
+                                        :key="exclude.id"
+                                    >
+                                        <CheckBox
+                                            :cssClass="'!text-base !font-normal '"
+                                            :label="exclude.title"
+                                            @click.prevent="
+                                                togglePredefinedExclude(
+                                                    exclude.id,
+                                                )
+                                            "
+                                            :checked="
+                                                includesExcludes.predefined_excludes.includes(
+                                                    exclude.id,
+                                                )
+                                            "
+                                        />
                                     </li>
-                                </ul>
+                                </transition-group>
+                                <div
+                                    v-if="
+                                        globalExcludes.length >
+                                        pagination.excludes.itemsPerPage
+                                    "
+                                    class="mt-6"
+                                >
+                                    <Button
+                                        v-if="!pagination.excludes.showingAll"
+                                        :outline="true"
+                                        classes="py-2 px-4 text-sm"
+                                        @click="loadMoreExcludes"
+                                    >
+                                        Load More
+                                    </Button>
+                                    <Button
+                                        v-else
+                                        :outline="true"
+                                        classes="py-2 px-4 text-sm"
+                                        @click="showLessExcludes"
+                                    >
+                                        Show Less
+                                    </Button>
+                                </div>
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.excludes_list"/> -->
                             <ValidationError
