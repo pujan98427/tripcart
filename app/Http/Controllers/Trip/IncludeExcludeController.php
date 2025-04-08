@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\CacheService\TripCacheService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\IncludeExcludeRequest;
 use App\Http\Resources\Trip\IncludeExcludeSingleResource;
@@ -10,9 +11,13 @@ use App\Models\TripIncludeExclude;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
-
 class IncludeExcludeController extends Controller
 {
+    protected TripCacheService $tripCacheService;
+    public function __construct()
+    {
+        $this->tripCacheService = new TripCacheService();
+    }
     public function index(): JsonResponse
     {
         return ApiResponse::success([
@@ -37,9 +42,11 @@ class IncludeExcludeController extends Controller
         updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
         if($request->inclusion_type == 'predefined'){
             $trip->predefinedIncludes()->sync($request->predefined_includes);
+            $this->tripCacheService->resetCache($trip);
         }
         if($request->exclude_type == 'predefined'){
             $trip->predefinedExcludes()->sync($request->predefined_excludes);
+            $this->tripCacheService->resetCache($trip);
         }
         if($request->inclusion_type == 'custom' || $request->exclude_type == 'custom'){
             TripIncludeExclude::updateOrCreate(['trip_id' => $trip->id], [
