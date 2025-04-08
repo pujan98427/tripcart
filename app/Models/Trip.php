@@ -67,7 +67,8 @@ class Trip extends Model
         'tour_label',
         'published_on',
         'is_sticky',
-        'inclusion_type'
+        'inclusion_type',
+        'exclude_type'
     ];
 
     protected $hidden = [

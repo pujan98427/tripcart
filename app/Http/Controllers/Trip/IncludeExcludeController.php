@@ -35,20 +35,28 @@ class IncludeExcludeController extends Controller
             ApiResponse::error([], 'Trip not found');
         }
         updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
-        TripIncludeExclude::updateOrCreate(['trip_id' => $trip->id], [
-            'trip_id' => $trip->id,
-            'includes_title' => $request->includes_title,
-            'includes_list' => json_encode($request->includes_list, JSON_THROW_ON_ERROR),
-            'excludes_title' => $request->excludes_title,
-            'excludes_list' => json_encode($request->excludes_list, JSON_THROW_ON_ERROR)
-        ]);
-        $trip->update(['is_published' => booleanValToNum($request->is_published)]);
+        if($request->inclusion_type == 'predefined'){
+            $trip->predefinedIncludes()->sync($request->predefined_includes);
+        }
+        if($request->exclude_type == 'predefined'){
+            $trip->predefinedExcludes()->sync($request->predefined_excludes);
+        }
+        if($request->inclusion_type == 'custom' || $request->exclude_type == 'custom'){
+            TripIncludeExclude::updateOrCreate(['trip_id' => $trip->id], [
+                'trip_id' => $trip->id,
+                'includes_title' => $request->includes_title,
+                'includes_list' => json_encode($request->includes_list, JSON_THROW_ON_ERROR),
+                'excludes_title' => $request->excludes_title,
+                'excludes_list' => json_encode($request->excludes_list, JSON_THROW_ON_ERROR)
+            ]);
+        }
+        $trip->update(['is_published' => booleanValToNum($request->is_published), 'inclusion_type' => $request->inclusion_type??'custom', 'exclude_type' => $request->exclude_type??'custom']);
         return ApiResponse::created('Created successfully');
     }
 
     public function getTripIncludeExclude(string $tripSlug): JsonResponse
     {
-        if (!$trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first()) {
+        if (!$trip = Trip::whereSlug($tripSlug)->with('predefinedIncludes', 'predefinedExcludes')->where('agency_id', userAgency('id'))->first()) {
             return ApiResponse::error([], 'Trip not found');
         }
 
@@ -57,13 +65,12 @@ class IncludeExcludeController extends Controller
                 'includes_excludes' => null
             ]);
         }
-
         return ApiResponse::success([
             'includes_excludes' => new IncludeExcludeSingleResource($includes_excludes),
             'inclusion_type' => $trip->inclusion_type??'custom',
             'exclude_type' => $trip->exclude_type??'custom',
-            'predefined_includes' => $trip->predefined_includes??[],
-            'predefined_excludes' => $trip->predefined_excludes??[],
+            'predefined_includes' => $trip->predefinedIncludes?$trip->predefinedIncludes->pluck('id')->toArray():[],
+            'predefined_excludes' => $trip->predefinedExcludes?$trip->predefinedExcludes->pluck('id')->toArray():[],
         ]);
     }
 
