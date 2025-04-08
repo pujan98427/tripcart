@@ -38,7 +38,7 @@
                             <x-svgs.TrustpilotColorSvg />
                             @endif
                             <span class="font-semibold leading-5 capitalize">{{ $key }}</span>
-                            <span class="rounded-2xl bg-[#FAFAFA] px-2 border border-base-30">{{ round($reviews[$key]->avg('rating'), 1) }}</span>
+                            <span class="rounded-2xl bg-[#FAFAFA] px-2 border font-medium border-base-30 text-tc_xs">{{ round($reviews[$key]->avg('rating'), 1) }}</span>
                         </button>
                         @endforeach
                     </div>

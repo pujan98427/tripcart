@@ -458,7 +458,7 @@ function changeTab(index: number) {
                                         platformReview
                                     }}</span>
                                     <span
-                                        class="rounded-2xl bg-[#FAFAFA] px-2 border border-base-30"
+                                        class="rounded-2xl bg-[#FAFAFA] px-2 border font-medium border-base-30 text-xs"
                                     >
                                         {{
                                             platformReviews[platformReview].meta
