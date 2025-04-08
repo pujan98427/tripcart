@@ -390,14 +390,18 @@ function changeTab(index: number) {
     <component :is="'style'">
         #userBlockLayout-{{ index }}{ 
             --sectionBackgroundColor:{{styles.sectionBackgroundColor}};
-            --sectionPadding:{{styles.paddingTop}} {{styles.paddingRight}} {{styles.paddingBottom}} {{styles.paddingLeft}};
-            --sectionMargin:{{styles.marginTop}} auto {{styles.marginBottom}} auto;
             --reviewsPerRow:{{styles.reviewsPerRow}};
+            --paddingTop:{{styles.paddingTop}};
+            --paddingRight:{{styles.paddingRight}};
+            --paddingBottom:{{styles.paddingBottom}};
+            --paddingLeft:{{styles.paddingLeft}};
+            --marginTop:{{styles.marginTop}};
+            --marginBottom:{{styles.marginBottom}};
         }
     </component>
-    <div class="m-[var(--section-spacing)] relative customer-reviews-section">
+    <div class="m-[var(--section-spacing)] md:mt-[var(--marginTop)] md:mb-[var(--marginBottom)] relative customer-reviews-section">
         <div
-            class="bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
+            class="bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:pt-[var(--paddingTop)] md:pb-[var(--paddingBottom)] md:pr-[var(--paddingRight)] md:pl-[var(--paddingLeft)] relative"
         >
             <div class="container-1320 mx-auto">
                 <h2

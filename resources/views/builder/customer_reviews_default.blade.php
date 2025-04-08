@@ -2,11 +2,17 @@
     [id='userBlockLayout-{{ $componentIndex }}'] {
         --sectionBackgroundColor: {{ $style_settings && $style_settings[1] && $style_settings[1]->value ? $style_settings[1]->value : "#f2f7fc" }};
         --reviewsPerRow: {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value ? $layout_settings[4]->value : "3" }};
+        --marginTop: {{ $style_settings && $style_settings[3] && $style_settings[3]->options ? $style_settings[3]->options->top->value . "px" : "16" }};
+        --marginBottom: {{ $style_settings && $style_settings[3] && $style_settings[3]->options ? $style_settings[3]->options->bottom->value . "px" : "16" }};
+        --paddingTop: {{ $style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->top->value . "px" : "16" }};
+        --paddingRight: {{ $style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->right->value . "px" : "16" }};
+        --paddingBottom: {{ $style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->bottom->value . "px" : "16" }};
+        --paddingLeft: {{ $style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->left->value . "px" : "16" }};
     }
 </style>
 
-<div id="userBlockLayout-{{ $componentIndex }}" class="m-[var(--section-spacing)] relative customer-reviews-section">
-    <div class="bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative">
+<div id="userBlockLayout-{{ $componentIndex }}" class="m-[var(--section-spacing)] md:mt-[var(--marginTop)] md:mb-[var(--marginBottom)] relative customer-reviews-section">
+    <div class="bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:pt-[var(--paddingTop)] md:pb-[var(--paddingBottom)] md:pr-[var(--paddingRight)] md:pl-[var(--paddingLeft)] relative">
         <div class="container-1320 mx-auto">
             @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
             <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto">
@@ -27,7 +33,7 @@
                     x-on:keydown.right.prevent="$focus.wrap().next()"
                     x-on:keydown.left.prevent="$focus.wrap().previous()"
                     class="overflow-hidden">
-                    <div class="flex gap-3 space-x-1 rounded-[60px] bg-[rgba(var(--base-color-100),0.02)] border border-bg-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto">
+                    <div class="flex gap-3 space-x-1 rounded-[60px] bg-[rgb(var(--base-color-10))] border border-bg-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto">
                         @foreach ($reviews as $key => $review)
                         <button x-on:click="selectedTab = '{{ $key }}'" x-bind:aria-selected="selectedTab === '{{ $key }}'" x-bind:tabindex="selectedTab === '{{ $key }}' ? '0' : '-1'" x-bind:class="selectedTab === '{{ $key }}' ? 'bg-white shadow-2 text-[rgb(var(--base-color-100))]' : 'text-[rgba(var(--base-color-100),0.5)] hover:bg-white hover:shadow-2 hover:text-[rgb(var(--base-color-100))]'" class="snap-center whitespace-nowrap w-full rounded-[60px] py-2 px-4 text-sm flex items-center justify-center gap-2 focus:bg-white" type="button" role="tab" aria-controls="tabpanel{{ $key }}">
                             @if ($key == "google")
