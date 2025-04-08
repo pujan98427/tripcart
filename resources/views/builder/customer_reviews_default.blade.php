@@ -31,11 +31,11 @@
                         @foreach ($reviews as $key => $review)
                         <button x-on:click="selectedTab = '{{ $key }}'" x-bind:aria-selected="selectedTab === '{{ $key }}'" x-bind:tabindex="selectedTab === '{{ $key }}' ? '0' : '-1'" x-bind:class="selectedTab === '{{ $key }}' ? 'bg-white shadow-2 text-[rgb(var(--base-color-100))]' : 'text-[rgba(var(--base-color-100),0.5)] hover:bg-white hover:shadow-2 hover:text-[rgb(var(--base-color-100))]'" class="snap-center whitespace-nowrap w-full rounded-[60px] py-2 px-4 text-sm flex items-center justify-center gap-2 focus:bg-white" type="button" role="tab" aria-controls="tabpanel{{ $key }}">
                             @if ($key == "google")
-                            <x-svgs.GoogleSvg />
+                            <x-svgs.GoogleColorSvg />
                             @elseif ($key == "tripadvisor")
-                            <x-svgs.TripadvisorSvg />
+                            <x-svgs.TripadvisorColorSvg />
                             @elseif ($key == "trustpilot")
-                            <x-svgs.TrustpilotSvg />
+                            <x-svgs.TrustpilotColorSvg />
                             @endif
                             <span class="font-semibold leading-5 capitalize">{{ $key }}</span>
                             <span class="rounded-2xl bg-[#FAFAFA] px-2 border border-base-30">{{ round($reviews[$key]->avg('rating'), 1) }}</span>

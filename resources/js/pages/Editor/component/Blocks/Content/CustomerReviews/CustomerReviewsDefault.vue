@@ -2,9 +2,9 @@
 import { ref, reactive, onMounted, watch } from "vue";
 import { TabGroup, TabList, Tab, TabPanels, TabPanel } from "@headlessui/vue";
 import { fetchPlatformReviews } from "@/services/review";
-import TrustpilotSvg from "@/svgs/TrustpilotSvg.vue";
-import TripadvisorSvg from "@/svgs/TripadvisorSvg.vue";
-import GoogleSvg from "@/svgs/GoogleSvg.vue";
+import TrustpilotColorSvg from "@/svgs/TrustpilotColorSvg.vue";
+import TripadvisorColorSvg from "@/svgs/TripadvisorColorSvg.vue";
+import GoogleColorSvg from "@/svgs/GoogleColorSvg.vue";
 import TripadvisorRating from "@/pages/Reviews/components/TripadvisorRating.vue";
 import TrustpilotRating from "@/pages/Reviews/components/TrustpilotRating.vue";
 import GoogleRating from "@/pages/Reviews/components/GoogleRating.vue";
@@ -302,7 +302,7 @@ const platformReviews = reactive<Record<string, Reviews>>({
             average_rating: 0,
         },
     },
-    TripAdvisor: {
+    Tripadvisor: {
         data: [],
         meta: {
             total: 0,
@@ -335,7 +335,7 @@ const filters = ref({
 
 const fetchReviews = async () => {
     try {
-        const platforms = ["Google", "TripAdvisor", "Trustpilot"];
+        const platforms = ["Google", "Tripadvisor", "Trustpilot"];
 
         for (const platform of platforms) {
             filters.value.search_type = platform;
@@ -447,11 +447,11 @@ function changeTab(index: number) {
                                     <component
                                         :is="
                                             platformReview === 'Google'
-                                                ? GoogleSvg
+                                                ? GoogleColorSvg
                                                 : platformReview ===
-                                                    'TripAdvisor'
-                                                  ? TripadvisorSvg
-                                                  : TrustpilotSvg
+                                                    'Tripadvisor'
+                                                  ? TripadvisorColorSvg
+                                                  : TrustpilotColorSvg
                                         "
                                     />
                                     <span class="font-semibold leading-5">{{
@@ -558,7 +558,7 @@ function changeTab(index: number) {
                                                                 'Google'
                                                                     ? GoogleRating
                                                                     : platformReview[0] ===
-                                                                        'TripAdvisor'
+                                                                        'Tripadvisor'
                                                                       ? TripadvisorRating
                                                                       : TrustpilotRating
                                                             "
