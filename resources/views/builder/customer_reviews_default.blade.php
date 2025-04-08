@@ -25,9 +25,9 @@
                 x-on:keydown.right.prevent="$focus.wrap().next()"
                 x-on:keydown.left.prevent="$focus.wrap().previous()"
                 class="overflow-hidden">
-                <div class="flex gap-3 space-x-1 rounded-[60px] bg-[rgba(var(--base-color-100),0.02)] border border-bg-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto">
+                <div class="flex gap-3 space-x-1 rounded-[60px] bg-[rgba(var(--base-color-100),0.02)] border border-bg-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto">
                     @foreach ($reviews as $key => $review)
-                    <button x-on:click="selectedTab = '{{ $key }}'" x-bind:aria-selected="selectedTab === '{{ $key }}'" x-bind:tabindex="selectedTab === '{{ $key }}' ? '0' : '-1'" x-bind:class="selectedTab === '{{ $key }}' ? 'bg-white shadow-1 text-[rgb(var(--base-color-100))]' : 'text-[rgba(var(--base-color-100),0.5)] hover:bg-white hover:shadow-1 hover:text-[rgb(var(--base-color-100))]'" class="whitespace-nowrap w-full rounded-[60px] py-2 px-4 text-sm flex items-center justify-center gap-2 focus:bg-white" type="button" role="tab" aria-controls="tabpanel{{ $key }}">
+                    <button x-on:click="selectedTab = '{{ $key }}'" x-bind:aria-selected="selectedTab === '{{ $key }}'" x-bind:tabindex="selectedTab === '{{ $key }}' ? '0' : '-1'" x-bind:class="selectedTab === '{{ $key }}' ? 'bg-white shadow-2 text-[rgb(var(--base-color-100))]' : 'text-[rgba(var(--base-color-100),0.5)] hover:bg-white hover:shadow-2 hover:text-[rgb(var(--base-color-100))]'" class="snap-center whitespace-nowrap w-full rounded-[60px] py-2 px-4 text-sm flex items-center justify-center gap-2 focus:bg-white" type="button" role="tab" aria-controls="tabpanel{{ $key }}">
                         @if ($key == "google")
                         <x-svgs.GoogleSvg />
                         @elseif ($key == "tripadvisor")
@@ -114,9 +114,9 @@
                     </div>
 
                     <!-- Indicators -->
-                    <div class="flex justify-center items-center flex-wrap">
+                    <div class="md:hidden flex justify-center items-center flex-wrap">
                         <template x-for="(slide, index) in slides" :key="index">
-                            <button class="mx-[3px] box-content rounded-full h-3 w-3 flex-initial cursor-pointer transition-colors shadow-1"
+                            <button class="mx-[3px] box-content rounded-full h-3 w-3 flex-initial cursor-pointer transition-colors shadow-2"
                                 x-on:click="currentSlideIndex = index + 1"
                                 :class="[currentSlideIndex === index + 1 ? 'bg-[rgba(var(--primary-color-100),1)]' : 'bg-[rgba(var(--primary-color-100),0.4)]']"
                                 :aria-label="'slide ' + (index + 1)"></button>

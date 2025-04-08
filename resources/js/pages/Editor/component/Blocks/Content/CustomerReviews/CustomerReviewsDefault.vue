@@ -51,23 +51,23 @@ const platformReviews = reactive({
         data: [],
         meta: {
             total: 0,
-            average_rating: 0
-        }
+            average_rating: 0,
+        },
     },
     TripAdvisor: {
         data: [],
         meta: {
             total: 0,
-            average_rating: 0
-        }
+            average_rating: 0,
+        },
     },
     Trustpilot: {
         data: [],
         meta: {
             total: 0,
-            average_rating: 0
-        }
-    }
+            average_rating: 0,
+        },
+    },
 });
 
 const loading = ref(true);
@@ -107,7 +107,6 @@ const fetchReviews = async () => {
 onMounted(() => {
     fetchReviews();
 });
-
 </script>
 
 <template>
@@ -140,26 +139,45 @@ onMounted(() => {
         <div class="container-1320 mx-auto mt-8 md:mt-14">
             <TabGroup>
                 <div class="overflow-hidden">
-                    <TabList class="flex gap-3 space-x-1 rounded-[60px] bg-base-100 bg-opacity-[0.02] border border-base-30 p-1 max-w-[874px] mx-auto max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto">
+                    <TabList
+                        class="flex gap-3 space-x-1 rounded-[60px] bg-base-100 bg-opacity-[0.02] border border-base-30 p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto small-scroll small-v-scroll"
+                    >
                         <Tab
-                            v-for="platformReview in Object.keys(platformReviews)"
+                            v-for="platformReview in Object.keys(
+                                platformReviews,
+                            )"
                             as="template"
                             :key="platformReview"
                             v-slot="{ selected }"
                         >
                             <button
                                 :class="[
-                                    'w-full rounded-[60px] py-2 px-4 text-sm flex items-center justify-center gap-2',
+                                    'w-full rounded-[60px] py-2 px-4 text-sm flex items-center justify-center gap-2 snap-center',
                                     'focus:bg-white',
                                     selected
-                                        ? 'bg-white shadow-1 text-base-100'
-                                        : 'text-base-100 text-opacity-50 hover:bg-white hover:shadow-1 hover:text-base-100',
+                                        ? 'bg-white shadow-2 text-base-100'
+                                        : 'text-base-100 text-opacity-50 hover:bg-white hover:shadow-2 hover:text-base-100',
                                 ]"
                             >
-                                <component :is="platformReview === 'Google' ? GoogleSvg : platformReview === 'TripAdvisor' ? TripadvisorSvg : TrustpilotSvg" />
-                                <span class="font-semibold leading-5">{{ platformReview }}</span>
-                                <span class="rounded-2xl bg-[#FAFAFA] px-2 border border-base-30">
-                                    {{ platformReviews[platformReview].meta.average_rating }}
+                                <component
+                                    :is="
+                                        platformReview === 'Google'
+                                            ? GoogleSvg
+                                            : platformReview === 'TripAdvisor'
+                                              ? TripadvisorSvg
+                                              : TrustpilotSvg
+                                    "
+                                />
+                                <span class="font-semibold leading-5">{{
+                                    platformReview
+                                }}</span>
+                                <span
+                                    class="rounded-2xl bg-[#FAFAFA] px-2 border border-base-30"
+                                >
+                                    {{
+                                        platformReviews[platformReview].meta
+                                            .average_rating
+                                    }}
                                 </span>
                             </button>
                         </Tab>
@@ -167,13 +185,15 @@ onMounted(() => {
                 </div>
                 <TabPanels class="mt-10">
                     <TabPanel
-                        v-for="(platformReview, idx) in Object.entries(platformReviews)"
+                        v-for="(platformReview, idx) in Object.entries(
+                            platformReviews,
+                        )"
                         :key="idx"
                         :class="[
                             'ring-white/60 ring-offset-2 ring-offset-blue-400 focus:outline-none focus:ring-2',
                         ]"
                     >
-                        <div 
+                        <div
                             class="sm:columns-2 gap-[22px] lg:columns-3 relative"
                         >
                             <div
@@ -182,19 +202,56 @@ onMounted(() => {
                                 class="p-6 bg-white border border-base-30 rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]"
                             >
                                 <div class="flex gap-3 items-center">
-                                    <img v-if="review.user_avatar" :src="review.user_avatar" alt="avatar" class="rounded-full w-12 h-12 aspect-square" loading="lazy" width="48" height="48">
+                                    <img
+                                        v-if="review.user_avatar"
+                                        :src="review.user_avatar"
+                                        alt="avatar"
+                                        class="rounded-full w-12 h-12 aspect-square"
+                                        loading="lazy"
+                                        width="48"
+                                        height="48"
+                                    />
                                     <div class="flex flex-col gap-0.5">
-                                        <span class="text-base text-base-100 font-semibold leading-7" v-if="review.username">{{ review.username }}</span>
-                                        <div class="relative " v-if="review.rating">
-                                            <component :is="platformReview[0] === 'Google' ? GoogleRating : platformReview[0] === 'TripAdvisor' ? TripadvisorRating : TrustpilotRating" :rating="parseFloat(review.rating)" />
+                                        <span
+                                            class="text-base text-base-100 font-semibold leading-7"
+                                            v-if="review.username"
+                                            >{{ review.username }}</span
+                                        >
+                                        <div
+                                            class="relative"
+                                            v-if="review.rating"
+                                        >
+                                            <component
+                                                :is="
+                                                    platformReview[0] ===
+                                                    'Google'
+                                                        ? GoogleRating
+                                                        : platformReview[0] ===
+                                                            'TripAdvisor'
+                                                          ? TripadvisorRating
+                                                          : TrustpilotRating
+                                                "
+                                                :rating="
+                                                    parseFloat(review.rating)
+                                                "
+                                            />
                                         </div>
                                     </div>
                                 </div>
-                                <div class="space-y-2" v-if="review.title || review.description">
-                                    <h3 class="text-base font-semibold leading-7" v-if="review.title">
+                                <div
+                                    class="space-y-2"
+                                    v-if="review.title || review.description"
+                                >
+                                    <h3
+                                        class="text-base font-semibold leading-7"
+                                        v-if="review.title"
+                                    >
                                         {{ review.title }}
                                     </h3>
-                                    <p class="font-normal" v-if="review.description">
+                                    <p
+                                        class="font-normal"
+                                        v-if="review.description"
+                                    >
                                         {{ review.description }}
                                     </p>
                                 </div>
