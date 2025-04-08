@@ -7,8 +7,8 @@ import AsideMenu from "./AsideMenu.vue";
 import Field from "./Field.vue";
 import Settings from "./Settings.vue";
 import { useRoute,useRouter } from "vue-router";
-import { customFormStore } from "@/store/customFormStore";
 import { useAccountStore } from "@/store/account.store.ts";
+import { customFormStore } from "@/store/customFormStore";
 const accountStore = useAccountStore();
 const route = useRoute();
 const currentSection = ref<string>("Field");
@@ -46,7 +46,7 @@ function toggleProfileControl() {
     ProfileControl.value = !ProfileControl.value;
 }
 
-watch(() => accountStore.companyProfile.id, async () => {
+watch(() => accountStore, async () => {
     await formStore.getFormAddress(accountStore.companyProfile.id);
 });
 </script>
