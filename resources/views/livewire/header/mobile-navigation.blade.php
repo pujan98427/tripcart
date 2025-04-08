@@ -50,7 +50,9 @@
                                                     {{ $navigation['name'] }}
                                                 </a>
                                                 <button type="button" class="inline-block cursor-pointer p-2.5 touch-manipulation rotate-180 menu-toggle"
+
                                                 @click.prevent.stop="showSubmenu = !showSubmenu">
+
                                                     <x-svgs.ChevronDownSvg />
                                                 </button>
                                             </span>
@@ -67,7 +69,9 @@
                                                                     {{ $secondLevel['name'] }}
                                                                 </a>
                                                                 <button type="button" class="inline-block rotate-180 p-2.5 cursor-pointer touch-manipulation menu-toggle"
+
                                                                 @click.prevent.stop="secondSubmenu = !secondSubmenu">
+
                                                                     <x-svgs.ChevronDownSvg />
                                                                 </button>
                                                             </span>

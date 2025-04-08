@@ -51,7 +51,7 @@ class CounterComponent extends Component
         $this->categoryId = $categoryId;
         $this->title = $title;
 
-        $counter = $this->categoryMinPax;
+        $counter = $category->counter ?? $this->categoryMinPax;
         for ($i = 0; $i < $counter; $i++) {
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
