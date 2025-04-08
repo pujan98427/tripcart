@@ -1119,7 +1119,7 @@ const dayNight = ref([
                                                             date.totalPax
                                                         "
                                                         min="0"
-                                                        placeholder="Unlimited"
+                                                        placeholder="∞"
                                                         v-optimistic
                                                         v-numericOnly
                                                     />
@@ -2039,7 +2039,7 @@ const dayNight = ref([
                                     v-model="discount.max"
                                     type="number"
                                     min="0"
-                                    placeholder="Unlimited"
+                                    placeholder="∞"
                                     @update:model-value="
                                         calculatePriceDiscount(discountIndex)
                                     "
