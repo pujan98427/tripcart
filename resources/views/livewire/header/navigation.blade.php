@@ -70,6 +70,7 @@
         transition: max-height 0.5s ease-in-out;
         animation-iteration-count: infinite;
         animation-direction: alternate;
+        visibility: hidden;
     }
 
     .mobile-menu ul ul ul {
@@ -82,6 +83,7 @@
         transition: max-height 0.5s ease-in-out;
         animation-iteration-count: infinite;
         animation-direction: alternate;
+        visibility: visible;
     }
 
 
