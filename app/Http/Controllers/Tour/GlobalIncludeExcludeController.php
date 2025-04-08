@@ -24,28 +24,17 @@ class GlobalIncludeExcludeController extends Controller
     public function includes()
     {
         try {
-            $predefinedIncludes = collect();
+            $tripSlug = request('trip-slug');
+            $predefinedIncludes = $this->getPredefinedItems($tripSlug, 'predefinedIncludes');
 
-            if (request()->has('trip-slug') && !empty(request('trip-slug'))) {
-                $trip = Trip::filterByUserAgency()->select('id')->with(['predefinedIncludes' => function($query){
-                    $query->orderBy('order');
-                }])->whereSlug(request('trip-slug'))->first();
-
-                $predefinedIncludes = $trip && $trip->predefinedIncludes
-                    ? $trip->predefinedIncludes
-                    : collect();
-            }
-
-            $predefinedIncludeIds = $predefinedIncludes->pluck('id')->toArray();
-            $globalIncludesQuery = GlobalIncludes::select('id', 'title', 'order')
+            $globalIncludes = GlobalIncludes::select('id', 'title', 'order')
                 ->userAgency()
-                ->orderBy('order', 'asc');
+                ->orderBy('order', 'asc')
+                ->when($predefinedIncludes->isNotEmpty(), function ($query) use ($predefinedIncludes) {
+                    $query->whereNotIn('id', $predefinedIncludes->pluck('id')->toArray());
+                })
+                ->get();
 
-            if (!empty($predefinedIncludeIds)) {
-                $globalIncludesQuery->whereNotIn('id', $predefinedIncludeIds);
-            }
-
-            $globalIncludes = $globalIncludesQuery->get();
             $includes = $predefinedIncludes->merge($globalIncludes);
 
             return ApiResponse::success($includes, "Global include data fetched successfully.", Response::HTTP_OK);
@@ -57,34 +46,40 @@ class GlobalIncludeExcludeController extends Controller
     public function excludes()
     {
         try {
-            $predefinedExcludes = collect();
+            $tripSlug = request('trip-slug');
+            $predefinedExcludes = $this->getPredefinedItems($tripSlug, 'predefinedExcludes');
 
-            if (request()->has('trip-slug') && !empty(request('trip-slug'))) {
-                $trip = Trip::filterByUserAgency()->select('id')->with(['predefinedExcludes' => function($query){
-                    $query->orderBy('order');
-                }])->whereSlug(request('trip-slug'))->first();
-
-                $predefinedExcludes = $trip && $trip->predefinedExcludes
-                    ? $trip->predefinedExcludes
-                    : collect();
-            }
-
-            $predefinedExcludeIds = $predefinedExcludes->pluck('id')->toArray();
-            $globalExcludesQuery = GlobalExcludes::select('id', 'title', 'order')
+            $globalExcludes = GlobalExcludes::select('id', 'title', 'order')
                 ->userAgency()
-                ->orderBy('order', 'asc');
+                ->orderBy('order', 'asc')
+                ->when($predefinedExcludes->isNotEmpty(), function ($query) use ($predefinedExcludes) {
+                    $query->whereNotIn('id', $predefinedExcludes->pluck('id')->toArray());
+                })
+                ->get();
 
-            if (!empty($predefinedExcludeIds)) {
-                $globalExcludesQuery->whereNotIn('id', $predefinedExcludeIds);
-            }
-
-            $globalExcludes = $globalExcludesQuery->get();
             $excludes = $predefinedExcludes->merge($globalExcludes);
 
             return ApiResponse::success($excludes, "Global exclude data fetched successfully.", Response::HTTP_OK);
         } catch (\Exception $e) {
             return ApiResponse::error([], 'Failed to fetch global exclude data.');
         }
+    }
+
+    private function getPredefinedItems($tripSlug, $relation)
+    {
+        if (empty($tripSlug)) {
+            return collect();
+        }
+
+        $trip = Trip::filterByUserAgency()
+            ->select('id')
+            ->with([$relation => function ($query) {
+                $query->orderBy('order');
+            }])
+            ->whereSlug($tripSlug)
+            ->first();
+
+        return $trip && $trip->$relation ? $trip->$relation : collect();
     }
 
     public function saveInclude(GlobalIncludeExcludeRequest $request)
