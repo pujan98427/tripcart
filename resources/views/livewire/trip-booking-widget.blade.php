@@ -72,7 +72,7 @@
                                 </del></span>
                             @endif
                             <strong class="{{($pricing['starting_price'] > $pricing['discount_price']) ? 'text-tc_2xl' : 'text-tc_4xl' }} text-[rgb(var(--base-color-100))] block discount-price">
-                                {{ formatCurrency($priceCategory['selling_price']) }} <span class="text-[rgba(var(--base-color-70),0.4)] align-middle font-normal text-[16px]"> /{{ $priceCategory['label'] }}</span>
+                                {{ formatCurrency($priceCategory['selling_price']) }} <span class="text-[rgba(var(--base-color-70),0.4)] align-middle font-normal text-[16px]"> /{{ $priceCategory['label']=='Adult' ? $translations['Adult'] :( $priceCategory['label']=='Child' ? $translations['Child'] : $priceCategory['label']) }}</span>
                             </strong>
                         </div>
                     @endif

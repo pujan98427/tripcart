@@ -134,7 +134,7 @@ const testConnection = async () => {
         if (e.response.status === 422) {
             toast.error("Invalid Credentials");
         } else {
-            toast.error("Test Connection Failed");
+            toast.error(e.response.data.message);
         }
     }
     testingConnection.value = false;

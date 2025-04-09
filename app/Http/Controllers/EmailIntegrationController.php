@@ -46,7 +46,7 @@ class EmailIntegrationController extends Controller
                 'list_id'   => $request->integration_data['list_id'],
             ]);
         } elseif ($request->integration_type == 'other') {
-            auth()->user()->smtp()->updateOrCreate([
+            userAgency()->smtp()->updateOrCreate([
                 'agency_id' => $agency->id,
             ], [
                 'user_id'   => auth()->id(),
@@ -113,7 +113,7 @@ class EmailIntegrationController extends Controller
             return response()->json(['status' => 'success', 'message' => 'Email sent successfully.']);
         } catch (\Exception $e) {
             return response()->json([
-                'status' => 'error', 'message' => 'Failed to send email.', 'error' => $e->getMessage()
+                'status' => 'error', 'message' => $e->getMessage(), 'error' => $e->getMessage()
             ], 400);
         }
     }
