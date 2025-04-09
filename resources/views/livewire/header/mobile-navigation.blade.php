@@ -43,15 +43,15 @@
                                             </a>
                                         @else
                                             <span
-                                                class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer">
+                                                class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer" @click.prevent.stop="showSubmenu = !showSubmenu">
                                                 <a href="{{ $navigation['link'] ? "$navigation[link]/" : ($navigation['custom_link'] ?: '#') }}"
-                                                    class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]"
+                                                    class="inline-block  group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]"
                                                     aria-label="{{ $navigation['link'] }}">
                                                     {{ $navigation['name'] }}
                                                 </a>
-                                                <button type="button" class="inline-block cursor-pointer p-1 touch-manipulation rotate-180 menu-toggle"
+                                                <button type="button" class="inline-block cursor-pointer p-2.5 touch-manipulation rotate-180 menu-toggle"
 
-                                                @click.prevent.stop="showSubmenu = !showSubmenu">
+                                                >
 
                                                     <x-svgs.ChevronDownSvg />
                                                 </button>
@@ -62,15 +62,15 @@
                                                         @if (count($secondLevel['links'])) x-data="{ secondSubmenu: false }" @endif>
                                                         @if (count($secondLevel['links']) > 0)
                                                             <span
-                                                                class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer">
+                                                                class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer"  @click.prevent.stop="secondSubmenu = !secondSubmenu">
                                                                 <a href="{{ $secondLevel['link'] ? "$secondLevel[link]/" : ($secondLevel['custom_link'] ?: '#') }}"
-                                                                    class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
+                                                                    class=" inline-block hover:text-[rgb(var(--primary-color-100))]"
                                                                     aria-label="{{ $secondLevel['name'] }}">
                                                                     {{ $secondLevel['name'] }}
                                                                 </a>
-                                                                <button type="button" class="inline-block rotate-180 p-1 cursor-pointer touch-manipulation menu-toggle"
+                                                                <button type="button" class="inline-block rotate-180 p-2.5 cursor-pointer touch-manipulation menu-toggle"
 
-                                                                @click.prevent.stop="secondSubmenu = !secondSubmenu">
+                                                               >
 
                                                                     <x-svgs.ChevronDownSvg />
                                                                 </button>
