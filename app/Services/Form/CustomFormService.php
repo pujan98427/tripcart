@@ -329,7 +329,7 @@ class CustomFormService
         ]];
         $emailIntegration = EmailIntegration::query()
             ->select(['id', 'sender_email'])
-            ->where('agency_id', $agencyId)
+            ->where('agency_id', userAgency('id'))
             ->where('integration_type', IntegrationType::OTHER)
             ->first();
 
