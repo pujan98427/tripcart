@@ -29,7 +29,9 @@ const selectedColumn = ref<ExchangeRate | null>(null);
 const drag = ref(false);
 
 // Create a local copy of the exchangeRate prop
-const localExchangeRate = ref([...props.exchangeRate]);
+const localExchangeRate = ref(
+    props.exchangeRate ? [...props.exchangeRate] : [],
+);
 // Watch for changes to the prop and update the local copy
 watch(
     () => props.exchangeRate,
@@ -267,11 +269,11 @@ onUnmounted(() => {
                                     >
                                         {{
                                             currencyStore.agencyCurrency
-                                                .currency?.code
+                                                ?.currency?.code
                                         }}
                                         {{
                                             currencyStore.agencyCurrency
-                                                .currency?.symbol
+                                                ?.currency?.symbol
                                         }}1 =
                                     </span>
                                 </div>
