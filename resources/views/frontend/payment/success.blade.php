@@ -458,7 +458,7 @@
                             @if ($traveller->email || $loop->index === 0)
                                 ({{ $translations['Lead Traveller'] }})
                             @elseif($traveller->category && $traveller->category->label)
-                                ({{ $traveller->category->label }})
+                                ({{ $traveller->category->label=='Adult' ? $translations['Adult'] : ($traveller->category->label=='Child' ? $translations['Child'] : $traveller->category->label) }})
                             @endif
                         </h2>
                         <div class="border-b border-[rgb(var(--base-color-30))]"></div>
