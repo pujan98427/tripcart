@@ -29,6 +29,8 @@ const isYearlyPlan = ref(true);
 const cancellationModalToggle = ref(false);
 const changePlan = ref("");
 const router = useRouter();
+const subscriptionModalToggle = ref(false);
+const subscriptionProcessing = ref(false);
 onMounted(getPlans);
 
 async function getPlans() {
@@ -96,19 +98,29 @@ const cancelSubscriptionPlan = async (payload) => {
     }
 };
 
+function changeSubscriptionPlan() {
+    subscriptionModalToggle.value = true;
+}
 async function updateSubscription() {
+    subscriptionProcessing.value = true;
     const payload = changePlan.value;
     const response = await updateSubscriptionPlan(payload);
     if (response.status === 200) {
         getPlans();
         window.scrollTo(0, 0);
+       
     }
+    subscriptionProcessing.value = false;
+    subscriptionModalToggle.value = false;
     toast.success(response.data.message);
 }
 
 function closeModal() {
     cancellationModalToggle.value = false;
 }
+const closeSubscriptionModal = () => {
+    subscriptionModalToggle.value = false;
+};
 </script>
 
 <template>
@@ -208,7 +220,7 @@ function closeModal() {
                         :options="upgradablePlans"
                         clearable
                         label="name"
-                        @update:model-value="updateSubscription"
+                        @update:model-value="changeSubscriptionPlan"
                         placeholder="Change Plan"
                     >
                     </v-select>
@@ -625,6 +637,34 @@ function closeModal() {
                 @click.prevent="cancelSubscriptionPlan({ cancel: true })"
             >
                 Cancel Subscription
+            </Button>
+        </div>
+    </Modal>
+
+    <Modal
+        v-if="subscriptionModalToggle"
+        :max-height="'max-height-auto'"
+        max-width="max-w-[600px]"
+        title="Change Subscription"
+        @closeModal="closeSubscriptionModal"
+    >
+        <div class="border-t border-base-30 mt-4 mb-6"></div>
+        <p class="">Are you sure you want to change your subscription ?</p>
+        <div class="flex items-center justify-end mt-6 space-x-4">
+            <Button
+                class="w-full flex items-center justify-center"
+                @click="updateSubscription"
+                :loading="subscriptionProcessing"
+            >
+                Yes, Change Subscription
+            </Button>
+            <Button
+                class="w-full flex justify-center"
+                :outline="true"
+                :loading="cancelLoading"
+                @click="closeSubscriptionModal"
+            >
+                Cancel
             </Button>
         </div>
     </Modal>
