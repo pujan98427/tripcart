@@ -39,7 +39,7 @@
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
         </div>
-        <div class="w-full overflow-x-scroll small-scroll">
+        <div class="w-full overflow-x-scroll small-v-scroll">
             <div class="min-h-[500px] altitude-chart-body min-w-[800px] laptop-xl:min-w-full mx-auto">
                 <canvas id="altitudeChart" wire:ignore></canvas>
             </div>
