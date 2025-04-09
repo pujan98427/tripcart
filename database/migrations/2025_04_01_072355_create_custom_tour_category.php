@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('custom_tour_categories', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('agency_id')->constrained('agencies');
+            $table->foreignId('agency_id')->constrained('agencies')->onDelete('cascade');
             $table->string('title');
             $table->string('slug');
             $table->integer('order');

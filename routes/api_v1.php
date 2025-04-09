@@ -52,6 +52,7 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
+use App\Http\Controllers\Tour\GlobalIncludeExcludeController;
 use App\Http\Controllers\Tour\ItineraryInfoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
@@ -629,6 +630,18 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
             Route::post('/', [ItineraryInfoController::class, 'store'])->name('store');
             Route::delete('/{id}', [ItineraryInfoController::class, 'destroy'])->name('destroy');
         });
+
+    Route::prefix('global-includes')->group(function () {
+        Route::get('/', [GlobalIncludeExcludeController::class, 'includes'])->name('includes');
+        Route::post('/', [GlobalIncludeExcludeController::class, 'saveInclude'])->name('saveInclude');
+        Route::delete('/{id}', [GlobalIncludeExcludeController::class, 'deleteInclude'])->name('deleteInclude');
+    });
+
+    Route::prefix('global-excludes')->group(function () {
+        Route::get('/', [GlobalIncludeExcludeController::class, 'excludes'])->name('excludes');
+        Route::post('/', [GlobalIncludeExcludeController::class, 'saveExclude'])->name('saveExclude');
+        Route::delete('/{id}', [GlobalIncludeExcludeController::class, 'deleteExclude'])->name('deleteExclude');
+    });
 });
 
 Route::prefix('reviews')->group(function () {
