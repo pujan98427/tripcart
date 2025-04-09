@@ -241,11 +241,11 @@ onUnmounted(() => {
                                     >
                                         {{
                                             currencyStore.agencyCurrency
-                                                .currency?.code
+                                                ?.currency?.code
                                         }}
                                         {{
                                             currencyStore.agencyCurrency
-                                                .currency?.symbol
+                                                ?.currency?.symbol
                                         }}1 =
                                     </span>
                                 </div>
