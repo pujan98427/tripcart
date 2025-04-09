@@ -29,7 +29,9 @@ const selectedColumn = ref<ExchangeRate | null>(null);
 const drag = ref(false);
 
 // Create a local copy of the exchangeRate prop
-const localExchangeRate = ref([...props.exchangeRate]);
+const localExchangeRate = ref(
+    props.exchangeRate ? [...props.exchangeRate] : [],
+);
 // Watch for changes to the prop and update the local copy
 watch(
     () => props.exchangeRate,
@@ -95,16 +97,6 @@ const toggleDropdown = (event: Event, index: number, column: ExchangeRate) => {
     }
 };
 
-// function outsideClicked() {
-//     if (expandDropdown.value) {
-//         if (counter.value > 1) {
-//             counter.value = 1;
-//             expandDropdown.value = false;
-//         } else {
-//             counter.value++;
-//         }
-//     }
-// }
 const dropdownRef = ref(null);
 onClickOutside(dropdownRef, (event) => {
     expandDropdown.value = false;
@@ -147,24 +139,6 @@ onUnmounted(() => {
         }
     });
 });
-// const currentPage = ref(1);
-// const pageSize = ref(10);
-// const paginatedExchangeRates = computed(() => {
-//     const start = (currentPage.value - 1) * pageSize.value;
-//     const end = start + pageSize.value;
-//     return currencyStore.agencyCurrency.exchange_rate.slice(start, end);
-// });
-// const totalPages = computed(() =>
-//     Math.ceil(
-//         currencyStore.agencyCurrency.exchange_rate.length / pageSize.value,
-//     ),
-// );
-
-// const changePage = (page: number) => {
-//     if (page >= 1 && page <= totalPages.value) {
-//         currentPage.value = page;
-//     }
-// };
 </script>
 
 <template>
@@ -265,7 +239,14 @@ onUnmounted(() => {
                                     <span
                                         class="text-base text-base-50 leading-6"
                                     >
-                                        USD $1 =
+                                        {{
+                                            currencyStore.agencyCurrency
+                                                ?.currency?.code
+                                        }}
+                                        {{
+                                            currencyStore.agencyCurrency
+                                                ?.currency?.symbol
+                                        }}1 =
                                     </span>
                                 </div>
                                 <div class="flex-1">
@@ -443,3 +424,11 @@ onUnmounted(() => {
     <!-- <pre>{{ selectedColumn }}</pre>
     <pre>{{ currencyStore.agencyCurrency.exchange_rate }}</pre> -->
 </template>
+<style scoped lang="scss">
+.emoji-flag {
+    font-family:
+        "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif;
+    /* Optional: Explicitly enable emoji rendering */
+    font-feature-settings: "emoji";
+}
+</style>

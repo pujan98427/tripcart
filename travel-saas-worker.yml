@@ -1,10 +1,57 @@
 apps:
-  - name: laravel-queue-worker
+  - name: Default-Queue-1
     script: artisan
-    args: queue:work --tries=3 --timeout=60 --sleep=3
+    args: queue:work --queue=default,emails,notifications --tries=1 --timeout=180 --sleep=3
     interpreter: php
     exec_mode: fork
-    cwd: /var/www/tripcart # Replace with your Laravel project path
+    cwd: /var/www/tripcart
+    env:
+      APP_ENV: production
+      APP_DEBUG: false
+      QUEUE_CONNECTION: redis
+
+  - name: Default-Queue-2
+    script: artisan
+    args: queue:work --queue=default,emails,notifications --tries=1 --timeout=180 --sleep=3
+    interpreter: php
+    exec_mode: fork
+    cwd: /var/www/tripcart
+    env:
+      APP_ENV: production
+      APP_DEBUG: false
+      QUEUE_CONNECTION: redis
+
+  - name: Trustpilot-Queue
+    script: artisan
+    args: queue:work --queue=trustpilot --tries=1 --timeout=180 --sleep=3
+    interpreter: php
+    exec_mode: fork
+    cwd: /var/www/tripcart
+    max_memory_restart: 200M
+    env:
+      APP_ENV: production
+      APP_DEBUG: false
+      QUEUE_CONNECTION: redis
+
+  - name: Tripadvisor-Queue
+    script: artisan
+    args: queue:work --queue=tripadvisor --tries=1 --timeout=180 --sleep=3
+    interpreter: php
+    exec_mode: fork
+    cwd: /var/www/tripcart
+    max_memory_restart: 200M
+    env:
+      APP_ENV: production
+      APP_DEBUG: false
+      QUEUE_CONNECTION: redis
+
+  - name: Google-Queue
+    script: artisan
+    args: queue:work --queue=google --tries=1 --timeout=180 --sleep=3
+    interpreter: php
+    exec_mode: fork
+    cwd: /var/www/tripcart
+    max_memory_restart: 200M
     env:
       APP_ENV: production
       APP_DEBUG: false

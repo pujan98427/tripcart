@@ -63,6 +63,7 @@
             @endif
             <div class="flex gap-x-5 gap-y-3 flex-wrap">
                 @foreach($priceCategories as $priceCategory)
+                    @if($priceCategory['selling_price'])
                         <div class="trip-price">
                             @if($priceCategory['crossed_price'] > $priceCategory['selling_price'])
                             <span class="text-tc_sm font-semibold mb-1"> {{ $translations['From'] }} <del
@@ -71,9 +72,10 @@
                                 </del></span>
                             @endif
                             <strong class="{{($pricing['starting_price'] > $pricing['discount_price']) ? 'text-tc_2xl' : 'text-tc_4xl' }} text-[rgb(var(--base-color-100))] block discount-price">
-                                {{ formatCurrency($priceCategory['selling_price']) }} <span class="text-[rgba(var(--base-color-70),0.4)] align-middle font-normal text-[16px]"> /{{ $priceCategory['label'] }}</span>
+                                {{ formatCurrency($priceCategory['selling_price']) }} <span class="text-[rgba(var(--base-color-70),0.4)] align-middle font-normal text-[16px]"> /{{ $priceCategory['label']=='Adult' ? $translations['Adult'] :( $priceCategory['label']=='Child' ? $translations['Child'] : $priceCategory['label']) }}</span>
                             </strong>
                         </div>
+                    @endif
                 @endforeach
             </div>
             @if ($rating_value && $review_count)

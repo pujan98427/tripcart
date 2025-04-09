@@ -67,6 +67,16 @@ const deleteSubCategory = async (subCategory: any, index: number) => {
 
 const saveCategory = async () => {
     try {
+        if(!customTourCategory.value.title){
+            toast.error('Category name is required');
+            return;
+        }
+        const emptySubCategory = customTourCategory.value.subCategories.find(subCategory => !subCategory.title);
+        if (emptySubCategory) {
+            toast.error('Please provide titles for all subcategories');
+            return;
+        }
+        
         loading.value = true;
         if(route.name=='custom-category-create'){
             const response = await createCustomCategory(customTourCategory.value);

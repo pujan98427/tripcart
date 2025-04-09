@@ -2,8 +2,10 @@
 
 namespace App\Repositories\CurrencyExchange;
 
+use App\Exceptions\ExchangeRateException;
 use App\Models\AgencyCurrencySetting;
 use App\Models\CurrencyExchangeProvider;
+use Illuminate\Support\Facades\Http;
 
 class CurrencyFreaks extends CurrencyExchange
 {
@@ -18,7 +20,16 @@ class CurrencyFreaks extends CurrencyExchange
         $apiUrl = $agencyCurrency->provider->provider_url;
         $apiUrl = str_replace('{API_KEY}', $apiKey, $apiUrl);
 
-        $response = file_get_contents($apiUrl);
+        /**
+         * * Check if the agency currency is not USD
+         * * If not, append the base currency to the API URL
+         */
+        $agencyCurrencyCode = $agencyCurrency->currency->code;
+        if ($agencyCurrencyCode !== 'USD') {
+            $apiUrl = $apiUrl . '&base=' . $agencyCurrencyCode;
+        }
+
+        $response = Http::get($apiUrl)->body();
 
         if (!$response) {
             throw new \Exception('Failed to fetch exchange rates');
@@ -27,7 +38,7 @@ class CurrencyFreaks extends CurrencyExchange
         $data = json_decode($response, true);
 
         if (!isset($data['rates'])) {
-            throw new \Exception('Invalid response from exchange rate API');
+            throw new ExchangeRateException('CurrencyFreaks: ' . $data['message'] ?? 'Invalid response from currency freaks API');
         }
 
         return $data['rates'];
