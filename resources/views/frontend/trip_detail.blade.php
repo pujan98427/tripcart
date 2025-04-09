@@ -241,7 +241,7 @@
 
                             </span>
                             <span class="text-tc_xxs font-medium text-[rgb(var(--base-color-70))] leading-5">
-                                / {{ $defaultPriceCategory['label'] }}
+                                / {{ $defaultPriceCategory['label']=='Adult' ? $translations['Adult'] : ($defaultPriceCategory['label']=='Child' ? $translations['Child'] : $defaultPriceCategory['label']) }}
                             </span>
                         </div>
                         @if (!$show_custom_booking_link)
