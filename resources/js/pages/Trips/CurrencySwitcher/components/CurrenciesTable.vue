@@ -194,14 +194,20 @@ onUnmounted(() => {
                         appear
                         :key="column.currency_id"
                     >
-                        <td class="px-3 py-3.5">
+                        <td
+                            :key="`drag-${column.currency_id}`"
+                            class="px-3 py-3.5"
+                        >
                             <span
                                 class="handle text-base-50 hover:text-primary-100 cursor-move"
                             >
                                 <DragSvg />
                             </span>
                         </td>
-                        <td class="pr-6 py-3.5 w-[368px]">
+                        <td
+                            :key="`currency-${column.currency_id}`"
+                            class="pr-6 py-3.5 w-[368px]"
+                        >
                             <v-select
                                 v-model="column.currency_id"
                                 :options="currencyStore.currencies"
@@ -218,7 +224,10 @@ onUnmounted(() => {
                                 </template>
                             </v-select>
                         </td>
-                        <td class="px-6 py-3 5 w-[94px]">
+                        <td
+                            :key="`flag-${column.currency_id}`"
+                            class="px-6 py-3 5 w-[94px]"
+                        >
                             <div
                                 class="rounded border border-base-30 px-3.5 py-2.5 flex items-center justify-center"
                             >
@@ -231,7 +240,10 @@ onUnmounted(() => {
                                 </span>
                             </div>
                         </td>
-                        <td class="px-6 py-3 5 w-[500px]">
+                        <td
+                            :key="`rate-${column.currency_id}`"
+                            class="px-6 py-3 5 w-[500px]"
+                        >
                             <div class="flex items-center">
                                 <div
                                     class="flex-1 px-3.5 py-2.5 bg-base-10 border border-base-30 rounded-l border-r-0 h-[44px]"
@@ -241,11 +253,11 @@ onUnmounted(() => {
                                     >
                                         {{
                                             currencyStore.agencyCurrency
-                                                .currency?.code
+                                                ?.currency?.code
                                         }}
                                         {{
                                             currencyStore.agencyCurrency
-                                                .currency?.symbol
+                                                ?.currency?.symbol
                                         }}1 =
                                     </span>
                                 </div>
@@ -258,7 +270,10 @@ onUnmounted(() => {
                                 </div>
                             </div>
                         </td>
-                        <td class="px-6 py-3 5">
+                        <td
+                            :key="`action-${column.currency_id}`"
+                            class="px-6 py-3 5"
+                        >
                             <div class="flex items-center justify-center gap-4">
                                 <button
                                     ref="settingsButtonRef"
