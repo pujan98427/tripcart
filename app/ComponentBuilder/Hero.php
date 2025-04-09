@@ -7,10 +7,12 @@ namespace App\ComponentBuilder;
 use App\Models\Seo;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
+use App\Models\TripPrice;
 use App\Models\UserPageBlock;
 use App\Repositories\TripRepository;
 use App\Services\BuilderFrontendService;
 use Illuminate\Support\Facades\Blade;
+use App\Services\Redis\Client\RedisService;
 
 class Hero extends ComponentBuilder
 {
@@ -39,9 +41,28 @@ class Hero extends ComponentBuilder
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
         $dateLists = generateMonthlyArray();
+
+        $agency = agency();
+        $redisService = new RedisService();
+        $prices = $redisService->get('trip-prices');
+        if (!$prices) {
+            $prices = TripPrice::whereHas(
+                'Trip',
+                function ($query) use ($agency) {
+                    $query->whereAgencyId($agency->id);
+                    $query->where('is_published', true);
+                }
+            )
+                ->selectRaw('MAX(CAST(selling_price AS DECIMAL(10, 2))) AS maxPrice, MIN(CAST(selling_price AS DECIMAL(10, 2))) AS minPrice')
+                ->where('is_default', true)
+                ->first();
+            $redisService->set('trip-prices', $prices);
+            $prices = $redisService->get('trip-prices');
+        }
+        $maxPrice = $prices->maxPrice * getExchangeRate();
         return Blade::render(
             'builder.' . $pageToRender,
-            compact('layout_settings', 'style_settings','componentIndex', 'userDestinations', 'userActivities', 'userSeo','dateLists', 'thumbnail')
+            compact('layout_settings', 'style_settings','componentIndex', 'userDestinations', 'userActivities', 'userSeo','dateLists', 'thumbnail', 'maxPrice')
         );
     }
 }
