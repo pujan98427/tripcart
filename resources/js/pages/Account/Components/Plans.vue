@@ -108,9 +108,9 @@ async function updateSubscription() {
     if (response.status === 200) {
         getPlans();
         window.scrollTo(0, 0);
+        subscriptionProcessing.value = false;
        
     }
-    subscriptionProcessing.value = false;
     subscriptionModalToggle.value = false;
     toast.success(response.data.message);
 }
