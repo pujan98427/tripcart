@@ -54,6 +54,7 @@ class Trip extends Model
         'accept_deposit_payment',
         'show_review',
         'deposit_type',
+        'is_deposit_amount_enabled',
         'deposit_value',
         'trip_id',
         'enabled',
