@@ -427,7 +427,7 @@ function PageTitle(text) {
                                 class="text-48 openInput pageTitle"
                                 placeholder="Add title"
                                 contenteditable="true"
-                                @input="PageTitle($event.target.innerText)"
+                                @blur="PageTitle($event.target.innerText)"
                                 autofocus
                             >
                                 {{ formData.title }}
