@@ -118,8 +118,9 @@ class EmailContentFormattingService
     {
         $sender_information = [
             'to_email'       => $mailData['email'],
-            'from_email'     => $mailSettings['reply_to'],
-            'user_name'      => $mailSettings['from_name'],
+            'from_email'     => 'notifications@ontripcart.com',
+            'user_name'      => 'Tripcart',
+            'reply_to'       => $mailSettings['reply_to'],
             'sender_address' => 'notifications@ontripcart.com',
 
         ];
@@ -137,14 +138,7 @@ class EmailContentFormattingService
             'body'    => self::formatEmailMessage($mailSettings, $mailData, $customFormFields),
         ];
 
-        self::setConfig($agency);
 
-        Mail::to($sender_information['to_email'])
-            ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
-    }
-
-    private static function setConfig($agency)
-    {
         $globalEmailSequence = null;
 
         if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $agency->id)->first()) {
@@ -167,8 +161,9 @@ class EmailContentFormattingService
         if ($userIntegration) {
             if ($userIntegration && $userIntegration->integration_type == 'other') {
                 $smtpConfig                           = $user->smtp;
-                $sender_information['sender_address'] = $userIntegration->sender_email;
-                $sender_information['from_email'] = $userIntegration->sender_email;
+                $sender_information['sender_address'] = $userIntegration->sender_email??  $sender_information['sender_address'];
+                $sender_information['from_email']    = $userIntegration->sender_email ??  $sender_information['from_email'];
+                $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
                 Config::set('mail.mailers.smtp', [
                     'transport'  => 'smtp',
                     'host'       => $smtpConfig->host,
@@ -191,5 +186,8 @@ class EmailContentFormattingService
                 ]);
             }
         }
+
+        Mail::to($sender_information['to_email'])
+            ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
     }
 }

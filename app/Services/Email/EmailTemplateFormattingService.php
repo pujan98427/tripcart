@@ -246,6 +246,7 @@ class EmailTemplateFormattingService
                 'to_email' => $client?->email,
                 'from_email' => 'notifications@ontripcart.com',
                 'reply_to' => $user?->email,
+                'sender_address'=> 'notifications@ontripcart.com',
             ];
             $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
             $agency = Agency::where('id', $user->agency_id)->first();
@@ -263,13 +264,11 @@ class EmailTemplateFormattingService
         ];
         $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
         if ($userIntegration) {
-            if ($entry->sequenceEmail->type!=='admin') {
-                $sender_information['from_email'] = $userIntegration->sender_email;
-                $sender_information['user_name'] = $userIntegration->sender_name;
-            }
             if ($userIntegration && $userIntegration->integration_type == 'other') {
                 $smtpConfig = $user->smtp;
-                $sender_information['sender_address'] = $sender_information['sender_address'] ?? $client->email;
+                $sender_information['from_email'] = $userIntegration->sender_email??  $sender_information['from_email'];
+                $sender_information['sender_address'] = $userIntegration->sender_email??  $sender_information['sender_address'];
+                $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
                 Config::set('mail.mailers.smtp', [
                     'transport' => 'smtp',
                     'host' => $smtpConfig->host,
