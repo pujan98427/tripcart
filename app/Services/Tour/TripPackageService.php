@@ -116,13 +116,16 @@ class TripPackageService
             if (!empty($tripDatePrices)) {
                 DB::table('trip_date_prices')->insert($tripDatePrices);
             }
-
-            $trip->update([
+            $tripUpdateData = [
                 'is_published'  => booleanValToNum($request['is_published']),
                 'deposit_type'  => $request['deposit_type'],
                 'deposit_value' => $request['deposit_value'],
                 'package_type'  => TripPackageType::MULTIPLE->value,
-            ]);
+            ];
+            if(request()->has('is_deposit_amount_enabled')){
+                $tripUpdateData['is_deposit_amount_enabled'] = booleanValToNum($request['is_deposit_amount_enabled']);
+            }
+            $trip->update($tripUpdateData);
 
             DB::commit();
             if (!$trip->wasRecentlyUpdated) {
