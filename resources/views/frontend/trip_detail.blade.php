@@ -241,7 +241,7 @@
 
                             </span>
                             <span class="text-tc_xxs font-medium text-[rgb(var(--base-color-70))] leading-5">
-                                / {{ $defaultPriceCategory['label'] }}
+                                / {{ $defaultPriceCategory['label']=='Adult' ? $translations['Adult'] : ($defaultPriceCategory['label']=='Child' ? $translations['Child'] : $defaultPriceCategory['label']) }}
                             </span>
                         </div>
                         @if (!$show_custom_booking_link)
@@ -628,7 +628,15 @@
                             <div class="flex items-center justify-between">
                                 <div class="">
                                     <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
-                                        <span x-text="category.label"></span>
+                                        <template x-if="category.label === 'Adult'">
+                                            <span>{{ $translations['Adult'] }}</span>
+                                        </template>
+                                        <template x-if="category.label === 'Child'">
+                                            <span>{{ $translations['Child'] }}</span>
+                                        </template>
+                                        <template x-if="category.label !== 'Adult' && category.label !== 'Child'">
+                                            <span x-text="category.label"></span>
+                                        </template>
                                         <template x-if="category.age_group">
                                             <span>
                                                 (<span x-text="category.age_group"></span>)
