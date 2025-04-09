@@ -232,7 +232,7 @@
                                     <div class="text-tc_xs" wire:key="{{ strtolower($price['label']) }}">
                                         <div class="{{ $price['discount_percentage'] ? 'has-group-discount' : '' }}">
                                             <span>
-                                                {{ $price['label'] }}:
+                                                {{ $price['label']=='Adult' ? $translations['Adult'] : ($price['label']=='Child' ? $translations['Child'] : $price['label']) }}:
                                             </span>
                                             <span>
                                                 {{ $travellerDetail[$price['category']] }}
