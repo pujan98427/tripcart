@@ -124,6 +124,10 @@ export const useTripStore = defineStore("useTripStore", () => {
         includes_list: "",
         excludes_title: "",
         excludes_list: "",
+        inclusion_type: "custom",
+        exclude_type: "custom",
+        predefined_includes: [],
+        predefined_excludes: [],
     });
 
     /**

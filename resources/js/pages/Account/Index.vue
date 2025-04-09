@@ -9,6 +9,8 @@ import AccountSettingSvg from "@/svgs/AccountSettingSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import { useAccountStore } from "@/store/account.store";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
+import { useAuthStore } from "@/store/useAuthStore";
+
 
 const accountStore = useAccountStore();
 const router = useRouter();
@@ -96,6 +98,8 @@ onMounted(() => {
     initData();
     initializeMenuItems();
 });
+const useAuth = useAuthStore();
+
 </script>
 
 <template>
@@ -104,6 +108,7 @@ onMounted(() => {
         class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
     ></div>
     <aside
+        v-if="useAuth.user?.is_subscribed || useAuth.user?.trial_remaining_days > 0"
         class="w-[265px] fixed top-0 bg-base-10 bottom-0 left-0 z-[9998] border-r border-base-30 transition-all duration-300 ease-in-out"
     >
         <div class="pt-24 h-screen overflow-y-auto small-scroll">
@@ -176,7 +181,10 @@ onMounted(() => {
             </ul>
         </div>
     </aside>
-    <main class="pl-[265px] bg-white min-h-full overflow-x-clip">
+    <main 
+        class="bg-white min-h-full overflow-x-clip"
+        :class="{ 'pl-[265px]': useAuth.user?.is_subscribed || useAuth.user?.trial_remaining_days > 0 }"
+    >
         <section class="flex-1 h-full relative">
             <div class="max-w-[1139px] p-8 bg-white mx-auto">
                 <router-view />

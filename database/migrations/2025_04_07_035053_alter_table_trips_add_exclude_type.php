@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('trips', function (Blueprint $table) {
-            $table->integer('max_traveller_seats_per_day')->nullable();
+            $table->string('exclude_type')->default('custom')->comment('custom, predefined');
         });
     }
 
@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('trips', function (Blueprint $table) {
-            $table->dropColumn('max_traveller_seats_per_day');
+            $table->dropColumn('exclude_type');
         });
     }
 };
