@@ -280,6 +280,7 @@ class PaymentController extends Controller
                             ]);
                             Config::set('mail.from', [
                                 'address' => $sender_information['sender_address'],
+                                'name' => $sender_information['sender_name']??'Tripcart',
                             ]);
                         }
                     }
