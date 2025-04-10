@@ -33,15 +33,13 @@ class CustomerReviewBlockSeeder extends Seeder
                     "classes" => 'border-b my-4',
                 ],
                 [
-                    "type" => "select",
-                    "name"=> "review_platforms",
-                    "text"=> "Review Platforms",
-                    "value"=> "custom",
-                    "options"=>[
-                        "custom"
+                    "type"=>"review_platforms",
+                    "text" => "Review Platforms",
+                    "name"=>"review_platforms",
+                    "options" => [
                     ],
-                    "platform_id"=> null,
-                    "classes"=> 'border-b my-4',
+                    "value"=>[],
+                    "classes"=>'border-b my-4',
                 ],
                 [
                     "type"=>"slider",

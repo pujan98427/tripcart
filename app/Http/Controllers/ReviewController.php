@@ -149,4 +149,25 @@ class ReviewController extends Controller
             'selectedReview' => $reviews['selectedReview'],
         ], 200);
     }
+
+    public function allPlatforms(): JsonResponse
+    {
+        $platforms = [];
+        $review = Review::where('agency_id', userAgency('id'))->first();
+        if($review){
+            if((bool)$review->show_tripadvisor_review){
+                $platforms[] = 'Tripadvisor';
+            }
+            if((bool)$review->show_google_review){
+                $platforms[] = 'Google';
+            }
+            if((bool)$review->show_trustpilot_review){
+                $platforms[] = 'Trustpilot';
+            }
+        }
+
+        return response()->json([
+            'platforms' => $platforms,
+        ]);
+    }
 }
