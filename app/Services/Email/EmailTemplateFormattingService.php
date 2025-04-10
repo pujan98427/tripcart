@@ -236,7 +236,7 @@ class EmailTemplateFormattingService
                 'to_email' => $user?->email,
                 'from_email' => 'notifications@ontripcart.com',
                 'reply_to' => 'support@tripcart.com',
-                'sender_address'=> 'no-reply@ontripcart.com',
+                'sender_address'=> 'notifications@ontripcart.com',
             ];
             $headerImage = 'https://tripcart.com/wp-content/uploads/2024/08/final-logo.png';
             $footerNote = "This is an automated email from Tripcart. Please do not reply to this email.";
@@ -246,7 +246,7 @@ class EmailTemplateFormattingService
                 'to_email' => $client?->email,
                 'from_email' => 'notifications@ontripcart.com',
                 'reply_to' => $user?->email,
-                'sender_address'=> 'no-reply@ontripcart.com',
+                'sender_address'=> 'notifications@ontripcart.com',
             ];
             $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
             $agency = Agency::where('id', $user->agency_id)->first();

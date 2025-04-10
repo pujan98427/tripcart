@@ -324,8 +324,8 @@ class CustomFormService
     public function emailDetail($agencyId)
     {
         $details = [[
-            'label'  => 'notification@ontripcart.com',
-            'id' => 'notification@ontripcart.com',
+            'label'  => 'notifications@ontripcart.com',
+            'id' => 'notifications@ontripcart.com',
         ]];
         $emailIntegration = EmailIntegration::query()
             ->select(['id', 'sender_email'])

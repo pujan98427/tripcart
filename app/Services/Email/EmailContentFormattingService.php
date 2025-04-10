@@ -121,7 +121,7 @@ class EmailContentFormattingService
             'from_email'     => 'notifications@ontripcart.com',
             'user_name'      => 'Tripcart',
             'reply_to'       => $mailSettings['reply_to'],
-            'sender_address' => 'no-reply@ontripcart.com',
+            'sender_address' => 'notifications@ontripcart.com',
 
         ];
 
