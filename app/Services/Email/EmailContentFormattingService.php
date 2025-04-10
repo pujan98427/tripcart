@@ -193,15 +193,8 @@ class EmailContentFormattingService
             Mail::to($sender_information['to_email'])
                 ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
             //reset config
-            $mail_config = config('travel-sass.secondary_smtp_config');
-            Config::set('mail.mailers.smtp', [
-                'transport'  => $mail_config['transport'],
-                'host'       => $mail_config['host'],
-                'port'       => $mail_config['port'],
-                'encryption' => $mail_config['encryption'],
-                'username'   => $mail_config['username'],
-                'password'   => $mail_config['password'],
-            ]);
+            $defaultConfig = Config::get('mail.mailers.smtp');
+            Config::set('mail.mailers.smtp', $defaultConfig);
         } catch (\Throwable $th) {
             \Log::info($th->getMessage());
         }
