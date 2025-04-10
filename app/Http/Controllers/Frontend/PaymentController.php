@@ -284,8 +284,6 @@ class PaymentController extends Controller
                             ]);
                         }
                     }
-                    Log::info('Sending account creation email to ');
-                    Log::info($sender_information);
                     $user->notify(new AccountCreationNotification($booking->agency, $sender_information));
                 }
             }
