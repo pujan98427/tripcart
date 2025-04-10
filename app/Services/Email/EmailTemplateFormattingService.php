@@ -290,7 +290,7 @@ class EmailTemplateFormattingService
                 ]);
             }
         }
-
+        \Log::info($sender_information);
         Mail::to($sender_information['to_email'])
             ->send(new MasterEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
     }
