@@ -236,7 +236,7 @@ class EmailTemplateFormattingService
                 'to_email' => $user?->email,
                 'from_email' => 'notifications@ontripcart.com',
                 'reply_to' => 'support@tripcart.com',
-                'sender_address'=> 'notifications@ontripcart.com',
+                'sender_address'=> 'no-reply@ontripcart.com',
             ];
             $headerImage = 'https://tripcart.com/wp-content/uploads/2024/08/final-logo.png';
             $footerNote = "This is an automated email from Tripcart. Please do not reply to this email.";
@@ -246,7 +246,7 @@ class EmailTemplateFormattingService
                 'to_email' => $client?->email,
                 'from_email' => 'notifications@ontripcart.com',
                 'reply_to' => $user?->email,
-                'sender_address'=> 'notifications@ontripcart.com',
+                'sender_address'=> 'no-reply@ontripcart.com',
             ];
             $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
             $agency = Agency::where('id', $user->agency_id)->first();
@@ -267,7 +267,6 @@ class EmailTemplateFormattingService
             if ($userIntegration && $userIntegration->integration_type == 'other') {
                 $smtpConfig = $user->smtp;
                 $sender_information['from_email'] = $userIntegration->sender_email??  $sender_information['from_email'];
-                $sender_information['sender_address'] = $userIntegration->sender_email??  $sender_information['sender_address'];
                 $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
                 Config::set('mail.mailers.smtp', [
                     'transport' => 'smtp',
@@ -278,7 +277,6 @@ class EmailTemplateFormattingService
                     'password' => $smtpConfig->password,
                 ]);
             }else{
-                $sender_information['sender_address'] = 'notifications@ontripcart.com';
                 $mail_config = config('travel-sass.secondary_smtp_config');
                 Config::set('mail.mailers.smtp', [
                     'transport' => $mail_config['transport'],

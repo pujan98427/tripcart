@@ -121,7 +121,7 @@ class EmailContentFormattingService
             'from_email'     => 'notifications@ontripcart.com',
             'user_name'      => 'Tripcart',
             'reply_to'       => $mailSettings['reply_to'],
-            'sender_address' => 'notifications@ontripcart.com',
+            'sender_address' => 'no-reply@ontripcart.com',
 
         ];
 
@@ -175,7 +175,6 @@ class EmailContentFormattingService
             } else {
                 $mail_config = config('travel-sass.secondary_smtp_config');
                 $sender_information['from_email'] = $mail_config['from_address'];
-                $sender_information['sender_address'] = $mail_config['from_address'];
                 Config::set('mail.mailers.smtp', [
                     'transport'  => $mail_config['transport'],
                     'host'       => $mail_config['host'],
