@@ -254,8 +254,35 @@ class PaymentController extends Controller
                     $userIntegration = EmailIntegration::select([
                         'integration_type', 'sender_name', 'sender_email'
                     ])->where('agency_id', $agency->id)->first();
-
-                    $user->notify(new AccountCreationNotification($booking->agency, $userIntegration));
+                    if ($userIntegration) {
+                        if ($userIntegration && $userIntegration->integration_type == 'other') {
+                            $smtpConfig                           = $agency->smtp;
+                            $sender_information['sender_address'] = $userIntegration->sender_email;
+                            Config::set('mail.mailers.smtp', [
+                                'transport'  => 'smtp',
+                                'host'       => $smtpConfig->host,
+                                'port'       => $smtpConfig->port,
+                                'encryption' => $smtpConfig->encryption,
+                                'username'   => $smtpConfig->username,
+                                'password'   => $smtpConfig->password,
+                            ]);
+                        } else {
+                            $mail_config = config('travel-sass.secondary_smtp_config');
+                            $sender_information['sender_address'] = $mail_config['from_address'];
+                            Config::set('mail.mailers.smtp', [
+                                'transport'  => $mail_config['transport'],
+                                'host'       => $mail_config['host'],
+                                'port'       => $mail_config['port'],
+                                'encryption' => $mail_config['encryption'],
+                                'username'   => $mail_config['username'],
+                                'password'   => $mail_config['password'],
+                            ]);
+                            Config::set('mail.from', [
+                                'address' => $sender_information['sender_address'],
+                            ]);
+                        }
+                    }
+                    $user->notify(new AccountCreationNotification($booking->agency, $sender_information));
                 }
             }
         } catch (\Exception $e) {

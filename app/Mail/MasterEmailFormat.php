@@ -9,7 +9,6 @@ use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Config;
 
 class MasterEmailFormat extends Mailable
 {
@@ -18,47 +17,16 @@ class MasterEmailFormat extends Mailable
     public $email_header_footer_setting;
     public $sender_information;
     public $basic_info;
-    public $userIntegration;
-    public $agency;
 
-    public function __construct($email_header_footer_setting ,$sender_information, $basic_info, $userIntegration = null, $agency = null)
+    public function __construct($email_header_footer_setting ,$sender_information, $basic_info)
     {
         $this->email_header_footer_setting = $email_header_footer_setting;
-        $this->basic_info = $basic_info;
         $this->sender_information = $sender_information;
-        $this->userIntegration = $userIntegration;
-        $this->agency = $agency;
+        $this->basic_info = $basic_info;
     }
 
     public function envelope(): Envelope
     {
-        if ($this->userIntegration) {
-            if ($this->userIntegration->integration_type == 'other') {
-                $smtpConfig                           = $this->agency->smtp;
-                $this->sender_information['from_email']    = $userIntegration->sender_email ??  $this->sender_information['from_email'];
-                $this->sender_information['user_name'] = $userIntegration->sender_name??  $this->sender_information['user_name'];
-                Config::set('mail.mailers.smtp', [
-                    'transport'  => 'smtp',
-                    'host'       => $smtpConfig->host,
-                    'port'       => $smtpConfig->port,
-                    'encryption' => $smtpConfig->encryption,
-                    'username'   => $smtpConfig->username,
-                    'password'   => $smtpConfig->password,
-                ]);
-            } else {
-                $mail_config = config('travel-sass.secondary_smtp_config');
-                $this->sender_information['from_email'] = $mail_config['from_address'];
-                Config::set('mail.mailers.smtp', [
-                    'transport'  => $mail_config['transport'],
-                    'host'       => $mail_config['host'],
-                    'port'       => $mail_config['port'],
-                    'encryption' => $mail_config['encryption'],
-                    'username'   => $mail_config['username'],
-                    'password'   => $mail_config['password'],
-                ]);
-            }
-        }
-
         return new Envelope(
             from: new Address(($this->sender_information['sender_address'] ?? $this->sender_information['from_email']), $this->sender_information['user_name']),
             to: [new Address($this->sender_information['to_email'])],
