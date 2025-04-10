@@ -156,7 +156,7 @@ class EmailContentFormattingService
 
         $user            = $agency->user;
         $userIntegration = EmailIntegration::select([
-            'integration_type', 'sender_name', 'sender_email'
+            'integration_type', 'sender_name', 'sender_email', 'agency_id'
         ])->where('agency_id', $agency->id)->first();
         if ($userIntegration) {
             if ($userIntegration && $userIntegration->integration_type == 'other') {
@@ -175,7 +175,7 @@ class EmailContentFormattingService
                 ]);
             } else {
                 $mail_config = config('travel-sass.secondary_smtp_config');
-                $sender_information['from_email'] = $mail_config['from_address'];
+                // $sender_information['from_email'] = $mail_config['from_address'];
                 $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
                 $sender_information['reply_to'] = $userIntegration->sender_email??  $user?->email;
                 Config::set('mail.mailers.smtp', [

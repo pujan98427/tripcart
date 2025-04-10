@@ -29,7 +29,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('send:trial-notifications')->dailyAt('01:00');
         $schedule->command('send:usages-notifications')->dailyAt('01:30');
         $schedule->job(new ExpireClientRememberToken)->everyFiveMinutes()->withoutOverlapping();
-        $schedule->command('reviews:sync')->dailyAt('06:00');
+        // $schedule->command('reviews:sync')->dailyAt('06:00');
         $schedule->job(new UpdateCurrencyExchangeRate())->timezone('Asia/Kathmandu')->dailyAt('05:00');
     }
 
