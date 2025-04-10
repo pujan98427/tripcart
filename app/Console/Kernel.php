@@ -22,7 +22,7 @@ class Kernel extends ConsoleKernel
     {
         $schedule->job(new ProcessFactoryTripJob)->timezone('Asia/Kathmandu')->dailyAt('01:00')->withoutOverlapping();
         $schedule->job(new DuePaymentReminderJob)->everyTenMinutes()->withoutOverlapping();
-        $schedule->job(new ProcessSequenceEntriesExecutionJob)->everyThreeMinutes()->withoutOverlapping();
+        $schedule->job(new ProcessSequenceEntriesExecutionJob)->everyFifteenSeconds()->withoutOverlapping();
         $schedule->job(new GenerateSitemap)->timezone('Asia/Kathmandu')->everyFifteenMinutes()->withoutOverlapping();
         $schedule->job(new UpdatePaymentStatusJob)->timezone('Asia/Kathmandu')->everyFifteenMinutes()->withoutOverlapping();
         $schedule->job(new SendIncompletePaymentEmailsJob)->timezone('Asia/Kathmandu')->everyFifteenMinutes()->withoutOverlapping();
