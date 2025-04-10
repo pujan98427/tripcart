@@ -307,48 +307,88 @@ class TripResource extends JsonResource
     private function listHasItems($excludes_list): bool
     {
         $list = json_decode($excludes_list);
-//        return $list && count($list->blocks[0]->data->items) > 0;
-        return $list && count(array_filter($list->blocks[0]->data->items, fn($item) => $item !== null)) > 0;
+        if (!$list || !isset($list->blocks)) {
+            return false;
+        }
+ 
+ 
+        // Combine all list items into a single array
+        $allItems = [];
+        foreach ($list->blocks as $block) {
+            if (isset($block->type) && ($block->type === 'unorderedList' || $block->type === 'orderedList')) {
+                if (isset($block->data->items)) {
+                    $allItems = array_merge($allItems, $block->data->items);
+                }
+            }
+        }
+ 
+ 
+        // Create a new single list block
+        if (!empty($allItems)) {
+            $list->blocks = [
+                [
+                    "id" => uniqid(),
+                    "type" => "unorderedList",
+                    "data" => [
+                        "style" => "unordered",
+                        "items" => $allItems
+                    ]
+                ]
+            ];
+            $excludes_list = json_encode($list);
+        }
+ 
+ 
+        return !empty($allItems);
     }
     private function predefinedInclusions(): string
     {
         $items = $this->predefinedIncludes ? $this->predefinedIncludes->pluck('title')->toArray() : [];
-        $blocks = array_map(function($item) {
-            return [
-                "id" => uniqid(),
-                "type" => "unorderedList",
-                "data" => [
-                    "style" => "unordered",
-                    "items" => [$item]
-                ]
-            ];
-        }, $items);
-
-        return $blocks ? json_encode([
+       
+        if (empty($items)) {
+            return '';
+        }
+ 
+ 
+        return json_encode([
             "time" => now()->timestamp,
-            "blocks" => $blocks,
+            "blocks" => [
+                [
+                    "id" => uniqid(),
+                    "type" => "unorderedList",
+                    "data" => [
+                        "style" => "unordered",
+                        "items" => $items
+                    ]
+                ]
+            ],
             "version" => "2.30.6"
-        ]) : '';
+        ]);
     }
 
     private function predefinedExclusions(): string
     {
         $items = $this->predefinedExcludes ? $this->predefinedExcludes->pluck('title')->toArray() : [];
-        $blocks = array_map(function($item) {
-            return [
-                "id" => uniqid(),
-                "type" => "unorderedList",
-                "data" => [
-                    "style" => "unordered",
-                    "items" => [$item]
-                ]
-            ];
-        }, $items);
-
-        return $blocks ? json_encode([
+       
+        if (empty($items)) {
+            return '';
+        }
+ 
+ 
+        return json_encode([
             "time" => now()->timestamp,
-            "blocks" => $blocks,
+            "blocks" => [
+                [
+                    "id" => uniqid(),
+                    "type" => "unorderedList",
+                    "data" => [
+                        "style" => "unordered",
+                        "items" => $items
+                    ]
+                ]
+            ],
             "version" => "2.30.6"
-        ]) : '';
+        ]);
     }
-}
+ }
+ 
