@@ -22,10 +22,12 @@ const drag = ref(false);
 interface Props {
     title?: string;
     type?: string;
+    buttonText?: string;
 }
 const props = withDefaults(defineProps<Props>(), {
     title: 'Global Cost Include/Exclude',
     type: 'include',
+    buttonText: 'Add Cost Inclusion',
 });
 
 interface IncludeExcludeItem {
@@ -255,7 +257,8 @@ defineExpose({
                     <span class="inline-flex">
                         <AddSvg />
                     </span>
-                    Add Item
+                    {{ props.buttonText }}
+                   
                 </Button>
               
             </div>
