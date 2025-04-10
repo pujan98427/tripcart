@@ -17,10 +17,12 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Log;
 
-class ProcessSequenceEntriesJob implements ShouldQueue
+class ProcessSequenceEntriesJob
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable;
+    // use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     /**
      * Create a new job instance.
@@ -125,7 +127,25 @@ class ProcessSequenceEntriesJob implements ShouldQueue
                         'body' => $formattedEmailContent['formattedBody'],
                     ]);
                 }
+                // if(in_array($sequence->slug,['tour-booked','booking-confirmation'])){
+                //     $this->fireConfirmationEmail($sequenceEntry);
+                // }
             }
+        }
+    }
+    public function fireConfirmationEmail($sequenceEntry){
+        try{
+            EmailTemplateFormattingService::sendFormattedEmail($sequenceEntry);
+            $sequenceEntry->fill([
+                'executed_at' => now(),
+                'is_pending' => 0,
+                'is_executed' => 1
+            ])->save();
+        }catch(\Exception $e){
+            Log::error($e->getMessage());
+            $sequenceEntry->fill([
+                'is_pending' => 0
+            ])->save();
         }
     }
 }

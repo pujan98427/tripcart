@@ -292,6 +292,7 @@ class EmailTemplateFormattingService
         try {
             Mail::to($sender_information['to_email'])
             ->send(new MasterEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
+            \Log::info('Email sent to '.$sender_information['to_email']);
         } catch (\Throwable $th) {
             \Log::info($th->getMessage());
         }
