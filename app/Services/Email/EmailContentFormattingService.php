@@ -157,12 +157,14 @@ class EmailContentFormattingService
         $user            = $agency->user;
         $userIntegration = EmailIntegration::select([
             'integration_type', 'sender_name', 'sender_email'
-        ])->where('user_id', $user->id)->first();
+        ])->where('agency_id', $agency->id)->first();
         if ($userIntegration) {
             if ($userIntegration && $userIntegration->integration_type == 'other') {
-                $smtpConfig                           = $user->smtp;
+                $smtpConfig                           = $agency->smtp;
                 $sender_information['from_email']    = $userIntegration->sender_email ??  $sender_information['from_email'];
                 $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
+                $sender_information['reply_to'] = $userIntegration->sender_email??  $user?->email;
+
                 Config::set('mail.mailers.smtp', [
                     'transport'  => 'smtp',
                     'host'       => $smtpConfig->host,
@@ -174,6 +176,8 @@ class EmailContentFormattingService
             } else {
                 $mail_config = config('travel-sass.secondary_smtp_config');
                 $sender_information['from_email'] = $mail_config['from_address'];
+                $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
+                $sender_information['reply_to'] = $userIntegration->sender_email??  $user?->email;
                 Config::set('mail.mailers.smtp', [
                     'transport'  => $mail_config['transport'],
                     'host'       => $mail_config['host'],

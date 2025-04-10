@@ -41,7 +41,8 @@ class ProcessSequenceEntriesJob
         public float $travellerSumAmount,
         public float $extraServiceSumAmount,
         public float $tripRoomSumAmount,
-        public string $currency
+        public string $currency,
+        public $agency
     ){}
 
     /**
@@ -87,7 +88,7 @@ class ProcessSequenceEntriesJob
             }
             if ($create_sequence) {
                 $sequenceEntry = SequenceEntry::create([
-                    'agency_id' => $user->agency_id,
+                    'agency_id' => $this->agency->id,
                     'user_id' => $this->userId, // is this needed?
                     'resourceable_type' => $this->resourceType,
                     'resourceable_id' => $this->resourceId,

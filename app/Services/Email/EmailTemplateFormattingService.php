@@ -24,13 +24,14 @@ class EmailTemplateFormattingService
         $customer = json_decode($entry?->customer_details);
         if ($resource = $entry->resourceable_type::find($entry->resourceable_id)) {
             $user = User::select(['id', 'first_name', 'last_name', 'email', 'agency_id'])->where('id', $entry->user_id)->first();
+            $agency = Agency::where('id', $entry->agency_id)->first();
             if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $user->agency_id)->first()) {
                 $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
             }else{
                 $globalEmailSequence = null;
             }
             $formattedEmailContent = static::getFormattedEmailContent($entry, $user);
-            static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());
+            static::fireFormattedEmail($formattedEmailContent, $user, $agency, $customer, $entry, $globalEmailSequence?->resolve());
         }
 
     }
@@ -207,7 +208,7 @@ class EmailTemplateFormattingService
         return ['formattedSubject' => $formattedSubject, 'formattedBody' => $emailBody];
     }
 
-    private static function fireFormattedEmail($formattedEmailContent, $user, $client, $entry, $emailSequenceGlobal): void
+    private static function fireFormattedEmail($formattedEmailContent, $user, $agency, $client, $entry, $emailSequenceGlobal): void
     {
         $finalModifiedBody = preg_replace_callback('/(<a[^>]*href=["\'])(https?:\/\/[^\s<>\[\]"\']+)([^>]*>.*?<\/a>|\s*["\']>)|https?:\/\/[^\s<>\[\]"\']+/i', function ($matches) use ($entry) {
             if (str_starts_with($matches[0], '<a')) {
@@ -227,7 +228,7 @@ class EmailTemplateFormattingService
             'subject' => $formattedEmailContent['formattedSubject'],
             'body' => $finalModifiedBody,
         ];
-        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
+        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('agency_id', $agency->id)->first();
 
         $headerText = null;
         $redirectionLink = 'https://tripcart.com';
@@ -266,7 +267,7 @@ class EmailTemplateFormattingService
         ];
         if ($userIntegration) {
             if ($userIntegration && $userIntegration->integration_type == 'other') {
-                $smtpConfig = $user->smtp;
+                $smtpConfig = $agency->smtp;
                 $sender_information['from_email'] = $userIntegration->sender_email??  $sender_information['from_email'];
                 $sender_information['sender_address'] = $userIntegration->sender_email??  $sender_information['from_email'];
                 $sender_information['reply_to'] = $userIntegration->sender_email??  $user?->email;
@@ -281,6 +282,8 @@ class EmailTemplateFormattingService
                 ]);
             }else{
                 $mail_config = config('travel-sass.secondary_smtp_config');
+                $sender_information['reply_to'] = $userIntegration->sender_email??  $user?->email;
+                $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
                 Config::set('mail.mailers.smtp', [
                     'transport' => $mail_config['transport'],
                     'host' => $mail_config['host'],

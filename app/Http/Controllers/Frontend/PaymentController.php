@@ -205,7 +205,7 @@ class PaymentController extends Controller
             $navigations = $agency->navigationMenuProvider();
 
             if ($paymentDetail) {
-                ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentLabel, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
+                ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentLabel, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency, $agency);
 
                 // Updating the booked seats count of the trip for specific date
                 if ($booking->is_payment_settled || $booking->paid_amount > 0) {
