@@ -187,7 +187,11 @@ class EmailContentFormattingService
             }
         }
         \Log::info($sender_information);
-        Mail::to($sender_information['to_email'])
-            ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
+        try {
+            Mail::to($sender_information['to_email'])
+                ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
+        } catch (\Throwable $th) {
+            \Log::info($th->getMessage());
+        }
     }
 }
