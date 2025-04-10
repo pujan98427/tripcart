@@ -33,10 +33,11 @@ class MasterEmailFormat extends Mailable
     public function envelope(): Envelope
     {
         if ($this->userIntegration) {
+            $this->sender_information['from_email']    = $this->userIntegration->sender_email ??  $this->sender_information['from_email'];
+            $this->sender_information['user_name'] = $this->userIntegration->sender_name??  $this->sender_information['user_name'];
             if ($this->userIntegration->integration_type == 'other') {
                 $smtpConfig                           = $this->agency->smtp;
-                $this->sender_information['from_email']    = $userIntegration->sender_email ??  $this->sender_information['from_email'];
-                $this->sender_information['user_name'] = $userIntegration->sender_name??  $this->sender_information['user_name'];
+                $this->sender_information['sender_address'] = $this->userIntegration->sender_email ??  $this->sender_information['sender_address'];
                 Config::set('mail.mailers.smtp', [
                     'transport'  => 'smtp',
                     'host'       => $smtpConfig->host,
