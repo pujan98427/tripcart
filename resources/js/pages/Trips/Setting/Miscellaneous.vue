@@ -25,6 +25,7 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
+import GlobalIncludeExclude from "./GlobalIncludeExclude.vue";
 
 const toast = createToaster();
 const submitting = ref(false);
@@ -41,6 +42,8 @@ const buttonLabel = ref("Ask a Question");
 const bookingButtonLabel = ref("Choose Your Date");
 const inquiryFormLabelMobile = ref("Need help with booking?");
 const displayWhatsAppInfo = ref(false);
+const includeRef = ref();
+const excludeRef = ref();
 const whatsAppInfo = ref({
     name: "",
     photoId: "",
@@ -139,6 +142,11 @@ async function submitForm() {
             whatsAppInfo: whatsAppInfo.value,
             bookingButtonLabel: bookingButtonLabel.value,
         });
+          // Save include/exclude items
+          await Promise.all([
+            includeRef.value?.saveIncludeExcludeItems(),
+            excludeRef.value?.saveIncludeExcludeItems()
+        ]);
         if (response) {
             toast.success("Saved!");
             validationErrors.value = {};
@@ -584,6 +592,7 @@ onBeforeMount(async () => {
                                         <ValidationError :errors="validationErrors['whatsAppInfo.number']" />
                                     </div>
                                 </div>
+                                
                                 <div
                                 class="flex flex-col items-center tablet-md:flex-row gap-4"
                                 >
@@ -655,7 +664,9 @@ onBeforeMount(async () => {
                             </div>
                         </template>
                         <!--end whats app-->
-
+                        <GlobalIncludeExclude ref="includeRef" title="Global Cost Include" type="include"  />
+                        <GlobalIncludeExclude ref="excludeRef" title="Global Cost Exclude" type="exclude" />
+                        <div class="border-t border-base-30"></div>
                         <Button type="submit" classes="py-[11px] px-6 ">
                             <spinner-svg1
                                 v-if="submitting"

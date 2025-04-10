@@ -46,7 +46,7 @@ class EmailIntegrationController extends Controller
                 'list_id'   => $request->integration_data['list_id'],
             ]);
         } elseif ($request->integration_type == 'other') {
-            auth()->user()->agency->smtp()->updateOrCreate([
+            userAgency()->smtp()->updateOrCreate([
                 'agency_id' => $agency->id,
             ], [
                 'user_id'   => auth()->id(),

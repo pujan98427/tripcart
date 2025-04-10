@@ -30,7 +30,7 @@
                     @if($loop->index === 0)
                         ({{ $translations['Lead Traveller'] }})
                     @else
-                        ({{ $traveller}})
+                        ({{ $traveller=='Adult' ? $translations['Adult'] : ($traveller=='Child' ? $translations['Child'] : $traveller) }})
                     @endif
                     </span>
                 </h4>
