@@ -157,37 +157,12 @@ class EmailContentFormattingService
         $user            = $agency->user;
         $userIntegration = EmailIntegration::select([
             'integration_type', 'sender_name', 'sender_email'
-        ])->where('user_id', $user->id)->first();
-        if ($userIntegration) {
-            if ($userIntegration && $userIntegration->integration_type == 'other') {
-                $smtpConfig                           = $user->smtp;
-                $sender_information['from_email']    = $userIntegration->sender_email ??  $sender_information['from_email'];
-                $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
-                Config::set('mail.mailers.smtp', [
-                    'transport'  => 'smtp',
-                    'host'       => $smtpConfig->host,
-                    'port'       => $smtpConfig->port,
-                    'encryption' => $smtpConfig->encryption,
-                    'username'   => $smtpConfig->username,
-                    'password'   => $smtpConfig->password,
-                ]);
-            } else {
-                $mail_config = config('travel-sass.secondary_smtp_config');
-                $sender_information['from_email'] = $mail_config['from_address'];
-                Config::set('mail.mailers.smtp', [
-                    'transport'  => $mail_config['transport'],
-                    'host'       => $mail_config['host'],
-                    'port'       => $mail_config['port'],
-                    'encryption' => $mail_config['encryption'],
-                    'username'   => $mail_config['username'],
-                    'password'   => $mail_config['password'],
-                ]);
-            }
-        }
+        ])->where('agency_id', $agency->id)->first();
+
         \Log::info($sender_information);
         try {
             Mail::to($sender_information['to_email'])
-                ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
+                ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info, $userIntegration, $agency));
         } catch (\Throwable $th) {
             \Log::info($th->getMessage());
         }

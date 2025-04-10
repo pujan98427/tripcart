@@ -228,6 +228,7 @@ class EmailTemplateFormattingService
             'body' => $finalModifiedBody,
         ];
         $headerText = null;
+        $agency = Agency::where('id', $user->agency_id)->first();
         $redirectionLink = 'https://tripcart.com';
         $user_name = $user?->first_name . ' ' . $user?->last_name;
         if ($entry->sequenceEmail->type=='admin') {
@@ -249,7 +250,6 @@ class EmailTemplateFormattingService
                 'sender_address'=> 'notifications@ontripcart.com',
             ];
             $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
-            $agency = Agency::where('id', $user->agency_id)->first();
             if ($headerImage===null) {
                 $headerText = $agency->title;
             }
@@ -263,36 +263,10 @@ class EmailTemplateFormattingService
             'redirection_link' => $redirectionLink,
         ];
         $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
-        if ($userIntegration) {
-            if ($userIntegration && $userIntegration->integration_type == 'other') {
-                $smtpConfig = $user->smtp;
-                $sender_information['from_email'] = $userIntegration->sender_email??  $sender_information['from_email'];
-                $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
-                Config::set('mail.mailers.smtp', [
-                    'transport' => 'smtp',
-                    'host' => $smtpConfig->host,
-                    'port' => $smtpConfig->port,
-                    'encryption' => $smtpConfig->encryption,
-                    'username' => $smtpConfig->username,
-                    'password' => $smtpConfig->password,
-                ]);
-            }else{
-                $mail_config = config('travel-sass.secondary_smtp_config');
-                Config::set('mail.mailers.smtp', [
-                    'transport' => $mail_config['transport'],
-                    'host' => $mail_config['host'],
-                    'port' => $mail_config['port'],
-                    'encryption'=>$mail_config['encryption'],
-                    'username' => $mail_config['username'],
-                    'password' => $mail_config['password'],
-                ]);
-            }
-        }
         \Log::info($sender_information);
         try {
             Mail::to($sender_information['to_email'])
-            ->send(new MasterEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
-            \Log::info('Email sent to '.$sender_information['to_email']);
+            ->send(new MasterEmailFormat($email_header_footer_setting, $sender_information, $basic_info, $userIntegration, $agency));
         } catch (\Throwable $th) {
             \Log::info($th->getMessage());
         }
