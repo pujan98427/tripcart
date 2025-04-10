@@ -136,7 +136,7 @@
                                 @if ($itineraries && count($itineraries))
                                 <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-16 trip-itinerary">
                                     <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title ?: 'Tour Itinerary'" :tripType="$tripType" :itineraries="$itineraries"
-                                        :durationType="$durationType" :galleries="$galleries" :agency="$agency" :altitudeChart="$altitudeChart" :isItineraryInfoEnabled="$is_itinerary_info_enabled" />
+                                        :durationType="$durationType" :galleries="$galleries" :agency="$agency" :altitudeChart="$altitudeChart" :isItineraryInfoEnabled="$is_itinerary_info_enabled" :chartdesc="$altitude_chart_desc" />
                                 </section>
                                 @endif
                             @elseif ($tourTab['id']=='includeExclude')

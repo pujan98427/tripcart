@@ -68,7 +68,8 @@ class Trip extends Model
         'published_on',
         'is_sticky',
         'inclusion_type',
-        'exclude_type'
+        'exclude_type',
+        'altitude_chart_desc'
     ];
 
     protected $hidden = [

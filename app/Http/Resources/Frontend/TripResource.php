@@ -183,6 +183,7 @@ class TripResource extends JsonResource
             'rating_reviews'     => $this->ratingReviews,
             'show_review'        => $this->show_review,
             'tour_label'         => $this->tour_label,
+            'altitude_chart_desc' => $this->altitude_chart_desc,
         ];
     }
 

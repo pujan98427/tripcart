@@ -3,7 +3,7 @@
     class="altitude-chart-container before:!content-[none]  rounded-lg border border-[rgb(var(--base-color-20))] px-4 pt-5 pb-3  {{$class}}">
     <div class="flex justify-center items-center gap-4">
         <span class="text-tc_sm text-[rgb(var(--base-color-100))]">
-            {{ $translations['Altitude Unit'] }}
+            {{ $translations['Altitude Unit'] }}:
         </span>
         <label for="meter" class="flex items-center gap-2 cursor-pointer">
             <input
@@ -46,7 +46,7 @@
         </div>
     </div>
     <div class="border-t border-base-20 my-3"></div>
-    <p class="text-center text-[rgb(var(--base-color-100))] text-tc_sm">Add an altitude chart to show elevation changes along the tour route, helping travellers assess terrain and difficulty.</p>
+    <p class="text-center text-[rgb(var(--base-color-100))] text-tc_xs italic">{{ $chartdesc }}</p>
 </div>
 
 @push("styles")
