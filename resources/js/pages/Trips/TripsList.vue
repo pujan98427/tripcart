@@ -33,6 +33,7 @@ import {
     getTripFilterActivities,
 } from "@/services/trip";
 import StarSvg from "@/svgs/StarSvg.vue";
+import SmallStarSvg from "@/svgs/SmallStarSvg.vue";
 const authStore = useAuthStore();
 const toast = createToaster();
 const trips = ref<Array<any>>([]);
@@ -423,11 +424,22 @@ const fetchDestinations = async () => {
                                         :key="index"
                                     >
                                         <tr
-                                            class="rounded-2xl border-b border-base-20 last:border-b-0 even:bg-base-10"
+                                            class="rounded-2xl border-b border-base-20 relative last:border-b-0 even:bg-base-10"
                                         >
                                             <td
-                                                class="px-6 py-4 w-[300px] max-[1366px]:whitespace-nowrap tablet-md:w-[600px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                                class="px-6 py-4 w-[300px] max-[1366px]:whitespace-nowrap tablet-md:w-[600px] font-medium text-sm text-base-100 text-left align-middle"
                                             >
+                                                <span
+                                                    v-if="trip.is_sticky"
+                                                    class="inline-flex  absolute top-0 left-0 before:content-[''] before:absolute before:-top-[13px] before:-right-[6px] before:border-alert-yellow  before:border-transparent rotate-[45deg] before:border-r-alert-yellow before:border-[20px] before:-z-10 text-white"
+                                                >
+                                                    <span
+                                                        class="relative top-0 left-[3.5px]"
+                                                    >
+                                                        <SmallStarSvg
+                                                        />
+                                                    </span>
+                                                </span>
                                                 <span
                                                     class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
                                                 >
@@ -486,20 +498,6 @@ const fetchDestinations = async () => {
                                                             "
                                                             class="w-10 h-10 rounded-lg"
                                                         />
-                                                        <span
-                                                            v-if="
-                                                                trip.is_sticky
-                                                            "
-                                                            class="inline-flex rounded-tr-lg absolute top-0 right-0 before:content-[''] before:absolute before:-top-6 before:-right-3.5 before:border-alert-yellow before:rounded-tr-lg before:border-transparent rotate-[45deg] before:border-b-alert-yellow before:border-[20px] before:-z-10 text-white"
-                                                        >
-                                                            <span
-                                                                class="relative top-1"
-                                                            >
-                                                                <StarSvg
-                                                                    class="w-2.5 h-2.5"
-                                                                />
-                                                            </span>
-                                                        </span>
                                                     </span>
                                                     <span
                                                         class="align-middle rounded-lg overflow-hidden relative basis-10 inline-block mr-3"
@@ -508,20 +506,6 @@ const fetchDestinations = async () => {
                                                         <PlaceholderSvg
                                                             class="w-10 h-10 rounded-lg"
                                                         />
-                                                        <span
-                                                            v-if="
-                                                                trip.is_sticky
-                                                            "
-                                                            class="inline-flex rounded-tr-lg absolute top-0 right-0 before:content-[''] before:absolute before:-top-6 before:-right-3.5 before:border-alert-yellow before:rounded-tr-lg before:border-transparent rotate-[45deg] before:border-b-alert-yellow before:border-[20px] before:-z-10 text-white"
-                                                        >
-                                                            <span
-                                                                class="relative top-1"
-                                                            >
-                                                                <StarSvg
-                                                                    class="w-2.5 h-2.5"
-                                                                />
-                                                            </span>
-                                                        </span>
                                                     </span>
 
                                                     <span
@@ -542,24 +526,51 @@ const fetchDestinations = async () => {
                                                 </div>
                                             </td>
                                             <td
-                                                class="px-6 py-4 text-center whitespace-nowrap text-base-70 text-sm " v-if="trip.package_type"
+                                                class="px-6 py-4 text-center whitespace-nowrap text-base-70 text-sm"
+                                                v-if="trip.package_type"
                                             >
-                                                <template v-if="trip.package_type === 'single'">
-                                                    <span class="text-[12px] group relative inline-flex leading-[18px] border-[#EE46BC] border text-[#EE46BC] items-center font-medium rounded-full py-0.5 px-2 ">
-                                                        <span class="w-1.5 h-1.5 mr-1 rounded-full bg-[#EE46BC]"></span>
+                                                <template
+                                                    v-if="
+                                                        trip.package_type ===
+                                                        'single'
+                                                    "
+                                                >
+                                                    <span
+                                                        class="text-[12px] group relative inline-flex leading-[18px] border-[#EE46BC] border text-[#EE46BC] items-center font-medium rounded-full py-0.5 px-2"
+                                                    >
+                                                        <span
+                                                            class="w-1.5 h-1.5 mr-1 rounded-full bg-[#EE46BC]"
+                                                        ></span>
                                                         S-PKG
-                                                        <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90  text-[14px] font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition">
-                                                            <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
+                                                        <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-[14px] font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
                                                             Single Package
                                                         </span>
                                                     </span>
                                                 </template>
-                                                <template v-else-if="trip.package_type === 'multiple'">
-                                                    <span class="text-[12px] group relative inline-flex leading-[18px] border-[#12B76A] border text-[#12B76A] items-center font-medium rounded-full py-0.5 px-1.5 ">
-                                                        <span class="w-1.5 h-1.5 mr-1 rounded-full bg-[#12B76A]"></span>
+                                                <template
+                                                    v-else-if="
+                                                        trip.package_type ===
+                                                        'multiple'
+                                                    "
+                                                >
+                                                    <span
+                                                        class="text-[12px] group relative inline-flex leading-[18px] border-[#12B76A] border text-[#12B76A] items-center font-medium rounded-full py-0.5 px-1.5"
+                                                    >
+                                                        <span
+                                                            class="w-1.5 h-1.5 mr-1 rounded-full bg-[#12B76A]"
+                                                        ></span>
                                                         M-PKG
-                                                        <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-[14px] font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition">
-                                                            <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
+                                                        <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-[14px] font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
                                                             Multiple Package
                                                         </span>
                                                     </span>
