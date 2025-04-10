@@ -105,7 +105,7 @@ class ProcessSequenceEntriesExecutionJob implements ShouldQueue
             ->where('id', '>=', $lastProcessedSequenceEntryId)
             ->where('is_executed', 0)
             ->orderBy('execute_at','ASC')
-            ->limit(5)
+            ->limit(2)
             ->get();
     }
 

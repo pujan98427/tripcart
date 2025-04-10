@@ -127,9 +127,9 @@ class ProcessSequenceEntriesJob
                         'body' => $formattedEmailContent['formattedBody'],
                     ]);
                 }
-                if(in_array($sequence->slug,['tour-booked','booking-confirmation'])){
-                    $this->fireConfirmationEmail($sequenceEntry);
-                }
+                // if(in_array($sequence->slug,['tour-booked','booking-confirmation'])){
+                //     $this->fireConfirmationEmail($sequenceEntry);
+                // }
             }
         }
     }
