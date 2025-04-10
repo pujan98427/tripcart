@@ -227,6 +227,8 @@ class EmailTemplateFormattingService
             'subject' => $formattedEmailContent['formattedSubject'],
             'body' => $finalModifiedBody,
         ];
+        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
+
         $headerText = null;
         $redirectionLink = 'https://tripcart.com';
         $user_name = $user?->first_name . ' ' . $user?->last_name;
@@ -245,7 +247,7 @@ class EmailTemplateFormattingService
                 'user_name' => $user_name,
                 'to_email' => $client?->email,
                 'from_email' => 'notifications@ontripcart.com',
-                'reply_to' => $user?->email,
+                'reply_to' => $userIntegration->sender_email??  $user?->email,
                 'sender_address'=> 'notifications@ontripcart.com',
             ];
             $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
@@ -262,7 +264,6 @@ class EmailTemplateFormattingService
             'header_text' => $headerText,
             'redirection_link' => $redirectionLink,
         ];
-        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
         if ($userIntegration) {
             if ($userIntegration && $userIntegration->integration_type == 'other') {
                 $smtpConfig = $user->smtp;
