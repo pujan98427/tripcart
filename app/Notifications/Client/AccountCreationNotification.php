@@ -43,7 +43,7 @@ class AccountCreationNotification extends Notification
             $url = route('client.verify.email',$notifiable->slug);
             $formatedTemplate = $emailService->replaceEmailKeyWords($emailTemplate, $notifiable, $url);
             return (new MailMessage)
-            ->from($this->sender_information['sender_address'])
+            ->from($this->sender_information['sender_address'], $this->sender_information['sender_name'])
             ->subject($formatedTemplate['formattedSubject'])
             ->markdown('mail.client.account-creation', [
                 'content' => $formatedTemplate['formattedBody'],

@@ -255,6 +255,7 @@ class PaymentController extends Controller
                         'integration_type', 'sender_name', 'sender_email'
                     ])->where('agency_id', $agency->id)->first();
                     if ($userIntegration) {
+                        $sender_information['sender_name']    = $userIntegration->sender_name;
                         if ($userIntegration && $userIntegration->integration_type == 'other') {
                             $smtpConfig                           = $agency->smtp;
                             $sender_information['sender_address'] = $userIntegration->sender_email;
