@@ -287,7 +287,7 @@ class PaymentController extends Controller
                 }
             }
         } catch (\Exception $e) {
-            Log::error('Client User :: ', ['error' => $e->getMessage()]);
+            Log::error('Client User :: ', ['error' => $e]);
             return null;
         }
     }
