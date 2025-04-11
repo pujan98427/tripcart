@@ -21,9 +21,8 @@ class CustomerReviews extends ComponentBuilder
 
         $agency = $userPageBlock->agency;
 
-        $platforms = ['tripadvisor', 'google', 'trustpilot'];
+        $platforms = $layout_settings && $layout_settings[2] && $layout_settings[2]->value ? $layout_settings[2]->value : [];
         $reviews = [];
-
         foreach ($platforms as $platform) {
             $reviews[$platform] = RatingReview::where('agency_id', $agency->id)
                 ->where('disable_review', false)
@@ -34,9 +33,9 @@ class CustomerReviews extends ComponentBuilder
                 ->get()
                 ->map(function ($review) use ($platform) {
                     $component = match ($platform) {
-                        'google' => 'custom-review.google-rating',
-                        'tripadvisor' => 'custom-review.tripadvisor-rating',
-                        'trustpilot' => 'custom-review.trustpilot-rating',
+                        'Google' => 'custom-review.google-rating',
+                        'Tripadvisor' => 'custom-review.tripadvisor-rating',
+                        'Trustpilot' => 'custom-review.trustpilot-rating',
                     };
         
                     $review->rating_html = Blade::render("<x-{$component} :rating=\"{$review->rating}\" />");

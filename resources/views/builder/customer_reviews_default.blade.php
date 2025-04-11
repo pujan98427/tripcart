@@ -26,9 +26,11 @@
             </p>
             @endif
         </div>
+        @if ($reviews && count($reviews) !== 0)
         <div
             class="container-1320 mx-auto mt-8 sm:mt-14">
-            <div x-data="{ selectedTab: '{{ $reviews['tripadvisor']->count() ? 'tripadvisor' : ($reviews['google']->count() ? 'google' : ($reviews['trustpilot']->count() ? 'trustpilot' : 'tripadvisor')) }}' }">
+            <div x-data="{ selectedTab: '{{ isset($reviews['Tripadvisor']) && $reviews['Tripadvisor']->count() ? 'Tripadvisor' : (isset($reviews['Google']) && $reviews['Google']->count() ? 'Google' : (isset($reviews['Trustpilot']) && $reviews['Trustpilot']->count() ? 'Trustpilot' : '')) }}' }">
+                @if ($reviews && count($reviews) > 1)
                 <div
                     x-on:keydown.right.prevent="$focus.wrap().next()"
                     x-on:keydown.left.prevent="$focus.wrap().previous()"
@@ -36,11 +38,11 @@
                     <div class="flex gap-3 space-x-1 rounded-[60px] bg-[#FAFAFB] border border-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto">
                         @foreach ($reviews as $key => $review)
                         <button x-on:click="selectedTab = '{{ $key }}'" x-bind:aria-selected="selectedTab === '{{ $key }}'" x-bind:tabindex="selectedTab === '{{ $key }}' ? '0' : '-1'" x-bind:class="selectedTab === '{{ $key }}' ? 'bg-white shadow-2 text-[rgb(var(--base-color-100))]' : 'text-[rgba(var(--base-color-100),0.5)] hover:bg-white hover:shadow-2 hover:text-[rgb(var(--base-color-100))]'" class="snap-center whitespace-nowrap w-full rounded-[60px] py-2 px-4 text-sm flex items-center justify-center gap-2 focus:bg-white" type="button" role="tab" aria-controls="tabpanel{{ $key }}">
-                            @if ($key == "google")
+                            @if ($key == "Google")
                             <x-svgs.GoogleColorSvg />
-                            @elseif ($key == "tripadvisor")
+                            @elseif ($key == "Tripadvisor")
                             <x-svgs.TripadvisorColorSvg />
-                            @elseif ($key == "trustpilot")
+                            @elseif ($key == "Trustpilot")
                             <x-svgs.TrustpilotColorSvg />
                             @endif
                             <span class="font-semibold leading-5 capitalize">{{ $key }}</span>
@@ -49,6 +51,7 @@
                         @endforeach
                     </div>
                 </div>
+                @endif
                 <div class="mt-10">
                     @foreach ($reviews as $key => $review)
                     <div x-cloak x-show="selectedTab === '{{ $key }}'"
@@ -131,6 +134,7 @@
                 </div>
             </div>
         </div>
+        @endif
         @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
         <div class="mt-8 sm:mt-14 text-center max-w-[326px] w-full mx-auto">
             <x-button link="true" href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}" class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn">
