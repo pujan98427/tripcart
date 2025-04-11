@@ -40,7 +40,7 @@ const deleteLocation = (index, locationIndex) => {
         </div>
         <div class="border-b border-base-20 my-6"></div>
         <div class="px-[19px]">
-            <div class="flex flex-col md:flex-row">
+            <div class="flex flex-col items-center md:flex-row">
                 <div class="max-w-[280px] w-full">
                     <label for="short-description" class="text-sm font-semibold text-base-100">
                         Short Description
