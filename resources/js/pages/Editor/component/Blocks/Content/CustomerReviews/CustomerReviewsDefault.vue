@@ -139,14 +139,13 @@ interface Style {
     marginBottom: string;
 }
 
-interface Reviews {
+interface ReviewPlatformData {
     data: any[];
     meta: {
         total: number;
         average_rating: number;
     };
 }
-
 interface Layout {
     noOfReviews: string;
     reviewsPlatform: string[];
@@ -235,6 +234,9 @@ const layouts = reactive<Layout>({
 watch(
     props,
     () => {
+        for (const key in platformReviews) {
+            delete platformReviews[key];
+        }
         layouts.noOfReviews =
             props.layout_settings &&
             props.layout_settings[3] &&
@@ -307,7 +309,7 @@ watch(
     { deep: true },
 );
 
-const platformReviews = reactive({});
+const platformReviews = reactive<Record<string, ReviewPlatformData>>({});
 
 const loading = ref(true);
 const emptyMessage = ref({
@@ -326,6 +328,7 @@ const filters = ref({
 
 const fetchReviews = async () => {
     try {
+        loading.value = true;
         const platforms = layouts.reviewsPlatform;
         platforms.forEach((platform) => {
             platformReviews[platform] = {
@@ -337,17 +340,21 @@ const fetchReviews = async () => {
             };
         });
 
-        for (const platform of platforms) {
-            filters.value.search_type = platform;
-            const response = await fetchPlatformReviews(filters.value);
-            console.log(response);
-
-            if (response.status) {
-                if (response.config.params.search_type === platform) {
-                    Object.assign(platformReviews[platform], response.data);
+        await Promise.all(
+            platforms.map(async (platform) => {
+                filters.value.search_type = platform;
+                const response = await fetchPlatformReviews(filters.value);
+                if (response.status && response.data) {
+                    platformReviews[platform] = {
+                        data: response.data.data || [],
+                        meta: response.data.meta || {
+                            total: 0,
+                            average_rating: 0,
+                        },
+                    };
                 }
-            }
-        }
+            }),
+        );
     } catch (error) {
         console.error("Error fetching reviews:", error);
     } finally {
@@ -402,7 +409,9 @@ function changeTab(index: number) {
             --marginBottom:{{styles.marginBottom}};
         }
     </component>
-    <div class="m-[var(--section-spacing)] md:mt-[var(--marginTop)] md:mb-[var(--marginBottom)] relative customer-reviews-section">
+    <div
+        class="m-[var(--section-spacing)] md:mt-[var(--marginTop)] md:mb-[var(--marginBottom)] relative customer-reviews-section"
+    >
         <div
             class="bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:pt-[var(--paddingTop)] md:pb-[var(--paddingBottom)] md:pr-[var(--paddingRight)] md:pl-[var(--paddingLeft)] relative"
         >
@@ -428,9 +437,15 @@ function changeTab(index: number) {
                     {{ props.layout_settings[1].value }}
                 </p>
             </div>
-            <div class="container-1320 mx-auto mt-8 sm:mt-14" v-if="layouts.reviewsPlatform.length !== 0">
+            <div
+                class="container-1320 mx-auto mt-8 sm:mt-14"
+                v-if="layouts.reviewsPlatform.length !== 0"
+            >
                 <TabGroup @change="changeTab">
-                    <div class="overflow-hidden">
+                    <div
+                        class="overflow-hidden"
+                        v-if="layouts.reviewsPlatform.length > 1"
+                    >
                         <TabList
                             class="flex gap-3 space-x-1 rounded-[60px] bg-[#FAFAFB] border border-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto small-scroll small-v-scroll"
                         >
