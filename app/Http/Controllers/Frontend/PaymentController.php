@@ -284,7 +284,7 @@ class PaymentController extends Controller
                             ]);
                         }
                     }
-                    mailerName = 'dynamic_smtp';
+                    $mailerName = 'dynamic_smtp';
                     $user->notify(new AccountCreationNotification($booking->agency, $sender_information));
                 }
             }
