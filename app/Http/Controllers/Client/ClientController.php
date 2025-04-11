@@ -124,7 +124,7 @@ class ClientController extends Controller
                     if ($userIntegration && $userIntegration->integration_type == 'other') {
                         $smtpConfig                           = $agency->smtp;
                         $sender_information['sender_address'] = $userIntegration->sender_email;
-                        Config::set('mail.mailers.smtp', [
+                        Config::set('mail.mailers.dynamic_smtp', [
                             'transport'  => 'smtp',
                             'host'       => $smtpConfig->host,
                             'port'       => $smtpConfig->port,
@@ -135,7 +135,7 @@ class ClientController extends Controller
                     } else {
                         $mail_config = config('travel-sass.secondary_smtp_config');
                         $sender_information['sender_address'] = $mail_config['from_address'];
-                        Config::set('mail.mailers.smtp', [
+                        Config::set('mail.mailers.dynamic_smtp', [
                             'transport'  => $mail_config['transport'],
                             'host'       => $mail_config['host'],
                             'port'       => $mail_config['port'],
@@ -145,6 +145,7 @@ class ClientController extends Controller
                         ]);
                     }
                 }
+                $mailerName = 'dynamic_smtp';
                 $clientUser->refresh()->notify(new ForgetPasswordNotification($clientUser->agency));
                 return response()->json([
                     'status' => 'success',

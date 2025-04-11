@@ -347,7 +347,7 @@ class PageController extends Controller
                     if ($userIntegration && $userIntegration->integration_type == 'other') {
                         $smtpConfig                           = $user->smtp;
                         $sender_information['sender_address'] = $userIntegration->sender_email;
-                        Config::set('mail.mailers.smtp', [
+                        Config::set('mail.mailers.dynamic_smtp', [
                             'transport'  => 'smtp',
                             'host'       => $smtpConfig->host,
                             'port'       => $smtpConfig->port,
@@ -358,7 +358,7 @@ class PageController extends Controller
                     } else {
                         $mail_config = config('travel-sass.secondary_smtp_config');
                         $sender_information['sender_address'] = $mail_config['from_address'];
-                        Config::set('mail.mailers.smtp', [
+                        Config::set('mail.mailers.dynamic_smtp', [
                             'transport'  => $mail_config['transport'],
                             'host'       => $mail_config['host'],
                             'port'       => $mail_config['port'],
@@ -368,7 +368,7 @@ class PageController extends Controller
                         ]);
                     }
                 }
-                Mail::to($customFormSetting->admin_notification_to_address)->send(new CustomFormAdmin(
+                Mail::mailer('dynamic_smtp')->to($customFormSetting->admin_notification_to_address)->send(new CustomFormAdmin(
                     $customFormSetting,
                     $request->except(['pageable_id', 'pageable_type']),
                     $agency,
