@@ -149,6 +149,7 @@ interface Reviews {
 
 interface Layout {
     noOfReviews: string;
+    reviewsPlatform: string[];
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -223,6 +224,12 @@ const layouts = reactive<Layout>({
         props.layout_settings[3].value
             ? props.layout_settings[3].value
             : 6,
+    reviewsPlatform:
+        props.layout_settings &&
+        props.layout_settings[2] &&
+        props.layout_settings[2].value
+            ? props.layout_settings[2].value
+            : [],
 });
 
 watch(
@@ -234,6 +241,12 @@ watch(
             props.layout_settings[3].value
                 ? props.layout_settings[3].value
                 : 6;
+        layouts.reviewsPlatform =
+            props.layout_settings &&
+            props.layout_settings[2] &&
+            props.layout_settings[2].value
+                ? props.layout_settings[2].value
+                : [];
         styles.reviewsPerRow =
             props.layout_settings &&
             props.layout_settings[4] &&
@@ -294,29 +307,7 @@ watch(
     { deep: true },
 );
 
-const platformReviews = reactive<Record<string, Reviews>>({
-    Google: {
-        data: [],
-        meta: {
-            total: 0,
-            average_rating: 0,
-        },
-    },
-    Tripadvisor: {
-        data: [],
-        meta: {
-            total: 0,
-            average_rating: 0,
-        },
-    },
-    Trustpilot: {
-        data: [],
-        meta: {
-            total: 0,
-            average_rating: 0,
-        },
-    },
-});
+const platformReviews = reactive({});
 
 const loading = ref(true);
 const emptyMessage = ref({
@@ -335,14 +326,26 @@ const filters = ref({
 
 const fetchReviews = async () => {
     try {
-        const platforms = ["Google", "Tripadvisor", "Trustpilot"];
+        const platforms = layouts.reviewsPlatform;
+        platforms.forEach((platform) => {
+            platformReviews[platform] = {
+                data: [],
+                meta: {
+                    total: 0,
+                    average_rating: 0,
+                },
+            };
+        });
 
         for (const platform of platforms) {
             filters.value.search_type = platform;
             const response = await fetchPlatformReviews(filters.value);
+            console.log(response);
 
             if (response.status) {
-                Object.assign(platformReviews[platform], response.data);
+                if (response.config.params.search_type === platform) {
+                    Object.assign(platformReviews[platform], response.data);
+                }
             }
         }
     } catch (error) {
@@ -425,7 +428,7 @@ function changeTab(index: number) {
                     {{ props.layout_settings[1].value }}
                 </p>
             </div>
-            <div class="container-1320 mx-auto mt-8 sm:mt-14">
+            <div class="container-1320 mx-auto mt-8 sm:mt-14" v-if="layouts.reviewsPlatform.length !== 0">
                 <TabGroup @change="changeTab">
                     <div class="overflow-hidden">
                         <TabList
