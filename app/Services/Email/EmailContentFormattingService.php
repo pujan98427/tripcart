@@ -162,7 +162,7 @@ class EmailContentFormattingService
         if ($userIntegration) {
             if ($userIntegration && $userIntegration->integration_type == 'other') {
                 $smtpConfig                           = $agency->smtp;
-                $sender_information['from_email']    = $userIntegration->sender_email ??  $sender_information['from_email'];
+                $sender_information['sender_address'] = $userIntegration->sender_email??  $sender_information['from_email'];
                 $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
                 $sender_information['reply_to'] = $userIntegration->sender_email??  $user?->email;
 
