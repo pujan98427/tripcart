@@ -141,8 +141,9 @@ class EmailContentFormattingService
 
         $globalEmailSequence = null;
 
-        if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $agency->id)->first()) {
+        if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $agency->id)->with('galleries')->first()) {
             $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
+            $globalEmailSequence = $globalEmailSequence->resolve();
         }
         $headerImage = $globalEmailSequence ? $globalEmailSequence['image'] : null;
         $footerNote  = $globalEmailSequence ? $globalEmailSequence['footer_note'] : $agency->title;

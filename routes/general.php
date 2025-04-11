@@ -26,7 +26,7 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
-    Route::post('/checkout', [CheckoutController::class, 'store']);
+    Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:1,2');
     Route::post("/page-form", [PageController::class, 'pageForm'])->name('page.form')->middleware('throttle:1,1');
     Route::prefix('payments')->group(function () {
         Route::get("/{payment_flag}", [CustomPaymentController::class, 'payment'])->name('payments.custom');
@@ -37,7 +37,7 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
         Route::match(['get', 'post'], 'success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
         Route::match(['get', 'post'], 'cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');
         Route::match(['get', 'post'], 'declined/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.declined');
-        Route::post('book', [PaymentController::class, 'book'])->name('payments.book');
+        Route::post('book', [PaymentController::class, 'book'])->name('payments.book')->middleware('throttle:1,1');
         Route::get('fail/{booking}', [PaymentController::class, 'fail'])->name('payments.fail');
         Route::get('cybersource-payment/{session_id}', function () {
             return view('cybersource-pay');
