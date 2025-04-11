@@ -99,7 +99,7 @@ const asideMenus = [
 
    },
    {
-       name: "FAQ's",
+       name: "FAQ",
        icon: FileCheckSvg,
        event: 'TripFaqSetting',
        type: 'menu',
