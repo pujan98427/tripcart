@@ -374,6 +374,11 @@ class PageController extends Controller
                     $agency,
                     $customFormFields
                 ));
+                //reset config
+                $defaultConfig = Config::get('mail.mailers.smtp');
+                $defaultCustomConfig = Config::get('mail.mailers.dynamic_smtp');
+                Config::set('mail.mailers.smtp', $defaultConfig);
+                Config::set('mail.mailers.dynamic_smtp', $defaultCustomConfig);
             }
         } catch (\Exception $exception) {
             Log::channel('mail')->error($exception);

@@ -290,7 +290,13 @@ class PaymentController extends Controller
 
                     //reset config
                     $defaultConfig = Config::get('mail.mailers.smtp');
+                    $defaultCustomConfig = Config::get('mail.mailers.dynamic_smtp');
                     Config::set('mail.mailers.smtp', $defaultConfig);
+                    Config::set('mail.mailers.dynamic_smtp', $defaultCustomConfig);
+                    Config::set('mail.from', [
+                        'address' => env('MAIL_FROM_ADDRESS'),
+                        'name' => env('MAIL_FROM_NAME'),
+                    ]);
                 }
             }
         } catch (\Exception $e) {

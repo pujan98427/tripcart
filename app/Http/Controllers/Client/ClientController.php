@@ -147,6 +147,11 @@ class ClientController extends Controller
                 }
                 $mailerName = 'dynamic_smtp';
                 $clientUser->refresh()->notify(new ForgetPasswordNotification($clientUser->agency));
+                //reset config
+                $defaultConfig = Config::get('mail.mailers.smtp');
+                $defaultCustomConfig = Config::get('mail.mailers.dynamic_smtp');
+                Config::set('mail.mailers.smtp', $defaultConfig);
+                Config::set('mail.mailers.dynamic_smtp', $defaultCustomConfig);
                 return response()->json([
                     'status' => 'success',
                     'message' => 'A password reset link has been sent to your email address.'

@@ -157,7 +157,11 @@ class DuePaymentReminderJob implements ShouldQueue
             $mailerName = 'dynamic_smtp';
             Notification::send($user, (new DuePaymentReminder($booking, $sender_information))->delay($delay));
 
-            DB::commit();
+            //reset config
+            $defaultConfig = Config::get('mail.mailers.smtp');
+            $defaultCustomConfig = Config::get('mail.mailers.dynamic_smtp');
+            Config::set('mail.mailers.smtp', $defaultConfig);
+            Config::set('mail.mailers.dynamic_smtp', $defaultCustomConfig);
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Error sending due payment reminder: ' . $e->getMessage());

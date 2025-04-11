@@ -109,7 +109,13 @@ class EmailIntegrationController extends Controller
                     ->subject('Email Configuration Test Successful - Tripcart')
                     ->from(config('mail.from.address'), config('mail.from.name'));
             });
-
+            //reset config
+            $defaultConfig = Config::get('mail.mailers.smtp');
+            Config::set('mail.mailers.smtp', $defaultConfig);
+            Config::set('mail.from', [
+                'address' => env('MAIL_FROM_ADDRESS'),
+                'name' => env('MAIL_FROM_NAME'),
+            ]);
             return response()->json(['status' => 'success', 'message' => 'Email sent successfully.']);
         } catch (\Exception $e) {
             return response()->json([

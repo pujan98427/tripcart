@@ -302,7 +302,9 @@ class EmailTemplateFormattingService
             ->send(new MasterEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
             //reset config
             $defaultConfig = Config::get('mail.mailers.smtp');
+            $defaultCustomConfig = Config::get('mail.mailers.dynamic_smtp');
             Config::set('mail.mailers.smtp', $defaultConfig);
+            Config::set('mail.mailers.dynamic_smtp', $defaultCustomConfig);
         } catch (\Throwable $th) {
             \Log::info($th->getMessage());
         }
