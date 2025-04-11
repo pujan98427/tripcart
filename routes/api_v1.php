@@ -272,6 +272,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('packages', [PriceController::class, 'getPackages']);
         Route::get('get-packages', [TripDateController::class, 'getPackages']);
         Route::get('get-package-type', [PriceController::class, 'getPackageType']);
+        Route::post('update-altitude-chart-description', [ItineraryController::class, 'updateAltitudeChartDescription']);
     });
 
     /**

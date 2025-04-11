@@ -80,6 +80,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         },
         tour_label: "",
         custom_category: [],
+        altitude_chart_desc: "",
     });
 
     const getGeneralTripSlug = computed(() => {
@@ -283,6 +284,7 @@ export const useTripStore = defineStore("useTripStore", () => {
             },
             tour_label: "",
             custom_category: [],
+            altitude_chart_desc: "",
         };
         itinerariesList.value = [
             {
