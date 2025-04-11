@@ -272,7 +272,7 @@ class EmailTemplateFormattingService
                 $sender_information['sender_address'] = $userIntegration->sender_email??  $sender_information['from_email'];
                 $sender_information['reply_to'] = $userIntegration->sender_email??  $user?->email;
                 $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
-                Config::set('mail.mailers.smtp', [
+                Config::set('mail.mailers.dynamic_smtp', [
                     'transport' => 'smtp',
                     'host' => $smtpConfig->host,
                     'port' => $smtpConfig->port,
@@ -285,7 +285,7 @@ class EmailTemplateFormattingService
                 $sender_information['from_email'] = $userIntegration->sender_email??  $user?->email;
                 $sender_information['reply_to'] = $userIntegration->sender_email??  $user?->email;
                 $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
-                Config::set('mail.mailers.smtp', [
+                Config::set('mail.mailers.dynamic_smtp', [
                     'transport' => $mail_config['transport'],
                     'host' => $mail_config['host'],
                     'port' => $mail_config['port'],
@@ -297,7 +297,8 @@ class EmailTemplateFormattingService
         }
         \Log::info($sender_information);
         try {
-            Mail::to($sender_information['to_email'])
+            $mailerName = 'dynamic_smtp';
+            Mail::mailer($mailerName)->to($sender_information['to_email'])
             ->send(new MasterEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
             //reset config
             $defaultConfig = Config::get('mail.mailers.smtp');
