@@ -254,7 +254,7 @@ class TripResource extends JsonResource
         $formatted_faqs     = [];
         $is_last_item_child = false;
         for ($i = 0; $i < count($faqs); $i++) {
-            if ($faqs[$i]->faq && $faqs[$i]->faq->type == 'faq') {
+            if ($faqs[$i]->faq && $faqs[$i]->faq?->type == 'faq') {
                 if ($i === 0) {
                     $formatted_faqs[] = [
                         'title'       => $faqs[$i]->faq->title,
@@ -263,7 +263,7 @@ class TripResource extends JsonResource
                         'child'       => []
                     ];
                 } else {
-                    if ($faqs[$i - 1]->faq->type == 'subtitle') {
+                    if ($faqs[$i - 1]->faq?->type == 'subtitle') {
                         $is_last_item_child                                         = true;
                         $formatted_faqs[array_key_last($formatted_faqs)]['child'][] = [
                             'title'       => $faqs[$i]->faq->title,
@@ -288,9 +288,9 @@ class TripResource extends JsonResource
             } else {
                 if ($faqs[$i]->faq) {
                     $formatted_faqs[] = [
-                        'title'       => $faqs[$i]->faq->title,
-                        'description' => $faqs[$i]->faq->description ?: null,
-                        'type'        => $faqs[$i]->faq->type,
+                        'title'       => $faqs[$i]->faq?->title,
+                        'description' => $faqs[$i]->faq?->description ?: null,
+                        'type'        => $faqs[$i]->faq?->type,
                         'child'       => []
                     ];
                 }
