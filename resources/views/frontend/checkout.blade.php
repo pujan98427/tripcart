@@ -382,7 +382,7 @@
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script>
         let totalPrice = null;
-        Livewire.on('totalPriceCalculated', function(total) {
+        Livewire.on('payingAmount', function(total) {
             totalPrice = total;
         });
         const checkoutLoader = document.querySelector('.loader');
