@@ -175,7 +175,7 @@ class EmailContentFormattingService
                 ]);
             } else {
                 $mail_config = config('travel-sass.secondary_smtp_config');
-                // $sender_information['from_email'] = $mail_config['from_address'];
+                $sender_information['from_email'] = $userIntegration->sender_email??  $user?->email;
                 $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
                 $sender_information['reply_to'] = $userIntegration->sender_email??  $user?->email;
                 Config::set('mail.mailers.dynamic_smtp', [
