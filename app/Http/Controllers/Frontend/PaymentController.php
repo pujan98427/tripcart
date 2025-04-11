@@ -282,10 +282,15 @@ class PaymentController extends Controller
                                 'address' => $sender_information['sender_address'],
                                 'name' => $sender_information['sender_name']??'Tripcart',
                             ]);
+
                         }
                     }
                     $mailerName = 'dynamic_smtp';
                     $user->notify(new AccountCreationNotification($booking->agency, $sender_information));
+
+                    //reset config
+                    $defaultConfig = Config::get('mail.mailers.smtp');
+                    Config::set('mail.mailers.smtp', $defaultConfig);
                 }
             }
         } catch (\Exception $e) {
