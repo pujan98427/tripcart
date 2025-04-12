@@ -21,6 +21,8 @@ use Illuminate\Support\Facades\Notification;
 use App\Models\User;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Mail\Mailer;
+use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 
 class DuePaymentReminderJob implements ShouldQueue
 {
@@ -133,35 +135,39 @@ class DuePaymentReminderJob implements ShouldQueue
                 if ($userIntegration && $userIntegration->integration_type == 'other') {
                     $smtpConfig                           = $agency->smtp;
                     $sender_information['sender_address'] = $userIntegration->sender_email;
-                    Config::set('mail.mailers.dynamic_smtp', [
-                        'transport'  => 'smtp',
-                        'host'       => $smtpConfig->host,
-                        'port'       => $smtpConfig->port,
-                        'encryption' => $smtpConfig->encryption,
-                        'username'   => $smtpConfig->username,
-                        'password'   => $smtpConfig->password,
-                    ]);
+                    $encryption = strtolower($smtpConfig->encryption ?? '');
+                    $isSsl = $encryption === 'ssl';
+                    $port = isset($smtpConfig->port) ? intval($smtpConfig->port) : ($isSsl ? 465 : 587);
+                    $smtpTransport = new EsmtpTransport(
+                        $smtpConfig->host,
+                        $port,
+                        $isSsl
+                    );
+                    $smtpTransport->setUsername($smtpConfig->username);
+                    $smtpTransport->setPassword($smtpConfig->password);
                 } else {
                     $mail_config = config('travel-sass.secondary_smtp_config');
                     $sender_information['sender_address'] = $mail_config['from_address'];
-                    Config::set('mail.mailers.dynamic_smtp', [
-                        'transport'  => $mail_config['transport'],
-                        'host'       => $mail_config['host'],
-                        'port'       => $mail_config['port'],
-                        'encryption' => $mail_config['encryption'],
-                        'username'   => $mail_config['username'],
-                        'password'   => $mail_config['password'],
-                    ]);
+                    $encryption = strtolower($mail_config['encryption'] ?? '');
+                    $isSsl = $encryption === 'ssl';
+                    $port = isset($mail_config['port']) ? intval($mail_config['port']) : ($isSsl ? 465 : 587);
+                    $smtpTransport = new EsmtpTransport(
+                        $mail_config['host'],
+                        $port,
+                        $isSsl
+                    );
+                    $smtpTransport->setUsername($mail_config['username']);
+                    $smtpTransport->setPassword($mail_config['password']);
                 }
             }
-            $mailerName = 'dynamic_smtp';
+            $mailer = new Mailer(
+                'dynamic_smtp',
+                app('view'),
+                $smtpTransport,
+                app('events')
+            );
             Notification::send($user, (new DuePaymentReminder($booking, $sender_information))->delay($delay));
 
-            //reset config
-            $defaultConfig = Config::get('mail.mailers.smtp');
-            $defaultCustomConfig = Config::get('mail.mailers.dynamic_smtp');
-            Config::set('mail.mailers.smtp', $defaultConfig);
-            Config::set('mail.mailers.dynamic_smtp', $defaultCustomConfig);
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Error sending due payment reminder: ' . $e->getMessage());
