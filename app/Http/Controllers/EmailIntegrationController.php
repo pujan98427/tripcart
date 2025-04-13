@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\EmailSetting\EmailIntegrationRequest;
+use App\Mail\TestConfigMail;
 use App\Models\EmailIntegration;
 use App\Response\ApiResponse;
 use Illuminate\Support\Facades\Config;
@@ -85,17 +86,18 @@ class EmailIntegrationController extends Controller
 
     public function testEmailConfig(EmailIntegrationRequest $request)
     {
+        $agency = userAgency();
         $userIntegration = EmailIntegration::select([
             'integration_type', 'sender_name', 'sender_email'
-        ])->where('agency_id', auth()->user()->agency_id)->first();
+        ])->where('agency_id', $agency->id)->first();
 
         $isOtherIntegration = ($userIntegration && $userIntegration->integration_type == 'other') || ($request->integration_type == 'other');
         if ($isOtherIntegration) {
-            $smtpConfig = $request->integration_data ?? auth()->user()->agency->smtp?->toArray();
+            $smtpConfig = $request->integration_data ?? $agency->smtp?->toArray();
 
             $encryption = strtolower($smtpConfig['encryption'] ?? '');
-            $from_address = $smtpConfig['from_address'] ?? config('mail.from.address');
-            $from_name = $smtpConfig['from_name'] ?? config('mail.from.name');
+            $from_address = $userIntegration->sender_email ?? config('mail.from.address');
+            $from_name = $userIntegration->sender_name ?? config('mail.from.name');
             $isSsl = $encryption === 'ssl';
             $port = isset($smtpConfig['port']) ? intval($smtpConfig['port']) : ($isSsl ? 465 : 587);
             $smtpTransport = new EsmtpTransport(
@@ -109,7 +111,7 @@ class EmailIntegrationController extends Controller
         } else {
             $mailConfig = config('travel-sass.secondary_smtp_config');
             $from_address = $mailConfig['from_address'] ?? config('mail.from.address');
-            $from_name = $mailConfig['from_name'] ?? config('mail.from.name');
+            $from_name = "Tripcart";
             $encryption = strtolower($mailConfig['encryption'] ?? '');
             $isSsl = $encryption === 'ssl';
             $port = isset($mailConfig['port']) ? intval($mailConfig['port']) : ($isSsl ? 465 : 587);
@@ -129,11 +131,7 @@ class EmailIntegrationController extends Controller
                 $smtpTransport,
                 app('events')
             );
-            $mailer->send('mail.test-email', [], function ($message) use ($from_address, $from_name) {
-                $message->to(auth()->user()->email)
-                    ->subject('Email Configuration Test Successful - Tripcart')
-                    ->from($from_address, $from_name);
-            });
+            $mailer->to(auth()->user()->email)->send(new TestConfigMail($agency, $from_address, $from_name, auth()->user()->email));
             return response()->json(['status' => 'success', 'message' => 'Email sent successfully.']);
         } catch (\Exception $e) {
             return response()->json([
