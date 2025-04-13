@@ -8,6 +8,7 @@ use App\Response\ApiResponse;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Mail\Mailer;
+use Illuminate\Container\Container;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 class EmailIntegrationController extends Controller
 {
@@ -125,6 +126,7 @@ class EmailIntegrationController extends Controller
                 $smtpTransport,
                 app('events')
             );
+            $mailer->setContainer(app(Container::class));
             $mailer->send('mail.test-email', [], function ($message) {
                 $message->to(auth()->user()->email)
                     ->subject('Email Configuration Test Successful - Tripcart')

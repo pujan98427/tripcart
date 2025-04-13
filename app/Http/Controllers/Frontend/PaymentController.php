@@ -41,7 +41,7 @@ use Illuminate\View\View;
 use Illuminate\Support\Str;
 use Illuminate\Mail\Mailer;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
-use Symfony\Component\Mailer\Transport\Stream\SocketStream;
+use Illuminate\Container\Container;
 class PaymentController extends Controller
 {
     use AgencyHomePage;
@@ -304,6 +304,7 @@ class PaymentController extends Controller
                         $smtpTransport,
                         app('events')
                     );
+                    $mailer->setContainer(app(Container::class));
                     $email_header_footer_setting = [
                         'header_image'     => null,
                         'header_text'      => $agency->title,

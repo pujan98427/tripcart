@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Mail\Mailer;
+use Illuminate\Container\Container;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 
 class ClientController extends Controller
@@ -160,6 +161,7 @@ class ClientController extends Controller
                     $smtpTransport,
                     app('events')
                 );
+                $mailer->setContainer(app(Container::class));
                 $emailService = new AccountEmailTemplateFormattingService();
                 $emailTemplate = $emailService->getTemplate('forgot-password', (string)$agency->id);
                 $url = route('client.set.forgot.password', $clientUser->remember_token);

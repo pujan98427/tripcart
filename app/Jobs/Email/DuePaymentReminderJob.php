@@ -24,6 +24,7 @@ use App\Models\User;
 use DOMDocument;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Mail\Mailer;
+use Illuminate\Container\Container;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 
 class DuePaymentReminderJob implements ShouldQueue
@@ -168,6 +169,7 @@ class DuePaymentReminderJob implements ShouldQueue
                 $smtpTransport,
                 app('events')
             );
+            $mailer->setContainer(app(Container::class));
             $sequence = $this->getSequence($booking);
             if($sequence) {
                 $content = $this->getContent($sequence, $booking);
