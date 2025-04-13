@@ -397,6 +397,6 @@ class PaymentController extends Controller
         $booking->leadTraveller->notify(new DuePayment(...$notificationData));
         $booking->agency->user->notify(new DuePayment(...array_merge($notificationData, ['admin'])));
 
-        return \view('client.payment.success', ['payment' => $payment, 'booking' => $booking, 'currency' => $currency, 'paymentLabel' => $paymentLabel, 'trip' => $trip, 'endsOn' => $endsOn]);
+        return view('client.payment.success', ['payment' => $payment, 'booking' => $booking, 'currency' => $currency, 'paymentLabel' => $paymentLabel, 'trip' => $trip, 'endsOn' => $endsOn]);
     }
 }
