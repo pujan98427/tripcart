@@ -167,6 +167,8 @@ class TestEmailFormatService
                 $port,
                 $isSsl
             );
+            $smtpTransport->setUsername($mail_config['username']);
+            $smtpTransport->setPassword($mail_config['password']);
         }
         $mailer = new Mailer(
             'dynamic_smtp',
