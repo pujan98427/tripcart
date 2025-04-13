@@ -195,8 +195,8 @@ class DuePaymentReminderJob implements ShouldQueue
                 $sender_information['to_email'] = $user->email;
                 $sender_information['user_name'] = $userIntegration->sender_name;
                 $sender_information['from_email'] = $userIntegration->sender_email;
+                $mailer->to($user->email)->send(new DuePaymentReminder($agency, $sender_information, $content, $email_header_footer_setting));
             }
-            $mailer->to($user->email)->send(new DuePaymentReminder($agency, $sender_information, $content, $email_header_footer_setting));
 
         } catch (\Exception $e) {
             DB::rollBack();
