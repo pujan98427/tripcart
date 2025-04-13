@@ -346,7 +346,7 @@ class PageController extends Controller
                 ])->where('agency_id', $agency->id)->first();
                 if ($userIntegration) {
                     if ($userIntegration && $userIntegration->integration_type == 'other') {
-                        $smtpConfig                           = $user->smtp;
+                        $smtpConfig                           = $agency->smtp;
                         $sender_information['sender_address'] = $userIntegration->sender_email;
                         $encryption = strtolower($smtpConfig->encryption ?? '');
                         $isSsl = $encryption === 'ssl';
