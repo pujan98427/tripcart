@@ -37,7 +37,6 @@ use App\Models\EmailIntegration;
 use App\Models\Feature;
 use App\Services\Redis\Client\RedisService as ClientRedisService;
 use Illuminate\Mail\Mailer;
-use Illuminate\Container\Container;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 class PageController extends Controller
 {
@@ -380,7 +379,6 @@ class PageController extends Controller
                     $smtpTransport,
                     app('events')
                 );
-                $mailer->setContainer(app(Container::class));
                 $mailer->to($customFormSetting->admin_notification_to_address)->send(new CustomFormAdmin(
                     $customFormSetting,
                     $request->except(['pageable_id', 'pageable_type']),

@@ -14,7 +14,6 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Mail\Mailer;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
-use Illuminate\Container\Container;
 
 class TestEmailFormatService
 {
@@ -175,7 +174,6 @@ class TestEmailFormatService
             $smtpTransport,
             app('events')
         );
-        $mailer->setContainer(app(Container::class));
         $mailer->to($testEmail ?? $sender_information['to_email'])
             ->send(new TestSequenceEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
     }

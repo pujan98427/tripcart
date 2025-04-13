@@ -10,7 +10,6 @@ use App\Models\EmailSequenceGlobal;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Mail\Mailer;
-use Illuminate\Container\Container;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 class EmailContentFormattingService
 {
@@ -205,7 +204,6 @@ class EmailContentFormattingService
                 $smtpTransport,
                 app('events')
             );
-            $mailer->setContainer(app(Container::class));
             $mailer->to($sender_information['to_email'])
                 ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
         } catch (\Throwable $th) {
