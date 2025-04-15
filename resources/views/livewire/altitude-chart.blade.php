@@ -45,8 +45,10 @@
             </div>
         </div>
     </div>
+    @if($chartdesc)
     <div class="border-t border-base-20 my-3"></div>
     <p class="text-center text-[rgb(var(--base-color-100))] text-tc_xs italic">{{ $chartdesc }}</p>
+    @endif
 </div>
 
 @push("styles")
