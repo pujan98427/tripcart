@@ -25,6 +25,7 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
+import GlobalIncludeExclude from "./GlobalIncludeExclude.vue";
 
 const toast = createToaster();
 const submitting = ref(false);
@@ -41,6 +42,8 @@ const buttonLabel = ref("Ask a Question");
 const bookingButtonLabel = ref("Choose Your Date");
 const inquiryFormLabelMobile = ref("Need help with booking?");
 const displayWhatsAppInfo = ref(false);
+const includeRef = ref();
+const excludeRef = ref();
 const whatsAppInfo = ref({
     name: "",
     photoId: "",
@@ -139,6 +142,11 @@ async function submitForm() {
             whatsAppInfo: whatsAppInfo.value,
             bookingButtonLabel: bookingButtonLabel.value,
         });
+          // Save include/exclude items
+          await Promise.all([
+            includeRef.value?.saveIncludeExcludeItems(),
+            excludeRef.value?.saveIncludeExcludeItems()
+        ]);
         if (response) {
             toast.success("Saved!");
             validationErrors.value = {};
@@ -476,188 +484,189 @@ onBeforeMount(async () => {
                         </div>
 
                         <template v-if="displayWhatsAppInfo">
-                            <div class="">
-                                <label
-                                    class="text-base font-semibold text-base-100 block"
+                            <div
+                                class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg"
+                            >
+                                <div>
+                                    <span
+                                        class="text-base font-semibold text-base-100 block"
+                                    >
+                                        WhatsApp Quick Help
+                                    </span>
+                                    <subdued>
+                                        These information display below the pricing section display on the right on the tour page.
+                                    </subdued>
+                                </div>
+                                <div
+                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
                                 >
-                                    WhatsApp Quick Help
-                                </label>
-                                <subdued >
-                                    These information display below the pricing section display on the right on the tour page.
-                                </subdued>
-
-                            </div>
-                            <div
-                                class="flex flex-col items-center tablet-md:flex-row gap-4"
-                            >
-                                <div class="basis-[248px]">
-                                    <label
-                                        class="text-sm font-semibold text-base-100 block"
-                                        for="email_address"
-                                    >
-                                         Name
-                                    </label>
-                                </div>
-                                <div class=" w-full">
-                                    <Input
-                                        v-model="whatsAppInfo.name"
-                                        type="text"
-                                        placeholder="Sophia Reynolds"
-                                    />
-                                    <ValidationError :errors="validationErrors['whatsAppInfo.name']" />
-                                </div>
-                            </div>
-
-                            <div
-                                class="flex flex-col items-center tablet-md:flex-row gap-4"
-                            >
-                                <div class="basis-[248px]">
-                                    <label
-                                        class="text-sm font-semibold text-base-100 block"
-                                        for="email_address"
-                                    >
-                                        Tagline
-                                    </label>
-                                </div>
-                                <div class=" w-full">
-                                    <Input
-                                        v-model="whatsAppInfo.tagline"
-                                        type="text"
-                                        placeholder="Need help? Talk to an expert."
-                                    />
-                                    <span
-                                        class="mt-2 inline-block text-xs text-base-70"
-                                    >
-                                    A short and catchy sentence that introduces or highlights the contact person’s role or availability, designed to grab attention.
-                                    </span>
-                                    <ValidationError :errors="validationErrors['whatsAppInfo.tagline']" />
-                                </div>
-                            </div>
-
-                            <div
-                                class="flex flex-col items-center tablet-md:flex-row gap-4"
-                            >
-                                <div class="basis-[248px]">
-                                    <label
-                                        class="text-sm font-semibold text-base-100 block"
-                                        for="email_address"
-                                    >
-                                        Greeting Message
-                                    </label>
-                                </div>
-                                <div class=" w-full">
-                                    <Input
-                                        v-model="whatsAppInfo.initial_message"
-                                        type="text"
-                                        placeholder="Hello, how can I help you?"
-                                    />
-                                    <span
-                                        class="mt-2 inline-block text-xs text-base-70"
-                                    >
-                                    Here you can add the default greetings message for Whatsapp.
-                                    </span>
-                                    <ValidationError :errors="validationErrors['whatsAppInfo.initial_message']" />
-                                </div>
-                            </div>
-
-                            <div
-                                class="flex flex-col items-center tablet-md:flex-row gap-4"
-                            >
-                                <div class="basis-[248px]">
-                                    <label
-                                        class="text-sm font-semibold text-base-100 block"
-                                        for="email_address"
-                                    >
-                                        WhatsApp Number
-                                    </label>
-                                </div>
-                                <div class=" w-full">
-                                    <Input
-                                        v-model="whatsAppInfo.number"
-                                        type="text"
-                                        placeholder="+1-2345678901"
-                                    />
-                                    <span
-                                        class="mt-2 inline-block text-xs text-base-70"
-                                    >
-                                    Please add the phone number with country code like +1-2345679081
-                                    </span>
-                                    <ValidationError :errors="validationErrors['whatsAppInfo.number']" />
-                                </div>
-                            </div>
-                            <div
-                            class="flex flex-col items-center tablet-md:flex-row gap-4"
-                            >
-                                <div class="basis-[248px]">
-                                    <label
-                                        class="flex items-center gap-1 text-sm font-semibold text-base-100"
-                                    >
-                                        Make Sticky
-                                        <span
-                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                    <div class="basis-[248px]">
+                                        <label
+                                            class="text-sm font-semibold text-base-100 block"
+                                            for="email_address"
                                         >
-                                            <HelpToolSvg />
-                                            <ToolTip
-                                                class="!z-[99999]"
-                                                :centerMode="true"
-                                                :bottomMode="true"
-                                            >
-                                            This feature makes the WhatsApp section sticky along with the pricing widget on your tour page.
-                                            </ToolTip>
-                                        </span>
-                                    </label>
-                                </div>
-                                <div class=" w-full">
-                                    <switch-toggle
-                                        v-model="whatsAppInfo.sticky"/>
-                                    <ValidationError :errors="validationErrors['whatsAppInfo.sticky']" />
-                                </div>
-                            </div>
-
-                            <div
-                                class="flex flex-col items-center tablet-md:flex-row gap-4"
-                            >
-                                <div class="basis-[248px]">
-                                    <label
-                                        class="text-sm font-semibold text-base-100 block"
-                                        for="email_address"
-                                    >
-                                        Photo
-                                    </label>
-                                </div>
-                                <div class=" w-full">
-                                    <select-file ref="agentImage" class="!z-[9999999]" @file-selected="selectAgentPhoto" />
-                                    <div v-if="!selectedImage && displayWhatsAppInfo">
-                                        <div
-                                            class="rounded shadow-1 p-4 cursor-pointer text-center border border-base-30 w-full"
-                                             @click="$refs.agentImage.openDialog()">
-                                                <span class="inline-block text-center text-primary-100">
-                                                    <UploadSvg />
-                                                </span>
-                                            <p class="text-sm">
-                                                <span class="font-semibold text-primary-100">Open Image Gallery</span>
-                                            </p>
-                                        </div>
+                                             Name
+                                        </label>
                                     </div>
-                                    <div v-if="selectedImage && displayWhatsAppInfo" class="flex items-center justify-start gap-3">
-                                        <div class="group">
-                                            <img :src="selectedImage.path" class="rounded-full w-14 h-14 object-cover object-center aspect-square" />
+                                    <div class=" w-full">
+                                        <Input
+                                            v-model="whatsAppInfo.name"
+                                            type="text"
+                                            placeholder="Sophia Reynolds"
+                                        />
+                                        <ValidationError :errors="validationErrors['whatsAppInfo.name']" />
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
+                                >
+                                    <div class="basis-[248px]">
+                                        <label
+                                            class="text-sm font-semibold text-base-100 block"
+                                            for="email_address"
+                                        >
+                                            Tagline
+                                        </label>
+                                    </div>
+                                    <div class=" w-full">
+                                        <Input
+                                            v-model="whatsAppInfo.tagline"
+                                            type="text"
+                                            placeholder="Need help? Talk to an expert."
+                                        />
+                                        <span
+                                            class="mt-2 inline-block text-xs text-base-70"
+                                        >
+                                        A short and catchy sentence that introduces or highlights the contact person’s role or availability, designed to grab attention.
+                                        </span>
+                                        <ValidationError :errors="validationErrors['whatsAppInfo.tagline']" />
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
+                                >
+                                    <div class="basis-[248px]">
+                                        <label
+                                            class="text-sm font-semibold text-base-100 block"
+                                            for="email_address"
+                                        >
+                                            Greeting Message
+                                        </label>
+                                    </div>
+                                    <div class=" w-full">
+                                        <Input
+                                            v-model="whatsAppInfo.initial_message"
+                                            type="text"
+                                            placeholder="Hello, how can I help you?"
+                                        />
+                                        <span
+                                            class="mt-2 inline-block text-xs text-base-70"
+                                        >
+                                        Here you can add the default greetings message for Whatsapp.
+                                        </span>
+                                        <ValidationError :errors="validationErrors['whatsAppInfo.initial_message']" />
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
+                                >
+                                    <div class="basis-[248px]">
+                                        <label
+                                            class="text-sm font-semibold text-base-100 block"
+                                            for="email_address"
+                                        >
+                                            WhatsApp Number
+                                        </label>
+                                    </div>
+                                    <div class=" w-full">
+                                        <Input
+                                            v-model="whatsAppInfo.number"
+                                            type="text"
+                                            placeholder="+1-2345678901"
+                                        />
+                                        <span
+                                            class="mt-2 inline-block text-xs text-base-70"
+                                        >
+                                        Please add the phone number with country code like +1-2345679081
+                                        </span>
+                                        <ValidationError :errors="validationErrors['whatsAppInfo.number']" />
+                                    </div>
+                                </div>
+                                
+                                <div
+                                class="flex flex-col items-center tablet-md:flex-row gap-4"
+                                >
+                                    <div class="basis-[248px]">
+                                        <label
+                                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                                        >
+                                            Make Sticky
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="!z-[99999]"
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >
+                                                This feature makes the WhatsApp section sticky along with the pricing widget on your tour page.
+                                                </ToolTip>
+                                            </span>
+                                        </label>
+                                    </div>
+                                    <div class=" w-full">
+                                        <switch-toggle
+                                            v-model="whatsAppInfo.sticky"/>
+                                        <ValidationError :errors="validationErrors['whatsAppInfo.sticky']" />
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
+                                >
+                                    <div class="basis-[248px]">
+                                        <label
+                                            class="text-sm font-semibold text-base-100 block"
+                                            for="email_address"
+                                        >
+                                            Photo
+                                        </label>
+                                    </div>
+                                    <div class=" w-full">
+                                        <select-file ref="agentImage" class="!z-[9999999]" @file-selected="selectAgentPhoto" />
+                                        <div v-if="!selectedImage && displayWhatsAppInfo">
+                                            <div
+                                                class="rounded shadow-1 p-4 cursor-pointer text-center border border-base-30 w-full"
+                                                 @click="$refs.agentImage.openDialog()">
+                                                    <span class="inline-block text-center text-primary-100">
+                                                        <UploadSvg />
+                                                    </span>
+                                                <p class="text-sm">
+                                                    <span class="font-semibold text-primary-100">Open Image Gallery</span>
+                                                </p>
+                                            </div>
                                         </div>
-                                        <div class="flex items-center justify-center gap-4">
-                                            <Button @click="$refs.agentImage.openDialog()">
-                                                Replace
-                                            </Button>
-
-                                            <Button :danger="true" @click="removeSelectedImage">
-                                                Delete
-                                            </Button>
+                                        <div v-if="selectedImage && displayWhatsAppInfo" class="flex items-center justify-start gap-3">
+                                            <div class="group">
+                                                <img :src="selectedImage.path" class="rounded-full w-14 h-14 object-cover object-center aspect-square" />
+                                            </div>
+                                            <div class="flex items-center justify-center gap-4">
+                                                <Button @click="$refs.agentImage.openDialog()">
+                                                    Replace
+                                                </Button>
+                                                <Button :danger="true" @click="removeSelectedImage">
+                                                    Delete
+                                                </Button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </template>
                         <!--end whats app-->
-
+                        <GlobalIncludeExclude ref="includeRef" title="Global Cost Include" type="include" buttonText="Add Cost Inclusion" />
+                        <GlobalIncludeExclude ref="excludeRef" title="Global Cost Exclude" type="exclude" buttonText="Add Cost Exclusion" />
+                        <div class="border-t border-base-30"></div>
                         <Button type="submit" classes="py-[11px] px-6 ">
                             <spinner-svg1
                                 v-if="submitting"

@@ -60,7 +60,7 @@
         <div class="flex-1">
             @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
                 <h2
-                    class="text-[clamp(28px,5vw,_var(--titleFontSize,40px))]/[1.3] about-title"
+                    class="text-tc_5xl md:[font-size:var(--titleFontSize,40px)] about-title"
                 >
                     {{ $layout_settings[3]->value }}
                 </h2>
@@ -68,7 +68,7 @@
 
            
                 @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-                    <p class="mt-6 textarea-content about-description ">
+                    <p class="mt-6  text-tc_sm md:[font-size:var(--descriptionFontSize,18px)] textarea-content about-description ">
                         {!! nl2br(e($layout_settings[4]->value)) !!}
                     </p>
                 @endif

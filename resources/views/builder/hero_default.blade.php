@@ -222,7 +222,7 @@
                 <div class="relative max-w-[634px] hero-alignment" style="">
                     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
                         <h1
-                            class="text-white title text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.3]"
+                            class="text-white title text-tc_5xl md:[font-size:var(--headingFontSize,64px)] font-bold md:leading-[1.3]"
                         >
                             {!! $layout_settings[1]->value !!}
                         </h1>
@@ -231,7 +231,7 @@
                     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
 
                         <p
-                            class=" description textarea-content text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white "
+                            class=" description textarea-content text-tc_sm md:[font-size:var(--descriptionFontSize,22px)]  mt-6 text-white "
                         >
                             {!! nl2br(e($layout_settings[2]->value))     !!}
                         </p>

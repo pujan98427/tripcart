@@ -80,12 +80,12 @@ watch(props, () => {
                 </div>
             </figure>
             <div class="flex-1">
-                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title" v-if="props.layout_settings &&
+                <h2 class="text-5xl md:[font-size:var(--titleFontSize,40px)] about-title" v-if="props.layout_settings &&
                         props.layout_settings[3] &&
                         props.layout_settings[3].value">
                     {{props.layout_settings[3].value}}
                 </h2>
-                <div class="space-y-6 mt-6  text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description">
+                <div class="space-y-6 mt-6   text-base md:[font-size:var(--descriptionFontSize,18px)]  about-description">
                     <p v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value">{{props.layout_settings[4].value}}</p>
                 </div>
                 <a

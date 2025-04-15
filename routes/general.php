@@ -53,6 +53,9 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
                 return view('frontend.payment.fail', ['home' => route('agency.home')]);
             })->name('global-ime-no-route');
         });
+        Route::get('initialize/{session_id}', function() {
+            return view('payments.initialize-payment');
+        })->name('initialize-payment');
     });
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
     $agency = agency();

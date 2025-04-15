@@ -690,7 +690,7 @@ defineExpose({
                                                 <Input
                                                     v-model="priceCategory.max_pax"
                                                     type="number"
-                                                    placeholder="Unlimited"
+                                                    placeholder="∞"
                                                     class="max-w-[152px] mt-1.5"
                                                 />
                                                 <ValidationError
@@ -721,7 +721,7 @@ defineExpose({
 
                                     <div
                                         v-if="priceCategory.is_group_discount_enabled"
-                                        class="bg-base-20 p-6 mt-6 rounded-lg"
+                                        class="bg-base-10 p-6 mt-6 rounded-lg border border-base-20"
                                     >
                                         <p class="text-sm text-base-70">
                                             Group discount for selling price - {{ priceCategory.selling_price }}
@@ -773,7 +773,7 @@ defineExpose({
                                                             v-model="discount.max_person"
                                                             type="number"
                                                             min="0"
-                                                            placeholder="Unlimited"
+                                                            placeholder="∞"
                                                             @update:model-value="updateDiscounts(packageIndex, categoryIndex, discountIndex)"
                                                             v-numericOnly
                                                         />

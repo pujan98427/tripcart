@@ -24,7 +24,7 @@ class TripIncludeExclude extends Component
     }
 
     public function hasItems($list){
-        $itemCount = $list ? count($list->blocks[0]->data->items) : 0;
+        $itemCount = $list && isset($list->blocks[0]) ? count($list->blocks[0]->data->items) : 0;
         return $itemCount > 0 ? true : false;
     }
 }

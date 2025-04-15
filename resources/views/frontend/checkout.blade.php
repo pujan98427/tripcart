@@ -231,7 +231,8 @@
                                                     @if (
                                                         $paymentGateway->name == 'Stripe' ||
                                                             $paymentGateway->name == 'Authorize.Net' ||
-                                                            $paymentGateway->name == 'Himalayan Bank')
+                                                            $paymentGateway->name == 'Himalayan Bank' ||
+                                                            $paymentGateway->name == 'Revolut')
                                                         <img loading="lazy" width="125" height="125" class="max-h-125"
                                                             src="{{ asset('images/payment/payByCard.png') }}"
                                                             alt="stripe image" />
@@ -251,7 +252,7 @@
                                                         @endif
 
 
-                                                    @if ($paymentGateway->name == 'Xendit')
+                                                    @if ($paymentGateway->name == 'Xendit' || $paymentGateway->name == 'Midtrans')
                                                         <img loading="lazy" width="185" height="28"
                                                             class="max-h-[28px] object-contain"
                                                             src="{{ asset('images/payment/payWithXendit.png') }}"
@@ -273,7 +274,9 @@
                                                                 $paymentGateway->name != 'Xendit' &&
                                                                 $paymentGateway->name != 'Cybersource' &&
                                                                 $paymentGateway->name != 'Global IME' &&
-                                                                $paymentGateway->name != 'Razor Pay')
+                                                                $paymentGateway->name != 'Razor Pay' &&
+                                                                $paymentGateway->name != 'Revolut' &&
+                                                                $paymentGateway->name != 'Midtrans')
                                                             <img loading="lazy" width="32" height="32"
                                                                 class="max-h-32" src="{{ asset($paymentGateway['icon']) }}"
                                                                 alt="payment image" />
@@ -372,12 +375,14 @@
 @endsection
 
 @push('scripts')
-    @if (env('APP_DEBUG') == false)
-        <script type="text/javascript" src="https://js.authorize.net/v3/AcceptUI.js" charset="utf-8"
-            id="authorizenet-acceptui-js"></script>
-    @else
-        <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" charset="utf-8" id="authorizenet-acceptui-js">
-        </script>
+    @if ($show_authorize_button)
+        @if (env('APP_DEBUG') == false)
+            <script type="text/javascript" src="https://js.authorize.net/v3/AcceptUI.js" charset="utf-8"
+                id="authorizenet-acceptui-js"></script>
+        @else
+            <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" charset="utf-8" id="authorizenet-acceptui-js">
+            </script>
+        @endif
     @endif
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script>
