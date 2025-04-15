@@ -123,6 +123,7 @@ class MultiPackagePriceStoreRequest extends FormRequest
                     }
                 },
             ],
+            'is_deposit_amount_enabled' => ['nullable', 'boolean'],
         ];
     }
 

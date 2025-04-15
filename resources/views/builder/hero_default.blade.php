@@ -229,14 +229,14 @@
                     @endif
 
                     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
-                   
+
                         <p
                             class=" description textarea-content text-tc_sm md:[font-size:var(--descriptionFontSize,22px)]  mt-6 text-white "
                         >
                             {!! nl2br(e($layout_settings[2]->value))     !!}
                         </p>
 
-              
+
                     @endif
 
                     @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
@@ -520,7 +520,7 @@ async function loadNoUiSlider() {
     let startDuration = null;
     let endDuration = null;
     let date = null;
-   
+
 
 
     function budgetComponent() {
@@ -528,7 +528,7 @@ async function loadNoUiSlider() {
             open: false,
             budgetLable: "{{ $translations['Budget'] }}",
             minPrice: 0,
-            maxPrice: 4000,
+            maxPrice: {{ $maxPrice }},
             scriptLoaded: false,
             async toggle() {
             try {
@@ -555,12 +555,12 @@ async function loadNoUiSlider() {
                     this.$refs.panel.querySelector('.budgetSlider');
                 if (!budgetSlider.noUiSlider) {
                     noUiSlider.create(budgetSlider, {
-                        start: [0, 4000],
+                        start: [0, {{ $maxPrice }}],
                         step: 10,
                         connect: true,
                         range: {
                             min: 0,
-                            max: 4000,
+                            max: {{ $maxPrice }},
                         },
 
                         format: {

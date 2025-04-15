@@ -168,7 +168,7 @@ const testConnection = async () => {
                     </template>
                 </v-select>
                 <p class="text-xs mt-2">
-                    We recommend setting up your own SMTP to ensure customers receive emails directly from your address.<b>With </b><a class="text-primary-100" href="https://www.brevo.com/free-smtp-server/?tap_a=30591-fb13f0&tap_s=1054413-360ed8" target="_blank" rel="noopener noreferrer">Brevo SMTP</a>, you can send up to 300 emails per day for free.
+                    We recommend setting up your own SMTP to ensure customers receive emails directly from your address.<b>With </b><a class="text-primary-100" href="https://get.brevo.com/ld39zr1vegy6" target="_blank" rel="noopener noreferrer">Brevo SMTP</a>, you can send up to 300 emails per day for free.
                 </p>
                 <ValidationError />
             </div>

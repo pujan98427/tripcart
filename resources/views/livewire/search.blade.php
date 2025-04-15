@@ -1030,10 +1030,10 @@
                             <div
                                 class="mt-4 space-y-6 shadow-2 tour-list-wrapper bg-[rgb(var(--white-color))] py-6 rounded-3xl">
                                 @foreach ($trips as $index => $trip)
-                                    <div class="bg-[rgb(var(--white-color))] tour-list-item">
+                                    <div class="bg-[rgb(var(--white-color))] tour-list-item overflow-x-hidden">
                                         <div class="px-6">
-                                            <div class="flex md:flex-row flex-col gap-6">
-                                                <div class="relative md:max-w-[321px] w-full">
+                                            <div class="flex tablet-md:flex-row flex-col gap-6">
+                                                <div class="relative tablet-md:max-w-[321px] w-full">
                                                     @if ($trip->tour_label)
                                                         <div class="absolute top-2 right-2 bg-[#FF754C] px-2.5 py-[5px] rounded-full tour-label z-10 max-w-[calc(100%-120px)]">
                                                             <div
@@ -1059,7 +1059,7 @@
                                                                             data-te-target="#carouselExampleCaptions{{ $trip->id }}"
                                                                             data-te-slide-to="{{ $loop->index }}"
                                                                             data-te-carousel-active
-                                                                            class="mx-[3px] box-content rounded-full h-3 w-3 flex-initial cursor-pointer bg-[#ffffff] hover:opacity-100 opacity-60 bg-clip-padding p-0 -indent-[999px] transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none"
+                                                                            class="m-[3px] box-content rounded-full h-3 w-3 flex-initial cursor-pointer bg-[#ffffff] hover:opacity-100 opacity-60 bg-clip-padding p-0 -indent-[999px] transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none"
                                                                             aria-current="{{ $loop->index < 1 ? 'true' : 'false' }}"
                                                                             aria-label="Slide {{ $loop->index + 1 }}"></button>
                                                                     @endforeach
@@ -1192,7 +1192,7 @@
 
                                                         @if ($trip->difficultyLevel && $show_difficulty_level)
                                                             <div
-                                                                class="flex max-[767px]:justify-between difficulty-wrapper">
+                                                                class="flex max-[991px]:justify-between difficulty-wrapper">
                                                                 <strong
                                                                     class="font-semibold flex-[0_0_110px] title text-tc_xs">
                                                                     {{ $translations['Difficulty'] }}:
@@ -1221,7 +1221,7 @@
 
                                                         @if ($trip->age_range && $show_age_range_info)
                                                             <div
-                                                                class="flex max-[767px]:justify-between age-range-wrapper text-tc_xs">
+                                                                class="flex max-[991px]:justify-between age-range-wrapper text-tc_xs">
                                                                 <strong class="font-semibold title flex-[0_0_110px]">
                                                                     {{ $translations['Age Range'] }}:
                                                                 </strong>
@@ -1233,7 +1233,7 @@
                                                         @endif
                                                     </div>
                                                 </div>
-                                                <div class="md:max-w-[225px] w-full">
+                                                <div class="tablet-md:max-w-[225px] ">
                                                     @if ($trip->defaultPrice && ($trip->duration_value_day || $trip->hours || $trip->minutes))
                                                         <div class="flex justify-between gap-2 tour-price">
                                                             <div class="flex-1">
@@ -1275,7 +1275,7 @@
                                                             </div>
 
                                                             <div
-                                                                class="md:max-w-[120px] price-info md:w-full md:text-right">
+                                                                class="tablet-md:max-w-[120px] price-info  tablet-md:text-right">
                                                                 @if ($trip->defaultPrice->crossed_price)
                                                                     <p
                                                                         class="text-tc_xs cross-price text-[rgb(var(--base-color-100))]">
@@ -1311,7 +1311,7 @@
                                                     @endif
 
                                                     <x-button
-                                                        class="mt-4 block view-detail py-2.5 tour-btn text-center"
+                                                        class="mt-4 block view-detail px-6 py-2.5 tour-btn text-center"
                                                         link="true" href='{{ "/$seoTripSlug/$trip->slug/" }}'>
                                                         {{ $translations['View Details'] }}
                                                     </x-button>
