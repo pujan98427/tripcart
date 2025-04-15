@@ -23,7 +23,7 @@ class AltitudeChartDescRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'altitude_chart_desc' => 'required|string',
+            'altitude_chart_desc' => 'nullable|string',
         ];
     }
 }

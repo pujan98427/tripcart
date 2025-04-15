@@ -104,6 +104,6 @@
     </style>
     </div>
     @if($altitudeChart && isset($altitudeChart['altitudeChart']) && !empty($altitudeChart['altitudeChart']) && $altitudeChart['config'] && $altitudeChart['config']['position'] == "below-itinerary" && !empty(array_filter($altitudeChart['altitudeChart'], function($point) { return !empty($point['place']) && !empty($point['y']); })))
-    <livewire:altitude-chart :altitudeChart="$altitudeChart" class="mt-8"/>
+    <livewire:altitude-chart :altitudeChart="$altitudeChart" class="mt-8" :chartdesc="$chartdesc"/>
     @endif
 </div>
