@@ -5,19 +5,24 @@ namespace App\Http\Controllers\Client;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Client\EmailRequest;
 use App\Http\Requests\Client\PasswordRequest;
+use App\Http\Resources\Email\EmailSequenceGlobalResource;
 use App\Http\Resources\SeoMapper;
+use App\Mail\AccountCreationNotification;
 use App\Models\Client\ClientUser;
 use App\Models\EmailIntegration;
+use App\Models\EmailSequenceGlobal;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
 use App\Models\Seo;
-use App\Notifications\Client\ForgetPasswordNotification;
+use App\Services\Email\AccountEmailTemplateFormattingService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Mail\Mailer;
+use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 
 class ClientController extends Controller
 {
@@ -124,34 +129,66 @@ class ClientController extends Controller
                     if ($userIntegration && $userIntegration->integration_type == 'other') {
                         $smtpConfig                           = $agency->smtp;
                         $sender_information['sender_address'] = $userIntegration->sender_email;
-                        Config::set('mail.mailers.dynamic_smtp', [
-                            'transport'  => 'smtp',
-                            'host'       => $smtpConfig->host,
-                            'port'       => $smtpConfig->port,
-                            'encryption' => $smtpConfig->encryption,
-                            'username'   => $smtpConfig->username,
-                            'password'   => $smtpConfig->password,
-                        ]);
+                        $encryption = strtolower($smtpConfig->encryption ?? '');
+                        $isSsl = $encryption === 'ssl';
+                        $port = isset($smtpConfig->port) ? intval($smtpConfig->port) : ($isSsl ? 465 : 587);
+                        $smtpTransport = new EsmtpTransport(
+                            $smtpConfig->host,
+                            $port,
+                            $isSsl
+                        );
+                        $smtpTransport->setUsername($smtpConfig->username);
+                        $smtpTransport->setPassword($smtpConfig->password);
                     } else {
                         $mail_config = config('travel-sass.secondary_smtp_config');
                         $sender_information['sender_address'] = $mail_config['from_address'];
-                        Config::set('mail.mailers.dynamic_smtp', [
-                            'transport'  => $mail_config['transport'],
-                            'host'       => $mail_config['host'],
-                            'port'       => $mail_config['port'],
-                            'encryption' => $mail_config['encryption'],
-                            'username'   => $mail_config['username'],
-                            'password'   => $mail_config['password'],
-                        ]);
+                        $encryption = strtolower($mail_config['encryption'] ?? '');
+                        $isSsl = $encryption === 'ssl';
+                        $port = isset($mail_config['port']) ? intval($mail_config['port']) : ($isSsl ? 465 : 587);
+                        $smtpTransport = new EsmtpTransport(
+                            $mail_config['host'],
+                            $port,
+                            $isSsl
+                        );
+                        $smtpTransport->setUsername($mail_config['username']);
+                        $smtpTransport->setPassword($mail_config['password']);
                     }
                 }
-                $mailerName = 'dynamic_smtp';
-                $clientUser->refresh()->notify(new ForgetPasswordNotification($clientUser->agency));
-                //reset config
-                $defaultConfig = Config::get('mail.mailers.smtp');
-                $defaultCustomConfig = Config::get('mail.mailers.dynamic_smtp');
-                Config::set('mail.mailers.smtp', $defaultConfig);
-                Config::set('mail.mailers.dynamic_smtp', $defaultCustomConfig);
+                $mailer = new Mailer(
+                    'dynamic_smtp',
+                    app('view'),
+                    $smtpTransport,
+                    app('events')
+                );
+                $emailService = new AccountEmailTemplateFormattingService();
+                $emailTemplate = $emailService->getTemplate('forgot-password', (string)$agency->id);
+                $url = route('client.set.forgot.password', $clientUser->remember_token);
+                $formatedTemplate = $emailService->replaceEmailKeyWords($emailTemplate, $clientUser, $url);
+                $email_header_footer_setting = [
+                    'header_image'     => null,
+                    'header_text'      => $agency->title,
+                    'footer_note'      => null,
+                    'redirection_link' => domainToFullURL($agency->custom_domain ?? $agency->sub_domain),
+                ];
+                $globalEmailSequence = null;
+
+                if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $agency->id)->with('galleries')->first()) {
+                    $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
+                    $globalEmailSequence = $globalEmailSequence->resolve();
+                }
+                $headerImage = $globalEmailSequence ? $globalEmailSequence['image'] : null;
+                $footerNote  = $globalEmailSequence ? $globalEmailSequence['footer_note'] : $agency->title;
+
+                $email_header_footer_setting = [
+                    'header_image'     => $headerImage,
+                    'header_text'      => $agency->title,
+                    'footer_note'      => $footerNote,
+                    'redirection_link' => domainToFullURL($agency->custom_domain ?? $agency->sub_domain),
+                ];
+                $sender_information['to_email'] = $clientUser->email;
+                $sender_information['user_name'] = $userIntegration->sender_name;
+                $sender_information['from_email'] = $userIntegration->sender_email;
+                $mailer->to($clientUser->email)->send(new AccountCreationNotification($clientUser->agency, $sender_information, $formatedTemplate, $email_header_footer_setting));
                 return response()->json([
                     'status' => 'success',
                     'message' => 'A password reset link has been sent to your email address.'
