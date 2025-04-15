@@ -76,6 +76,7 @@ class TripSingleResource extends JsonResource
             'bufferTime' => $this->bufferTimeGenerator(),
             'deposit_type' => $this->deposit_type,
             'deposit_value' => $this->deposit_value,
+            'is_deposit_amount_enabled' => $this->is_deposit_amount_enabled,
             'published_on' => $this->published_on ? Carbon::parse($this->published_on)->format('d M, Y') : null,
             'custom_category' => $customCategories? $customCategories->map(function ($category) {
                 return [

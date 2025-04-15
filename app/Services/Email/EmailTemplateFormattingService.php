@@ -16,7 +16,8 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Mail;
-
+use Illuminate\Mail\Mailer;
+use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 class EmailTemplateFormattingService
 {
     public static function sendFormattedEmail(SequenceEntry $entry): void
@@ -24,13 +25,14 @@ class EmailTemplateFormattingService
         $customer = json_decode($entry?->customer_details);
         if ($resource = $entry->resourceable_type::find($entry->resourceable_id)) {
             $user = User::select(['id', 'first_name', 'last_name', 'email', 'agency_id'])->where('id', $entry->user_id)->first();
+            $agency = Agency::where('id', $entry->agency_id)->first();
             if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $user->agency_id)->first()) {
                 $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
             }else{
                 $globalEmailSequence = null;
             }
             $formattedEmailContent = static::getFormattedEmailContent($entry, $user);
-            static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());
+            static::fireFormattedEmail($formattedEmailContent, $user, $agency, $customer, $entry, $globalEmailSequence?->resolve());
         }
 
     }
@@ -207,7 +209,7 @@ class EmailTemplateFormattingService
         return ['formattedSubject' => $formattedSubject, 'formattedBody' => $emailBody];
     }
 
-    private static function fireFormattedEmail($formattedEmailContent, $user, $client, $entry, $emailSequenceGlobal): void
+    private static function fireFormattedEmail($formattedEmailContent, $user, $agency, $client, $entry, $emailSequenceGlobal): void
     {
         $finalModifiedBody = preg_replace_callback('/(<a[^>]*href=["\'])(https?:\/\/[^\s<>\[\]"\']+)([^>]*>.*?<\/a>|\s*["\']>)|https?:\/\/[^\s<>\[\]"\']+/i', function ($matches) use ($entry) {
             if (str_starts_with($matches[0], '<a')) {
@@ -227,6 +229,8 @@ class EmailTemplateFormattingService
             'subject' => $formattedEmailContent['formattedSubject'],
             'body' => $finalModifiedBody,
         ];
+        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email', 'agency_id'])->where('agency_id', $agency->id)->first();
+
         $headerText = null;
         $redirectionLink = 'https://tripcart.com';
         $user_name = $user?->first_name . ' ' . $user?->last_name;
@@ -245,7 +249,8 @@ class EmailTemplateFormattingService
                 'user_name' => $user_name,
                 'to_email' => $client?->email,
                 'from_email' => 'notifications@ontripcart.com',
-                'reply_to' => $user?->email,
+                'reply_to' => $userIntegration->sender_email??  $user?->email,
+                'sender_address'=> 'notifications@ontripcart.com',
             ];
             $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
             $agency = Agency::where('id', $user->agency_id)->first();
@@ -261,39 +266,55 @@ class EmailTemplateFormattingService
             'header_text' => $headerText,
             'redirection_link' => $redirectionLink,
         ];
-        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
         if ($userIntegration) {
-            if ($entry->sequenceEmail->type!=='admin') {
-                $sender_information['from_email'] = $userIntegration->sender_email;
-                $sender_information['user_name'] = $userIntegration->sender_name;
-            }
             if ($userIntegration && $userIntegration->integration_type == 'other') {
-                $smtpConfig = $user->smtp;
-                $sender_information['sender_address'] = $sender_information['sender_address'] ?? $client->email;
-                Config::set('mail.mailers.smtp', [
-                    'transport' => 'smtp',
-                    'host' => $smtpConfig->host,
-                    'port' => $smtpConfig->port,
-                    'encryption' => $smtpConfig->encryption,
-                    'username' => $smtpConfig->username,
-                    'password' => $smtpConfig->password,
-                ]);
+                $smtpConfig = $agency->smtp;
+                $sender_information['from_email'] = $userIntegration->sender_email??  $sender_information['from_email'];
+                $sender_information['sender_address'] = $userIntegration->sender_email??  $sender_information['from_email'];
+                $sender_information['reply_to'] = $userIntegration->sender_email??  $user?->email;
+                $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
+                $encryption = strtolower($smtpConfig->encryption ?? '');
+                $isSsl = $encryption === 'ssl';
+                $port = isset($smtpConfig->port) ? intval($smtpConfig->port) : ($isSsl ? 465 : 587);
+                $smtpTransport = new EsmtpTransport(
+                    $smtpConfig->host,
+                    $port,
+                    $isSsl
+                );
+                
+                $smtpTransport->setUsername($smtpConfig->username);
+                $smtpTransport->setPassword($smtpConfig->password);
             }else{
-                $sender_information['sender_address'] = 'notifications@ontripcart.com';
                 $mail_config = config('travel-sass.secondary_smtp_config');
-                Config::set('mail.mailers.smtp', [
-                    'transport' => $mail_config['transport'],
-                    'host' => $mail_config['host'],
-                    'port' => $mail_config['port'],
-                    'encryption'=>$mail_config['encryption'],
-                    'username' => $mail_config['username'],
-                    'password' => $mail_config['password'],
-                ]);
+                $sender_information['from_email'] = $userIntegration->sender_email??  $user?->email;
+                $sender_information['reply_to'] = $userIntegration->sender_email??  $user?->email;
+                $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
+                $encryption = strtolower($mail_config['encryption'] ?? '');
+                $isSsl = $encryption === 'ssl';
+                $port = isset($mail_config['port']) ? intval($mail_config['port']) : ($isSsl ? 465 : 587);
+                $smtpTransport = new EsmtpTransport(
+                    $mail_config['host'],
+                    $port,
+                    $isSsl
+                );
+                
+                $smtpTransport->setUsername($mail_config['username']);
+                $smtpTransport->setPassword($mail_config['password']);
             }
         }
-
-        Mail::to($sender_information['to_email'])
+        \Log::info($sender_information);
+        try {
+            $mailer = new Mailer(
+                'dynamic_smtp',
+                app('view'),
+                $smtpTransport,
+                app('events')
+            );
+            $mailer->to($sender_information['to_email'])
             ->send(new MasterEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
+        } catch (\Throwable $th) {
+            \Log::info($th->getMessage());
+        }
     }
 
     private static function split_name($name): array

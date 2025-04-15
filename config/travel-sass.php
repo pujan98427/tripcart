@@ -85,7 +85,7 @@ return [
     /*
     * URLs
     */
-    'notification_email' => env('NOTIFICATION_EMAIL', 'notification@tripcart.com'),
+    'notification_email' => env('NOTIFICATION_EMAIL', 'notifications@tripcart.com'),
     'support_email' => env('SUPPORT_EMAIL', 'support@tripcart.com'),
     'feedback_url' => env('FEEDBACK_URL', 'https://tripcart.com/feedback'),
     /**

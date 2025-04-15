@@ -76,7 +76,7 @@ class CookieConsentController extends Controller
             $cookieConsent = CookieConsent::where('agency_id', userAgency('id'))
                 ->where('id', $id)
                 ->firstOrFail();
-            $blogPage = BlogPage::where('slug', $validated['blog_page_id'])->first();
+            $blogPage = BlogPage::where('agency_id', userAgency('id'))->where('slug', $validated['blog_page_id'])->first();
             $cookieConsent->update([
                 'consent_message' => $validated['consent_message'],
                 'blog_page_id' => $blogPage && $blogPage->id ? $blogPage->id : null,

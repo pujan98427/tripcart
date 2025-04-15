@@ -288,7 +288,11 @@ class TripSummary extends Component
     #[Computed] public function travellerTotalGrandPrice(): int
     {
         $total = $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->travellerBookingFee + $this->tripRoomPriceTotal;
-        $this->dispatch('totalPriceCalculated', $total);
+        if ($this->partialPayment) {
+            $this->dispatch('payingAmount', $this->depositAmount());
+        } else {
+            $this->dispatch('payingAmount', $total);
+        }
         return $total;
     }
 

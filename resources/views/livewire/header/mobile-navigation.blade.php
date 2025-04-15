@@ -43,40 +43,39 @@
                                             </a>
                                         @else
                                             <span
-                                                class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer">
+                                                class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer" >
                                                 <a href="{{ $navigation['link'] ? "$navigation[link]/" : ($navigation['custom_link'] ?: '#') }}"
-                                                    class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]"
+                                                    class="inline-block  group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]"
                                                     aria-label="{{ $navigation['link'] }}">
                                                     {{ $navigation['name'] }}
                                                 </a>
-                                                <button type="button" class="inline-block cursor-pointer p-2.5 touch-manipulation rotate-180 menu-toggle"
-
-                                                @click.prevent.stop="showSubmenu = !showSubmenu">
+                                                <button type="button" class="inline-block flex-1 cursor-pointer p-2.5 touch-manipulation rotate-180 menu-toggle"
+                                                @click.prevent.stop="showSubmenu = !showSubmenu"
+                                                >
 
                                                     <x-svgs.ChevronDownSvg />
                                                 </button>
                                             </span>
-                                            <ul class="sub-menu" :class="showSubmenu ? 'show-list' : ''" role="list">
+                                            <ul class="sub-menu" x-show="showSubmenu"  role="list">
                                                 @foreach ($navigation['links'] as $secondLevel)
                                                     <li class="relative group {{ count($secondLevel['links']) ? 'has-children' : '' }}"
                                                         @if (count($secondLevel['links'])) x-data="{ secondSubmenu: false }" @endif>
                                                         @if (count($secondLevel['links']) > 0)
                                                             <span
-                                                                class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer">
+                                                                class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer"  >
                                                                 <a href="{{ $secondLevel['link'] ? "$secondLevel[link]/" : ($secondLevel['custom_link'] ?: '#') }}"
-                                                                    class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
+                                                                    class=" inline-block hover:text-[rgb(var(--primary-color-100))]"
                                                                     aria-label="{{ $secondLevel['name'] }}">
                                                                     {{ $secondLevel['name'] }}
                                                                 </a>
-                                                                <button type="button" class="inline-block rotate-180 p-2.5 cursor-pointer touch-manipulation menu-toggle"
-
-                                                                @click.prevent.stop="secondSubmenu = !secondSubmenu">
+                                                                <button type="button" class="inline-block flex-1 rotate-180 p-2.5 cursor-pointer touch-manipulation menu-toggle"
+                                                                    @click.prevent.stop="secondSubmenu = !secondSubmenu"
+                                                               >
 
                                                                     <x-svgs.ChevronDownSvg />
                                                                 </button>
                                                             </span>
-                                                            <ul class="sub-menu"
-                                                                :class="secondSubmenu ? 'show-list' : ''"
+                                                            <ul class="sub-menu" x-show="secondSubmenu"
                                                                 role="list">
                                                                 @foreach ($secondLevel['links'] as $thirdLevel)
                                                                     <li class="relative group text-tc_sm">

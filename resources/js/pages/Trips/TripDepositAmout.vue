@@ -3,8 +3,11 @@ import { ref } from "vue";
 import Input from "@/components/Input.vue";
 import RadioToggle from "@/components/RadioToggle.vue";
 import Subdued from "@/components/Subdued.vue";
-import ValidationError from "@/components/ValidationError.vue";
+import { useTripStore } from "@/store/useTripStore";
 import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import { storeToRefs } from "pinia";
+const tripStore = useTripStore();
 
 const props = defineProps<{
   depositType: string;
@@ -21,16 +24,24 @@ const emit = defineEmits<{
   (e: 'update:depositValue', value: string | number): void;
   (e: 'update:globalDepositValue', value: string | number): void;
 }>();
+
+const { generalTrip } = storeToRefs(tripStore);
 </script>
 
 <template>
  <div class="relative border border-base-20 rounded-2xl p-1" v-if="isDepositPaymentEnabled">
-            <div class="py-4 rounded-2xl bg-base-20 px-6">
-                <h4 class="text-xl">Deposit Amount</h4>
-                <Subdued class="!mt-1">
-                    Changes made here will override global deposit payment
-                    settings.
-                </Subdued>
+            <div class="py-4 flex justify-between items-center rounded-2xl bg-base-20 px-6">
+                <div class="">
+                    <h4 class="text-xl">Deposit Amount</h4>
+                    <Subdued class="!mt-1">
+                        Changes made here will override global deposit payment
+                        settings.
+                    </Subdued>
+
+                </div>
+                <div class="">
+                    <SwitchToggle v-model="generalTrip.is_deposit_amount_enabled"/>
+                </div>
             </div>
             <PaymentUpgradeAlert
                 :padding="true"
