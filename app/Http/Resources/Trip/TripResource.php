@@ -41,6 +41,7 @@ class TripResource extends JsonResource
             'tour_label' => $this->tour_label,
             'is_sticky' => $this->is_sticky,
             'package_type' => $this->package_type,
+            'altitude_chart_desc' => $this->altitude_chart_desc,
         ];
     }
 }

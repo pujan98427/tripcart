@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Trip\AltitudeChartDescRequest;
 use App\Http\Requests\Trip\ItineraryRequest;
 use App\Http\Requests\Trip\ItineraryTitleRequest;
 use App\Http\Resources\Trip\TripItineraryResource;
@@ -178,5 +179,19 @@ class ItineraryController extends Controller
             'itinerary_infos' => $itineraryInfo,
             'is_itinerary_info_enabled' => $isItineraryInfoEnabled->is_enabled ?? false
         ]);
+    }
+
+    public function updateAltitudeChartDescription(string $tripSlug, AltitudeChartDescRequest $request): JsonResponse
+    {
+        $trip = Trip::whereSlug($tripSlug)
+            ->where('agency_id', userAgency('id'))
+            ->first();
+
+        if (!$trip) {
+            return ApiResponse::error([], 'Tour not found');
+        }
+
+        $trip->update(['altitude_chart_desc' => $request->altitude_chart_desc, 'is_published' => booleanValToNum($request->is_published)]);
+        return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 }

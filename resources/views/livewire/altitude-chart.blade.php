@@ -3,7 +3,7 @@
     class="altitude-chart-container before:!content-[none]  rounded-lg border border-[rgb(var(--base-color-20))] px-4 pt-5 pb-3  {{$class}}">
     <div class="flex justify-center items-center gap-4">
         <span class="text-tc_sm text-[rgb(var(--base-color-100))]">
-            {{ $translations['Altitude Unit'] }}
+            {{ $translations['Altitude Unit'] }}:
         </span>
         <label for="meter" class="flex items-center gap-2 cursor-pointer">
             <input
@@ -39,12 +39,16 @@
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
         </div>
-        <div class="w-full overflow-x-scroll small-scroll">
+        <div class="w-full overflow-x-auto small-v-scroll">
             <div class="min-h-[500px] altitude-chart-body min-w-[800px] laptop-xl:min-w-full mx-auto">
                 <canvas id="altitudeChart" wire:ignore></canvas>
             </div>
         </div>
     </div>
+    @if($chartdesc)
+    <div class="border-t border-base-20 my-3"></div>
+    <p class="text-center text-[rgb(var(--base-color-100))] text-tc_xs italic">{{ $chartdesc }}</p>
+    @endif
 </div>
 
 @push("styles")
