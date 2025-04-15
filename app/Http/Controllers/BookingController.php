@@ -198,6 +198,13 @@ class BookingController extends Controller
         $booking->manually_completed    = true;
         $booking->manually_completed_by = auth()->user()->id;
         $booking->manually_completed_at = now();
+
+        // check if the payment is an abandon cart payment
+        $isAbandonCartEmail = false;
+        if ($booking->incompletedPayment && (data_get($booking->incompletedPayment, 'is_abandon_cart_email_sent') || data_get($booking->incompletedPayment, 'abandon_cart_email_sent_at'))) {
+            $isAbandonCartEmail = true;
+        }
+
         $booking->incompletedPayment()->update(['status' => PaymentStatusType::COMPLETED]);
         $booking->is_payment_settled = true;
         $booking->save();
@@ -237,8 +244,8 @@ class BookingController extends Controller
                 }
             }
         }
-        //        if not partial paid booking
-        if (!$booking->paid_amount || !$booking->deposit_amount) {
+        //        if not partial paid booking or is an abandon cart payment
+        if (!$booking->paid_amount || !$booking->deposit_amount || $isAbandonCartEmail) {
             BookingService::bookingCount($booking);
         }
         return ApiResponse::success([], "Updated Successfully");
