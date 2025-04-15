@@ -110,7 +110,7 @@
                                         "
                                     >
                                         <div
-                                            class="absolute inline-block -top-2 z-50 group group-discount"
+                                            class="absolute inline-block -top-2 z-50 group-discount"
                                         >
                                             <button
                                                 class="font-semibold capitalize peer px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-tc_xxs sm:text-tc_xs relative z-[0]"
@@ -119,7 +119,7 @@
                                             </button>
 
                                             <div
-                                                class="absolute invisible group-hover:visible opacity-0 origin-[50%_0] group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] mt-1 translate-y-[19px] property left-0 top-full  w-[300px] sm:w-96 rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 focus:outline-none [transition:all_0.2s_cubic-bezier(0.5,_0,_0,_1.25),opacity_0.15s_ease-out] text-tc_sm z-10"
+                                                class="absolute invisible peer-hover:visible opacity-0 origin-[50%_0] peer-hover:opacity-100 peer-hover:auto peer-hover:scale-100 peer-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 top-full mt-2 w-[300px] sm:w-96 rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 focus:outline-none [transition:all_0.2s_cubic-bezier(0.5,_0,_0,_1.25),opacity_0.15s_ease-out] text-tc_sm z-10"
                                             >
                                                 <div class="py-5 px-6">
                                                     <div
@@ -169,7 +169,7 @@
                                                                             class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"
                                                                         ></span>
                                                                         <span
-                                                                            x-text="discount.price_string"
+                                                                            x-text="getPriceWithCurrency(discount.price)"
                                                                         ></span>
                                                                     </div>
                                                                 </template>
@@ -200,7 +200,7 @@
                                                                         class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"
                                                                     ></span>
                                                                     <span
-                                                                        x-text="discount.price_string"
+                                                                        x-text="currency + discount.price"
                                                                     ></span>
                                                                 </div>
                                                             </template>
@@ -267,16 +267,16 @@
                                         >
                                             <div class="space-y-1 text-center">
                                                 <strong
-                                                    class="text-tc_2xl text-[rgb(var(--base-color-100))] block selling-price"
+                                                    class="text-tc_2xl text-[rgb(var(--base-color-100))] block selling-rpice"
                                                 >
                                                     <span
                                                         class="break-normal"
                                                         x-text="
                                                             (getDatePrice(date).group_discount_type == 'group_range_discount'
-                                                                ? getDatePrice(date).selling_string
-                                                                : getDatePrice(date)?.group_size_details[
+                                                                ? getPriceWithCurrency(getDatePrice(date).selling)
+                                                                : getPriceWithCurrency(getDatePrice(date)?.group_size_details[
                                                                       groupSizeTitles[selectedGroupSizeIndex]?.group_name
-                                                                  ]?.price)
+                                                                  ]?.price))
                                                     "
                                                     ></span>
                                                 </strong>
@@ -284,7 +284,7 @@
                                                     x-show="getDatePrice(date).crossed != 0"
                                                     class="inline-block text-[rgb(var(--base-color-100))] lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
 {{--                                                    x-text="currency + getDatePrice(date).crossed"--}}
-                                                    x-text="getDatePrice(date).crossed_string"
+                                                    x-text="getPriceWithCurrency(getDatePrice(date).crossed)"
                                                 ></span>
                                             </div>
                                             <div
