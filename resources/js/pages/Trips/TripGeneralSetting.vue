@@ -317,7 +317,6 @@ const resetValidationErrors = () => {
 };
 
 const updateTrip = async (payload: any): void => {
-    console.debug(generalTrip.value);
     slugAvailableMessage.value = null;
     let showToast = true;
     resetValidationErrors();

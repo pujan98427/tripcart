@@ -232,6 +232,7 @@ class TripFrontController extends Controller
                         'trip'                => $trip,
                         'durationType'        => $trip['duration_type'],
                         'itinerary_title'     => $trip['itinerary_title'],
+                        'altitude_chart_desc' => $trip['altitude_chart_desc'],
                         'tripDescription'     => $trip['description'],
                         'tripInfos'           => $savedInfos,
                         'pricing'             => $trip['pricing'],
