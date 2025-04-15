@@ -45,6 +45,14 @@ return [
             'timeout' => null,
             'local_domain' => env('MAIL_EHLO_DOMAIN'),
         ],
+        'dynamic_smtp' => [
+            'transport' => 'smtp',
+            'host' => '',
+            'port' => '',
+            'encryption' => '',
+            'username' => '',
+            'password' => '',
+        ],
 
         'ses' => [
             'transport' => 'ses',

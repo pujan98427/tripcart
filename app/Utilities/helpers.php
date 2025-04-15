@@ -1084,7 +1084,7 @@ if (!function_exists('formatCurrency')) {
                 $formattedAmount = number_format((float)$amount, 2);
             }
 
-            // Replace placeholders in the display format
+
             $formatted = str_replace(
                 ['{amount}', '{currency_code}', '{currency_symbol}'],
                 [$formattedAmount, $currency->code ?? '', $currency->symbol ?? ''],
@@ -1231,5 +1231,33 @@ if (!function_exists('breadcrumbSchemaMapper')) {
                 ];
             })
             ->toArray();
+    }
+}
+
+if (!function_exists('getExchangeRate')) {
+    function getExchangeRate()
+    {
+        $exchangeRate    = 1; // Default to 1 if no exchange rate is found
+        $agency          = userAgency() ?: agency();
+        $currencySetting = $agency->currencySetting;
+
+        if ($currencySetting) {
+            $currency = session('selectedCurrency') ?: $currencySetting->currency;
+
+            if ($currencySetting->currency_id != $currency->id) {
+                $exchangeRates = json_decode($currencySetting->exchange_rate, true);
+
+                if (is_array($exchangeRates) && !empty($exchangeRates)) {
+                    foreach ($exchangeRates as $rateData) {
+                        if (isset($rateData['currency_id']) && $rateData['currency_id'] == $currency->id && isset($rateData['exchange_rate'])) {
+                            $exchangeRate = (float) $rateData['exchange_rate'];
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+        return $exchangeRate;
     }
 }

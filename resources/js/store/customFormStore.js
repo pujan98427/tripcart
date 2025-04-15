@@ -21,7 +21,7 @@ export const customFormStore = defineStore("customFormStore", () => {
     const formDeleteSlug = ref("");
     const fieldDeleteSlug = ref("");
     const fieldIndex = ref("");
-    const fromAddress = ref("notification@ontripcart.com");
+    const fromAddress = ref("notifications@ontripcart.com");
     const fromAddresses = ref([]);
 
     const formFieldTypes = ref([

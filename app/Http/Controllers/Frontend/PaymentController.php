@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\Email\EmailSequenceGlobalResource;
 use App\Jobs\Email\ProcessSequenceEntriesJob;
 use App\Jobs\NabilLog;
 use App\Models\Booking;
@@ -22,9 +23,12 @@ use App\Models\PaymentLabel;
 use App\Models\Trip;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
-use App\Notifications\Client\AccountCreationNotification;
+// use App\Notifications\Client\AccountCreationNotification;
+use App\Mail\AccountCreationNotification;
+use App\Models\EmailSequenceGlobal;
 use App\Notifications\Client\DuePayment;
 use App\Services\Booking\BookingService;
+use App\Services\Email\AccountEmailTemplateFormattingService;
 use App\Services\Payment\PaymentService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use App\Traits\AgencyHomePage;
@@ -35,7 +39,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 use Illuminate\Support\Str;
-
+use Illuminate\Mail\Mailer;
+use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 class PaymentController extends Controller
 {
     use AgencyHomePage;
@@ -170,7 +175,11 @@ class PaymentController extends Controller
                 }
             });
 
-            $trip = Trip::where('id', $booking->trip_id)->first(['duration_type', 'duration_value_day', 'name', 'type', 'hours', 'minutes', 'created_at']);
+//            $trip = Trip::where('id', $booking->trip_id)->first(['duration_type', 'duration_value_day', 'name', 'type', 'hours', 'minutes', 'created_at']);
+            $trip = Trip::select('type', 'duration_type', 'duration_value_day', 'name', 'hours', 'minutes', 'created_at')
+                ->where('id', $booking->trip_id)
+                ->first();
+
             $bookingFee = $agency->bookingfee;
             if ($bookingFee && $bookingFee->show_booking_fee == true) {
                 $showBookingFee = true;
@@ -201,7 +210,7 @@ class PaymentController extends Controller
             $navigations = $agency->navigationMenuProvider();
 
             if ($paymentDetail) {
-                ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentLabel, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
+                ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentLabel, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency, $agency);
 
                 // Updating the booked seats count of the trip for specific date
                 if ($booking->is_payment_settled || $booking->paid_amount > 0) {
@@ -251,38 +260,78 @@ class PaymentController extends Controller
                         'integration_type', 'sender_name', 'sender_email'
                     ])->where('agency_id', $agency->id)->first();
                     if ($userIntegration) {
+                        $sender_information['sender_name']    = $userIntegration->sender_name;
                         if ($userIntegration && $userIntegration->integration_type == 'other') {
                             $smtpConfig                           = $agency->smtp;
                             $sender_information['sender_address'] = $userIntegration->sender_email;
-                            Config::set('mail.mailers.smtp', [
-                                'transport'  => 'smtp',
-                                'host'       => $smtpConfig->host,
-                                'port'       => $smtpConfig->port,
-                                'encryption' => $smtpConfig->encryption,
-                                'username'   => $smtpConfig->username,
-                                'password'   => $smtpConfig->password,
-                            ]);
+                            $encryption = strtolower($smtpConfig->encryption ?? '');
+                            $isSsl = $encryption === 'ssl';
+                            $port = isset($mail_config['port']) ? intval($mail_config['port']) : ($isSsl ? 465 : 587);
+
+                            $smtpTransport = new EsmtpTransport(
+                                $smtpConfig->host,
+                                $port,
+                                $isSsl
+                            );
+                            $smtpTransport->setUsername($smtpConfig->username);
+                            $smtpTransport->setPassword($smtpConfig->password);
                         } else {
                             $mail_config = config('travel-sass.secondary_smtp_config');
                             $sender_information['sender_address'] = $mail_config['from_address'];
-                            Config::set('mail.mailers.smtp', [
-                                'transport'  => $mail_config['transport'],
-                                'host'       => $mail_config['host'],
-                                'port'       => $mail_config['port'],
-                                'encryption' => $mail_config['encryption'],
-                                'username'   => $mail_config['username'],
-                                'password'   => $mail_config['password'],
-                            ]);
-                            Config::set('mail.from', [
-                                'address' => $sender_information['sender_address'],
-                            ]);
+                            $encryption = strtolower($mail_config['encryption'] ?? '');
+                            $isSsl = $encryption === 'ssl';
+                            $port = isset($mail_config['port']) ? intval($mail_config['port']) : ($isSsl ? 465 : 587);
+                            $smtpTransport = new EsmtpTransport(
+                                $mail_config['host'],
+                                $port,
+                                $isSsl
+                            );
+                            $smtpTransport->setUsername($mail_config['username']);
+                            $smtpTransport->setPassword($mail_config['password']);
+
                         }
                     }
-                    $user->notify(new AccountCreationNotification($booking->agency, $sender_information));
+                    $emailService = new AccountEmailTemplateFormattingService();
+                    $emailTemplate = $emailService->getTemplate('new-account', (string)$agency->id);
+                    // if ($emailTemplate) {
+                        $url = route('client.verify.email',$user->slug);
+                        $formatedTemplate = $emailService->replaceEmailKeyWords($emailTemplate, $user, $url);
+
+                    $mailer = new Mailer(
+                        'dynamic_smtp',
+                        app('view'),
+                        $smtpTransport,
+                        app('events')
+                    );
+                    $email_header_footer_setting = [
+                        'header_image'     => null,
+                        'header_text'      => $agency->title,
+                        'footer_note'      => null,
+                        'redirection_link' => domainToFullURL($agency->custom_domain ?? $agency->sub_domain),
+                    ];
+                    $globalEmailSequence = null;
+
+                    if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $agency->id)->with('galleries')->first()) {
+                        $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
+                        $globalEmailSequence = $globalEmailSequence->resolve();
+                    }
+                    $headerImage = $globalEmailSequence ? $globalEmailSequence['image'] : null;
+                    $footerNote  = $globalEmailSequence ? $globalEmailSequence['footer_note'] : $agency->title;
+
+                    $email_header_footer_setting = [
+                        'header_image'     => $headerImage,
+                        'header_text'      => $agency->title,
+                        'footer_note'      => $footerNote,
+                        'redirection_link' => domainToFullURL($agency->custom_domain ?? $agency->sub_domain),
+                    ];
+                    $sender_information['to_email'] = $user->email;
+                    $sender_information['user_name'] = $userIntegration->sender_name;
+                    $sender_information['from_email'] = $userIntegration->sender_email;
+                    $mailer->to($user)->send(new AccountCreationNotification($booking->agency, $sender_information, $formatedTemplate, $email_header_footer_setting));
                 }
             }
         } catch (\Exception $e) {
-            Log::error('Client User :: ', ['error' => $e->getMessage()]);
+            Log::error('Client User :: ', ['error' => $e]);
             return null;
         }
     }
@@ -346,6 +395,6 @@ class PaymentController extends Controller
         $booking->leadTraveller->notify(new DuePayment(...$notificationData));
         $booking->agency->user->notify(new DuePayment(...array_merge($notificationData, ['admin'])));
 
-        return \view('client.payment.success', ['payment' => $payment, 'booking' => $booking, 'currency' => $currency, 'paymentLabel' => $paymentLabel, 'trip' => $trip, 'endsOn' => $endsOn]);
+        return view('client.payment.success', ['payment' => $payment, 'booking' => $booking, 'currency' => $currency, 'paymentLabel' => $paymentLabel, 'trip' => $trip, 'endsOn' => $endsOn]);
     }
 }

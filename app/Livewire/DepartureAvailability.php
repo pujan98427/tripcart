@@ -44,6 +44,65 @@ class DepartureAvailability extends Component
         $this->isTripMultiPackage = count($this->tripPackages) > 0;
         $this->multiPackagePricing = $multiPackagePricing;
         $redisService = new RedisService();
+        // dd($this->groupDiscounts);
+
+        
+
+        if($this->isTripMultiPackage){
+            foreach ($this->groupDiscounts as $key => &$groupDiscount) {
+                $groupDiscount = collect($groupDiscount);
+                $this->groupDiscounts[$key] = $this->groupDiscounts[$key]->map(function ($item) {
+                    foreach($item as $key => &$price){
+                        $price['price_string'] = formatCurrency($price['price']);
+                        $item[$key] = $price;
+                    }
+                    return $item;
+                });
+            }
+            // dd('multi', $this->groupDiscounts);
+            foreach ($this->dates['dates'] as $key => &$date_blocks) {
+                $this->dates['dates'][$key] = array_map(function ($item) {
+                    foreach ($item['price'] as $key => &$price) {
+                        $price['selling_string'] = formatCurrency($price['selling']);
+                        $price['crossed_string'] = formatCurrency($price['crossed']);
+                    }
+                return $item;
+                }, $this->dates['dates'][$key]);
+            }
+        }
+        else{
+            foreach ($this->groupDiscounts as $key => &$groupDiscount) {
+                $this->groupDiscounts[$key] = $this->groupDiscounts[$key]->map(function ($item) {
+                    $item['price_string'] = formatCurrency($item['price']); // add your desired key and value here
+                    return $item;
+                });
+            }
+            // dd('single', $this->groupDiscounts);
+        foreach ($this->dates['dates'] as &$date_blocks) {
+            foreach ($date_blocks as &$date_block) {
+                foreach($date_block['datePriceDiscount'] as &$datePriceDiscount){
+                    foreach($datePriceDiscount as $key => &$price){
+                    $price['price_string'] = formatCurrency($price['price']);
+                    }
+                }
+                if (isset($date_block['price']['selling'])) {
+                    $date_block['price']['selling_string'] = formatCurrency($date_block['price']['selling']);
+                    $date_block['price']['crossed_string'] = formatCurrency($date_block['price']['crossed']);
+                }
+                // if (!empty($date_block['price']['group_size_details'])) {
+                //     foreach ($date_block['price']['group_size_details'] as &$group_size_detail) {
+                //         if (isset($group_size_detail['price'])) {
+                //             $group_size_detail['price'] = formatCurrency($group_size_detail['price']);
+                //         }
+                //     }
+                //     unset($group_size_detail);
+                // }
+            }
+            unset($date_block);
+        }
+        unset($date_blocks);
+    }
+
         $translations = $redisService->get('translations');
         if (empty($translations)) {
             $agencyTranslations = [];

@@ -15,7 +15,6 @@ use App\Models\TripDestination;
 use App\Models\TripPrice;
 use App\Services\Redis\Client\RedisService;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -41,6 +40,7 @@ class Search extends Component
     public $durations = [];
     public $minPrice = null;
     public $maxPrice = null;
+    public $convertedMaxPrice = null;
     //seo variables
     public $decodedDescription = null;
     public $seoMataHeaders = [];
@@ -79,6 +79,7 @@ class Search extends Component
     public $showAllActivityFiltersText = 'Show All';
     public $currency = '';
     public $params = [];
+    public int|float $exchangeRate = 1;
     public $tourCustomFilters=[];
     public function mount(): void
     {
@@ -105,7 +106,10 @@ class Search extends Component
         }
         $this->minPrice = 0;
         $this->maxPrice = $prices->maxPrice;
-        
+        $this->exchangeRate = getExchangeRate();
+        $this->convertedMaxPrice = $this->maxPrice * $this->exchangeRate;
+        $this->maxPrice = $this->convertedMaxPrice;
+
         $this->show_difficulty_level = $agency->custom_trip_infos->where('slug', 'difficulty')->first()?->status;
         $this->show_destination_info = $agency->custom_trip_infos->where('slug', 'destination')->first()?->status;
         $this->show_activity_info = $agency->custom_trip_infos->where('slug', 'activities')->first()?->status;
@@ -399,8 +403,12 @@ class Search extends Component
                 $query->whereBetween('duration_value_day', $this->filterDurations);
             })
             ->when(!empty($this->filterPrices), function ($query) {
-                $query->whereHas('defaultPrice', function ($q) {
-                    $q->whereBetween('selling_price', $this->filterPrices);
+                //convert back to original price
+                $filterPrices = array_map(function ($price) {
+                    return (int) ($price / getExchangeRate());
+                }, $this->filterPrices);
+                $query->whereHas('defaultPrice', function ($q) use ($filterPrices) {
+                    $q->whereBetween('selling_price', $filterPrices);
                 });
             })
             ->when(!empty($this->searchKey), function ($query) {
@@ -498,14 +506,14 @@ class Search extends Component
 
     public function hydrate()
     {
-        
+
     }
     public function handleScrollToTop()
     {
         $this->dispatch('scroll-to-top');
     }
-    
-    
+
+
     public function updated()
     {
         $this->resetPage();
@@ -542,7 +550,7 @@ class Search extends Component
         $this->resetPage();
         $this->searchKey = trim($searchKey);
     }
-    
+
     public function setSorting($sortData): void
     {
         $this->resetPage();

@@ -36,7 +36,8 @@ use Illuminate\Support\Facades\Config;
 use App\Models\EmailIntegration;
 use App\Models\Feature;
 use App\Services\Redis\Client\RedisService as ClientRedisService;
-
+use Illuminate\Mail\Mailer;
+use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 class PageController extends Controller
 {
     use AgencyHomePage;
@@ -345,30 +346,40 @@ class PageController extends Controller
                 ])->where('agency_id', $agency->id)->first();
                 if ($userIntegration) {
                     if ($userIntegration && $userIntegration->integration_type == 'other') {
-                        $smtpConfig                           = $user->smtp;
+                        $smtpConfig                           = $agency->smtp;
                         $sender_information['sender_address'] = $userIntegration->sender_email;
-                        Config::set('mail.mailers.smtp', [
-                            'transport'  => 'smtp',
-                            'host'       => $smtpConfig->host,
-                            'port'       => $smtpConfig->port,
-                            'encryption' => $smtpConfig->encryption,
-                            'username'   => $smtpConfig->username,
-                            'password'   => $smtpConfig->password,
-                        ]);
+                        $encryption = strtolower($smtpConfig->encryption ?? '');
+                        $isSsl = $encryption === 'ssl';
+                        $port = isset($smtpConfig->port) ? intval($smtpConfig->port) : ($isSsl ? 465 : 587);
+                        $smtpTransport = new EsmtpTransport(
+                            $smtpConfig->host,
+                            $port,
+                            $isSsl
+                        );
+                        $smtpTransport->setUsername($smtpConfig->username);
+                        $smtpTransport->setPassword($smtpConfig->password);
                     } else {
                         $mail_config = config('travel-sass.secondary_smtp_config');
                         $sender_information['sender_address'] = $mail_config['from_address'];
-                        Config::set('mail.mailers.smtp', [
-                            'transport'  => $mail_config['transport'],
-                            'host'       => $mail_config['host'],
-                            'port'       => $mail_config['port'],
-                            'encryption' => $mail_config['encryption'],
-                            'username'   => $mail_config['username'],
-                            'password'   => $mail_config['password'],
-                        ]);
+                        $encryption = strtolower($mail_config['encryption'] ?? '');
+                        $isSsl = $encryption === 'ssl';
+                        $port = isset($mail_config['port']) ? intval($mail_config['port']) : ($isSsl ? 465 : 587);
+                        $smtpTransport = new EsmtpTransport(
+                            $mail_config['host'],
+                            $port,
+                            $isSsl
+                        );
+                        $smtpTransport->setUsername($mail_config['username']);
+                        $smtpTransport->setPassword($mail_config['password']);
                     }
                 }
-                Mail::to($customFormSetting->admin_notification_to_address)->send(new CustomFormAdmin(
+                $mailer = new Mailer(
+                    'dynamic_smtp',
+                    app('view'),
+                    $smtpTransport,
+                    app('events')
+                );
+                $mailer->to($customFormSetting->admin_notification_to_address)->send(new CustomFormAdmin(
                     $customFormSetting,
                     $request->except(['pageable_id', 'pageable_type']),
                     $agency,
