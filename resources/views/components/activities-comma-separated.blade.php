@@ -1,4 +1,4 @@
-<div class="flex max-[767px]:justify-between activities text-tc_xs">
+<div class="flex max-[991px]:justify-between activities text-tc_xs">
     <strong class="font-semibold title  flex-[0_0_110px] ">{{ $translations['Activities'] }}:</strong>
     <span class="act-list-wrapper" id="activities-show-less-{{$tripId}}">
             @foreach ($activities->slice(0,2) as $activity)
