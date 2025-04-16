@@ -405,7 +405,7 @@ class Search extends Component
             ->when(!empty($this->filterPrices), function ($query) {
                 //convert back to original price
                 $filterPrices = array_map(function ($price) {
-                    return (int) ($price / getExchangeRate());
+                    return (int) round($price / getExchangeRate());
                 }, $this->filterPrices);
                 $query->whereHas('defaultPrice', function ($q) use ($filterPrices) {
                     $q->whereBetween('selling_price', $filterPrices);
