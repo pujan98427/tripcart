@@ -379,14 +379,15 @@
                                 name: {
                                     color: `rgb(${textColor})`,
                                     align: "top",
+                                    textAlign: "center",
                                     offset: 28,
                                     font: {
                                         size: 14,
-                                        lineHeight: 1.7
+                                        lineHeight: 1.3
                                     },
                                     formatter: function(value, context) {
                                         const data = context.chart.data.datasets[context.datasetIndex].data[context.dataIndex];
-                                        return `${data.place}`;
+                                        return data.place.replace(/\s+/g, '\n');
                                     }
                                 },
                                 value: {
