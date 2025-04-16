@@ -661,7 +661,7 @@
                                             class="cursor-pointer inline-block text-[rgb(var(--base-color-50))] group relative ml-1">
                                             <span class="text-tc_xxs inline-block font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)]">Group Pricing</span>
                                             <div
-                                                class="absolute invisible group-hover:visible opacity-0 origin-[50%_0] group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 top-full mt-2 w-[270px]  rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 focus:outline-none [transition:all_0.2s_cubic-bezier(0.5,_0,_0,_1.25),opacity_0.15s_ease-out] text-tc_xs z-10"
+                                                class="absolute invisible group-hover:visible opacity-0 origin-[50%_0] group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 top-full  w-[291px]  rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 focus:outline-none [transition:all_0.2s_cubic-bezier(0.5,_0,_0,_1.25),opacity_0.15s_ease-out] text-tc_xs z-10"
                                             >
                                             <div class="py-5 px-6">
                                                 <div
@@ -679,7 +679,7 @@
                                                     </strong>
                                                 </div>
                                                 <div
-                                                    class="border-b border-[rgb(var(--base-color-30))] separator my-4"
+                                                    class="border-b border-[rgb(var(--base-color-30))] separator  my-4 mx-1"
                                                 ></div>
                                                 <div class="space-y-4 ">
                                                     <template
@@ -703,10 +703,10 @@
                                                                 {{ $translations["Pax"] }}
                                                             </span>
                                                                 <span
-                                                                    class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"
+                                                                    class="text-base-90 border-b border-base-40 border-dashed flex-1 max-w-[80px] mx-1 w-full"
                                                                 ></span>
                                                                 <span
-                                                                    x-text="discount.price"
+                                                                    x-text="$store.packageStore.getPriceWithCurrency(discount.price)"
                                                                 ></span>
                                                             </div>
                                                     </template>
@@ -725,7 +725,7 @@
                                         </span>
                                     </template>
                                 </div>
-                                
+
                                 <div>
                                     <div class="flex items-center gap-3">
                                         <!-- Decrease Button -->
@@ -1039,12 +1039,48 @@
             Alpine.store('packageStore', {
                 selectedPackage: @js($packages->where('is_default')->first() ?? $packages->first()),
                 selectedPackageForDetail: null,
-                formattedCurrency: "{{ formatCurrency(100) }}",
+                formatCurrency: @json(formatCurrency(10000, true)),
                 setSelectedPackage(package) {
                     this.selectedPackage = package;
                 },
                 getPriceWithCurrency(price) {
-                    return this.formattedCurrency.replace("100", price);
+                    // Parse the formatting information
+                    const formatInfo = this.formatCurrency;
+
+                    // Convert price to number and apply exchange rate
+                    let numericPrice = parseFloat(price) * formatInfo.exchangeRate;
+
+                    // round the numericPrice if decimalRound is enabled
+                    if (formatInfo.decimalRound) {
+                        numericPrice = Math.round(numericPrice);
+                    }
+
+                    // Format the number with the exact number of decimal places from settings
+                    let formattedValue = numericPrice.toFixed(formatInfo.decimal);
+
+                    // Apply separators (first convert to string with decimal point)
+                    const parts = formattedValue.split('.');
+
+                    // Apply thousands separator to the integer part
+                    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, formatInfo.thousandSeparator);
+
+                    // Rejoin with the correct decimal separator
+                    formattedValue = parts.join(formatInfo.decimalSeparator);
+
+                    // Replace the placeholder in the format string with the formatted value
+                    return formatInfo.format.replace(':amount', formattedValue);
+                },
+                getConvertedPrice(price) {
+                    // Parse the formatting information
+                    const formatInfo = this.formatCurrency;
+                    let convertedPrice = parseFloat(price) * formatInfo.exchangeRate;
+
+                    // round the numericPrice if decimalRound is enabled
+                    if (formatInfo.decimalRound) {
+                        convertedPrice = Math.round(convertedPrice);
+                    }
+
+                    return (convertedPrice).toFixed();
                 },
             });
         });

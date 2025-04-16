@@ -471,7 +471,7 @@
                                 </div>
                             </div>
                         </div>
-                        
+
 
 
 
@@ -506,7 +506,7 @@
                                             <div class="inline-flex items-center">
                                                 <span class="inline-flex items-center">
                                                     <input wire:model.live="customTourCategoryFilters"
-                                                        :key="{{ $subCategory['id'] }}" 
+                                                        :key="{{ $subCategory['id'] }}"
                                                         name="custom-tour-categories"
                                                         value="{{ $subCategory['id'] }}"
                                                         class="hidden simple-checkbox" type="checkbox"
@@ -1245,7 +1245,7 @@
                                                                     <strong
                                                                         class="text-tc_sm actual-price text-[rgb(var(--base-color-100))] mb-2">
                                                                         @if ($trip->defaultPrice !== null && $trip->duration_value_day)
-                                                                        @php $pricePerDay = ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) @endphp
+                                                                        @php $pricePerDay = ($trip->defaultPrice->selling_price / $trip->duration_value_day) @endphp
                                                                         {{ formatCurrency($pricePerDay) }}
                                                                             {{-- {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }} --}}
                                                                         @endif
