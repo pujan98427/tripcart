@@ -61,7 +61,7 @@ class TourService
     public function seoMetaHeader($tour)
     {
         $seoMetaHeader  = $tour->seoSetting ?: new \stdClass();
-        if ($tour->seoSocialSetting && count($tour->seoSocialSetting) > 0) {
+        if ($tour->seoSetting) {
             $seoMetaHeader->socialSettings = $tour->seoSocialSetting;
             $mapper                        = new SeoMapper();
             $seoMetaHeaders                = $mapper->toArray($seoMetaHeader);
