@@ -23,7 +23,7 @@ class DestinationIndexCollection extends ResourceCollection
                 'parent_destination' => $destination->parent_destination,
                 'parent_destination_slug' => $destination->parent_destination_slug,
                 'trips_count' => $destination->trips_count,
-                'image' => $destination->image ? $this->getFullImagePathWithUser($destination->image) : null,
+                'image' => $destination->image ? $this->getFullImagePathWithUser($destination->image, $destination->user_id) : null,
                 'image_title' => $destination->image_title,
                 'image_caption' => $destination->image_caption,
                 'image_width' => $destination->image_width?:'427',
