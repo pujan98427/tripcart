@@ -50,14 +50,14 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
             }
 
             foreach ($payments as $payment) {
-                \Log::info("Processing payment: " . $payment->id);
-                $agencyId = Booking::where('id', $payment->booking_id)->value('agency_id'); //18
+                \Log::info("Processing payment, id: " . $payment->id);
+                $agencyId = Booking::where('id', $payment->booking_id)->value('agency_id');
                 // Create sequence entry for admin and customer both along with sending email to them for abandon cart
                 $this->createSequenceEntryAndSendEmail($payment, 'admin', $agencyId);
                 $this->createSequenceEntryAndSendEmail($payment, 'customer', $agencyId);
 
                 $this->updatePaymentTable($payment);
-                \Log::info("SendIncompletePaymentEmailsJob completed for payment: " . $payment->id);
+                \Log::info("SendIncompletePaymentEmailsJob completed for payment, id: " . $payment->id);
             }
         } catch(\Exception $e) {
             Log::error($e->getMessage());
@@ -91,7 +91,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
      */
     private function createNewSequenceEntry(Payment $payment, EmailSequenceEmail $agencyAbandonCartEmail)
     {
-        \Log::info("Creating new sequence entry for payment: " . $payment->id);
+        \Log::info("Creating new sequence entry for payment, id: " . $payment->id);
         // Retrieving data required to create sequence entry
         $booking = $payment->booking;
         $agency = $booking->agency;
@@ -152,27 +152,27 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                     'is_executed' => false,
                     'execute_at' => now()->addMinutes(10),
                 ]);
-                \Log::info("Sequence entry created after the data retrieved");
+                \Log::info("Sequence entry created after the data retrieved, id: " . $sequenceEntry->id);
                 ProcessExecuteEmailJob::dispatch($sequenceEntry);
                 return $sequenceEntry;
             }
         } catch(\Exception $e) {
-            return null;
             Log::error($e->getMessage());
+            return null;
         }
 
     }
 
     private function createSequenceEntryAndSendEmail(Payment $payment, $emailType, $agencyId): void
     {
-        \Log::info("Creating sequence entry and sending email for payment: " . $payment->id);
+        \Log::info("Creating sequence entry and sending email for payment, id: " . $payment->id);
         $agencyAbandonCartEmail = EmailSequenceEmail::where('agency_id', $agencyId)
                 ->whereIn('name', ['Abandon Cart', 'Payment Pending'])
                 ->where('type', $emailType)
                 ->where('is_active', 1)
                 ->first();
         if ($agencyAbandonCartEmail) {
-            \Log::info("Found agency abandon cart email");
+            \Log::info("Found agency abandon cart email, id: " . $agencyAbandonCartEmail->id);
             $sequenceEntry = SequenceEntry::where('resourceable_type', Booking::class)
                 ->where('resourceable_id', $payment->booking_id)
                 ->where('sequence_email_id', $agencyAbandonCartEmail->id)
@@ -180,17 +180,17 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                 ->first();
 
             if ($sequenceEntry) {
-                \Log::info("Found sequence entry");
+                \Log::info("Found sequence entry, id: " . $sequenceEntry->id);
                 // Dispatch the job to process the sequence entry
                 ProcessExecuteEmailJob::dispatch($sequenceEntry);
             } else {
                 \Log::info("Creating new sequence entry");
                 $sequenceEntry = $this->createNewSequenceEntry($payment, $agencyAbandonCartEmail);
             }
-            \Log::info("Sequence entry created");
+            \Log::info("Sequence entry created, id: " . $sequenceEntry->id);
             // Save the entry to email logs for Tripcart mailer
             if($sequenceEntry){
-                \Log::info("Saving entry to email logs");
+                \Log::info("Saving entry to email logs for sequence entry, id: " . $sequenceEntry->id);
                 $agency = Agency::where('id', $agencyId)->first();
                 $user = User::where('id', $agency->user_id)->first();
                 $emailIntegration = EmailIntegration::where('agency_id', $user->agency_id)->first();
