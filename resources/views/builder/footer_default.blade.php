@@ -1,6 +1,6 @@
 <div>
     <div
-        class="border-t border-white/[0.08] text-center md:text-left py-4 footer-section  footer-credit"
+        class="border-t border-white/[0.08] text-center md:text-left py-4 footer-section "
         style="
             --footer-text-color: {{ $textColor }};
         "
