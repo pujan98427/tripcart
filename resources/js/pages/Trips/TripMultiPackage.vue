@@ -223,7 +223,7 @@ function removeTourPackage(index) {
     } else {
         tourPackages.value.splice(index, 1);
         currentPackageCategories.value.splice(index, 1);
-        handleDefaultPackageChange();
+        // handleDefaultPackageChange();
     }
 }
 
@@ -247,7 +247,7 @@ function handleConfirmDelete() {
 
         tourPackages.value.splice(packageToDelete.value, 1);
         currentPackageCategories.value.splice(packageToDelete.value, 1);
-        handleDefaultPackageChange();
+        // handleDefaultPackageChange();
         showDeleteModal.value = false;
         packageToDelete.value = null;
     }
