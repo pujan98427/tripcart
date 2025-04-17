@@ -403,9 +403,7 @@ const removeSeoSelectedImage = (socialType) => {
     seoSelectedImage.value[socialType] = null;
 };
 
-function PostTitle(text) {
-    formData.value.title = text;
-}
+
 </script>
 <template>
     <Layout>
@@ -443,14 +441,13 @@ function PostTitle(text) {
                 <section>
                     <div class="max-w-[1127px] px-8 bg-white mx-auto">
                         <div class="mt-14">
-                            <h2
-                                class="text-48 openInput postTitle"
-                                contenteditable="true"
-                                @blur="PostTitle($event.target.innerText)"
-                                autofocus
+                            
+                            <textarea  class="text-48 openInput resize-none postTitle font-semibold placeholder:text-base-50 text-base-100 [field-sizing:content] w-full"
+                            v-model="formData.title"
+                            cols="50"
+                            placeholder="Add title"
                             >
-                                {{ formData.title }}
-                            </h2>
+                            </textarea>
                             <ValidationError :errors="validationErrors.title" />
                             <span class="inline-flex items-center gap-4 mt-4">
                                 <span>
@@ -626,9 +623,4 @@ function PostTitle(text) {
         </div>
     </Layout>
 </template>
-<style lang="scss" scoped>
-.postTitle:empty:before {
-    content: "Add title";
-    color: #7d89af;
-}
-</style>
+
