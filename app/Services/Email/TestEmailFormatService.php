@@ -124,11 +124,9 @@ class TestEmailFormatService
         $headerText = null;
         $redirectionLink = 'https://tripcart.com';
         $user_name = $user?->first_name . ' ' . $user?->last_name;
-        if ($headerImage===null) {
-            $agency = Agency::where('user_id', $user->id)->first();
-            $headerText = $agency->title;
-            $redirectionLink = domainToFullURL($agency->custom_domain ?? $agency->sub_domain);
-        }
+        $agency = Agency::where('user_id', $user->id)->first();
+        $headerText = $agency->title;
+        $redirectionLink = domainToFullURL($agency->custom_domain ?? $agency->sub_domain);
         $sender_information = [
             'user_name' => $user_name,
             'to_email' => $user?->email,
