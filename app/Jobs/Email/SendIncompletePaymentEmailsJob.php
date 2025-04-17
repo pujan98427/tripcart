@@ -20,6 +20,7 @@ use App\Models\User;
 use App\Models\EmailIntegration;
 use App\Models\EmailLog;
 use App\Models\Bookkeeping;
+use App\Models\Currency;
 use App\Models\TripPriceCategory;
 use App\Models\ExtraServiceItem;
 use App\Models\TripRoomSetting;
@@ -36,28 +37,22 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
     public function handle(): void
     {
 
-        \Log::info("Initiating SendIncompletePaymentEmailsJob");
         try{
             // Retrieve payments to process
             $payments = $this->getPaymentEmailsToProcess();
 
-            \Log::info("Retrieved pending payments to process");
-
             // Exit early if no payments are found
             if ($payments->isEmpty()) {
-                \Log::info("No pending payments found to process");
                 return;
             }
 
             foreach ($payments as $payment) {
-                \Log::info("Processing payment, id: " . $payment->id);
                 $agencyId = Booking::where('id', $payment->booking_id)->value('agency_id');
                 // Create sequence entry for admin and customer both along with sending email to them for abandon cart
                 $this->createSequenceEntryAndSendEmail($payment, 'admin', $agencyId);
                 $this->createSequenceEntryAndSendEmail($payment, 'customer', $agencyId);
 
                 $this->updatePaymentTable($payment);
-                \Log::info("SendIncompletePaymentEmailsJob completed for payment, id: " . $payment->id);
             }
         } catch(\Exception $e) {
             Log::error($e->getMessage());
@@ -91,10 +86,15 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
      */
     private function createNewSequenceEntry(Payment $payment, EmailSequenceEmail $agencyAbandonCartEmail)
     {
-        \Log::info("Creating new sequence entry for payment, id: " . $payment->id);
         // Retrieving data required to create sequence entry
         $booking = $payment->booking;
         $agency = $booking->agency;
+        $currencyCode = data_get($agency, 'currencySetting.currency.code');
+        $currency = "USD $";
+        if($currencyCode){  
+            $currencySymbol = Currency::where('code', $currencyCode)->first();
+            $currency = "$currencyCode $currencySymbol->symbol";
+        }
         $user = $agency->user;
         $paymentGateway = $payment->paymentGateway;
         $trip = $booking->trip;
@@ -121,10 +121,8 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
             }
         });
 
-        \Log::info("Retrieved data required to create sequence entry");
         try{
             if(isset($booking) && isset($agency) && isset($user) && isset($paymentGateway) && isset($trip) &&isset($endsOn) && isset($travellerSumAmount) && isset($extraServiceSumAmount) && isset($tripRoomSumAmount)){
-                \Log::info("Creating sequence entry after the data retrieved");
                 $sequenceEntry = SequenceEntry::create([
                     'agency_id' => $booking->agency_id,
                     'user_id' => $agency->user_id,
@@ -144,7 +142,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                                 'traveller_sum_amount' => $travellerSumAmount??null,
                                 'extra_service_sum_amount' => $extraServiceSumAmount??null,
                                 'trip_room_sum_amount' => $tripRoomSumAmount??null,
-                                'currency' => $agency->currency??null
+                                'currency' => $currency
                             ]
                         ),
                     'sequence_email_id' => $agencyAbandonCartEmail->id,
@@ -152,7 +150,6 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                     'is_executed' => false,
                     'execute_at' => now()->addMinutes(10),
                 ]);
-                \Log::info("Sequence entry created after the data retrieved, id: " . $sequenceEntry->id);
                 ProcessExecuteEmailJob::dispatch($sequenceEntry);
                 return $sequenceEntry;
             }
@@ -165,14 +162,12 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
 
     private function createSequenceEntryAndSendEmail(Payment $payment, $emailType, $agencyId): void
     {
-        \Log::info("Creating sequence entry and sending email for payment, id: " . $payment->id);
         $agencyAbandonCartEmail = EmailSequenceEmail::where('agency_id', $agencyId)
                 ->whereIn('name', ['Abandon Cart', 'Payment Pending'])
                 ->where('type', $emailType)
                 ->where('is_active', 1)
                 ->first();
         if ($agencyAbandonCartEmail) {
-            \Log::info("Found agency abandon cart email, id: " . $agencyAbandonCartEmail->id);
             $sequenceEntry = SequenceEntry::where('resourceable_type', Booking::class)
                 ->where('resourceable_id', $payment->booking_id)
                 ->where('sequence_email_id', $agencyAbandonCartEmail->id)
@@ -180,17 +175,13 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                 ->first();
 
             if ($sequenceEntry) {
-                \Log::info("Found sequence entry, id: " . $sequenceEntry->id);
                 // Dispatch the job to process the sequence entry
                 ProcessExecuteEmailJob::dispatch($sequenceEntry);
             } else {
-                \Log::info("Creating new sequence entry");
                 $sequenceEntry = $this->createNewSequenceEntry($payment, $agencyAbandonCartEmail);
             }
-            \Log::info("Sequence entry created, id: " . $sequenceEntry->id);
             // Save the entry to email logs for Tripcart mailer
             if($sequenceEntry){
-                \Log::info("Saving entry to email logs for sequence entry, id: " . $sequenceEntry->id);
                 $agency = Agency::where('id', $agencyId)->first();
                 $user = User::where('id', $agency->user_id)->first();
                 $emailIntegration = EmailIntegration::where('agency_id', $user->agency_id)->first();
@@ -218,7 +209,6 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
      */
     private function updatePaymentTable(Payment $payment)
     {
-        \Log::info("Updating payment table for payment: " . $payment->id);
         $payment->update([
             'is_abandon_cart_email_sent' => true,
             'abandon_cart_email_sent_at' => now(),
