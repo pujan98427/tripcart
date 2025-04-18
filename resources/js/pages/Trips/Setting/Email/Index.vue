@@ -76,7 +76,7 @@ onMounted(() => {
                         class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-lg mt-6"
                     >
                         <div class="space-y-1">
-                            <p class="text-sm pl-9 relative text-base-100">
+                            <div class="text-sm pl-9 relative text-base-100">
                                 <span
                                     class="inline-block mr-4 align-text-bottom absolute left-0 top-0"
                                 >
@@ -105,7 +105,7 @@ onMounted(() => {
                                     Read Documentation
                                     </a>
                                 </p>
-                            </p>
+                            </div>
                         </div>
                     </div>
                     <div
