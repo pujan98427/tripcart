@@ -335,7 +335,9 @@ function saveSetting() {
             validationErrors.value = error.response.data.errors;
         });
 }
-
+onMounted(async () => {
+    await accountStore.dispatchGetAgencyProfile()
+})
 const saveNote = (note) => {
     seoData.value.detail_description = note;
 };

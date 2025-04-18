@@ -20,6 +20,7 @@ use App\Models\User;
 use App\Models\EmailIntegration;
 use App\Models\EmailLog;
 use App\Models\Bookkeeping;
+use App\Models\Currency;
 use App\Models\TripPriceCategory;
 use App\Models\ExtraServiceItem;
 use App\Models\TripRoomSetting;
@@ -46,7 +47,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
             }
 
             foreach ($payments as $payment) {
-                $agencyId = Booking::where('id', $payment->booking_id)->value('agency_id'); //18
+                $agencyId = Booking::where('id', $payment->booking_id)->value('agency_id');
                 // Create sequence entry for admin and customer both along with sending email to them for abandon cart
                 $this->createSequenceEntryAndSendEmail($payment, 'admin', $agencyId);
                 $this->createSequenceEntryAndSendEmail($payment, 'customer', $agencyId);
@@ -88,6 +89,12 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
         // Retrieving data required to create sequence entry
         $booking = $payment->booking;
         $agency = $booking->agency;
+        $currencyCode = data_get($agency, 'currencySetting.currency.code');
+        $currency = "USD $";
+        if($currencyCode){  
+            $currencySymbol = Currency::where('code', $currencyCode)->first();
+            $currency = "$currencyCode $currencySymbol->symbol";
+        }
         $user = $agency->user;
         $paymentGateway = $payment->paymentGateway;
         $trip = $booking->trip;
@@ -114,7 +121,6 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
             }
         });
 
-
         try{
             if(isset($booking) && isset($agency) && isset($user) && isset($paymentGateway) && isset($trip) &&isset($endsOn) && isset($travellerSumAmount) && isset($extraServiceSumAmount) && isset($tripRoomSumAmount)){
                 $sequenceEntry = SequenceEntry::create([
@@ -136,7 +142,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                                 'traveller_sum_amount' => $travellerSumAmount??null,
                                 'extra_service_sum_amount' => $extraServiceSumAmount??null,
                                 'trip_room_sum_amount' => $tripRoomSumAmount??null,
-                                'currency' => $agency->currency??null
+                                'currency' => $currency
                             ]
                         ),
                     'sequence_email_id' => $agencyAbandonCartEmail->id,
@@ -148,8 +154,8 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                 return $sequenceEntry;
             }
         } catch(\Exception $e) {
-            return null;
             Log::error($e->getMessage());
+            return null;
         }
 
     }
@@ -174,7 +180,6 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
             } else {
                 $sequenceEntry = $this->createNewSequenceEntry($payment, $agencyAbandonCartEmail);
             }
-
             // Save the entry to email logs for Tripcart mailer
             if($sequenceEntry){
                 $agency = Agency::where('id', $agencyId)->first();
