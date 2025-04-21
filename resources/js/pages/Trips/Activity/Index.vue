@@ -325,6 +325,9 @@ function saveSetting() {
 const saveNote = (note) => {
     seoData.value.detail_description = note;
 };
+onMounted(async () => {
+    await accountStore.dispatchGetAgencyProfile()
+})
 </script>
 
 <template>

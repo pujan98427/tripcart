@@ -137,7 +137,11 @@
                             @endforeach
                         </select>
                     @endif
-
+                    @if(isset($field->description) && $field->description)
+                        <p class="text-tc_xxs text-base-60 mt-1">
+                            {{ $field->description }}
+                        </p>
+                    @endif
                     @include("frontend.partials.error_message", ["field" => $field->slug])
                 </div>
             @endforeach

@@ -78,7 +78,8 @@ class PostController extends Controller
             $this->redisService->set('posts_'.($request->page ?? 1), $paginated_posts->items());
             
             $this->postCacheService->updateCache($paginated_posts->first());
-            $posts = collect($paginated_posts->items());
+            $paginatedCachedPosts = $this->redisService->get('paginated_posts_'.(request('page') ?? 1));
+            $posts = $this->redisService->get('posts_'.($request->page ?? 1));
         } else {
             $paginated_posts = $paginatedCachedPosts;
             $posts = collect($posts);

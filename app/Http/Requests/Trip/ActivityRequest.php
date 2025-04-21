@@ -17,7 +17,7 @@ class ActivityRequest extends FormRequest
         return [
             'name'        => ['required', 'string', 'max:255'],
             'slug'        => ['sometimes', 'string', 'max:255', Rule::unique("trip_activities")
-                ->where("user_id", auth()->id())
+                ->where("agency_id", userAgency('id'))
                 ->ignore($this->activity, 'slug')],
 //            'slug'        => ['required', 'string', 'max:255', new UniqueSlug('trip_activities', $this->activity ?? null, 'slug')],
             'description' => ['nullable'],

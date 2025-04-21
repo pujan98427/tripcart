@@ -79,6 +79,7 @@ export const useTripStore = defineStore("useTripStore", () => {
             duration: "day",
         },
         tour_label: "",
+        is_deposit_amount_enabled: true,
     });
 
     const getGeneralTripSlug = computed(() => {
@@ -188,6 +189,7 @@ export const useTripStore = defineStore("useTripStore", () => {
                 deposit_type: depositType.value,
                 deposit_value: depositValue.value,
                 published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
+                is_deposit_amount_enabled: generalTrip.value.is_deposit_amount_enabled,
             };
 
             axios
@@ -277,6 +279,7 @@ export const useTripStore = defineStore("useTripStore", () => {
                 duration: "day",
             },
             tour_label: "",
+            is_deposit_amount_enabled: true,
         };
         itinerariesList.value = [
             {

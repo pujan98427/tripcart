@@ -25,7 +25,7 @@ class CookieConsentController extends Controller
                     'agency_id' => $agencyId,
                     'consent_message' => 'We use cookies to ensure that we give you the best experience on our website.',
                     'button_label' => 'Got It',
-                    'blog_blog_' => null
+                    'blog_page_id' => null
                 ]);
                 
                 $cookieConsent->load('page');
@@ -76,7 +76,7 @@ class CookieConsentController extends Controller
             $cookieConsent = CookieConsent::where('agency_id', userAgency('id'))
                 ->where('id', $id)
                 ->firstOrFail();
-            $blogPage = BlogPage::where('slug', $validated['blog_page_id'])->first();
+            $blogPage = BlogPage::where('agency_id', userAgency('id'))->where('slug', $validated['blog_page_id'])->first();
             $cookieConsent->update([
                 'consent_message' => $validated['consent_message'],
                 'blog_page_id' => $blogPage && $blogPage->id ? $blogPage->id : null,

@@ -51,37 +51,14 @@
 
     .mobile-menu ul {
         margin-left: 15px;
-        transition: max-height 0.3s ease-in-out;
+        transition: all 0.3s ease-in-out;
     }
 
-    .mobile-menu ul ul {
-        margin-left: 15px;
-        transition: max-height 0.3s ease-in-out;
-    }
 
     .desktop-menu.header_two>li.has-children:hover>.sub-menu,
     .desktop-menu.header_four>li.has-children:hover>.sub-menu {
         left: 0;
         right: auto;
-    }
-
-    .mobile-menu li ul {
-        max-height: 0 !important;
-        transition: max-height 0.5s ease-in-out;
-        animation-iteration-count: infinite;
-        animation-direction: alternate;
-    }
-
-    .mobile-menu ul ul ul {
-        margin-left: 15px;
-        transition: max-height 0.3s ease-out;
-    }
-
-    .mobile-menu .sub-menu.show-list {
-        max-height: 500px !important;
-        transition: max-height 0.5s ease-in-out;
-        animation-iteration-count: infinite;
-        animation-direction: alternate;
     }
 
 

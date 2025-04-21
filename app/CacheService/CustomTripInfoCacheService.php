@@ -27,7 +27,6 @@ class CustomTripInfoCacheService extends BaseCacheService
      */
     public function updateCache($customInfo): void
     {
-        \Log::info('updateCache FlushKey: '.$this->redisService->getKey());
         $this->redisService->flushAll();
     }
 

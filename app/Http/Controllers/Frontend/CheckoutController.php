@@ -13,6 +13,7 @@ use App\Models\Payment;
 use App\Models\PaymentGateway;
 use App\Models\Trip;
 use App\Models\TripDate;
+use App\Models\TripPackage;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
 use App\Services\Booking\AcceptedCurrencyService;
@@ -85,7 +86,17 @@ class CheckoutController extends Controller
                 }
             }
         }
-        $trip = Trip::with(["tripExtraServices", 'prices' => fn($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
+
+        $tripPackage = TripPackage::where('slug', $request->query('pkg'))
+            ->whereHas('trip', function ($query) use ($request) {
+                $query->where('slug', $request->query('trip'));
+            })
+            ->first();
+
+        $trip = Trip::with(["tripExtraServices", 'prices' => function ($q) use ($tripPackage) {
+            $q->where('trip_package_id', $tripPackage->id ?? null)
+                ->with('groupDiscounts');
+        }, 'defaultImage.image'])
             ->where('slug', $request->query('trip'))
             ->where('agency_id', $agency->id)
             ->where('is_active', 1)
@@ -112,7 +123,9 @@ class CheckoutController extends Controller
             })->values();
         }
 
-        $date = TripDate::with(['prices' => fn($query) => $query->with('groupDiscounts')])
+        $date = TripDate::with(['prices' => function ($q) use($tripPackage) {
+                $q->where('trip_package_id', $tripPackage->id ?? null)->with('groupDiscounts');
+            }])
             ->where('trip_id', $trip->id)
             ->where('slug', $request->query('reference'))
             ->first();

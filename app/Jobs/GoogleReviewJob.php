@@ -80,8 +80,7 @@ class GoogleReviewJob implements ShouldQueue
         $cursor = $result['cursor'];
         $this->remainingReviews = $this->remainingReviews - count($allReviews);
         if ($this->remainingReviews > 0) {
-            sleep(180);
-            GoogleReviewJob::dispatch($this->placeId, $this->rapidapikey, $this->remainingReviews, $cursor, $this->agency);
+            GoogleReviewJob::dispatch($this->placeId, $this->rapidapikey, $this->remainingReviews, $cursor, $this->agency)->onQueue('google');
         }
     }
 }

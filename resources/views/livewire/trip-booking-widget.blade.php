@@ -63,14 +63,16 @@
             @endif
             <div class="flex gap-x-5 gap-y-3 flex-wrap">
                 @foreach($priceCategories as $priceCategory)
-                    @if($priceCategory['crossed_price'] > $priceCategory['selling_price'])
+                    @if($priceCategory['selling_price'])
                         <div class="trip-price">
+                            @if($priceCategory['crossed_price'] > $priceCategory['selling_price'])
                             <span class="text-tc_sm font-semibold mb-1"> {{ $translations['From'] }} <del
                                     class="text-alert-red crossed-price">
                                     {{ formatCurrency($priceCategory['crossed_price']) }}
                                 </del></span>
+                            @endif
                             <strong class="{{($pricing['starting_price'] > $pricing['discount_price']) ? 'text-tc_2xl' : 'text-tc_4xl' }} text-[rgb(var(--base-color-100))] block discount-price">
-                                {{ formatCurrency($priceCategory['selling_price']) }} <span class="text-[rgba(var(--base-color-70),0.4)] align-middle font-normal text-[16px]"> /{{ $priceCategory['label'] }}</span>
+                                {{ formatCurrency($priceCategory['selling_price']) }} <span class="text-[rgba(var(--base-color-70),0.4)] align-middle font-normal text-[16px]"> /{{ $priceCategory['label']=='Adult' ? $translations['Adult'] :( $priceCategory['label']=='Child' ? $translations['Child'] : $priceCategory['label']) }}</span>
                             </strong>
                         </div>
                     @endif
@@ -155,7 +157,7 @@
             @else
             <x-button link="true" href="#availability"
                 class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                    {{ $booking_button_label ?? $translations['Choose your date'] }}                    
+                    {{ $booking_button_label ?? $translations['Choose your date'] }}
             </x-button>
             @endif
             @endif

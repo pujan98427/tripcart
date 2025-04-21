@@ -86,12 +86,13 @@ class DestinationFrontController extends Controller
                         'parentDestination.slug as parent_destination_slug',
                         DB::raw('COUNT(swe_trips.id) as trips_count'),
                         'galleries.image as image',
+                        'galleries.full_path as image_full_path',
                         'galleries.title as image_title',
                         'galleries.caption as image_caption',
                         'galleries.width as image_width',
                         'galleries.height as image_height'
                     )
-                    ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'trip_destinations.user_id', 'parentDestination.name', 'galleries.image', 'galleries.title', 'galleries.caption', 'galleries.width', 'galleries.height')
+                    ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'trip_destinations.user_id', 'parentDestination.name', 'galleries.image', 'galleries.full_path', 'galleries.title', 'galleries.caption', 'galleries.width', 'galleries.height')
                     ->get();
                 $formatted_destinations = new DestinationIndexCollection($destinations);
                 $this->redisService->set('destination-list',$formatted_destinations);

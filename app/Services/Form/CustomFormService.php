@@ -307,7 +307,7 @@ class CustomFormService
     {
         $customFormFields = CustomForm::query()
             ->join('custom_form_fields as cff', 'custom_forms.id', '=', 'cff.custom_form_id')
-            ->select("cff.id","custom_forms.id as custom_form_id", "cff.label", "cff.type", "cff.slug", "cff.options", "cff.placeholder", "cff.is_required")
+            ->select("cff.id","custom_forms.id as custom_form_id", "cff.label", "cff.type", "cff.slug", "cff.options", "cff.placeholder", "cff.description", "cff.is_required")
             ->where('agency_id', $agencyId ?? userAgency('id'))
             ->where('cff.is_active', true)
             ->where('custom_forms.' . $idColumn, $idValue)
@@ -324,12 +324,12 @@ class CustomFormService
     public function emailDetail($agencyId)
     {
         $details = [[
-            'label'  => 'notification@ontripcart.com',
-            'id' => 'notification@ontripcart.com',
+            'label'  => 'notifications@ontripcart.com',
+            'id' => 'notifications@ontripcart.com',
         ]];
         $emailIntegration = EmailIntegration::query()
             ->select(['id', 'sender_email'])
-            ->where('agency_id', $agencyId)
+            ->where('agency_id', userAgency('id'))
             ->where('integration_type', IntegrationType::OTHER)
             ->first();
 
