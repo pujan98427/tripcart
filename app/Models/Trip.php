@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\CacheService\TripCacheService;
 use App\Enums\PaymentStatusType;
+use App\Models\Tour\TourAltitudeChart;
 use App\Models\Tour\GlobalExcludes;
 use App\Models\Tour\GlobalIncludes;
 use App\Traits\Cacheable;
@@ -292,7 +293,10 @@ class Trip extends Model
         return $this->belongsToMany(RatingReview::class, 'rating_review_trips')
             ->withTimestamps();
     }
-
+    public function altitudeCharts(): HasMany
+    {
+        return $this->hasMany(TourAltitudeChart::class, 'trip_id', 'id');
+    }
     public function customCategory(): BelongsToMany
     {
         return $this->belongsToMany(CustomTourSubCategory::class, 'category_tours', 'trip_id', 'custom_tour_sub_category_id');
