@@ -247,6 +247,7 @@ const postUrl = computed(() => {
 const fetchPost = async (slug: string): void => {
     loaded.value = false;
     try {
+        console.log(slug);
         const response = await getPost(slug);
         formData.value = response.data.data.post;
         loaded.value = true;
@@ -317,6 +318,7 @@ const updatePost = async () => {
             name: "update-post",
             params: { slug: formData.value.slug },
         });
+        formData.value.author = response.data.data.post.author;
         slug.value = formData.value.slug;
         showTempPreviewLink.value = true;
         tempPreviewMessage.value = "Post updated.";
