@@ -247,7 +247,6 @@ const postUrl = computed(() => {
 const fetchPost = async (slug: string): void => {
     loaded.value = false;
     try {
-        console.log(slug);
         const response = await getPost(slug);
         formData.value = response.data.data.post;
         loaded.value = true;
