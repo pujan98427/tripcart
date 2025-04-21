@@ -1295,7 +1295,7 @@ const selectedEditorTools = getAllTools();
                                         <img
                                             :alt="selectedImage.alt_text"
                                             v-lazy="{
-                                                src: selectedImage.thumbnail,
+                                                src: selectedImage.path,
                                             }"
                                             class="rounded-lg w-full h-full object-cover"
                                         />
