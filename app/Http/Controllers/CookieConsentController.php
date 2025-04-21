@@ -25,7 +25,7 @@ class CookieConsentController extends Controller
                     'agency_id' => $agencyId,
                     'consent_message' => 'We use cookies to ensure that we give you the best experience on our website.',
                     'button_label' => 'Got It',
-                    'blog_blog_' => null
+                    'blog_page_id' => null
                 ]);
                 
                 $cookieConsent->load('page');
