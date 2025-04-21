@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\CacheService\TripCacheService;
 use App\Enums\PaymentStatusType;
+use App\Models\Tour\TourAltitudeChart;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -286,5 +287,10 @@ class Trip extends Model
     {
         return $this->belongsToMany(RatingReview::class, 'rating_review_trips')
             ->withTimestamps();
+    }
+
+    public function altitudeCharts(): HasMany
+    {
+        return $this->hasMany(TourAltitudeChart::class, 'trip_id', 'id');
     }
 }
