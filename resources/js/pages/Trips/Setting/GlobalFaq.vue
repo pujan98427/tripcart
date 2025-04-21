@@ -120,7 +120,7 @@ defineExpose({
         <div class="py-4 rounded-2xl bg-base-20 px-6">
             <h4 class="text-xl">Global FAQ</h4>
             <Subdued class="!mt-1">
-                Changes made here will override global FAQ settings.
+                You can add FAQs here to assign them to each tour easily. Any changes made here will automatically update across all tours.
             </Subdued>
         </div>
 
