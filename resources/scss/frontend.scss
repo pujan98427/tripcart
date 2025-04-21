@@ -422,3 +422,9 @@ body .footer-credit + a{
         padding: 0;
     }
 }
+
+.border-dashed-custom {
+    border-style: dashed;
+    border-width: 1px;
+    border-image: repeating-linear-gradient(90deg, currentColor 0, currentColor 4px, transparent 4px, transparent 8px) 1;
+}

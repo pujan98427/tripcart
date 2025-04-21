@@ -367,6 +367,14 @@ const allMenuItems = [
                 onboarding: false,
             },
             {
+                label: "Checkout",
+                icon: false,
+                to: { name: "checkout-create" },
+                title: "Checkout",
+                description: "Manage checkout settings",
+                onboarding: false,
+            },
+            {
                 label: "Translation",
                 icon: false,
                 to: { name: "translation" },

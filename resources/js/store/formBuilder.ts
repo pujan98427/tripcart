@@ -25,6 +25,17 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         formRows.value.push(newRow);
     }
 
+    function deleteRow(rowId) {
+        formRows.value = formRows.value.filter(r => r.id !== rowId);
+    }
+
+    function cloneRow(rowId) {
+        const row = formRows.value.find(r => r.id === rowId);
+        if (row) {
+            formRows.value.push(row);
+        }
+    }
+
     function addColumn(rowId) {
         const row = formRows.value.find(r => r.id === rowId);
         if (row) {
@@ -83,6 +94,8 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         formRows,
         selectedField,
         addRow,
+        deleteRow,
+        cloneRow,
         addColumn,
         removeColumn,
         addField,
