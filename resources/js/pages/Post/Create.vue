@@ -500,7 +500,7 @@ const removeSeoSelectedImage = (socialType) => {
                             </span>
                             <ValidationError :errors="validationErrors.slug" />
                             <p class="text-base-50 mt-6 font-medium">
-                                <strong>{{ authStore.user.name }}</strong>
+                                <strong>{{ formData.author.first_name }} {{ formData.author.last_name }}</strong>
                                 published this on
                                 <strong>{{ formData.published_on }}.</strong>
                             </p>

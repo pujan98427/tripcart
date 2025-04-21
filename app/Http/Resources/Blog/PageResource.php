@@ -20,6 +20,7 @@ class PageResource extends JsonResource
 
         return [
             'id'           => $this->id,
+            'author'       => $this->author,
             'title'        => $this->title,
             'slug'         => $this->slug,
             'focus_keywords'         => $this->focus_keywords,
