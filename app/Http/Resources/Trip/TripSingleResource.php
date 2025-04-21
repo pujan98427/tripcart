@@ -58,6 +58,7 @@ class TripSingleResource extends JsonResource
             'is_active' => $this->is_active,
             'is_published' => $this->is_published,
             'is_sticky' => $this->is_sticky,
+            'altitude_chart_desc' => $this->altitude_chart_desc,
             'other_info' => $this->other_info ? json_decode($this->other_info, false, 512, JSON_THROW_ON_ERROR) : null,
             'selectedImages' => $this->galleries ? $this->galleries()->get()->map(
                 (function ($image) {
@@ -75,6 +76,7 @@ class TripSingleResource extends JsonResource
             'bufferTime' => $this->bufferTimeGenerator(),
             'deposit_type' => $this->deposit_type,
             'deposit_value' => $this->deposit_value,
+            'is_deposit_amount_enabled' => $this->is_deposit_amount_enabled,
             'published_on' => $this->published_on ? Carbon::parse($this->published_on)->format('d M, Y') : null,
             'custom_category' => $customCategories? $customCategories->map(function ($category) {
                 return [

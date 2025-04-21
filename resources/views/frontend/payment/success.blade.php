@@ -94,7 +94,7 @@
                                     @if ($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
                                         <div class="flex justify-between items-center gap-4">
                                             <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
-                                                {{ $keeping->accountable->label }}:
+                                                {{ $keeping->accountable->label=='Adult' ? $translations['Adult'] : ($keeping->accountable->label=='Child' ? $translations['Child'] : $keeping->accountable->label) }}:
                                                 {{ $keeping->quantity }} x
                                                 {{ $currency }}{{ $keeping->base_price }}
                                                 @if ($booking->discount > 0)
@@ -458,7 +458,7 @@
                             @if ($traveller->email || $loop->index === 0)
                                 ({{ $translations['Lead Traveller'] }})
                             @elseif($traveller->category && $traveller->category->label)
-                                ({{ $traveller->category->label }})
+                                ({{ $traveller->category->label=='Adult' ? $translations['Adult'] : ($traveller->category->label=='Child' ? $translations['Child'] : $traveller->category->label) }})
                             @endif
                         </h2>
                         <div class="border-b border-[rgb(var(--base-color-30))]"></div>

@@ -119,7 +119,7 @@
                                             </button>
 
                                             <div
-                                                class="absolute invisible peer-hover:visible opacity-0 origin-[50%_0] peer-hover:opacity-100 peer-hover:auto peer-hover:scale-100 peer-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 top-full mt-2 w-[300px] sm:w-96 rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 focus:outline-none [transition:all_0.2s_cubic-bezier(0.5,_0,_0,_1.25),opacity_0.15s_ease-out] text-tc_sm z-10"
+                                                class="absolute invisible peer-hover:visible opacity-0 origin-[50%_0] peer-hover:opacity-100 peer-hover:auto peer-hover:scale-100 peer-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 top-full mt-2 min-w-[300px] sm:w-96 rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 focus:outline-none [transition:all_0.2s_cubic-bezier(0.5,_0,_0,_1.25),opacity_0.15s_ease-out] text-tc_sm z-10"
                                             >
                                                 <div class="py-5 px-6">
                                                     <div
@@ -161,7 +161,7 @@
                                                                             ></span>
                                                                             -
                                                                             <span
-                                                                                x-text="discount.max_person ? discount.max_person : 'Unlimited'"
+                                                                                x-text="discount.max_person ? discount.max_person : '∞'"
                                                                             ></span>
                                                                             {{ $translations["Pax"] }}
                                                                         </span>
@@ -283,7 +283,6 @@
                                                 <span
                                                     x-show="getDatePrice(date).crossed != 0"
                                                     class="inline-block text-[rgb(var(--base-color-100))] lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
-{{--                                                    x-text="currency + getDatePrice(date).crossed"--}}
                                                     x-text="getPriceWithCurrency(getDatePrice(date).crossed)"
                                                 ></span>
                                             </div>
@@ -417,7 +416,7 @@
             tripPriceGroupDiscounts: @json($groupDiscounts),
             tripPackages: @json($tripPackages),
             currency: @json($currency),
-            formattedCurrency: "{{ formatCurrency(100) }}",
+            formatCurrency: @json(formatCurrency(10000, true)),
             // bookingButtonSelfClass: 'block',
             selectedIndex: 0,
             selectedGroupSizeIndex: 0,
@@ -495,19 +494,41 @@
             },
             getTripPriceGroupDiscounts(){
                 if (@json($isTripMultiPackage)) {
-                    return this.tripPriceGroupDiscounts[this.selectedTripPackageSlug];
+                    return this.tripPriceGroupDiscounts[this.selectedTripPackageSlug][this.tripDefaultPrice.categoryLabel];
                 }
-
-                return this.tripPriceGroupDiscounts;
+                return this.tripPriceGroupDiscounts[this.tripDefaultPrice.categoryLabel];
             },
             getDatePriceDiscount(date){
             if (@json($isTripMultiPackage)) {
-                return date.datePriceDiscount[this.selectedTripPackageSlug];
+                return date.datePriceDiscount[this.selectedTripPackageSlug][this.tripDefaultPrice.categoryLabel];
             }
-                return date.datePriceDiscount;
+                return date.datePriceDiscount[this.tripDefaultPrice.categoryLabel];
             },
             getPriceWithCurrency(price) {
-                return this.formattedCurrency.replace("100", price);
+                // Parse the formatting information
+                const formatInfo = this.formatCurrency;
+
+                // Convert price to number and apply exchange rate
+                let numericPrice = parseFloat(price) * formatInfo.exchangeRate;
+
+                // round the numericPrice if decimalRound is enabled
+                if (formatInfo.decimalRound) {
+                    numericPrice = Math.round(numericPrice);
+                }
+                // Format the number with the exact number of decimal places from settings
+                let formattedValue = numericPrice.toFixed(formatInfo.decimal);
+
+                // Apply separators (first convert to string with decimal point)
+                const parts = formattedValue.split('.');
+
+                // Apply thousands separator to the integer part
+                parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, formatInfo.thousandSeparator);
+
+                // Rejoin with the correct decimal separator
+                formattedValue = parts.join(formatInfo.decimalSeparator);
+
+                // Replace the placeholder in the format string with the formatted value
+                return formatInfo.format.replace(':amount', formattedValue);
             },
         }
     }

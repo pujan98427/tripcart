@@ -1,19 +1,21 @@
 <script setup lang="ts">
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
-import Button from "@/components/Button.vue";
 import { ref, watch } from "vue";
 import Input from "@/components/Input.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
+import ValidationError from "@/components/ValidationError.vue";
 
 const props = defineProps({
     altitudeChartConfig: {
         type: Object,
         required: true
+    },
+    validationAltitudeErrors: {
+        type: Object,
     }
 });
-
 
 const tripStore = useTripStore();
 const { generalTrip, itinerariesList } = storeToRefs(tripStore);
@@ -36,6 +38,28 @@ const deleteLocation = (index, locationIndex) => {
                 route, helping travellers assess terrain and difficulty.
             </Subdued>
         </div>
+        <div class="border-b border-base-20 my-6"></div>
+        <div class="px-[19px]">
+            <div class="flex flex-col items-center md:flex-row">
+                <div class="max-w-[280px] w-full">
+                    <label for="short-description" class="text-sm font-semibold text-base-100">
+                        Short Description
+                    </label>
+                </div>
+                <div class="flex-1">
+                    <textarea
+                    id="short-description"
+                    v-model="generalTrip.altitude_chart_desc"
+                    name="short-description"
+                    class="w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4 [field-sizing:content]"
+                    placeholder="Enter Short Description"></textarea>
+                    <ValidationError
+                            :errors="validationAltitudeErrors.altitude_chart_desc"
+                        />
+                </div>
+            </div>
+        </div>
+        <div class="border-b border-base-20 my-6"></div>
         <div class="py-5 px-[19px]">
             <div
                 v-for="(altitudePoint, index) in itinerariesList"

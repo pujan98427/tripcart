@@ -10,7 +10,7 @@ class SmtpController extends Controller
 {
     public function index()
     {
-        $integration = auth()->user()->smtp()->select(['host', 'port', 'username', 'password', 'encryption'])->first();
+        $integration = userAgency()->smtp()->select(['host', 'port', 'username', 'password', 'encryption'])->first();
         $integration = [
             'host' => $integration->host ?? null,
             'port' => $integration->port ?? null,
@@ -23,10 +23,10 @@ class SmtpController extends Controller
 
     public function checkSmtpConfig()
     {
-        $agency = auth()->user()->agency;
+        $agency = userAgency();
         $integration = EmailIntegration::where('agency_id', $agency->id)->first();
         if ($integration->integration_type == 'other') {
-            $smtp = auth()->user()->agency->smtp;
+            $smtp = $agency->smtp;
             if ($smtp) {
                 return ApiResponse::success(['integration' => $smtp], "Fetched Successfully");
             }

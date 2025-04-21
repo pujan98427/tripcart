@@ -277,7 +277,7 @@
                                                      alt="nabil bank image" />
                                             @endif
 
-                                            @if ($paymentGateway->name == 'Xendit')
+                                            @if ($paymentGateway->name == 'Xendit' || $paymentGateway->name == 'Midtrans')
                                                 <img loading="lazy" width="185" height="28"
                                                     class="max-h-[28px] object-contain"
                                                     src="{{ asset('images/payment/payWithXendit.png') }}"
@@ -307,7 +307,8 @@
                                                 $paymentGateway->name != 'Xendit' &&
                                                 $paymentGateway->name != 'Global IME' &&
                                                 $paymentGateway->name != 'Razor Pay' &&
-                                                $paymentGateway->name != 'Revolut'
+                                                $paymentGateway->name != 'Revolut' &&
+                                                $paymentGateway->name != 'Midtrans'
                                             )
                                                 <img loading="lazy" width="32" height="32" class="max-h-32"
                                                      src="{{ asset($paymentGateway['icon']) }}"

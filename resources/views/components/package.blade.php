@@ -129,7 +129,7 @@
                                     @endif
                                     <span class="text-tc_xs font-bold text-[rgb(var(--base-color-100))] leading-6">
                                         {{ formatCurrency($tripPrice->selling_price) }}
-                                        /{{ $tripPrice->TripPriceCategory?->label }}
+                                        /{{ $tripPrice->TripPriceCategory && $tripPrice->TripPriceCategory->label=='Adult' ? $translations['Adult'] : ($tripPrice->TripPriceCategory && $tripPrice->TripPriceCategory->label=='Child' ? $translations['Child'] : $tripPrice->TripPriceCategory->label) }}
                                     </span>
                                 </div>
                             @endforeach

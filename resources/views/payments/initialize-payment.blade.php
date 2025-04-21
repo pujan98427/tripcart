@@ -20,7 +20,7 @@ $footerScript = $sessionData['initializeData']['footer_script'];
     <title>{{ $title ?? "Checkout" }}</title>
     @if($headerScripts && count($headerScripts) > 0)
         @foreach ($headerScripts as $script)
-            <script src="{{ $script }}"></script>
+            <script src="{{ $script['src'] }}" {{ $script['attributes'] ?? '' }}></script>
         @endforeach
     @endif
     <style>

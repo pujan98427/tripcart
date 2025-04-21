@@ -61,7 +61,7 @@ class Revolut extends Payment
         if($responseData && $responseData['token']){
             $initializeData = $this->getInitializeData($responseData['token'], $redirectUrls['success_url'], $redirectUrls['fail_url']);
             Session::put("payment_data_$payment->id", ['id' => $responseData['id'], 'token' => $responseData['token'], 'initializeData' => $initializeData]);
-            return route('initialize-payment', ['session_id' => $payment->id, 'initializeData' => $initializeData]);
+            return route('initialize-payment', ['session_id' => $payment->id]);
         } else{
             return $redirectUrls['declined_url'];
         }
@@ -123,7 +123,12 @@ class Revolut extends Payment
 
     private function getInitializeData($token, $successUrl, $failUrl)
     {
-        $headerScripts = [env('APP_DEBUG') == false ? 'https://merchant.revolut.com/embed.js' : 'https://sandbox-merchant.revolut.com/embed.js']; // Load Revolut Checkout Script
+        $headerScripts = [
+            [
+                'src' => env('APP_DEBUG') == false ? 'https://merchant.revolut.com/embed.js' : 'https://sandbox-merchant.revolut.com/embed.js',
+                'attributes' => ''
+            ]
+        ]; // Load Revolut Checkout Script
 
         $footerScript = <<<JS
             document.addEventListener('DOMContentLoaded', function() {
@@ -140,6 +145,10 @@ class Revolut extends Payment
                         onError(error) {
                             // Handle payment error
                             window.location.href = "{$failUrl}";
+                        },
+                        onCancel() {
+                            // Handle close button click
+                            window.location.href = "{$failUrl}";
                         }
                     });
                 }).catch(function(error) {
@@ -148,7 +157,6 @@ class Revolut extends Payment
             });
         JS;
 
-        // Add loader in the initializing page
         return [
             'title' => 'Checkout',
             'header_scripts' => $headerScripts,

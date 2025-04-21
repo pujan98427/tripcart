@@ -229,6 +229,15 @@ const getActivities = async () => {
 const getCustomCategories = async () => {
     try {
         const response = await fetchCustomCategories();
+        if(route.name=='trips-create'){
+            generalTrip.value.custom_category = response.data?.data?.map((category:any)=>{
+                return {
+                    id:category.id,
+                    name:category.name,
+                    subCategories:[]
+                }
+            });
+        }
         customCategoriesData.value = response.data.data;
     } catch (error) {
         toast.error("Unable to fetch custom categories");
@@ -308,7 +317,6 @@ const resetValidationErrors = () => {
 };
 
 const updateTrip = async (payload: any): void => {
-    console.debug(generalTrip.value);
     slugAvailableMessage.value = null;
     let showToast = true;
     resetValidationErrors();
@@ -336,7 +344,7 @@ const updateTrip = async (payload: any): void => {
     form.append("tour_label", generalTrip.value.tour_label?generalTrip.value.tour_label:'');
     form.append("published_on", generalTrip.value.published_on ? moment(generalTrip.value.published_on).format("YYYY-MM-DD") : "");
     form.append("is_sticky", generalTrip.value.is_sticky ? "1" : "0");
-    form.append("custom_category", JSON.stringify(generalTrip.value.custom_category.flatMap((category: any) => category.subCategories.map((sub: any) => sub.id))));
+    form.append("custom_category", JSON.stringify(generalTrip.value.custom_category.flatMap((category: any) => category.subCategories ? category.subCategories.map((sub: any) => sub.id) : [])));
     let is_updated = false;
     let isCatchError = false;
     if (typeof payload == "object") {
@@ -1235,7 +1243,7 @@ const selectedEditorTools = getAllTools();
                         <div class="flex-1">
                             <v-select
                                 v-model="generalTrip.custom_category[catIndex].subCategories"
-                                :options="category.subCategories"
+                                :options="category?.subCategories || []"
                                 label="title"
                                 class="w-full text-[12px] font-medium"
                                 clearable

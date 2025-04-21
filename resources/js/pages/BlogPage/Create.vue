@@ -379,9 +379,7 @@ const removeSeoSelectedImage = (socialType) => {
 };
 
 
-function PageTitle(text) {
-    formData.value.title = text;
-}
+
 
 </script>
 <template>
@@ -423,16 +421,13 @@ function PageTitle(text) {
                 <section class="">
                     <div class="max-w-[1127px] px-8 bg-white mx-auto">
                         <div class="mt-14">
-                            <h2
-                                class="text-48 openInput pageTitle"
-                                placeholder="Add title"
-                                contenteditable="true"
-                                @input="PageTitle($event.target.innerText)"
-                                autofocus
+                            
+                            <textarea  class="text-48 openInput resize-none pageTitle font-semibold placeholder:text-base-50 text-base-100 [field-sizing:content] w-full"
+                            v-model="formData.title"
+                            cols="50"
+                            placeholder="Add title"
                             >
-                                {{ formData.title }}
-                            </h2>
-
+                            </textarea>
                             <ValidationError :errors="validationErrors.title" />
                             <span class="inline-flex items-center gap-4">
                                 <span>

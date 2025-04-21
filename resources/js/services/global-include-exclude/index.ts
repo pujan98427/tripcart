@@ -1,11 +1,11 @@
 import Api from "@/services/Api";
 
-export async function getGlobalInclude() {
-    return await Api().get(`/global-includes`);
+export async function getGlobalInclude(tripSlug='') {
+    return await Api().get(`/global-includes?trip-slug=${tripSlug}`);
 }
 
-export async function getGlobalExclude() {
-    return await Api().get(`/global-excludes`);
+export async function getGlobalExclude(tripSlug='') {
+    return await Api().get(`/global-excludes?trip-slug=${tripSlug}`);
 }
 
 export async function saveGlobalInclude(payload) {

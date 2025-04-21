@@ -17,4 +17,5 @@ enum PaymentGatewayType: string
     case GLOBAL_IME = 'global_ime';
     case RAZOR_PAY = 'razor_pay';
     case REVOLUT = 'revolut';
+    case MIDTRANS = 'midtrans';
 }

@@ -159,6 +159,10 @@ export async function updateTripOtherInfo(tripSlug, formData) {
     return await Api().post(`/trips/${tripSlug}/store_other_info`, formData);
 }
 
+export async function updateAltitudeChartDescription(tripSlug, formData) {
+    return await Api().post(`/trip/${tripSlug}/update-altitude-chart-description`, formData);
+}
+
 // DESTINATION
 export async function getParentDestination() {
     return await Api().get("/trip/get-parent-destinations");

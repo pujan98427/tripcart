@@ -30,6 +30,7 @@ class AcceptedCurrencyService
                 'uzs', 'vnd', 'vuv', 'xaf', 'xcd', 'xof', 'xpf', 'yer', 'zar', 'zmw'
             ],
             'revolut' => ['aed', 'aud', 'bgn', 'cad', 'chf', 'clp', 'cop', 'czk', 'dkk', 'eur', 'gbp', 'hkd', 'huf', 'ils', 'inr', 'isk', 'jpy', 'krw', 'mxn', 'nok', 'nzd', 'php', 'pln', 'qar', 'ron', 'rsd', 'sar', 'sek', 'sgd', 'thb', 'try', 'usd', 'zar'],
+            'midtrans' => ['idr'],
         ];
     }
 

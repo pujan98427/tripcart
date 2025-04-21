@@ -137,7 +137,7 @@ onUnmounted(() => {
                 </div>
                 
             </div>
-            <div class="space-y-6" v-if="tripCustomBookingLink">
+            <div class="space-y-6 bg-base-10 p-6 mt-6 rounded-lg border border-base-20" v-if="tripCustomBookingLink">
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[248px] inline-flex items-center gap-1.5">
                     <label

@@ -22,10 +22,12 @@ const drag = ref(false);
 interface Props {
     title?: string;
     type?: string;
+    buttonText?: string;
 }
 const props = withDefaults(defineProps<Props>(), {
     title: 'Global Cost Include/Exclude',
     type: 'include',
+    buttonText: 'Add Cost Inclusion',
 });
 
 interface IncludeExcludeItem {
@@ -34,6 +36,13 @@ interface IncludeExcludeItem {
     order: number;
 }
 const items = ref<IncludeExcludeItem[]>([{ id: null, title: "", order: 0 }]);
+
+const updateItemTitle = (event: Event, item: IncludeExcludeItem) => {
+    const target = event.target as HTMLElement;
+    if (target && target.innerText !== undefined) {
+        item.title = target.innerText;
+    }
+};
 const addNewItem = () => {
     items.value.push({
         id: null,
@@ -146,9 +155,11 @@ defineExpose({
  <div class="relative border border-base-20 rounded-2xl p-1" >
             <div class="py-4 rounded-2xl bg-base-20 px-6">
                 <h4 class="text-xl">{{ props.title }}</h4>
-                <Subdued class="!mt-1">
-                    Changes made here will override global {{ props.title }}
-                    settings.
+                <Subdued class="!mt-1" v-if="props.type === 'include'">
+                    You can add items here to quickly assign them as inclusions for each tour in the “Predefined Includes” tab. Any changes made here will automatically update across all tours.
+                </Subdued>
+                <Subdued class="!mt-1" v-else>
+                    You can add items here to easily set them as exclusions for each tour in the “Predefined Excludes” tab. Any changes made here will automatically update across all tours.
                 </Subdued>
             </div>
             
@@ -210,7 +221,7 @@ defineExpose({
                                     <div
                                         class="rounded shadow-1 customFocus max-w-[700px] focus:border-primary-100 outline-none border border-base-30 w-full text-base-100 placeholder-base-50 text-sm py-2.5 px-4  "
                                         contenteditable="true"
-                                        @input="element.title = ($event.target as HTMLInputElement).value"
+                                       @blur="updateItemTitle($event, element)"
                                         placeholder="Enter item title"
                                     >
                                         {{ element.title }}
@@ -248,7 +259,8 @@ defineExpose({
                     <span class="inline-flex">
                         <AddSvg />
                     </span>
-                    Add Item
+                    {{ props.buttonText }}
+                   
                 </Button>
               
             </div>
