@@ -45,6 +45,53 @@
             transition: transform 0.3s ease;
             /* Smooth transition duration and easing */
         }
+
+        [class*="animations"] {
+            transition-property: opacity, transform, filter;
+            transition-duration: 1s;
+            animation-duration: 1s;
+            animation-delay: 0.2s;
+            animation-iteration-count: 1;
+            animation-fill-mode: forwards;
+            opacity: 0;
+        }
+
+        .fade-in-animations.animate-visible {
+            transform-origin: 50% 50%;
+            animation-timing-function: cubic-bezier(0.25,0.1,0,1);
+            animation-name: fade-in;
+        }
+
+        @keyframes fade-in {
+            0% {
+                opacity: 0;
+                /* filter: blur(5px); */
+                transform: translate(0px, 6.25rem);
+            }
+            100% {
+                opacity: 1;
+                /* filter: blur(0); */
+                transform: translate(0px, 0px);
+            }
+        }
+
+        .zoom-in-animations.animate-visible {
+            animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation-name: zoom-in;
+        }
+
+        @keyframes zoom-in {
+            from {
+                opacity: 0;
+                filter: blur(5px);
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                filter: blur(0px);
+                transform: translateZ(0) scale(1);
+            }
+        }
     </style>
 @endpush
 
@@ -56,5 +103,36 @@
 {{-- <h3>This will be your subdomain : <b>{{ $domain }}</b></h3>--}}
 @endsection
 @push('scripts')
-<script></script>
+<script>
+        const animationClasses = ['[class*="animations"]', ".clipIn"];
+
+    function scrollTrigger(selector, options = {}) {
+    const elements = [];
+    selector.forEach((selector) => {
+        const els = document.querySelectorAll(selector);
+        elements.push(...Array.from(els));
+    });
+
+    elements.forEach((el) => {
+        addObserver(el, options);
+    });
+    }
+
+    function addObserver(el, options) {
+    if (!("IntersectionObserver" in window)) {
+        entry.target.classList.add("animate-visible");
+        return;
+    }
+    let observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+        entry.target.classList.toggle("animate-visible", entry.isIntersecting);
+        });
+    }, options);
+    observer.observe(el);
+    }
+
+    scrollTrigger(animationClasses, {
+    });
+
+</script>
 @endpush

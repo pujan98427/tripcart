@@ -105,7 +105,7 @@
 </style>
 @if ($style_settings && $style_settings[2] && $style_settings[2]->value)
     <style>
-        {{ $style_settings[2]->value }}
+        {{ $style_settings[4]->value }}
     </style>
 @endif
 
@@ -222,7 +222,7 @@
                 <div class="relative max-w-[634px] hero-alignment" style="">
                     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
                         <h1
-                            class="text-white title text-tc_5xl md:[font-size:var(--headingFontSize,64px)] font-bold md:leading-[1.3]"
+                            class="text-white title text-tc_5xl md:[font-size:var(--headingFontSize,64px)] font-bold md:leading-[1.3] fade-in-animations"
                         >
                             {!! $layout_settings[1]->value !!}
                         </h1>
@@ -231,7 +231,7 @@
                     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
 
                         <p
-                            class=" description textarea-content text-tc_sm md:[font-size:var(--descriptionFontSize,22px)]  mt-6 text-white "
+                            class=" description textarea-content text-tc_sm md:[font-size:var(--descriptionFontSize,22px)]  mt-6 text-white fade-in-animations [animation-delay:0.5s!important]"
                         >
                             {!! nl2br(e($layout_settings[2]->value))     !!}
                         </p>
@@ -244,7 +244,7 @@
                             link="true"
                             href="{{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value ? $layout_settings[4]->value :'javascript:void(0);' }}"
                             outline="true"
-                            class="inline-block px-10 outline-btn py-3.5 mt-8 [&:not(:hover)]:!text-[rgb(var(--base-color-80))] font-semibold !border-none"
+                            class="inline-block px-10 outline-btn py-3.5 mt-8 [&:not(:hover)]:!text-[rgb(var(--base-color-80))] font-semibold !border-none fade-in-animations [animation-delay:1s!important]"
                         >
                             {{ $layout_settings[3]->value }}
                         </x-button>
