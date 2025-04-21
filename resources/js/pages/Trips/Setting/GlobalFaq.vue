@@ -33,15 +33,25 @@ const items = ref<FaqItem[]>([
     },
 ]);
 
-// Add new FAQ item
-const addNewItem = () => {
-    items.value.push({
-        id: null,
-        question: "",
-        answer: "",
-        order: items.value.length,
-    });
-};
+onMounted(async () => {
+    await getFaqs();
+});
+
+const getFaqs = async () => {
+    const response = await getGlobalFaqs();
+    if(response.status === 200 && response.data.data?.length > 0){
+        items.value = response.data.data;
+    }else{
+        items.value = [{
+                id: null,
+                question: "",
+                answer: "",
+                order: 0,
+            },
+        ];
+    }
+}
+
 // Delete modal state
 const show_delete_modal = ref(false);
 const deletableItem = ref<FaqItem | null>(null);
@@ -54,11 +64,10 @@ const deleteItem = (item: FaqItem, index: number): void => {
     deletableItemIndex.value = index;
 };
 // Confirm delete action
-const confirmDelete = () => {
-    if (deletableItemIndex.value !== undefined) {
-        items.value = items.value.filter(
-            (_, index) => index !== deletableItemIndex.value,
-        );
+const confirmDelete = async () => {
+    if (deletableItemIndex.value !== null) {
+        const response = await deleteGlobalFaq(items.value[deletableItemIndex.value].id);
+        items.value.splice(deletableItemIndex.value, 1);
         show_delete_modal.value = false;
         toast.success("FAQ deleted successfully");
     }
@@ -81,8 +90,8 @@ const updateAnswer = (index: number, value: any) => {
 const saveFaqs = async () => {
     try {
         loading.value = true;
-        const response = await saveGlobalFaq({faqs: items.value});
-        console.log("FAQs saved successfully", response.data);
+        await saveGlobalFaq({faqs: items.value});
+        getFaqs();
     } catch (error) {
         console.log("Failed to save FAQs");
     } finally {
@@ -93,11 +102,11 @@ const saveFaqs = async () => {
 // Add FAQ section (placeholder for future implementation)
 const addNewFaqSection = () => {
     items.value.push({
+        id: null,
         question: '',
         answer: '',
         order: items.value.length,
     });
-    toast.success("New FAQ section added");
 };
 
 defineExpose({

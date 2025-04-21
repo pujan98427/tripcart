@@ -17,6 +17,17 @@ class Faq extends Model
         'faq_group_id',
         'title',
         'description',
-        'type'
+        'type',
+        'order'
     ];
+
+    public function scopeUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
+    }
+
+    public function scopeGlobalFaq($query)
+    {
+        return $query->where('type', 'global-faq');
+    }
 }

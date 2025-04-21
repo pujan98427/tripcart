@@ -4,18 +4,27 @@ namespace App\Http\Controllers\Tour;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Tour\GlobalFaqRequest;
+use App\Http\Resources\Tour\GlobalFaqResource;
 use App\Models\Faq;
 use Illuminate\Http\Request;
 use App\Response\ApiResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Exception;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class GlobalFaqController extends Controller
 {
     public function index()
     {
-        
+        try {
+            $faqs = Faq::select('id', 'title', 'description','order')->where(['agency_id'=> userAgency('id'), 'type' => 'global-faq'])->orderBy('order')->get();
+            $faqs = GlobalFaqResource::collection($faqs)->resolve();
+            return ApiResponse::success($faqs, "Global FAQ data fetched successfully.", Response::HTTP_OK);
+        } catch (\Exception $e) {
+            Log::error('Failed to fetch global FAQ data: ' . $e->getMessage());
+            return ApiResponse::error([], 'Failed to fetch global FAQ data.');
+        }
     }
 
     public function store(GlobalFaqRequest $request)
@@ -23,17 +32,9 @@ class GlobalFaqController extends Controller
         try {
             return DB::transaction(function() use ($request) {
                 $agency = userAgency();
-                
-                // Delete existing global FAQs for the agency
-                DB::table('global_faqs')->where('agency_id', $agency->id)->delete();
-                Faq::where(['agency_id' => $agency->id, 'type' => 'global-faq'])->delete();
-                
-                // Check if 'faqs' is set in the request
                 if (isset($request->faqs) && is_array($request->faqs)) {
-                    // Iterate over each FAQ in the request
                     foreach ($request->faqs as $index => $faqData) {
-                        // Update or create the FAQ
-                        $faq = Faq::updateOrCreate(
+                        Faq::updateOrCreate(
                             [
                                 'id' => $faqData['id'] ?? null,
                                 'agency_id' => $agency->id,
@@ -46,17 +47,8 @@ class GlobalFaqController extends Controller
                                 'user_id' => $agency->user_id,
                             ]
                         );
-                        
-                        // Insert into global_faqs table
-                        DB::table('global_faqs')->insert([
-                            'agency_id' => $agency->id,
-                            'faqable_type' => Faq::class,
-                            'faqable_id' => $faq->id,
-                            'order' => $index + 1,
-                        ]);
                     }
-                }
-                
+                }                
                 return ApiResponse::success([], "Global FAQ saved successfully.", Response::HTTP_OK);
             });
         } catch (Exception $e) {
@@ -64,8 +56,19 @@ class GlobalFaqController extends Controller
         }
     }
 
-    public function destroy(Request $request)
+    public function destroy($id)
     {
-        
+        try {
+            $faqDeleted = Faq::userAgency()->globalFaq()->where('id', $id)->delete();
+
+            if ($faqDeleted) {
+                return ApiResponse::success([], "Global FAQ deleted successfully.", Response::HTTP_OK);
+            } else {
+                return ApiResponse::error([], "Global FAQ not found.", Response::HTTP_NOT_FOUND);
+            }
+        } catch (Exception $e) {
+            Log::error('Failed to delete global FAQ: ' . $e->getMessage());
+            return ApiResponse::error([], 'Failed to delete global FAQ.');
+        }
     }    
 }
