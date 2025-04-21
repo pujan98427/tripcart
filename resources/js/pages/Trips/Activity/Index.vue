@@ -482,10 +482,10 @@ onMounted(async () => {
                                                     >
                                                         <img
                                                             v-if="
-                                                                activity.thumbnail
+                                                                activity.image
                                                             "
                                                             :src="
-                                                                activity.thumbnail
+                                                                activity.image
                                                             "
                                                             alt="Activity image"
                                                             class="w-10 h-10 object-cover rounded-lg"
