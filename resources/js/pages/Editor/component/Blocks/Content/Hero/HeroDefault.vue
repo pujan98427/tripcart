@@ -140,7 +140,7 @@ const overlayComputed = computed(() => {
         #userBlockLayout-{{ index }}{ --headingFontSize:{{
             styles.headingFontSize
         }}; --descriptionFontSize:{{ styles.descriptionFontSize }}; }
-        {{ props.style_settings[2] ? props.style_settings[2].value : "" }}
+        {{ props.style_settings[4] ? props.style_settings[4].value : "" }}
     </component>
 
     <div
