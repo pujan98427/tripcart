@@ -143,7 +143,9 @@ export const customFormStore = defineStore("customFormStore", () => {
 
     watch(() => formField.value.type?.id, (newValue) => {
         if (["select", "checkbox", "radio"].includes(newValue)) {
-            formField.value.options = [{ label: "" }, { label: "" }];
+            if(!formField.value.options?.length){
+                formField.value.options = [{ label: "" }, { label: "" }];
+            }
         } else {
             formField.value.options = [];
         }

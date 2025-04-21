@@ -34,6 +34,7 @@ use App\Services\Redis\Agency\RedisService;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\RateLimiter;
@@ -346,6 +347,7 @@ class AgencyController extends Controller
              * Throttle the request only if successful
              */
             RateLimiter::hit(throttleKey('domain-update'), 60);
+            Artisan::call('app:generate-agency-sitemap', ['agency_id' => $agency->id]);
             return ApiResponse::created('Domain updated successfully');
         } catch (Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);

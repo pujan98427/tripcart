@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/example', [RedisController::class, 'example'])->name('password.page');
 Route::get('/guest-password', [\App\Http\Controllers\Auth\AuthController::class, 'getGuestPassword'])->name('password.page');
 Route::post('/guest-password', [\App\Http\Controllers\Auth\AuthController::class, 'setGuestPassword'])->name('guest.password');
 
