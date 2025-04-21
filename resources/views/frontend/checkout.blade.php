@@ -551,11 +551,27 @@
                 // Get the container element
 
                 if (!validationCheck()) {
+                    // Before submitting, remove the inactive trip-summary component
+                    const isMobile = window.innerWidth < 1024;
+                    
+                    // Find both mobile and desktop summary components
+                    const mobileSummary = document.querySelector('.block.lg\\:hidden .trip-summary-component');
+                    const desktopSummary = document.querySelector('.hidden.lg\\:block .trip-summary-component');
+                    
+                    if (mobileSummary && desktopSummary) {
+                        if (isMobile) {
+                            // On mobile view, remove desktop summary
+                            desktopSummary.parentNode.removeChild(desktopSummary);
+                        } else {
+                            // On desktop view, remove mobile summary
+                            mobileSummary.parentNode.removeChild(mobileSummary);
+                        }
+                    }
+                    
                     checkoutLoader.style.display = 'flex';
                     document.getElementById('checkout-form').submit();
                 }
                 // Submit the form if there are no errors
-
             });
 
 
@@ -678,7 +694,7 @@
                 };
 
                 const rzp1 = new Razorpay(razorPayOptions);
-                rzp1.open(); 
+                rzp1.open();
             }
         });
     </script>
