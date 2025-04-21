@@ -41,6 +41,8 @@ class TripRequest extends FormRequest
             'images' => ['nullable'],
             'tour_label' => ['nullable', 'string'],
             'published_on' => ['nullable', 'date'],
+            'custom_category' => ['nullable'],
+            'altitude_chart_desc' => ['nullable', 'string'],
         ];
     }
 

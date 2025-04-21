@@ -97,16 +97,6 @@ const toggleDropdown = (event: Event, index: number, column: ExchangeRate) => {
     }
 };
 
-// function outsideClicked() {
-//     if (expandDropdown.value) {
-//         if (counter.value > 1) {
-//             counter.value = 1;
-//             expandDropdown.value = false;
-//         } else {
-//             counter.value++;
-//         }
-//     }
-// }
 const dropdownRef = ref(null);
 onClickOutside(dropdownRef, (event) => {
     expandDropdown.value = false;
@@ -149,24 +139,6 @@ onUnmounted(() => {
         }
     });
 });
-// const currentPage = ref(1);
-// const pageSize = ref(10);
-// const paginatedExchangeRates = computed(() => {
-//     const start = (currentPage.value - 1) * pageSize.value;
-//     const end = start + pageSize.value;
-//     return currencyStore.agencyCurrency.exchange_rate.slice(start, end);
-// });
-// const totalPages = computed(() =>
-//     Math.ceil(
-//         currencyStore.agencyCurrency.exchange_rate.length / pageSize.value,
-//     ),
-// );
-
-// const changePage = (page: number) => {
-//     if (page >= 1 && page <= totalPages.value) {
-//         currentPage.value = page;
-//     }
-// };
 </script>
 
 <template>
@@ -222,14 +194,20 @@ onUnmounted(() => {
                         appear
                         :key="column.currency_id"
                     >
-                        <td class="px-3 py-3.5">
+                        <td
+                            :key="`drag-${column.currency_id}`"
+                            class="px-3 py-3.5"
+                        >
                             <span
                                 class="handle text-base-50 hover:text-primary-100 cursor-move"
                             >
                                 <DragSvg />
                             </span>
                         </td>
-                        <td class="pr-6 py-3.5 w-[368px]">
+                        <td
+                            :key="`currency-${column.currency_id}`"
+                            class="pr-6 py-3.5 w-[368px]"
+                        >
                             <v-select
                                 v-model="column.currency_id"
                                 :options="currencyStore.currencies"
@@ -246,7 +224,10 @@ onUnmounted(() => {
                                 </template>
                             </v-select>
                         </td>
-                        <td class="px-6 py-3 5 w-[94px]">
+                        <td
+                            :key="`flag-${column.currency_id}`"
+                            class="px-6 py-3 5 w-[94px]"
+                        >
                             <div
                                 class="rounded border border-base-30 px-3.5 py-2.5 flex items-center justify-center"
                             >
@@ -259,7 +240,10 @@ onUnmounted(() => {
                                 </span>
                             </div>
                         </td>
-                        <td class="px-6 py-3 5 w-[500px]">
+                        <td
+                            :key="`rate-${column.currency_id}`"
+                            class="px-6 py-3 5 w-[500px]"
+                        >
                             <div class="flex items-center">
                                 <div
                                     class="flex-1 px-3.5 py-2.5 bg-base-10 border border-base-30 rounded-l border-r-0 h-[44px]"
@@ -286,7 +270,10 @@ onUnmounted(() => {
                                 </div>
                             </div>
                         </td>
-                        <td class="px-6 py-3 5">
+                        <td
+                            :key="`action-${column.currency_id}`"
+                            class="px-6 py-3 5"
+                        >
                             <div class="flex items-center justify-center gap-4">
                                 <button
                                     ref="settingsButtonRef"

@@ -183,7 +183,8 @@
                 const formattedMonth = ('0' + month).slice(-2);
                 const formattedDay = ('0' + day).slice(-2);
                 const dateKey = `${year}-${formattedMonth}-${formattedDay}`;
-                return this.prices[dateKey];
+                return this.prices[dateKey] ? this.$store.packageStore.getConvertedPrice(this.prices[dateKey]) : '';
+                // return this.prices[dateKey];
             },
             initDate() {
                 let today;

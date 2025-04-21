@@ -23,12 +23,12 @@
         @if($customHeaders && $customHeaders->custom_scripts_body)
             {!! json_decode($customHeaders->custom_scripts_body) !!}
         @endif
-        <div class=" min-h-full  relative ">
+        <div class=" min-h-full  relative pb-40">
             <div id="main ">
             @yield('content')
         </div>
         @livewire("scroll-to-top")
-        <footer class="footer m-[var(--section-spacing)]">
+        <footer class="footer m-[var(--section-spacing)] absolute bottom-0 w-full">
             @livewire("footer")
         </footer>
         @livewireScripts

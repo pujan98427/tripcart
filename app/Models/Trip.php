@@ -5,6 +5,8 @@ namespace App\Models;
 use App\CacheService\TripCacheService;
 use App\Enums\PaymentStatusType;
 use App\Models\Tour\TourAltitudeChart;
+use App\Models\Tour\GlobalExcludes;
+use App\Models\Tour\GlobalIncludes;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -66,7 +68,10 @@ class Trip extends Model
         'package_type',
         'tour_label',
         'published_on',
-        'is_sticky'
+        'is_sticky',
+        'inclusion_type',
+        'exclude_type',
+        'altitude_chart_desc'
     ];
 
     protected $hidden = [
@@ -288,9 +293,22 @@ class Trip extends Model
         return $this->belongsToMany(RatingReview::class, 'rating_review_trips')
             ->withTimestamps();
     }
-
     public function altitudeCharts(): HasMany
     {
         return $this->hasMany(TourAltitudeChart::class, 'trip_id', 'id');
+    }
+    public function customCategory(): BelongsToMany
+    {
+        return $this->belongsToMany(CustomTourSubCategory::class, 'category_tours', 'trip_id', 'custom_tour_sub_category_id');
+    }
+
+    public function predefinedIncludes(): BelongsToMany
+    {
+        return $this->belongsToMany(GlobalIncludes::class, 'predefined_tour_includes', 'trip_id', 'global_include_id');
+    }
+
+    public function predefinedExcludes(): BelongsToMany 
+    {
+        return $this->belongsToMany(GlobalExcludes::class, 'predefined_tour_excludes', 'trip_id', 'global_exclude_id');
     }
 }

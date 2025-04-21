@@ -21,3 +21,7 @@ export async function getPlan() {
 export async function cancelSubscription(payload) {
     return await Api().post("/billing/cancel-subscription", payload);
 }
+
+export async function updateSubscriptionPlan(payload) {
+    return await Api().post("/billing/update-subscription", payload);
+}

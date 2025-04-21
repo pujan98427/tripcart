@@ -264,7 +264,7 @@
                                                 </label>
                                             </span>
 
-                                            @if ($paymentGateway->name == 'Stripe' || $paymentGateway->name == 'Authorize.Net' || $paymentGateway->name == 'Himalayan Bank')
+                                            @if ($paymentGateway->name == 'Stripe' || $paymentGateway->name == 'Authorize.Net' || $paymentGateway->name == 'Himalayan Bank' || $paymentGateway->name == 'Revolut')
                                                 <img loading="lazy" width="125" height="125"
                                                      class="max-h-125"
                                                      src="{{ asset('images/payment/payByCard.png') }}"
@@ -277,7 +277,7 @@
                                                      alt="nabil bank image" />
                                             @endif
 
-                                            @if ($paymentGateway->name == 'Xendit')
+                                            @if ($paymentGateway->name == 'Xendit' || $paymentGateway->name == 'Midtrans')
                                                 <img loading="lazy" width="185" height="28"
                                                     class="max-h-[28px] object-contain"
                                                     src="{{ asset('images/payment/payWithXendit.png') }}"
@@ -306,7 +306,9 @@
                                                 $paymentGateway->name != 'Himalayan Bank' &&
                                                 $paymentGateway->name != 'Xendit' &&
                                                 $paymentGateway->name != 'Global IME' &&
-                                                $paymentGateway->name != 'Razor Pay'
+                                                $paymentGateway->name != 'Razor Pay' &&
+                                                $paymentGateway->name != 'Revolut' &&
+                                                $paymentGateway->name != 'Midtrans'
                                             )
                                                 <img loading="lazy" width="32" height="32" class="max-h-32"
                                                      src="{{ asset($paymentGateway['icon']) }}"

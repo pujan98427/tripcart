@@ -58,7 +58,8 @@
                             <textarea type="hidden" id="blocksItinerary{{$itinerary_index}}" class="hidden" name="blocks"
                                       hidden>{{ $description }}</textarea>
                         </div>
-                        <div>
+                        @if($images_count > 0)
+                        <div class="itinerary-gallery">
                             <div class="relative ">
                                 <div
                                     class="sm:grid sm:grid-cols-3 max-[640px]:flex max-[640px]:item-center gap-2 max-[640px]:overflow-x-auto sm:overflow-hidden"
@@ -115,6 +116,7 @@
                                 @endif
                             </div>
                         </div>
+                        @endif
                         @if ($tripType!='single day' && ($meals->count() > 0 || $accommodation))
                             <div
                                 class="bg-[#F8F8F8] space-y-4 border border-[rgb(var(--base-color-30))] px-4 py-5 md:px-8 md:py-6 rounded-3xl mt-6"
@@ -183,67 +185,6 @@
         {{--        @if ($activeAccordion)--}}
         {{--        @endif--}}
     @endif
-
-    <style>
-        .itineraryAccordion .location-icon::after {
-            content: '';
-            position: absolute;
-            top: 6px;
-            width: 20px;
-            height: 20px;
-            background-color: #ffffff;
-            color: rgb(var(--primary-color-100));
-            z-index: 1;
-            left: -49px;
-            -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 12.5C13.6569 12.5 15 11.1569 15 9.5C15 7.84315 13.6569 6.5 12 6.5C10.3431 6.5 9 7.84315 9 9.5C9 11.1569 10.3431 12.5 12 12.5Z' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 22C14 18 20 15.4183 20 10C20 5.58172 16.4183 2 12 2C7.58172 2 4 5.58172 4 10C4 15.4183 10 18 12 22Z' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
-            mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 12.5C13.6569 12.5 15 11.1569 15 9.5C15 7.84315 13.6569 6.5 12 6.5C10.3431 6.5 9 7.84315 9 9.5C9 11.1569 10.3431 12.5 12 12.5Z' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 22C14 18 20 15.4183 20 10C20 5.58172 16.4183 2 12 2C7.58172 2 4 5.58172 4 10C4 15.4183 10 18 12 22Z' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
-            -webkit-mask-repeat: no-repeat;
-            mask-repeat: no-repeat;
-            -webkit-mask-size: contain;
-            mask-size: contain;
-        }
-
-        .itineraryAccordion .location-icon::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            width: 32px;
-            height: 32px;
-            background-position: center;
-            background-repeat: no-repeat;
-            border-radius: 9999px;
-            background-color: rgb(var(--primary-color-100));
-            background-size: contain;
-            z-index: 1;
-            left: -55px;
-        }
-
-        @media (min-width: 1024px) {
-            .itineraryAccordion .location-icon::after {
-                top: 2px;
-                width: 24px;
-                height: 24px;
-                left: -51px;
-            }
-
-            .itineraryAccordion .location-icon::before {
-                top: -10px;
-                width: 48px;
-                height: 48px;
-                left: -63px;
-            }
-        }
-        @media (min-width: 768px) {
-            .itinerary-infos {
-            & > div {
-                &:not(:last-child) {
-                    padding-right: 24px;
-                    border-right: 1px solid rgb(var(--base-color-30));
-                }
-            }
-        }
-        }
-    </style>
 </div>
 @push("scripts")
     <script>

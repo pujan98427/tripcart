@@ -61,8 +61,7 @@ class GlobalTripInfoController extends Controller
                 ]);
             }
         }
-        \Log::info('store FlushKey: '.$this->redisService->getKey());
-        $this->redisService->flushAll();
+        $this->redisService->flushAll('*', true);
     }
     /**
      * Update the specified resource in storage.
