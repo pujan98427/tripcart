@@ -190,10 +190,10 @@ async function fetchSavedFaqs(): void {
     }
 }
 
-onMounted(() => {
+onMounted(async () => {
     if (location.name === "trips-edit") {
         if (faqs.value[0] && faqs.value[0].title.trim() === "") {
-            fetchSavedFaqs();
+            await fetchSavedFaqs();
         }
     }
 
@@ -214,10 +214,10 @@ onUnmounted(() => {
 // Delete modal state
 const show_delete_modal = ref(false);
 const deletableItem = ref(null);
-const deletableItemIndex = ref(0);
-
+const deletableItemIndex = ref(null);
+const is_delete_loading = ref(false);
 // Show delete confirmation modal
-const deleteFaq = (item: any, index: number): void => {
+const deleteFaq = (item: any, index: any): void => {
     show_delete_modal.value = true;
     deletableItem.value = item;
     deletableItemIndex.value = index;
@@ -226,14 +226,22 @@ const deleteFaq = (item: any, index: number): void => {
 const confirmDelete = async () => {
     if (deletableItemIndex.value !== null) {
         try {
+            is_delete_loading.value = true;
             if(deletableItem?.value?.id){
                 const response = await deleteFaqItem(useTrip.getOldSlug, deletableItem.value.id);
+                // await fetchSavedFaqs();
+                faqs.value.splice(deletableItemIndex.value, 1); 
                 toast.success("FAQ deleted successfully");
+            }else{
+                faqs.value.splice(deletableItemIndex.value, 1);            
             }
-            faqs.value.splice(deletableItemIndex.value, 1);
-            show_delete_modal.value = false;
         } catch (error) {
             toast.error("Unable to delete FAQ.");
+        } finally {
+            is_delete_loading.value = false;
+            show_delete_modal.value = false;
+            deletableItem.value = null;
+            deletableItemIndex.value = null;
         }
     }
 };
@@ -418,6 +426,7 @@ function closeModal(): void {
                                 </div>
                                 <button
                                     class="text-alert-red hover:text-alert-red/80 mt-6"
+                                    :disabled="is_delete_loading"
                                     @click="deleteFaq(element,index)"
                                 >
                                     <DeleteSvg />
