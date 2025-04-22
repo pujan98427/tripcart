@@ -19,6 +19,10 @@ import { useRoute, useRouter } from "vue-router";
 import { getTripFaqs, checkTripExists } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
 import { getSelectedTools } from "@/editorjs/editorTools.ts";
+import CheckBox from "@/components/CheckBox.vue";
+import GlobeSvg from "@/svgs/GlobeSvg.vue";
+import GlobeMapSvg from "@/svgs/GlobeMapSvg.vue";
+import Modal from "@/components/Modal.vue";
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -27,6 +31,8 @@ const location = useRoute();
 const router = useRouter();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const { generalTrip,tripCheckerStack } = storeToRefs(useTrip);
+const globalFaqsModalToggle = ref(false);
+
 
 interface FAQ {
     id?: number;
@@ -220,6 +226,9 @@ watch(
     },
     { deep: true },
 );
+function closeModal(): void {
+    globalFaqsModalToggle.value = false;
+}
 </script>
 <template>
     <div>
@@ -234,8 +243,14 @@ watch(
                         {{ t("section_title") }}</label
                     >
                 </div>
-                <div class="flex-1">
+                <div class="flex-1 flex items-center gap-5">
                     <Input type="text" v-model="faqTitle" class="w-full" />
+                    <Button class="whitespace-nowrap inline-flex gap-2" @click="globalFaqsModalToggle = true">
+                        <span class="">
+                            <AddSvg />
+                        </span>
+                        Add FAQs in Bulk
+                    </Button>
                 </div>
             </div>
             <!-- field -->
@@ -264,6 +279,12 @@ watch(
                                                     {{ element.title }}
                                                 </span>
                                             </h3>
+                                        </template>
+                                        <template #action>
+                                            <router-link     :to="{ name: 'miscellaneous' }"  target="_blank"  class="text-secondary-100 transition-all duration-300 ease-in-out"
+                                               >
+                                                <GlobeMapSvg />
+                                            </router-link>
                                         </template>
                                         <div class="mt-6 space-y-4">
                                             <!-- field -->
@@ -304,49 +325,56 @@ watch(
                                                 </div>
                                             </div>
                                             <!-- field -->
-                                            <div>
+                                            
+                                            <div
+                                                class="flex flex-col items-start tablet-md:flex-row gap-4"
+                                            >
                                                 <div
-                                                    class="flex flex-col items-start tablet-md:flex-row gap-4"
+                                                    class="basis-[248px] inline-flex items-center gap-1.5"
                                                 >
-                                                    <div
-                                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                                    <label
+                                                        for="email_address"
+                                                        class="text-sm font-semibold text-base-100"
                                                     >
-                                                        <label
-                                                            for="email_address"
-                                                            class="text-sm font-semibold text-base-100"
-                                                        >
-                                                            {{ t("answer") }}
-                                                        </label>
-                                                    </div>
-                                                    <div class="flex-1 ">
-                                                        <div class="faq-editor">
-                                                            <Editor
-                                                                :note="
-                                                                    element.description
-                                                                "
-                                                                placeholder="Provide an answer"
-                                                                @saveNote="
-                                                                    (data) =>
-                                                                        saveDescription(
-                                                                            index,
-                                                                            data,
-                                                                        )
-                                                                "
-                                                                :tools="selectedEditorTools"
-                                                            />
-
-                                                        </div>
-                                                        <ValidationError
-                                                            :errors="
-                                                                errorMessage(
-                                                                    index,
-                                                                    'description',
-                                                                )
+                                                        {{ t("answer") }}
+                                                    </label>
+                                                </div>
+                                                <div class="flex-1 ">
+                                                    <div class="faq-editor">
+                                                        <Editor
+                                                            :note="
+                                                                element.description
                                                             "
+                                                            placeholder="Provide an answer"
+                                                            @saveNote="
+                                                                (data) =>
+                                                                    saveDescription(
+                                                                        index,
+                                                                        data,
+                                                                    )
+                                                            "
+                                                            :tools="selectedEditorTools"
                                                         />
+
                                                     </div>
+                                                    <ValidationError
+                                                        :errors="
+                                                            errorMessage(
+                                                                index,
+                                                                'description',
+                                                            )
+                                                        "
+                                                    />
                                                 </div>
                                             </div>
+                                            <div class="border-t border-base-30"></div>
+                                            <div class="">
+                                                <CheckBox secondaryColor="true" label="Add this to Global FAQs Library." />
+                                            </div>
+                                            <!-- <div class="">
+                                                <Checkbox secondaryColor="true" label="Added to Global FAQs Library" />
+                                            </div> -->
+                                            
                                         </div>
                                     </Accordion>
                                     <transition name="slide-up" appear v-else>
@@ -399,6 +427,27 @@ watch(
             Save & Continue
         </Button> -->
     </div>
+    <Modal
+        v-if="globalFaqsModalToggle"
+        :max-height="'max-height-auto'"
+        max-width="max-w-[920px]"
+        title="Global FAQs"
+        @closeModal="closeModal"
+    >
+        <div class="border-t border-base-30 mt-4 mb-6"></div>
+        <ul class="space-y-4">
+            <li v-for="faq in 10" >
+                <CheckBox label="What travel documents do I need, and do I require a visa for my destination?" />
+            </li>
+        </ul>
+        <div class="border-t border-base-30 my-5"></div>
+        <Button class="whitespace-nowrap inline-flex gap-2" >
+                        <span class="">
+                            <AddSvg />
+                        </span>
+                        FAQs
+                    </Button>
+    </Modal>
 </template>
 <style>
 .faqEmpty:empty:before {

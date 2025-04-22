@@ -22,10 +22,14 @@ watch(() => props.isActive, () => activeAccordion.value = props.isActive);
         <div class="flex justify-between items-center gap-4 cursor-pointer"  :class="class"
         @click="activeAccordion = !activeAccordion">
             <slot name="AccodionTitle"></slot>
-            <span class="text-base-50 transition-all duration-300 ease-in-out"
-                :class="activeAccordion ? 'rotate-0' : 'rotate-180'">
-                <ChevronDownSvg />
-            </span>
+            <div class="flex items-center gap-2.5">
+                <slot name="action"></slot>
+                <span class="text-base-50 transition-all duration-300 ease-in-out"
+                    :class="activeAccordion ? 'rotate-0' : 'rotate-180'">
+                    <ChevronDownSvg />
+                </span>
+
+            </div>
         </div>
         <transition enter-active-class="transition ease-out duration-100"
                 enter-from-class="transform opacity-0 scale-95"

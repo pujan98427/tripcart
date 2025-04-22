@@ -4,6 +4,7 @@ interface PropsInterface {
     cssClass?: string;
     checked?: boolean;
     modelValue?: Object | boolean | string | number;
+    secondaryColor?: boolean;
 }
 
 const props = defineProps<PropsInterface>();
@@ -17,6 +18,7 @@ const unique: string = Math.random().toString(36).slice(2);
         <span class="inline-flex items-center">
             <input
                 class="hidden simple-checkbox"
+                :class="props.secondaryColor ? 'secondary-color' : ''"
                 type="checkbox"
                 @change="$emit('update:modelValue', $event.target.checked)"
                 :value="unique"
