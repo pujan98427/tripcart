@@ -115,7 +115,7 @@ async function addCustomScripts() {
                                         class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
                                         for="coupon_code"
                                     >
-                                        Enable JQuery
+                                        Load jQuery Library
                                         <span
                                             class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                         >
@@ -124,7 +124,7 @@ async function addCustomScripts() {
                                                 class="!z-[99999]"
                                                 :centerMode="true"
                                             >
-                                                Enable JQuery to load jQuery library, for custom scripts that depend on jQuery functionality.
+                                                This option loads the jQuery library to ensure any scripts that depend on it run smoothly.
                                             </ToolTip>
                                         </span>
                                     </label>
