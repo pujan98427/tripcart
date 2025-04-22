@@ -1,5 +1,6 @@
 @extends("layouts.master", ["class" => "category"])
 
+@push("styles")
 <style>
     :root {
         --section-spacing: 40px 0 0 0;
@@ -25,7 +26,7 @@
         color: rgb(var(--primary-color-100));
     }
 </style>
-
+@endpush
 @section('meta')
     @include('frontend.partials.meta-headers', ['section_title' => ucwords($category->title)])
 @endsection
