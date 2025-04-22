@@ -88,17 +88,17 @@ class FaqController extends Controller
 
     public function destroy($slug, $faqId)
     {
-        $trip = Trip::with(['faqs'=>function($query) use ($faqId){
+        $trip = Trip::with(['faqs' => function($query) use ($faqId) {
             $query->where('faqable_id', $faqId);
-        },'faqs.faqable'])->filterByUserAgency()->where('slug', $slug)->first();
+        }, 'faqs.faqable'])->filterByUserAgency()->where('slug', $slug)->first();
 
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
         }
-        $faqs = collect($trip->faqs);
-        $faqs->each(function($faqable) use ($faqId){
+
+        $trip->faqs->each(function($faqable) use ($faqId) {
             TripFaq::where('id', $faqable->id)->delete();
-            if($faqable->faqable->type != 'global-faq'){
+            if ($faqable->faqable->type !== 'global-faq') {
                 Faq::where('id', $faqId)->delete();
             }
         });
