@@ -19,7 +19,7 @@ class FaqController extends Controller
     {
         $trip = Trip::with(['faqs.faqable'])
             ->where('slug', $slug)
-            ->where('agency_id', userAgency('id'))
+            ->filterByUserAgency()
             ->where('initial_factory', false)
             ->first(['id', 'faq_section_title']);
 

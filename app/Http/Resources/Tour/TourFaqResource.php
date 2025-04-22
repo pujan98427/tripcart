@@ -20,6 +20,7 @@ class TourFaqResource extends JsonResource
         }
 
         return [
+            'id'          => $faq->id,
             'title'       => $faq->title,
             'description' => json_decode($faq->description),
             'type'        => $faq->type,
