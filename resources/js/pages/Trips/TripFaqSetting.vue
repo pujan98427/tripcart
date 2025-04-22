@@ -92,7 +92,7 @@ const checkIfTripExists = async (slug = "") => {
         console.log(error);
     }
 };
-function save(payload:any): void {
+const save = async (payload:any) => {
     let canEmit = true;
     let isCatchError = false;
     let showToast = true;
@@ -140,7 +140,8 @@ function save(payload:any): void {
             } else {
                 toast.error("Unable to save FAQ.");
             }
-        }).finally(() => {
+        }).finally(async () => {
+            await fetchSavedFaqs();
             useTrip.$resetLoading()
             if (canEmit && !isCatchError) {
                 emitEvent('tripSavedEventHandler');
@@ -229,7 +230,6 @@ const confirmDelete = async () => {
             is_delete_loading.value = true;
             if(deletableItem?.value?.id){
                 const response = await deleteFaqItem(useTrip.getOldSlug, deletableItem.value.id);
-                // await fetchSavedFaqs();
                 faqs.value.splice(deletableItemIndex.value, 1); 
                 toast.success("FAQ deleted successfully");
             }else{
@@ -447,6 +447,7 @@ function closeModal(): void {
                         v-if="show_delete_modal"
                         @confirmDelete="confirmDelete"
                         @cancelDelete="show_delete_modal = false"
+                        :submitting="is_delete_loading"
                     />
                 </transition>
             </template>
