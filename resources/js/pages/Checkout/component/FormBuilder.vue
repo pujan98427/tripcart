@@ -9,6 +9,7 @@ import { ref } from "vue";
 
 const store = useFormBuilderStore();
 const showSettings = ref(false);
+const highlightedColumn = ref({ rowId: null, columnId: null });
 
 const handleFieldClick = (field) => {
     store.setSelectedField(field);
@@ -23,11 +24,31 @@ const handleDrop = (event, rowId, columnId) => {
     event.preventDefault();
     const element = JSON.parse(event.dataTransfer.getData("text/plain"));
     store.addField(rowId, columnId, element.type);
+    highlightedColumn.value = { rowId: null, columnId: null }; // Reset highlight
 };
 
-const handleDragOver = (event) => {
+const handleDragOver = (event, rowId, columnId) => {
     event.preventDefault();
+    highlightedColumn.value = { rowId, columnId }; // Set highlight
 };
+
+const handleDragLeave = (event, rowId, columnId) => {
+    event.preventDefault();
+    if (
+        highlightedColumn.value.rowId === rowId &&
+        highlightedColumn.value.columnId === columnId
+    ) {
+        highlightedColumn.value = { rowId: null, columnId: null }; // Reset highlight
+    }
+};
+
+const FieldElementsAttributes = [
+    { label: "Fields", value: "fields", key: "fields" },
+    { label: "Options", value: "options", key: "options" },
+];
+const currentIntegration = ref(
+    FieldElementsAttributes.find((item) => item.key === "fields"),
+);
 </script>
 
 <template>
@@ -47,7 +68,6 @@ const handleDragOver = (event) => {
                                 @click="store.addColumn(row.id)"
                                 class="inline-block relative group text-primary-100 hover:text-primary-100/90 cursor-pointer"
                             >
-                                
                                 <CirclePlusFilledSvg />
                                 <span
                                     class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
@@ -96,16 +116,23 @@ const handleDragOver = (event) => {
                         <div
                             v-for="column in row.columns"
                             :key="column.id"
-                            class="min-h-[100px] bg-white p-4 rounded relative border hover:border-primary-100"
-                            @dragover="handleDragOver"
+                            class="min-h-[100px] bg-white p-4 rounded relative border hover:border-primary-100 transition-all duration-200"
+                            :class="{
+                                'border-primary-100 ':
+                                    highlightedColumn.rowId === row.id &&
+                                    highlightedColumn.columnId === column.id,
+                            }"
+                            @dragover="
+                                handleDragOver($event, row.id, column.id)
+                            "
+                            @dragleave="
+                                handleDragLeave($event, row.id, column.id)
+                            "
                             @drop="handleDrop($event, row.id, column.id)"
                         >
-                            
                             <span
-                                class="inline-block  group absolute top-3.5 right-4 text-alert-red hover:text-alert-red/90 cursor-pointer"
-                                @click="
-                                        store.removeColumn(row.id, column.id)
-                                    "
+                                class="inline-block group absolute top-3.5 right-4 text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                @click="store.removeColumn(row.id, column.id)"
                             >
                                 <DeleteSvg />
                                 <span
@@ -122,7 +149,7 @@ const handleDragOver = (event) => {
                                 <div
                                     v-for="field in column.fields"
                                     :key="field.id"
-                                    class=" hover:shadow-md transition-shadow"
+                                    class=""
                                     @click="handleFieldClick(field)"
                                 >
                                     <div class="mb-2">
@@ -183,18 +210,34 @@ const handleDragOver = (event) => {
             </div>
         </div>
         <!-- Input List Column -->
-        <div class="col-span-5 bg-gray-50 p-4 rounded-lg">
-            <h3 class="text-lg font-semibold mb-4">Form Elements</h3>
-            <div class="space-y-2">
+        <div class="col-span-5 bg-base-10 space-y-4 p-4 rounded-lg">
+            <nav aria-label="Tabs" class="-mb-px flex self-end ">
+                <button
+                    v-for="(item, index) in FieldElementsAttributes"
+                    :key="`tab-${index}`"
+                    @click.prevent="currentIntegration = item"
+                    :class="[
+                        currentIntegration.key == item.key
+                            ? 'bg-primary-100 text-white'
+                            : '  hover:bg-primary-100 bg-white text-base-80 hover:text-white ',
+                        'items-center flex-1 text-center shadow-1 first:rounded-l-md last:rounded-r-md px-3 py-3.5 text-sm font-medium transition-all duration-300 ease-in-out',
+                    ]"
+                >
+                    {{ item.label }}
+                </button>
+            </nav>
+            <div class="space-y-2 grid grid-cols-2 gap-2">
                 <div
                     v-for="element in store.formElements"
                     :key="element.type"
-                    class="p-3 bg-white rounded border cursor-move hover:shadow-md transition-shadow"
+                    class="p-3 bg-white rounded border cursor-move group hover:bg-primary-100 hover:border-primary-100 hover:text-white "
                     draggable="true"
                     @dragstart="handleDragStart($event, element)"
                 >
                     <div class="flex items-center gap-2">
-                        <span class="text-gray-500">{{ element.icon }}</span>
+                        <span class="text-gray-500 group-hover:text-white" >
+                            <component :is="element.icon" />
+                        </span>
                         <span>{{ element.label }}</span>
                     </div>
                 </div>
@@ -212,4 +255,3 @@ const handleDragOver = (event) => {
         </div>
     </div>
 </template>
-

@@ -1,14 +1,22 @@
+import CheckboxSvg from "@/svgs/CheckboxSvg.vue";
+import CursorBoxSvg from "@/svgs/CursorBoxSvg.vue";
+import NumberSvg from "@/svgs/NumberSvg.vue";
+import RadioButtonSvg from "@/svgs/RadioButtonSvg.vue";
+import TextIndentationSvg from "@/svgs/TextIndentationSvg.vue";
+import TextSvg from "@/svgs/TextSvg.vue";
+import TextInputSvg from "@/svgs/TextInputSvg.vue";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 
 export const useFormBuilderStore = defineStore("formBuilder", () => {
     const formElements = ref([
-        { type: "text", label: "Text Input", icon: "text" },
-        { type: "email", label: "Email Input", icon: "email" },
-        { type: "select", label: "Select", icon: "select" },
-        { type: "checkbox", label: "Checkbox", icon: "checkbox" },
-        { type: "radio", label: "Radio", icon: "radio" },
-        { type: "textarea", label: "Textarea", icon: "textarea" },
+        { type: "text", label: "Text Input", icon: TextSvg },
+        { type: "number", label: "Number Input", icon: NumberSvg },
+        { type: "select", label: "Select", icon: CursorBoxSvg },
+        { type: "checkbox", label: "Checkbox", icon: CheckboxSvg },
+        { type: "radio", label: "Radio", icon: RadioButtonSvg },
+        { type: "textarea", label: "Textarea", icon: TextInputSvg },
+        { type: "paragraph", label: "Paragraph", icon: TextIndentationSvg },
     ]);
 
     const formRows = ref([]);
