@@ -143,6 +143,10 @@ export async function getTripFaqs(tripSlug) {
     return await Api().get(`/trip/${tripSlug}/faqs`);
 }
 
+export async function deleteFaqItem(tripSlug, faqId) {
+    return await Api().delete(`/trip/${tripSlug}/faqs/${faqId}`);
+}
+
 export async function getTripMap(tripSlug) {
     return await Api().get(`/trip/${tripSlug}/get-trip-map`);
 }

@@ -45,31 +45,25 @@ class FaqController extends Controller
         updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
         try {
             DB::beginTransaction();
-
-            $faqs = $trip->faqs()->get();
-
-            $faqs->each(function ($faq) {
-                $faq->faqable_type::where('id', $faq->id)->delete();
-                $faq->delete();
-            });
-
-            $index = 1;
-            foreach ($request->faqs as $faq) {
-                $persistedFaq = Faq::create([
-                    'title' => $faq['title'],
-                    'description' => in_array($faq['description'], [null, '']) ? null : json_encode($faq['description']),
+            foreach ($request->faqs as $index => $faq) {
+                $persistedFaq = Faq::updateOrCreate([
+                    'id' => $faq['id']??null,
                     'agency_id' => userAgency('id'),
+                ],
+                [
+                    'title' => $faq['title'],
+                    'description' => in_array($faq['description'], [null, '']) ? null : json_encode($faq['description']),                    
                     'type' => $faq['type'],
                     'user_id' => auth()->id(),
                 ]);
 
-                TripFaq::create([
+                TripFaq::updateOrCreate([
                     'trip_id' => $trip->id,
                     'faqable_type' => Faq::class,
                     'faqable_id' => $persistedFaq->id,
-                    'order' => $index
+                ],[
+                    'order' => $index + 1
                 ]);
-                $index++;
             }
 
             $trip->faq_section_title = $request->title;
@@ -92,9 +86,22 @@ class FaqController extends Controller
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
-    public function destroy(TripFaq $faq): JsonResponse
+    public function destroy($slug, $faqId)
     {
-        $faq->delete();
+        $trip = Trip::with(['faqs'=>function($query) use ($faqId){
+            $query->where('faqable_id', $faqId);
+        },'faqs.faqable'])->filterByUserAgency()->where('slug', $slug)->first();
+
+        if (!$trip) {
+            return ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
+        }
+        $faqs = collect($trip->faqs);
+        $faqs->each(function($faqable) use ($faqId){
+            TripFaq::where('id', $faqable->id)->delete();
+            if($faqable->faqable->type != 'global-faq'){
+                Faq::where('id', $faqId)->delete();
+            }
+        });
 
         return ApiResponse::noContent();
     }

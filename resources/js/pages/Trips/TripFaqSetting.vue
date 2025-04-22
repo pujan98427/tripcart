@@ -16,13 +16,14 @@ import messages from "@/lang/tripFaq.json";
 import useLocalization from "@/composables/useLocalization";
 import Editor from "@/components/Editor.vue";
 import { useRoute, useRouter } from "vue-router";
-import { getTripFaqs, checkTripExists } from "@/services/trip";
+import { getTripFaqs, checkTripExists, deleteFaqItem } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
 import { getSelectedTools } from "@/editorjs/editorTools.ts";
 import CheckBox from "@/components/CheckBox.vue";
 import GlobeSvg from "@/svgs/GlobeSvg.vue";
 import GlobeMapSvg from "@/svgs/GlobeMapSvg.vue";
 import Modal from "@/components/Modal.vue";
+import DeleteModal from "@/components/DeleteModal.vue";
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -210,9 +211,32 @@ onUnmounted(() => {
     useTrip.$resetLoading()
 });
 
-function deleteFaq(index: number | string): void {
-    faqs.value = faqs.value.filter((faq, __index) => __index !== index);
-}
+// Delete modal state
+const show_delete_modal = ref(false);
+const deletableItem = ref(null);
+const deletableItemIndex = ref(0);
+
+// Show delete confirmation modal
+const deleteFaq = (item: any, index: number): void => {
+    show_delete_modal.value = true;
+    deletableItem.value = item;
+    deletableItemIndex.value = index;
+};
+// Confirm delete action
+const confirmDelete = async () => {
+    if (deletableItemIndex.value !== null) {
+        try {
+            if(deletableItem?.value?.id){
+                const response = await deleteFaqItem(useTrip.getOldSlug, deletableItem.value.id);
+                toast.success("FAQ deleted successfully");
+            }
+            faqs.value.splice(deletableItemIndex.value, 1);
+            show_delete_modal.value = false;
+        } catch (error) {
+            toast.error("Unable to delete FAQ.");
+        }
+    }
+};
 
 const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
 
@@ -394,7 +418,7 @@ function closeModal(): void {
                                 </div>
                                 <button
                                     class="text-alert-red hover:text-alert-red/80 mt-6"
-                                    @click="deleteFaq(index)"
+                                    @click="deleteFaq(element,index)"
                                 >
                                     <DeleteSvg />
                                 </button>
@@ -402,6 +426,20 @@ function closeModal(): void {
                         </template>
                     </draggable>
                 </transition-group>
+                <transition
+                    enter-active-class="transition ease-out duration-100"
+                    enter-from-class="transform opacity-0 scale-95"
+                    enter-to-class="transform opacity-100 scale-100"
+                    leave-active-class="transition ease-in duration-75"
+                    leave-from-class="transform opacity-100 scale-100"
+                    leave-to-class="transform opacity-0 scale-95"
+                >
+                    <DeleteModal
+                        v-if="show_delete_modal"
+                        @confirmDelete="confirmDelete"
+                        @cancelDelete="show_delete_modal = false"
+                    />
+                </transition>
             </template>
         </div>
         <ButtonOutline
