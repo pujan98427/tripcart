@@ -372,7 +372,7 @@ onMounted(() => {
             </div>
             <div class="border-t border-base-20 mt-7 mb-8"></div>
             <div class="space-y-5 max-w-[1139px] mx-auto px-8">
-                <AlertBox v-if="agencyCurrency.exchange_rate_base_currency_id != agencyCurrency.currency_id">Since you have updated the default currency, please click on the "Update Rates" button to refresh the currency conversion values.</AlertBox>
+                <AlertBox v-if="(agencyCurrency.exchange_rate_base_currency_id != null) && (agencyCurrency.exchange_rate_base_currency_id != agencyCurrency.currency_id)">Since you have updated the default currency, please click on the "Update Rates" button to refresh the currency conversion values.</AlertBox>
 
                 <div class="flex items-center justify-between flex-wrap gap-4">
                     <h3 class="text-base-100 font-semibold">
