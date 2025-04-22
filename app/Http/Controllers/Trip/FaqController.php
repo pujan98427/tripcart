@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\FaqRequest;
+use App\Http\Resources\Tour\TourFaqResource;
 use App\Models\Faq;
 use App\Models\Trip;
 use App\Models\TripFaq;
@@ -16,28 +17,20 @@ class FaqController extends Controller
 {
     public function index(string $slug)
     {
-        $trip = Trip::with('faqs')
+        $trip = Trip::with(['faqs.faqable'])
             ->where('slug', $slug)
             ->where('agency_id', userAgency('id'))
-            ->where('initial_factory', 0)
+            ->where('initial_factory', false)
             ->first(['id', 'faq_section_title']);
 
-        $faqs = collect();
-
-        $trip->faqs->each(function ($tripFaq) use (&$faqs) {
-            $faq = $tripFaq->faqable_type::where('id', $tripFaq->faqable_id)->first();
-
-            $faqs->push([
-                'title' => $faq->title,
-                'description' => json_decode($faq->description),
-                'type' => $faq->type
-            ]);
-        });
+        if (!$trip) {
+            return response()->json(['error' => 'Trip not found'], 404);
+        }
 
         return response()->json([
-            'faqs' => $faqs,
-            'title' => $trip->faq_section_title
-        ], 200);
+            'title' => $trip->faq_section_title,
+            'faqs'  => TourFaqResource::collection($trip->faqs)->resolve(),
+        ]);
     }
 
     public function store(string $slug, FaqRequest $request): JsonResponse
