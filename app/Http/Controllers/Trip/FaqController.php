@@ -9,12 +9,17 @@ use App\Models\Faq;
 use App\Models\Trip;
 use App\Models\TripFaq;
 use App\Response\ApiResponse;
+use App\CacheService\TripCacheService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 
 class FaqController extends Controller
 {
+    protected $tripCacheService;
+    public function __construct(TripCacheService $tripCacheService){
+        $this->tripCacheService = $tripCacheService;
+    }
     public function index(string $slug)
     {
         $trip = Trip::with(['faqs.faqable'])
@@ -102,6 +107,8 @@ class FaqController extends Controller
                 Faq::where('id', $faqId)->delete();
             }
         });
+
+        $this->tripCacheService->resetCache($trip);
 
         return ApiResponse::noContent();
     }
