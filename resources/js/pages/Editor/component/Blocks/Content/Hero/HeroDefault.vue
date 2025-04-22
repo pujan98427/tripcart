@@ -20,6 +20,9 @@ interface Styles {
     headingFontSize: string;
     descriptionFontSize: string;
     selector: string;
+    animation: string;
+    animationSpeed: string;
+    animationDelay: string;
 }
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
@@ -49,6 +52,9 @@ const styles = reactive<Styles>({
             ? props.style_settings[1].options["description"].value + "px"
             : "16px",
     selector: ".hero-section",
+    animation: props.style_settings && props.style_settings[2] && props.style_settings[2].value ? props.style_settings[2].value : "none",
+    animationSpeed: props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : "none",
+    animationDelay: props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : "none",
 });
 
 watch(props, () => {
@@ -70,6 +76,9 @@ watch(props, () => {
         props.style_settings[1].options
             ? props.style_settings[1].options["description"].value + "px"
             : "16px";
+    styles.animation = props.style_settings && props.style_settings[2] && props.style_settings[2].value ? props.style_settings[2].value : "none";
+    styles.animationSpeed = props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : "none";
+    styles.animationDelay = props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : "none";
 }, { deep: true });
 // const getYouTubeVideoId = (url) => {
 //     const match = url.match(/(?:youtube\.com\/(?:embed|watch\?v=|v\/|.+\?v=|.+\/)|youtu\.be\/)([^"&?\/\s]{11})/);
@@ -213,6 +222,10 @@ const overlayComputed = computed(() => {
                     <div class="relative max-w-[634px] hero-alignment" style="">
                         <h2
                             class="!text-white text-5xl md:[font-size:var(--headingFontSize,64px)]  font-bold md:leading-[1.18] title"
+                            :class="[`${styles.animation}-animations`, `animation-duration-${styles.animationSpeed}`]"
+                            :style="{
+                                '--animation-delay': styles.animationDelay
+                            }"
                             v-if="
                                 props.layout_settings &&
                                 props.layout_settings[1] &&

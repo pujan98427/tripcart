@@ -46,17 +46,29 @@
             /* Smooth transition duration and easing */
         }
 
-        [class*="animations"] {
+        [class*="animation"] {
             transition-property: opacity, transform, filter;
-            transition-duration: 1s;
-            animation-duration: 1s;
-            animation-delay: 0.2s;
+            transition-duration: var(--transition-duration);
+            animation-duration: var(--animation-duration);
+            animation-delay: var(--animation-delay);
             animation-iteration-count: 1;
             animation-fill-mode: forwards;
             opacity: 0;
         }
 
-        .fade-in-animations.animate-visible {
+        .animation-duration-slow {
+            --animation-duration: 0.3s;
+        }
+
+        .animation-duration-fast {
+            --animation-duration: 0.6s;
+        }
+
+        .animation-delay-medium {
+            --animation-duration: 1.5s;
+        }
+
+        .fade_in-animation.animate-visible {
             transform-origin: 50% 50%;
             animation-timing-function: cubic-bezier(0.25,0.1,0,1);
             animation-name: fade-in;
@@ -65,17 +77,17 @@
         @keyframes fade-in {
             0% {
                 opacity: 0;
-                /* filter: blur(5px); */
+                filter: blur(5px);
                 transform: translate(0px, 6.25rem);
             }
             100% {
                 opacity: 1;
-                /* filter: blur(0); */
+                filter: blur(0);
                 transform: translate(0px, 0px);
             }
         }
 
-        .zoom-in-animations.animate-visible {
+        .zoom_in-animation.animate-visible {
             animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
             animation-name: zoom-in;
         }
@@ -104,7 +116,7 @@
 @endsection
 @push('scripts')
 <script>
-        const animationClasses = ['[class*="animations"]', ".clipIn"];
+    const animationClasses = ['[class*="animation"]', ".clipIn"];
 
     function scrollTrigger(selector, options = {}) {
     const elements = [];
