@@ -176,6 +176,7 @@
                         loading="lazy"
                         src="/{{ $whatsapp_info->galleryable->image->full_path }}"
                         class="block rounded-full h-14 w-14 aspect-square object-cover mx-auto"
+                        alt="{{ $whatsapp_info->galleryable->image->alt }}"
                         width="{{ $whatsapp_info->galleryable->image->width }}"
                         height="{{ $whatsapp_info->galleryable->image->height }}"
                     />
@@ -212,6 +213,7 @@
                 class="block rounded-full h-14 w-14 aspect-square object-cover mx-auto"
                 width="{{ $whatsapp_info->galleryable->image->width }}"
                 height="{{ $whatsapp_info->galleryable->image->height }}"
+                alt="{{ $whatsapp_info->galleryable->image->alt }}"
             />
             @endif
             @if ($whatsapp_info->name)
