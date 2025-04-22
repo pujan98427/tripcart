@@ -498,7 +498,7 @@ const saveNote = (note) => {
                                                     >
                                                         <img
                                                             :src="
-                                                                destination.thumbnail
+                                                                destination.image
                                                             "
                                                             alt="Destination image"
                                                             class="w-10 h-10 object-cover rounded-lg"

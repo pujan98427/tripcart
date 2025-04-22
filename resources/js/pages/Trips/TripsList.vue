@@ -480,7 +480,7 @@ const fetchDestinations = async () => {
                                                                 ] = false
                                                             "
                                                             :src="
-                                                                trip.thumbnail
+                                                                trip.image
                                                             "
                                                             :alt="trip.name"
                                                             class="w-10 h-10 object-cover rounded-lg"

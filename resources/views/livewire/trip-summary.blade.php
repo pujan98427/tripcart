@@ -1,4 +1,4 @@
-<div x-data="{ tripType: @entangle('type') }" class="space-y-6"
+<div x-data="{ tripType: @entangle('type') }" class="space-y-6 trip-summary-component"
     :class="{
         '  md:flex-[0_0_380px] md:h-full  hidden lg:block ': tripType === 'desktop',
         '': !(tripType === 'desktop')
