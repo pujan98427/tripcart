@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Input from "@/components/Input.vue";
 import FieldSettings from "@/pages/Checkout/component/FieldSettings.vue";
 import { useFormBuilderStore } from "@/store/formBuilder";
 import CirclePlusFilledSvg from "@/svgs/CirclePlusFilledSvg.vue";
@@ -95,17 +96,13 @@ const handleDragOver = (event) => {
                         <div
                             v-for="column in row.columns"
                             :key="column.id"
-                            class="min-h-[100px] bg-white p-4 rounded border"
+                            class="min-h-[100px] bg-white p-4 rounded relative border hover:border-primary-100"
                             @dragover="handleDragOver"
                             @drop="handleDrop($event, row.id, column.id)"
                         >
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="text-sm text-gray-500"
-                                    >Column</span
-                                >
-                                
-                                <span
-                                class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
+                            
+                            <span
+                                class="inline-block  group absolute top-3.5 right-4 text-alert-red hover:text-alert-red/90 cursor-pointer"
                                 @click="
                                         store.removeColumn(row.id, column.id)
                                     "
@@ -120,13 +117,12 @@ const handleDragOver = (event) => {
                                     Delete
                                 </span>
                             </span>
-                            </div>
 
                             <div class="space-y-4">
                                 <div
                                     v-for="field in column.fields"
                                     :key="field.id"
-                                    class="p-4 bg-gray-50 rounded border cursor-pointer hover:shadow-md transition-shadow"
+                                    class=" hover:shadow-md transition-shadow"
                                     @click="handleFieldClick(field)"
                                 >
                                     <div class="mb-2">
@@ -137,13 +133,13 @@ const handleDragOver = (event) => {
                                                 field.label || "Untitled Field"
                                             }}
                                         </label>
-                                        <input
+                                        <Input
                                             v-if="field.type === 'text'"
                                             type="text"
                                             :placeholder="field.placeholder"
                                             class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
                                         />
-                                        <input
+                                        <Input
                                             v-else-if="field.type === 'email'"
                                             type="email"
                                             :placeholder="field.placeholder"
