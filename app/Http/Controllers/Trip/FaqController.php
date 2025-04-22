@@ -10,6 +10,7 @@ use App\Models\Trip;
 use App\Models\TripFaq;
 use App\Response\ApiResponse;
 use App\CacheService\TripCacheService;
+use App\Http\Resources\Tour\GlobalFaqResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
@@ -31,10 +32,11 @@ class FaqController extends Controller
         if (!$trip) {
             return response()->json(['error' => 'Trip not found'], 404);
         }
-
+        $globalFaqs = Faq::userAgency()->globalFaq()->orderBy('order')->get();
         return response()->json([
             'title' => $trip->faq_section_title,
             'faqs'  => TourFaqResource::collection($trip->faqs)->resolve(),
+            'globalFaqs' => GlobalFaqResource::collection($globalFaqs)->resolve()
         ]);
     }
 

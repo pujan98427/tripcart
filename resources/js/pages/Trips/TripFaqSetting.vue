@@ -48,7 +48,7 @@ interface FaqSubtitle {
     type: string;
 }
 
-const { faqs, faqTitle }: { faqs: Array<FAQ | FaqSubtitle>; faqTitle: string } =
+const { faqs, faqTitle, globalFaqs, selectedGlobalFaqs }: { faqs: Array<FAQ | FaqSubtitle>; faqTitle: string, globalFaqs: Array<FAQ>, selectedGlobalFaqs: Array<FAQ> } =
     storeToRefs(useTrip);
 
 interface FAQError {
@@ -108,7 +108,7 @@ const save = async (payload:any) => {
 
     // filtering the empty fields data of faqs and just saving the faqs and subtitles whose required field values are not empty
     faqs.value = faqs.value.filter((faq) => {
-        if (faq.type === "faq") {
+        if (["faq", "global-faq"].includes(faq.type)) {
             return (
                 faq.description &&
                 faq.description.blocks.length > 0 &&
@@ -186,6 +186,7 @@ async function fetchSavedFaqs(): void {
         if (savedFaqs.length) {
             faqs.value = savedFaqs;
         }
+        globalFaqs.value = response.data.globalFaqs;
     } catch (error) {
         toast.error("Unable to load the faqs");
     }
@@ -246,6 +247,28 @@ const confirmDelete = async () => {
     }
 };
 
+const toggleGlobalFaq = (faqId: number): void => {
+    const index = selectedGlobalFaqs.value.indexOf(faqId);
+    index !== -1 ? selectedGlobalFaqs.value.splice(index, 1) : selectedGlobalFaqs.value.push(faqId);
+};
+
+function addGlobalFaqs(): void {
+    if(selectedGlobalFaqs.value?.length){
+        selectedGlobalFaqs.value.forEach(faqId => {
+            const faq = globalFaqs.value.find(faq => faq.id === faqId);
+            if(faq){
+                faqs.value.push({
+                    id: faqId,
+                    title: faq.question,
+                    description: faq.answer,
+                    type: "global-faq",
+                });
+            }
+        });
+        globalFaqsModalToggle.value = false;
+    }
+}
+
 const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
 
 watch(
@@ -300,7 +323,7 @@ function closeModal(): void {
                                 <div
                                     class="border border-base-30 flex-1 shadow-1 rounded p-5"
                                 >
-                                    <Accordion v-if="element.type === 'faq'">
+                                    <Accordion v-if="['faq', 'global-faq'].includes(element.type)">
                                         <template #AccodionTitle>
                                             <h3 class="flex items-center gap-3">
                                                 <span
@@ -484,17 +507,17 @@ function closeModal(): void {
     >
         <div class="border-t border-base-30 mt-4 mb-6"></div>
         <ul class="space-y-4">
-            <li v-for="faq in 10" >
-                <CheckBox label="What travel documents do I need, and do I require a visa for my destination?" />
+            <li v-for="(globalFaq, faqIndex) in globalFaqs" :key="faqIndex" >
+                <CheckBox :label="globalFaq.question" @click.prevent="toggleGlobalFaq(globalFaq.id)" :checked="selectedGlobalFaqs.includes(globalFaq.id)" />
             </li>
         </ul>
         <div class="border-t border-base-30 my-5"></div>
-        <Button class="whitespace-nowrap inline-flex gap-2" >
-                        <span class="">
-                            <AddSvg />
-                        </span>
-                        FAQs
-                    </Button>
+        <Button @click="addGlobalFaqs" class="whitespace-nowrap inline-flex gap-2" >
+            <span class="">
+                <AddSvg />
+            </span>
+            FAQs
+        </Button>
     </Modal>
 </template>
 <style>
