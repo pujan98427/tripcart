@@ -20,7 +20,6 @@ import { getTripFaqs, syncFaqToGlobal, createGlobalFaq, checkTripExists, deleteF
 import { useEventBus } from '@/eventBus';
 import { getSelectedTools } from "@/editorjs/editorTools.ts";
 import CheckBox from "@/components/CheckBox.vue";
-import GlobeSvg from "@/svgs/GlobeSvg.vue";
 import GlobeMapSvg from "@/svgs/GlobeMapSvg.vue";
 import Modal from "@/components/Modal.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
@@ -178,6 +177,15 @@ function errorMessage(index: number, field: string): Array<string | null> {
 
 function saveDescription(index: number | string, data: object): void {
     faqs.value[index].description = data;
+    trackChanges(index);
+}
+
+const trackChanges = (index: number | string): void => {
+    const faq = faqs.value[index];
+    if(faq?.id && faq.type === 'global-faq'){
+        faqs.value[index].id = null;
+        faqs.value[index].type = 'faq';
+    }
 }
 
 async function fetchSavedFaqs(): void {
@@ -414,6 +422,7 @@ const faqToGlobal = async (faq: any, index: number) => {
                                                                 element.title
                                                             "
                                                             placeholder="Provide a question"
+                                                            @input="trackChanges(index)"
                                                         />
                                                         <ValidationError
                                                             :errors="

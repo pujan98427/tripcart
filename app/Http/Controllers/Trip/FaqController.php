@@ -52,6 +52,10 @@ class FaqController extends Controller
         updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
         try {
             DB::beginTransaction();
+            $globalFaqIds = collect($request->faqs)->whereNotNull('id')->pluck('id')->toArray();
+            if(count($globalFaqIds)){
+                TripFaq::where('trip_id', $trip->id)->where('faqable_type', Faq::class)->whereNotIn('faqable_id', $globalFaqIds)->delete();
+            }
             foreach ($request->faqs as $index => $faq) {
                 $persistedFaq = Faq::updateOrCreate([
                     'id' => $faq['id']??null,
@@ -81,7 +85,6 @@ class FaqController extends Controller
             return ApiResponse::created('Created successfully');
         } catch (\Exception $e) {
             DB::rollBack();
-
             return ApiResponse::error(message: 'Unable to save/update trip faqs.', statusCode: 400);
         }
     }
