@@ -147,6 +147,14 @@ export async function deleteFaqItem(tripSlug, faqId) {
     return await Api().delete(`/trip/${tripSlug}/faqs/${faqId}`);
 }
 
+export async function syncFaqToGlobal(tripSlug, faqId) {
+    return await Api().post(`/trip/${tripSlug}/sync-global-faq/${faqId}`);
+}
+
+export async function createGlobalFaq(tripSlug, formData) {
+    return await Api().post(`/trip/${tripSlug}/create-global-faq`, formData);
+}
+
 export async function getTripMap(tripSlug) {
     return await Api().get(`/trip/${tripSlug}/get-trip-map`);
 }

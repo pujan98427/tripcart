@@ -114,4 +114,55 @@ class FaqController extends Controller
 
         return ApiResponse::noContent();
     }
+
+    public function syncGlobalFaq($slug, $faqId)
+    {
+        $trip = Trip::with(['faqs' => function($query) use ($faqId) {
+            $query->where('faqable_id', $faqId);
+        }, 'faqs.faqable'=>function($query) use ($faqId){
+            $query->where(['id'=>$faqId, 'type'=>'faq']);
+        }])->filterByUserAgency()
+        ->where('slug', $slug)
+        ->whereHas('faqs.faqable', function($query) use ($faqId){
+            $query->where(['id'=>$faqId, 'type'=>'faq']);
+        })
+        ->first();
+        if(!$trip){
+            return ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
+        }
+        $maxOrder = Faq::userAgency()->globalFaq()->max('order');
+        $trip->faqs->each(function($faqable, $index) use ($maxOrder) {
+            $faqable->faqable->update(['type' => 'global-faq', 'order' => $maxOrder + $index + 1]);
+        });
+        return ApiResponse::created('FAQ synchronized with the Global FAQ library.', Response::HTTP_OK);
+    }
+
+    public function createGlobalFaq(string $slug, FaqRequest $request)
+    {
+        $trip = Trip::where('slug', $slug)->filterByUserAgency()->first();
+        if(!$trip){
+            return ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
+        }
+
+        if($request->faqs[0]['type'] === 'global-faq'){
+            DB::transaction(function () use ($trip, $request) {
+                $requestFaq=$request->faqs[0];
+                $faq = Faq::create([
+                    'agency_id' => userAgency('id'),
+                    'title' => $requestFaq['title'],
+                    'description' => in_array($requestFaq['description'], [null, '']) ? null : json_encode($requestFaq['description']),                    
+                    'type' => $requestFaq['type'],
+                    'user_id' => auth()->id(),
+                ]);
+                $maxOrder = Faq::userAgency()->globalFaq()->max('order');
+                $trip->faqs()->create([
+                    'faqable_id' => $faq->id,
+                    'faqable_type' => Faq::class,
+                    'order' => $maxOrder + 1
+                ]);
+            });
+        }
+
+        return ApiResponse::created('Global FAQ created successfully.', Response::HTTP_OK);
+    }
 }

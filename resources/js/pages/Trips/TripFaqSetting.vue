@@ -16,7 +16,7 @@ import messages from "@/lang/tripFaq.json";
 import useLocalization from "@/composables/useLocalization";
 import Editor from "@/components/Editor.vue";
 import { useRoute, useRouter } from "vue-router";
-import { getTripFaqs, checkTripExists, deleteFaqItem } from "@/services/trip";
+import { getTripFaqs, syncFaqToGlobal, createGlobalFaq, checkTripExists, deleteFaqItem } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
 import { getSelectedTools } from "@/editorjs/editorTools.ts";
 import CheckBox from "@/components/CheckBox.vue";
@@ -292,6 +292,46 @@ function closeModal(): void {
 }
 
 const globalFAQNotInFaqs = computed(() => globalFaqs.value?.filter(faq => !faqIDs.value.includes(faq.id)) || []);
+const syncGlobalIndexes = ref<Array<number>>([]);
+const syncLoading = ref({
+    index: null,
+    loading: false,
+});
+const faqToGlobal = async (faq: any, index: number) => {
+    if (syncGlobalIndexes.value.includes(index) || (faq?.id && faq.type === 'global-faq')) return false;
+    try {
+        syncLoading.value.index = index;
+        syncLoading.value.loading = true;
+        let isSynced = false;
+        syncGlobalIndexes.value.push(index);
+        if(faq?.id){
+            const response = await syncFaqToGlobal(useTrip.getOldSlug, faq.id);
+            if(response.status === 200){
+                toast.success(response.data.message || "FAQ successfully synchronized with the Global FAQ library");
+                isSynced = true;
+            }else{
+                toast.error(response.data.message || "Unable to sync the faq");
+            }
+        }else{
+            const response = await createGlobalFaq(useTrip.getOldSlug, {faqs:[{...faq, type: "global-faq"}]});
+            if(response.status === 200){
+                toast.success(response.data.message || "FAQ successfully synchronized with the Global FAQ library");
+                isSynced = true;
+            }else{
+                toast.error(response.data.message || "Unable to sync the faq");
+            }
+        }
+        if(isSynced){
+            await fetchSavedFaqs();
+        }
+    } catch (error) {
+        toast.error(error.response.data.message || "Unable to sync the faq");
+        syncGlobalIndexes.value = syncGlobalIndexes.value.filter(index => index !== index);
+    }finally{        
+        syncLoading.value.loading = false;
+    }
+}
+
 </script>
 <template>
     <div>
@@ -430,8 +470,8 @@ const globalFAQNotInFaqs = computed(() => globalFaqs.value?.filter(faq => !faqID
                                                 </div>
                                             </div>
                                             <div class="border-t border-base-30" v-if="['faq'].includes(element.type)"></div>
-                                            <div class="" v-if="['faq'].includes(element.type)">
-                                                <CheckBox secondaryColor="true" label="Add this to Global FAQs Library." />
+                                            <div v-if="['faq'].includes(element.type) || (element.type === 'global-faq' && syncGlobalIndexes.includes(index))" :style="{ pointerEvents: element.type === 'global-faq' ? 'none' : 'auto' }">
+                                                <CheckBox @click.prevent="faqToGlobal(element, index)" :checked="element.type === 'global-faq'" secondaryColor="true" label="Add this to Global FAQs Library." :style="{ opacity: element.type === 'global-faq' ? 0.5 : 1 }" />
                                             </div>
                                             <!-- <div class="">
                                                 <Checkbox secondaryColor="true" label="Added to Global FAQs Library" />
