@@ -32,25 +32,10 @@ class PriceStoreRequest extends FormRequest
     public function rules(): array
     {
         $input = $this->all();
-        $defaultPriceCategory = TripPriceCategory::query()
-            ->where('agency_id', userAgency('id'))
-            ->orderByDesc('is_default')
-            ->orderBy('created_at', 'asc')
-            ->first();
 
         return [
             'pricing.*.for'                  => ['required', 'string'],
-            'pricing.*.sellingPrice'         => ['required', 'numeric', 'min:0', function ($attribute, $value, $fail) use ($defaultPriceCategory) {
-                $index = explode('.', $attribute)[1];
-                $categorySlug = $this->input("pricing.".$index.".for");
-                if ($defaultPriceCategory->slug === $categorySlug) {
-                    $this->hasDefaultCategory = true;
-                    if (!$value || $value <= 0) {
-                        $name = $defaultPriceCategory->label ?? 'default';
-                        $fail("A valid selling price greater than 0 is required for the {$name} price category.");
-                    }
-                }
-            }],
+            'pricing.*.sellingPrice'         => ['required', 'numeric', 'min:0'],
             'pricing.*.sellingType'          => ['required', 'string', Rule::in(SellingType::toArray())],
             'pricing.*.crossedPrice'         => ['nullable', 'numeric', 'min:0'],
             'pricing.*.minPax'               => [
@@ -88,23 +73,31 @@ class PriceStoreRequest extends FormRequest
     /**
      * Configure the validator instance.
      */
-    public function withValidator($validator)
-    {
-        $validator->after(function ($validator) {
-            if (!$this->hasDefaultCategory) {
-                $defaultPriceCategory = TripPriceCategory::query()
-                    ->where('agency_id', userAgency('id'))
-                    ->where('is_default', true)
-                    ->first();
-
-                $name = $defaultPriceCategory->label ?? 'default';
-                $validator->errors()->add(
-                    'pricing',
-                    "The valid price for ".$name." category is required."
-                );
-            }
-        });
-    }
+//    public function withValidator($validator)
+//    {
+//        $defaultPriceCategory = TripPriceCategory::query()
+//            ->where('agency_id', userAgency('id'))
+//            ->orderByDesc('is_default')
+//            ->orderBy('created_at', 'asc')
+//            ->first();
+//
+//        foreach (request('pricing') as $pricing) {
+//            if ($pricing['for'] === $defaultPriceCategory->id) {
+//                $this->hasDefaultCategory = true;
+//                break;
+//            }
+//        }
+//
+//        $validator->after(function ($validator) use ($defaultPriceCategory) {
+//            if (!$this->hasDefaultCategory) {
+//                $name = $defaultPriceCategory->label ?? 'default';
+//                $validator->errors()->add(
+//                    'pricing',
+//                    "The valid price for ".$name." category is required."
+//                );
+//            }
+//        });
+//    }
 
     public function attributes(): array
     {
