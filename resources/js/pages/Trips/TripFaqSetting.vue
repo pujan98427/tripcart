@@ -11,7 +11,7 @@ import { storeToRefs } from "pinia";
 import draggable from "vuedraggable";
 import { useTripStore } from "@/store/useTripStore.js";
 import { createToaster } from "@/toast";
-import { ref, onMounted,onUnmounted, watch } from "vue";
+import { ref, onMounted, onUnmounted, computed, watch } from "vue";
 import messages from "@/lang/tripFaq.json";
 import useLocalization from "@/composables/useLocalization";
 import Editor from "@/components/Editor.vue";
@@ -57,6 +57,8 @@ interface FAQError {
 }
 
 const faqError = ref<Array<FAQError>>([]);
+
+const faqIDs = computed(() => faqs.value?.map(faq => faq.id) || []);
 
 function addNewFaq(): void {
     faqs.value.push({
@@ -236,6 +238,10 @@ const confirmDelete = async () => {
             }else{
                 faqs.value.splice(deletableItemIndex.value, 1);            
             }
+            const index = selectedGlobalFaqs.value.indexOf(deletableItem.value.id);
+            if (index !== -1) {
+                selectedGlobalFaqs.value.splice(index, 1);
+            }
         } catch (error) {
             toast.error("Unable to delete FAQ.");
         } finally {
@@ -255,12 +261,12 @@ const toggleGlobalFaq = (faqId: number): void => {
 function addGlobalFaqs(): void {
     if(selectedGlobalFaqs.value?.length){
         selectedGlobalFaqs.value.forEach(faqId => {
-            const faq = globalFaqs.value.find(faq => faq.id === faqId);
-            if(faq){
+            const globalFaq = globalFaqs.value.find(faq => faq.id === faqId);
+            if(globalFaq && !faqIDs.value.includes(faqId)){
                 faqs.value.push({
                     id: faqId,
-                    title: faq.question,
-                    description: faq.answer,
+                    title: globalFaq.question,
+                    description: globalFaq.answer,
                     type: "global-faq",
                 });
             }
@@ -284,6 +290,8 @@ watch(
 function closeModal(): void {
     globalFaqsModalToggle.value = false;
 }
+
+const globalFAQNotInFaqs = computed(() => globalFaqs.value?.filter(faq => !faqIDs.value.includes(faq.id)) || []);
 </script>
 <template>
     <div>
@@ -335,9 +343,8 @@ function closeModal(): void {
                                                 </span>
                                             </h3>
                                         </template>
-                                        <template #action>
-                                            <router-link     :to="{ name: 'miscellaneous' }"  target="_blank"  class="text-secondary-100 transition-all duration-300 ease-in-out"
-                                               >
+                                        <template v-if="['global-faq'].includes(element.type)" #action>
+                                            <router-link     :to="{ name: 'miscellaneous' }"  target="_blank" class="text-secondary-100 transition-all duration-300 ease-in-out">
                                                 <GlobeMapSvg />
                                             </router-link>
                                         </template>
@@ -422,8 +429,8 @@ function closeModal(): void {
                                                     />
                                                 </div>
                                             </div>
-                                            <div class="border-t border-base-30"></div>
-                                            <div class="">
+                                            <div class="border-t border-base-30" v-if="['faq'].includes(element.type)"></div>
+                                            <div class="" v-if="['faq'].includes(element.type)">
                                                 <CheckBox secondaryColor="true" label="Add this to Global FAQs Library." />
                                             </div>
                                             <!-- <div class="">
@@ -507,16 +514,13 @@ function closeModal(): void {
     >
         <div class="border-t border-base-30 mt-4 mb-6"></div>
         <ul class="space-y-4">
-            <li v-for="(globalFaq, faqIndex) in globalFaqs" :key="faqIndex" >
+            <li v-for="(globalFaq, faqIndex) in globalFAQNotInFaqs" :key="faqIndex">
                 <CheckBox :label="globalFaq.question" @click.prevent="toggleGlobalFaq(globalFaq.id)" :checked="selectedGlobalFaqs.includes(globalFaq.id)" />
             </li>
         </ul>
         <div class="border-t border-base-30 my-5"></div>
         <Button @click="addGlobalFaqs" class="whitespace-nowrap inline-flex gap-2" >
-            <span class="">
-                <AddSvg />
-            </span>
-            FAQs
+            Insert FAQs
         </Button>
     </Modal>
 </template>
