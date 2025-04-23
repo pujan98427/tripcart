@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import Input from "@/components/Input.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import CrossSvg from "@/svgs/CrossSvg.vue";
 import { ref, watch } from "vue";
 
 const props = defineProps({
@@ -12,50 +16,73 @@ const emit = defineEmits(["update:field"]);
 
 const localField = ref({ ...props.field });
 
+// Initialize options array if it's a select field
+if (localField.value.type === 'select' && !localField.value.options) {
+    localField.value.options = [{ label: '' }, { label: '' }];
+}
+
+const removeOption = (index) => {
+    localField.value.options.splice(index, 1);
+};
+
+const addOption = () => {
+    localField.value.options.push({ label: '' });
+};
+
 watch(localField, (newValue) => {
-  emit("update:field", newValue);
+    emit("update:field", newValue);
 }, { deep: true });
 </script>
 
 <template>
-  <div class="bg-white p-4 rounded-lg shadow-lg">
-    <h3 class="text-lg font-semibold mb-4">Field Settings</h3>
-    
-    <div class="space-y-4">
-      <div>
-        <label class="block text-sm font-medium text-gray-700">Label</label>
-        <input
+  <div class="">
+    <div class="space-y-5">
+      <fieldset>
+        <label class="block text-sm font-medium text-base-100">Field Label</label>
+        <Input
           v-model="localField.label"
+          placeholder="Enter field label"
           type="text"
-          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          class="mt-1.5 "
         />
-      </div>
+      </fieldset>
 
-      <div>
-        <label class="block text-sm font-medium text-gray-700">Placeholder</label>
-        <input
+      <fieldset>
+        <label class="block text-sm font-medium text-base-100">Field Placeholder</label>
+        <Input
           v-model="localField.placeholder"
+          placeholder="Enter placeholder text"
           type="text"
-          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          class="mt-1.5 "
         />
-      </div>
+      </fieldset>
 
-      <div>
-        <label class="block text-sm font-medium text-gray-700">Description</label>
-        <textarea
-          v-model="localField.description"
-          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-        ></textarea>
-      </div>
+      <fieldset v-if="localField.type === 'select'">
+        <label class="block text-sm font-medium text-base-100">Options</label>
+        <div v-for="(option, index) in localField.options" :key="index" class="mt-1.5 flex items-center gap-4">
+          <Input
+            v-model="localField.options[index].label"
+            :placeholder="`Option ${index + 1}`"
+            type="text"
+            class="flex-1"
+          />
+          <span class="text-alert-red text-alert-red/90 cursor-pointer" @click="removeOption(index)">
+            <CrossSvg class="w-[18px]" />
+          </span>
+        </div>
+        <button 
+          class="mt-4 flex items-center gap-1.5 hover:gap-2 text-primary-100 hover:text-primary-100/90 font-medium text-sm "
+          @click="addOption"
+        >
+        <AddSvg />
+           Add new option
+        </button>
+      </fieldset>
 
-      <div class="flex items-center">
-        <input
-          v-model="localField.required"
-          type="checkbox"
-          class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-        />
-        <label class="ml-2 block text-sm text-gray-900">Required</label>
-      </div>
+      <fieldset class="flex items-center justify-between gap-4">
+        <label class="text-sm font-medium text-base-100">Is Required</label>
+        <SwitchToggle v-model="localField.required" />
+      </fieldset>
     </div>
   </div>
 </template> 
