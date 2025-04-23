@@ -16,17 +16,31 @@ const emit = defineEmits(["update:field"]);
 
 const localField = ref({ ...props.field });
 
-// Initialize options array if it's a select field
-if (localField.value.type === 'select' && !localField.value.options) {
-    localField.value.options = [{ label: '' }, { label: '' }];
+// Initialize options array if it's a radio, checkbox, or select field
+if (['radio', 'checkbox', 'select'].includes(localField.value.type) && !localField.value.options) {
+    localField.value.options = [
+        { label: 'Option 1', value: 'Option 1' },
+        { label: 'Option 2', value: 'Option 2' }
+    ];
 }
 
 const removeOption = (index) => {
     localField.value.options.splice(index, 1);
+    // Update remaining option values
+    localField.value.options.forEach((option, i) => {
+        const newValue = `Option ${i + 1}`;
+        option.value = newValue;
+        option.label = newValue;
+    });
 };
 
 const addOption = () => {
-    localField.value.options.push({ label: '' });
+    const newIndex = localField.value.options.length + 1;
+    const newValue = `Option ${newIndex}`;
+    localField.value.options.push({ 
+        label: newValue,
+        value: newValue
+    });
 };
 
 watch(localField, (newValue) => {
@@ -47,7 +61,7 @@ watch(localField, (newValue) => {
         />
       </fieldset>
 
-      <fieldset>
+      <fieldset v-if="!['checkbox', 'radio'].includes(localField.type)">
         <label class="block text-sm font-medium text-base-100">Field Placeholder</label>
         <Input
           v-model="localField.placeholder"
@@ -57,12 +71,12 @@ watch(localField, (newValue) => {
         />
       </fieldset>
 
-      <fieldset v-if="localField.type === 'select'">
+      <fieldset v-if="['radio', 'checkbox', 'select'].includes(localField.type)">
         <label class="block text-sm font-medium text-base-100">Options</label>
         <div v-for="(option, index) in localField.options" :key="index" class="mt-1.5 flex items-center gap-4">
           <Input
             v-model="localField.options[index].label"
-            :placeholder="`Option ${index + 1}`"
+            :placeholder="option.value"
             type="text"
             class="flex-1"
           />
@@ -71,11 +85,11 @@ watch(localField, (newValue) => {
           </span>
         </div>
         <button 
-          class="mt-4 flex items-center gap-1.5 hover:gap-2 text-primary-100 hover:text-primary-100/90 font-medium text-sm "
+          class="mt-4 flex items-center gap-1.5 hover:gap-2 text-primary-100 hover:text-primary-100/90 font-medium text-sm"
           @click="addOption"
         >
-        <AddSvg />
-           Add new option
+          <AddSvg />
+          Add new option
         </button>
       </fieldset>
 

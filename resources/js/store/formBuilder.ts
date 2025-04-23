@@ -71,6 +71,15 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
                     description: "",
                     required: false,
                 };
+
+                // Add initial options for radio, checkbox, and select fields
+                if (['radio', 'checkbox', 'select'].includes(type)) {
+                    newField.options = [
+                        { label: 'Option 1', value: 'Option 1' },
+                        { label: 'Option 2', value: 'Option 2' }
+                    ];
+                }
+
                 column.fields.push(newField);
             }
         }

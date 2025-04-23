@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import CheckBox from "@/components/CheckBox.vue";
 import Input from "@/components/Input.vue";
+import RadioButton from "@/components/RadioButton.vue";
+import RadioToggle from "@/components/RadioToggle.vue";
 import FieldSettings from "@/pages/Checkout/component/FieldSettings.vue";
 import { useFormBuilderStore } from "@/store/formBuilder";
+import CheckboxSvg from "@/svgs/CheckboxSvg.vue";
 import CirclePlusFilledSvg from "@/svgs/CirclePlusFilledSvg.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -211,7 +215,7 @@ const handleColumnClick = (rowId, columnId) => {
                                     @click="handleFieldClick(field)"
                                 >
                                     <div class="mb-2">
-                                        <label v-if="field.type !== 'paragraph'"
+                                        <label v-if="field.type !== 'paragraph' && field.type !== 'checkbox' && field.type !== 'radio'"
                                             class="block text-sm font-medium text-base-100"
                                         >
                                             {{
@@ -233,18 +237,36 @@ const handleColumnClick = (rowId, columnId) => {
                                       
                                         <select
                                             v-else-if="field.type === 'select'"
-                                            class="sass-ui mt-2 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
+                                            class="sass-ui text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
                                             :name="field.label"
                                         >
                                             <option value="" disabled selected>{{ field.placeholder || 'Select an option' }}</option>
                                             <option 
                                                 v-for="option in field.options" 
-                                                :key="option.label"
-                                                :value="option.label"
+                                                :key="option.value"
+                                                :value="option.value"
                                             >
                                                 {{ option.label }}
                                             </option>
                                         </select>
+                                        <ul class="space-y-2" v-else-if="field.type === 'checkbox'">
+                                            <li v-for="option in field.options" :key="option.value">
+                                                <CheckBox
+                                                    :label="option.label"
+                                                    :value="option.value"
+                                                />
+                                            </li>
+                                        </ul>
+                                        <ul class="space-y-2" v-else-if="field.type === 'radio'">
+                                            <li v-for="option in field.options" :key="option.value">
+                                                <RadioToggle
+                                                    :label="option.label"
+                                                    :value="option.value"
+                                                    :name="field.label"
+                                                />
+                                            </li>
+                                        </ul>
+
                                         <textarea
                                             v-else-if="field.type === 'paragraph'"
                                             v-model="field.label"
