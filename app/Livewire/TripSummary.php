@@ -288,6 +288,9 @@ class TripSummary extends Component
 
     #[Computed] public function travellerTotalGrandPrice(): int
     {
+        if ($this->partialPayment) {
+            $this->fullPaymentDiscountValue = 0;
+        }
         $total = $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->travellerBookingFee + $this->tripRoomPriceTotal - $this->fullPaymentDiscountValue;
         if ($this->partialPayment) {
             $this->dispatch('payingAmount', $this->depositAmount());
@@ -412,7 +415,7 @@ class TripSummary extends Component
     #[On('update-full-payment-discount')]
     public function updateFullPaymentDiscount($paymentOption = 'full', $paymentMethod = null, $nextUpdate = false)
     {
-
+        \Log::info($this->fullPaymentDiscountApplied.' full payment discount applied');
         $agency = agency();
         $discountOnFullValue = $agency->discount_on_full_payment_value;
         $discount = ceil($this->travellerTotalPrice * ($discountOnFullValue / 100));
@@ -433,7 +436,7 @@ class TripSummary extends Component
                 $this->fullPaymentDiscountApplied = false;
             }
         }
-        if ($paymentOption === 'full') {
+        if ($paymentOption === 'full' && !$this->partialPayment) {
             if ($this->fullPaymentDiscountApplied) {
                 if($this->fullPaymentDiscountValue !== $discount && $nextUpdate){
                     $this->fullPaymentDiscountValue = $discount;
