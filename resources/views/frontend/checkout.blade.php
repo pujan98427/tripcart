@@ -174,10 +174,9 @@
                                 <livewire:coupon-discount />
                                 <input type="hidden" name="reference"
                                     value="{{ request()->has('reference') ? request()->reference : '' }}" />
-
-                                @if ($isDepositBooking && $acceptDepositPayment and $depositPayment)
+                                @if ($acceptDepositPayment && $depositPayment)
                                     <livewire:deposit-amount :checkoutMessage="$checkoutMessage" :trip="$trip" :currency="$currency"
-                                        :default-consent="$defaultConsent" />
+                                        :default-consent="$defaultConsent" :is-deposit-booking="$isDepositBooking" />
                                 @endif
                                 @php
                                     $payment_gateway_id = $defaultConsent
@@ -382,7 +381,7 @@
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script>
         let totalPrice = null;
-        Livewire.on('totalPriceCalculated', function(total) {
+        Livewire.on('payingAmount', function(total) {
             totalPrice = total;
         });
         const checkoutLoader = document.querySelector('.loader');
@@ -418,6 +417,24 @@
     <script>
         const accommodation = {{ $accommodation ? 'true' : 'false' }};
 
+        function removeUnrequiredTripSummary(){
+            // Before submitting, remove the inactive trip-summary component
+            const isMobile = window.innerWidth < 1024;
+
+            // Find both mobile and desktop summary components
+            const mobileSummary = document.querySelector('.block.lg\\:hidden .trip-summary-component');
+            const desktopSummary = document.querySelector('.hidden.lg\\:block .trip-summary-component');
+
+            if (mobileSummary && desktopSummary) {
+                if (isMobile) {
+                    // On mobile view, remove desktop summary
+                    desktopSummary.parentNode.removeChild(desktopSummary);
+                } else {
+                    // On desktop view, remove mobile summary
+                    mobileSummary.parentNode.removeChild(mobileSummary);
+                }
+            }
+        }
         function validationCheck() {
             const container = document.getElementById('checkout-container');
             // Select all input and select elements except those with id starting with 'accommodation_'
@@ -551,11 +568,12 @@
                 // Get the container element
 
                 if (!validationCheck()) {
+                    removeUnrequiredTripSummary();
+
                     checkoutLoader.style.display = 'flex';
                     document.getElementById('checkout-form').submit();
                 }
                 // Submit the form if there are no errors
-
             });
 
 
@@ -610,14 +628,14 @@
         document.querySelector('#Authorize-net').addEventListener('click', function(e) {
             e.preventDefault();
             if (!validationCheck()) {
-
+                removeUnrequiredTripSummary();
                 document.querySelector('#AcceptUI').click();
             }
         });
         document.querySelector('#rzp-button1').addEventListener('click', function(e) {
             e.preventDefault();
             if (!validationCheck()) {
-
+                removeUnrequiredTripSummary();
                 // sending the total price to the razor pay in smallest units as per the documentation
                 const currencyExponents = {
                     "AED": 2, "ALL": 2, "AMD": 2, "ARS": 2, "AUD": 2, "AWG": 2, "AZN": 2,
@@ -678,7 +696,7 @@
                 };
 
                 const rzp1 = new Razorpay(razorPayOptions);
-                rzp1.open(); 
+                rzp1.open();
             }
         });
     </script>

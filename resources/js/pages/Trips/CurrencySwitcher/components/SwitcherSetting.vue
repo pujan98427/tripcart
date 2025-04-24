@@ -14,6 +14,7 @@ import { createToaster } from "@/toast";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { AgencyCurrency } from "@/services/currency/type";
 import { ExchangeRate } from "@/services/currency/type";
+import Subdued from "@/components/Subdued.vue";
 const props = defineProps<{ agencyCurrency: AgencyCurrency }>();
 const agencyCurrency = ref<AgencyCurrency>(props.agencyCurrency);
 const oldProviderId = ref(null);
@@ -374,24 +375,29 @@ onMounted(() => {
                     <h3 class="text-base-100 font-semibold">
                         Manage Currencies
                     </h3>
-                    <div
-                        class="flex items-center gap-[60px] rounded-lg border border-primary-100 py-1 pl-4 pr-1"
-                    >
-                        <span class="text-sm text-base-100 leading-6"
-                            ><b>Last Updated:</b>
-                            {{ agencyCurrency.last_updated_at }}</span
+                    <div>
+                        <div
+                            class="flex items-center justify-between gap-[60px] rounded-lg border border-primary-100 py-1 pl-4 pr-1"
                         >
-                        <Button
-                            class="flex items-center gap-2 leading-4"
-                            @click="updateRates"
-                        >
-                            <SpinnerSvg1
-                                class="w-4 h-4"
-                                v-if="updatingRatesLoading"
-                            />
-                            <RefreshSvg class="w-4 h-4" v-else />
-                            Update Rates
-                        </Button>
+                            <span class="text-sm text-base-100 leading-6"
+                                ><b>Last Updated:</b>
+                                {{ agencyCurrency.last_updated_at }}</span
+                            >
+                            <Button
+                                class="flex items-center gap-2 leading-4"
+                                @click="updateRates"
+                            >
+                                <SpinnerSvg1
+                                    class="w-4 h-4"
+                                    v-if="updatingRatesLoading"
+                                />
+                                <RefreshSvg class="w-4 h-4" v-else />
+                                Update Rates
+                            </Button>
+                        </div>
+                        <Subdued>
+                            To view the latest currencies and their rates, just hit the 'Update Rates' button!
+                        </Subdued>
                     </div>
                 </div>
                 <CurrenciesTable

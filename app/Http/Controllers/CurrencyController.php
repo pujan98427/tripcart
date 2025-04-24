@@ -54,8 +54,10 @@ class CurrencyController extends Controller
         $agencyCurrency->thousand_separator = $request->thousand_separator;
         $agencyCurrency->save();
 
-        $redisService = new \App\Services\Redis\Agency\RedisService();
-        $redisService->flushAll();
+//        $redisService = new \App\Services\Redis\Agency\RedisService();
+//        $redisService->flushAll();
+        $agencyCacheService = new AgencyCacheService();
+        $agencyCacheService->updateCache($agency);
         return response()->json(['message' => 'Agency currency updated successfully.']);
     }
 
@@ -99,13 +101,19 @@ class CurrencyController extends Controller
 
     public function updateRates()
     {
-        $agency = userAgency();
-        $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->with('provider')->first();
-        if (blank($agencyCurrency->exchange_provider_id) || blank($agencyCurrency->currency_exchange_provider_api_key)) {
-            return response()->json(['message' => 'Please select exchange provider and enter api key'], 422);
+        try {
+            $agency = userAgency();
+            $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->with('provider')->first();
+            if (blank($agencyCurrency->exchange_provider_id) || blank($agencyCurrency->currency_exchange_provider_api_key)) {
+                return response()->json(['message' => 'Please select exchange provider and enter api key'], 422);
+            }
+            $returnMessage = $this->currencyExchangeRateService->updateExchangeRate($agencyCurrency);
+            return response()->json(['message' => 'Success']);
+        } catch (\App\Exceptions\ExchangeRateException $e) {
+            return response()->json(['message' => $e->getMessage()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['message' => $e->getMessage()], 422);
         }
-        $this->currencyExchangeRateService->updateExchangeRate($agencyCurrency);
-        return response()->json(['message' => 'Success']);
     }
 
     public function toggleDisplayCurrencySwitcher(Request $request)

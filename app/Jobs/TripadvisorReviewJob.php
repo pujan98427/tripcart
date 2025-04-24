@@ -79,8 +79,7 @@ class TripadvisorReviewJob implements ShouldQueue
         $this->tripadvisor_offset += $limit;
         $this->remainingReviews = $this->remainingReviews - count($allReviews);
         if ($this->remainingReviews > 0) {
-            sleep(180);
-            TripadvisorReviewJob::dispatch($this->pageId, $this->rapidapikey, $this->remainingReviews, $this->tripadvisor_offset, $this->agency);
+            TripadvisorReviewJob::dispatch($this->pageId, $this->rapidapikey, $this->remainingReviews, $this->tripadvisor_offset, $this->agency)->onQueue('review');
         }
     }
 }

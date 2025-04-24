@@ -7,14 +7,14 @@ import AsideMenu from "./AsideMenu.vue";
 import Field from "./Field.vue";
 import Settings from "./Settings.vue";
 import { useRoute,useRouter } from "vue-router";
-import { customFormStore } from "@/store/customFormStore";
 import { useAccountStore } from "@/store/account.store.ts";
-const formStore = customFormStore();
+import { customFormStore } from "@/store/customFormStore";
+const accountStore = useAccountStore();
 const route = useRoute();
 const currentSection = ref<string>("Field");
 const ProfileControl = ref<boolean>(true);
 const loading = ref(false);
-const accountStore = useAccountStore();
+const formStore = customFormStore();
 
 onMounted(async () => {
   await formStore.getFormAddress(accountStore.companyProfile.id);

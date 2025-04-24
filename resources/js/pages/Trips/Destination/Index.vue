@@ -335,7 +335,9 @@ function saveSetting() {
             validationErrors.value = error.response.data.errors;
         });
 }
-
+onMounted(async () => {
+    await accountStore.dispatchGetAgencyProfile()
+})
 const saveNote = (note) => {
     seoData.value.detail_description = note;
 };
@@ -496,7 +498,7 @@ const saveNote = (note) => {
                                                     >
                                                         <img
                                                             :src="
-                                                                destination.thumbnail
+                                                                destination.image
                                                             "
                                                             alt="Destination image"
                                                             class="w-10 h-10 object-cover rounded-lg"

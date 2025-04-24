@@ -139,7 +139,6 @@ class TripFrontController extends Controller
                     if ($savedInfos && count($savedInfos) < 1) {
                         $savedInfos = $this->redisService->get("$slug-custom-trip-info");
                     }
-                    \Log::info('savedInfos FlushKey: '.$this->redisService->getKey());
                     $related_trips = $this->redisService->get("$slug-related-tours");
                     $packages = $this->redisService->get("$slug-packages");
                     // Get the data for the inquiry form and sold out form
