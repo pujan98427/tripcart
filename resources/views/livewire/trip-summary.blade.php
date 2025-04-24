@@ -397,9 +397,14 @@
                 $subtotal = $this->travellerTotalGrandPrice();
                 if ($couponDiscount) {
                     $subtotal += $couponDiscount;
+                    if ($fullPaymentDiscountApplied) {
+                        $subtotal += $fullPaymentDiscountValue;
+                    }
                 }
-                if ($fullPaymentDiscountValue) {
-                    $subtotal += $fullPaymentDiscountValue;
+                else{
+                    if ($fullPaymentDiscountApplied) {
+                        $subtotal += $fullPaymentDiscountValue;
+                    }
                 }
                 ?>
                 <div class="border-b border-[rgb(var(--base-color-30))] my-2"></div>

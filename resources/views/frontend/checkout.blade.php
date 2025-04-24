@@ -174,10 +174,9 @@
                                 <livewire:coupon-discount />
                                 <input type="hidden" name="reference"
                                     value="{{ request()->has('reference') ? request()->reference : '' }}" />
-
-                                @if ($isDepositBooking && $acceptDepositPayment and $depositPayment)
+                                @if ($acceptDepositPayment && $depositPayment)
                                     <livewire:deposit-amount :checkoutMessage="$checkoutMessage" :trip="$trip" :currency="$currency"
-                                        :default-consent="$defaultConsent" />
+                                        :default-consent="$defaultConsent" :is-deposit-booking="$isDepositBooking" />
                                 @endif
                                 @php
                                     $payment_gateway_id = $defaultConsent
