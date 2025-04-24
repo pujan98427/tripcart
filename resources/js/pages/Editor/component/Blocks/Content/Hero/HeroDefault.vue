@@ -149,7 +149,7 @@ const overlayComputed = computed(() => {
         #userBlockLayout-{{ index }}{ --headingFontSize:{{
             styles.headingFontSize
         }}; --descriptionFontSize:{{ styles.descriptionFontSize }}; }
-        {{ props.style_settings[4] ? props.style_settings[4].value : "" }}
+        {{ props.style_settings[5] ? props.style_settings[5].value : "" }}
     </component>
 
     <div
@@ -222,10 +222,10 @@ const overlayComputed = computed(() => {
                     <div class="relative max-w-[634px] hero-alignment" style="">
                         <h2
                             class="!text-white text-5xl md:[font-size:var(--headingFontSize,64px)]  font-bold md:leading-[1.18] title"
-                            :class="[`${styles.animation}-animations`, `animation-duration-${styles.animationSpeed}`]"
-                            :style="{
-                                '--animation-delay': styles.animationDelay
-                            }"
+                            :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                            :style="styles.animation !== 'none' ? {
+                                '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
+                            } : {}"
                             v-if="
                                 props.layout_settings &&
                                 props.layout_settings[1] &&
@@ -236,6 +236,10 @@ const overlayComputed = computed(() => {
                         </h2>
                         <p
                             class="text-base md:[font-size:var(--descriptionFontSize,22px)] mt-6 text-white description"
+                            :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                            :style="styles.animation !== 'none' ? {
+                                '--animation-delay': `${parseFloat(styles.animationDelay)*1}ms`
+                            } : {}"
                             v-if="
                                 props.layout_settings &&
                                 props.layout_settings[2] &&
@@ -251,6 +255,10 @@ const overlayComputed = computed(() => {
                                 props.layout_settings[3].value
                             "
                             class="inline-block px-10 text-tc_sm py-3.5 mt-8 rounded font-semibold bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-80))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] outline-btn"
+                            :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                            :style="styles.animation !== 'none' ? {
+                                '--animation-delay': `${parseFloat(styles.animationDelay)*2}ms`
+                            } : {}"
                             :target="
                                 props.layout_settings &&
                                 props.layout_settings[4] &&
@@ -282,6 +290,10 @@ const overlayComputed = computed(() => {
         >
             <div
                 class="shadow-15 bg-white max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl"
+                :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*3}ms`
+                } : {}"
             >
                 <div
                     class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-0 md:mr-3 border-base-30 search-item"

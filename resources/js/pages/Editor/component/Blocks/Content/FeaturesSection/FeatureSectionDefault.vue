@@ -12,6 +12,10 @@ interface Styles{
     titleFontSize: string;
     descriptionFontSize: string;
     selector: string;
+    animation: string;
+    animationSpeed: string;
+    animationDelay: string;
+    cardAnimation: string;
 }
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: 'Default Section',
@@ -25,11 +29,19 @@ const styles = reactive<Styles>({
     titleFontSize: props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['title'].value+'px':'16px',
     descriptionFontSize: props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['description'].value+'px':'16px',
     selector: '.hero-section',
+    animation: props.style_settings && props.style_settings[1] && props.style_settings[1].value ? props.style_settings[1].value : 'none',
+    animationSpeed: props.style_settings && props.style_settings[2] && props.style_settings[2].value ? props.style_settings[2].value : 'slow',
+    animationDelay: props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : 'none',
+    cardAnimation: props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : 'none',
 })
 
 watch( props, () => {
     styles.titleFontSize = props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['title'].value+'px':'16px';
     styles.descriptionFontSize= props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['description'].value+'px':'16px';
+    styles.animation = props.style_settings && props.style_settings[1] && props.style_settings[1].value ? props.style_settings[1].value : 'none';
+    styles.animationSpeed = props.style_settings && props.style_settings[2] && props.style_settings[2].value ? props.style_settings[2].value : 'slow';
+    styles.animationDelay = props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : 'none';
+    styles.cardAnimation = props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : 'none';
 }, { deep: true });
 
     //function to convert hex color code to rgb
@@ -60,6 +72,10 @@ watch( props, () => {
     <div  class="mt-10 md:mt-24 relative feature-section">
         <h2
             class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
+            :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+            :style="styles.animation !== 'none' ? {
+                '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
+            } : {}"
             v-if="
                 props.layout_settings &&
                 props.layout_settings[0] &&
@@ -70,6 +86,10 @@ watch( props, () => {
         </h2>
         <p
             class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+            :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+            :style="styles.animation !== 'none' ? {
+                '--animation-delay': `${parseFloat(styles.animationDelay)*1}ms`
+            } : {}"
             v-if="
                 props.layout_settings &&
                 props.layout_settings[1] &&
@@ -82,7 +102,10 @@ watch( props, () => {
             class="container-1320 mx-auto flex flex-wrap justify-center gap-6 sm:gap-x-12 lg:gap-x-[86px] sm:gap-y-12 mt-8 md:mt-14"
             v-if="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].features">
             <div v-for="(feature, index) in props.layout_settings[2].features" :key="index" class="text-center sm:max-w-[calc(50%_-_25px)] lg:max-w-[calc(33.33%_-_58px)]"
-
+                :class="[styles.cardAnimation !== 'none' ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                :style="styles.cardAnimation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*(index+2)}ms`
+                } : {}"
             >
                 <span
                     class="inline-flex feature-icon items-center text-3xl feature-icon justify-center rounded-lg w-[70px] h-[70px] text-[rgb(var(--iconColor))] bg-[rgba(var(--iconColor),0.1)]"
