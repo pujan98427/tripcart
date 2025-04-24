@@ -214,7 +214,7 @@ function showMoreDestinations(index) {
         #userBlockLayout-{{ index }}{ --sectionBackgroundColor:{{
             styles.sectionBackgroundColor
         }}; --batchBackgroundColor:{{ styles.batchBackgroundColor }}; }
-        {{ props.style_settings[3] ? props.style_settings[3].value : "" }}
+        {{ props.style_settings[7] ? props.style_settings[7].value : "" }}
     </component>
     <div class="m-[var(--section-spacing)] relative tour-package-section">
         <div

@@ -20,8 +20,7 @@
 
 <div
     id="userBlockLayout-{{ $componentIndex }}"
-    class="mt-10 md:mt-24 relative feature-section {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
-    @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*0 }}ms;" @endif
+    class="mt-10 md:mt-24 relative feature-section"
 >
     @if (($layout_settings && $layout_settings[0] && $layout_settings[0]->value) || ($layout_settings && $layout_settings[1] && $layout_settings[1]->value))
         <div class="container-1320 mx-auto">
