@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import CheckBox from "@/components/CheckBox.vue";
 import Input from "@/components/Input.vue";
-import RadioButton from "@/components/RadioButton.vue";
 import RadioToggle from "@/components/RadioToggle.vue";
 import FieldSettings from "@/pages/Checkout/component/FieldSettings.vue";
 import { useFormBuilderStore } from "@/store/formBuilder";
-import CheckboxSvg from "@/svgs/CheckboxSvg.vue";
 import CirclePlusFilledSvg from "@/svgs/CirclePlusFilledSvg.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -43,7 +41,6 @@ const currentIntegration = ref(
 const handleFieldClick = (field) => {
     store.setSelectedField(field);
     showSettings.value = true;
-    currentIntegration.value = FieldElementsAttributes.find((item) => item.key === "options");
     
     // Find and set the selected column
     for (const row of store.formRows) {
@@ -237,7 +234,7 @@ const handleColumnClick = (rowId, columnId) => {
                                       
                                         <select
                                             v-else-if="field.type === 'select'"
-                                            class="sass-ui text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
+                                            class="sass-ui mt-1.5 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
                                             :name="field.label"
                                         >
                                             <option value="" disabled selected>{{ field.placeholder || 'Select an option' }}</option>
