@@ -18,7 +18,7 @@ class SyncAgencyReviews extends Command
         if ($agencyId) {
             $agency = Agency::findOrFail($agencyId);
             SyncRatingReviews::dispatch($agency);
-            $this->info("Syncing reviews for agency: {$agency->name}");
+            $this->info("Syncing reviews for agency: {$agency->title}");
         } else {
             $agencies = Agency::whereHas('review', function($query) {
                 $query->where('show_google_review', true)
@@ -28,8 +28,8 @@ class SyncAgencyReviews extends Command
 
             foreach ($agencies as $agency) {
                 SyncRatingReviews::dispatch($agency);
-                $this->info("Queued sync for agency: {$agency->name}");
+                $this->info("Queued sync for agency: {$agency->title}");
             }
         }
     }
-} 
+}

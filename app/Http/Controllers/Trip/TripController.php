@@ -11,6 +11,7 @@ use App\Http\Resources\Trip\TripPageBuilderResource;
 use App\Http\Resources\Trip\TripResource;
 use App\Http\Resources\Trip\TripRoomSettingResource;
 use App\Http\Resources\Trip\TripSingleResource;
+use App\Models\CustomTourSubCategory;
 use App\Models\DifficultyLevel;
 use App\Models\ExtraService;
 use App\Models\Gallery;
@@ -218,6 +219,13 @@ class TripController extends Controller
                 JSON_THROW_ON_ERROR
             );
             $trip->update($validatedData);
+            if ($request->has('custom_category')) {
+                $categoryIds = json_decode($request->custom_category, true);
+                $validCategoryIds = CustomTourSubCategory::whereHas('customTourCategory', function ($query) {
+                    $query->where('agency_id', userAgency('id'));
+                })->whereIn('id', $categoryIds)->pluck('id')->toArray();
+                $trip->customCategory()->sync($validCategoryIds);
+            }
             $this->redisService->flushAll('homepage-activities-list');
             $this->redisService->flushAll('homepage-post-list');
             $this->redisService->flushAll('homepage-destination-list');

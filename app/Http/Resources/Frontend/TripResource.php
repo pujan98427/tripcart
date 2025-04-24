@@ -97,6 +97,13 @@ class TripResource extends JsonResource
 
         $trip_group_size_titles = $this->prices->first() ? $this->prices->first()->groupSizeTitles() : [];
         $mapGallery = ($this->map && $this->map->galleries && count($this->map->galleries)) ? $this->map->galleries[0] : null;
+        $includeExcludes = $this->include_excludes ? [
+                            'includes_title' => $this->include_excludes->includes_title ?? ($this->listHasItems($this->include_excludes->includes_list) ? 'Includes' : null),
+                            'includes_list'  => $this->inclusion_type=='custom' ? $this->include_excludes->includes_list : $this->predefinedInclusions(),
+                            'excludes_title' => $this->include_excludes->excludes_title ?? ($this->listHasItems($this->include_excludes->excludes_list) ? 'Excludes' : null),
+                            'excludes_list'  => $this->exclude_type=='custom' ? $this->include_excludes->excludes_list : $this->predefinedExclusions(),
+                        ]: null;
+        $hasIncludeExcludes = $includeExcludes && ($this->listHasItems($includeExcludes['includes_list']) || $this->listHasItems($includeExcludes['excludes_list']));
         return [
             'id'                 => $this->id,
             'name'               => $this->name,
@@ -151,15 +158,8 @@ class TripResource extends JsonResource
                 'categoryLabel' => $tripDefaultPrice ? $tripDefaultPrice->TripPriceCategory->label : null,
             ],
             'multiPackagePricing' => $multiPackagePricing ?? [],
-            'hasIncludeExcludes' => $this->include_excludes && ($this->listHasItems($this->include_excludes->includes_list) || $this->listHasItems($this->include_excludes->excludes_list)),
-            'includeExcludes'    => $this->include_excludes ?
-                [
-                    'includes_title' => $this->include_excludes->includes_title ?? ($this->listHasItems($this->include_excludes->includes_list) ? 'Includes' : null),
-                    'includes_list'  => $this->include_excludes->includes_list,
-                    'excludes_title' => $this->include_excludes->excludes_title ?? ($this->listHasItems($this->include_excludes->excludes_list) ? 'Excludes' : null),
-                    'excludes_list'  => $this->include_excludes->excludes_list,
-                ]
-                : null,
+            'hasIncludeExcludes' => $hasIncludeExcludes,
+            'includeExcludes'    => $includeExcludes,
             'faq_section_title'  => $this->faq_section_title,
             'faqs'               => $this->faqFormat($this->faqs),
             'map'                => $this->map ? [
@@ -183,6 +183,7 @@ class TripResource extends JsonResource
             'rating_reviews'     => $this->ratingReviews,
             'show_review'        => $this->show_review,
             'tour_label'         => $this->tour_label,
+            'altitude_chart_desc' => $this->altitude_chart_desc,
         ];
     }
 
@@ -307,7 +308,88 @@ class TripResource extends JsonResource
     private function listHasItems($excludes_list): bool
     {
         $list = json_decode($excludes_list);
-//        return $list && count($list->blocks[0]->data->items) > 0;
-        return $list && count(array_filter($list->blocks[0]->data->items, fn($item) => $item !== null)) > 0;
+        if (!$list || !isset($list->blocks)) {
+            return false;
+        }
+ 
+ 
+        // Combine all list items into a single array
+        $allItems = [];
+        foreach ($list->blocks as $block) {
+            if (isset($block->type) && ($block->type === 'unorderedList' || $block->type === 'orderedList')) {
+                if (isset($block->data->items)) {
+                    $allItems = array_merge($allItems, $block->data->items);
+                }
+            }
+        }
+ 
+ 
+        // Create a new single list block
+        if (!empty($allItems)) {
+            $list->blocks = [
+                [
+                    "id" => uniqid(),
+                    "type" => "unorderedList",
+                    "data" => [
+                        "style" => "unordered",
+                        "items" => $allItems
+                    ]
+                ]
+            ];
+            $excludes_list = json_encode($list);
+        }
+ 
+ 
+        return !empty($allItems);
     }
-}
+    private function predefinedInclusions(): string
+    {
+        $items = $this->predefinedIncludes ? $this->predefinedIncludes->pluck('title')->toArray() : [];
+       
+        if (empty($items)) {
+            return '';
+        }
+ 
+ 
+        return json_encode([
+            "time" => now()->timestamp,
+            "blocks" => [
+                [
+                    "id" => uniqid(),
+                    "type" => "unorderedList",
+                    "data" => [
+                        "style" => "unordered",
+                        "items" => $items
+                    ]
+                ]
+            ],
+            "version" => "2.30.6"
+        ]);
+    }
+
+    private function predefinedExclusions(): string
+    {
+        $items = $this->predefinedExcludes ? $this->predefinedExcludes->pluck('title')->toArray() : [];
+       
+        if (empty($items)) {
+            return '';
+        }
+ 
+ 
+        return json_encode([
+            "time" => now()->timestamp,
+            "blocks" => [
+                [
+                    "id" => uniqid(),
+                    "type" => "unorderedList",
+                    "data" => [
+                        "style" => "unordered",
+                        "items" => $items
+                    ]
+                ]
+            ],
+            "version" => "2.30.6"
+        ]);
+    }
+ }
+ 

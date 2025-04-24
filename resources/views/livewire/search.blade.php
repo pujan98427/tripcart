@@ -471,6 +471,64 @@
                                 </div>
                             </div>
                         </div>
+
+
+
+
+
+                        @foreach($tourCustomFilters as $customFilter)
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+                        @php
+                            $isCustomFilterAvailable = 'false';
+                        @endphp
+                        <div class="filter-item" x-data="{ activeCustomFilter: {{ $isCustomFilterAvailable }} }" x-cloak>
+                            <div class="flex items-center justify-between filter-toggle cursor-pointer"
+                                x-on:click="activeCustomFilter = !activeCustomFilter">
+                                <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
+                                    {{ $customFilter['title'] }}
+                                </strong>
+                                <span
+                                    class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
+                                    :class="activeCustomFilter ? 'rotate-0' : 'rotate-180'">
+                                    <x-svgs.ChevronDownSvg />
+                                </span>
+                            </div>
+                            <div class="overflow-hidden transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                x-show="activeCustomFilter" x-cloak x-transition:enter="ease-out duration-300"
+                                x-transition:enter-start="opacity-0 scale-y-75"
+                                x-transition:enter-end="opacity-100 scale-y-100"
+                                x-transition:leave="ease-in duration-200"
+                                x-transition:leave-start="opacity-100 scale-y-100"
+                                x-transition:leave-end="opacity-0 scale-y-75">
+                                <div class="mt-4 space-y-6 difficulty-list">
+                                    @foreach ($customFilter['subCategories'] as $subCategory)
+                                        <div class="flex items-center justify-between">
+                                            <div class="inline-flex items-center">
+                                                <span class="inline-flex items-center">
+                                                    <input wire:model.live="customTourCategoryFilters"
+                                                        :key="{{ $subCategory['id'] }}"
+                                                        name="custom-tour-categories"
+                                                        value="{{ $subCategory['id'] }}"
+                                                        class="hidden simple-checkbox" type="checkbox"
+                                                        {{ $subCategory['id'] == ($params[$customFilter['slug']] ?? null) ? 'checked' : '' }}"
+                                                        id="{{ $subCategory['id'] }}" />
+                                                    <label for="{{ $subCategory['id'] }}"
+                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                </span>
+                                                <label for="{{ $subCategory['id'] }}"
+                                                    class="ml-3 text-tc_sm cursor-pointer">
+                                                    {{ $subCategory['title'] }}
+                                                </label>
+                                            </div>
+                                            <span class="text-tc_sm text-[rgb(var(--base-color-50))]">
+                                                {{ $subCategory['trips_count'] }}
+                                            </span>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                        @endforeach
                     </div>
                 </div>
 
@@ -1187,7 +1245,7 @@
                                                                     <strong
                                                                         class="text-tc_sm actual-price text-[rgb(var(--base-color-100))] mb-2">
                                                                         @if ($trip->defaultPrice !== null && $trip->duration_value_day)
-                                                                        @php $pricePerDay = ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) @endphp
+                                                                        @php $pricePerDay = ($trip->defaultPrice->selling_price / $trip->duration_value_day) @endphp
                                                                         {{ formatCurrency($pricePerDay) }}
                                                                             {{-- {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }} --}}
                                                                         @endif

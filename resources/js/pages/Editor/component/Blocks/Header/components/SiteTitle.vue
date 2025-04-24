@@ -33,7 +33,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     <div class="trip_cart_Title site-branding gap-4" :class="props.centered ? 'text-center':'flex md:items-center flex-col md:flex-row'" v-if="props.site_logo || props.show_title || props.show_tagline" >
         <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="javascript:void(0)" v-if="props.site_logo" >
             <img
-                alt="Tripcart Logo"
+            alt="Tripcart Logo"
                 class="mx-auto "
                 :class="props.stickyMenu ? 'max-h-[50px]':''"
                 :src="props.site_logo"
@@ -41,13 +41,13 @@ const props = withDefaults(defineProps<PropsInterface>(), {
         </a>
         <div class="">
             <p class="leading-none">
-                <a class="inline-block leading-none text-[clamp(24px,5vw,var(--siteTitleFontSize))] font-semibold no-underline"
+                <a class="inline-block leading-none text-4xl [font-size:var(--siteTitleFontSize)] font-semibold no-underline"
                 :class="props.stickyMenu ? 'text-base-100':'text-[rgb(var(--siteTitleColor))]'"
                 v-if="props.show_title">
                     {{ props.site_title }}
                 </a>
             </p>
-            <p class="mt-1.5  text-[clamp(14px,5vw,var(--siteTaglineFontSize))]"
+            <p class="mt-1.5 text-sm md:[font-size:var(--siteTaglineFontSize)] "
             :class="props.stickyMenu ? 'text-base-80':'text-[rgb(var(--siteTaglineColor))]'"
             v-if="props.show_tagline">{{ props.site_tagline }}</p>
 

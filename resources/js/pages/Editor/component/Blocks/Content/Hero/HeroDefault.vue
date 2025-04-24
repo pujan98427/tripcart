@@ -212,7 +212,7 @@ const overlayComputed = computed(() => {
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[634px] hero-alignment" style="">
                         <h2
-                            class="!text-white text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.18] title"
+                            class="!text-white text-5xl md:[font-size:var(--headingFontSize,64px)]  font-bold md:leading-[1.18] title"
                             v-if="
                                 props.layout_settings &&
                                 props.layout_settings[1] &&
@@ -222,7 +222,7 @@ const overlayComputed = computed(() => {
                             {{ props.layout_settings[1].value }}
                         </h2>
                         <p
-                            class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white description"
+                            class="text-base md:[font-size:var(--descriptionFontSize,22px)] mt-6 text-white description"
                             v-if="
                                 props.layout_settings &&
                                 props.layout_settings[2] &&

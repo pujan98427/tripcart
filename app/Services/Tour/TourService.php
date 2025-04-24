@@ -46,7 +46,13 @@ class TourService
             'customBookingLink',
             'ratingReviews',
             'packages.tripPrices.TripPriceCategory',
-            'packages.galleries'
+            'packages.galleries',
+            'predefinedIncludes'=>function($query){
+                $query->orderBy('order');
+            },
+            'predefinedExcludes'=>function($query){
+                $query->orderBy('order');
+            }
             ]);
     }
 
