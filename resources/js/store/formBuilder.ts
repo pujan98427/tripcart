@@ -7,16 +7,23 @@ import TextSvg from "@/svgs/TextSvg.vue";
 import TextInputSvg from "@/svgs/TextInputSvg.vue";
 import { defineStore } from "pinia";
 import { ref } from "vue";
+import PhoneSvg from "@/svgs/PhoneSvg.vue";
+import EmailSvg from "@/svgs/EmailSvg.vue";
+import CalendarCheckSvg from "@/svgs/CalendarCheckSvg.vue";
 
 export const useFormBuilderStore = defineStore("formBuilder", () => {
     const formElements = ref([
-        { type: "text", label: "Text Input", icon: TextSvg },
-        { type: "number", label: "Number Input", icon: NumberSvg },
-        { type: "select", label: "Select", icon: CursorBoxSvg },
-        { type: "checkbox", label: "Checkbox", icon: CheckboxSvg },
-        { type: "radio", label: "Radio", icon: RadioButtonSvg },
-        { type: "textarea", label: "Textarea", icon: TextInputSvg },
         { type: "paragraph", label: "Paragraph", icon: TextIndentationSvg },
+        { type: "select", label: "Select", icon: CursorBoxSvg },
+        { type: "textarea", label: "Textarea", icon: TextInputSvg },
+        { type: "radio", label: "Radio", icon: RadioButtonSvg },
+        { type: "checkbox", label: "Checkbox", icon: CheckboxSvg },
+        { type: "text", label: "Text Input", icon: TextSvg },
+        { type: "email", label: "Email Input", icon: EmailSvg },
+        { type: "number", label: "Number Input", icon: NumberSvg },
+        { type: "telephone", label: "Telephone Input", icon: PhoneSvg },
+        { type: "date", label: "Date Input", icon: CalendarCheckSvg },
+        { type: "country", label: "Country DropDown", icon: CalendarCheckSvg },
     ]);
 
     const formRows = ref([]);
@@ -73,7 +80,7 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
                 };
 
                 // Add initial options for radio, checkbox, and select fields
-                if (['radio', 'checkbox', 'select'].includes(type)) {
+                if (['radio', 'checkbox', 'select', 'country'].includes(type)) {
                     newField.options = [
                         { label: 'Option 1', value: 'Option 1' },
                         { label: 'Option 2', value: 'Option 2' }
@@ -81,6 +88,7 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
                 }
 
                 column.fields.push(newField);
+                console.log(column.fields);
             }
         }
     }

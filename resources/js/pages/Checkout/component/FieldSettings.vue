@@ -17,7 +17,7 @@ const emit = defineEmits(["update:field"]);
 const localField = ref({ ...props.field });
 
 // Initialize options array if it's a radio, checkbox, or select field
-if (['radio', 'checkbox', 'select'].includes(localField.value.type) && !localField.value.options) {
+if (['radio', 'checkbox', 'select','country'].includes(localField.value.type) && !localField.value.options) {
     localField.value.options = [
         { label: 'Option 1', value: 'Option 1' },
         { label: 'Option 2', value: 'Option 2' }
@@ -71,7 +71,7 @@ watch(localField, (newValue) => {
         />
       </fieldset>
 
-      <fieldset v-if="['radio', 'checkbox', 'select'].includes(localField.type)">
+      <fieldset v-if="['radio', 'checkbox', 'select','country'].includes(localField.type)">
         <label class="block text-sm font-medium text-base-100">Options</label>
         <div v-for="(option, index) in localField.options" :key="index" class="mt-1.5 flex items-center gap-4">
           <Input

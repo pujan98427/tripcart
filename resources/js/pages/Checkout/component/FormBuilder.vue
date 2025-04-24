@@ -18,13 +18,29 @@ const FieldElementsAttributes = [
     { label: "Fields", value: "fields", key: "fields" },
     { label: "Options", value: "options", key: "options" },
 ];
+
+const currentIntegration = ref(
+    FieldElementsAttributes.find((item) => item.key === "fields")
+);
+
+// Watch for changes in selected field
+watch(() => store.selectedField, (newField) => {
+    if (newField) {
+        showSettings.value = true;
+        currentIntegration.value = FieldElementsAttributes.find((item) => item.key === "options");
+    } else {
+        showSettings.value = false;
+        currentIntegration.value = FieldElementsAttributes.find((item) => item.key === "fields");
+    }
+}, { immediate: true });
+
 // Watch for changes in form rows to handle empty columns
 watch(() => store.formRows, (newRows) => {
     if (selectedColumn.value.rowId && selectedColumn.value.columnId) {
         const row = newRows.find(r => r.id === selectedColumn.value.rowId);
         if (row) {
             const column = row.columns.find(col => col.id === selectedColumn.value.columnId);
-            if (column && column.fields.length === 0 && currentIntegration.value.key === 'options') {
+            if (column && column.fields.length === 0 && currentIntegration.value.key === "options") {
                 currentIntegration.value = FieldElementsAttributes.find((item) => item.key === "fields");
                 showSettings.value = false;
                 store.setSelectedField(null);
@@ -34,23 +50,21 @@ watch(() => store.formRows, (newRows) => {
     }
 }, { deep: true });
 
+const handleFieldClick = (field, rowId, columnId) => {
+    // Don't show settings for paragraph type
+    if (field.type === "paragraph") {
+        showSettings.value = false;
+        store.setSelectedField(null);
+        currentIntegration.value = FieldElementsAttributes.find((item) => item.key === "fields");
+        selectedColumn.value = { rowId: null, columnId: null };
+        return;
+    }
 
-const currentIntegration = ref(
-    FieldElementsAttributes.find((item) => item.key === "fields"),
-);
-const handleFieldClick = (field) => {
+    // Always show settings and update the selected field
     store.setSelectedField(field);
     showSettings.value = true;
-    
-    // Find and set the selected column
-    for (const row of store.formRows) {
-        for (const column of row.columns) {
-            if (column.fields.some(f => f.id === field.id)) {
-                selectedColumn.value = { rowId: row.id, columnId: column.id };
-                break;
-            }
-        }
-    }
+    currentIntegration.value = FieldElementsAttributes.find((item) => item.key === "options");
+    selectedColumn.value = { rowId, columnId };
 };
 
 const handleDragStart = (event, element) => {
@@ -61,6 +75,16 @@ const handleDrop = (event, rowId, columnId) => {
     event.preventDefault();
     const element = JSON.parse(event.dataTransfer.getData("text/plain"));
     store.addField(rowId, columnId, element.type);
+    
+    // Don't show settings for paragraph type
+    if (element.type === "paragraph") {
+        showSettings.value = false;
+        store.setSelectedField(null);
+        currentIntegration.value = FieldElementsAttributes.find((item) => item.key === "fields");
+        selectedColumn.value = { rowId: null, columnId: null };
+        return;
+    }
+
     // Get the newly added field
     const row = store.formRows.find(r => r.id === rowId);
     if (row) {
@@ -171,12 +195,12 @@ const handleColumnClick = (rowId, columnId) => {
                         <div
                             v-for="column in row.columns"
                             :key="column.id"
-                            class="min-h-[100px] bg-white p-4 rounded relative border hover:border-primary-100 transition-all duration-200"
+                            class="min-h-[100px] bg-white p-4 rounded relative border border-dashed border-base-30 hover:border-primary-100 transition-all duration-200"
                             :class="{
-                                'border-primary-100 ':
+                                'border-primary-100 !border-solid ':
                                     highlightedColumn.rowId === row.id &&
                                     highlightedColumn.columnId === column.id,
-                                'border-primary-100':
+                                'border-primary-100 !border-solid':
                                     selectedColumn.rowId === row.id &&
                                     selectedColumn.columnId === column.id
                             }"
@@ -209,7 +233,7 @@ const handleColumnClick = (rowId, columnId) => {
                                     v-for="field in column.fields"
                                     :key="field.id"
                                     class=""
-                                    @click="handleFieldClick(field)"
+                                    @click="handleFieldClick(field, row.id, column.id)"
                                 >
                                     <div class="mb-2">
                                         <label v-if="field.type !== 'paragraph' && field.type !== 'checkbox' && field.type !== 'radio'"
@@ -218,22 +242,43 @@ const handleColumnClick = (rowId, columnId) => {
                                             {{
                                                 field.label || "Untitled Field"
                                             }}
+                                            <span class="text-alert-red ml-0.5 " v-if="field.required" >
+                                                *
+                                            </span>
                                         </label>
                                         <Input
                                             v-if="field.type === 'text'"
                                             type="text"
                                             :placeholder="field.placeholder"
-                                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                                            class="mt-1 block w-full  "
+                                        />
+                                        <Input
+                                            v-if="field.type === 'telephone'"
+                                            type="tel"
+                                            :placeholder="field.placeholder"
+                                            class="mt-1 block w-full  "
+                                        />
+                                        <Input
+                                            v-if="field.type === 'email'"
+                                            type="email"
+                                            :placeholder="field.placeholder"
+                                            class="mt-1 block w-full  "
+                                        />
+                                        <Input
+                                            v-if="field.type === 'date'"
+                                            type="date"
+                                            :placeholder="field.placeholder"
+                                            class="mt-1 block w-full  "
                                         />
                                         <Input
                                             v-else-if="field.type === 'number'"
                                             type="number"
                                             :placeholder="field.placeholder"
-                                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                                            class="mt-1 block w-full  "
                                         />
                                       
                                         <select
-                                            v-else-if="field.type === 'select'"
+                                            v-else-if="field.type === 'select' || field.type === 'country'"
                                             class="sass-ui mt-1.5 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
                                             :name="field.label"
                                         >
@@ -276,7 +321,7 @@ const handleColumnClick = (rowId, columnId) => {
                                                 field.type === 'textarea'
                                             "
                                             :placeholder="field.placeholder"
-                                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 [content-sizing:content]"
+                                            class="mt-1 block w-full   [content-sizing:content]"
                                         ></textarea>
 
                                     </div>
@@ -323,8 +368,8 @@ const handleColumnClick = (rowId, columnId) => {
                     draggable="true"
                     @dragstart="handleDragStart($event, element)"
                 >
-                    <div class="inline-flex items-center gap-2">
-                        <span class="text-gray-500 group-hover:text-white" >
+                    <div class="inline-flex text-sm  font-medium items-center gap-2">
+                        <span class="text-base-50 transition-all duration-300 group-hover:text-white" >
                             <component :is="element.icon" />
                         </span>
                         <span>{{ element.label }}</span>
