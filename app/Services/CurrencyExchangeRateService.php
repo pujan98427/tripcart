@@ -98,6 +98,7 @@ class CurrencyExchangeRateService
         }
 
         $agencyCurrency->exchange_rate = json_encode($updatedRates);
+        $agencyCurrency->exchange_rate_base_currency_id = $agencyCurrency->currency_id;
         $agencyCurrency->save();
     }
 }

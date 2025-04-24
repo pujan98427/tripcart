@@ -6,6 +6,7 @@ export type AgencyCurrency = {
     exchange_provider_id: number;
     currency_exchange_provider_api_key: string;
     exchange_rate: ExchangeRate[];
+    exchange_rate_base_currency_id: number;
     base_currency: string;
     display_format: string;
     decimal_separator: string;
