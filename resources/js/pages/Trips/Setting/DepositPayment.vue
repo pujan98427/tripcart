@@ -439,142 +439,145 @@ interface validationErrorsType {
                             </div>
                         </div>
 
+                        <template v-if="acceptDepositPayment">
+                            <div class="border-t border-base-20 mt-6 mb-8"></div>
+                            <div
+                                class="flex flex-col tablet-md:flex-row gap-4"
+                            >
+                                <div class="min-w-[280px]">
+                                    <label
+                                        class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                                        for="package_type"
+                                        >Discount on Full Payment
+                                        <span
+                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                        >
+                                            <HelpToolSvg />
+                                            <ToolTip
+                                                class="!z-[99999]"
+                                                :centerMode="true"
+                                                :bottomMode="true"
+                                            >
+                                                Offer travelers a discount when they
+                                                pay the full trip amount while
+                                                booking. Enable to set a discount
+                                                percentage.
+                                            </ToolTip>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="flex-1">
+                                    <SwitchToggle v-model="discountOnFullPayment" />
+                                </div>
+                            </div>
+                            <div
+                                class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg"
+                                v-if="discountOnFullPayment"
+                            >
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                >
+                                    <div
+                                        class="basis-[280px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="currency"
+                                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
+                                        >
+                                            Discount
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="!z-[99999]"
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >
+                                                    Enter the full payment discount
+                                                    percentage travelers will
+                                                    receive.
+                                                </ToolTip>
+                                            </span>
+                                        </label>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div
+                                            class="flex items-center bg-white gap-1.5 max-w-[320px] px-1 rounded border border-base-30"
+                                        >
+                                            <span
+                                                v-if="
+                                                    depositType !== 'percentage' &&
+                                                    currency.length > 0
+                                                "
+                                                class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                                >{{ currency }}</span
+                                            >
+                                            <Input
+                                                id="full_payment_discount"
+                                                class="w-full border-transparent h-[42px] remove-spin-button"
+                                                type="number"
+                                                v-model="discountOnFullPaymentValue"
+                                            />
+                                            <span
+                                                class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                                >%</span
+                                            >
+                                        </div>
+                                        <ValidationError
+                                            :errors="
+                                                validationErrors.discountOnFullPaymentValue
+                                            "
+                                        />
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                >
+                                    <div
+                                        class="basis-[280px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="currency"
+                                            class="flex items-center gap-1 text-sm font-medium text-base-100"
+                                        >
+                                            Description
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="!z-[99999]"
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >
+                                                    Provide additional details about
+                                                    the discount, such as
+                                                    eligibility, terms, or
+                                                    restrictions.
+                                                </ToolTip>
+                                            </span>
+                                        </label>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div
+                                            class="flex items-center bg-white gap-1.5 px-1 rounded border border-base-30"
+                                        >
+                                            <Input
+                                                id="full_payment_discount"
+                                                class="w-full border-transparent h-[42px] remove-spin-button"
+                                                type="text"
+                                                v-model="
+                                                    discountOnFullPaymentDescription
+                                                "
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
                         <div class="border-t border-base-20 mt-6 mb-8"></div>
 
-                        <div
-                            class="flex flex-col tablet-md:flex-row gap-4"
-                        >
-                            <div class="min-w-[280px]">
-                                <label
-                                    class="flex items-center gap-1 text-sm font-semibold text-base-100"
-                                    for="package_type"
-                                    >Discount on Full Payment
-                                    <span
-                                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                    >
-                                        <HelpToolSvg />
-                                        <ToolTip
-                                            class="!z-[99999]"
-                                            :centerMode="true"
-                                            :bottomMode="true"
-                                        >
-                                            Offer travelers a discount when they
-                                            pay the full trip amount while
-                                            booking. Enable to set a discount
-                                            percentage.
-                                        </ToolTip>
-                                    </span>
-                                </label>
-                            </div>
-                            <div class="flex-1">
-                                <SwitchToggle v-model="discountOnFullPayment" />
-                            </div>
-                        </div>
-                        <div
-                            class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg"
-                            v-if="discountOnFullPayment"
-                        >
-                            <div
-                                class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
-                            >
-                                <div
-                                    class="basis-[280px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        for="currency"
-                                        class="flex items-center gap-1 text-sm font-semibold text-base-100"
-                                    >
-                                        Discount
-                                        <span
-                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                        >
-                                            <HelpToolSvg />
-                                            <ToolTip
-                                                class="!z-[99999]"
-                                                :centerMode="true"
-                                                :bottomMode="true"
-                                            >
-                                                Enter the full payment discount
-                                                percentage travelers will
-                                                receive.
-                                            </ToolTip>
-                                        </span>
-                                    </label>
-                                </div>
-                                <div class="flex-1">
-                                    <div
-                                        class="flex items-center bg-white gap-1.5 max-w-[320px] px-1 rounded border border-base-30"
-                                    >
-                                        <span
-                                            v-if="
-                                                depositType !== 'percentage' &&
-                                                currency.length > 0
-                                            "
-                                            class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                            >{{ currency }}</span
-                                        >
-                                        <Input
-                                            id="full_payment_discount"
-                                            class="w-full border-transparent h-[42px] remove-spin-button"
-                                            type="number"
-                                            v-model="discountOnFullPaymentValue"
-                                        />
-                                        <span
-                                            class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                            >%</span
-                                        >
-                                    </div>
-                                    <ValidationError
-                                        :errors="
-                                            validationErrors.discountOnFullPaymentValue
-                                        "
-                                    />
-                                </div>
-                            </div>
-                            <div
-                                class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
-                            >
-                                <div
-                                    class="basis-[280px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        for="currency"
-                                        class="flex items-center gap-1 text-sm font-medium text-base-100"
-                                    >
-                                        Description
-                                        <span
-                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                        >
-                                            <HelpToolSvg />
-                                            <ToolTip
-                                                class="!z-[99999]"
-                                                :centerMode="true"
-                                                :bottomMode="true"
-                                            >
-                                                Provide additional details about
-                                                the discount, such as
-                                                eligibility, terms, or
-                                                restrictions.
-                                            </ToolTip>
-                                        </span>
-                                    </label>
-                                </div>
-                                <div class="flex-1">
-                                    <div
-                                        class="flex items-center bg-white gap-1.5 px-1 rounded border border-base-30"
-                                    >
-                                        <Input
-                                            id="full_payment_discount"
-                                            class="w-full border-transparent h-[42px] remove-spin-button"
-                                            type="text"
-                                            v-model="
-                                                discountOnFullPaymentDescription
-                                            "
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                         <Button
                             :loading="submitting"
                             type="submit"

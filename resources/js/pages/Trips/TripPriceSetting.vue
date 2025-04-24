@@ -80,9 +80,11 @@ async function saveSinglePackage(payload: any = { is_toster: false }) {
         priceError.value = {};
     } catch (error) {
         if (error.response?.data?.errors) {
+            toast.error(error.response?.data?.message);
             priceError.value = error.response.data.errors;
+        } else {
+            toast.error("Error while saving price");
         }
-        toast.error("Error while saving price.");
     } finally {
         useTrip.$resetLoading();
     }
@@ -127,7 +129,8 @@ async function saveMultiPackage(payload: any = {}) {
             is_published: tripCheckerStack.value.is_published,
             deposit_type: useTrip.depositType,
             deposit_value: useTrip.depositValue,
-            published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):''
+            published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
+            is_deposit_amount_enabled: generalTrip.value.is_deposit_amount_enabled
         });
 
         await multiPackageRef.value?.fetchPackages();

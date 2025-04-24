@@ -36,7 +36,7 @@
 >
     <div class="bg-primary-10 mx-5 rounded-[32px] py-6 md:py-14">
         <div
-            class="container-1320 mx-auto flex items-center about-section-alignment flex-col md:flex-row gap-10 md:gap-24"
+            class="container-1320 mx-auto flex items-center about-section-alignment flex-col md:flex-row gap-10 lg:gap-24"
         >
             <div class="flex-1">
                 @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
@@ -49,7 +49,7 @@
 
              
                     @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-                        <p class="mt-6 about-description textarea-content">
+                        <p class="mt-6 text-tc_sm md:[font-size:var(--descriptionFontSize,18px)] about-description textarea-content">
                             {!! nl2br(e($layout_settings[4]->value)) !!}
                         </p>
                     @endif
@@ -65,7 +65,7 @@
                     </x-button>
                 @endif
             </div>
-            <figure class="md:basis-[561px] thumbnail">
+            <figure class="md:max-w-[561px] flex-1 thumbnail">
                 @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
                     <img
                         loading="lazy"

@@ -39,23 +39,23 @@ class TripCacheService extends BaseCacheService
             $this->redisService->flushAll("homepage-tour-list");
             $tourDetails = $this->tourService->tripDetail($tour);
             if ($tourDetails) {
-                $trip = (new TripResource($tourDetails))->resolve();
-                $this->redisService->set($tour->slug, $trip);
-                $this->tripMinMaxPrice($tourDetails->agency_id);
-                $this->nextDepartures($tourDetails);
-                $this->separateRelations($tourDetails);
-                $this->pagable($tour);
-                $this->seoMetaHeader($tourDetails);
-                $this->faqSchemas($tourDetails);
-                $this->relatedTours($tour);
-                $this->userTripInfo($tour);
-                $this->customTripInfo($tour);
-                $this->durationValueDay($tour->agency_id);
-                $this->agencyTripPrice($tour->agency_id);
                 try{
+                    $trip = (new TripResource($tourDetails))->resolve();
+                    $this->redisService->set($tour->slug, $trip);
+                    $this->tripMinMaxPrice($tourDetails->agency_id);
+                    $this->nextDepartures($tourDetails);
+                    $this->separateRelations($tourDetails);
+                    $this->pagable($tour);
+                    $this->seoMetaHeader($tourDetails);
+                    $this->faqSchemas($tourDetails);
+                    $this->relatedTours($tour);
+                    $this->userTripInfo($tour);
+                    $this->customTripInfo($tour);
+                    $this->durationValueDay($tour->agency_id);
+                    $this->agencyTripPrice($tour->agency_id);
                     $this->updateReviewCache($tour, $tour->agency);
                 }catch(\Exception $e){
-                    Log::error($e->getMessage());
+                    Log::error('Error updating cache: ' . $e->getMessage(), ['exception' => $e]);
                 }
                 $this->updatePackageCache($tour);
             }

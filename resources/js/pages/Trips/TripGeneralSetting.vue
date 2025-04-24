@@ -42,6 +42,7 @@ import {
     getParentChildDestination,
     getParentDestination,
     getTripActivities,
+    fetchCustomCategories,
     getTripBySlug,
     getTripDifficulties,
     saveDefaultTrip,
@@ -67,6 +68,7 @@ const toast = createToaster();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const activitiesData = ref([]);
+const customCategoriesData = ref([]);
 const difficultyLevelsData = ref([]);
 const duration = ref([]);
 const savedDestinations = ref<Array<any>>([]);
@@ -93,6 +95,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
     video_url: [],
     images: [],
     tour_label: [],
+    custom_category: [],
 });
 
 const checkingSlugAvailability = ref(false);
@@ -136,6 +139,7 @@ onMounted(async () => {
         }
         createInitialTrip();
     }
+    await getCustomCategories();
     await getDurations();
     await getActivities();
     await getDifficultyLevels();
@@ -185,6 +189,7 @@ interface ValidationErrorsInterface {
     video_url?: Array<string>;
     images?: Array<string>;
     tour_label?: Array<string>;
+    custom_category?: Array<string>;
 }
 
 const tempSelectedImages = ref([]);
@@ -204,14 +209,6 @@ const fetchTripData = async () => {
     }
 };
 
-// watchEffect(() => {
-//     if (authStore.user.agency_domain && generalTrip.value.slug && (seoData.value.trip ?? "")) {
-//         generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
-//             seoData.value.trip ?? ""
-//         }/${generalTrip.value.slug}/`;
-//     }
-// });
-
 const getDurations = async () => {
     try {
         const response = await getDuration();
@@ -227,6 +224,23 @@ const getActivities = async () => {
         activitiesData.value = response.data.data.activities;
     } catch (error) {
         toast.error("Unable to fetch activities");
+    }
+};
+const getCustomCategories = async () => {
+    try {
+        const response = await fetchCustomCategories();
+        if(route.name=='trips-create'){
+            generalTrip.value.custom_category = response.data?.data?.map((category:any)=>{
+                return {
+                    id:category.id,
+                    name:category.name,
+                    subCategories:[]
+                }
+            });
+        }
+        customCategoriesData.value = response.data.data;
+    } catch (error) {
+        toast.error("Unable to fetch custom categories");
     }
 };
 
@@ -298,11 +312,11 @@ const resetValidationErrors = () => {
         video_url: [],
         images: [],
         tour_label: [],
+        custom_category: [],
     };
 };
 
 const updateTrip = async (payload: any): void => {
-    console.debug(generalTrip.value);
     slugAvailableMessage.value = null;
     let showToast = true;
     resetValidationErrors();
@@ -330,6 +344,7 @@ const updateTrip = async (payload: any): void => {
     form.append("tour_label", generalTrip.value.tour_label?generalTrip.value.tour_label:'');
     form.append("published_on", generalTrip.value.published_on ? moment(generalTrip.value.published_on).format("YYYY-MM-DD") : "");
     form.append("is_sticky", generalTrip.value.is_sticky ? "1" : "0");
+    form.append("custom_category", JSON.stringify(generalTrip.value.custom_category.flatMap((category: any) => category.subCategories ? category.subCategories.map((sub: any) => sub.id) : [])));
     let is_updated = false;
     let isCatchError = false;
     if (typeof payload == "object") {
@@ -1215,6 +1230,45 @@ const selectedEditorTools = getAllTools();
                             <ValidationError :errors="validationErrors.tour_label" />
                         </div>
                     </div>
+                    <div class="flex flex-col tablet-md:flex-row gap-4" v-for="(category,catIndex) in customCategoriesData" :key="catIndex">
+                        <div
+                            class="basis-[200px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                class="text-sm font-semibold text-base-100"
+                                for="email_address"
+                                >{{ category.title }}</label
+                            >
+                        </div>
+                        <div class="flex-1">
+                            <v-select
+                                v-model="generalTrip.custom_category[catIndex].subCategories"
+                                :options="category?.subCategories || []"
+                                label="title"
+                                class="w-full text-[12px] font-medium"
+                                clearable
+                                multiple
+                                placeholder="Select Custom Category"
+                                selectOnTab
+                            >
+                                <template v-slot:no-options>
+                                    <span></span>
+                                </template>
+                                <template #search="{ attributes, events }">
+                                    <input
+                                        v-bind="attributes"
+                                        v-on="events"
+                                        placeholder="Tour Category"
+                                        class="vs__search !bg-white"
+                                    />
+                                </template>
+                               
+                            </v-select>
+                            <ValidationError
+                                :errors="validationErrors.custom_category"
+                            />
+                        </div>
+                    </div>
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div class="basis-[200px] inline-flex items-center gap-1.5">
                             <label
@@ -1295,7 +1349,7 @@ const selectedEditorTools = getAllTools();
                                         <img
                                             :alt="selectedImage.alt_text"
                                             v-lazy="{
-                                                src: selectedImage.thumbnail,
+                                                src: selectedImage.path,
                                             }"
                                             class="rounded-lg w-full h-full object-cover"
                                         />

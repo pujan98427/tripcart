@@ -186,6 +186,36 @@ export default [
         },
     },
     {
+        path: "/custom-category",
+        name: "custom-category",
+        component: importFromTripsSettingDir("CustomCategory", "Index"),
+        meta: {
+            title: "Custom Category",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
+        },
+    },
+    {
+        path: "/custom-category/create",
+        name: "custom-category-create",
+        component: importFromTripsSettingDir("CustomCategory", "Create"),
+        meta: {
+            title: "Create Custom Category",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
+        },
+    },
+    {
+        path: "/custom-category/edit/:slug",
+        name: "custom-category-edit",
+        component: importFromTripsSettingDir("CustomCategory", "Create"),
+        meta: {
+            title: "Edit Custom Category",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
+        },
+    },
+    {
         path: "/tours/trip-name",
         name: "trip-name",
         component: importFromTrips("TripDetail"),

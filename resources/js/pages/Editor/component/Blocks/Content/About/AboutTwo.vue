@@ -75,17 +75,17 @@ watch(props, () => {
     >
         <div class="bg-primary-10 mx-5 rounded-[32px] py-6 md:py-14">
             <div
-                class="container-1320 mx-auto flex items-center about-section-alignment gap-10 md:gap-24"
+                class="container-1320 mx-auto flex items-center about-section-alignment gap-10 lg:gap-24"
             >
                 <div class="flex-1">
                     <h2
-                        class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title"
+                        class="text-5xl md:[font-size:var(--titleFontSize,40px)] about-title"
                         v-if="props.layout_settings &&
                         props.layout_settings[3] &&
                         props.layout_settings[3].value">
                         {{props.layout_settings[3].value}}
                     </h2>
-                    <div class="space-y-6 mt-6">
+                    <div class="space-y-6 mt-6 text-base md:[font-size:var(--descriptionFontSize,18px)]">
                         <p
                             v-if="
                                 props.layout_settings &&
@@ -97,7 +97,7 @@ watch(props, () => {
                         </p>
                         <div v-else>
                             <p
-                                class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description"
+                                class=" about-description"
                             >
                                 Start your next adventure with Travel Engine –
                                 your ultimate travel companion. Let your
@@ -135,7 +135,7 @@ watch(props, () => {
                         }}</a
                     >
                 </div>
-                <figure class="md:basis-[561px] thumbnail">
+                <figure class="md:max-w-[561px] flex-1 thumbnail">
                     <img
                         class="max-h-[450px] w-full h-full object-cover rounded-3xl primary"
                         :src="

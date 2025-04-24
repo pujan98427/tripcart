@@ -2,7 +2,7 @@
 import axios, { AxiosResponse, AxiosError } from "axios";
 import DropdownCard from "./DropdownCard.vue";
 import { useRouter } from "vue-router";
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
@@ -70,18 +70,16 @@ const logoutUser = async () => {
             @click.prevent="showDropdown"
         >
             <img
-                @load="avatarLoaded = true"
-                @error="avatarLoaded = false"
                 :src="authStore.getAvatar"
                 alt="profile image"
                 loading="lazy"
                 referrerpolicy="no-referrer"
                 class="rounded-full aspect-[1] aspect-h-[1] object-cover"
                 draggable="false"
-                v-show="avatarLoaded"
+                v-if="authStore.getAvatar"
             />
             <img
-                v-show="!avatarLoaded"
+                v-else
                 :src="
                     getImageUrl(
                         `${authStore.user.first_name} ${authStore.user.last_name}`,

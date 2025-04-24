@@ -59,6 +59,9 @@ export async function getDuration() {
 export async function getTripActivities() {
     return await Api().get("/get-trip-activities");
 }
+export async function fetchCustomCategories() {
+    return await Api().get("/custom-tour-categories/lists");
+}
 
 export async function getTripDifficulties() {
     return await Api().get("/get-difficulty-level");
@@ -154,6 +157,10 @@ export async function deleteTripMap(tripSlug, formData) {
 
 export async function updateTripOtherInfo(tripSlug, formData) {
     return await Api().post(`/trips/${tripSlug}/store_other_info`, formData);
+}
+
+export async function updateAltitudeChartDescription(tripSlug, formData) {
+    return await Api().post(`/trip/${tripSlug}/update-altitude-chart-description`, formData);
 }
 
 // DESTINATION

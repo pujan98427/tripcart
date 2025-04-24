@@ -9,7 +9,8 @@ use App\Models\EmailIntegration;
 use App\Models\EmailSequenceGlobal;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Mail;
-
+use Illuminate\Mail\Mailer;
+use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 class EmailContentFormattingService
 {
     private static array $email_header_footer_setting;
@@ -118,8 +119,9 @@ class EmailContentFormattingService
     {
         $sender_information = [
             'to_email'       => $mailData['email'],
-            'from_email'     => $mailSettings['reply_to'],
-            'user_name'      => $mailSettings['from_name'],
+            'from_email'     => 'notifications@ontripcart.com',
+            'user_name'      => 'Tripcart',
+            'reply_to'       => $mailSettings['reply_to'],
             'sender_address' => 'notifications@ontripcart.com',
 
         ];
@@ -137,18 +139,12 @@ class EmailContentFormattingService
             'body'    => self::formatEmailMessage($mailSettings, $mailData, $customFormFields),
         ];
 
-        self::setConfig($agency);
 
-        Mail::to($sender_information['to_email'])
-            ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
-    }
-
-    private static function setConfig($agency)
-    {
         $globalEmailSequence = null;
 
-        if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $agency->id)->first()) {
+        if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $agency->id)->with('galleries')->first()) {
             $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
+            $globalEmailSequence = $globalEmailSequence->resolve();
         }
         $headerImage = $globalEmailSequence ? $globalEmailSequence['image'] : null;
         $footerNote  = $globalEmailSequence ? $globalEmailSequence['footer_note'] : $agency->title;
@@ -162,34 +158,56 @@ class EmailContentFormattingService
 
         $user            = $agency->user;
         $userIntegration = EmailIntegration::select([
-            'integration_type', 'sender_name', 'sender_email'
-        ])->where('user_id', $user->id)->first();
+            'integration_type', 'sender_name', 'sender_email', 'agency_id'
+        ])->where('agency_id', $agency->id)->first();
         if ($userIntegration) {
             if ($userIntegration && $userIntegration->integration_type == 'other') {
-                $smtpConfig                           = $user->smtp;
-                $sender_information['sender_address'] = $userIntegration->sender_email;
-                $sender_information['from_email'] = $userIntegration->sender_email;
-                Config::set('mail.mailers.smtp', [
-                    'transport'  => 'smtp',
-                    'host'       => $smtpConfig->host,
-                    'port'       => $smtpConfig->port,
-                    'encryption' => $smtpConfig->encryption,
-                    'username'   => $smtpConfig->username,
-                    'password'   => $smtpConfig->password,
-                ]);
+                $smtpConfig                           = $agency->smtp;
+                $sender_information['sender_address'] = $userIntegration->sender_email??  $sender_information['from_email'];
+                $sender_information['from_email'] = $userIntegration->sender_email??  $user?->email;
+                $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
+                $sender_information['reply_to'] = $userIntegration->sender_email??  $user?->email;
+
+                $encryption = strtolower($smtpConfig->encryption ?? '');
+                $isSsl = $encryption === 'ssl';
+                $port = isset($smtpConfig->port) ? intval($smtpConfig->port) : ($isSsl ? 465 : 587);
+                $smtpTransport = new EsmtpTransport(
+                    $smtpConfig->host,
+                    $port,
+                    $isSsl
+                );
+                
+                $smtpTransport->setUsername($smtpConfig->username);
+                $smtpTransport->setPassword($smtpConfig->password);
             } else {
                 $mail_config = config('travel-sass.secondary_smtp_config');
-                $sender_information['from_email'] = $mail_config['from_address'];
-                $sender_information['sender_address'] = $mail_config['from_address'];
-                Config::set('mail.mailers.smtp', [
-                    'transport'  => $mail_config['transport'],
-                    'host'       => $mail_config['host'],
-                    'port'       => $mail_config['port'],
-                    'encryption' => $mail_config['encryption'],
-                    'username'   => $mail_config['username'],
-                    'password'   => $mail_config['password'],
-                ]);
+                $sender_information['from_email'] = $userIntegration->sender_email??  $user?->email;
+                $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
+                $sender_information['reply_to'] = $userIntegration->sender_email??  $user?->email;
+                $encryption = strtolower($mail_config['encryption'] ?? '');
+                $isSsl = $encryption === 'ssl';
+                $port = isset($mail_config['port']) ? intval($mail_config['port']) : ($isSsl ? 465 : 587);
+                $smtpTransport = new EsmtpTransport(
+                    $mail_config['host'],
+                    $port,
+                    $isSsl
+                );
+                $smtpTransport->setUsername($mail_config['username']);
+                $smtpTransport->setPassword($mail_config['password']);
             }
+        }
+        \Log::info($sender_information);
+        try {
+            $mailer = new Mailer(
+                'dynamic_smtp',
+                app('view'),
+                $smtpTransport,
+                app('events')
+            );
+            $mailer->to($sender_information['to_email'])
+                ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
+        } catch (\Throwable $th) {
+            \Log::info($th->getMessage());
         }
     }
 }

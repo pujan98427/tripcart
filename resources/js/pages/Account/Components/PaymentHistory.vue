@@ -5,12 +5,14 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
 import SpinnerSvg from "@/svgs/SpinnerSvg.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import ModalInvoice from "./ModalInvoice.vue";
+import DownloadableInvoice from "./DownloadableInvoice.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import { createToaster } from "@/toast";
 import { useAuthStore } from "@/store/useAuthStore";
 import { onMounted, ref } from "vue";
-import { fetchInvoices, downloadInvoiceData } from "@/services/invoice";
+import { fetchInvoices } from "@/services/invoice";
 import EyeSvg from "@/svgs/EyeSvg.vue";
+import html2pdf from "html2pdf.js";
 
 const downloadButtonIndex = ref(undefined);
 const useAuth = useAuthStore();
@@ -19,6 +21,7 @@ const invoices = ref([]);
 const isLoading = ref(true);
 let invoiceModal = ref(false);
 let invoiceId = ref("");
+let downloadableInvoiceRef = ref(null);
 
 function showEachInvoice(id) {
     invoiceId.value = id;
@@ -48,24 +51,50 @@ function invoiceNameProvider(number, date) {
 async function downloadInvoice(id, number, date, index) {
     downloadButtonIndex.value = index;
     try {
-        const response = await downloadInvoiceData(id);
-        const url = window.URL.createObjectURL(new Blob([response.data]));
-        const anchorTag = document.createElement("a");
-        anchorTag.href = url;
-        anchorTag.download = invoiceNameProvider(number, date);
-        document.body.appendChild(anchorTag);
-        anchorTag.click();
-        anchorTag.remove();
-    } catch (error) {
-        if (error.response.status == 429) {
-            toast.warning(
-                `Please, try to download the invoice after ${error.response.headers["retry-after"]} seconds.`,
-            );
-        } else {
-            toast.error(
-                "Unable to download the invoice. Please retry after sometime.",
-            );
+        // Set the invoice ID for the downloadable component
+        invoiceId.value = id;
+        
+        // Wait for the component to be mounted and data loaded
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+        
+        // Get the invoice content
+        const invoiceContent = document.querySelector(".invoice-content");
+        
+        if (!invoiceContent) {
+            throw new Error("Invoice content not found");
         }
+
+        // Configure html2pdf options
+        const options = {
+            margin: 0.5,
+            filename: invoiceNameProvider(number, date),
+            image: { 
+                type: "jpeg", 
+                quality: 0.98 
+            },
+            html2canvas: { 
+                scale: 1,
+                useCORS: true,
+                logging: true,
+                backgroundColor: "#FFFFFF",
+                windowWidth: invoiceContent.scrollWidth,
+                windowHeight: invoiceContent.scrollHeight
+            },
+            jsPDF: { 
+                unit: "in", 
+                format: "letter", 
+                orientation: "portrait" 
+            }
+        };
+
+        // Generate and download PDF
+        await html2pdf().set(options).from(invoiceContent).save();
+        
+    } catch (error) {
+        console.error("PDF Generation Error:", error);
+        toast.error(
+            "Unable to download the invoice. Please retry after sometime.",
+        );
     } finally {
         downloadButtonIndex.value = undefined;
     }
@@ -90,7 +119,7 @@ async function downloadInvoice(id, number, date, index) {
             <EmptyCase
                 v-if="invoices.length < 1"
                 title="No invoice data are available."
-                >
+            >
             </EmptyCase>
             <table class="w-full rounded-lg" v-else>
                 <thead class="w-full">
@@ -113,7 +142,7 @@ async function downloadInvoice(id, number, date, index) {
                         </th>
 
                         <th
-                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm "
+                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                         >
                             Payment Status
                         </th>
@@ -135,12 +164,13 @@ async function downloadInvoice(id, number, date, index) {
                         >
                             <span
                                 class="hover:text-primary-100"
-                                  @click="showEachInvoice(invoice.id)"
+                                @click="showEachInvoice(invoice.id)"
                             >
-                                Invoice #{{ invoice.number }} -{{ invoice.date }}
+                                Invoice #{{ invoice.number }} -{{
+                                    invoice.date
+                                }}
                             </span>
                         </td>
-
                         <td class="px-6 py-4 text-sm text-base-60">
                             {{ invoice.plan_name??'N/A' }}
                         </td>
@@ -157,12 +187,14 @@ async function downloadInvoice(id, number, date, index) {
                                         : 'text-alert-red bg-[#E6F5EE]'
                                 "
                             >
-                            <CheckedSmallSvg
-                                v-if="invoice.status "
-                                class="inline-block w-3 h-3 text-alert-green" />
-                            <CrossSvg
-                                v-if="!invoice.status "
-                                class="inline-block w-3 h-3 text-alert-red" />
+                                <CheckedSmallSvg
+                                    v-if="invoice.status"
+                                    class="inline-block w-3 h-3 text-alert-green"
+                                />
+                                <CrossSvg
+                                    v-if="!invoice.status"
+                                    class="inline-block w-3 h-3 text-alert-red"
+                                />
                                 {{ invoice.status }}
                             </span>
                         </td>
@@ -196,12 +228,12 @@ async function downloadInvoice(id, number, date, index) {
                                         )
                                     "
                                 >
-                                <span  class="text-base-100 w-5 h-5 inline-block"  v-if="downloadButtonIndex === index">
-                                    <SpinnerSvg
-                                class="animate-spin"
-
-                                    />
-                                </span>
+                                    <span
+                                        class="text-base-100 w-5 h-5 inline-block"
+                                        v-if="downloadButtonIndex === index"
+                                    >
+                                        <SpinnerSvg class="animate-spin" />
+                                    </span>
 
                                     <span v-else>
                                         <DownloadSvg />
@@ -232,6 +264,11 @@ async function downloadInvoice(id, number, date, index) {
             :invoice-id="invoiceId"
             @close="invoiceModal = false"
         />
+
+        <!-- Add DownloadableInvoice component (hidden) -->
+        <div v-if="invoiceId" style="display: none;">
+            <DownloadableInvoice :invoice-id="invoiceId" ref="downloadableInvoiceRef" />
+        </div>
     </div>
 </template>
 <style lang="scss" scoped>

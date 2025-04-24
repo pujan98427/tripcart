@@ -49,9 +49,9 @@ watch(props, () => {
     </component>
     <div  class="m-[var(--section-spacing)] relative about-section" :alignment="styles.imageAlignment">
         <div
-            class="container-1320 mx-auto flex items-center  gap-6 md:gap-24 about-alignment"
+            class="container-1320 mx-auto flex items-center  gap-6 lg:gap-24 about-alignment"
         >
-            <figure class="md:basis-[572px] thumbnail-wrapper">
+            <figure class="md:max-w-[572px] flex-1 thumbnail-wrapper">
                 <img
                     class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-lg md:rounded-full primary"
                     :src="props.layout_settings[0].options['image'].value.path"
@@ -80,12 +80,12 @@ watch(props, () => {
                 </div>
             </figure>
             <div class="flex-1">
-                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title" v-if="props.layout_settings &&
+                <h2 class="text-5xl md:[font-size:var(--titleFontSize,40px)] about-title" v-if="props.layout_settings &&
                         props.layout_settings[3] &&
                         props.layout_settings[3].value">
                     {{props.layout_settings[3].value}}
                 </h2>
-                <div class="space-y-6 mt-6  text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description">
+                <div class="space-y-6 mt-6   text-base md:[font-size:var(--descriptionFontSize,18px)]  about-description">
                     <p v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value">{{props.layout_settings[4].value}}</p>
                 </div>
                 <a

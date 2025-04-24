@@ -4,6 +4,7 @@ namespace App\Services\Feature;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Log;
 
 class BulkImportRedirectionService
 {
@@ -153,6 +154,10 @@ class BulkImportRedirectionService
 
         $agency = userAgency();
         $feature = $agency->feature;
+        if (!$feature) {
+            Log::error("BulkImportRedirectionService:: Feature not found for the agency.");
+            return;
+        }
         // Validate the redirection with the rules
         $validatedRedirection = self::validateAllRedirections([$redirection]);
 
@@ -183,6 +188,10 @@ class BulkImportRedirectionService
     {
         $agency = userAgency();
         $feature = $agency->feature;
+        if (!$feature) {
+            Log::error("BulkImportRedirectionService :: Feature not found for the agency.");
+            return;
+        }
         $oldHostRedirections = $feature->redirections()
             ->where('agency_id', $agency->id)
             ->where(function($query) use ($oldHost) {

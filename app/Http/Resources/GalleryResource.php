@@ -16,7 +16,6 @@ class GalleryResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $image = $this->image;
         return [
             'id' => $this->id,
             'title' => $this->title,

@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Services\Redis\Agency;
+
 use Illuminate\Support\Str;
 use App\Services\Redis\RedisService as AgencyRedisService;
 use Psr\Container\ContainerExceptionInterface;
@@ -16,24 +17,22 @@ class RedisService extends AgencyRedisService
      * @param int|null $ttl Optional expiration time in seconds.
      * @return bool True if the operation was successful, false otherwise.
      */
-
     public function set(string $key, $value, ?int $ttl = null): bool
     {
-        return parent::set($this->serviceKey($key), $value, $ttl);
+        return parent::set($this->formatKey($key), $value, $ttl);
     }
-
 
     /**
      * Retrieve a value from Redis for Agency by its key.
      *
-     * @param  string  $key  The key to retrieve the value for.
+     * @param string $key The key to retrieve the value for.
      * @return mixed|null The value stored in Redis, or null if the key does not exist.
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */
     public function get(string $key): mixed
     {
-        return parent::get($this->serviceKey($key));
+        return parent::get($this->formatKey($key));
     }
 
     /**
@@ -44,7 +43,7 @@ class RedisService extends AgencyRedisService
      */
     public function delete(string $key): int
     {
-        return parent::delete($this->serviceKey($key));
+        return parent::delete($this->formatKey($key));
     }
 
     /**
@@ -55,7 +54,7 @@ class RedisService extends AgencyRedisService
      */
     public function ttl(string $key): ?int
     {
-        return parent::ttl($this->serviceKey($key));
+        return parent::ttl($this->formatKey($key));
     }
 
     /**
@@ -66,19 +65,24 @@ class RedisService extends AgencyRedisService
      */
     public function getInfo(string $key): ?array
     {
-        return parent::getInfo($this->serviceKey($key));
+        return parent::getInfo($this->formatKey($key));
     }
+
     /**
      * Clear all agency cache from Redis.
      *
+     * @param string|null $key The key to clear, or null to clear all.
      * @return int The number of keys deleted.
      */
-    public function flushAll(string $key=null): int
+    public function flushAll(string $key = null, $root = false): int
     {
-        $key = $key?$this->serviceKey($key):authUserDomainKey().'*';
+        if (!$root) {
+            $key = $key ? $this->formatKey($key) : $this->getDomainKeyPrefix() . '*';
+        }
         return parent::flushAll($key);
     }
-     /**
+
+    /**
      * Delete all keys matching a specific pattern.
      *
      * @param string $pattern The pattern to match keys.
@@ -86,22 +90,28 @@ class RedisService extends AgencyRedisService
      */
     public function deleteMatching(string $pattern): int
     {
-        $key= Str::snake(str_replace('-', '_', authUserDomainKey())).'*'.$pattern;
+        $key = $this->getDomainKeyPrefix() . '*' . $pattern;
         return parent::deleteMatching($key);
     }
+
     /**
      * Get the agency-specific domain key prefix.
      *
-     * @param string $key The key to prepend the prefix to.
      * @return string The key with the agency domain prefix.
      */
-    public function serviceKey(string $key): string
+    private function getDomainKeyPrefix(): string
     {
-        $key = authUserDomainKey() .'_'. $key;
-        return Str::snake(str_replace('-', '_', $key));
+        return Str::snake(str_replace('-', '_', authUserDomainKey())) . '_';
     }
-    public function getKey(): string
+
+    /**
+     * Format the key with the agency domain prefix.
+     *
+     * @param string $key The key to format.
+     * @return string The formatted key.
+     */
+    private function formatKey(string $key): string
     {
-        return Str::snake(str_replace('-', '_', authUserDomainKey()));
+        return $this->getDomainKeyPrefix() . Str::snake(str_replace('-', '_', $key));
     }
 }

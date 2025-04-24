@@ -10,9 +10,9 @@ use Illuminate\Support\Collection;
 
 class TotalVerificationService
 {
-    public int $total = 0;
-    public int $discount = 0;
-    public int $couponDiscountValue = 0;
+    public float $total = 0;
+    public float $discount = 0;
+    public float $couponDiscountValue = 0;
     public $couponDiscountType = null;
     private $tripPackageId;
     public function __construct(

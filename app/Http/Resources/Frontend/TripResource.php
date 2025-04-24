@@ -31,28 +31,12 @@ class TripResource extends JsonResource
         $groupDiscounts = [];
 
         if ($this->package_type == TripPackageType::SINGLE->value){
-            if ($this->prices && $this->prices->count() > 0 && $this->prices->first()->groupDiscounts) {
-                $groupDiscounts = $this->prices->flatMap(function ($price) {
-                    return $price->groupDiscounts
-                        ->filter(fn($groupDiscount) => $groupDiscount->is_active)
-                        ->map(function ($groupDiscount) {
-                            return [
-                                'id'         => $groupDiscount->discountable_id,
-                                'min_person' => $groupDiscount->min_person,
-                                'max_person' => $groupDiscount->max_person,
-                                'price'      => $groupDiscount->price,
-                                'group_name' => $groupDiscount->group_name,
-                            ];
-                        });
-                });
-            }
-
-        }else{
             if ($this->prices && $this->prices->count() > 0) {
+                // Group discounts by price category label
                 foreach ($this->prices as $price) {
-//                    fetch group discounts for default price category only group by trip package slug
-                    if ($price->groupDiscounts->count() > 0 && $price->trip_price_category_id == $tripDefaultPrice->trip_price_category_id) {
-                        $groupDiscounts[$price->tripPackage->slug] = $price->groupDiscounts
+                    if ($price->groupDiscounts->count() > 0 && $price->TripPriceCategory) {
+                        $categoryLabel = $price->TripPriceCategory->label;
+                        $groupDiscounts[$categoryLabel] = $price->groupDiscounts
                             ->filter(fn($groupDiscount) => $groupDiscount->is_active)
                             ->map(function ($groupDiscount) {
                                 return [
@@ -63,16 +47,46 @@ class TripResource extends JsonResource
                                     'group_name' => $groupDiscount->group_name,
                                 ];
                             });
-                        $multiPackagePricing[$price->tripPackage->slug] = [
-                            'starting_price'      => $price->crossed_price ?? $price->selling_price,
-                            'discount_price'      => $price->selling_price,
-                            'discount_percentage' => $price->crossed_price && $price->selling_price ? roundOff(($price->crossed_price - $price->selling_price) / $price->crossed_price * 100) : 0
-                        ];
+                    }
+                }
+            }
+        }else{
+            if ($this->prices && $this->prices->count() > 0) {
+                foreach ($this->prices as $price) {
+                    if ($price->groupDiscounts->count() > 0 && $price->tripPackage && $price->tripPriceCategory) {
+                        $packageSlug = $price->tripPackage->slug;
+                        $categoryLabel = $price->tripPriceCategory->label;
+
+                        // Initialize package array if not exists
+                        if (!isset($groupDiscounts[$packageSlug])) {
+                            $groupDiscounts[$packageSlug] = [];
+                        }
+
+                        // Add group discounts for this price category
+                        $groupDiscounts[$packageSlug][$categoryLabel] = $price->groupDiscounts
+                            ->filter(fn($groupDiscount) => $groupDiscount->is_active)
+                            ->map(function ($groupDiscount) {
+                                return [
+                                    'id'         => $groupDiscount->discountable_id,
+                                    'min_person' => $groupDiscount->min_person,
+                                    'max_person' => $groupDiscount->max_person,
+                                    'price'      => $groupDiscount->price,
+                                    'group_name' => $groupDiscount->group_name,
+                                ];
+                            });
+
+                        // Only set pricing for default price category
+                        if ($price->trip_price_category_id == $tripDefaultPrice->trip_price_category_id) {
+                            $multiPackagePricing[$packageSlug] = [
+                                'starting_price'      => $price->crossed_price ?? $price->selling_price,
+                                'discount_price'      => $price->selling_price,
+                                'discount_percentage' => $price->crossed_price && $price->selling_price ? roundOff(($price->crossed_price - $price->selling_price) / $price->crossed_price * 100) : 0
+                            ];
+                        }
                     }
                 }
             }
         }
-
 
         $trip_date_service = $tripDefaultPrice ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
             ->setBufferTime($this->buffer_time)
@@ -83,6 +97,13 @@ class TripResource extends JsonResource
 
         $trip_group_size_titles = $this->prices->first() ? $this->prices->first()->groupSizeTitles() : [];
         $mapGallery = ($this->map && $this->map->galleries && count($this->map->galleries)) ? $this->map->galleries[0] : null;
+        $includeExcludes = $this->include_excludes ? [
+                            'includes_title' => $this->include_excludes->includes_title ?? ($this->listHasItems($this->include_excludes->includes_list) ? 'Includes' : null),
+                            'includes_list'  => $this->inclusion_type=='custom' ? $this->include_excludes->includes_list : $this->predefinedInclusions(),
+                            'excludes_title' => $this->include_excludes->excludes_title ?? ($this->listHasItems($this->include_excludes->excludes_list) ? 'Excludes' : null),
+                            'excludes_list'  => $this->exclude_type=='custom' ? $this->include_excludes->excludes_list : $this->predefinedExclusions(),
+                        ]: null;
+        $hasIncludeExcludes = $includeExcludes && ($this->listHasItems($includeExcludes['includes_list']) || $this->listHasItems($includeExcludes['excludes_list']));
         return [
             'id'                 => $this->id,
             'name'               => $this->name,
@@ -133,18 +154,12 @@ class TripResource extends JsonResource
             'pricing' => [
                 'starting_price'      => $tripDefaultPrice ? ($tripDefaultPrice->crossed_price ?? $tripDefaultPrice->selling_price) : null,
                 'discount_price'      => $tripDefaultPrice ? $tripDefaultPrice->selling_price : null,
-                'discount_percentage' => $tripDefaultPrice && $tripDefaultPrice->crossed_price && $tripDefaultPrice->selling_price ? roundOff(($tripDefaultPrice->crossed_price - $tripDefaultPrice->selling_price) / $tripDefaultPrice->crossed_price * 100) : 0
+                'discount_percentage' => $tripDefaultPrice && $tripDefaultPrice->crossed_price && $tripDefaultPrice->selling_price ? roundOff(($tripDefaultPrice->crossed_price - $tripDefaultPrice->selling_price) / $tripDefaultPrice->crossed_price * 100) : 0,
+                'categoryLabel' => $tripDefaultPrice ? $tripDefaultPrice->TripPriceCategory->label : null,
             ],
             'multiPackagePricing' => $multiPackagePricing ?? [],
-            'hasIncludeExcludes' => $this->include_excludes && ($this->listHasItems($this->include_excludes->includes_list) || $this->listHasItems($this->include_excludes->excludes_list)),
-            'includeExcludes'    => $this->include_excludes ?
-                [
-                    'includes_title' => $this->include_excludes->includes_title ?? ($this->listHasItems($this->include_excludes->includes_list) ? 'Includes' : null),
-                    'includes_list'  => $this->include_excludes->includes_list,
-                    'excludes_title' => $this->include_excludes->excludes_title ?? ($this->listHasItems($this->include_excludes->excludes_list) ? 'Excludes' : null),
-                    'excludes_list'  => $this->include_excludes->excludes_list,
-                ]
-                : null,
+            'hasIncludeExcludes' => $hasIncludeExcludes,
+            'includeExcludes'    => $includeExcludes,
             'faq_section_title'  => $this->faq_section_title,
             'faqs'               => $this->faqFormat($this->faqs),
             'map'                => $this->map ? [
@@ -168,6 +183,7 @@ class TripResource extends JsonResource
             'rating_reviews'     => $this->ratingReviews,
             'show_review'        => $this->show_review,
             'tour_label'         => $this->tour_label,
+            'altitude_chart_desc' => $this->altitude_chart_desc,
         ];
     }
 
@@ -239,7 +255,7 @@ class TripResource extends JsonResource
         $formatted_faqs     = [];
         $is_last_item_child = false;
         for ($i = 0; $i < count($faqs); $i++) {
-            if ($faqs[$i]->faq && $faqs[$i]->faq->type == 'faq') {
+            if ($faqs[$i]->faq && $faqs[$i]->faq?->type == 'faq') {
                 if ($i === 0) {
                     $formatted_faqs[] = [
                         'title'       => $faqs[$i]->faq->title,
@@ -248,7 +264,7 @@ class TripResource extends JsonResource
                         'child'       => []
                     ];
                 } else {
-                    if ($faqs[$i - 1]->faq->type == 'subtitle') {
+                    if ($faqs[$i - 1]->faq?->type == 'subtitle') {
                         $is_last_item_child                                         = true;
                         $formatted_faqs[array_key_last($formatted_faqs)]['child'][] = [
                             'title'       => $faqs[$i]->faq->title,
@@ -273,9 +289,9 @@ class TripResource extends JsonResource
             } else {
                 if ($faqs[$i]->faq) {
                     $formatted_faqs[] = [
-                        'title'       => $faqs[$i]->faq->title,
-                        'description' => $faqs[$i]->faq->description ?: null,
-                        'type'        => $faqs[$i]->faq->type,
+                        'title'       => $faqs[$i]->faq?->title,
+                        'description' => $faqs[$i]->faq?->description ?: null,
+                        'type'        => $faqs[$i]->faq?->type,
                         'child'       => []
                     ];
                 }
@@ -292,7 +308,88 @@ class TripResource extends JsonResource
     private function listHasItems($excludes_list): bool
     {
         $list = json_decode($excludes_list);
-//        return $list && count($list->blocks[0]->data->items) > 0;
-        return $list && count(array_filter($list->blocks[0]->data->items, fn($item) => $item !== null)) > 0;
+        if (!$list || !isset($list->blocks)) {
+            return false;
+        }
+ 
+ 
+        // Combine all list items into a single array
+        $allItems = [];
+        foreach ($list->blocks as $block) {
+            if (isset($block->type) && ($block->type === 'unorderedList' || $block->type === 'orderedList')) {
+                if (isset($block->data->items)) {
+                    $allItems = array_merge($allItems, $block->data->items);
+                }
+            }
+        }
+ 
+ 
+        // Create a new single list block
+        if (!empty($allItems)) {
+            $list->blocks = [
+                [
+                    "id" => uniqid(),
+                    "type" => "unorderedList",
+                    "data" => [
+                        "style" => "unordered",
+                        "items" => $allItems
+                    ]
+                ]
+            ];
+            $excludes_list = json_encode($list);
+        }
+ 
+ 
+        return !empty($allItems);
     }
-}
+    private function predefinedInclusions(): string
+    {
+        $items = $this->predefinedIncludes ? $this->predefinedIncludes->pluck('title')->toArray() : [];
+       
+        if (empty($items)) {
+            return '';
+        }
+ 
+ 
+        return json_encode([
+            "time" => now()->timestamp,
+            "blocks" => [
+                [
+                    "id" => uniqid(),
+                    "type" => "unorderedList",
+                    "data" => [
+                        "style" => "unordered",
+                        "items" => $items
+                    ]
+                ]
+            ],
+            "version" => "2.30.6"
+        ]);
+    }
+
+    private function predefinedExclusions(): string
+    {
+        $items = $this->predefinedExcludes ? $this->predefinedExcludes->pluck('title')->toArray() : [];
+       
+        if (empty($items)) {
+            return '';
+        }
+ 
+ 
+        return json_encode([
+            "time" => now()->timestamp,
+            "blocks" => [
+                [
+                    "id" => uniqid(),
+                    "type" => "unorderedList",
+                    "data" => [
+                        "style" => "unordered",
+                        "items" => $items
+                    ]
+                ]
+            ],
+            "version" => "2.30.6"
+        ]);
+    }
+ }
+ 

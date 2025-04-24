@@ -12,6 +12,7 @@ class CounterComponent extends Component
     public int $travellerCount = 0;
 
     public ?int $max_pax = null;
+    public $min_pax = null;
 
     public $isMaxLimitReached = false;
 
@@ -31,8 +32,13 @@ class CounterComponent extends Component
     public $categoryMaxPax = null;
     public $categoryMinPax = null;
 
-    public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount = 0, $counter=0): void
+    public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount = 0, $counter = 0, $category = null): void
     {
+        if ($category and isset($category->tripPrice)) {
+            $this->min_pax = $category->tripPrice->min_pax;
+            $this->max_pax = $category->tripPrice->max_pax;
+        }
+
         $priceCategory = collect($tripPrices)->where('trip_price_category_id', $categoryId)->first();
         $this->categoryMaxPax = optional($priceCategory)->max_pax;
         $this->categoryMinPax = optional($priceCategory)->min_pax;
@@ -45,7 +51,8 @@ class CounterComponent extends Component
         $this->categoryId = $categoryId;
         $this->title = $title;
 
-        for($i=0; $i<$counter;$i++){
+        $counter = $category->counter ?? $this->categoryMinPax;
+        for ($i = 0; $i < $counter; $i++) {
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
             $this->dispatch('update-traveller-count', type: 'add', id: $this->categoryId);
