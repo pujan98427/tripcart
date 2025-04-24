@@ -86,6 +86,94 @@ const defaultStyleSettings = ref([
         classes: "border-b my-4",
     },
     {
+        type: "select",
+        name: "animation",
+        text: "Animation",
+        value: "none",
+        options: ["none",
+            "slide_up_fade_in",
+            "slide_down_fade_in",
+            "slide_left_fade_in",
+            "slide_right_fade_in",
+            "clip_in",
+            "zoom_in",
+            "zoom_out",
+            "zoom_in_up",
+            "zoom_in_down",
+            "zoom_in_left",
+            "zoom_in_right",
+            "zoom_out_up",
+            "zoom_out_down",
+            "zoom_out_left",
+            "zoom_out_right",
+            "flip_left",
+            "flip_right",
+            "flip_up",
+            "flip_down"],
+        classes: "mt-4"
+    },
+    {
+        type: "selection_option",
+        name: "animation_speed",
+        text: "Animation Speed",
+        value: "slow",
+        options: {
+            slow : {
+                text: "Slow",
+                value: "slow"
+            },
+            medium : {
+                text: "Medium",
+                value: "medium"
+            },
+            fast : {
+                text: "Fast",
+                value: "fast"
+            },
+        },
+        classes: "mt-4"
+    },
+    {
+        type: "select",
+        name: "animation_delay",
+        text: "Animation Delay",
+        value: "none",
+        options: ["none",
+            "100ms",
+            "200ms",
+            "300ms",
+            "400ms",
+            "500ms",],
+        classes: "mt-4"
+    },
+    {
+        type: "select",
+        name: "card_animation",
+        text: "Card Animation",
+        value: "none",
+        options: ["none",
+            "slide_up_fade_in",
+            "slide_down_fade_in",
+            "slide_left_fade_in",
+            "slide_right_fade_in",
+            "clip_in",
+            "zoom_in",
+            "zoom_out",
+            "zoom_in_up",
+            "zoom_in_down",
+            "zoom_in_left",
+            "zoom_in_right",
+            "zoom_out_up",
+            "zoom_out_down",
+            "zoom_out_left",
+            "zoom_out_right",
+            "flip_left",
+            "flip_right",
+            "flip_up",
+            "flip_down"],
+        classes: "mt-4"
+    },
+    {
         name: "custom_css",
         type: "custom_css",
         text: "Custom CSS",
@@ -173,6 +261,7 @@ watch(props, () => {
 }, { deep: true });
 
 onMounted(() => {
+    console.log(props.style_settings);
     if (
         JSON.stringify(props.layout_settings) !==
         JSON.stringify(defaultLayoutSettings.value)
@@ -712,7 +801,7 @@ function showMoreDestinations(index) {
                     "
                     class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 tour-btn"
                     :class="
-                       [ props.style_settings &&
+                        [ props.style_settings &&
                         props.style_settings[0] &&
                         props.style_settings[0].value &&
                         props.style_settings[0].value == 'filled'
@@ -720,7 +809,7 @@ function showMoreDestinations(index) {
                             : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]',
                         styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '',
                     ]"
-                    :style="styles.cardAnimation !== 'none' ? {
+                    :style="styles.animation !== 'none' ? {
                     '--animation-delay': `${parseFloat(styles.animationDelay)*(tripsData.length+2)}ms`
                     } : {}"
                     :target="
