@@ -1,5 +1,6 @@
 @extends("layouts.master", ["class" => "author-page"])
 
+@push("styles")
 <style>
     :root {
         --section-spacing: 40px 0 0 0;
@@ -11,6 +12,7 @@
         }
     }
 </style>
+@endpush
 @section("meta")
     @include("frontend.partials.meta-headers", ["section_title" => ucwords($author->full_name ?? $author->username)])
 @endsection

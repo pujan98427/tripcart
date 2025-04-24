@@ -51,7 +51,7 @@ class TripDestination extends Model
             }])
             ->where('agency_id', userAgency('id'))
             ->where('parent_id', null)
-            ->orderBy('created_at', 'asc');
+            ->orderBy('created_at', 'desc');
 
         return app(Pipeline::class)
             ->send($destinations)

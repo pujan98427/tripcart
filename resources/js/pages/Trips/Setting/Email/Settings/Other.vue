@@ -40,19 +40,19 @@ const getIntegrationData = () => {
 const encryptionValue = ref({});
 onMounted(() => {
     fetchIntegrationData();
-    if(smtp.value.encryption=='tls'){
-        encryptionValue.value = {label:'TLS', value:'tls'};
-    }else if(smtp.value.encryption=='ssl'){
-        encryptionValue.value = {label:'SSL', value:'ssl'};
-    }else{
-        encryptionValue.value = {label:'None', value:'null'};
-    }
 });
 
 const fetchIntegrationData = async () => {
     try{
         const response = await getSmtpSetting();
         smtp.value = response.data.data.integration;
+        if(smtp.value.encryption=='tls'){
+            encryptionValue.value = {label:'TLS', value:'tls'};
+        }else if(smtp.value.encryption=='ssl'){
+            encryptionValue.value = {label:'SSL', value:'ssl'};
+        }else{
+            encryptionValue.value = {label:'None', value:'null'};
+        }
         getIntegrationData();
     }catch (e) {
         toast.error("Error while fetching integration");

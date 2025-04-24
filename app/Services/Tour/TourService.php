@@ -35,7 +35,7 @@ class TourService
             'itineraries.galleries',
             'include_excludes',
             'prices' => function ($query) {
-                $query->with(['groupDiscounts', 'tripPackage:id,slug']);
+                $query->with(['groupDiscounts', 'tripPackage:id,slug', 'TripPriceCategory:id,label,slug']);
             },
             'cutOfDetail',
             'destinations.parentDestination',
@@ -61,7 +61,7 @@ class TourService
     public function seoMetaHeader($tour)
     {
         $seoMetaHeader  = $tour->seoSetting ?: new \stdClass();
-        if ($tour->seoSocialSetting && count($tour->seoSocialSetting) > 0) {
+        if ($tour->seoSetting) {
             $seoMetaHeader->socialSettings = $tour->seoSocialSetting;
             $mapper                        = new SeoMapper();
             $seoMetaHeaders                = $mapper->toArray($seoMetaHeader);

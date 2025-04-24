@@ -107,7 +107,7 @@ class PostController extends Controller
         $post->update($validatedData);
         $this->redisService->flushAll('homepage-post-list');
 
-        return ApiResponse::created('Post updated successfully', Response::HTTP_OK);
+        return ApiResponse::success(['post' => new PostResource($post)], 'Post updated successfully', Response::HTTP_OK);
     }
 
     public function destroy(string $slug): JsonResponse

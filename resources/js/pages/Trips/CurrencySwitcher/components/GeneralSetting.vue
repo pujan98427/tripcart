@@ -9,11 +9,13 @@ import { onMounted, ref } from "vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { createToaster } from "@/toast";
 import { AgencyCurrency } from "@/services/currency/type";
+import { useAuthStore } from "@/store/useAuthStore";
 
 const agencyCurrency = ref<AgencyCurrency>({} as AgencyCurrency);
 const toast = createToaster();
 const currencyStore = useCurrencyStore();
 const submitting = ref(false);
+const useAuth = useAuthStore();
 
 interface ValidationErrorsInterface {
     currency_id: Array<string>;
@@ -40,8 +42,13 @@ const saveCurrencySetting = async () => {
             thousand_separator: [],
         };
         toast.success("Success");
-        await currencyStore.dispatchGetCurrency();
-        agencyCurrency.value = currencyStore.agencyCurrency;
+        // update the user's currency in store
+        const currencyData = await currencyStore.dispatchGetCurrency();
+        const formattedCurrency = currencyData.agency_currency.display_format
+            .replace('{currency_code}', currencyData.agency_currency.currency.code)
+            .replace('{currency_symbol}', currencyData.agency_currency.currency.symbol)
+            .replace('{amount}', '');
+        useAuth.user.currency = `${formattedCurrency}`;
     } catch (error) {
         validationErrors.value = error.response.data.errors;
     } finally {
