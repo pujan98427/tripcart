@@ -44,6 +44,7 @@ const saveCurrencySetting = async () => {
         toast.success("Success");
         // update the user's currency in store
         const currencyData = await currencyStore.dispatchGetCurrency();
+        agencyCurrency.value = currencyStore.agencyCurrency;
         const formattedCurrency = currencyData.agency_currency.display_format
             .replace('{currency_code}', currencyData.agency_currency.currency.code)
             .replace('{currency_symbol}', currencyData.agency_currency.currency.symbol)
