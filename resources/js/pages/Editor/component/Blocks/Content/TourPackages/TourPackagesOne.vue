@@ -15,6 +15,7 @@ interface Style {
     sectionBackgroundColor: string;
     batchBackgroundColor: string;
     buttonType: string;
+    animation: string;
     animationSpeed: string;
     animationDelay: string;
     cardAnimation: string;
@@ -114,6 +115,94 @@ const defaultStyleSettings = ref([
         classes: "border-b my-4",
     },
     {
+        type: "select",
+        name: "animation",
+        text: "Animation",
+        value: "none",
+        options: ["none",
+            "slide_up_fade_in",
+            "slide_down_fade_in",
+            "slide_left_fade_in",
+            "slide_right_fade_in",
+            "clip_in",
+            "zoom_in",
+            "zoom_out",
+            "zoom_in_up",
+            "zoom_in_down",
+            "zoom_in_left",
+            "zoom_in_right",
+            "zoom_out_up",
+            "zoom_out_down",
+            "zoom_out_left",
+            "zoom_out_right",
+            "flip_left",
+            "flip_right",
+            "flip_up",
+            "flip_down"],
+        classes: "mt-4"
+    },
+    {
+        type: "selection_option",
+        name: "animation_speed",
+        text: "Animation Speed",
+        value: "slow",
+        options: {
+            slow : {
+                text: "Slow",
+                value: "slow"
+            },
+            medium : {
+                text: "Medium",
+                value: "medium"
+            },
+            fast : {
+                text: "Fast",
+                value: "fast"
+            },
+        },
+        classes: "mt-4"
+    },
+    {
+        type: "select",
+        name: "animation_delay",
+        text: "Animation Delay",
+        value: "none",
+        options: ["none",
+            "100ms",
+            "200ms",
+            "300ms",
+            "400ms",
+            "500ms",],
+        classes: "mt-4"
+    },
+    {
+        type: "select",
+        name: "card_animation",
+        text: "Card Animation",
+        value: "none",
+        options: ["none",
+            "slide_up_fade_in",
+            "slide_down_fade_in",
+            "slide_left_fade_in",
+            "slide_right_fade_in",
+            "clip_in",
+            "zoom_in",
+            "zoom_out",
+            "zoom_in_up",
+            "zoom_in_down",
+            "zoom_in_left",
+            "zoom_in_right",
+            "zoom_out_up",
+            "zoom_out_down",
+            "zoom_out_left",
+            "zoom_out_right",
+            "flip_left",
+            "flip_right",
+            "flip_up",
+            "flip_down"],
+        classes: "mt-4"
+    },
+    {
         name: "custom_css",
         type: "custom_css",
         text: "Custom CSS",
@@ -141,6 +230,10 @@ const styles = reactive<Style>({
         props.style_settings[0].value
             ? props.style_settings[0].value
             : "filled",
+    animation: props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : 'none',
+    animationSpeed: props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : 'slow',
+    animationDelay: props.style_settings && props.style_settings[5] && props.style_settings[5].value ? props.style_settings[5].value : 'none',
+    cardAnimation: props.style_settings && props.style_settings[6] && props.style_settings[6].value ? props.style_settings[6].value : 'none',
 });
 
 
@@ -164,6 +257,10 @@ watch(props, () => {
         props.style_settings[0].value
             ? props.style_settings[0].value
             : "filled";
+    styles.animation = props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : 'none';
+    styles.animationSpeed = props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : 'slow';
+    styles.animationDelay = props.style_settings && props.style_settings[5] && props.style_settings[5].value ? props.style_settings[5].value : 'none';
+    styles.cardAnimation = props.style_settings && props.style_settings[6] && props.style_settings[6].value ? props.style_settings[6].value : 'none';
     getTripsData();
 }, { deep: true });
 
@@ -209,12 +306,16 @@ function showMoreDestinations(index) {
         {{ styles.sectionBackgroundColor }}; --batchBackgroundColor:{{
             styles.batchBackgroundColor
         }}; }
-        {{ props.style_settings[3] ? props.style_settings[3].value : "" }}
+        {{ props.style_settings[7] ? props.style_settings[7].value : "" }}
     </component>
     <div class="m-[var(--section-spacing)] relative tour-package-section">
         <div class="container-1320 mx-auto">
             <h2
                 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
+                :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
+                } : {}"
                 v-if="
                     props.layout_settings &&
                     props.layout_settings[0] &&
@@ -225,6 +326,10 @@ function showMoreDestinations(index) {
             </h2>
             <p
                 class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+                :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*1}ms`
+                } : {}"
                 v-if="
                     props.layout_settings &&
                     props.layout_settings[1] &&
@@ -240,13 +345,18 @@ function showMoreDestinations(index) {
         >
             <template v-if="showDummyData">
                 <div
-                    v-for="items in props.layout_settings &&
+                    v-for="item in props.layout_settings &&
                     props.layout_settings[2] &&
                     props.layout_settings[2].value
                         ? props.layout_settings[2].value
                         : 6"
                     :key="item"
                     class="sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full"
+                    :class="[styles.cardAnimation !== 'none' ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                    :style="styles.cardAnimation !== 'none' ? {
+                        '--animation-delay': `${parseFloat(styles.animationDelay)*(item+2)}ms`
+                    } : {}"
+                    
                 >
                     <figure>
                         <img
@@ -412,6 +522,10 @@ function showMoreDestinations(index) {
                     v-for="(trip, index) in tripsData"
                     :key="index"
                     class="sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full"
+                    :class="[styles.cardAnimation !== 'none' ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                    :style="styles.cardAnimation !== 'none' ? {
+                        '--animation-delay': `${parseFloat(styles.animationDelay)*(index+2)}ms`
+                    } : {}"
                 >
                     <figure class="relative tour-thumbnail">
                         <img
@@ -690,13 +804,17 @@ function showMoreDestinations(index) {
                 "
                 class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
                 :class="
-                    props.style_settings &&
-                    props.style_settings[0] &&
-                    props.style_settings[0].value &&
-                    props.style_settings[0].value == 'filled'
-                        ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
-                        : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
-                "
+                       [ props.style_settings &&
+                        props.style_settings[0] &&
+                        props.style_settings[0].value &&
+                        props.style_settings[0].value == 'filled'
+                            ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]',
+                        styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '',
+                    ]"
+                    :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*(tripsData.length+2)}ms`
+                    } : {}"
                 :target="
                     props.layout_settings &&
                     props.layout_settings[5] &&

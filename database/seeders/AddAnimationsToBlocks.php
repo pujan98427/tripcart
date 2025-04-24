@@ -129,7 +129,7 @@ class AddAnimationsToBlocks extends Seeder
             "400ms",
             "500ms",
         ],
-        "classes" => 'my-4',
+        "classes" => 'mt-4',
     ];
 
     /**
