@@ -41,11 +41,16 @@ const saveCurrencySetting = async () => {
             display_format: [],
             decimal_separator: [],
             thousand_separator: [],
-        };
-        await currencyStore.dispatchGetCurrency();
-        await authStore.fetchUser();
-        toast.success("Success");
+        };        
         agencyCurrency.value = currencyStore.agencyCurrency;
+        // update the user's currency in store
+        const currencyData = await currencyStore.dispatchGetCurrency();
+        const formattedCurrency = currencyData.agency_currency.display_format
+            .replace('{currency_code}', currencyData.agency_currency.currency.code)
+            .replace('{currency_symbol}', currencyData.agency_currency.currency.symbol)
+            .replace('{amount}', '');
+        authStore.user.currency = `${formattedCurrency}`;
+        toast.success("Success");
     } catch (error) {
         validationErrors.value = error.response.data.errors;
     } finally {
