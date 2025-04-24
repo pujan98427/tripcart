@@ -2,7 +2,7 @@
 import Button from "@/components/Button.vue";
 import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
-import { computed, reactive, ref } from "vue";
+import { computed, onMounted, reactive, ref } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import { Image } from "@/services/gallery/types.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
@@ -120,6 +120,10 @@ function imageUploadCallback(image) {
 function checkSelected(id: number) {
     return selectedImages.value.some((element) => element.id === id);
 }
+
+onMounted(() => {
+    store.dispatchGetGalleryImages();
+});
 </script>
 
 <template>

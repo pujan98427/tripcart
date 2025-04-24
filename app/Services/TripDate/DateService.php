@@ -36,8 +36,8 @@ class DateService extends RepeatDateService
             ->where('id', $id)
             ->first();
 
-        //for multiple packages, get the default package id
-        $tripDefaultPackageId = $trip->packages->where('is_default', 1)->first()?->id ?? null;
+        //for multiple packages, get the default package id or the first package id
+        $tripDefaultPackageId = $trip->packages->where('is_default', 1)->first()?->id ?? $trip->packages->first()?->id;
 
         static::$tripDefaultPrice = TripPrice::with("groupDiscounts")
             ->where('trip_id', $id)

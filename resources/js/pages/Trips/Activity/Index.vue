@@ -325,6 +325,9 @@ function saveSetting() {
 const saveNote = (note) => {
     seoData.value.detail_description = note;
 };
+onMounted(async () => {
+    await accountStore.dispatchGetAgencyProfile()
+})
 </script>
 
 <template>
@@ -479,10 +482,10 @@ const saveNote = (note) => {
                                                     >
                                                         <img
                                                             v-if="
-                                                                activity.thumbnail
+                                                                activity.image
                                                             "
                                                             :src="
-                                                                activity.thumbnail
+                                                                activity.image
                                                             "
                                                             alt="Activity image"
                                                             class="w-10 h-10 object-cover rounded-lg"

@@ -44,7 +44,7 @@
         }
 
         .mobile-menu .sub-menu.show-list {
-            max-height: 500px !important;
+            max-height: 5000px !important;
             transition: max-height 0.5s ease-in-out;
             animation-iteration-count: infinite;
             animation-direction: alternate;

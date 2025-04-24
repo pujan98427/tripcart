@@ -5,11 +5,17 @@ namespace App\Http\Requests\Trip;
 use App\Enums\DepositType;
 use App\Enums\GroupDiscountType;
 use App\Enums\SellingType;
+use App\Models\TripPriceCategory;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class PriceStoreRequest extends FormRequest
 {
+    /**
+     * Flag to track if default category is included.
+     */
+    protected bool $hasDefaultCategory = false;
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -26,6 +32,7 @@ class PriceStoreRequest extends FormRequest
     public function rules(): array
     {
         $input = $this->all();
+
         return [
             'pricing.*.for'                  => ['required', 'string'],
             'pricing.*.sellingPrice'         => ['required', 'numeric', 'min:0'],
@@ -59,8 +66,38 @@ class PriceStoreRequest extends FormRequest
                     }
                 },
             ],
+            'is_deposit_amount_enabled' => ['nullable', 'boolean'],
         ];
     }
+
+    /**
+     * Configure the validator instance.
+     */
+//    public function withValidator($validator)
+//    {
+//        $defaultPriceCategory = TripPriceCategory::query()
+//            ->where('agency_id', userAgency('id'))
+//            ->orderByDesc('is_default')
+//            ->orderBy('created_at', 'asc')
+//            ->first();
+//
+//        foreach (request('pricing') as $pricing) {
+//            if ($pricing['for'] === $defaultPriceCategory->id) {
+//                $this->hasDefaultCategory = true;
+//                break;
+//            }
+//        }
+//
+//        $validator->after(function ($validator) use ($defaultPriceCategory) {
+//            if (!$this->hasDefaultCategory) {
+//                $name = $defaultPriceCategory->label ?? 'default';
+//                $validator->errors()->add(
+//                    'pricing',
+//                    "The valid price for ".$name." category is required."
+//                );
+//            }
+//        });
+//    }
 
     public function attributes(): array
     {

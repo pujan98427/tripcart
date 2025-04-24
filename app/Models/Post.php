@@ -57,7 +57,7 @@ class Post extends Model
     {
         $posts = Post::query()
             ->with('galleries')
-            ->select(['id', 'title', 'published_on', 'published', 'slug', 'status', 'description', 'created_at' ])
+            ->select(['id', 'title', 'published_on', 'published', 'slug', 'status', 'description', 'created_at', 'is_sticky'])
             ->where('agency_id', userAgency('id'))
             ->orderBy('id', 'desc')
             ->latest();

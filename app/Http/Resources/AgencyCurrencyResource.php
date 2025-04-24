@@ -22,6 +22,7 @@ class AgencyCurrencyResource extends JsonResource
             'exchange_provider_id' => $this->exchange_provider_id,
             'currency_exchange_provider_api_key' => $this->currency_exchange_provider_api_key,
             'exchange_rate' => json_decode($this->exchange_rate),
+            'exchange_rate_base_currency_id' => $this->exchange_rate_base_currency_id,
             'base_currency' => $this->base_currency,
             'display_format' => $this->display_format,
             'decimal_separator' => $this->decimal_separator,

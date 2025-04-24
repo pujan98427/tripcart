@@ -105,17 +105,19 @@ class TripSummary extends Component
         $this->currency        = $currency;
         $this->bookingFee      = $bookingFee;
         $this->generateInitialPrice();
+
+
         if ($oldData && $oldData['category']) {
-            foreach ($oldData['category'] as $index=>$category) {
+            foreach ($oldData['category'] as $index => $category) {
                 if ($index == 0) {
-                    if ($category['quantity']>1) {
+                    if ($category['quantity'] > 1) {
                         for ($i = 1; $i < $category['quantity']; $i++) {
                             $this->updateTravelerCount($category['category']);
                         }
-                    }else{
+                    } else {
                         $this->updateTravelerCount($categories[0]['id'], 'update');
                     }
-                }else{
+                } else {
                     for ($i = 0; $i < $category['quantity']; $i++) {
                         $this->updateTravelerCount($category['category']);
                     }
@@ -156,6 +158,7 @@ class TripSummary extends Component
     #[On('update-traveller-count')] public function updateTravelerCount(int $id, string $type = 'add'): void
     {
         $this->dispatch('update-deposit-amount');
+        $this->dispatch('update-full-payment-discount', 'full', null, true);
 
         if ($type === 'update') {
             if (isset($this->params["group_size"])) {
@@ -210,6 +213,7 @@ class TripSummary extends Component
             }
         }
         $this->dispatch('update-deposit-amount');
+        $this->dispatch('update-full-payment-discount', 'full', null, true);
     }
 
     #[On('update-total-rooms')] public function updateTripRoomPrice(array $trip_rooms): void
@@ -228,6 +232,7 @@ class TripSummary extends Component
             }
         }
         $this->dispatch('update-deposit-amount');
+        $this->dispatch('update-full-payment-discount', 'full', null, true);
     }
 
     #[Computed] public function totalTraveller(): int
@@ -286,7 +291,11 @@ class TripSummary extends Component
     #[Computed] public function travellerTotalGrandPrice(): int
     {
         $total = $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->travellerBookingFee + $this->tripRoomPriceTotal;
-        $this->dispatch('totalPriceCalculated', $total);
+        if ($this->partialPayment) {
+            $this->dispatch('payingAmount', $this->depositAmount());
+        } else {
+            $this->dispatch('payingAmount', $total);
+        }
         return $total;
     }
 
@@ -403,7 +412,7 @@ class TripSummary extends Component
     }
 
     #[On('update-full-payment-discount')]
-    public function updateFullPaymentDiscount($paymentOption = 'full', $paymentMethod = null)
+    public function updateFullPaymentDiscount($paymentOption = 'full', $paymentMethod = null, $nextUpdate = false)
     {
 
         $agency = agency();
@@ -430,6 +439,13 @@ class TripSummary extends Component
         }
         if ($paymentOption === 'full') {
             if ($this->fullPaymentDiscountApplied) {
+                if($this->fullPaymentDiscountValue !== $discount && $nextUpdate){
+                    $this->fullPaymentDiscountValue = $discount;
+                    $this->fullPaymentDiscountPercent = $discountOnFullValue;
+                    $this->travellerDiscount = $this->travellerDiscount + $discount;
+                    $this->fullPaymentDiscountApplied = true;
+                    $this->dispatch('update-discount-on-full-payment', $this->fullPaymentDiscountValue);
+                }
                 return;
             }
             $this->fullPaymentDiscountValue = $discount;

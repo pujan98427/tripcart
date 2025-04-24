@@ -960,7 +960,6 @@ if (!function_exists('setGeoLocation')) {
     function setGeoLocation()
     {
         $ip = request()->ip();
-
         $response = Http::get('https://api.country.is/' . $ip);
         if ($response->successful()) {
             $currencyInfo = null;
@@ -992,17 +991,23 @@ if (!function_exists('setGeoLocation')) {
  * if enabled in the settings.
  *
  * @param float|null $amount The amount to be formatted. If null, only the currency code and symbol are returned.
- * @return string The formatted currency string.
+ * @return string|array The formatted currency string or array of format, formatted price and exchange rate.
  */
 if (!function_exists('formatCurrency')) {
-    function formatCurrency($amount = null)
+    function formatCurrency($amount = null, $amountPlaceholder = false)
     {
         $agency = userAgency() ?: agency();
         $currencySetting = $agency->currencySetting;
 
-        if ($currencySetting && $currencySetting->geolocation && blank(session('selectedCurrency'))) {
+        if ($currencySetting && !$currencySetting->display_currency_switcher) {
+            session()->forget('selectedCurrency');
+        }
+
+        if ($currencySetting && $currencySetting->display_currency_switcher && $currencySetting->geolocation && blank(session('selectedCurrency'))) {
             setGeoLocation();
         }
+
+
         if ($currencySetting) {
             if (session('selectedCurrency')) {
                 $currency = session('selectedCurrency');
@@ -1079,12 +1084,27 @@ if (!function_exists('formatCurrency')) {
                 $formattedAmount = number_format((float)$amount, 2);
             }
 
-            // Replace placeholders in the display format
-            $formatted = str_replace(
-                ['{amount}', '{currency_code}', '{currency_symbol}'],
-                [$formattedAmount, $currency->code ?? '', $currency->symbol ?? ''],
-                $displayFormat
-            );
+
+
+
+            // Replace placeholders in the display format and if amountPlaceholder is true return :amount
+            if ($amountPlaceholder){
+                $formatted = str_replace(
+                    ['{amount}', '{currency_code}', '{currency_symbol}'],
+                    [':amount', $currency->code ?? '', $currency->symbol ?? ''],
+                    $displayFormat
+                );
+                return ['format' => $formatted, 'formattedAmount' => $formattedAmount, 'exchangeRate' => $exchangeRate ?? 1,
+                        'decimalSeparator' => $decimalSeparator ?? '.', 'thousandSeparator' => $thousandSeparator ?? ',',
+                        'decimal' => $currencySetting->decimal ?? 2, 'decimalRound' => $currencySetting->decimal_round ?? false,
+                ];
+            } else {
+                $formatted = str_replace(
+                    ['{amount}', '{currency_code}', '{currency_symbol}'],
+                    [$formattedAmount, $currency->code ?? '', $currency->symbol ?? ''],
+                    $displayFormat
+                );
+            }
 
             return $formatted;
         }
@@ -1168,7 +1188,11 @@ if (!function_exists('isSocialSharingEnabled')) {
     function isSocialSharingEnabled($agencyID = null)
     {
         $agencyID = $agencyID ? $agencyID : agency('id');
-        return Feature::where(['is_social_sharing_enabled' => true, 'agency_id' => $agencyID])->exists();
+        $feature = Feature::filterByAgency()->first();
+        if ($feature) {
+            return $feature->is_social_sharing_enabled ? true : false;
+        }
+        return true;
     }
 }
 
@@ -1222,5 +1246,33 @@ if (!function_exists('breadcrumbSchemaMapper')) {
                 ];
             })
             ->toArray();
+    }
+}
+
+if (!function_exists('getExchangeRate')) {
+    function getExchangeRate()
+    {
+        $exchangeRate    = 1; // Default to 1 if no exchange rate is found
+        $agency          = userAgency() ?: agency();
+        $currencySetting = $agency->currencySetting;
+
+        if ($currencySetting) {
+            $currency = session('selectedCurrency') ?: $currencySetting->currency;
+
+            if ($currencySetting->currency_id != $currency->id) {
+                $exchangeRates = json_decode($currencySetting->exchange_rate, true);
+
+                if (is_array($exchangeRates) && !empty($exchangeRates)) {
+                    foreach ($exchangeRates as $rateData) {
+                        if (isset($rateData['currency_id']) && $rateData['currency_id'] == $currency->id && isset($rateData['exchange_rate'])) {
+                            $exchangeRate = (float) $rateData['exchange_rate'];
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+        return $exchangeRate;
     }
 }

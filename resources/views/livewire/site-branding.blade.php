@@ -32,7 +32,7 @@
                 <p class="leading-none">
                     @if ($show_site_title && $site_title)
                         <a
-                            class="{{ $sticky_menu ? "text-base-100" : "text-[rgb(var(--siteTitleColor))]" }} leading-none font-semibold text-[clamp(24px,5vw,var(--siteTitleFontSize))]"
+                            class="{{ $sticky_menu ? "text-base-100" : "text-[rgb(var(--siteTitleColor))]" }} leading-none font-semibold  text-tc_3xl md:[font-size:var(--siteTitleFontSize)]"
                             aria-label="link"
                             href="{{ trailSlash($location) }}"
                         >
@@ -42,7 +42,7 @@
                 </p>
                 @if ($show_site_tagline && $site_tagline)
                     <p
-                        class="mt-1.5 {{ $sticky_menu ? "text-base-800" : "text-[rgb(var(--siteTaglineColor))]" }} text-[clamp(14px,5vw,var(--siteTaglineFontSize))]"
+                        class="mt-1.5 {{ $sticky_menu ? "text-base-800" : "text-[rgb(var(--siteTaglineColor))]" }} text-tc_xs md:[font-size:var(--siteTaglineFontSize)]"
                     >
                         {{ $site_tagline }}
                     </p>

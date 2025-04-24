@@ -34,9 +34,9 @@
     alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : "left" }}"
 >
     <div
-        class="container-1320 mx-auto flex items-center gap-10 md:gap-24 about-alignment"
+        class="container-1320 mx-auto flex items-center gap-10 lg:gap-24 about-alignment"
     >
-        <figure class="md:basis-[572px] thumbnail-wrapper">
+        <figure class="md:max-w-[572px] flex-1 thumbnail-wrapper">
             @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
                 <img
                     loading="lazy"
@@ -60,7 +60,7 @@
         <div class="flex-1">
             @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
                 <h2
-                    class="text-[clamp(28px,5vw,_var(--titleFontSize,40px))]/[1.3] about-title"
+                    class="text-tc_5xl md:[font-size:var(--titleFontSize,40px)] about-title"
                 >
                     {{ $layout_settings[3]->value }}
                 </h2>
@@ -68,7 +68,7 @@
 
            
                 @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-                    <p class="mt-6 textarea-content about-description ">
+                    <p class="mt-6  text-tc_sm md:[font-size:var(--descriptionFontSize,18px)] textarea-content about-description ">
                         {!! nl2br(e($layout_settings[4]->value)) !!}
                     </p>
                 @endif

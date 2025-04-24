@@ -93,7 +93,6 @@
                                 :index="1" :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews" :trustpilot_reviews="$trustpilot_reviews"
                                 :review_count="$review_count" :rating_value="$rating_value" :contact_numbers="$contactNumbers" :priceCategories="$priceCategories"
                                 :booking_button_label="$agency->getValue('booking_button_label')"/>
-                                />
                         </div>
                     </div>
 
@@ -137,7 +136,7 @@
                                 @if ($itineraries && count($itineraries))
                                 <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-16 trip-itinerary">
                                     <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title ?: 'Tour Itinerary'" :tripType="$tripType" :itineraries="$itineraries"
-                                        :durationType="$durationType" :galleries="$galleries" :agency="$agency" :altitudeChart="$altitudeChart" :isItineraryInfoEnabled="$is_itinerary_info_enabled" />
+                                        :durationType="$durationType" :galleries="$galleries" :agency="$agency" :altitudeChart="$altitudeChart" :isItineraryInfoEnabled="$is_itinerary_info_enabled" :chartdesc="$altitude_chart_desc" />
                                 </section>
                                 @endif
                             @elseif ($tourTab['id']=='includeExclude')
@@ -226,61 +225,61 @@
                 @php
                     $defaultPriceCategory = $priceCategories->where('is_default', 1)->first();
                 @endphp
-                <div
-                    class="flex pt-3 pb-2 px-3 items-center  {{ $defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'] ? 'justify-between' : 'justify-center' }}">
-                    @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
-                    <div class="flex gap-0.5 flex-col">
-                        @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
-                            <span class="text-tc_xxs font-medium text-red-500 leading-5">
-                                <del>
-                                  {{formatCurrency($defaultPriceCategory['crossed_price']) }}
-                                </del>
-                            </span>
-                        @endif
-                        <span class="text-tc_sm font-bold text-[rgb(var(--base-color-100))] leading-5">
-                            {{formatCurrency($defaultPriceCategory['selling_price']) }}
+                @if ($defaultPriceCategory)
+                    <div
+                        class="flex pt-3 pb-2 px-3 items-center  {{  $defaultPriceCategory['selling_price'] ? 'justify-between' : 'justify-center' }}">
+                        <div class="flex gap-0.5 flex-col">
+                            @if ($defaultPriceCategory['crossed_price'] > $defaultPriceCategory['selling_price'])
+                                <span class="text-tc_xxs font-medium text-red-500 leading-5">
+                                    <del>
+                                    {{formatCurrency($defaultPriceCategory['crossed_price']) }}
+                                    </del>
+                                </span>
+                            @endif
+                            <span class="text-tc_sm font-bold text-[rgb(var(--base-color-100))] leading-5">
+                                {{formatCurrency($defaultPriceCategory['selling_price']) }}
 
-                        </span>
-                        <span class="text-tc_xxs font-medium text-[rgb(var(--base-color-70))] leading-5">
-                            / {{ $defaultPriceCategory['label'] }}
-                        </span>
-                    </div>
-                    @endif
-                    @if (!$show_custom_booking_link)
-                        @if ($dates && count($dates['dates']) > 0)
-                            <div class="flex items-center gap-2">
-                                @if ($whatsapp_info)
-                                    <a href="{{ $whatsapp_info->whatsapp_link }}" target="_blank" rel="nofollow noopener" class="flex items-center justify-center [&>svg]:w-8 [&>svg]:h-8">
-                                        <x-svgs.WhatsappSvg class="w-10 h-10"/>
-                                    </a>
-                                @endif
-                                @if ($tripType == 'single day')
-                                    @if ($preview == true)
-                                        <x-button
-                                            class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                            {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
-                                        </x-button>
+                            </span>
+                            <span class="text-tc_xxs font-medium text-[rgb(var(--base-color-70))] leading-5">
+                                / {{ $defaultPriceCategory['label']=='Adult' ? $translations['Adult'] : ($defaultPriceCategory['label']=='Child' ? $translations['Child'] : $defaultPriceCategory['label']) }}
+                            </span>
+                        </div>
+                        @if (!$show_custom_booking_link)
+                            @if ($dates && count($dates['dates']) > 0)
+                                <div class="flex items-center gap-2">
+                                    @if ($whatsapp_info)
+                                        <a href="{{ $whatsapp_info->whatsapp_link }}" target="_blank" rel="nofollow noopener" class="flex items-center justify-center [&>svg]:w-8 [&>svg]:h-8">
+                                            <x-svgs.WhatsappSvg class="w-10 h-10"/>
+                                        </a>
+                                    @endif
+                                    @if ($tripType == 'single day')
+                                        @if ($preview == true)
+                                            <x-button
+                                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))]  font-medium transition-all z-[9999]">
+                                                {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
+                                            </x-button>
+                                        @else
+                                            <x-button x-on:click="toggleDate = !toggleDate"
+                                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))]  font-medium transition-all z-[9999]">
+                                                {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
+                                            </x-button>
+                                        @endif
                                     @else
-                                        <x-button x-on:click="toggleDate = !toggleDate"
-                                            class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                        <x-button link="true" href="#availability"
+                                            class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))]  font-medium transition-all z-[9999]">
                                             {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
                                         </x-button>
                                     @endif
-                                @else
-                                    <x-button link="true" href="#availability"
-                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                        {{ $agency->getValue('booking_button_label') ?? $translations['Choose your date'] }}
-                                    </x-button>
-                                @endif
 
-                            </div>
+                                </div>
+                            @endif
+                        @else
+                            <livewire:custom-booking-link :custom_booking_link="$custom_booking_link" :translations="$translations" :show_custom_booking_link="$show_custom_booking_link"
+                                :custom_booking_link="$custom_booking_link" />
+
                         @endif
-                    @else
-                        <livewire:custom-booking-link :custom_booking_link="$custom_booking_link" :translations="$translations" :show_custom_booking_link="$show_custom_booking_link"
-                            :custom_booking_link="$custom_booking_link" />
-
-                    @endif
-                </div>
+                    </div>
+                @endif
                 <div class="text-center mb-3 font-medium leading-3">
                     <span class="text-tc_xxs text-[rgba(var(--base-color-100),0.64)]">
                         {{$inquiryFormInfo['button_label_mobile']??'Need help with booking?'}}
@@ -568,7 +567,6 @@
                 }, 5000);
             </script>
         @endif
-
         <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
             x-cloak :class="toggleDate ? '' : 'translate-x-full'">
             <div class="max-w-[485px] w-screen pointer-events-auto">
@@ -629,7 +627,15 @@
                             <div class="flex items-center justify-between">
                                 <div class="">
                                     <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
-                                        <span x-text="category.label"></span>
+                                        <template x-if="category.label === 'Adult'">
+                                            <span>{{ $translations['Adult'] }}</span>
+                                        </template>
+                                        <template x-if="category.label === 'Child'">
+                                            <span>{{ $translations['Child'] }}</span>
+                                        </template>
+                                        <template x-if="category.label !== 'Adult' && category.label !== 'Child'">
+                                            <span x-text="category.label"></span>
+                                        </template>
                                         <template x-if="category.age_group">
                                             <span>
                                                 (<span x-text="category.age_group"></span>)
@@ -638,7 +644,7 @@
                                         </template>
                                         <template x-if="category.description">
                                             <span
-                                                class="cursor-pointer inline-block text-[rgb(var(--base-color-50))] group relative">
+                                                class="cursor-pointer inline-block text-[rgb(var(--base-color-50))] group relative align-text-top ml-1">
                                                 <x-svgs.TooltipSvg />
                                                 <span
                                                     class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-[-20px] w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] top-[calc(100%_+_20px)] rounded-lg block custom-transition">
@@ -648,23 +654,85 @@
                                                 </span>
                                             </span>
                                         </template>
-
                                     </label>
+
+                                    <template x-if="pCategories[category.label.replaceAll(' ', '')]?.discounts?.length">
+                                        <span
+                                            class="cursor-pointer inline-block text-[rgb(var(--base-color-50))] group relative ml-1">
+                                            <span class="text-tc_xxs inline-block font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)]">Group Pricing</span>
+                                            <div
+                                                class="absolute invisible group-hover:visible opacity-0 origin-[50%_0] group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 top-full  w-[291px]  rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 focus:outline-none [transition:all_0.2s_cubic-bezier(0.5,_0,_0,_1.25),opacity_0.15s_ease-out] text-tc_xs z-10"
+                                            >
+                                            <div class="py-5 px-6">
+                                                <div
+                                                    class="flex items-center justify-between"
+                                                >
+                                                    <strong
+                                                        class="font-medium  traveller-count"
+                                                    >
+                                                        {{ $translations["No. of Travellers"] }}
+                                                    </strong>
+                                                    <strong
+                                                        class="font-medium  price-per-person"
+                                                    >
+                                                        {{ $translations["Price/Person"] }}
+                                                    </strong>
+                                                </div>
+                                                <div
+                                                    class="border-b border-[rgb(var(--base-color-30))] separator  my-4 mx-1"
+                                                ></div>
+                                                <div class="space-y-4 ">
+                                                    <template
+                                                        x-for="(discount, discountIndex) in pCategories[category.label.replaceAll(' ', '')]?.discounts"
+                                                        :key="discountIndex"
+                                                    >
+
+                                                            <div
+                                                                class="flex items-center justify-between"
+                                                            >
+                                                            <span
+                                                                class="inline-block"
+                                                            >
+                                                                <span
+                                                                    x-text="discount.min_person"
+                                                                ></span>
+                                                                -
+                                                                <span
+                                                                    x-text="discount.max_person ? discount.max_person : '∞'"
+                                                                ></span>
+                                                                {{ $translations["Pax"] }}
+                                                            </span>
+                                                                <span
+                                                                    class="text-base-90 border-b border-base-40 border-dashed flex-1 max-w-[80px] mx-1 w-full"
+                                                                ></span>
+                                                                <span
+                                                                    x-text="$store.packageStore.getPriceWithCurrency(discount.price)"
+                                                                ></span>
+                                                            </div>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </div>
+                                     </span>
+                                    </template>
+
+
                                     <template x-if="pCategories[category.label.replaceAll(' ', '')]">
                                         <span class="text-tc_xs block">
                                             from <span
-{{--                                                x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>--}}
                                                 x-text="$store.packageStore.getPriceWithCurrency(pCategories[category.label.replaceAll(' ', '')].selling_price)"></span>
 
                                         </span>
                                     </template>
                                 </div>
+
                                 <div>
                                     <div class="flex items-center gap-3">
                                         <!-- Decrease Button -->
                                         <button
                                             class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] font-semibold hover:border-[rgb(var(--primary-color-100))]"
-                                            @click="changeCounter(category.label, Math.max(0, counterEvent[category.label.replaceAll(' ', '')] - 1))"
+
+                                            @click="changeCounter(category.label, Math.max(0, counterEvent[category.label.replaceAll(' ', '')] - 1), category.min_pax, category.max_pax)"
                                             :disabled="counterEvent[category.label.replaceAll(' ', '')] <= 0"
                                             :class="{ 'opacity-50 cursor-not-allowed': counterEvent[category.label.replaceAll(
                                                     ' ', '')] ===
@@ -682,7 +750,9 @@
                                         <!-- Increase Button -->
                                         <button
                                             class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                                            @click="changeCounter(category.label, counterEvent[category.label.replaceAll(' ', '')] + 1)">
+
+                                            @click="changeCounter(category.label, counterEvent[category.label.replaceAll(' ', '')] + 1, category.min_pax, category.max_pax)">
+
                                             <span class="w-4 h-4 inline-flex items-center justify-center">
                                                 <x-svgs.AddSvg />
                                             </span>
@@ -701,7 +771,11 @@
                             <span class="text-alert-red">*</span>
                         </label>
                         <div class="mt-3">
-                            <x-date-picker :dates="isset($dates['dates']) ? $dates['dates'] : []" :currency="$currency" x-bind:counter-event="counterEvent" />
+                            <x-date-picker
+                                :dates="isset($dates['dates']) ? $dates['dates'] : []"
+                                :currency="$currency"
+                                :groupDiscounts="$groupDiscounts"
+                                x-bind:counter-event="counterEvent" />
                         </div>
                     </div>
 
@@ -900,6 +974,11 @@
                 categories: priceCategories,
                 counterEvent: mapCounterEvent(priceCategories),
                 animating: false,
+                init() {
+                    setTimeout(() => {
+                        this.$dispatch('counter-event-updated', this.counterEvent);
+                    }, 100);
+                },
                 resetData() {
                     this.selectedDate = '';
                     this.pCategories = {};
@@ -914,10 +993,16 @@
                         this.$dispatch('counter-event-updated', this.counterEvent);
                     }, 300);
                 },
-                changeCounter(label, value) {
+                changeCounter(label, value, min_pax, max_pax) {
                     const normalizedLabel = label.replaceAll(' ', '');
                     if (this.counterEvent[normalizedLabel] !== undefined) {
                         this.counterEvent[normalizedLabel] = value;
+                        if (min_pax && value < min_pax) {
+                            this.counterEvent[normalizedLabel] = min_pax;
+                        }
+                        if (max_pax && value > max_pax) {
+                            this.counterEvent[normalizedLabel] = max_pax;
+                        }
                         this.animating = true;
                         setTimeout(() => {
                             this.animating = false;
@@ -959,12 +1044,48 @@
             Alpine.store('packageStore', {
                 selectedPackage: @js($packages->where('is_default')->first() ?? $packages->first()),
                 selectedPackageForDetail: null,
-                formattedCurrency: "{{ formatCurrency(100) }}",
+                formatCurrency: @json(formatCurrency(10000, true)),
                 setSelectedPackage(package) {
                     this.selectedPackage = package;
                 },
                 getPriceWithCurrency(price) {
-                    return this.formattedCurrency.replace("100", price);
+                    // Parse the formatting information
+                    const formatInfo = this.formatCurrency;
+
+                    // Convert price to number and apply exchange rate
+                    let numericPrice = parseFloat(price) * formatInfo.exchangeRate;
+
+                    // round the numericPrice if decimalRound is enabled
+                    if (formatInfo.decimalRound) {
+                        numericPrice = Math.round(numericPrice);
+                    }
+
+                    // Format the number with the exact number of decimal places from settings
+                    let formattedValue = numericPrice.toFixed(formatInfo.decimal);
+
+                    // Apply separators (first convert to string with decimal point)
+                    const parts = formattedValue.split('.');
+
+                    // Apply thousands separator to the integer part
+                    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, formatInfo.thousandSeparator);
+
+                    // Rejoin with the correct decimal separator
+                    formattedValue = parts.join(formatInfo.decimalSeparator);
+
+                    // Replace the placeholder in the format string with the formatted value
+                    return formatInfo.format.replace(':amount', formattedValue);
+                },
+                getConvertedPrice(price) {
+                    // Parse the formatting information
+                    const formatInfo = this.formatCurrency;
+                    let convertedPrice = parseFloat(price) * formatInfo.exchangeRate;
+
+                    // round the numericPrice if decimalRound is enabled
+                    if (formatInfo.decimalRound) {
+                        convertedPrice = Math.round(convertedPrice);
+                    }
+
+                    return (convertedPrice).toFixed();
                 },
             });
         });
