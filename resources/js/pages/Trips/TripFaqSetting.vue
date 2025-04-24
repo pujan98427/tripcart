@@ -23,6 +23,7 @@ import CheckBox from "@/components/CheckBox.vue";
 import GlobeMapSvg from "@/svgs/GlobeMapSvg.vue";
 import Modal from "@/components/Modal.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
+import EmptyCase from "@/components/EmptyCase.vue";
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -480,11 +481,9 @@ const faqToGlobal = async (faq: any, index: number) => {
                                             </div>
                                             <div class="border-t border-base-30" v-if="['faq'].includes(element.type)"></div>
                                             <div v-if="['faq'].includes(element.type) || (element.type === 'global-faq' && syncGlobalIndexes.includes(index))" :style="{ pointerEvents: element.type === 'global-faq' ? 'none' : 'auto' }">
-                                                <CheckBox @click.prevent="faqToGlobal(element, index)" :checked="element.type === 'global-faq'" secondaryColor="true" label="Add this to Global FAQs Library." :style="{ opacity: element.type === 'global-faq' ? 0.5 : 1 }" />
+                                                <CheckBox @click.prevent="faqToGlobal(element, index)" :checked="element.type === 'global-faq'" :secondaryColor="element.type === 'global-faq' ? true : false" :label="element.type === 'global-faq' ? 'Added to Global FAQs Library' : 'Add this to Global FAQs Library.'"  />
                                             </div>
-                                            <!-- <div class="">
-                                                <Checkbox secondaryColor="true" label="Added to Global FAQs Library" />
-                                            </div> -->
+                                        
                                             
                                         </div>
                                     </Accordion>
@@ -541,7 +540,7 @@ const faqToGlobal = async (faq: any, index: number) => {
             {{ t("add_faq") }}
         </ButtonOutline>
         <ButtonOutline
-            classes="py-[11px] gap-2 inline-flex  px-6 mt-4 ml-4 text-sm"
+            classes="py-[11px] gap-2 inline-flex  px-6 mt-4  ml-4 text-sm"
             @click="addSubtitle"
         >
             <span class="inline-flex">
@@ -549,7 +548,6 @@ const faqToGlobal = async (faq: any, index: number) => {
             </span>
             {{ t("add_faqs_section") }}
         </ButtonOutline>
-        <div class="border-b border-base-20 mt-6"></div>
         <!-- <Button classes=" mt-8" @button-clicked="save">
             Save & Continue
         </Button> -->
@@ -562,13 +560,14 @@ const faqToGlobal = async (faq: any, index: number) => {
         @closeModal="closeModal"
     >
         <div class="border-t border-base-30 mt-4 mb-6"></div>
-        <ul class="space-y-4">
+        <ul class="space-y-4" v-if="globalFAQNotInFaqs.length !== 0">
             <li v-for="(globalFaq, faqIndex) in globalFAQNotInFaqs" :key="faqIndex">
                 <CheckBox :label="globalFaq.question" @click.prevent="toggleGlobalFaq(globalFaq.id)" :checked="selectedGlobalFaqs.includes(globalFaq.id)" />
             </li>
         </ul>
-        <div class="border-t border-base-30 my-5"></div>
-        <Button @click="addGlobalFaqs" class="whitespace-nowrap inline-flex gap-2" >
+        <EmptyCase v-if="globalFAQNotInFaqs.length === 0" title="No Global FAQs found"  />
+        <div class="border-t border-base-30 my-5" v-if="globalFAQNotInFaqs.length !== 0"></div>
+        <Button @click="addGlobalFaqs" v-if="globalFAQNotInFaqs.length !== 0" class="whitespace-nowrap inline-flex gap-2" >
             Insert FAQs
         </Button>
     </Modal>
