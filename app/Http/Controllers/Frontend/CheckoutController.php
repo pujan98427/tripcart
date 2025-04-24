@@ -353,7 +353,7 @@ class CheckoutController extends Controller
          * Discount on Full Payment
          */
         $fullPaymentDiscount = 0;
-        if ($request->discount_on_full_value) {
+        if ($request->deposit_type === 'full') {
             $fullPaymentDiscount = $request->discount_on_full_value;
         }
 
