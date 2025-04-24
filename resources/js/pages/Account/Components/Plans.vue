@@ -31,7 +31,7 @@ const changePlan = ref("");
 const router = useRouter();
 const subscriptionModalToggle = ref(false);
 const subscriptionProcessing = ref(false);
-onMounted(getPlans);
+onMounted(async () => await getPlans());
 
 async function getPlans() {
     let response = await getPlan();
@@ -86,7 +86,7 @@ const cancelSubscriptionPlan = async (payload) => {
         cancelLoading.value = true;
         const response = await cancelSubscription(payload);
         if (response.status === 200) {
-            getPlans();
+            await getPlans();
             window.scrollTo(0, 0);
         }
         toast.success(response.data.message);
@@ -106,10 +106,9 @@ async function updateSubscription() {
     const payload = changePlan.value;
     const response = await updateSubscriptionPlan(payload);
     if (response.status === 200) {
-        getPlans();
+        await getPlans();
         window.scrollTo(0, 0);
-        subscriptionProcessing.value = false;
-       
+        subscriptionProcessing.value = false;       
     }
     subscriptionModalToggle.value = false;
     toast.success(response.data.message);
