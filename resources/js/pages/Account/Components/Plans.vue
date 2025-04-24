@@ -29,7 +29,9 @@ const isYearlyPlan = ref(true);
 const cancellationModalToggle = ref(false);
 const changePlan = ref("");
 const router = useRouter();
-onMounted(getPlans);
+const subscriptionModalToggle = ref(false);
+const subscriptionProcessing = ref(false);
+onMounted(async () => await getPlans());
 
 async function getPlans() {
     let response = await getPlan();
@@ -42,8 +44,7 @@ const upgradablePlans = computed(() => {
         return {
             name: plan.name,
             value:
-                isYearlyPlan.value == true
-                    ? plan.annual_string
+                isYearlyPlan.value? plan.annual_string
                     : plan.monthly_string,
         };
     });
@@ -84,7 +85,7 @@ const cancelSubscriptionPlan = async (payload) => {
         cancelLoading.value = true;
         const response = await cancelSubscription(payload);
         if (response.status === 200) {
-            getPlans();
+            await getPlans();
             window.scrollTo(0, 0);
         }
         toast.success(response.data.message);
@@ -96,19 +97,29 @@ const cancelSubscriptionPlan = async (payload) => {
     }
 };
 
+function changeSubscriptionPlan() {
+    subscriptionModalToggle.value = true;
+}
 async function updateSubscription() {
-    const payload = changePlan.value;
-    const response = await updateSubscriptionPlan(payload);
-    if (response.status === 200) {
-        getPlans();
-        window.scrollTo(0, 0);
-    }
-    toast.success(response.data.message);
+    CheckoutTo(`/${changePlan.value.value}/stripe/checkout`);
+    // subscriptionProcessing.value = true;
+    // const payload = changePlan.value;
+    // const response = await updateSubscriptionPlan(payload);
+    // if (response.status === 200) {
+    //     await getPlans();
+    //     window.scrollTo(0, 0);
+    //     subscriptionProcessing.value = false;       
+    // }
+    // subscriptionModalToggle.value = false;
+    // toast.success(response.data.message);
 }
 
 function closeModal() {
     cancellationModalToggle.value = false;
 }
+const closeSubscriptionModal = () => {
+    subscriptionModalToggle.value = false;
+};
 </script>
 
 <template>
@@ -210,7 +221,7 @@ function closeModal() {
                         :options="upgradablePlans"
                         clearable
                         label="name"
-                        @update:model-value="updateSubscription"
+                        @update:model-value="changeSubscriptionPlan"
                         placeholder="Change Plan"
                     >
                     </v-select>
@@ -340,11 +351,6 @@ function closeModal() {
                                         plan.annual_string,
                                     ].includes(activePlan.subscription_string)
                                 "
-                                @click="
-                                    CheckoutTo(
-                                        `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
-                                    )
-                                "
                                 class="rounded block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold px-6 py-2.5 text-center pointer-events-none"
                                 disabled="true"
                             >
@@ -428,11 +434,6 @@ function closeModal() {
                             useAuth.user.is_subscribed &&
                             [plan.monthly_string, plan.annual_string].includes(
                                 activePlan.subscription_string,
-                            )
-                        "
-                        @click="
-                            CheckoutTo(
-                                `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
                             )
                         "
                         class="rounded block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold px-6 py-2.5 text-center pointer-events-none"
@@ -627,6 +628,34 @@ function closeModal() {
                 @click.prevent="cancelSubscriptionPlan({ cancel: true })"
             >
                 Cancel Subscription
+            </Button>
+        </div>
+    </Modal>
+
+    <Modal
+        v-if="subscriptionModalToggle"
+        :max-height="'max-height-auto'"
+        max-width="max-w-[600px]"
+        title="Change Subscription"
+        @closeModal="closeSubscriptionModal"
+    >
+        <div class="border-t border-base-30 mt-4 mb-6"></div>
+        <p class="">Are you sure you want to change your subscription ?</p>
+        <div class="flex items-center justify-end mt-6 space-x-4">
+            <Button
+                class="w-full flex items-center justify-center"
+                @click="updateSubscription"
+                :loading="subscriptionProcessing"
+            >
+                Yes, Change Subscription
+            </Button>
+            <Button
+                class="w-full flex justify-center"
+                :outline="true"
+                :loading="cancelLoading"
+                @click="closeSubscriptionModal"
+            >
+                Cancel
             </Button>
         </div>
     </Modal>

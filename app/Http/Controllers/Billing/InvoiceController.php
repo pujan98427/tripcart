@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Billing;
 
 use App\Http\Controllers\Controller;
+use App\Models\AgencySubscription;
 use App\Models\Country;
 use Illuminate\Http\Request;
 use App\Services\StripeInvoiceService;
@@ -18,10 +19,16 @@ class InvoiceController extends Controller
     */
     public function index()
     {
-        $invoices = StripeInvoiceService::all(auth()->user()->invoices());
+        $invoices = collect(StripeInvoiceService::all(auth()->user()->invoices()));
+
+        $invoicesWithPlanName = $invoices->map(function ($invoice) {
+            $subscription = AgencySubscription::with('plan')->where('invoice', $invoice['id'])->whereHas('plan')->first();
+            $invoice['plan_name'] = $subscription->plan->title??'N/A';
+            return $invoice;
+        });
 
         return response()->json([
-            'invoices' => $invoices
+            'invoices' => $invoicesWithPlanName
         ], 200);
     }
 
