@@ -288,7 +288,7 @@ class TripSummary extends Component
 
     #[Computed] public function travellerTotalGrandPrice(): int
     {
-        $total = $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->travellerBookingFee + $this->tripRoomPriceTotal;
+        $total = $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->travellerBookingFee + $this->tripRoomPriceTotal - $this->fullPaymentDiscountValue;
         if ($this->partialPayment) {
             $this->dispatch('payingAmount', $this->depositAmount());
         } else {
@@ -423,7 +423,6 @@ class TripSummary extends Component
 
         if ($paymentMethod === 'book_now_and_pay_later') {
             if ($this->fullPaymentDiscountApplied) {
-                $this->travellerDiscount = $this->travellerDiscount - $this->fullPaymentDiscountValue;
                 $this->fullPaymentDiscountApplied = false;
             }
             return;
@@ -431,7 +430,6 @@ class TripSummary extends Component
 
         if ($paymentOption === 'partial') {
             if ($this->fullPaymentDiscountApplied) {
-                $this->travellerDiscount = $this->travellerDiscount - $this->fullPaymentDiscountValue;
                 $this->fullPaymentDiscountApplied = false;
             }
         }
@@ -440,7 +438,6 @@ class TripSummary extends Component
                 if($this->fullPaymentDiscountValue !== $discount && $nextUpdate){
                     $this->fullPaymentDiscountValue = $discount;
                     $this->fullPaymentDiscountPercent = $discountOnFullValue;
-                    $this->travellerDiscount = $this->travellerDiscount + $discount;
                     $this->fullPaymentDiscountApplied = true;
                     $this->dispatch('update-discount-on-full-payment', $this->fullPaymentDiscountValue);
                 }
@@ -448,7 +445,6 @@ class TripSummary extends Component
             }
             $this->fullPaymentDiscountValue = $discount;
             $this->fullPaymentDiscountPercent = $discountOnFullValue;
-            $this->travellerDiscount = $this->travellerDiscount + $discount;
             $this->fullPaymentDiscountApplied = true;
             $this->dispatch('update-discount-on-full-payment', $this->fullPaymentDiscountValue);
         }
