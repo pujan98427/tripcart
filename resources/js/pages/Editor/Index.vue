@@ -1272,10 +1272,16 @@ body:has(.builder-content) {
     transition-property: opacity, transform, filter;
     transition-duration: var(--animation-duration, 1s);
     animation-duration: var(--animation-duration, 1s);
-    animation-delay: var(--animation-delay, 0.2s);
+    animation-delay: 0s;
     animation-iteration-count: 1;
     animation-fill-mode: forwards;
     opacity: 0;
+}
+
+@media screen and (min-width: 420px) {
+    [class*="-animation"]:not(.clip_in-animation) {
+        animation-delay: var(--animation-delay, 0.2s);
+    }
 }
 
 .animation-duration-slow {
