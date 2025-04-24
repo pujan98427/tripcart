@@ -44,8 +44,7 @@ const upgradablePlans = computed(() => {
         return {
             name: plan.name,
             value:
-                isYearlyPlan.value == true
-                    ? plan.annual_string
+                isYearlyPlan.value? plan.annual_string
                     : plan.monthly_string,
         };
     });
@@ -102,16 +101,17 @@ function changeSubscriptionPlan() {
     subscriptionModalToggle.value = true;
 }
 async function updateSubscription() {
-    subscriptionProcessing.value = true;
-    const payload = changePlan.value;
-    const response = await updateSubscriptionPlan(payload);
-    if (response.status === 200) {
-        await getPlans();
-        window.scrollTo(0, 0);
-        subscriptionProcessing.value = false;       
-    }
-    subscriptionModalToggle.value = false;
-    toast.success(response.data.message);
+    CheckoutTo(`/${changePlan.value.value}/stripe/checkout`);
+    // subscriptionProcessing.value = true;
+    // const payload = changePlan.value;
+    // const response = await updateSubscriptionPlan(payload);
+    // if (response.status === 200) {
+    //     await getPlans();
+    //     window.scrollTo(0, 0);
+    //     subscriptionProcessing.value = false;       
+    // }
+    // subscriptionModalToggle.value = false;
+    // toast.success(response.data.message);
 }
 
 function closeModal() {
@@ -349,11 +349,6 @@ const closeSubscriptionModal = () => {
                                         plan.annual_string,
                                     ].includes(activePlan.subscription_string)
                                 "
-                                @click="
-                                    CheckoutTo(
-                                        `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
-                                    )
-                                "
                                 class="rounded block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold px-6 py-2.5 text-center pointer-events-none"
                                 disabled="true"
                             >
@@ -437,11 +432,6 @@ const closeSubscriptionModal = () => {
                             useAuth.user.is_subscribed &&
                             [plan.monthly_string, plan.annual_string].includes(
                                 activePlan.subscription_string,
-                            )
-                        "
-                        @click="
-                            CheckoutTo(
-                                `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
                             )
                         "
                         class="rounded block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold px-6 py-2.5 text-center pointer-events-none"
