@@ -116,10 +116,7 @@ class StripeCheckoutController extends Controller
          * Redirect user to 'Already Subscribed' page if subscription is available
          */
         $subscribed = $agency->subscriptions()->latest()->first();
-        if ($subscribed and $subscribed->stripe_string == $planString && !Carbon::parse($subscribed->expires_at)->isPast()) {
-            /**
-             * If the subscribed plan is the same as the plan string, redirect to the subscribed page
-             */
+        if ($subscribed && $subscribed->stripe_string == $planString && !Carbon::parse($subscribed->expires_at)->isPast()) {
             $subscribedPlan = $this->getPaymentPlan($subscribed->stripe_string);
             return view('stripe.subscribed', compact('subscribedPlan'));
         }
