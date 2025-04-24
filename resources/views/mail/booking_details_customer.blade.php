@@ -159,7 +159,7 @@
 <strong class="text-xl leading-[1.5]">
     {{ $trip->name }}
 </strong>
-@if ($trip->type == 'single day')
+@if ($trip && isset($trip->type) && $trip->type == 'single day')
     <div class="flex mt-6">
         <div class="w-2/4">
             <span class="text-base-70">Start Date:</span>

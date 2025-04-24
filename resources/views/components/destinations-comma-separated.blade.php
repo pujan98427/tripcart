@@ -1,6 +1,6 @@
 
 
-<div class="flex max-[767px]:justify-between md:items-baseline  dest-list {{$class}} "  x-data="{showMoreData: false}"  x-cloak>
+<div class="flex max-[991px]:justify-between md:items-baseline  dest-list {{$class}} "  x-data="{showMoreData: false}"  x-cloak>
     @if ($showLabel)
         <strong class="font-semibold title  flex-[0_0_110px] ">{{ $translations['Destinations'] }}:</strong>
     @endif

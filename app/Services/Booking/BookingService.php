@@ -21,7 +21,7 @@ use Illuminate\Support\Str;
 
 class BookingService extends SetterService
 {
-    private static \Illuminate\Support\Collection $dateAvailableBookingCount;
+    private static array $dateAvailableBookingCount;
 
     /**
      * Verify the tour total price from the client matches the server-side resource amounts.
@@ -39,11 +39,11 @@ class BookingService extends SetterService
         $verification->startProcess();
 
         [$generatedSubtotal, $generatedDiscount] = $verification->get();
-        if ((int)$discount !== $generatedDiscount) {
+        if ((float)$discount !== $generatedDiscount) {
             return false;
         }
 
-        $formSubtotal = (int)$total - (int)$booking_fee;
+        $formSubtotal = (float)$total - (float)$booking_fee;
         if ($formSubtotal !== $generatedSubtotal) {
             return false;
         }
@@ -261,18 +261,18 @@ class BookingService extends SetterService
     public static function getAvailablePax($trip, $tripDate, $startingDate, $getBookedCount = false)
     {
 //        $bookingsCount = self::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate);
-        $startAt       = $startingDate."00:00:00";
+        $startAt       = $startingDate." 00:00:00";
+        $cacheKey = sha1("$tripDate:$startAt");
 
-        if (!isset(static::$dateAvailableBookingCount)) {
-            static::$dateAvailableBookingCount = DB::table('trip_booking_status')
+        if (!isset(self::$dateAvailableBookingCount[$cacheKey])) {
+            self::$dateAvailableBookingCount[$cacheKey] = DB::table('trip_booking_status')
                 ->where([
                     'trip_id' => $tripDate->trip_id,
                     'trip_date_id' => $tripDate->id,
                 ])
                 ->get();
         }
-
-        $bookingsCount = static::$dateAvailableBookingCount
+        $bookingsCount = self::$dateAvailableBookingCount[$cacheKey]
             ->where('starts_at', $startAt)
             ->first()
             ->booking_count ?? 0;

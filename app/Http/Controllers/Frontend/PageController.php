@@ -36,15 +36,17 @@ use Illuminate\Support\Facades\Config;
 use App\Models\EmailIntegration;
 use App\Models\Feature;
 use App\Services\Redis\Client\RedisService as ClientRedisService;
+use Illuminate\Mail\Mailer;
+use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 class PageController extends Controller
 {
     use AgencyHomePage;
 
-    public function __construct(private readonly UserPageBlockService $userPageBlockService,
-                                private readonly RedisService $redisService,
-                                private readonly TranslationCacheService $translationService)
-    {
-    }
+    public function __construct(
+        private readonly UserPageBlockService $userPageBlockService,
+        private readonly RedisService $redisService,
+        private readonly TranslationCacheService $translationService
+    ) {}
 
     public function index(Request $request): View|RedirectResponse
     {
@@ -82,8 +84,9 @@ class PageController extends Controller
             $lines[] = 'Disallow: /verify-email/';
             $lines[] = 'Disallow: /agency-info/';
             $lines[] = 'Disallow: /checkout/';
+            $lines[] = 'Disallow: /cdn-cgi/l/email-protection';
             $lines[] = 'Allow: /';
-            $lines[] = 'Sitemap: '.secureURL("sitemap.xml");
+            $lines[] = 'Sitemap: ' . secureURL("sitemap.xml");
         } else {
             $lines[] = 'Disallow: /';
         }
@@ -113,8 +116,10 @@ class PageController extends Controller
         $domain                 = $agency->domain;
         $seoMataHeaders         = $this->seoMetaHeaders();
         $agencyTitle            = $agency->title;
-        return view('organization.home_builder',
-            compact('domain', 'renderedHtmlComponents', 'seoMataHeaders', 'agencyTitle'));
+        return view(
+            'organization.home_builder',
+            compact('domain', 'renderedHtmlComponents', 'seoMataHeaders', 'agencyTitle')
+        );
     }
 
     public function seoMetaHeaders()
@@ -136,7 +141,7 @@ class PageController extends Controller
         $parentSlug          = $request->route('parentSlug');
         $agency              = agency();
         $seo                 = data_get($agency, "seo");
-        if(!isset($seo->page) || !$seo->page){
+        if (!isset($seo->page) || !$seo->page) {
             $redisService = new ClientRedisService;
             $redisService->delete('agency');
             $agency              = agency();
@@ -195,10 +200,15 @@ class PageController extends Controller
                     $customFormIds = $formIds->toArray();
                 }
 
-                $page->description    = json_encode(app(CustomFormService::class)->decodeDescription($page->description,
-                    \agency("id"), true));
-                $page->featured_image = $page->galleries->count() ? BuilderFrontendService::getFeaturedImage($page->galleries->first(),
-                    $agency->user_id) : null;
+                $page->description    = json_encode(app(CustomFormService::class)->decodeDescription(
+                    $page->description,
+                    \agency("id"),
+                    true
+                ));
+                $page->featured_image = $page->galleries->count() ? BuilderFrontendService::getFeaturedImage(
+                    $page->galleries->first(),
+                    $agency->user_id
+                ) : null;
                 $seoMataHeaders       = $page->seoMetaHeaders;
 
                 $pageable = [
@@ -242,7 +252,7 @@ class PageController extends Controller
                 $relatedPosts   = $post->relatedPosts;
                 $seoMataHeaders = $post->seoMetaHeaders;
 
-               
+
 
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
@@ -250,8 +260,11 @@ class PageController extends Controller
                     ['url' => '#', 'label' => $post->title],
                 ];
 
-                $post->description = json_encode(app(CustomFormService::class)->decodeDescription($post->description,
-                    \agency("id"), true));
+                $post->description = json_encode(app(CustomFormService::class)->decodeDescription(
+                    $post->description,
+                    \agency("id"),
+                    true
+                ));
                 $customFormIds     = [];
                 if (!empty($description = json_decode($post->description, true))) {
                     $formIds       = collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
@@ -259,8 +272,10 @@ class PageController extends Controller
                     });
                     $customFormIds = $formIds->toArray();
                 }
-                $post->featured_image = $post->galleries->count() ? BuilderFrontendService::getFeaturedImage($post->galleries->first(),
-                    $agency->user_id) : null;
+                $post->featured_image = $post->galleries->count() ? BuilderFrontendService::getFeaturedImage(
+                    $post->galleries->first(),
+                    $agency->user_id
+                ) : null;
 
                 $pageable = [
                     'id'   => $post->id,
@@ -316,41 +331,60 @@ class PageController extends Controller
 
         try {
             if ($customFormSetting && $customFormSetting->reply_to && $customFormSetting->from_name) {
-                EmailContentFormattingService::sendMail($customFormSetting,
-                    $request->except(['pageable_id', 'pageable_type']), $agency,
-                    $customFormFields);
+                EmailContentFormattingService::sendMail(
+                    $customFormSetting,
+                    $request->except(['pageable_id', 'pageable_type']),
+                    $agency,
+                    $customFormFields
+                );
 
-                    $user            = $agency->user;
-                    $userIntegration = EmailIntegration::select([
-                        'integration_type', 'sender_name', 'sender_email'
-                    ])->where('agency_id', $agency->id)->first();
-                    if ($userIntegration) {
-                        if ($userIntegration && $userIntegration->integration_type == 'other') {
-                            $smtpConfig                           = $user->smtp;
-                            $sender_information['sender_address'] = $userIntegration->sender_email;
-                            Config::set('mail.mailers.smtp', [
-                                'transport'  => 'smtp',
-                                'host'       => $smtpConfig->host,
-                                'port'       => $smtpConfig->port,
-                                'encryption' => $smtpConfig->encryption,
-                                'username'   => $smtpConfig->username,
-                                'password'   => $smtpConfig->password,
-                            ]);
-                        } else {
-                            $mail_config = config('travel-sass.secondary_smtp_config');
-                            $sender_information['sender_address'] = $mail_config['from_address'];
-                            Config::set('mail.mailers.smtp', [
-                                'transport'  => $mail_config['transport'],
-                                'host'       => $mail_config['host'],
-                                'port'       => $mail_config['port'],
-                                'encryption' => $mail_config['encryption'],
-                                'username'   => $mail_config['username'],
-                                'password'   => $mail_config['password'],
-                            ]);
-                        }
+                $user            = $agency->user;
+                $userIntegration = EmailIntegration::select([
+                    'integration_type',
+                    'sender_name',
+                    'sender_email'
+                ])->where('agency_id', $agency->id)->first();
+                if ($userIntegration) {
+                    if ($userIntegration && $userIntegration->integration_type == 'other') {
+                        $smtpConfig                           = $agency->smtp;
+                        $sender_information['sender_address'] = $userIntegration->sender_email;
+                        $encryption = strtolower($smtpConfig->encryption ?? '');
+                        $isSsl = $encryption === 'ssl';
+                        $port = isset($smtpConfig->port) ? intval($smtpConfig->port) : ($isSsl ? 465 : 587);
+                        $smtpTransport = new EsmtpTransport(
+                            $smtpConfig->host,
+                            $port,
+                            $isSsl
+                        );
+                        $smtpTransport->setUsername($smtpConfig->username);
+                        $smtpTransport->setPassword($smtpConfig->password);
+                    } else {
+                        $mail_config = config('travel-sass.secondary_smtp_config');
+                        $sender_information['sender_address'] = $mail_config['from_address'];
+                        $encryption = strtolower($mail_config['encryption'] ?? '');
+                        $isSsl = $encryption === 'ssl';
+                        $port = isset($mail_config['port']) ? intval($mail_config['port']) : ($isSsl ? 465 : 587);
+                        $smtpTransport = new EsmtpTransport(
+                            $mail_config['host'],
+                            $port,
+                            $isSsl
+                        );
+                        $smtpTransport->setUsername($mail_config['username']);
+                        $smtpTransport->setPassword($mail_config['password']);
                     }
-                Mail::to($customFormSetting->admin_notification_to_address)->send(new CustomFormAdmin($customFormSetting,
-                    $request->except(['pageable_id', 'pageable_type']), $agency, $customFormFields));
+                }
+                $mailer = new Mailer(
+                    'dynamic_smtp',
+                    app('view'),
+                    $smtpTransport,
+                    app('events')
+                );
+                $mailer->to($customFormSetting->admin_notification_to_address)->send(new CustomFormAdmin(
+                    $customFormSetting,
+                    $request->except(['pageable_id', 'pageable_type']),
+                    $agency,
+                    $customFormFields
+                ));
             }
         } catch (\Exception $exception) {
             Log::channel('mail')->error($exception);
