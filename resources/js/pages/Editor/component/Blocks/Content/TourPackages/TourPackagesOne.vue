@@ -15,6 +15,9 @@ interface Style {
     sectionBackgroundColor: string;
     batchBackgroundColor: string;
     buttonType: string;
+    animationSpeed: string;
+    animationDelay: string;
+    cardAnimation: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {

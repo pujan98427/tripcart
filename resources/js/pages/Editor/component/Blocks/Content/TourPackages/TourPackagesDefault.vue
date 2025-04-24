@@ -104,6 +104,10 @@ interface Style {
     sectionBackgroundColor: string;
     batchBackgroundColor: string;
     buttonType: string;
+    animation: string;
+    animationSpeed: string;
+    animationDelay: string;
+    cardAnimation: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -135,6 +139,10 @@ const styles = reactive<Style>({
         props.style_settings[0].value
             ? props.style_settings[0].value
             : "filled",
+    animation: props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : 'none',
+    animationSpeed: props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : 'slow',
+    animationDelay: props.style_settings && props.style_settings[5] && props.style_settings[5].value ? props.style_settings[5].value : 'none',
+    cardAnimation: props.style_settings && props.style_settings[6] && props.style_settings[6].value ? props.style_settings[6].value : 'none',
 });
 
 watch(props, () => {
@@ -157,6 +165,10 @@ watch(props, () => {
         props.style_settings[0].value
             ? props.style_settings[0].value
             : "filled";
+    styles.animation = props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : 'none';
+    styles.animationSpeed = props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : 'slow';
+    styles.animationDelay = props.style_settings && props.style_settings[5] && props.style_settings[5].value ? props.style_settings[5].value : 'none';
+    styles.cardAnimation = props.style_settings && props.style_settings[6] && props.style_settings[6].value ? props.style_settings[6].value : 'none';
     getTripsData();
 }, { deep: true });
 
@@ -212,6 +224,10 @@ function showMoreDestinations(index) {
                 <div class="container-1320 mx-auto">
                     <h2
                         class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
+                        :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                        :style="styles.animation !== 'none' ? {
+                            '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
+                        } : {}"
                         v-if="
                             props.layout_settings &&
                             props.layout_settings[0] &&
@@ -222,6 +238,10 @@ function showMoreDestinations(index) {
                     </h2>
                     <p
                         class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+                        :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                        :style="styles.animation !== 'none' ? {
+                            '--animation-delay': `${parseFloat(styles.animationDelay)*1}ms`
+                        } : {}"
                         v-if="
                             props.layout_settings &&
                             props.layout_settings[1] &&
@@ -242,6 +262,10 @@ function showMoreDestinations(index) {
                                 ? props.layout_settings[2].value
                                 : 6"
                             class="bg-white shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full"
+                            :class="[styles.cardAnimation !== 'none' ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                            :style="styles.cardAnimation !== 'none' ? {
+                                '--animation-delay': `${parseFloat(styles.animationDelay)*(item+2)}ms`
+                            } : {}"
                         >
                             <figure class="relative">
                                 <img
@@ -394,6 +418,10 @@ function showMoreDestinations(index) {
                             v-for="(trip, index) in tripsData"
                             :key="index"
                             class="bg-white shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full"
+                            :class="[styles.cardAnimation !== 'none' ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                            :style="styles.cardAnimation !== 'none' ? {
+                                '--animation-delay': `${parseFloat(styles.animationDelay)*(index+2)}ms`
+                            } : {}"
                         >
                             <figure class="relative tour-thumbnail">
                                 <img
@@ -684,13 +712,17 @@ function showMoreDestinations(index) {
                     "
                     class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 tour-btn"
                     :class="
-                        props.style_settings &&
+                       [ props.style_settings &&
                         props.style_settings[0] &&
                         props.style_settings[0].value &&
                         props.style_settings[0].value == 'filled'
                             ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
-                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
-                    "
+                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]',
+                        styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '',
+                    ]"
+                    :style="styles.cardAnimation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*(tripsData.length+2)}ms`
+                    } : {}"
                     :target="
                         props.layout_settings &&
                         props.layout_settings[5] &&
