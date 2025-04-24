@@ -142,7 +142,7 @@ async function downloadInvoice(id, number, date, index) {
                         </td>
 
                         <td class="px-6 py-4 text-sm text-base-60">
-                            Standard
+                            {{ invoice.plan_name??'N/A' }}
                         </td>
                         <td class="px-6 py-4 text-sm text-base-60">
                             {{ invoice.total }}
