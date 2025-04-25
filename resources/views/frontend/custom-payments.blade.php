@@ -472,7 +472,6 @@
                     document.querySelector('#paymentButton').style.display = 'none';
                     document.querySelector('#rzp-button1').style.display = 'block';
                 } else {
-                    clearFormData();
                     document.querySelector('#paymentButton').style.display = 'none';
                     document.querySelector('#rzp-button1').style.display = 'block';
                 }
@@ -527,8 +526,8 @@
                     "key": "{{ $razor_pay_keys && $razor_pay_keys['key_id'] ? $razor_pay_keys['key_id'] : '' }}",
                     "amount": {{ $bookingDetail['price'] }} * Math.pow(10, currencyExponents["{{ $currencySymbol }}"]),
                     "currency": "{{ $currencySymbol }}",
-                    "name": "{{ $bookingDetail['trip']['name'] }}",
-                    "description": "Booking for {{ $bookingDetail['trip']['name'] }}",
+                    "name": "{{ $paymentTitle }}",
+                    "description": "Booking for {{ $paymentTitle }}",
                     "image": "{{ getAgencyLogo() ?? '' }}",
                     "handler": function (response){
                         // sending the payment id for verification of payment
