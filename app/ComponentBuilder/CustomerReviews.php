@@ -7,10 +7,15 @@ namespace App\ComponentBuilder;
 use App\Models\UserPageBlock;
 use Illuminate\Support\Facades\Blade;
 use App\Models\RatingReview;
-
+use App\Services\Redis\Client\RedisService;
 
 class CustomerReviews extends ComponentBuilder
 {
+    public function __construct(
+        private readonly RedisService $redisService,
+    ) {
+    }
+
     public function renderPage(UserPageBlock $userPageBlock): string
     {
         $settings = $userPageBlock->settings;
@@ -23,9 +28,11 @@ class CustomerReviews extends ComponentBuilder
 
         $platforms = $layout_settings && $layout_settings[2] && $layout_settings[2]->value ? $layout_settings[2]->value : [];
         $reviews = [];
-        foreach ($platforms as $platform) {
-            $reviews[$platform] = RatingReview::where('agency_id', $agency->id)
-                ->where('disable_review', false)
+        $reviews = $this->redisService->get("homepage-review-list-$componentIndex");
+        if (!$reviews) {
+            foreach ($platforms as $platform) {
+                $reviews[$platform] = RatingReview::where('agency_id', $agency->id)
+                    ->where('disable_review', false)
                 ->with('images')
                 ->where('type', $platform)
                 ->latest()
@@ -41,8 +48,10 @@ class CustomerReviews extends ComponentBuilder
                     $review->rating_html = Blade::render("<x-{$component} :rating=\"{$review->rating}\" />");
                     return $review;
                 });
+            }
+            $this->redisService->set("homepage-review-list-$componentIndex", $reviews);
+            $reviews = $this->redisService->get("homepage-review-list-$componentIndex");
         }
-        
 
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         return Blade::render(

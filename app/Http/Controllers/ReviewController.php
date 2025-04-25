@@ -131,6 +131,7 @@ class ReviewController extends Controller
             'show_trustpilot_review' => $request->show_trustpilot_review??false,
             'trustpilot_business_url' => $request->trustpilot_business_url,
         ]);
+        $this->redisService->flushAll('homepage-review-list');
         ReviewRetrivalService::syncRatingReviews(userAgency());
         $this->redisService->deleteMatching('review');
         return response()->json([

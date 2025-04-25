@@ -320,6 +320,7 @@ const filters = ref({
     search_rating: null,
     search_type: null,
     search_review: null,
+    show_disable_review: false,
     sort_by: null,
     sort_order: null,
     page: 1,
