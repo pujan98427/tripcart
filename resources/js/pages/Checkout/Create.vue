@@ -8,14 +8,14 @@ import { ref } from "vue";
 import FormBuilder from "./component/FormBuilder.vue";
 
 const travellerCategories = [
-    { label: "Lead Traveller", current: "lead_traveller" },
-    { label: "Additional Traveller", current: "additional_traveller" },
+    { title: "Lead Traveller", label: "lead_traveller" },
+    { title: "Additional Traveller", label: "additional_traveller" },
 ];
 
 const travellerCategory = ref(travellerCategories[0]);
 
-const toggleHandler = (selectedCategory) => {
-    if (selectedCategory && selectedCategory.current) {
+const toggleHandler = (selectedCategory: any) => {
+    if (selectedCategory && selectedCategory.label) {
         travellerCategory.value = selectedCategory;
     }
 };
@@ -38,14 +38,14 @@ const toggleHandler = (selectedCategory) => {
                                 v-for="(item, index) in travellerCategories"
                                 :key="`traveler-${index}`"
                                 :class="[
-                                    travellerCategory.current === item.current
+                                    travellerCategory.label === item.label
                                         ? 'border-primary-100 text-primary-100'
                                         : 'border-base-30 hover:border-primary-100 hover:text-primary-100 text-base-50',
                                     'inline-flex items-center border-b text-sm px-3 pb-3 font-medium',
                                 ]"
                                 @click.prevent="toggleHandler(item)"
                             >
-                                {{ item.label }}
+                                {{ item.title }}
                             </button>
                         </nav>
                     </div>
