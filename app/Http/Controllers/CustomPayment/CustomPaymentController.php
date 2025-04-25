@@ -67,11 +67,6 @@ class CustomPaymentController extends Controller
             $authorize_net_keys = null;
             $razor_pay_keys = null;
             
-            if($bookingDetail && isset($bookingDetail['currency'])){
-                $currency = $bookingDetail['currency'];
-            }else{
-                $currency = strtolower(BookingService::getCodeBasedOnSymbol());
-            }
             $defaultConsent = $this->credentialService->defaultConsent();
             $payment_gateway_id = $defaultConsent ? $defaultConsent->payment_gateway_id : 0;
             $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
@@ -97,7 +92,7 @@ class CustomPaymentController extends Controller
                     }
                 }
             }
-            $currencySymbol = BookingService::getCodeBasedOnSymbol($currency);
+            $currencySymbol = BookingService::getCodeBasedOnSymbol();
 
 
             return view('frontend.custom-payments', compact('type', 'bookingDetail', 'paymentGateways', 'defaultConsent','show_authorize_button','authorize_net_keys', 'razor_pay_keys', 'currencySymbol', 'paymentTitle'));
