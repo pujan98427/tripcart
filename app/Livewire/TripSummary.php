@@ -415,7 +415,6 @@ class TripSummary extends Component
     #[On('update-full-payment-discount')]
     public function updateFullPaymentDiscount($paymentOption = 'full', $paymentMethod = null, $nextUpdate = false)
     {
-        \Log::info($this->fullPaymentDiscountApplied.' full payment discount applied');
         $agency = agency();
         $discountOnFullValue = $agency->discount_on_full_payment_value;
         $discount = ceil($this->travellerTotalPrice * ($discountOnFullValue / 100));

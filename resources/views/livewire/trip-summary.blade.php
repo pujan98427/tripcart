@@ -394,7 +394,6 @@
             {{-- Discount Coupon --}}
             @if (!$fullPaymentDiscountApplied && $fullPaymentDiscountValue > 0)
                 <?php
-                \Log::info($fullPaymentDiscountValue.' full payment discount value');
                 $subtotal = $this->travellerTotalGrandPrice();
                 ?>
             @endif
