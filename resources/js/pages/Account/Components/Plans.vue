@@ -10,7 +10,11 @@ import PlaneUpSvg from "@/svgs/PlaneUpSvg.vue";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useAuthStore } from "@/store/useAuthStore";
-import { cancelSubscription, getPlan } from "@/services/invoice";
+import {
+    cancelSubscription,
+    getPlan,
+    updateSubscriptionPlan,
+} from "@/services/invoice";
 import { useRoute, useRouter } from "vue-router";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
@@ -25,7 +29,9 @@ const isYearlyPlan = ref(true);
 const cancellationModalToggle = ref(false);
 const changePlan = ref("");
 const router = useRouter();
-onMounted(getPlans);
+const subscriptionModalToggle = ref(false);
+const subscriptionProcessing = ref(false);
+onMounted(async () => await getPlans());
 
 async function getPlans() {
     let response = await getPlan();
@@ -38,22 +44,12 @@ const upgradablePlans = computed(() => {
         return {
             name: plan.name,
             value:
-                isYearlyPlan.value == true
-                    ? plan.annual_string
+                isYearlyPlan.value? plan.annual_string
                     : plan.monthly_string,
         };
     });
 });
 const useAuth = useAuthStore();
-
-watch(
-    () => changePlan.value,
-    () => {
-        if (changePlan.value) {
-            window.location.href = `/${changePlan.value.value}/stripe/checkout`;
-        }
-    },
-);
 
 const CheckoutTo = (url) => {
     const plan_info = plans.value.find(
@@ -89,7 +85,7 @@ const cancelSubscriptionPlan = async (payload) => {
         cancelLoading.value = true;
         const response = await cancelSubscription(payload);
         if (response.status === 200) {
-            getPlans();
+            await getPlans();
             window.scrollTo(0, 0);
         }
         toast.success(response.data.message);
@@ -100,9 +96,30 @@ const cancelSubscriptionPlan = async (payload) => {
         cancellationModalToggle.value = false;
     }
 };
+
+function changeSubscriptionPlan() {
+    subscriptionModalToggle.value = true;
+}
+async function updateSubscription() {
+    CheckoutTo(`/${changePlan.value.value}/stripe/checkout`);
+    // subscriptionProcessing.value = true;
+    // const payload = changePlan.value;
+    // const response = await updateSubscriptionPlan(payload);
+    // if (response.status === 200) {
+    //     await getPlans();
+    //     window.scrollTo(0, 0);
+    //     subscriptionProcessing.value = false;       
+    // }
+    // subscriptionModalToggle.value = false;
+    // toast.success(response.data.message);
+}
+
 function closeModal() {
     cancellationModalToggle.value = false;
 }
+const closeSubscriptionModal = () => {
+    subscriptionModalToggle.value = false;
+};
 </script>
 
 <template>
@@ -111,7 +128,7 @@ function closeModal() {
         <div
             class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"
         ></div>
-<!-- <pre>{{ plans }}</pre> -->
+        <!-- <pre>{{ plans }}</pre> -->
         <div
             class="flex justify-between items-center gap-4 mt-8 border border-primary-100 rounded-lg py-4 px-6"
             v-if="activePlan?.is_canceled"
@@ -165,7 +182,7 @@ function closeModal() {
                         <span
                             v-text="
                                 useAuth.user?.has_subscription
-                                    ? 'subscription'
+                                    ? 'subscription plan'
                                     : 'free trial'
                             "
                         ></span>
@@ -175,7 +192,7 @@ function closeModal() {
             </div>
         </div>
 
-        <div class="grid gap-5 grid-cols-2 mt-8" v-if="activePlan?.title">
+        <div class="grid gap-5  mt-8" :class="(useAuth.user?.trial_remaining_days>0 || useAuth.user?.is_subscribed) ? 'grid-cols-2' : 'grid-cols-1'" v-if="activePlan?.title">
             <div class="border border-base-30 rounded-lg">
                 <div class="p-6">
                     <span class="font-semibold">Your Plan</span>
@@ -202,12 +219,13 @@ function closeModal() {
                         :options="upgradablePlans"
                         clearable
                         label="name"
+                        @update:model-value="changeSubscriptionPlan"
                         placeholder="Change Plan"
                     >
                     </v-select>
                 </div>
             </div>
-            <div class="border border-base-30 rounded-lg">
+            <div v-if="useAuth.user?.trial_remaining_days || useAuth.user?.is_subscribed" class="border border-base-30 rounded-lg">
                 <div class="p-6">
                     <span class="font-semibold">Next Bill</span>
                     <h3 class="mt-2.5 text-3xl">
@@ -301,11 +319,11 @@ function closeModal() {
 
                         <div class="inline-flex items-stretch mt-4">
                             <strong class="text-[64px] leading-[64px]">
-                                    ${{
-                                        isYearlyPlan
-                                            ? plan.annual_charge
-                                            : plan.monthly_charge
-                                    }}
+                                ${{
+                                    isYearlyPlan
+                                        ? plan.annual_charge
+                                        : plan.monthly_charge
+                                }}
                             </strong>
                             <span
                                 class="text-sm ml-2 self-end"
@@ -318,15 +336,9 @@ function closeModal() {
                             >
                         </div>
                         <div class="items-stretch mt-4">
-                            <span
-                                class="text-sm ml-2 self-end">
-                                {{
-                                        isYearlyPlan
-                                            ? "Billed annually."
-                                            : ""
-                                    }}
-                                </span
-                            >
+                            <span class="text-sm ml-2 self-end">
+                                {{ isYearlyPlan ? "Billed annually." : "" }}
+                            </span>
                         </div>
                         <div class="mt-4">
                             <a
@@ -336,11 +348,6 @@ function closeModal() {
                                         plan.monthly_string,
                                         plan.annual_string,
                                     ].includes(activePlan.subscription_string)
-                                "
-                                @click="
-                                    CheckoutTo(
-                                        `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
-                                    )
                                 "
                                 class="rounded block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold px-6 py-2.5 text-center pointer-events-none"
                                 disabled="true"
@@ -427,11 +434,6 @@ function closeModal() {
                                 activePlan.subscription_string,
                             )
                         "
-                        @click="
-                            CheckoutTo(
-                                `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
-                            )
-                        "
                         class="rounded block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold px-6 py-2.5 text-center pointer-events-none"
                         disabled="true"
                     >
@@ -501,8 +503,8 @@ function closeModal() {
         </div>
 
         <p class="max-w-[742px] mx-auto mt-8 text-center text-base-70">
-            All plans auto-renew. You’re free to upgrade,
-            downgrade, or cancel your subscription anytime.
+            All plans auto-renew. You’re free to upgrade, downgrade, or cancel
+            your subscription anytime.
         </p>
         <h2
             class="text-center relative before:content-[''] mt-12 before:absolute before:top-4 before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0]"
@@ -613,22 +615,46 @@ function closeModal() {
         <div class="flex items-center justify-end mt-6 space-x-4">
             <Button
                 class="w-full flex items-center justify-center"
-               
-                
-                  @button-clicked="cancellationModalToggle = false"
+                @button-clicked="cancellationModalToggle = false"
             >
-            No, Keep Subscription
+                No, Keep Subscription
             </Button>
             <Button
                 class="w-full flex justify-center"
                 :outline="true"
-                 :loading="cancelLoading"
+                :loading="cancelLoading"
                 @click.prevent="cancelSubscriptionPlan({ cancel: true })"
             >
-            Cancel Subscription
+                Cancel Subscription
             </Button>
-            
-            
+        </div>
+    </Modal>
+
+    <Modal
+        v-if="subscriptionModalToggle"
+        :max-height="'max-height-auto'"
+        max-width="max-w-[600px]"
+        title="Change Subscription"
+        @closeModal="closeSubscriptionModal"
+    >
+        <div class="border-t border-base-30 mt-4 mb-6"></div>
+        <p class="">Are you sure you want to change your subscription ?</p>
+        <div class="flex items-center justify-end mt-6 space-x-4">
+            <Button
+                class="w-full flex items-center justify-center"
+                @click="updateSubscription"
+                :loading="subscriptionProcessing"
+            >
+                Yes, Change Subscription
+            </Button>
+            <Button
+                class="w-full flex justify-center"
+                :outline="true"
+                :loading="cancelLoading"
+                @click="closeSubscriptionModal"
+            >
+                Cancel
+            </Button>
         </div>
     </Modal>
 </template>

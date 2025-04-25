@@ -97,16 +97,6 @@ const toggleDropdown = (event: Event, index: number, column: ExchangeRate) => {
     }
 };
 
-// function outsideClicked() {
-//     if (expandDropdown.value) {
-//         if (counter.value > 1) {
-//             counter.value = 1;
-//             expandDropdown.value = false;
-//         } else {
-//             counter.value++;
-//         }
-//     }
-// }
 const dropdownRef = ref(null);
 onClickOutside(dropdownRef, (event) => {
     expandDropdown.value = false;
@@ -149,24 +139,6 @@ onUnmounted(() => {
         }
     });
 });
-// const currentPage = ref(1);
-// const pageSize = ref(10);
-// const paginatedExchangeRates = computed(() => {
-//     const start = (currentPage.value - 1) * pageSize.value;
-//     const end = start + pageSize.value;
-//     return currencyStore.agencyCurrency.exchange_rate.slice(start, end);
-// });
-// const totalPages = computed(() =>
-//     Math.ceil(
-//         currencyStore.agencyCurrency.exchange_rate.length / pageSize.value,
-//     ),
-// );
-
-// const changePage = (page: number) => {
-//     if (page >= 1 && page <= totalPages.value) {
-//         currentPage.value = page;
-//     }
-// };
 </script>
 
 <template>
