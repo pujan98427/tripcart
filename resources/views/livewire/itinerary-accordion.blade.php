@@ -24,7 +24,7 @@
             @endif
         </div>
         @if($description || (isset($itineraryInfos) && count($itineraryInfos) > 0) || $images_count > 0 || $accommodation || $meals->count() > 0)
-            <div class="transition-height ease-in-out overflow-hidden itinerary-accordion-content" x-show="open" 
+            <div class="  overflow-hidden itinerary-accordion-content" x-show="open" 
             x-transition:enter="transition-all duration-300 ease-out"
             x-transition:enter-start="opacity-0 max-h-0"
             x-transition:enter-end="opacity-100 max-h-[10000px]"

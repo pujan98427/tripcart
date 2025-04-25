@@ -12,7 +12,7 @@
         </span>
     </div>
     <div
-        class="transition-height mt-4 overflow-hidden duration-300 ease-in-out editor-content accordion-content"
+        class=" mt-4 overflow-hidden  editor-content accordion-content"
         x-show="open"
         x-transition:enter="transition-all duration-300 ease-out"
         x-transition:enter-start="opacity-0 max-h-0"
