@@ -12,14 +12,14 @@
         </span>
     </div>
     <div
-        class="transition-all mt-4 duration-300 ease-in-out editor-content accordion-content"
+        class="transition-height mt-4 overflow-hidden duration-300 ease-in-out editor-content accordion-content"
         x-show="open"
-        x-transition:enter="transition ease-out duration-300 transform opacity-0 scale-95"
-        x-transition:enter-start="opacity-0 scale-95"
-        x-transition:enter-end="opacity-100 scale-100"
-        x-transition:leave="transition ease-in duration-300 transform opacity-100 scale-100"
-        x-transition:leave-start="opacity-100 scale-100"
-        x-transition:leave-end="opacity-0 scale-95"
+        x-transition:enter="transition-all duration-300 ease-out"
+        x-transition:enter-start="opacity-0 max-h-0"
+        x-transition:enter-end="opacity-100 max-h-[10000px]"
+        x-transition:leave="transition-all duration-200 ease-in"
+        x-transition:leave-start="opacity-100 max-h-[10000px]"
+        x-transition:leave-end="opacity-0 max-h-0"
     >
         <x-editor-description :content="$description" />
     </div>
