@@ -66,7 +66,7 @@ const updateCurrency = (column: ExchangeRate) => {
             (currency) => currency.id === column.currency_id,
         );
         if (currency) {
-            column.flag = currency.country_code;
+            column.flag = currency.flag;
         }
     } else {
         column.flag = null;
@@ -223,18 +223,14 @@ onUnmounted(() => {
                                 class="rounded border border-base-30 px-3.5 py-2.5 flex items-center justify-center"
                             >
                                 <div
-                                    class="rounded-full w-5 h-5 aspect-square overflow-hidden flex items-center justify-center"
+                                    v-if="column.flag"
+                                    :class="`fflag fflag-${currencyStore.currencies.find(currency => currency.id === column.currency_id)?.country_code} ff-round ff-md`"
+                                    :style="{
+                                        backgroundImage: `url('/images/flagSprite42.png')`,
+                                    }"
                                 >
-                                    <div
-                                        v-if="column.flag"
-                                        :class="`fflag fflag-${column.flag} ff-md`"
-                                        :style="{
-                                            backgroundImage: `url('/images/flagSprite42.png')`,
-                                        }"
-                                    >
-                                    </div>
-                                    <div v-else class="w-5 h-5 bg-base-20 rounded-full"></div>
                                 </div>
+                                <div v-else class="rounded-full w-5 h-5 aspect-square bg-base-20 overflow-hidden flex items-center justify-center"></div>
                             </div>
                         </td>
                         <td class="px-6 py-3 5 w-[500px]">

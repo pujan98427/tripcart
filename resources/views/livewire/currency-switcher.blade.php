@@ -252,13 +252,40 @@
 .fflag-TV {background-position:center 52.9933%}
 .fflag-VU {background-position:left 53.215%}
 .fflag-WF {background-position:center 53.4315%}
+.fflag-AQ {background-position:center 53.6584%}
+.fflag-EU {background-position:center 53.875%}
+.fflag-JR {background-position:center 54.099%}
+.fflag-OLY {background-position:center 54.32%}
+.fflag-UN {background-position:center 54.54%}
+.fflag-TD.ff-round,
+.fflag-GN.ff-round,
+.fflag-CI.ff-round,
+.fflag-ML.ff-round,
+.fflag-NG.ff-round,
+.fflag-BE.ff-round,
+.fflag-FR.ff-round,
+.fflag-IE.ff-round,
+.fflag-IT.ff-round,
+.fflag-RO.ff-round {background-size:100%  50000%}
 
 .fflag.ff-sm {width: 18px;height: 11.5px}
 .fflag.ff-md {width: 27px;height: 17px}
 .fflag.ff-lg {width: 42px;height: 27px}
 .fflag.ff-xl {width: 60px;height: 37px}
+
+/* ff-round = circular icons */
+.ff-round {
+	background-size: 160%;
+	background-clip: content-box;
+	border-radius: 50%;
+}
+.ff-round.ff-sm {width: 12px; height: 12px}
+.ff-round.ff-md {width: 18px; height: 18px}
+.ff-round.ff-lg {width: 24px; height: 24px}
+.ff-round.ff-xl {width: 32px; height: 32px}
 </style>
 @endpush
+
 <div
     x-data="{
         options: {{ json_encode($currencies) }},
@@ -292,11 +319,10 @@
     x-on:keydown.esc.window="isOpen = false, openedWithKeyboard = false">
     <div class="relative">
         <!-- Trigger Button -->
-        <button type="button" role="combobox" class="inline-flex max-w-[102px] items-center gap-2 whitespace-nowrap bg-white transition-colors duration-200 border border-solid border-[rgba(var(--base-color-30),1)] hover:border-[rgba(var(--primary-color-100),1)] focus:border-[rgba(var(--primary-color-100),1)] {{ !$isSticky ? 'px-2 py-1 w-fit rounded-[60px] mb-2.5 leading-[26px]' : 'shadow-2 w-full rounded-s-[50px] pl-2.5 pr-3.5 py-2.5' }}" aria-haspopup="listbox" aria-controls="currenciesList" x-on:click="isOpen = ! isOpen" x-on:keydown.down.prevent="openedWithKeyboard = true" x-on:keydown.enter.prevent="openedWithKeyboard = true" x-on:keydown.space.prevent="openedWithKeyboard = true" x-bind:aria-label="selectedOption ? selectedOption.code : 'Please Select a Currency'" x-bind:aria-expanded="isOpen || openedWithKeyboard">
-            <div class="rounded-full w-5 h-5 aspect-square overflow-hidden flex items-center justify-center">
-                <span class="text-[30px]" x-text="selectedOption ? selectedOption.flag : ''"></span>
-                <div x-bind:class="'fflag ff-sm' + (selectedOption ? ' fflag-' + selectedOption.country_code : '')"></div>
-            </div>
+        <button type="button" role="combobox" class="inline-flex w-fit items-center gap-2 whitespace-nowrap bg-white transition-colors duration-200 border border-solid border-[rgba(var(--base-color-30),1)] hover:border-[rgba(var(--primary-color-100),1)] focus:border-[rgba(var(--primary-color-100),1)] {{ !$isSticky ? 'px-2 py-1 w-fit rounded-[60px] mb-2.5 leading-[26px]' : 'shadow-2 w-full rounded-s-[50px] pl-2.5 pr-3.5 py-2.5' }}" aria-haspopup="listbox" aria-controls="currenciesList" x-on:click="isOpen = ! isOpen" x-on:keydown.down.prevent="openedWithKeyboard = true" x-on:keydown.enter.prevent="openedWithKeyboard = true" x-on:keydown.space.prevent="openedWithKeyboard = true" x-bind:aria-label="selectedOption ? selectedOption.code : 'Please Select a Currency'" x-bind:aria-expanded="isOpen || openedWithKeyboard">
+            <div x-bind:class="'fflag fflag-' + selectedOption.country_code + ' ff-round ff-md'" :style="{
+                backgroundImage: `url('/images/flagSprite42.png')`,
+            }"></div>
             <span x-text="selectedOption ? selectedOption.code : 'Please Select'"></span>
             <!-- Chevron -->
             <svg x-show="options.length > 0" class="transition-transform duration-200" x-bind:class="isOpen ? 'rotate-180' : null" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -312,9 +338,10 @@
                 <li class="combobox-option cursor-pointer inline-flex items-center justify-between gap-6 px-2.5 py-2.5  transition-colors duration-200 hover:bg-[rgba(var(--base-color-20),1)] focus-visible:bg-[rgba(var(--base-color-20),1)] {{ !$isSticky ? 'rounded-none' : 'rounded-s-[50px]' }}" role="option" x-on:click="setSelectedOption(item)" x-on:keydown.enter="setSelectedOption(item)" x-bind:id="'option-' + index" tabindex="0">
                     <div class="flex items-center gap-2">
                         <!-- flag -->
-                         <span class="rounded-full w-5 h-5 aspect-square overflow-hidden flex items-center justify-center">
-                            <span class="text-[30px]" x-text="item.flag"></span>
-                         </span>
+                        <div x-bind:class="'fflag fflag-' + item.country_code + ' ff-round ff-md'" :style="{
+                            backgroundImage: `url('/images/flagSprite42.png')`,
+                        }"></div>
+                        
                         <!-- label -->
                         <span x-text="item.code"></span>
                         <!-- screen reader 'selected' indicator -->
