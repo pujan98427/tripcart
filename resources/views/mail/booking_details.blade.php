@@ -76,7 +76,7 @@
             </strong>
         </div>
     @endif
-    @if (!blank($booking->coupon_discount))
+    @if (!blank($booking->coupon_discount) && $booking->coupon_discount > 0)
         <div class="flex justify-between">
             <p class=" text-sm w-2/4">
                 Coupon Discount
@@ -86,7 +86,7 @@
             </strong>
         </div>
     @endif
-    @if (!blank($booking->discount_on_full_payment))
+    @if (!blank($booking->discount_on_full_payment) && $booking->discount_on_full_payment > 0)
         <div class="flex justify-between">
             <p class=" text-sm w-2/4">
                 Discount
