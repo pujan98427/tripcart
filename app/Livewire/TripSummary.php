@@ -416,10 +416,11 @@ class TripSummary extends Component
     public function updateFullPaymentDiscount($paymentOption = 'full', $paymentMethod = null, $nextUpdate = false)
     {
         $agency = agency();
+        $agencyUsages = agencyUsages($agency->id);
+        $depositPayment = data_get($agencyUsages, 'deposit_payment');
         $discountOnFullValue = $agency->discount_on_full_payment_value;
         $discount = ceil($this->travellerTotalPrice * ($discountOnFullValue / 100));
-
-        if (!$agency->discount_on_full_payment) {
+        if (!$agency->discount_on_full_payment || !$depositPayment) {
             return;
         }
 
