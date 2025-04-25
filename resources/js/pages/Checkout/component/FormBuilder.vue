@@ -14,6 +14,14 @@ const showSettings = ref(false);
 const highlightedColumn = ref({ rowId: null, columnId: null });
 const selectedColumn = ref({ rowId: null, columnId: null });
 
+const props = defineProps({
+    travellerCategory: {
+        type: Object,
+        required: true
+    }
+});
+
+
 const FieldElementsAttributes = [
     { label: "Fields", value: "fields", key: "fields" },
     { label: "Options", value: "options", key: "options" },
