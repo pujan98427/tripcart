@@ -112,20 +112,26 @@ trait CheckoutTraits
      */
     public function calculateGroupDiscount(int $id, $selectedGroupSize = null): void
     {
+        $dateWithPrice = $this->dateWithPrice->prices->where('trip_price_category_id', $id);
+        $tripWithPrice = $this->trip->prices->where('trip_price_category_id', $id);
+        if (!is_null($this->trip_package_id)){
+            $tripWithPrice = $tripWithPrice->where('trip_package_id', $this->trip_package_id);
+            $dateWithPrice = $dateWithPrice->where('trip_package_id', $this->trip_package_id);
+        }
         // Try date-specific discounts first
         $this->applyGroupDiscount(
             $id,
-            $this->dateWithPrice->prices->where('trip_price_category_id', $id),
+            $dateWithPrice,
             $selectedGroupSize
         );
         // Fallback to trip-level discounts if no date-specific discounts
         if ($this->isTripPriceGroupDiscountApplicable(
-            $this->dateWithPrice->prices->where('trip_price_category_id', $id)->first(),
-            $this->trip->prices->where('trip_price_category_id', $id)->first()
+            $dateWithPrice->first(),
+            $tripWithPrice->first()
         )) {
             $this->applyGroupDiscount(
                 $id,
-                $this->trip->prices->where('trip_price_category_id', $id),
+                $tripWithPrice,
                 $selectedGroupSize
             );
         }
