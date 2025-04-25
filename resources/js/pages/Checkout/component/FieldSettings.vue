@@ -16,40 +16,39 @@ const emit = defineEmits(["update:field"]);
 
 const localField = ref({ ...props.field });
 
-// Initialize options array if it's a radio, checkbox, or select field
-if (['radio', 'checkbox', 'select','country'].includes(localField.value.type) && !localField.value.options) {
-    localField.value.options = [
-        { label: 'Option 1', value: 'Option 1' },
-        { label: 'Option 2', value: 'Option 2' }
-    ];
+// Initialize options array if it's a radio, checkbox, select, or country field
+if (['radio', 'checkbox', 'select', 'country'].includes(localField.value.type) && !localField.value.options) {
+  localField.value.options = Array.from({ length: 2 }, (_, i) => ({
+    label: `Option ${i + 1}`,
+    value: `Option ${i + 1}`,
+  }));
 }
 
-const removeOption = (index) => {
-    localField.value.options.splice(index, 1);
-    // Update remaining option values
-    localField.value.options.forEach((option, i) => {
-        const newValue = `Option ${i + 1}`;
-        option.value = newValue;
-        option.label = newValue;
-    });
+const removeOption = (index: number) => {
+  localField.value.options.splice(index, 1);
+  localField.value.options.forEach((option, i) => {
+    const newValue = `Option ${i + 1}`;
+    option.value = newValue;
+    option.label = newValue;
+  });
 };
 
 const addOption = () => {
-    const newIndex = localField.value.options.length + 1;
-    const newValue = `Option ${newIndex}`;
-    localField.value.options.push({ 
-        label: newValue,
-        value: newValue
-    });
+  const newIndex = localField.value.options.length + 1;
+  const newValue = `Option ${newIndex}`;
+  localField.value.options.push({
+    label: newValue,
+    value: newValue,
+  });
 };
 
 watch(localField, (newValue) => {
-    emit("update:field", newValue);
+  emit("update:field", newValue);
 }, { deep: true });
 </script>
 
 <template>
-  <div class="">
+  <div>
     <div class="space-y-5">
       <fieldset>
         <label class="block text-sm font-medium text-base-100">Field Label</label>
@@ -57,7 +56,7 @@ watch(localField, (newValue) => {
           v-model="localField.label"
           placeholder="Enter field label"
           type="text"
-          class="mt-1.5 "
+          class="mt-1.5"
         />
       </fieldset>
 
@@ -67,11 +66,11 @@ watch(localField, (newValue) => {
           v-model="localField.placeholder"
           placeholder="Enter placeholder text"
           type="text"
-          class="mt-1.5 "
+          class="mt-1.5"
         />
       </fieldset>
 
-      <fieldset v-if="['radio', 'checkbox', 'select','country'].includes(localField.type)">
+      <fieldset v-if="['radio', 'checkbox', 'select', 'country'].includes(localField.type)">
         <label class="block text-sm font-medium text-base-100">Options</label>
         <div v-for="(option, index) in localField.options" :key="index" class="mt-1.5 flex items-center gap-4">
           <Input
@@ -80,12 +79,12 @@ watch(localField, (newValue) => {
             type="text"
             class="flex-1"
           />
-          <span class="text-alert-red text-alert-red/90 cursor-pointer" @click="removeOption(index)">
+          <span class="text-alert-red cursor-pointer" @click="removeOption(index)">
             <CrossSvg class="w-[18px]" />
           </span>
         </div>
         <button 
-          class="mt-4 flex items-center gap-1.5 hover:gap-2 text-primary-100 hover:text-primary-100/90 font-medium text-sm"
+          class="mt-4 flex items-center gap-1.5 hover:gap-2 text-primary-100 font-medium text-sm"
           @click="addOption"
         >
           <AddSvg />
@@ -99,4 +98,4 @@ watch(localField, (newValue) => {
       </fieldset>
     </div>
   </div>
-</template> 
+</template>

@@ -10,7 +10,6 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { ref, watch } from "vue";
 
 const store = useFormBuilderStore();
-const showSettings = ref(false);
 const highlightedColumn = ref({ rowId: null, columnId: null });
 const selectedColumn = ref({ rowId: null, columnId: null });
 
@@ -21,58 +20,39 @@ const props = defineProps({
     }
 });
 
-
 const FieldElementsAttributes = [
     { label: "Fields", value: "fields", key: "fields" },
     { label: "Options", value: "options", key: "options" },
 ];
 
-const currentIntegration = ref(
-    FieldElementsAttributes.find((item) => item.key === "fields")
-);
+const currentIntegration = ref(FieldElementsAttributes[0]);
 
-// Watch for changes in selected field
 watch(() => store.selectedField, (newField) => {
-    if (newField) {
-        showSettings.value = true;
-        currentIntegration.value = FieldElementsAttributes.find((item) => item.key === "options");
-    } else {
-        showSettings.value = false;
-        currentIntegration.value = FieldElementsAttributes.find((item) => item.key === "fields");
-    }
+    currentIntegration.value = FieldElementsAttributes.find(item => item.key == (newField ? "options" : "fields"));
 }, { immediate: true });
 
-// Watch for changes in form rows to handle empty columns
 watch(() => store.formRows, (newRows) => {
     if (selectedColumn.value.rowId && selectedColumn.value.columnId) {
-        const row = newRows.find(r => r.id === selectedColumn.value.rowId);
+        const row = newRows.find(r => r.id == selectedColumn.value.rowId);
         if (row) {
-            const column = row.columns.find(col => col.id === selectedColumn.value.columnId);
-            if (column && column.fields.length === 0 && currentIntegration.value.key === "options") {
-                currentIntegration.value = FieldElementsAttributes.find((item) => item.key === "fields");
-                showSettings.value = false;
-                store.setSelectedField(null);
-                selectedColumn.value = { rowId: null, columnId: null };
+            const column = row.columns.find(col => col.id == selectedColumn.value.columnId);
+            if (column && column.fields.length == 0 && currentIntegration.value.key == "options") {
+                resetSelection();
             }
         }
     }
 }, { deep: true });
 
-const handleFieldClick = (field, rowId, columnId) => {
-    // Don't show settings for paragraph type
-    if (field.type === "paragraph") {
-        showSettings.value = false;
-        store.setSelectedField(null);
-        currentIntegration.value = FieldElementsAttributes.find((item) => item.key === "fields");
-        selectedColumn.value = { rowId: null, columnId: null };
+const handleFieldClick = (event, field, rowId, columnId) => {
+    event.stopPropagation();
+    if (field.type == "paragraph") {
+        resetSelection();
         return;
     }
-
-    // Always show settings and update the selected field
     store.setSelectedField(field);
-    showSettings.value = true;
-    currentIntegration.value = FieldElementsAttributes.find((item) => item.key === "options");
+    currentIntegration.value = FieldElementsAttributes[1];
     selectedColumn.value = { rowId, columnId };
+    console.log('click event handleFieldClick', currentIntegration.value);
 };
 
 const handleDragStart = (event, element) => {
@@ -83,64 +63,60 @@ const handleDrop = (event, rowId, columnId) => {
     event.preventDefault();
     const element = JSON.parse(event.dataTransfer.getData("text/plain"));
     store.addField(rowId, columnId, element.type);
-    
-    // Don't show settings for paragraph type
-    if (element.type === "paragraph") {
-        showSettings.value = false;
-        store.setSelectedField(null);
-        currentIntegration.value = FieldElementsAttributes.find((item) => item.key === "fields");
-        selectedColumn.value = { rowId: null, columnId: null };
+
+    if (element.type == "paragraph") {
+        resetSelection();
         return;
     }
 
-    // Get the newly added field
-    const row = store.formRows.find(r => r.id === rowId);
+    const row = store.formRows.find(r => r.id == rowId);
     if (row) {
-        const column = row.columns.find(col => col.id === columnId);
+        const column = row.columns.find(col => col.id == columnId);
         if (column && column.fields.length > 0) {
             const newField = column.fields[column.fields.length - 1];
             store.setSelectedField(newField);
-            showSettings.value = true;
-            currentIntegration.value = FieldElementsAttributes.find((item) => item.key === "options");
+            currentIntegration.value = FieldElementsAttributes[1];
             selectedColumn.value = { rowId, columnId };
         }
     }
-    highlightedColumn.value = { rowId: null, columnId: null }; // Reset highlight
+    highlightedColumn.value = { rowId: null, columnId: null };
 };
 
 const handleDragOver = (event, rowId, columnId) => {
     event.preventDefault();
-    highlightedColumn.value = { rowId, columnId }; // Set highlight
+    highlightedColumn.value = { rowId, columnId };
 };
 
 const handleDragLeave = (event, rowId, columnId) => {
     event.preventDefault();
-    if (
-        highlightedColumn.value.rowId === rowId &&
-        highlightedColumn.value.columnId === columnId
-    ) {
-        highlightedColumn.value = { rowId: null, columnId: null }; // Reset highlight
+    if (highlightedColumn.value.rowId == rowId && highlightedColumn.value.columnId == columnId) {
+        highlightedColumn.value = { rowId: null, columnId: null };
     }
 };
 
 const handleColumnClick = (rowId, columnId) => {
-    const row = store.formRows.find(r => r.id === rowId);
+    const row = store.formRows.find(r => r.id == rowId);
     if (row) {
-        const column = row.columns.find(col => col.id === columnId);
-        if (column && column.fields.length === 0) {
-            currentIntegration.value = FieldElementsAttributes.find((item) => item.key === "fields");
-            showSettings.value = false;
+        const column = row.columns.find(col => col.id == columnId);
+        if (column && column.fields.length == 0) {
+            currentIntegration.value = FieldElementsAttributes[0];
             store.setSelectedField(null);
             selectedColumn.value = { rowId, columnId };
         }
     }
+    console.log('click event handleColumnClick', currentIntegration.value, FieldElementsAttributes);
+};
+
+const resetSelection = () => {
+    currentIntegration.value = FieldElementsAttributes[0];
+    store.setSelectedField(null);
+    selectedColumn.value = { rowId: null, columnId: null };
 };
 
 </script>
 
 <template>
     <div class="grid grid-cols-12 gap-6">
-        <!-- Form Builder Column -->
         <div class="col-span-7">
             <div class="space-y-4">
                 <div
@@ -206,11 +182,11 @@ const handleColumnClick = (rowId, columnId) => {
                             class="min-h-[100px] bg-white p-4 rounded relative border border-dashed border-base-30 hover:border-primary-100 transition-all duration-200"
                             :class="{
                                 'border-primary-100 !border-solid ':
-                                    highlightedColumn.rowId === row.id &&
-                                    highlightedColumn.columnId === column.id,
+                                    highlightedColumn.rowId == row.id &&
+                                    highlightedColumn.columnId == column.id,
                                 'border-primary-100 !border-solid':
-                                    selectedColumn.rowId === row.id &&
-                                    selectedColumn.columnId === column.id
+                                    selectedColumn.rowId == row.id &&
+                                    selectedColumn.columnId == column.id
                             }"
                             @dragover="
                                 handleDragOver($event, row.id, column.id)
@@ -219,7 +195,7 @@ const handleColumnClick = (rowId, columnId) => {
                                 handleDragLeave($event, row.id, column.id)
                             "
                             @drop="handleDrop($event, row.id, column.id)"
-                            @click="handleColumnClick(row.id, column.id)"
+                            @click.prevent="handleColumnClick(row.id, column.id)"
                         >
                             <span
                                 class="inline-block group absolute top-3.5 right-4 text-alert-red hover:text-alert-red/90 cursor-pointer"
@@ -241,7 +217,7 @@ const handleColumnClick = (rowId, columnId) => {
                                     v-for="field in column.fields"
                                     :key="field.id"
                                     class=""
-                                    @click="handleFieldClick(field, row.id, column.id)"
+                                    @click.prevent="handleFieldClick($event, field, row.id, column.id)"
                                 >
                                     <div class="mb-2">
                                         <label v-if="field.type !== 'paragraph' && field.type !== 'checkbox' && field.type !== 'radio'"
@@ -255,38 +231,37 @@ const handleColumnClick = (rowId, columnId) => {
                                             </span>
                                         </label>
                                         <Input
-                                            v-if="field.type === 'text'"
+                                            v-if="field.type == 'text'"
                                             type="text"
                                             :placeholder="field.placeholder"
                                             class="mt-1 block w-full  "
                                         />
                                         <Input
-                                            v-if="field.type === 'telephone'"
+                                            v-if="field.type == 'telephone'"
                                             type="tel"
                                             :placeholder="field.placeholder"
                                             class="mt-1 block w-full  "
                                         />
                                         <Input
-                                            v-if="field.type === 'email'"
+                                            v-if="field.type == 'email'"
                                             type="email"
                                             :placeholder="field.placeholder"
                                             class="mt-1 block w-full  "
                                         />
                                         <Input
-                                            v-if="field.type === 'date'"
+                                            v-if="field.type == 'date'"
                                             type="date"
                                             :placeholder="field.placeholder"
                                             class="mt-1 block w-full  "
                                         />
                                         <Input
-                                            v-else-if="field.type === 'number'"
+                                            v-else-if="field.type == 'number'"
                                             type="number"
                                             :placeholder="field.placeholder"
                                             class="mt-1 block w-full  "
-                                        />
-                                      
+                                        />                                      
                                         <select
-                                            v-else-if="field.type === 'select' || field.type === 'country'"
+                                            v-else-if="field.type == 'select' || field.type == 'country'"
                                             class="sass-ui mt-1.5 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
                                             :name="field.label"
                                         >
@@ -299,7 +274,7 @@ const handleColumnClick = (rowId, columnId) => {
                                                 {{ option.label }}
                                             </option>
                                         </select>
-                                        <ul class="space-y-2" v-else-if="field.type === 'checkbox'">
+                                        <ul class="space-y-2" v-else-if="field.type == 'checkbox'">
                                             <li v-for="option in field.options" :key="option.value">
                                                 <CheckBox
                                                     :label="option.label"
@@ -307,7 +282,7 @@ const handleColumnClick = (rowId, columnId) => {
                                                 />
                                             </li>
                                         </ul>
-                                        <ul class="space-y-2" v-else-if="field.type === 'radio'">
+                                        <ul class="space-y-2" v-else-if="field.type == 'radio'">
                                             <li v-for="option in field.options" :key="option.value">
                                                 <RadioToggle
                                                     :label="option.label"
@@ -318,7 +293,7 @@ const handleColumnClick = (rowId, columnId) => {
                                         </ul>
 
                                         <textarea
-                                            v-else-if="field.type === 'paragraph'"
+                                            v-else-if="field.type == 'paragraph'"
                                             v-model="field.label"
                                             placeholder="Enter Description"
                                             class="block text-sm font-medium openInput text-base-100 resize-none [content-sizing:content]"
@@ -326,7 +301,7 @@ const handleColumnClick = (rowId, columnId) => {
                                         </textarea>
                                         <textarea
                                             v-else-if="
-                                                field.type === 'textarea'
+                                                field.type == 'textarea'
                                             "
                                             :placeholder="field.placeholder"
                                             class="mt-1 block w-full   [content-sizing:content]"
@@ -351,8 +326,7 @@ const handleColumnClick = (rowId, columnId) => {
                 </div>
             </div>
         </div>
-        <!-- Input List Column -->
-        <div class="col-span-5 bg-base-10 space-y-4 p-4 rounded-lg">
+        <div class="col-span-5 bg-base-10 space-y-4 p-4 rounded-lg" v-if="store.formRows.length > 0">
             <nav aria-label="Tabs" class="-mb-px flex self-end ">
                 <button
                     v-for="(item, index) in FieldElementsAttributes"
@@ -368,7 +342,7 @@ const handleColumnClick = (rowId, columnId) => {
                     {{ item.label }}
                 </button>
             </nav>
-            <div class=" grid grid-cols-2  gap-2" v-if="currentIntegration.key === 'fields'">
+            <div class=" grid grid-cols-2  gap-2" v-if="currentIntegration.key == 'fields'">
                 <div
                     v-for="element in store.formElements"
                     :key="element.type"
@@ -384,7 +358,8 @@ const handleColumnClick = (rowId, columnId) => {
                     </div>
                 </div>
             </div>
-            <div class="" v-if="showSettings && store.selectedField && currentIntegration.key === 'options'">
+            {{ store.selectedField }}
+            <div class="" v-if="store.selectedField && currentIntegration.key == 'options'">
                 <FieldSettings
                     :field="store.selectedField"
                     @update:field="
@@ -393,8 +368,6 @@ const handleColumnClick = (rowId, columnId) => {
                 />
             </div>
         </div>
-        <!-- Field Settings Column -->
-        
     </div>
 </template>
 <style scoped>
