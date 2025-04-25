@@ -364,7 +364,7 @@ const handleColumnClick = (rowId, columnId) => {
                 <div
                     v-for="element in store.formElements"
                     :key="element.type"
-                    class="p-3 bg-white rounded border cursor-move group transition-all duration-300 ease-in-out  hover:bg-primary-100 hover:border-primary-100 hover:text-white "
+                    class="p-3 bg-white inline-flex items-center rounded border cursor-move group transition-all duration-300 ease-in-out  hover:bg-primary-100 hover:border-primary-100 hover:text-white "
                     draggable="true"
                     @dragstart="handleDragStart($event, element)"
                 >
