@@ -42,7 +42,7 @@ watch(() => store.formRows, (newRows) => {
         }
     }
 }, { deep: true });
-
+const eventKey = ref(0);
 const handleFieldClick = (event, field, rowId, columnId) => {
     event.stopPropagation();
     if (field.type == "paragraph") {
@@ -52,7 +52,7 @@ const handleFieldClick = (event, field, rowId, columnId) => {
     store.setSelectedField(field);
     currentIntegration.value = FieldElementsAttributes[1];
     selectedColumn.value = { rowId, columnId };
-    console.log('click event handleFieldClick', currentIntegration.value);
+    eventKey.value++;
 };
 
 const handleDragStart = (event, element) => {
@@ -104,7 +104,7 @@ const handleColumnClick = (rowId, columnId) => {
             selectedColumn.value = { rowId, columnId };
         }
     }
-    console.log('click event handleColumnClick', currentIntegration.value, FieldElementsAttributes);
+    eventKey.value++;
 };
 
 const resetSelection = () => {
@@ -342,7 +342,7 @@ const resetSelection = () => {
                     {{ item.label }}
                 </button>
             </nav>
-            <div class=" grid grid-cols-2  gap-2" v-if="currentIntegration.key == 'fields'">
+            <div class="grid grid-cols-2  gap-2" v-if="currentIntegration.key == 'fields'">
                 <div
                     v-for="element in store.formElements"
                     :key="element.type"
@@ -358,9 +358,9 @@ const resetSelection = () => {
                     </div>
                 </div>
             </div>
-            {{ store.selectedField }}
             <div class="" v-if="store.selectedField && currentIntegration.key == 'options'">
                 <FieldSettings
+                    :key="eventKey"
                     :field="store.selectedField"
                     @update:field="
                         store.updateFieldSettings(store.selectedField.id, $event)
