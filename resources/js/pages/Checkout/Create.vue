@@ -6,6 +6,7 @@ import Layout from "@/layouts/Layout.vue";
 
 import { ref } from "vue";
 import FormBuilder from "./component/FormBuilder.vue";
+import Button from "@/components/Button.vue";
 
 const travellerCategories = [
     { title: "Lead Traveller", label: "lead_traveller" },
@@ -53,6 +54,7 @@ const toggleHandler = (selectedCategory: any) => {
                         <div v-if="travellerCategory" class="relative">
                             <FormBuilder :traveller-category="travellerCategory" />
                         </div>
+                        <Button class="mt-6">Save</Button>
                     </div>
                 </div>
             </section>

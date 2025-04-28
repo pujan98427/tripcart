@@ -47,7 +47,17 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
     function cloneRow(rowId) {
         const row = formRows.value.find(r => r.id === rowId);
         if (row) {
-            formRows.value.push(row);
+            const newRow = {
+                id: Date.now(),
+                columns: row.columns.map(column => ({
+                    id: Date.now() + Math.random(),
+                    fields: column.fields.map(field => ({
+                        ...field,
+                        id: Date.now() + Math.random()
+                    }))
+                }))
+            };
+            formRows.value.push(newRow);
         }
     }
 
