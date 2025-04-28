@@ -41,7 +41,8 @@ class CheckoutFormTravelerController extends Controller
 
             return ApiResponse::successObject($checkoutFormTraveler?->form_fields??[], 'Traveler form saved successfully.', Response::HTTP_CREATED);
         } catch (\Exception $e) {
-            return ApiResponse::error([], $e->getMessage());
+            Log::error('Failed to save traveler form: ' . $e->getMessage());
+            return ApiResponse::error([], 'Failed to save traveler form.');
         }
     }
 
