@@ -6,6 +6,7 @@ import { ref, watch } from "vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
+import LayoutAltSvg from "@/svgs/LayoutAltSvg.vue";
 import { getImageUrl } from "@/services/image/imageService";
 
 const router = useRouter();
@@ -114,6 +115,17 @@ const logoutUser = async () => {
                             <UserCircleSvg />
                         </span>
                         <span>Account Settings</span>
+                    </router-link>
+                </div>
+                <div class="mx-2.5">
+                    <router-link
+                        :to="{ name: 'my-agencies' }"
+                        class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white"
+                    >
+                        <span class="inline-block mr-3.5">
+                            <LayoutAltSvg />
+                        </span>
+                        <span>My Agencies</span>
                     </router-link>
                 </div>
                 <div class="mx-2.5">
