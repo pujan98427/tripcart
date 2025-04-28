@@ -93,6 +93,7 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
                     placeholder: "",
                     description: "",
                     required: false,
+                    disable: false,
                 };
 
                 // Add initial options for radio, checkbox, and select fields

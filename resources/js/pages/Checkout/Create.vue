@@ -64,7 +64,6 @@ watch(travellerCategory, (newCategory) => {
                         <div v-if="travellerCategory" class="relative">
                             <FormBuilder :traveller-category="travellerCategory" />
                         </div>
-                        <Button class="mt-6" @click="store.saveForm(travellerCategory.slug)">Save</Button>
                     </div>
                 </div>
             </section>

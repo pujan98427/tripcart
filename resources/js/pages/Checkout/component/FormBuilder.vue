@@ -8,6 +8,7 @@ import { useFormBuilderStore } from "@/store/formBuilder";
 import CirclePlusFilledSvg from "@/svgs/CirclePlusFilledSvg.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import Button from "@/components/Button.vue";
 
 const store = useFormBuilderStore();
 const highlightedColumn = ref({ rowId: null, columnId: null });
@@ -138,8 +139,8 @@ const resetSelection = () => {
 </script>
 
 <template>
-    <div class="grid grid-cols-12 gap-6">
-        <div class="col-span-7">
+    <div class="grid grid-cols-12 gap-6 " >
+        <div class="transition-all duration-300" :class="store.formRows.length > 0 ? 'col-span-7 ' : 'col-span-12'">
             <div class="space-y-4">
                 <div
                     v-for="(row, rowIndex) in store.formRows"
@@ -201,7 +202,7 @@ const resetSelection = () => {
                         <div
                             v-for="column in row.columns"
                             :key="column.id"
-                            class="min-h-[100px] bg-white p-4 rounded relative border border-dashed border-base-30 hover:border-primary-100 transition-all duration-200"
+                            class="min-h-[100px] bg-white p-4 group rounded relative border border-dashed border-base-30 hover:border-primary-100 transition-all duration-200"
                             :class="{
                                 'border-primary-100 !border-solid ':
                                     highlightedColumn.rowId === row.id &&
@@ -222,18 +223,11 @@ const resetSelection = () => {
                             "
                         >
                             <span
-                                class="inline-block group absolute top-3.5 right-4 text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                class="inline-block group absolute top-0 right-0 p-1 invisible bg-base-20 rounded-tr transition-all duration-300 group-hover:visible text-alert-red hover:text-alert-red/90 cursor-pointer"
                                 @click="store.removeColumn(row.id, column.id)"
                             >
-                                <DeleteSvg />
-                                <span
-                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
-                                >
-                                    <span
-                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                    ></span>
-                                    Delete
-                                </span>
+                                <DeleteSvg class="w-5 h-5" />
+                               
                             </span>
 
                             <div class="space-y-4">
@@ -280,12 +274,20 @@ const resetSelection = () => {
                                             :type="field.type"
                                             :placeholder="field.placeholder"
                                             class="mt-1 block w-full"
+                                            :disabled="field.disable"
+                                            :class="{
+                                                'opacity-50 !bg-base-20': field.disable,
+                                            }"
                                         />
                                         <Input
                                             v-else-if="field.type === 'number'"
                                             type="number"
                                             :placeholder="field.placeholder"
-                                            class="mt-1 block w-full"
+                                            class="mt-1 block w-full "
+                                            :disabled="field.disable"
+                                            :class="{
+                                                'opacity-50 !bg-base-20': field.disable,
+                                            }"
                                         />
                                         <select
                                             v-else-if="
@@ -295,6 +297,10 @@ const resetSelection = () => {
                                             "
                                             class="sass-ui mt-1.5 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
                                             :name="field.label"
+                                            :class="{
+                                                'opacity-50 !bg-base-20': field.disable,
+                                            }"
+                                            :disabled="field.disable"
                                         >
                                             <option value="" disabled selected>
                                                 {{
@@ -317,6 +323,10 @@ const resetSelection = () => {
                                                 )
                                             "
                                             class="sass-ui mt-1.5 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
+                                            :class="{
+                                                'opacity-50 !bg-base-20': field.disable,
+                                            }"
+                                            :disabled="field.disable"
                                             :name="field.label"
                                         >
                                             <option value="" disabled selected>
@@ -338,6 +348,7 @@ const resetSelection = () => {
                                             v-else-if="
                                                 field.type === 'checkbox'
                                             "
+                                           
                                         >
                                             <li
                                                 v-for="option in field.options"
@@ -346,12 +357,17 @@ const resetSelection = () => {
                                                 <CheckBox
                                                     :label="option.label"
                                                     :value="option.value"
+                                                    :class="{
+                                                        'opacity-50 ': field.disable,
+                                                    }"
+                                                    :disabled="field.disable"
                                                 />
                                             </li>
                                         </ul>
                                         <ul
                                             class="space-y-2 mt-1.5"
                                             v-else-if="field.type === 'radio'"
+                                           
                                         >
                                             <li
                                                 v-for="option in field.options"
@@ -361,6 +377,10 @@ const resetSelection = () => {
                                                     :label="option.label"
                                                     :value="option.value"
                                                     :name="field.label"
+                                                    :class="{
+                                                        'opacity-50 ': field.disable,
+                                                    }"
+                                                    :disabled="field.disable"
                                                 />
                                             </li>
                                         </ul>
@@ -370,14 +390,22 @@ const resetSelection = () => {
                                             "
                                             v-model="field.label"
                                             placeholder="Enter Description"
-                                            class="block mt-1.5 text-sm font-medium openInput text-base-100 resize-none [content-sizing:content]"
+                                            class="block mt-1.5 w-full text-sm font-medium openInput text-base-100 resize-none [content-sizing:content]"
+                                            :disabled="field.disable"
+                                            :class="{
+                                                'opacity-50 !bg-base-20': field.disable,
+                                            }"
                                         ></textarea>
                                         <textarea
                                             v-else-if="
                                                 field.type === 'textarea'
                                             "
                                             :placeholder="field.placeholder"
-                                            class="mt-1.5 block py-2.5 px-4 rounded shadow-1 border border-base-30 [content-sizing:content]"
+                                            class="mt-1.5 block py-2.5 w-full px-4 rounded shadow-1 border border-base-30 [content-sizing:content]"
+                                            :disabled="field.disable"
+                                            :class="{
+                                                'opacity-50 !bg-base-20': field.disable,
+                                            }"
                                         ></textarea>
                                     </div>
                                 </div>
@@ -394,6 +422,10 @@ const resetSelection = () => {
                     >
                         + Add Row
                     </button>
+                </div>
+                <div class="!mt-8">
+                    <Button v-if="store.formRows.length > 0"    @click="store.saveForm(travellerCategory.slug)">Save</Button>
+
                 </div>
             </div>
         </div>

@@ -71,7 +71,7 @@ watch(
                 />
             </fieldset>
 
-            <fieldset v-if="!['checkbox', 'radio'].includes(localField.type)">
+            <fieldset v-if="!['checkbox', 'radio','date'].includes(localField.type)">
                 <label class="block text-sm font-medium text-base-100"
                     >Field Placeholder</label
                 >
@@ -120,6 +120,12 @@ watch(
                 </button>
             </fieldset>
 
+            <fieldset class="flex items-center justify-between gap-4">
+                <label class="text-sm font-medium text-base-100"
+                    >Enable/Disable Field</label
+                >
+                <SwitchToggle v-model="localField.disable" />
+            </fieldset>
             <fieldset class="flex items-center justify-between gap-4">
                 <label class="text-sm font-medium text-base-100"
                     >Is Required</label
