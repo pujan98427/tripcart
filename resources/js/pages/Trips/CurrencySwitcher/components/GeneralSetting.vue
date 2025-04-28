@@ -9,13 +9,14 @@ import { onMounted, ref } from "vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { createToaster } from "@/toast";
 import { AgencyCurrency } from "@/services/currency/type";
-import { useAuthStore } from "@/store/useAuthStore";
+import { useAuthStore } from "@/store/useAuthStore.ts";
 
 const agencyCurrency = ref<AgencyCurrency>({} as AgencyCurrency);
 const toast = createToaster();
 const currencyStore = useCurrencyStore();
 const submitting = ref(false);
-const useAuth = useAuthStore();
+const authStore = useAuthStore();
+
 
 interface ValidationErrorsInterface {
     currency_id: Array<string>;
@@ -40,8 +41,8 @@ const saveCurrencySetting = async () => {
             display_format: [],
             decimal_separator: [],
             thousand_separator: [],
-        };
-        toast.success("Success");
+        };        
+        agencyCurrency.value = currencyStore.agencyCurrency;
         // update the user's currency in store
         const currencyData = await currencyStore.dispatchGetCurrency();
         agencyCurrency.value = currencyStore.agencyCurrency;
@@ -49,7 +50,8 @@ const saveCurrencySetting = async () => {
             .replace('{currency_code}', currencyData.agency_currency.currency.code)
             .replace('{currency_symbol}', currencyData.agency_currency.currency.symbol)
             .replace('{amount}', '');
-        useAuth.user.currency = `${formattedCurrency}`;
+        authStore.user.currency = `${formattedCurrency}`;
+        toast.success("Success");
     } catch (error) {
         validationErrors.value = error.response.data.errors;
     } finally {
@@ -137,12 +139,12 @@ onMounted(async () => {
                             getDisplayFormat()
                         }}</label>
                     </div>
-                    
+
                 </div>
             </div>
             <div class="flex flex-col tablet-md:flex-row  tablet-md:gap-8">
                 <div class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5">
-                  
+
                 </div>
                 <div class="flex-1">
                     <ValidationError :errors="validationErrors.display_format" />
@@ -152,7 +154,7 @@ onMounted(async () => {
                 </span>
                 </div>
             </div>
-            
+
         </div>
         <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
             <div

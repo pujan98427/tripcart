@@ -13,7 +13,7 @@ const unique: string = Math.random().toString(36).slice(2);
 </script>
 
 <template>
-    <div class="inline-flex items-center">
+    <div class="inline-flex items-start">
         <span class="inline-flex items-center">
             <input
                 class="hidden simple-checkbox"
@@ -25,7 +25,7 @@ const unique: string = Math.random().toString(36).slice(2);
             />
             <label
                 :for="unique"
-                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                class="rounded border bg-white mt-[2px] border-base-30 w-5 h-5 cursor-pointer"
             ></label>
         </span>
         <label

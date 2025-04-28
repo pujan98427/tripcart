@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('trips', function (Blueprint $table) {
-            $table->integer('max_traveller_seats_per_day')->nullable();
+            $table->longText('altitude_chart_desc')->nullable()->after('is_sticky');
         });
     }
 
@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('trips', function (Blueprint $table) {
-            $table->dropColumn('max_traveller_seats_per_day');
+            $table->dropColumn('altitude_chart_desc');
         });
     }
 };

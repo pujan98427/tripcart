@@ -190,7 +190,7 @@
                                                             </label>
                                                         </span>
 
-                                                        @if ($paymentGateway->name == "Stripe" || $paymentGateway->name == "Authorize.Net" || $paymentGateway->name == "Himalayan Bank")
+                                                        @if ($paymentGateway->name == "Stripe" || $paymentGateway->name == "Authorize.Net" || $paymentGateway->name == "Himalayan Bank" || $paymentGateway->name == "Revolut")
                                                             <img
                                                                 loading="lazy"
                                                                 width="125"
@@ -223,7 +223,7 @@
                                                             />
                                                         @endif
 
-                                                        @if ($paymentGateway->name == 'Xendit')
+                                                        @if ($paymentGateway->name == 'Xendit' || $paymentGateway->name == 'Midtrans')
                                                             <img loading="lazy" width="185" height="28"
                                                                 class="max-h-[28px] object-contain"
                                                                 src="{{ asset('images/payment/payWithXendit.png') }}"
@@ -244,7 +244,9 @@
                                                             $paymentGateway->name != 'Razor Pay' &&
                                                             $paymentGateway->name != 'Authorize.Net' &&
                                                             $paymentGateway->name != 'Himalayan Bank' &&
-                                                            $paymentGateway->name != 'Xendit' )
+                                                            $paymentGateway->name != 'Xendit' &&
+                                                            $paymentGateway->name != 'Revolut' &&
+                                                            $paymentGateway->name != 'Midtrans')
                                                             <img
                                                                 loading="lazy"
                                                                 width="32"

@@ -20,6 +20,7 @@ use App\Http\Controllers\CustomBookingLinkController;
 use App\Http\Controllers\CustomFormController;
 use App\Http\Controllers\CustomPayment\CustomBookingController;
 use App\Http\Controllers\CustomPayment\CustomPaymentController;
+use App\Http\Controllers\CustomTourCategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\Email\EmailSequenceGlobalController;
@@ -51,6 +52,7 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
+use App\Http\Controllers\Tour\GlobalIncludeExcludeController;
 use App\Http\Controllers\Tour\ItineraryInfoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
@@ -270,6 +272,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('packages', [PriceController::class, 'getPackages']);
         Route::get('get-packages', [TripDateController::class, 'getPackages']);
         Route::get('get-package-type', [PriceController::class, 'getPackageType']);
+        Route::post('update-altitude-chart-description', [ItineraryController::class, 'updateAltitudeChartDescription']);
     });
 
     /**
@@ -347,11 +350,27 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     /**
      * Social Sharing APIs
      */
-    Route::middleware(['auth:sanctum'])->group(function () {
-        Route::get('/social-sharing', [SocialSharingController::class, 'index']);
-        Route::post('/social-sharing', [SocialSharingController::class, 'update']);
+    Route::prefix('social-sharing')->group(function () {
+        Route::get('/', [SocialSharingController::class, 'index']);
+        Route::post('/', [SocialSharingController::class, 'update']);
     });
 
+    /**
+     * Custom Tour Category APIs
+     */
+    Route::prefix('custom-tour-categories')->group(function () {
+        Route::get('/lists', [CustomTourCategoryController::class, 'lists']);
+        Route::get('/', [CustomTourCategoryController::class, 'index']);
+        Route::post('/', [CustomTourCategoryController::class, 'store']);
+        Route::post('/arrange', [CustomTourCategoryController::class, 'arrange']);
+        Route::get('/{slug}', [CustomTourCategoryController::class, 'show']);
+        Route::patch('/{id}', [CustomTourCategoryController::class, 'update']);
+        Route::delete('/{id}', [CustomTourCategoryController::class, 'destroy']);
+        Route::prefix('sub-categories')->group(function () {
+            Route::delete('/{id}', [CustomTourCategoryController::class, 'subCategoryDestroy']);
+        });
+    });
+    
     /**
      * Payment Gateway APIs
      */
@@ -612,6 +631,18 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
             Route::post('/', [ItineraryInfoController::class, 'store'])->name('store');
             Route::delete('/{id}', [ItineraryInfoController::class, 'destroy'])->name('destroy');
         });
+
+    Route::prefix('global-includes')->group(function () {
+        Route::get('/', [GlobalIncludeExcludeController::class, 'includes'])->name('includes');
+        Route::post('/', [GlobalIncludeExcludeController::class, 'saveInclude'])->name('saveInclude');
+        Route::delete('/{id}', [GlobalIncludeExcludeController::class, 'deleteInclude'])->name('deleteInclude');
+    });
+
+    Route::prefix('global-excludes')->group(function () {
+        Route::get('/', [GlobalIncludeExcludeController::class, 'excludes'])->name('excludes');
+        Route::post('/', [GlobalIncludeExcludeController::class, 'saveExclude'])->name('saveExclude');
+        Route::delete('/{id}', [GlobalIncludeExcludeController::class, 'deleteExclude'])->name('deleteExclude');
+    });
 });
 
 Route::prefix('reviews')->group(function () {

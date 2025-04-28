@@ -106,17 +106,19 @@ class TripSummary extends Component
         $this->currency        = $currency;
         $this->bookingFee      = $bookingFee;
         $this->generateInitialPrice();
+
+
         if ($oldData && $oldData['category']) {
-            foreach ($oldData['category'] as $index=>$category) {
+            foreach ($oldData['category'] as $index => $category) {
                 if ($index == 0) {
-                    if ($category['quantity']>1) {
+                    if ($category['quantity'] > 1) {
                         for ($i = 1; $i < $category['quantity']; $i++) {
                             $this->updateTravelerCount($category['category']);
                         }
-                    }else{
+                    } else {
                         $this->updateTravelerCount($categories[0]['id'], 'update');
                     }
-                }else{
+                } else {
                     for ($i = 0; $i < $category['quantity']; $i++) {
                         $this->updateTravelerCount($category['category']);
                     }

@@ -79,13 +79,13 @@ watch(props, () => {
             >
                 <div class="flex-1">
                     <h2
-                        class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title"
+                        class="text-5xl md:[font-size:var(--titleFontSize,40px)] about-title"
                         v-if="props.layout_settings &&
                         props.layout_settings[3] &&
                         props.layout_settings[3].value">
                         {{props.layout_settings[3].value}}
                     </h2>
-                    <div class="space-y-6 mt-6">
+                    <div class="space-y-6 mt-6 text-base md:[font-size:var(--descriptionFontSize,18px)]">
                         <p
                             v-if="
                                 props.layout_settings &&
@@ -97,7 +97,7 @@ watch(props, () => {
                         </p>
                         <div v-else>
                             <p
-                                class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description"
+                                class=" about-description"
                             >
                                 Start your next adventure with Travel Engine –
                                 your ultimate travel companion. Let your

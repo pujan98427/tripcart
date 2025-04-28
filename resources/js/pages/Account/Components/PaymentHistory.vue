@@ -171,7 +171,6 @@ async function downloadInvoice(id, number, date, index) {
                                 }}
                             </span>
                         </td>
-
                         <td class="px-6 py-4 text-sm text-base-60">
                             {{ invoice.plan_name??'N/A' }}
                         </td>
