@@ -19,6 +19,7 @@ import TripDepositAmout from "./TripDepositAmout.vue";
 import { useAccountStore } from "@/store/account.store";
 import { useAuthStore } from "@/store/useAuthStore";
 import moment from "moment";
+import VSelect from "vue-select";
 const router = useRouter();
 const toast = createToaster();
 const packageStore = usePackageStore();
@@ -293,6 +294,44 @@ onBeforeUnmount(() => {
                 </fieldset>
             </div>
         </div>
+
+        <div
+            class="flex md:items-center flex-col mt-4 tablet-md:flex-row gap:4 md:gap-8"
+        >
+            <div class="basis-[280px] inline-flex items-center gap-1.5">
+                <label
+                    class="text-sm font-medium text-base-100"
+                    for="package_type"
+                >Select Primary Pricing Category</label
+                >
+                <span
+                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                >
+                    <HelpToolSvg />
+                    <ToolTip
+                        class="!z-[99999]"
+                        :centerMode="true"
+                        :bottomMode="true"
+                    >This is the default pricing category displayed across all listings and websites.</ToolTip
+                    >
+                </span>
+            </div>
+            <div class="basis-[399px]">
+                <v-select
+                    v-model="useTrip.primaryPriceCategoryId"
+                    :options="useTrip.priceCategories"
+                    class="w-full  text-sm"
+                    placeholder="Select  category"
+                    label="name"
+                    :reduce="(category) => category.slug"
+                >
+                    <template #no-options>
+                        <span></span>
+                    </template>
+                </v-select>
+            </div>
+        </div>
+
 
         <TripSinglePackage
             v-show="packageStore.packageType === 'single'"

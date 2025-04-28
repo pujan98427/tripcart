@@ -14,6 +14,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     const router = useRouter();
     const route = useRoute();
     const initialTrip = ref(true);
+    const primaryPriceCategoryId = ref();
     const tripCheckerStack = ref({
         slug: "",
         current_slug: "",
@@ -165,7 +166,7 @@ export const useTripStore = defineStore("useTripStore", () => {
                     title: faqTitle.value,
                     is_published: tripCheckerStack.value.is_published,
                     published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
-                   
+
                 })
                 .then((response) => resolve(response))
                 .catch((error) => reject(error));
@@ -255,6 +256,7 @@ export const useTripStore = defineStore("useTripStore", () => {
 
     function $reset() {
         initialTrip.value = true;
+        primaryPriceCategoryId.value = null;
         tripSaved.value = false;
         oldSlug.value = "";
         generalTrip.value = {
@@ -374,6 +376,7 @@ export const useTripStore = defineStore("useTripStore", () => {
 
     return {
         isInitialTrip,
+        primaryPriceCategoryId,
         setInitialTripSaved,
         isTripSaved,
         markTripAsSaved,
