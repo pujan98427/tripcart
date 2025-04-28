@@ -106,35 +106,36 @@ async function addCustomScripts() {
                             Add custom scripts to header, body and footer of your website.
                         </p>
                         <div class="border-t border-base-30 my-6"></div>
-                        <div class="relative border border-l-4 px-6 py-4 rounded border-primary-100 bg-primary-100/5 mb-6">
+                        
+                       
+                        
+                        <form class="space-y-8" @submit.prevent="addCustomScripts">
                             <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div
-                                    class="basis-[200px] inline-flex items-center gap-1.5"
+                            <div
+                                class="basis-[200px] inline-flex items-center gap-1.5"
+                            >
+                                <label
+                                    class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
+                                    for="coupon_code"
                                 >
-                                    <label
-                                        class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
-                                        for="coupon_code"
+                                    Load jQuery Library
+                                    <span
+                                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                     >
-                                        Load jQuery Library
-                                        <span
-                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                        <HelpToolSvg />
+                                        <ToolTip
+                                            class="!z-[99999]"
+                                            :centerMode="true"
                                         >
-                                            <HelpToolSvg />
-                                            <ToolTip
-                                                class="!z-[99999]"
-                                                :centerMode="true"
-                                            >
-                                                This option loads the jQuery library to ensure any scripts that depend on it run smoothly.
-                                            </ToolTip>
-                                        </span>
-                                    </label>
-                                </div>
-                                <div v-if="!isLoading" class="flex-1 flex items-center">
-                                    <SwitchToggle v-model="enabledFeatures.jquery" @update:model-value="updateJqueryStatus('jquery', enabledFeatures.jquery)" />
-                                </div>
+                                            This option loads the jQuery library to ensure any scripts that depend on it run smoothly.
+                                        </ToolTip>
+                                    </span>
+                                </label>
+                            </div>
+                            <div v-if="!isLoading" class="flex-1 flex items-center">
+                                <SwitchToggle v-model="enabledFeatures.jquery" @update:model-value="updateJqueryStatus('jquery', enabledFeatures.jquery)" />
                             </div>
                         </div>
-                        <form class="space-y-8" @submit.prevent="addCustomScripts">
                             <div class="">
                                 <label
                                     class="text-sm font-semibold text-base-100"
