@@ -24,7 +24,7 @@ class BookingController extends Controller
 {
     public function index(Request $request)
     {
-        return BookingResource::collection(Booking::filteredBookingList());
+        return BookingResource::collection(Booking::filteredBookingList(userAgency('id')));
     }
 
     public function show(string $slug)

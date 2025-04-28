@@ -51,13 +51,14 @@ class Booking extends Model
     ];
 
 
-    public static function filteredBookingList()
+    public static function filteredBookingList($agencyId)
     {
-        $bookings = (new Booking())->getAllBookings()->where("agency_id", userAgency('id'))->withCount('travellers');
+        $bookings = (new Booking())->getAllBookings()->where("agency_id", $agencyId)->withCount('travellers');
         return app(Pipeline::class)
             ->send($bookings)
             ->through([
                 \App\QueryFilters\SearchBooking::class,
+                \App\QueryFilters\StatusFilter::class,
                 \App\QueryFilters\SortBy::class,
             ])
             ->thenReturn()->paginate(request()->input('perpage', 10));

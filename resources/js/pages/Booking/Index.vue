@@ -20,6 +20,13 @@ const debounceFn = useDebounceFn(() => {
     isLoading.value = true;
     fetchBookings();
 }, 500);
+const currentStatus = ref("all_status");
+const statusList = [
+    { name: "All Status", value: "all_status" },
+    { name: "Completed", value: "completed" },
+    { name: "Pending", value: "pending" },
+    { name: "Partial Paid", value: "partial_paid" },
+];
 
 const filters = ref({
     perPage: 10,
@@ -27,6 +34,7 @@ const filters = ref({
     search_booking: "",
     sort_by: "id",
     sort_type: "desc",
+    status: "all_status",
 });
 watch(
     filters,
@@ -44,6 +52,13 @@ const bookings = ref<Array<any>>([]);
 const emptyMessage = ref({
     title: "No booking data available",
 });
+
+
+const changeStatus = (index) => {
+    currentStatus.value = statusList[index].value;
+    filters.value.status = statusList[index].value;
+    filters.value.page = 1;
+}
 
 async function fetchBookings() {
     try{
@@ -100,6 +115,30 @@ function paginationData(pagination_param, page_no) {
                 <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <div class="flex justify-between items-center mb-6">
                         <h1 class="text-3xl">Booking Reports</h1>
+                        <ul class="flex">
+                            <li
+                                v-for="(status, index) in statusList"
+                                :key="index"
+                                class="group"
+                            >
+                                <input
+                                    type="radio"
+                                    name="status"
+                                    :id="status.value"
+                                    :value="status.value"
+                                    class="hidden peer"
+                                />
+
+                                <label
+                                    :for="status.value"
+                                    class="block py-2.5 px-4 cursor-pointer text-sm font-semibold border peer-checked:border-primary-100 peer:border-primary-100 group-first:rounded-l group-last:rounded-r peer-checked:bg-primary-100 peer-checked:text-white hover:bg-primary-100 hover:border-primary-100 hover:text-white transition-all duration-300 w-full text-center ease-in-out"
+                                    :class="currentStatus == status.value ? 'bg-primary-100 border-primary-100 text-white' : ''"
+                                    @click="changeStatus(index)"
+                                    >
+                                    {{ status.name }}
+                                </label>
+                            </li>
+                        </ul>
                         <SearchField v-model="filters.search_booking" class="max-w-[320px]" />
                     </div>
                     <div v-if="isLoading" class="-mt-6">
