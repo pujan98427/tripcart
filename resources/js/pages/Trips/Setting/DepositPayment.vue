@@ -197,10 +197,18 @@ interface validationErrorsType {
                     ></div>
 
                     <AlertBox class="mb-6">
-                        Select <b>Percentage</b> to set and calculate the
-                        deposit as a portion of the total booking cost. Or,
-                        select <b>Fixed Amount</b> to apply a set deposit per
-                        traveler.
+                        Select <b>Percentage</b> to calculate the deposit as a percentage of the total booking cost.  Choose
+                         <b>Fixed Amount</b> to apply a set deposit per traveler.
+                         <br>
+                         For example, if the total booking cost is $1,000 for 2 travelers:
+                         <ul class="list-disc list-inside pl-3">
+                            <li><b>Percentage (20%)</b>will apply a $200 deposit.
+                            </li>
+                            <li><b>Fixed Amount ($200)</b>will apply a $400 deposit ($200 per traveler).
+
+                            </li>
+                         </ul>
+
                     </AlertBox>
 
                     <form
