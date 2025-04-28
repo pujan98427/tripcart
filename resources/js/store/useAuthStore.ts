@@ -56,6 +56,12 @@ export const useAuthStore = defineStore("useAuthStore", {
         async fetchUser() {
             try {
                 const response = await fetchUserData();
+                if (response.data.data) {
+                    const routeName = window.location.pathname.replaceAll('/', '').trim();
+                    if(routeName != 'accountplans' && !response.data.data.trial_remaining_days && !response.data.data.is_subscribed){
+                        window.location.href = '/account/plans';
+                    }
+                }
                 this.mapUserEssentials(response.data.data);
                 return false;
             } catch (error) {
