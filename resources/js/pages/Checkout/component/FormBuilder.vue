@@ -506,12 +506,12 @@ const arrangeItemServices = () => {
                 <div
                     class="bg-base-10 rounded-lg p-4 border border-dashed border-base-100/20"
                 >
-                    <Button
+                    <button
                         @click="store.addRow()"
-                        class="w-full py-4 px-4  "
+                        class="w-full py-4 px-4 border border-dashed border-primary-100 rounded-lg text-primary-100 hover:bg-primary-100 hover:text-white"
                     >
                         + Add Row
-                    </Button>
+                    </button>
                 </div>
                 <div class="!mt-8">
                     <Button
