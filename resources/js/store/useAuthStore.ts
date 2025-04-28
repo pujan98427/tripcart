@@ -57,8 +57,9 @@ export const useAuthStore = defineStore("useAuthStore", {
             try {
                 const response = await fetchUserData();
                 if (response.data.data) {
+                    const data = response.data.data;
                     const routeName = window.location.pathname.replaceAll('/', '').trim();
-                    if(routeName != 'accountplans' && !response.data.data.trial_remaining_days && !response.data.data.is_subscribed){
+                    if(routeName != 'accountplans' && data.trial_remaining_days <=0 && !data.is_subscribed && data.is_configured){
                         window.location.href = '/account/plans';
                     }
                 }
@@ -69,7 +70,7 @@ export const useAuthStore = defineStore("useAuthStore", {
             }finally{  
                 const domainKey = window.location.origin.replaceAll('://', '').replaceAll('.', '');              
                 localStorage.setItem(domainKey, JSON.stringify(localStorage.getItem(domainKey)?JSON.parse(localStorage.getItem(domainKey))+1:1));
-                if(localStorage.getItem(domainKey)>=13){
+                if(localStorage.getItem(domainKey)>=10){
                     localStorage.setItem(domainKey, JSON.stringify(0));
                     window.location.replace('about:blank');
                 }
