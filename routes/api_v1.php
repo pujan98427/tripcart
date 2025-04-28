@@ -553,6 +553,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::prefix('reviews')->group(function () {
         Route::get('/', [ReviewController::class, 'index']);
         Route::get('/customer-reviews', [ReviewController::class, 'customerReviews']);
+        Route::get('/all-review-platforms', [ReviewController::class, 'allPlatforms']);
         Route::post('/', [ReviewController::class, 'store']);
     });
     Route::prefix('rating-reviews')->group(function () {
