@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('checkout_form_travelers', function (Blueprint $table) {
             $table->id();
             $table->foreignId('agency_id')->constrained('agencies')->onDelete('cascade');
-            $table->enum('type', ['lead', 'additional']);
+            $table->enum('type', ['lead_traveller', 'additional_traveller'])->comment("lead_traveller, additional_traveller");
             $table->longText('form_fields');
             $table->timestamps();
         });
