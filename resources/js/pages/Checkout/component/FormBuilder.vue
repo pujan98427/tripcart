@@ -506,12 +506,12 @@ const arrangeItemServices = () => {
                 <div
                     class="bg-base-10 rounded-lg p-4 border border-dashed border-base-100/20"
                 >
-                    <button
+                    <Button
                         @click="store.addRow()"
-                        class="w-full py-4 px-4 border border-dashed border-gray-300 rounded-lg text-gray-500 hover:border-gray-400 hover:text-gray-600"
+                        class="w-full py-4 px-4  "
                     >
                         + Add Row
-                    </button>
+                    </Button>
                 </div>
                 <div class="!mt-8">
                     <Button
@@ -548,7 +548,7 @@ const arrangeItemServices = () => {
                 <div
                     v-for="element in store.formElements"
                     :key="element.type"
-                    class="p-3 bg-white inline-flex items-center rounded border cursor-move group transition-all duration-300 ease-in-out hover:bg-primary-100 hover:border-primary-100 hover:text-white"
+                    class="p-3 form-element bg-white inline-flex items-center rounded border cursor-move group transition-all duration-300 ease-in-out hover:bg-primary-100 hover:border-primary-100 hover:text-white"
                     draggable="true"
                     @dragstart="handleDragStart($event, element)"
                 >
@@ -584,7 +584,7 @@ const arrangeItemServices = () => {
     </div>
 </template>
 <style scoped>
-[draggable="true"]:hover {
+.form-element[draggable="true"]:hover {
     background-color: #2a85ff;
 }
 </style>
