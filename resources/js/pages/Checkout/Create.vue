@@ -15,14 +15,16 @@ const travellerCategories = [
 ];
 
 const travellerCategory = ref(travellerCategories[0]);
-
+const isLoading = ref(false);
 const toggleHandler = (selectedCategory: any) => {
     travellerCategory.value = selectedCategory;
 };
 
 onMounted(async () => {
+    isLoading.value = true;
     await store.getForm();
     store.setSelectedCategory(travellerCategory.value);
+    isLoading.value = false;
 });
 
 watch(travellerCategory, (newCategory) => {

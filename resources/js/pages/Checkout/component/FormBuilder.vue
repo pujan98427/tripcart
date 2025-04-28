@@ -289,7 +289,7 @@ const resetSelection = () => {
                                         />
                                         <select
                                             v-else-if="
-                                                ['select', 'country'].includes(
+                                                ['select'].includes(
                                                     field.type,
                                                 )
                                             "
@@ -308,6 +308,29 @@ const resetSelection = () => {
                                                 :value="option.value"
                                             >
                                                 {{ option.label }}
+                                            </option>
+                                        </select>
+                                        <select
+                                            v-else-if="
+                                                ['country'].includes(
+                                                    field.type,
+                                                )
+                                            "
+                                            class="sass-ui mt-1.5 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
+                                            :name="field.label"
+                                        >
+                                            <option value="" disabled selected>
+                                                {{
+                                                    field.placeholder ||
+                                                    "Select a country"
+                                                }}
+                                            </option>
+                                            <option
+                                                v-for="(country, countryIndex) in store.countries"
+                                                :key="countryIndex"
+                                                :value="country.id"
+                                            >
+                                                {{ country.name }}
                                             </option>
                                         </select>
                                         <ul

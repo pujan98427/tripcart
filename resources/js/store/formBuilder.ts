@@ -6,7 +6,7 @@ import TextIndentationSvg from "@/svgs/TextIndentationSvg.vue";
 import TextSvg from "@/svgs/TextSvg.vue";
 import TextInputSvg from "@/svgs/TextInputSvg.vue";
 import { defineStore } from "pinia";
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import PhoneSvg from "@/svgs/PhoneSvg.vue";
 import EmailSvg from "@/svgs/EmailSvg.vue";
 import { createToaster } from "@/toast";
@@ -32,7 +32,9 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
 
     const formRows = ref([]);
     const selectedField = ref(null);
-
+    const countries = computed(() => {
+        return checkoutFormResponse.value?.countries??[];
+    });
     function addRow() {
         const newRow = {
             id: Date.now(),
@@ -179,5 +181,6 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         setSelectedField,
         clearForm,
         setSelectedCategory,
+        countries
     };
 }); 

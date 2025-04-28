@@ -85,7 +85,7 @@ watch(
 
             <fieldset
                 v-if="
-                    ['radio', 'checkbox', 'select', 'country'].includes(
+                    ['radio', 'checkbox', 'select'].includes(
                         localField.type,
                     )
                 "
