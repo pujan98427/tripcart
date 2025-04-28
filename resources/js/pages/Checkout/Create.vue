@@ -7,6 +7,8 @@ import { onMounted, ref, watch } from "vue";
 import FormBuilder from "./component/FormBuilder.vue";
 import Button from "@/components/Button.vue";
 import { useFormBuilderStore } from "@/store/formBuilder";
+import YoutubeSvg from "@/svgs/YoutubeSvg.vue";
+import FileSvg from "@/svgs/FileSvg.vue";
 
 const store = useFormBuilderStore();
 const travellerCategories = [
@@ -38,10 +40,42 @@ watch(travellerCategory, (newCategory) => {
         <AsideMenu />
         <main class="pl-[271px]">
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
-                <h2 class="text-3xl text-base-90">Build Your Checkout Form</h2>
-                <Subdued>
-                    Manage tour guides, update profiles, track availability—all in one place.
-                </Subdued>
+                <div class="flex items-center justify-between">
+                    <div class="">
+                        <h2 class="text-3xl text-base-90">Build Your Checkout Form</h2>
+                        <Subdued>
+                            Manage tour guides, update profiles, track availability—all in one place.
+                        </Subdued>
+
+                    </div>
+                    <div
+                        class="inline-flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-30 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
+                    >
+                        <a
+                            href="https://www.youtube.com/watch?v=Bl-J9G97B6U"
+                            rel="noopener noreferrer nofollow"
+                            target="_blank"
+                            class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
+                        >
+                            <span class="text-alert-red">
+                                <YoutubeSvg />
+                            </span>
+                            Video Tutorial
+                        </a>
+                        <a
+                            href="https://docs.tripcart.com/article/custom-domain/"
+                            rel="noopener noreferrer nofollow"
+                            target="_blank"
+                            class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
+                        >
+                            <span class="text-base-50">
+                                <FileSvg />
+                            </span>
+                            Documentation
+                        </a>
+                    </div>
+
+                </div>
                 <div class="mt-6">
                     <div class="border-b border-base-30 mb-6">
                         <nav aria-label="Tabs" class="-mb-px flex space-x-5">
