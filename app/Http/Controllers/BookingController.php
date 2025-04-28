@@ -11,6 +11,7 @@ use App\Models\Booking;
 use Illuminate\Support\Str;
 use App\Models\EmailSequenceEmail;
 use App\Models\SequenceEntry;
+use App\Models\TripBookingStatus;
 use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use App\Services\Booking\BookingService;
@@ -300,5 +301,63 @@ class BookingController extends Controller
         });
 
         return UpcomingTourResource::collection($bookings);
+    }
+
+    public function destroy($slug)
+    {
+        $booking = Booking::where('slug', $slug)
+            ->where('agency_id', userAgency('id'))
+            ->first();
+
+        if(!$booking) {
+            return ApiResponse::error([], 'Booking not found', 404);
+        }
+
+        try {
+            DB::beginTransaction();
+
+            $bookingDate = $booking->bookingDate;
+            if($bookingDate) {
+                $startsAt = "$bookingDate->date $bookingDate->time";
+                $bookingStatus = TripBookingStatus::where('trip_date_id', $bookingDate->trip_date_id)
+                    ->where('trip_id', $booking->trip_id)
+                    ->where('starts_at', $startsAt)
+                    ->first();
+                
+                // if the booking is completed and there is a payment, then decrease the booking count
+                if($bookingStatus && $bookingStatus->booking_count > 0 && $booking->completedPayment) {
+                    $bookingStatus->booking_count = $bookingStatus->booking_count - 1;
+                    $bookingStatus->save();
+                    // if the booking count for a specific date and time is 0, then delete the booking status data
+                    if($bookingStatus->booking_count == 0) {
+                        $bookingStatus->delete();
+                    }
+                }
+                $bookingDate->delete();
+            }
+
+            // delete the data related to the booking
+            $booking->bookkeepings->each->delete();
+            $booking->travellers->each->delete();
+            
+            // delete the payment data
+            if($booking->completedPayment) {
+                $booking->completedPayment->delete();
+            } else {
+                $booking->incompletedPayment->delete();
+            }
+            
+            // delete the booking data
+            $booking->delete();
+
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return ApiResponse::error([], 'Failed to delete booking: ' . $e->getMessage(), 500);
+        }
+
+        // TODO: reset cache from here
+
+        return ApiResponse::success([], 'Booking deleted successfully');
     }
 }

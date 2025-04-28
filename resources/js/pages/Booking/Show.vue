@@ -6,7 +6,7 @@ import { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { createToaster } from "@/toast";
-import { getBookingBySlug } from "@/services/booking";
+import { getBookingBySlug, deleteBooking } from "@/services/booking";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import Input from "@/components/Input.vue";
@@ -406,6 +406,16 @@ const markAsComplete = (): void => {
             loading.value = false;
         });
 };
+
+const deleteCurrentBooking = async () => {
+    const response = await deleteBooking(location.params.slug as string);
+    if(response.status == 200) {
+        toast.success("Booking deleted successfully");
+        router.push({ name: "booking-report" });
+    } else {
+        toast.error("Error deleting booking");
+    }
+}
 </script>
 
 <template>
@@ -452,6 +462,14 @@ const markAsComplete = (): void => {
                                         class="mr-1 mt-0.5"
                                     />
                                     Save
+                                </Button
+                                >
+                                <Button
+                                    :outline="false"
+                                    @click="deleteCurrentBooking"
+                                    danger="true"
+                                >
+                                    Delete
                                 </Button
                                 >
                             </div>
