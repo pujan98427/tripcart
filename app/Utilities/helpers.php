@@ -817,12 +817,12 @@ if (!function_exists('roundOff')) {
     function roundOff($field = 0, $agency = null): float
     {
         //        $agencyRoundOffDiscount = $agency->agencyValues()->where("key", "round_off_discount")->first();
-        if (is_null($agency)) {
-            $agency = userAgency() ? userAgency() : agency();
-        }
+//        if (is_null($agency)) {
+//            $agency = userAgency() ? userAgency() : agency();
+//        }
         $roundOffDiscount = roundOffDiscount();
         if ($roundOffDiscount == 1) {
-            return ceil($field);
+            return round($field);
         } else {
             return (float) number_format((float) $field, 2, '.', '');
         }
