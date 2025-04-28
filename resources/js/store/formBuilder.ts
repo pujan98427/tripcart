@@ -139,6 +139,8 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         try {
             const response = await saveCheckoutFormTraveler({traveller_category: travellerCategory, form_fields: formRows.value});
             if(response.data.status == 'success') {
+                await getForm();
+                await setSelectedCategory();
                 toast.success(response.data.message || 'Form saved successfully');
             }
         } catch (error) {
@@ -146,14 +148,14 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         }
     }
 
-    function setSelectedCategory(category) {
-        selectedCategory.value = category;
-        switch(category.slug.trim()) {
+    async function setSelectedCategory(category = null) {
+        selectedCategory.value = category ?? selectedCategory.value;
+        switch (selectedCategory.value.slug.trim()) {
             case 'lead_traveller':
-                formRows.value = checkoutFormResponse.value.lead_travelers?.form_fields??[];
+                formRows.value = checkoutFormResponse.value.lead_travelers?.form_fields ?? [];
                 break;
             case 'additional_traveller':
-                formRows.value = checkoutFormResponse.value.additional_travelers?.form_fields??[];
+                formRows.value = checkoutFormResponse.value.additional_travelers?.form_fields ?? [];
                 break;
             default:
                 formRows.value = [];
