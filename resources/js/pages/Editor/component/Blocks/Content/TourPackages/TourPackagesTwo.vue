@@ -456,7 +456,7 @@ function showMoreDestinations(index) {
                                     class="pointed-clip rounded-t-md text-[12px] font-semibold text-center w-[64px] text-[rgb(var(--white-color))] pt-2 pb-3 bg-[var(--batchBackgroundColor)] tour-badge leading-3"
                                 >
                                     {{
-                                        Math.ceil(((trip.default_price.crossed_price -
+                                        Math.round(((trip.default_price.crossed_price -
                                                 trip.default_price
                                                     .selling_price) *
                                                 100) /
