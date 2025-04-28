@@ -217,7 +217,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     box-shadow:
         0px 0px 0px 4px #dceafc,
         0px 1px 2px 0px rgba(42, 133, 255, 0.05) !important;
-    @apply transition-all
+    @apply transition-all;
 }
 
 .vs__dropdown-toggle {
@@ -250,7 +250,6 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     box-shadow: none !important;
     font-size: inherit !important;
     border: transparent;
-
 }
 .dp__input {
     --dp-font-size: 14px;
@@ -258,8 +257,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     --dp-border-color: #dcdfea;
     --dp-font-family: var(--tripCart-fontFamily, "Inter", "sans-serif");
     outline-width: 1px !important;
-        box-shadow: 0px 1px 2px 0px rgba(16,24,40,0.05);
-
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
 }
 .vs__search,
 .dp__input {
@@ -333,7 +331,6 @@ input[type="color"]::-webkit-color-swatch-wrapper {
         @apply text-primary-100 underline hover:no-underline;
     }
 }
-
 
 .ce-toolbar__content {
     max-width: 100%;
@@ -452,7 +449,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     padding: 1px;
 }
 
-.simple-image [contenteditable] {
+.simple-image[contenteditable] {
     text-align: center;
     font-style: italic;
     color: #5e5e5e;
@@ -482,10 +479,10 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 
 //check box :simple check box
 input.simple-checkbox {
-    &:checked {
+    &:not(.secondary-color):checked {
         @apply accent-primary-100;
 
-        & + label {
+        & +label {
             @apply border-primary-100 bg-primary-10 relative;
 
             &:after {
@@ -494,6 +491,23 @@ input.simple-checkbox {
                 mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.6666 3.5L5.24992 9.91667L2.33325 7' stroke='currentcolor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
                 -webkit-mask-repeat: no-repeat;
                 mask-repeat: no-repeat;
+            }
+        }
+    }
+    &.secondary-color {
+        &:checked {
+            @apply accent-secondary-100;
+
+            & +label {
+                @apply border-secondary-100 bg-secondary-100/10 relative;
+
+                &:after {
+                    @apply content-[''] absolute top-0.5 left-0.5 bg-secondary-100 w-full h-full text-sm text-secondary-100;
+                    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.6666 3.5L5.24992 9.91667L2.33325 7' stroke='currentcolor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
+                    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.6666 3.5L5.24992 9.91667L2.33325 7' stroke='currentcolor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                }
             }
         }
     }
@@ -586,4 +600,3 @@ input.radioUIBlack {
 .crisp-client #crisp-chatbox.cc-1brb6 .cc-1yy0g .cc-1m2mf {
     bottom: 70px !important;
 }
-

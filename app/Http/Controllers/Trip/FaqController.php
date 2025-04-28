@@ -4,40 +4,40 @@ namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\FaqRequest;
+use App\Http\Resources\Tour\TourFaqResource;
 use App\Models\Faq;
 use App\Models\Trip;
 use App\Models\TripFaq;
 use App\Response\ApiResponse;
+use App\CacheService\TripCacheService;
+use App\Http\Resources\Tour\GlobalFaqResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 
 class FaqController extends Controller
 {
+    protected $tripCacheService;
+    public function __construct(TripCacheService $tripCacheService){
+        $this->tripCacheService = $tripCacheService;
+    }
     public function index(string $slug)
     {
-        $trip = Trip::with('faqs')
+        $trip = Trip::with(['faqs.faqable'])
             ->where('slug', $slug)
-            ->where('agency_id', userAgency('id'))
-            ->where('initial_factory', 0)
+            ->filterByUserAgency()
+            ->where('initial_factory', false)
             ->first(['id', 'faq_section_title']);
 
-        $faqs = collect();
-
-        $trip->faqs->each(function ($tripFaq) use (&$faqs) {
-            $faq = $tripFaq->faqable_type::where('id', $tripFaq->faqable_id)->first();
-
-            $faqs->push([
-                'title' => $faq->title,
-                'description' => json_decode($faq->description),
-                'type' => $faq->type
-            ]);
-        });
-
+        if (!$trip) {
+            return response()->json(['error' => 'Trip not found'], 404);
+        }
+        $globalFaqs = Faq::userAgency()->globalFaq()->orderBy('order')->get();
         return response()->json([
-            'faqs' => $faqs,
-            'title' => $trip->faq_section_title
-        ], 200);
+            'title' => $trip->faq_section_title,
+            'faqs'  => TourFaqResource::collection($trip->faqs)->resolve(),
+            'globalFaqs' => GlobalFaqResource::collection($globalFaqs)->resolve()
+        ]);
     }
 
     public function store(string $slug, FaqRequest $request): JsonResponse
@@ -52,31 +52,29 @@ class FaqController extends Controller
         updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
         try {
             DB::beginTransaction();
-
-            $faqs = $trip->faqs()->get();
-
-            $faqs->each(function ($faq) {
-                $faq->faqable_type::where('id', $faq->id)->delete();
-                $faq->delete();
-            });
-
-            $index = 1;
-            foreach ($request->faqs as $faq) {
-                $persistedFaq = Faq::create([
-                    'title' => $faq['title'],
-                    'description' => in_array($faq['description'], [null, '']) ? null : json_encode($faq['description']),
+            $globalFaqIds = collect($request->faqs)->whereNotNull('id')->pluck('id')->toArray();
+            if(count($globalFaqIds)){
+                TripFaq::where('trip_id', $trip->id)->where('faqable_type', Faq::class)->whereNotIn('faqable_id', $globalFaqIds)->delete();
+            }
+            foreach ($request->faqs as $index => $faq) {
+                $persistedFaq = Faq::updateOrCreate([
+                    'id' => $faq['id']??null,
                     'agency_id' => userAgency('id'),
+                ],
+                [
+                    'title' => $faq['title'],
+                    'description' => in_array($faq['description'], [null, '']) ? null : json_encode($faq['description']),                    
                     'type' => $faq['type'],
                     'user_id' => auth()->id(),
                 ]);
 
-                TripFaq::create([
+                TripFaq::updateOrCreate([
                     'trip_id' => $trip->id,
                     'faqable_type' => Faq::class,
                     'faqable_id' => $persistedFaq->id,
-                    'order' => $index
+                ],[
+                    'order' => $index + 1
                 ]);
-                $index++;
             }
 
             $trip->faq_section_title = $request->title;
@@ -87,7 +85,6 @@ class FaqController extends Controller
             return ApiResponse::created('Created successfully');
         } catch (\Exception $e) {
             DB::rollBack();
-
             return ApiResponse::error(message: 'Unable to save/update trip faqs.', statusCode: 400);
         }
     }
@@ -99,10 +96,76 @@ class FaqController extends Controller
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
-    public function destroy(TripFaq $faq): JsonResponse
+    public function destroy($slug, $faqId)
     {
-        $faq->delete();
+        $trip = Trip::with(['faqs' => function($query) use ($faqId) {
+            $query->where('faqable_id', $faqId);
+        }, 'faqs.faqable'])->filterByUserAgency()->where('slug', $slug)->first();
+
+        if (!$trip) {
+            return ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
+        }
+
+        $trip->faqs->each(function($faqable) use ($faqId) {
+            TripFaq::where('id', $faqable->id)->delete();
+            if ($faqable->faqable->type !== 'global-faq') {
+                Faq::where('id', $faqId)->delete();
+            }
+        });
+
+        $this->tripCacheService->resetCache($trip);
 
         return ApiResponse::noContent();
+    }
+
+    public function syncGlobalFaq($slug, $faqId)
+    {
+        $trip = Trip::with(['faqs' => function($query) use ($faqId) {
+            $query->where('faqable_id', $faqId);
+        }, 'faqs.faqable'=>function($query) use ($faqId){
+            $query->where(['id'=>$faqId, 'type'=>'faq']);
+        }])->filterByUserAgency()
+        ->where('slug', $slug)
+        ->whereHas('faqs.faqable', function($query) use ($faqId){
+            $query->where(['id'=>$faqId, 'type'=>'faq']);
+        })
+        ->first();
+        if(!$trip){
+            return ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
+        }
+        $maxOrder = Faq::userAgency()->globalFaq()->max('order');
+        $trip->faqs->each(function($faqable, $index) use ($maxOrder) {
+            $faqable->faqable->update(['type' => 'global-faq', 'order' => $maxOrder + $index + 1]);
+        });
+        return ApiResponse::created('FAQ synchronized with the Global FAQ library.', Response::HTTP_OK);
+    }
+
+    public function createGlobalFaq(string $slug, FaqRequest $request)
+    {
+        $trip = Trip::where('slug', $slug)->filterByUserAgency()->first();
+        if(!$trip){
+            return ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
+        }
+
+        if($request->faqs[0]['type'] === 'global-faq'){
+            DB::transaction(function () use ($trip, $request) {
+                $requestFaq=$request->faqs[0];
+                $faq = Faq::create([
+                    'agency_id' => userAgency('id'),
+                    'title' => $requestFaq['title'],
+                    'description' => in_array($requestFaq['description'], [null, '']) ? null : json_encode($requestFaq['description']),                    
+                    'type' => $requestFaq['type'],
+                    'user_id' => auth()->id(),
+                ]);
+                $maxOrder = Faq::userAgency()->globalFaq()->max('order');
+                $trip->faqs()->create([
+                    'faqable_id' => $faq->id,
+                    'faqable_type' => Faq::class,
+                    'order' => $maxOrder + 1
+                ]);
+            });
+        }
+
+        return ApiResponse::created('Global FAQ created successfully.', Response::HTTP_OK);
     }
 }

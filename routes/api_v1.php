@@ -52,6 +52,7 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
+use App\Http\Controllers\Tour\GlobalFaqController;
 use App\Http\Controllers\Tour\GlobalIncludeExcludeController;
 use App\Http\Controllers\Tour\ItineraryInfoController;
 use App\Http\Controllers\Travel\AgencyController;
@@ -248,7 +249,8 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::prefix('trip/{slug}')->middleware('can:manage_tours')->group(function () {
         Route::post('publish', [TripController::class, 'publish']);
         Route::post('draft', [TripController::class, 'draft']);
-
+        Route::post('create-global-faq', [FaqController::class, 'createGlobalFaq']);
+        
         Route::post('update-itinerary-title', [ItineraryController::class, 'updateItineraryTitle']);
         Route::get('get-trip-itineraries', [ItineraryController::class, 'getTripItineraries']);
         Route::apiResource('itineraries', ItineraryController::class)->except('show');
@@ -273,6 +275,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('get-packages', [TripDateController::class, 'getPackages']);
         Route::get('get-package-type', [PriceController::class, 'getPackageType']);
         Route::post('update-altitude-chart-description', [ItineraryController::class, 'updateAltitudeChartDescription']);
+        Route::post('sync-global-faq/{faqId}', [FaqController::class, 'syncGlobalFaq']);
     });
 
     /**
@@ -642,6 +645,12 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('/', [GlobalIncludeExcludeController::class, 'excludes'])->name('excludes');
         Route::post('/', [GlobalIncludeExcludeController::class, 'saveExclude'])->name('saveExclude');
         Route::delete('/{id}', [GlobalIncludeExcludeController::class, 'deleteExclude'])->name('deleteExclude');
+    });
+
+    Route::prefix('global-faqs')->group(function () {
+        Route::get('/', [GlobalFaqController::class, 'index'])->name('index');
+        Route::post('/', [GlobalFaqController::class, 'store'])->name('store');
+        Route::delete('/{id}', [GlobalFaqController::class, 'destroy'])->name('destroy');
     });
 });
 
