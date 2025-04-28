@@ -9,9 +9,11 @@ import { defineStore } from "pinia";
 import { ref } from "vue";
 import PhoneSvg from "@/svgs/PhoneSvg.vue";
 import EmailSvg from "@/svgs/EmailSvg.vue";
+import { createToaster } from "@/toast";
 import CalendarCheckSvg from "@/svgs/CalendarCheckSvg.vue";
 import { getCheckoutFormTravelers, saveCheckoutFormTraveler } from "@/services/checkout-builder";
 export const useFormBuilderStore = defineStore("formBuilder", () => {
+    const toast = createToaster();
     const checkoutFormResponse = ref(null);
     const selectedCategory = ref(null);
     const formElements = ref([
@@ -135,6 +137,11 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
 
     async function saveForm(travellerCategory) {
         const response = await saveCheckoutFormTraveler({traveller_category: travellerCategory, form_fields: formRows.value});
+        if(response.data.status == 'success') {
+            toast.success(response.data.message || 'Form saved successfully');
+        }else{
+            toast.error(response.data.message || 'Failed to save form');
+        }
     }
 
     function setSelectedCategory(category) {
