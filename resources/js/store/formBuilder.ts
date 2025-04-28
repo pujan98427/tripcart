@@ -10,8 +10,10 @@ import { ref } from "vue";
 import PhoneSvg from "@/svgs/PhoneSvg.vue";
 import EmailSvg from "@/svgs/EmailSvg.vue";
 import CalendarCheckSvg from "@/svgs/CalendarCheckSvg.vue";
-
+import { getCheckoutFormTravelers, saveCheckoutFormTraveler } from "@/services/checkout-builder";
 export const useFormBuilderStore = defineStore("formBuilder", () => {
+    const checkoutFormResponse = ref(null);
+    const selectedCategory = ref(null);
     const formElements = ref([
         { type: "paragraph", label: "Paragraph", icon: TextIndentationSvg },
         { type: "select", label: "Select", icon: CursorBoxSvg },
@@ -124,7 +126,36 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         selectedField.value = null;
     }
 
+    async function getForm() {
+        const response = await getCheckoutFormTravelers();
+        if(response.data.status == 'success') {
+            checkoutFormResponse.value = response.data.data;
+        }
+    }
+
+    async function saveForm(travellerCategory) {
+        const response = await saveCheckoutFormTraveler({traveller_category: travellerCategory, form_fields: formRows.value});
+        console.log(response);
+    }
+
+    function setSelectedCategory(category) {
+        selectedCategory.value = category;
+        switch(category.slug.trim()) {
+            case 'lead_traveller':
+                formRows.value = checkoutFormResponse.value.lead_travelers??[];
+                break;
+            case 'additional_traveller':
+                formRows.value = checkoutFormResponse.value.additional_travelers??[];
+                break;
+            default:
+                formRows.value = [];
+                break;
+        }
+    }
+
     return {
+        getForm,
+        saveForm,
         formElements,
         formRows,
         selectedField,
@@ -137,5 +168,6 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         updateFieldSettings,
         setSelectedField,
         clearForm,
+        setSelectedCategory,
     };
 }); 

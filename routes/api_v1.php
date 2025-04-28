@@ -11,6 +11,7 @@ use App\Http\Controllers\BlockDateController;
 use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
+use App\Http\Controllers\Builder\CheckoutFormTravelerController;
 use App\Http\Controllers\CacheController;
 use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\CustomerController;
@@ -642,6 +643,13 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('/', [GlobalIncludeExcludeController::class, 'excludes'])->name('excludes');
         Route::post('/', [GlobalIncludeExcludeController::class, 'saveExclude'])->name('saveExclude');
         Route::delete('/{id}', [GlobalIncludeExcludeController::class, 'deleteExclude'])->name('deleteExclude');
+    });
+
+    Route::prefix('checkout-form')->group(function () {
+        Route::prefix('travelers')->group(function () {
+            Route::get('/', [CheckoutFormTravelerController::class, 'index'])->name('index');
+            Route::post('/', [CheckoutFormTravelerController::class, 'store'])->name('store');
+        });
     });
 });
 

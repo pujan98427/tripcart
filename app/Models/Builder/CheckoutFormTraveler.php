@@ -14,4 +14,23 @@ class CheckoutFormTraveler extends Model
         'type',
         'form_fields',
     ];
+
+    protected $casts = [
+        'form_fields' => 'array',
+    ];
+
+    public function scopeUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
+    }
+
+    public function scopeLeadTraveller($query)
+    {
+        return $query->where('type', 'lead_traveller');
+    }
+
+    public function scopeAdditionalTraveller($query)
+    {
+        return $query->where('type', 'additional_traveller');
+    }
 }

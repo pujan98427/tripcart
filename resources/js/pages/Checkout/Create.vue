@@ -3,23 +3,31 @@ import Header from "@/components/Header.vue";
 import Subdued from "@/components/Subdued.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Layout from "@/layouts/Layout.vue";
-
-import { ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 import FormBuilder from "./component/FormBuilder.vue";
 import Button from "@/components/Button.vue";
+import { useFormBuilderStore } from "@/store/formBuilder";
 
+const store = useFormBuilderStore();
 const travellerCategories = [
-    { title: "Lead Traveller", label: "lead_traveller" },
-    { title: "Additional Traveller", label: "additional_traveller" },
+    { title: "Lead Traveller", slug: "lead_traveller" },
+    { title: "Additional Traveller", slug: "additional_traveller" },
 ];
 
 const travellerCategory = ref(travellerCategories[0]);
 
 const toggleHandler = (selectedCategory: any) => {
-    if (selectedCategory && selectedCategory.label) {
-        travellerCategory.value = selectedCategory;
-    }
+    travellerCategory.value = selectedCategory;
 };
+
+onMounted(async () => {
+    await store.getForm();
+    store.setSelectedCategory(travellerCategory.value);
+});
+
+watch(travellerCategory, (newCategory) => {
+    store.setSelectedCategory(newCategory);
+});
 </script>
 
 <template>
@@ -39,7 +47,7 @@ const toggleHandler = (selectedCategory: any) => {
                                 v-for="(item, index) in travellerCategories"
                                 :key="`traveler-${index}`"
                                 :class="[
-                                    travellerCategory.label === item.label
+                                    travellerCategory.slug == item.slug
                                         ? 'border-primary-100 text-primary-100'
                                         : 'border-base-30 hover:border-primary-100 hover:text-primary-100 text-base-50',
                                     'inline-flex items-center border-b text-sm px-3 pb-3 font-medium',
@@ -54,7 +62,7 @@ const toggleHandler = (selectedCategory: any) => {
                         <div v-if="travellerCategory" class="relative">
                             <FormBuilder :traveller-category="travellerCategory" />
                         </div>
-                        <Button class="mt-6">Save</Button>
+                        <Button class="mt-6" @click="store.saveForm(travellerCategory.slug)">Save</Button>
                     </div>
                 </div>
             </section>
