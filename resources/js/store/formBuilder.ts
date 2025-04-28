@@ -142,10 +142,10 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         selectedCategory.value = category;
         switch(category.slug.trim()) {
             case 'lead_traveller':
-                formRows.value = checkoutFormResponse.value.lead_travelers??[];
+                formRows.value = checkoutFormResponse.value.lead_travelers?.form_fields??[];
                 break;
             case 'additional_traveller':
-                formRows.value = checkoutFormResponse.value.additional_travelers??[];
+                formRows.value = checkoutFormResponse.value.additional_travelers?.form_fields??[];
                 break;
             default:
                 formRows.value = [];

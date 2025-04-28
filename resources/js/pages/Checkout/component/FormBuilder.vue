@@ -142,8 +142,8 @@ const resetSelection = () => {
         <div class="col-span-7">
             <div class="space-y-4">
                 <div
-                    v-for="row in store.formRows"
-                    :key="row.id"
+                    v-for="(row, rowIndex) in store.formRows"
+                    :key="`row-${rowIndex}`"
                     class="bg-gray-50 border border-dashed border-base-100/20 p-4 rounded-lg"
                 >
                     <div class="flex justify-between items-center mb-2">
