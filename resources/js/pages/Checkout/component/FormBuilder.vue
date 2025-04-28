@@ -252,10 +252,9 @@ const resetSelection = () => {
                                     <div class="mb-2">
                                         <label
                                             v-if="
-                                                ![
-                                                    'paragraph',
-                                                    
-                                                ].includes(field.type)
+                                                !['paragraph'].includes(
+                                                    field.type,
+                                                )
                                             "
                                             class="block text-sm font-medium text-base-100"
                                         >
