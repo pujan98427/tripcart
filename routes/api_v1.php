@@ -465,7 +465,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
      */
     Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);
     Route::get('/user-page-blocks/{page}', [UserPageBlockController::class, 'index']);
-    Route::delete('/user-page-blocks/{userPageBlock}', [UserPageBlockController::class, 'destroy']);
+    Route::delete('/user-page-blocks/{userPageBlock}', [UserPageBlockController::class, 'destroy'])->middleware('can:admin_access');
 
     /**
      * Email Integration APIs
