@@ -30,7 +30,7 @@
 
     <div class="space-y-4">
         @foreach ($faqs as $faq)
-            @if ($faq["type"] == "faq")
+            @if (in_array($faq["type"], ["faq", "global-faq"]))
                 <livewire:accordion
                     :activeAccordion="$expandItinerary"
                     :title="$faq['title']"

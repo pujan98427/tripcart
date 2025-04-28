@@ -131,6 +131,7 @@ class ReviewController extends Controller
             'show_trustpilot_review' => $request->show_trustpilot_review??false,
             'trustpilot_business_url' => $request->trustpilot_business_url,
         ]);
+        $this->redisService->flushAll('homepage-review-list');
         ReviewRetrivalService::syncRatingReviews(userAgency());
         $this->redisService->deleteMatching('review');
         return response()->json([
@@ -148,5 +149,26 @@ class ReviewController extends Controller
             'has_more_pages' => $reviews['has_more_pages'],
             'selectedReview' => $reviews['selectedReview'],
         ], 200);
+    }
+
+    public function allPlatforms(): JsonResponse
+    {
+        $platforms = [];
+        $review = Review::where('agency_id', userAgency('id'))->first();
+        if($review){
+            if((bool)$review->show_tripadvisor_review){
+                $platforms[] = 'Tripadvisor';
+            }
+            if((bool)$review->show_google_review){
+                $platforms[] = 'Google';
+            }
+            if((bool)$review->show_trustpilot_review){
+                $platforms[] = 'Trustpilot';
+            }
+        }
+
+        return response()->json([
+            'platforms' => $platforms,
+        ]);
     }
 }
