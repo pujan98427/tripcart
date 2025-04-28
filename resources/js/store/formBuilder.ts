@@ -136,11 +136,13 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
     }
 
     async function saveForm(travellerCategory) {
-        const response = await saveCheckoutFormTraveler({traveller_category: travellerCategory, form_fields: formRows.value});
-        if(response.data.status == 'success') {
-            toast.success(response.data.message || 'Form saved successfully');
-        }else{
-            toast.error(response.data.message || 'Failed to save form');
+        try {
+            const response = await saveCheckoutFormTraveler({traveller_category: travellerCategory, form_fields: formRows.value});
+            if(response.data.status == 'success') {
+                toast.success(response.data.message || 'Form saved successfully');
+            }
+        } catch (error) {
+            toast.error(error.response.data.message || 'Failed to save form');
         }
     }
 

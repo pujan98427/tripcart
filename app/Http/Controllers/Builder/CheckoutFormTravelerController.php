@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Builder;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Builder\CheckoutFormTravelerRequest;
 use App\Models\Builder\CheckoutFormTraveler;
 use App\Models\Country;
 use Illuminate\Http\Request;
@@ -30,23 +31,17 @@ class CheckoutFormTravelerController extends Controller
         }
     }
 
-    public function store(Request $request)
+    public function store(CheckoutFormTravelerRequest $request)
     {
         try {
-            $validatedData = $request->validate([
-                'traveller_category' => 'required|string',
-                'form_fields' => 'required|array',
-            ]);
-
             $checkoutFormTraveler = CheckoutFormTraveler::updateOrCreate(
-                ['agency_id' => userAgency('id'), 'type' => $validatedData['traveller_category']],
-                ['form_fields' => $validatedData['form_fields']]
+                ['agency_id' => userAgency('id'), 'type' => $request->traveller_category],
+                ['form_fields' => $request->form_fields]
             );
 
-            return ApiResponse::successObject($checkoutFormTraveler->form_fields, 'Traveler form saved successfully.', Response::HTTP_CREATED);
+            return ApiResponse::successObject($checkoutFormTraveler?->form_fields??[], 'Traveler form saved successfully.', Response::HTTP_CREATED);
         } catch (\Exception $e) {
-            Log::error('Failed to save traveler data: ' . $e->getMessage());
-            return ApiResponse::error([], 'Failed to save traveler data.');
+            return ApiResponse::error([], $e->getMessage());
         }
     }
 
