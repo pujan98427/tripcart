@@ -392,7 +392,12 @@
             </div>
 
             {{-- Discount Coupon --}}
-            @if ($couponDiscount or $fullPaymentDiscountApplied)
+            @if (!$fullPaymentDiscountApplied && $fullPaymentDiscountValue > 0)
+                <?php
+                $subtotal = $this->travellerTotalGrandPrice();
+                ?>
+            @endif
+            @if ($couponDiscount || $fullPaymentDiscountApplied)
                 <?php
                 $subtotal = $this->travellerTotalGrandPrice();
                 if ($couponDiscount) {

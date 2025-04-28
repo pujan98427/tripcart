@@ -4,7 +4,7 @@
 @php
     $tripTitle =
         $trip['title'] .
-        ($trip['type'] == 'single day' ? '' : ' - ' . $trip['duration_value_day'] . ' ' . $translations['Days'])
+        ($trip['type'] == 'single day' ? '' : ' - ' . $trip['duration_value_day'] . ' ' . ($trip['duration_value_day'] == 1 ? $translations['Day'] : $translations['Days']))
 @endphp
 @section('meta')
     @include('frontend.partials.meta-headers', [

@@ -1,7 +1,6 @@
 <div>
     @if ($isDepositAmountEnabled && $depositValue and $paymentMethod !== 'book_now_and_pay_later')
-        @if ($isDepositBooking)
-            <div class="mt-8 flex items-center flex-wrap gap-3">
+            <div class="mt-8 flex items-center flex-wrap gap-3 @if(!$isDepositBooking) hidden @endif">
                 <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
                     {{ $translations['Choose Payment Option'] }}
                 </label>
@@ -54,7 +53,6 @@
                     {!! $checkoutMessage !!}
                 </div>
             </div>
-        @endif
         {{-- description for full payment --}}
         <div class="relative" x-data="{ paymentOption: @entangle('paymentOption'), discountOnFullDescription: @entangle('discountOnFullDescription') }" x-show="paymentOption !== 'partial' && discountOnFullDescription"
             x-cloak x-transition:enter="transition ease-out duration-300"

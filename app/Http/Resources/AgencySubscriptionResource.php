@@ -18,7 +18,7 @@ class AgencySubscriptionResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $expirationDate = $this->getExpirationDate();
+        $expirationDate = Carbon::parse($this->expires_at);
 
         $daysRemaining = $this->getDaysRemaining($expirationDate);
 
@@ -127,35 +127,43 @@ class AgencySubscriptionResource extends JsonResource
 
     private function nextBill($priceKey, $expiresAt)
     {
-        Stripe::setApiKey(env('STRIPE_SECRET'));
-        $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
-        $subscription = Subscription::retrieve($this->subscription_id);
-
-        // Get the next billing date (UNIX timestamp)
-        $nextBillingDate = $subscription->current_period_end;
-        $nextBillingDateFormatted = date('d M, Y', $nextBillingDate);
-        // dd($nextBillingDateFormatted);
-        /**
-         * Retrieve plan from stripe
-         */
-        $plan = $stripe->plans->retrieve($priceKey);
-        // dd($plan);
-        /**
-         * if plan is monthly and subscription is within 3 months of subscription
-         * change next bill amount to $1
-         */
-        $nextBillAmount = $plan->amount ? Cashier::formatAmount($plan->amount) : '';
-
-        if ($expiresAt) {
-            $date = Carbon::parse($expiresAt)->addDay();
-            // $nextBillDate = $date->format('d M, Y');
-            $nextBillDate = $nextBillingDateFormatted;
+        try{
+            Stripe::setApiKey(env('STRIPE_SECRET'));
+            $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
+            $subscription = Subscription::retrieve($this->subscription_id);
+    
+            // Get the next billing date (UNIX timestamp)
+            $nextBillingDate = $subscription->current_period_end;
+            $nextBillingDateFormatted = date('d M, Y', $nextBillingDate);
+            // dd($nextBillingDateFormatted);
+            /**
+             * Retrieve plan from stripe
+             */
+            $plan = $stripe->plans->retrieve($priceKey);
+            // dd($plan);
+            /**
+             * if plan is monthly and subscription is within 3 months of subscription
+             * change next bill amount to $1
+             */
+            $nextBillAmount = $plan->amount ? Cashier::formatAmount($plan->amount) : '';
+    
+            if ($expiresAt) {
+                $date = Carbon::parse($expiresAt)->addDay();
+                // $nextBillDate = $date->format('d M, Y');
+                $nextBillDate = $nextBillingDateFormatted;
+            }
+    
+            return [
+                'plan' => $plan,
+                'next_bill_amount' => $nextBillAmount,
+                'next_bill_date' => $nextBillDate
+            ];
+        } catch (\Exception $e) {
+            return [
+                'plan' => null,
+                'next_bill_amount' => null,
+                'next_bill_date' => null
+            ];
         }
-
-        return [
-            'plan' => $plan,
-            'next_bill_amount' => $nextBillAmount,
-            'next_bill_date' => $nextBillDate
-        ];
     }
 }
