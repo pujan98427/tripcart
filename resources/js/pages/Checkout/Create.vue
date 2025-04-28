@@ -54,7 +54,7 @@ const toggleHandler = (selectedCategory: any) => {
                         <div v-if="travellerCategory" class="relative">
                             <FormBuilder :traveller-category="travellerCategory" />
                         </div>
-                        <Button class="mt-4">Save</Button>
+                        <Button class="mt-6">Save</Button>
                     </div>
                 </div>
             </section>
