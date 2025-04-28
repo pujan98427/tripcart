@@ -1284,7 +1284,7 @@ const markAsComplete = (): void => {
                                                                 {{ parseFloat(Number((price_detail.discount / (price_detail.base_price + price_detail.discount)) * 100).toFixed(2)) }}% Off
                                                             </span>
                                                             <span v-else>
-                                                                {{ Math.ceil(Number((price_detail.discount / (price_detail.base_price + price_detail.discount)) * 100)) }}% Off
+                                                                {{ Math.round(Number((price_detail.discount / (price_detail.base_price + price_detail.discount)) * 100)) }}% Off
                                                             </span>
                                                         </span>
                                                         </span>
