@@ -135,7 +135,6 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
 
     async function saveForm(travellerCategory) {
         const response = await saveCheckoutFormTraveler({traveller_category: travellerCategory, form_fields: formRows.value});
-        console.log(response);
     }
 
     function setSelectedCategory(category) {

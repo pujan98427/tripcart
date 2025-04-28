@@ -118,15 +118,15 @@ const handleDragLeave = (event, rowId, columnId) => {
 };
 
 const handleColumnClick = (rowId, columnId) => {
-    const row = store.formRows.find((r) => r.id === rowId);
-    if (row) {
-        const column = row.columns.find((col) => col.id === columnId);
-        if (column && column.fields.length === 0) {
-            currentIntegration.value = FieldElementsAttributes[0];
-            store.setSelectedField(null);
-            selectedColumn.value = { rowId, columnId };
-        }
-    }
+    const row = store.formRows.find(row => row.id === rowId);
+    if (!row) return;
+
+    const column = row.columns.find(column => column.id === columnId);
+    if (!column) return;
+
+    currentIntegration.value = FieldElementsAttributes[0];
+    store.setSelectedField(null);
+    selectedColumn.value = { rowId, columnId };
     eventKey.value++;
 };
 
