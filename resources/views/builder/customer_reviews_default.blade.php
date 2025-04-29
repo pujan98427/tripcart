@@ -9,6 +9,17 @@
         --paddingBottom: {{ $style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->bottom->value . "px" : "16" }};
         --paddingLeft: {{ $style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->left->value . "px" : "16" }};
     }
+
+    .review-item {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .review-item.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
 </style>
 
 <div id="userBlockLayout-{{ $componentIndex }}" class="m-[var(--section-spacing)] md:mt-[var(--marginTop)] md:mb-[var(--marginBottom)] relative customer-reviews-section">
@@ -71,8 +82,23 @@
                                 } else {
                                     this.currentSlideIndex = 1
                                 }
+                            },
+                            animateItems() {
+                                const items = this.$el.querySelectorAll('.review-item');
+                                items.forEach((item, index) => {
+                                    item.classList.remove('visible');
+                                    setTimeout(() => {
+                                        item.classList.add('visible');
+                                    }, index * 130);
+                                });
                             }
-                         }"
+                        }"
+                        x-init="
+                            $nextTick(() => {
+                                animateItems();
+                            })
+                        "
+                        x-effect="selectedTab === '{{ $key }}' && animateItems()"
                         id="tabpanel{{ $key }}"
                         role="tabpanel"
                         aria-label="tab{{ $key }}"
@@ -103,7 +129,7 @@
                         <div class="relative w-full sm:columns-2 gap-[22px] lg:columns-[var(--reviewsPerRow)]">
                             <template x-for="(item, index) in slides" :key="index">
                                 <div x-show="currentSlideIndex === index + 1"
-                                    class="sm:!block">
+                                    class="sm:!block review-item">
                                     <div class="p-8 sm:p-6 bg-white border border-[rgb(var(--base-color-30))] rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]">
                                         <div class="flex gap-3 items-center">
                                             <img :src="item.user_avatar" alt="avatar" class="rounded-full w-12 h-12 aspect-square" loading="lazy" width="48" height="48">
