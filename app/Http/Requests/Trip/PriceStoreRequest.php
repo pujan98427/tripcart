@@ -67,6 +67,12 @@ class PriceStoreRequest extends FormRequest
                 },
             ],
             'is_deposit_amount_enabled' => ['nullable', 'boolean'],
+            'primary_price_category_slug' => [
+                'required',
+                Rule::exists('trip_price_categories', 'slug')->where(function ($query) {
+                    $query->where('agency_id', userAgency('id'));
+                }),
+            ],
         ];
     }
 
@@ -116,6 +122,7 @@ class PriceStoreRequest extends FormRequest
             'pricing.*.groupSizeDiscounts.*.group_size' => 'group size',
             'pricing.*.groupSizeDiscounts.*.amount'     => 'amount',
             'deposit_value'                             => 'deposit amount',
+            'primary_price_category_slug'                => 'primary pricing category',
         ];
     }
 

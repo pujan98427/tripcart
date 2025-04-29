@@ -71,7 +71,8 @@ class Trip extends Model
         'is_sticky',
         'inclusion_type',
         'exclude_type',
-        'altitude_chart_desc'
+        'altitude_chart_desc',
+        'primary_trip_price_category_id'
     ];
 
     protected $hidden = [
@@ -307,8 +308,13 @@ class Trip extends Model
         return $this->belongsToMany(GlobalIncludes::class, 'predefined_tour_includes', 'trip_id', 'global_include_id');
     }
 
-    public function predefinedExcludes(): BelongsToMany 
+    public function predefinedExcludes(): BelongsToMany
     {
         return $this->belongsToMany(GlobalExcludes::class, 'predefined_tour_excludes', 'trip_id', 'global_exclude_id');
+    }
+
+    public function primaryTripPriceCategory()
+    {
+        return $this->belongsTo(TripPriceCategory::class, 'primary_trip_price_category_id');
     }
 }

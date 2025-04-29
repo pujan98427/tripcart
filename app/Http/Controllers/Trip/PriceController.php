@@ -54,17 +54,22 @@ class PriceController extends Controller
 
         return ApiResponse::successObject($packages);
     }
-    public function getPackageType(string $slug): JsonResponse
+    public function getTripPriceOtherInfo(string $slug): JsonResponse
     {
-        $trip = Trip::where('slug', $slug)
+        $trip = Trip::with('primaryTripPriceCategory')
+            ->where('slug', $slug)
             ->where('agency_id', userAgency('id'))
             ->first();
 
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
+        $data = [
+            'type' => $trip->packages->count() ? TripPackageType::MULTIPLE->value : TripPackageType::SINGLE->value,
+            'primary_trip_price_category_slug' => $trip->primaryTripPriceCategory?->slug ?? null,
+        ];
 
-        return ApiResponse::success(['type' => $trip->packages->count() ? TripPackageType::MULTIPLE->value : TripPackageType::SINGLE->value]);
+        return ApiResponse::successObject($data);
     }
     public function storePackages(string $slug, MultiPackagePriceStoreRequest $request)
     {
@@ -196,11 +201,16 @@ class PriceController extends Controller
                     }
                 }
             }
+            $tripPriceCategory = TripPriceCategory::where('agency_id', userAgency('id'))
+                ->where('slug', $request->primary_price_category_slug)
+                ->first();
+
             $tripUpdateData = [
                 'is_published' => booleanValToNum($request->is_published),
                 'deposit_type' => $request->deposit_type,
                 'deposit_value' => $request->deposit_value,
-                'package_type' => TripPackageType::SINGLE->value
+                'package_type' => TripPackageType::SINGLE->value,
+                'primary_trip_price_category_id' => $tripPriceCategory->id
             ];
 
             if($request->has('is_deposit_amount_enabled')){

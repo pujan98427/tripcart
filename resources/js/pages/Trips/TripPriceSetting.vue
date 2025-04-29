@@ -131,7 +131,8 @@ async function saveMultiPackage(payload: any = {}) {
             deposit_type: useTrip.depositType,
             deposit_value: useTrip.depositValue,
             published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
-            is_deposit_amount_enabled: generalTrip.value.is_deposit_amount_enabled
+            is_deposit_amount_enabled: generalTrip.value.is_deposit_amount_enabled,
+            primary_price_category_slug: useTrip.primaryPriceCategorySlug
         });
 
         await multiPackageRef.value?.fetchPackages();
@@ -211,7 +212,6 @@ const priceError = ref<PriceError>({});
 onMounted(async () => {
     await store.dispatchGetAgencyProfile();
     await initializePackageType();
-    console.log(useAuth.user.currency);
     await packageStore.fetchCurrency(useAuth.user.currency);
     await packageStore.fetchFeatures();
     onEvent("tripChangeEventHandler", (data) => {
@@ -318,7 +318,7 @@ onBeforeUnmount(() => {
             </div>
             <div class="basis-[399px]">
                 <v-select
-                    v-model="useTrip.primaryPriceCategoryId"
+                    v-model="useTrip.primaryPriceCategorySlug"
                     :options="useTrip.priceCategories"
                     class="w-full  text-sm"
                     placeholder="Select  category"
