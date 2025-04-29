@@ -133,6 +133,7 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
 
     async function getForm() {
         const response = await getCheckoutFormTravelers();
+        console.log(response.data.data);
         if(response.data.status == 'success') {
             checkoutFormResponse.value = response.data.data;
         }
