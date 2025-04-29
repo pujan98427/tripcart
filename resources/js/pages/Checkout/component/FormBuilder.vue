@@ -141,6 +141,12 @@ const resetSelection = () => {
 const arrangeItemServices = () => {
     console.log("Items reordered");
 };
+const tabHandler = (item) => {
+    currentIntegration.value = item;
+    if (item.key === "options" ) {
+        currentIntegration.value = FieldElementsAttributes[0];
+    }
+};
 </script>
 
 <template>
@@ -313,6 +319,7 @@ const arrangeItemServices = () => {
                                                         [
                                                             'text',
                                                             'telephone',
+                                                            'number',
                                                             'email',
                                                             'date',
                                                         ].includes(field.type)
@@ -322,27 +329,12 @@ const arrangeItemServices = () => {
                                                         field.placeholder
                                                     "
                                                     class="mt-1 block w-full"
-                                                    :disabled="field.disable"
                                                     :class="{
                                                         'opacity-50 !bg-base-20':
                                                             field.disable,
                                                     }"
                                                 />
-                                                <Input
-                                                    v-else-if="
-                                                        field.type === 'number'
-                                                    "
-                                                    type="number"
-                                                    :placeholder="
-                                                        field.placeholder
-                                                    "
-                                                    class="mt-1 block w-full"
-                                                    :disabled="field.disable"
-                                                    :class="{
-                                                        'opacity-50 !bg-base-20':
-                                                            field.disable,
-                                                    }"
-                                                />
+                                              
                                                 <select
                                                     v-else-if="
                                                         ['select'].includes(
@@ -355,7 +347,6 @@ const arrangeItemServices = () => {
                                                         'opacity-50 !bg-base-20':
                                                             field.disable,
                                                     }"
-                                                    :disabled="field.disable"
                                                 >
                                                     <option
                                                         value=""
@@ -386,7 +377,6 @@ const arrangeItemServices = () => {
                                                         'opacity-50 !bg-base-20':
                                                             field.disable,
                                                     }"
-                                                    :disabled="field.disable"
                                                     :name="field.label"
                                                 >
                                                     <option
@@ -432,9 +422,7 @@ const arrangeItemServices = () => {
                                                                 'opacity-50 ':
                                                                     field.disable,
                                                             }"
-                                                            :disabled="
-                                                                field.disable
-                                                            "
+                                                           
                                                         />
                                                     </li>
                                                 </ul>
@@ -460,9 +448,7 @@ const arrangeItemServices = () => {
                                                                 'opacity-50 ':
                                                                     field.disable,
                                                             }"
-                                                            :disabled="
-                                                                field.disable
-                                                            "
+                                                            
                                                         />
                                                     </li>
                                                 </ul>
@@ -474,7 +460,6 @@ const arrangeItemServices = () => {
                                                     v-model="field.label"
                                                     placeholder="Enter Description"
                                                     class="block mt-1.5 w-full text-sm font-medium openInput text-base-100 resize-none [content-sizing:content]"
-                                                    :disabled="field.disable"
                                                     :class="{
                                                         'opacity-50 !bg-base-20':
                                                             field.disable,
@@ -489,7 +474,6 @@ const arrangeItemServices = () => {
                                                         field.placeholder
                                                     "
                                                     class="mt-1.5 block py-2.5 w-full px-4 rounded shadow-1 border border-base-30 [content-sizing:content]"
-                                                    :disabled="field.disable"
                                                     :class="{
                                                         'opacity-50 !bg-base-20':
                                                             field.disable,
@@ -530,12 +514,15 @@ const arrangeItemServices = () => {
                 <button
                     v-for="(item, index) in FieldElementsAttributes"
                     :key="`tab-${index}`"
-                    @click.prevent="currentIntegration = item"
+                    @click.prevent="tabHandler(item)"
                     :class="[
                         currentIntegration.key === item.key
                             ? 'bg-primary-100 text-white'
                             : 'hover:bg-primary-100 bg-white text-base-80 hover:text-white',
                         'items-center flex-1 text-center shadow-1 first:rounded-l-md last:rounded-r-md px-3 py-3.5 text-sm font-medium transition-all duration-300 ease-in-out',
+                        item.key === 'options' 
+                            ? ' cursor-default'
+                            : '',
                     ]"
                 >
                     {{ item.label }}
