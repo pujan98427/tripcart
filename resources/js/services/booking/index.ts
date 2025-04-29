@@ -15,3 +15,7 @@ export async function fetchUpcomingTours(payload) {
 export async function deleteBooking(slug) {
     return await Api().delete(`/bookings/${slug}`);
 }
+
+export async function multiDeleteBooking(payload) {
+    return await Api().post("/bookings/multi-delete", payload);
+}

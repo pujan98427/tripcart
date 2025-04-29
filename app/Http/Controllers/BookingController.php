@@ -305,31 +305,64 @@ class BookingController extends Controller
 
     public function destroy($slug)
     {
+        // Delete booking with related data
+        $status = $this->deleteBookingWithRelatedData($slug);
+
+        if($status == "success") {
+            return ApiResponse::success([], 'Booking deleted successfully');
+        } else {
+            return ApiResponse::error([], 'Failed to delete booking', 500);
+        }
+    }
+
+    public function multiDelete(Request $request)
+    {
+        $errorSlugs = [];
+        foreach ($request->bookingId as $bookingSlug) {
+           $status = $this->deleteBookingWithRelatedData($bookingSlug);
+            if ($status == "failed") {
+                $errorSlugs[] = $bookingSlug;
+            }
+        }
+        if(count($errorSlugs) > 0) {
+            return ApiResponse::error([], 'Failed to delete bookings', 500);
+        }
+        return ApiResponse::success([], 'Bookings deleted successfully');
+    }
+
+    /**
+     * Delete booking with related data
+     *
+     * @param Booking $booking
+     * @return string
+     */
+    public function deleteBookingWithRelatedData(string $slug): string
+    {
+        $status = "";
         $booking = Booking::where('slug', $slug)
             ->where('agency_id', userAgency('id'))
             ->first();
 
-        if(!$booking) {
-            return ApiResponse::error([], 'Booking not found', 404);
+        if (!$booking) {
+            return "failed";
         }
-
         try {
             DB::beginTransaction();
 
             $bookingDate = $booking->bookingDate;
-            if($bookingDate) {
+            if ($bookingDate) {
                 $startsAt = "$bookingDate->date $bookingDate->time";
                 $bookingStatus = TripBookingStatus::where('trip_date_id', $bookingDate->trip_date_id)
                     ->where('trip_id', $booking->trip_id)
                     ->where('starts_at', $startsAt)
                     ->first();
-                
+
                 // if the booking is completed and there is a payment, then decrease the booking count
-                if($bookingStatus && $bookingStatus->booking_count > 0 && $booking->completedPayment) {
+                if ($bookingStatus && $bookingStatus->booking_count > 0 && $booking->completedPayment) {
                     $bookingStatus->booking_count = $bookingStatus->booking_count - 1;
                     $bookingStatus->save();
                     // if the booking count for a specific date and time is 0, then delete the booking status data
-                    if($bookingStatus->booking_count == 0) {
+                    if ($bookingStatus->booking_count == 0) {
                         $bookingStatus->delete();
                     }
                 }
@@ -337,27 +370,23 @@ class BookingController extends Controller
             }
 
             // delete the data related to the booking
-            $booking->bookkeepings->each->delete();
-            $booking->travellers->each->delete();
-            
+            $booking->bookkeepings()->delete();
+            $booking->travellers()->delete();
+
             // delete the payment data
-            if($booking->completedPayment) {
-                $booking->completedPayment->delete();
-            } else {
-                $booking->incompletedPayment->delete();
-            }
-            
+            $booking->completedPayment()->delete();
+            $booking->incompletedPayment()->delete();
+
             // delete the booking data
             $booking->delete();
 
             DB::commit();
+            $status = "success";
         } catch (\Exception $e) {
             DB::rollBack();
-            return ApiResponse::error([], 'Failed to delete booking: ' . $e->getMessage(), 500);
+            $status = "failed";
         }
 
-        // TODO: reset cache from here
-
-        return ApiResponse::success([], 'Booking deleted successfully');
+        return $status;
     }
 }

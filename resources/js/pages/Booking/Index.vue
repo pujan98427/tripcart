@@ -6,12 +6,16 @@ import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import { createToaster } from "@/toast";
-import {onMounted, ref, watch} from "vue";
+import {onMounted, ref, watch, computed} from "vue";
 import Pagination from "@/components/Pagination.vue";
 import { useDebounceFn } from "@vueuse/core";
 import EmptyCase from "@/components/EmptyCase.vue";
 import {getBookings} from "@/services/booking";
 import { useAccountStore } from "@/store/account.store.ts";
+import DeleteModal from "@/components/DeleteModal.vue";
+import MultiDelete from "@/components/MultiDelete.vue";
+import { multiDeleteBooking } from "@/services/booking";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
 
 const accountStore = useAccountStore();
 const toast = createToaster();
@@ -27,7 +31,10 @@ const statusList = [
     { name: "Pending", value: "pending" },
     { name: "Partial Paid", value: "partial_paid" },
 ];
-
+const checkedBookings = ref([]);
+const showDeleteModal = ref(false);
+const deleteId = ref(null);
+const isAllSelected = ref(false);
 const filters = ref({
     perPage: 10,
     page: 1,
@@ -104,6 +111,56 @@ function paginationData(pagination_param, page_no) {
         break;
     }
 }
+
+/*
+* Multi Delete
+*/
+
+const checkAllBookings = () => {
+    isAllSelected.value = !isAllSelected.value;
+
+    if (isAllSelected.value == true) {
+        checkedBookings.value = bookings.value.data.map((booking) => booking.id);
+    } else {
+        checkedBookings.value = [];
+    }
+};
+
+const isAllChecked = computed(() => {
+    return checkedBookings.value.length === bookings.value.data.length;
+});
+
+const confirmDelete = async () => {
+    try {
+        let formData;
+        if (checkedBookings.value.length > 0) {
+            formData = { bookingId: checkedBookings.value };
+        } else {
+            formData = { bookingId: deleteId.value };
+        }
+        const response = await multiDeleteBooking(formData);
+        if (response) {
+            showDeleteModal.value = false;
+            checkedBookings.value = [];
+            deleteId.value = null;
+            toast.success(response.data.message);
+            await fetchBookings();
+        }
+    } catch (e) {
+        toast.error(e.response.data.message);
+    }
+};
+
+const cancelDeleteSelected = () => {
+    checkedBookings.value = [];
+    isAllSelected.value = false;
+};
+
+const toggleDeleteModal = (id) => {
+    showDeleteModal.value = !showDeleteModal.value;
+    deleteId.value = id;
+};
+
 </script>
 
 <template>
@@ -156,8 +213,22 @@ function paginationData(pagination_param, page_no) {
                                     class="rounded-t-2xl bg-base-10 border-b border-base-20"
                                 >
                                     <th
-                                        class="px-6 py-3 text-base-70 text-left font-medium text-sm"
+                                        class="px-6 py-3 text-base-70 text-left font-medium text-sm flex items-center gap-3"
                                     >
+                                        <span class="inline-flex items-center">
+                                            <input
+                                                id="checkAllBookings"
+                                                v-model="isAllSelected"
+                                                class="hidden select-all-checkbox"
+                                                type="checkbox"
+                                                :checked="isAllChecked"
+                                                @click="checkAllBookings"
+                                            />
+                                            <label
+                                                for="checkAllBookings"
+                                                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                            ></label>
+                                        </span>
                                         <span
                                             class="align-middle inline-flex items-center gap-1"
                                         > ID
@@ -202,12 +273,34 @@ function paginationData(pagination_param, page_no) {
                                     >
                                         Status
                                     </th>
+                                    <th
+                                        class="px-6 py-3 text-base-70 font-medium text-sm"
+                                    >
+                                        Actions
+                                    </th>
                                 </tr>
                                 </thead>
                                 <tbody class="w-full">
                                 <template v-for="(booking, index) in bookings.data" :key="index">
                                     <tr class="rounded-2xl border-b border-base-20 last:border-b-0" >
-                                        <td class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle">
+                                        <td class="flex items-center gap-3 px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle">
+                                            <span
+                                                class="inline-flex items-center"
+                                            >
+                                                <input
+                                                    class="hidden simple-checkbox"
+                                                    type="checkbox"
+                                                    :id="booking.id"
+                                                    :value="booking.id"
+                                                    v-model="
+                                                        checkedBookings
+                                                    "
+                                                />
+                                                <label
+                                                    :for="booking.id"
+                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                ></label>
+                                            </span>
                                             <router-link
                                                 class="align-middle text-primary-100 inline-block overflow-hidden"
                                                 :to="{
@@ -263,6 +356,26 @@ function paginationData(pagination_param, page_no) {
                                                 {{ booking.status }}
                                             </span>
                                         </td>
+                                        <td class="px-6 py-4 text-center text-sm">
+                                            <span
+                                                class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                                @click="
+                                                    toggleDeleteModal(
+                                                        booking.id,
+                                                    )
+                                                "
+                                            >
+                                                <DeleteSvg />
+                                                <span
+                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                >
+                                                    <span
+                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                    ></span>
+                                                    Delete
+                                                </span>
+                                            </span>
+                                        </td>
                                     </tr>
                                 </template>
                                 </tbody>
@@ -282,5 +395,19 @@ function paginationData(pagination_param, page_no) {
                 </div>
             </section>
         </main>
+        <DeleteModal
+            v-if="showDeleteModal"
+            @confirm-delete="confirmDelete"
+            @cancel-delete="
+                showDeleteModal = false;
+                deleteId = null;
+            "
+        />
+        <MultiDelete
+            v-if="checkedBookings.length > 0"
+            :image-ids="checkedBookings"
+            @delete-clicked="toggleDeleteModal"
+            @delete-cancelled="cancelDeleteSelected"
+        ></MultiDelete>
     </Layout>
 </template>
