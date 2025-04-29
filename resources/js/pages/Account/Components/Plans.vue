@@ -165,7 +165,7 @@ const closeSubscriptionModal = () => {
             </div>
         </div>
 
-        <div class="grid gap-5  mt-8" :class="(useAuth.user?.trial_remaining_days>0 || useAuth.user?.is_subscribed) ? 'grid-cols-2' : 'grid-cols-1'" v-if="activePlan?.title">
+        <div class="grid gap-5  mt-8" :class="useAuth.user?.is_subscribed ? 'grid-cols-2' : 'grid-cols-1'" v-if="activePlan?.title">
             <div class="border border-base-30 rounded-lg">
                 <div class="p-6">
                     <span class="font-semibold">Your Plan</span>
@@ -198,7 +198,7 @@ const closeSubscriptionModal = () => {
                     </v-select>
                 </div>
             </div>
-            <div v-if="useAuth.user?.trial_remaining_days || useAuth.user?.is_subscribed" class="border border-base-30 rounded-lg">
+            <div v-if="useAuth.user?.is_subscribed" class="border border-base-30 rounded-lg">
                 <div class="p-6">
                     <span class="font-semibold">Next Bill</span>
                     <h3 class="mt-2.5 text-3xl">

@@ -300,7 +300,6 @@ class EmailTemplateFormattingService
                 $smtpTransport->setPassword($mail_config['password']);
             }
         }
-        \Log::info($sender_information);
         try {
             $mailer = new Mailer(
                 'dynamic_smtp',

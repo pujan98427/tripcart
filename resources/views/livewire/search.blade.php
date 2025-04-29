@@ -1366,7 +1366,7 @@
         window.calculateSavingPercentage = function(firstPrice, SecondPrice) {
             if (firstPrice && SecondPrice) {
                 if (roundOffDiscount === 1) {
-                    return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
+                    return Math.round(((firstPrice - SecondPrice) / firstPrice) * 100);
                 }
                 return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
             }
