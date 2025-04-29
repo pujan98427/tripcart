@@ -25,12 +25,14 @@ import { useSeoStore } from "@/store/seo.store.ts";
 import Modal from "@/components/Modal.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import AlertBox from "@/components/AlertBox.vue";
+import DeleteModal from "@/components/DeleteModal.vue";
 
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
 const location = useRoute();
 const router = useRouter();
 const toast = createToaster();
+const showDeleteModal = ref(false);
 
 const editable = ref(false);
 const paymentComplete = ref(true);
@@ -407,15 +409,45 @@ const markAsComplete = (): void => {
         });
 };
 
+const toggleDeleteModal = () => {
+    showDeleteModal.value = !showDeleteModal.value;
+}
+
 const deleteCurrentBooking = async () => {
     const response = await deleteBooking(location.params.slug as string);
     if(response.status == 200) {
+        showDeleteModal.value = false;
         toast.success("Booking deleted successfully");
         router.push({ name: "booking-report" });
     } else {
         toast.error("Error deleting booking");
     }
 }
+
+
+// const confirmDelete = async () => {
+//     try {
+//         deleteSubmitting.value = true;
+//         let formData;
+//         if (checkedUsers.value.length > 0) {
+//             formData = { userId: checkedUsers.value };
+//         } else {
+//             formData = { userId: deleteId.value };
+//         }
+//         const response = await store.dispatchDeleteAgencyUser(formData);
+//         if (response) {
+//             showDeleteModal.value = false;
+//             checkedUsers.value = [];
+//             deleteId.value = null;
+//             toast.success(response.data.message);
+//             await init();
+//         }
+//     } catch (e) {
+//         toast.error(e.response.data.message);
+//     } finally {
+//         deleteSubmitting.value = false;
+//     }
+// };
 </script>
 
 <template>
@@ -466,7 +498,7 @@ const deleteCurrentBooking = async () => {
                                 >
                                 <Button
                                     :outline="false"
-                                    @click="deleteCurrentBooking"
+                                    @click="toggleDeleteModal"
                                     danger="true"
                                 >
                                     Delete
@@ -1494,6 +1526,13 @@ const deleteCurrentBooking = async () => {
                     </div>
                 </div>
             </Modal>
+            <DeleteModal
+                v-if="showDeleteModal"
+                @confirm-delete="deleteCurrentBooking"
+                @cancel-delete="
+                    showDeleteModal = false;
+                "
+            />
         </main>
     </Layout>
 </template>
