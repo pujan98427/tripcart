@@ -13,7 +13,7 @@
     .review-item {
         opacity: 0;
         transform: translateY(50px);
-        transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .review-item.visible {
@@ -89,7 +89,7 @@
                                     item.classList.remove('visible');
                                     setTimeout(() => {
                                         item.classList.add('visible');
-                                    }, index * 130);
+                                    }, index * 50);
                                 });
                             }
                         }"
