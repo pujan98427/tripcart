@@ -133,7 +133,21 @@ class StripeCheckoutController extends Controller
         if ($subscribed && $subscribed->subscription_id) {
             try {
                 $stripeSub = \Stripe\Subscription::retrieve($subscribed->subscription_id);
-
+                if ($stripeSub->plan->id === $priceKey && !Carbon::parse($subscribed->expires_at)->isPast()) {
+                    \Stripe\Subscription::update($stripeSub->id, [
+                        'items' => [[
+                            'id' => $stripeSub->items->data[0]->id,
+                            'price' => $priceKey,
+                        ]],
+                        'proration_behavior' => 'create_prorations',
+                        'billing_cycle_anchor' => 'now',
+                    ]);
+                    $newExpiresAt = str_contains($subscribed->stripe_string, 'monthly') 
+                        ? Carbon::now()->addMonth() 
+                        : Carbon::now()->addYear();
+                    $subscribed->update(['expires_at' => $newExpiresAt]);
+                    return route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}';
+                }
                 // Reactivate if needed
                 if ($stripeSub->cancel_at_period_end) {
                     \Stripe\Subscription::update($stripeSub->id, [
