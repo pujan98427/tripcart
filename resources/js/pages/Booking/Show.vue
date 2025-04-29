@@ -423,31 +423,6 @@ const deleteCurrentBooking = async () => {
         toast.error("Error deleting booking");
     }
 }
-
-
-// const confirmDelete = async () => {
-//     try {
-//         deleteSubmitting.value = true;
-//         let formData;
-//         if (checkedUsers.value.length > 0) {
-//             formData = { userId: checkedUsers.value };
-//         } else {
-//             formData = { userId: deleteId.value };
-//         }
-//         const response = await store.dispatchDeleteAgencyUser(formData);
-//         if (response) {
-//             showDeleteModal.value = false;
-//             checkedUsers.value = [];
-//             deleteId.value = null;
-//             toast.success(response.data.message);
-//             await init();
-//         }
-//     } catch (e) {
-//         toast.error(e.response.data.message);
-//     } finally {
-//         deleteSubmitting.value = false;
-//     }
-// };
 </script>
 
 <template>
