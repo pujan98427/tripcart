@@ -105,95 +105,96 @@ class StripeCheckoutController extends Controller
     //     }
     // }
     public function create(string $planString)
-    {
-        $agency = userAgency();
-        $user = $agency->user ?? Auth::user();
+{
+    $agency = userAgency();
+    $user = $agency->user ?? Auth::user();
 
-        $subscribed = $agency->subscriptions()->latest()->first();
+    $subscribed = $agency->subscriptions()->latest()->first();
 
-        $plan = PaymentPlan::where('monthly_stripe_string', $planString)
-            ->orWhere('annual_stripe_string', $planString)
-            ->firstOrFail();
+    $plan = PaymentPlan::where('monthly_stripe_string', $planString)
+        ->orWhere('annual_stripe_string', $planString)
+        ->firstOrFail();
 
-        Stripe::setApiKey(env('STRIPE_SECRET'));
+    Stripe::setApiKey(env('STRIPE_SECRET'));
 
-        $subscriptionPlan = $this->getSubscriptionPlan($planString);
-        $priceKey = $subscriptionPlan['priceKey'];
-        $billingCycleAnchor = $subscriptionPlan['billingCycleAnchor'];
+    $subscriptionPlan = $this->getSubscriptionPlan($planString);
+    $priceKey = $subscriptionPlan['priceKey'];
+    $billingCycleAnchor = $subscriptionPlan['billingCycleAnchor'];
 
-        // Case 1: Already subscribed to same plan and still active
-        if (
-            $subscribed &&
-            !Carbon::parse($subscribed->expires_at)->isPast() &&
-            $subscribed->plan->id === $plan->id
-        ) {
-            $subscribedPlan = $this->getPaymentPlan($subscribed->stripe_string);
-            return view('stripe.subscribed', compact('subscribedPlan'));
-        }
+    // Get Stripe customer
+    $customer = $this->getStripeCustomer($user, $planString, $plan->id);
 
-        // Case 2: Subscription exists, handle upgrade/downgrade/renew
-        if ($subscribed && $subscribed->subscription_id) {
+    // Cancel all other active subscriptions for this customer
+    $stripeSubscriptions = \Stripe\Subscription::all([
+        'customer' => $customer->id,
+        'status' => 'active',
+        'limit' => 100
+    ]);
+
+    foreach ($stripeSubscriptions->data as $stripeSub) {
+        if (!$subscribed || $stripeSub->id !== $subscribed->subscription_id) {
             try {
-                $stripeSub = Subscription::retrieve($subscribed->subscription_id);
-
-                // Case 2.1: Same plan but expired -> renew
-                if (
-                    $stripeSub->items->data[0]->price->id === $priceKey &&
-                    Carbon::parse($stripeSub->current_period_end)->isPast()
-                ) {
-                    $updatedStripeSub = Subscription::update($stripeSub->id, [
-                        'items' => [[
-                            'id' => $stripeSub->items->data[0]->id,
-                            'price' => $priceKey,
-                        ]],
-                        'proration_behavior' => 'create_prorations',
-                        'billing_cycle_anchor' => 'now',
-                    ]);
-
-                    $subscribed->update(['expires_at' => date("Y-m-d H:i:s", $updatedStripeSub->current_period_end)]);
-                    return redirect()->route('stripe-checkout-success');
-                }
-
-                // Case 2.2: Plan upgrade/downgrade -> cancel old before new
-                if ($stripeSub->status === 'active') {
-                    Subscription::update($stripeSub->id, [
-                        'cancel_at_period_end' => false
-                    ]);
-                    $stripeSub->cancel();
-                }
+                $stripeSub->cancel();
             } catch (\Exception $e) {
-                Log::error('Stripe subscription update error: ' . $e->getMessage());
+                \Log::error("Failed to cancel Stripe subscription: " . $e->getMessage());
             }
         }
-
-        // Case 3: Create new subscription via Stripe Checkout
-        $customer = $this->getStripeCustomer($user, $planString, $plan->id);
-
-        $encodedPlan = base64_encode(json_encode([
-            'plan_id' => $plan->id,
-            'plan_name' => $plan->title,
-            'proration_behavior' => 'create_prorations'
-        ]));
-
-        $session = Session::create([
-            'payment_method_types' => ['card'],
-            'customer' => $customer->id,
-            'line_items' => [[
-                'price' => $priceKey,
-                'quantity' => 1,
-            ]],
-            'mode' => 'subscription',
-            'allow_promotion_codes' => true,
-            'subscription_data' => [
-                'proration_behavior' => 'create_prorations',
-                'billing_cycle_anchor' => $billingCycleAnchor,
-            ],
-            'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
-            'cancel_url' => route('stripe-checkout-error', $encodedPlan) . '?session_id={CHECKOUT_SESSION_ID}',
-        ]);
-
-        return redirect($session->url);
     }
+
+    // If we have a current subscription in DB and it's linked to Stripe
+    if ($subscribed && $subscribed->subscription_id) {
+        try {
+            $stripeSub = \Stripe\Subscription::retrieve($subscribed->subscription_id);
+
+            // Same plan and still active -> update
+            if ($stripeSub->status === 'active' && $stripeSub->items->data[0]->price->id === $priceKey) {
+                $updatedStripeSub = \Stripe\Subscription::update($stripeSub->id, [
+                    'items' => [[
+                        'id' => $stripeSub->items->data[0]->id,
+                        'price' => $priceKey,
+                    ]],
+                    'proration_behavior' => 'create_prorations',
+                    'billing_cycle_anchor' => 'now',
+                    'cancel_at_period_end' => false,
+                ]);
+
+                $subscribed->update(['expires_at' => date('Y-m-d H:i:s', $updatedStripeSub->current_period_end)]);
+                return redirect()->route('stripe-checkout-success');
+            }
+
+            // Cancel old subscription before starting a new one
+            $stripeSub->cancel();
+        } catch (\Exception $e) {
+            \Log::error('Stripe renewal error: ' . $e->getMessage());
+        }
+    }
+
+    // Start new checkout session for new subscription
+    $encodedPlan = base64_encode(json_encode([
+        'plan_id' => $plan->id,
+        'plan_name' => $plan->title,
+        'proration_behavior' => 'create_prorations'
+    ]));
+
+    $session = \Stripe\Checkout\Session::create([
+        'payment_method_types' => ['card'],
+        'customer' => $customer->id,
+        'line_items' => [[
+            'price' => $priceKey,
+            'quantity' => 1,
+        ]],
+        'mode' => 'subscription',
+        'allow_promotion_codes' => true,
+        'subscription_data' => [
+            'proration_behavior' => 'create_prorations',
+            'billing_cycle_anchor' => $billingCycleAnchor,
+        ],
+        'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
+        'cancel_url' => route('stripe-checkout-error', $encodedPlan) . '?session_id={CHECKOUT_SESSION_ID}',
+    ]);
+
+    return redirect($session->url);
+}
 
 
 
