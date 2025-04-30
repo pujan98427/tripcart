@@ -361,7 +361,7 @@ class TripFrontController extends Controller
                     $location = $item['location'];
                     if (isset($location['name']) && $location['name']) {
                         // Add location name only if there are multiple locations for this day
-                        if($tripType !== 'single-day'){
+                        if($tripType == 'single day'){
                             $xLabel = $singleLocation
                                 ? "{$day}"
                                 : " {$day} {$location['name']}";
