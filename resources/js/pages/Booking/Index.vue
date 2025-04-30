@@ -43,6 +43,8 @@ const filters = ref({
     sort_type: "desc",
     status: "all_status",
 });
+const isDeleting = ref(false);
+
 watch(
     filters,
     () => {
@@ -131,12 +133,13 @@ const isAllChecked = computed(() => {
 });
 
 const confirmDelete = async () => {
+    isDeleting.value = true;
     try {
         let formData;
         if (checkedBookings.value.length > 0) {
             formData = { bookingId: checkedBookings.value };
         } else {
-            formData = { bookingId: deleteId.value };
+            formData = { bookingId: [deleteId.value] };
         }
         const response = await multiDeleteBooking(formData);
         if (response) {
@@ -148,6 +151,8 @@ const confirmDelete = async () => {
         }
     } catch (e) {
         toast.error(e.response.data.message);
+    } finally {
+        isDeleting.value = false;
     }
 };
 
@@ -397,6 +402,7 @@ const toggleDeleteModal = (id) => {
         </main>
         <DeleteModal
             v-if="showDeleteModal"
+            :submitting="isDeleting"
             @confirm-delete="confirmDelete"
             @cancel-delete="
                 showDeleteModal = false;

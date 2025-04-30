@@ -46,6 +46,7 @@ const currency = ref(null);
 const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
 const price_details = ref<PriceDetails[]>([]);
 const price_categories = ref<PriceCategories[]>([]);
+const isDeleting = ref(false);
 
 const booking = ref<Booking>({
     booking_id: 0,
@@ -414,6 +415,7 @@ const toggleDeleteModal = () => {
 }
 
 const deleteCurrentBooking = async () => {
+    isDeleting.value = true;
     const response = await deleteBooking(location.params.slug as string);
     if(response.status == 200) {
         showDeleteModal.value = false;
@@ -422,6 +424,7 @@ const deleteCurrentBooking = async () => {
     } else {
         toast.error("Error deleting booking");
     }
+    isDeleting.value = false;
 }
 </script>
 
@@ -1503,6 +1506,7 @@ const deleteCurrentBooking = async () => {
             </Modal>
             <DeleteModal
                 v-if="showDeleteModal"
+                :submitting="isDeleting"
                 @confirm-delete="deleteCurrentBooking"
                 @cancel-delete="
                     showDeleteModal = false;
