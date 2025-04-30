@@ -113,9 +113,10 @@ class PriceController extends Controller
             // Prepare category mappings in a single query
             $categories = TripPriceCategory::where('agency_id', userAgency('id'))
                 ->get(['id', 'slug', 'is_default', 'status']);
-
+            $tripPriceCategory = TripPriceCategory::where('agency_id', userAgency('id'))
+                ->where('slug', $request->primary_price_category_slug)
+                ->first();
             $categoryArray = $categories->mapWithKeys(fn($category) => [$category->slug => $category->id])->all();
-            $defaultCategory = $categories->firstWhere('is_default', 1);
 
             // Bulk delete existing prices and group discounts
             $this->packageService->bulkDeleteExistingData($trip);
@@ -130,17 +131,11 @@ class PriceController extends Controller
                     continue;
                 }
 
-                if (!empty($price['crossedPrice']) && ($price['crossedPrice'] <= $price['sellingPrice'])) {
-                    return response()->json(['errors' => ["pricing.{$key}.sellingPrice" => ["Crossed price cannot be less than or equal to selling price for {$price['for']}"]]], 422);
-                }
-                if (!$defaultCategory) {
-                    $defaultCategory = $categories->where('status', 1)->first();
-                }
                 // Create trip price individually to trigger cache events
                 $tripPrice = TripPrice::create([
                     'trip_id' => $trip->id,
                     'trip_price_category_id' => $categoryArray[$price['for']],
-                    'is_default' => $defaultCategory->slug === $price['for'],
+                    'is_default' => $tripPriceCategory->slug === $price['for'],
                     'selling_price' => $price['sellingPrice'],
                     'selling_type' => $price['sellingType'],
                     'crossed_price' => $price['crossedPrice'],
@@ -201,9 +196,7 @@ class PriceController extends Controller
                     }
                 }
             }
-            $tripPriceCategory = TripPriceCategory::where('agency_id', userAgency('id'))
-                ->where('slug', $request->primary_price_category_slug)
-                ->first();
+
 
             $tripUpdateData = [
                 'is_published' => booleanValToNum($request->is_published),
