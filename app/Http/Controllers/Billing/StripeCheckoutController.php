@@ -159,7 +159,7 @@ class StripeCheckoutController extends Controller
                 ]);
 
                 $subscribed->update(['expires_at' => date('Y-m-d H:i:s', $updatedStripeSub->current_period_end)]);
-                return redirect()->route('stripe-checkout-success');
+                return redirect(route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}');
             }
 
             // Cancel old subscription before starting a new one
