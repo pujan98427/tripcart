@@ -16,6 +16,9 @@ import DeleteModal from "@/components/DeleteModal.vue";
 import MultiDelete from "@/components/MultiDelete.vue";
 import { multiDeleteBooking } from "@/services/booking";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import Button from "@/components/Button.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import { useRouter } from "vue-router";
 
 const accountStore = useAccountStore();
 const toast = createToaster();
@@ -44,6 +47,7 @@ const filters = ref({
     status: "all_status",
 });
 const isDeleting = ref(false);
+const router = useRouter();
 
 watch(
     filters,
@@ -166,6 +170,12 @@ const toggleDeleteModal = (id) => {
     deleteId.value = id;
 };
 
+const addNewBooking = () => {
+    router.push({
+        name: "booking-create",
+    });
+}
+
 </script>
 
 <template>
@@ -203,6 +213,15 @@ const toggleDeleteModal = (id) => {
                         </ul>
                         <SearchField v-model="filters.search_booking" class="max-w-[320px]" />
                     </div>
+                    <Button
+                        classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                        @click="addNewBooking"
+                    >
+                        <span class="inline-flex">
+                            <AddSvg />
+                        </span>
+                        Add New Booking
+                    </Button>
                     <div v-if="isLoading" class="-mt-6">
                         <TableLoader />
                     </div>
