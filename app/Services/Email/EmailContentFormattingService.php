@@ -180,7 +180,7 @@ class EmailContentFormattingService
                 $smtpTransport->setUsername($smtpConfig->username);
                 $smtpTransport->setPassword($smtpConfig->password);
             } else {
-                throw new \Exception("Other smtp integration not found");
+                // throw new \Exception("Other smtp integration not found");
                 $mail_config = config('travel-sass.secondary_smtp_config');
                 $sender_information['from_email'] = $userIntegration->sender_email??  $user?->email;
                 $sender_information['user_name'] = $userIntegration->sender_name??  $sender_information['user_name'];
@@ -198,7 +198,7 @@ class EmailContentFormattingService
             }
         }
         try {
-            if ($userIntegration && $userIntegration->integration_type == 'other') {
+            // if ($userIntegration && $userIntegration->integration_type == 'other') {
                 $mailer = new Mailer(
                     'dynamic_smtp',
                     app('view'),
@@ -207,9 +207,9 @@ class EmailContentFormattingService
                 );
                 $mailer->to($sender_information['to_email'])
                     ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
-            }else{
-                throw new \Exception("Other smtp integration not found");
-            }
+            // }else{
+            //     throw new \Exception("Other smtp integration not found");
+            // }
         } catch (\Throwable $th) {
             \Log::info($th->getMessage());
         }

@@ -109,7 +109,7 @@ class EmailIntegrationController extends Controller
             $smtpTransport->setUsername($smtpConfig['username']);
             $smtpTransport->setPassword($smtpConfig['password']);
         } else {
-            throw new \Exception("Other smtp integration not found");
+            // throw new \Exception("Other smtp integration not found");
             $mailConfig = config('travel-sass.secondary_smtp_config');
             $from_address = $mailConfig['from_address'] ?? config('mail.from.address');
             $from_name = "Tripcart";

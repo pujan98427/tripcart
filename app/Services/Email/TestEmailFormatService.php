@@ -155,7 +155,7 @@ class TestEmailFormatService
             $smtpTransport->setUsername($smtpConfig->username);
             $smtpTransport->setPassword($smtpConfig->password);
         }else{
-            throw new \Exception("Other smtp integration not found");
+            // throw new \Exception("Other smtp integration not found");
             $mail_config = config('travel-sass.secondary_smtp_config');
             $sender_information['sender_address'] = $mail_config['from_address'];
             $encryption = strtolower($mail_config['encryption'] ?? '');
@@ -169,7 +169,7 @@ class TestEmailFormatService
             $smtpTransport->setUsername($mail_config['username']);
             $smtpTransport->setPassword($mail_config['password']);
         }
-        if ($userIntegration && $userIntegration->integration_type == 'other') {
+        // if ($userIntegration && $userIntegration->integration_type == 'other') {
             $mailer = new Mailer(
                 'dynamic_smtp',
                 app('view'),
@@ -178,8 +178,8 @@ class TestEmailFormatService
             );
             $mailer->to($testEmail ?? $sender_information['to_email'])
                 ->send(new TestSequenceEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
-        }else{
-            throw new \Exception("Other smtp integration not found");
-        }
+        // }else{
+        //     throw new \Exception("Other smtp integration not found");
+        // }
     }
 }
