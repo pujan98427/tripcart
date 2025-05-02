@@ -105,7 +105,6 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
                 }
 
                 column.fields.push(newField);
-                console.log(column.fields);
             }
         }
     }

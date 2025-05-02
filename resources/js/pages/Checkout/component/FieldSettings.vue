@@ -3,6 +3,7 @@ import Input from "@/components/Input.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { ref, watch } from "vue";
 
 const props = defineProps({
@@ -12,7 +13,7 @@ const props = defineProps({
     },
 });
 
-const emit = defineEmits(["update:field"]);
+const emit = defineEmits(["update:field", "delete:field"]);
 
 const localField = ref({ ...props.field });
 
@@ -131,6 +132,17 @@ watch(
                     >Is Required</label
                 >
                 <SwitchToggle v-model="localField.required" />
+            </fieldset>
+            <fieldset class="flex items-center justify-between gap-4">
+                <label class="text-sm font-medium text-base-100"
+                    >Delete Field</label
+                >
+                <button 
+                    class="text-alert-red hover:text-alert-red-dark"
+                    @click="emit('delete:field', localField.id)"
+                >
+                    <DeleteSvg />
+                </button>
             </fieldset>
         </div>
     </div>

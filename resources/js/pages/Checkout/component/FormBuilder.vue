@@ -78,6 +78,110 @@ const handleFieldClick = (event, field, rowId, columnId) => {
     eventKey.value++;
 };
 
+const handleFieldDragStart = (event, field, rowId, columnId) => {
+    event.stopPropagation();
+    console.log("Starting to drag field:", {
+        field,
+        sourceRowId: rowId,
+        sourceColumnId: columnId
+    });
+    const dragData = {
+        type: "field",
+        field: JSON.parse(JSON.stringify(field)),
+        sourceRowId: rowId,
+        sourceColumnId: columnId
+    };
+    event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
+    const fieldElement = event.target.closest(".field-draggable");
+    if (fieldElement) {
+        event.dataTransfer.setDragImage(fieldElement, 0, 0);
+    }
+};
+
+const handleFieldDragOver = (event, rowId, columnId) => {
+    event.preventDefault();
+    event.stopPropagation();
+    highlightedColumn.value = { rowId, columnId };
+};
+
+const handleFieldDragLeave = (event, rowId, columnId) => {
+    event.preventDefault();
+    if (highlightedColumn.value.rowId === rowId && highlightedColumn.value.columnId === columnId) {
+        highlightedColumn.value = { rowId: null, columnId: null };
+    }
+};
+
+const handleFieldDrop = (event, targetRowId, targetColumnId) => {
+    event.preventDefault();
+    const dragData = JSON.parse(event.dataTransfer.getData("text/plain"));
+    console.log("Attempting to drop field:", {
+        dragData,
+        targetRowId,
+        targetColumnId
+    });
+    
+    // Only proceed if we're over a valid drop target
+    if (!highlightedColumn.value.rowId || !highlightedColumn.value.columnId) {
+        console.log("Invalid drop target - aborting drop");
+        return;
+    }
+
+    if (dragData.type === "field") {
+        // Remove field from source column first
+        const sourceRow = store.formRows.find(r => r.id === dragData.sourceRowId);
+        if (sourceRow) {
+            const sourceColumn = sourceRow.columns.find(col => col.id === dragData.sourceColumnId);
+            if (sourceColumn) {
+                const fieldIndex = sourceColumn.fields.findIndex(f => f.id === dragData.field.id);
+                if (fieldIndex !== -1) {
+                    sourceColumn.fields.splice(fieldIndex, 1);
+                    console.log("Removed field from source column");
+                }
+            }
+        }
+
+        // Add field to target column
+        const targetRow = store.formRows.find(r => r.id === targetRowId);
+        if (targetRow) {
+            const targetColumn = targetRow.columns.find(col => col.id === targetColumnId);
+            if (targetColumn) {
+                // Check if field already exists in target column
+                const fieldExists = targetColumn.fields.some(f => f.id === dragData.field.id);
+                if (!fieldExists) {
+                    // If dropping in the same column, just move the field
+                    if (dragData.sourceColumnId === targetColumnId) {
+                        targetColumn.fields.push(dragData.field);
+                        console.log("Moved field within same column");
+                    } else {
+                        // If dropping in a different column, create a new field
+                        const newField = {
+                            ...dragData.field,
+                            id: Date.now() // Generate a new ID to prevent conflicts
+                        };
+                        targetColumn.fields.push(newField);
+                        console.log("Created new field in target column:", newField);
+                    }
+                }
+            }
+        }
+    } else {
+        // Handle new field drop (existing functionality)
+        const targetRow = store.formRows.find(r => r.id === targetRowId);
+        if (targetRow) {
+            const targetColumn = targetRow.columns.find(col => col.id === targetColumnId);
+            if (targetColumn) {
+                const isFromFieldSettings = event.target.closest(".field-draggable") === null;
+                if (isFromFieldSettings) {
+                    store.addField(targetRowId, targetColumnId, dragData.type);
+                    console.log("Added new field from field settings");
+                }
+            }
+        }
+    }
+
+    highlightedColumn.value = { rowId: null, columnId: null };
+};
+
 const handleDragStart = (event, element) => {
     event.dataTransfer.setData("text/plain", JSON.stringify(element));
 };
@@ -105,21 +209,6 @@ const handleDrop = (event, rowId, columnId) => {
     highlightedColumn.value = { rowId: null, columnId: null };
 };
 
-const handleDragOver = (event, rowId, columnId) => {
-    event.preventDefault();
-    highlightedColumn.value = { rowId, columnId };
-};
-
-const handleDragLeave = (event, rowId, columnId) => {
-    event.preventDefault();
-    if (
-        highlightedColumn.value.rowId === rowId &&
-        highlightedColumn.value.columnId === columnId
-    ) {
-        highlightedColumn.value = { rowId: null, columnId: null };
-    }
-};
-
 const handleColumnClick = (rowId, columnId) => {
     const row = store.formRows.find((row) => row.id === rowId);
     if (!row) return;
@@ -145,6 +234,35 @@ const tabHandler = (item) => {
     currentIntegration.value = item;
     if (item.key === "options" ) {
         currentIntegration.value = FieldElementsAttributes[0];
+    }
+};
+
+const handleDragOver = (event, rowId, columnId) => {
+    event.preventDefault();
+    event.stopPropagation();
+    highlightedColumn.value = { rowId, columnId };
+};
+
+const handleDragLeave = (event, rowId, columnId) => {
+    event.preventDefault();
+    if (highlightedColumn.value.rowId === rowId && highlightedColumn.value.columnId === columnId) {
+        highlightedColumn.value = { rowId: null, columnId: null };
+    }
+};
+
+const handleFieldDelete = (fieldId) => {
+    // Find and remove the field from the form
+    for (const row of store.formRows) {
+        for (const column of row.columns) {
+            const fieldIndex = column.fields.findIndex(f => f.id === fieldId);
+            if (fieldIndex !== -1) {
+                column.fields.splice(fieldIndex, 1);
+                // Reset selection and switch back to fields tab
+                resetSelection();
+                currentIntegration.value = FieldElementsAttributes[0];
+                return;
+            }
+        }
     }
 };
 </script>
@@ -281,205 +399,225 @@ const tabHandler = (item) => {
                                         <DeleteSvg class="w-5 h-5" />
                                     </span>
 
-                                    <div class="space-y-4">
+                                    <div class="space-y-4 cursor-move field-draggable">
                                         <div
                                             v-for="field in column.fields"
                                             :key="field.id"
-                                            @click.prevent="
-                                                handleFieldClick(
-                                                    $event,
-                                                    field,
-                                                    row.id,
-                                                    column.id,
-                                                )
-                                            "
+                                            class="field-draggable"
+                                            draggable="true"
+                                            @dragstart="handleFieldDragStart($event, field, row.id, column.id)"
+                                            @dragover.prevent="handleFieldDragOver($event, row.id, column.id)"
+                                            @dragleave.prevent="handleFieldDragLeave($event, row.id, column.id)"
+                                            @drop.prevent="handleFieldDrop($event, row.id, column.id)"
+                                            @click.prevent="handleFieldClick($event, field, row.id, column.id)"
                                         >
                                             <div class="mb-2">
-                                                <label
-                                                    v-if="
-                                                        !['paragraph'].includes(
-                                                            field.type,
-                                                        )
-                                                    "
-                                                    class="block text-sm font-medium text-base-100"
-                                                >
-                                                    {{
-                                                        field.label ||
-                                                        "Untitled Field"
-                                                    }}
+                                                <div class="flex items-center gap-2">
                                                     <span
-                                                        class="text-alert-red ml-0.5"
-                                                        v-if="field.required"
+                                                        v-if="!['paragraph'].includes(field.type)"
+                                                        class="text-base-50 field-handle hover:text-primary-100 cursor-move"
                                                     >
-                                                        *
+                                                        <DragSvg class="w-4 h-4" />
                                                     </span>
-                                                </label>
-                                                <Input
-                                                    v-if="
-                                                        [
-                                                            'text',
-                                                            'telephone',
-                                                            'number',
-                                                            'email',
-                                                            'date',
-                                                        ].includes(field.type)
-                                                    "
-                                                    :type="field.type"
-                                                    :placeholder="
-                                                        field.placeholder
-                                                    "
-                                                    class="mt-1 block w-full"
-                                                    :class="{
-                                                        'opacity-50 !bg-base-20':
-                                                            field.disable,
-                                                    }"
-                                                />
-                                              
-                                                <select
-                                                    v-else-if="
-                                                        ['select'].includes(
-                                                            field.type,
-                                                        )
-                                                    "
-                                                    class="sass-ui mt-1.5 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
-                                                    :name="field.label"
-                                                    :class="{
-                                                        'opacity-50 !bg-base-20':
-                                                            field.disable,
-                                                    }"
-                                                >
-                                                    <option
-                                                        value=""
-                                                        disabled
-                                                        selected
-                                                    >
-                                                        {{
-                                                            field.placeholder ||
-                                                            "Select an option"
-                                                        }}
-                                                    </option>
-                                                    <option
-                                                        v-for="option in field.options"
-                                                        :key="option.value"
-                                                        :value="option.value"
-                                                    >
-                                                        {{ option.label }}
-                                                    </option>
-                                                </select>
-                                                <select
-                                                    v-else-if="
-                                                        ['country'].includes(
-                                                            field.type,
-                                                        )
-                                                    "
-                                                    class="sass-ui mt-1.5 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
-                                                    :class="{
-                                                        'opacity-50 !bg-base-20':
-                                                            field.disable,
-                                                    }"
-                                                    :name="field.label"
-                                                >
-                                                    <option
-                                                        value=""
-                                                        disabled
-                                                        selected
-                                                    >
-                                                        {{
-                                                            field.placeholder ||
-                                                            "Select a country"
-                                                        }}
-                                                    </option>
-                                                    <option
-                                                        v-for="(
-                                                            country,
-                                                            countryIndex
-                                                        ) in store.countries"
-                                                        :key="countryIndex"
-                                                        :value="country.id"
-                                                    >
-                                                        {{ country.name }}
-                                                    </option>
-                                                </select>
-                                                <ul
-                                                    class="space-y-2 mt-1.5"
-                                                    v-else-if="
-                                                        field.type ===
-                                                        'checkbox'
-                                                    "
-                                                >
-                                                    <li
-                                                        v-for="option in field.options"
-                                                        :key="option.value"
-                                                    >
-                                                        <CheckBox
-                                                            :label="
-                                                                option.label
+                                                    <div class="flex-1">
+                                                        <label
+                                                            v-if="!['paragraph'].includes(field.type)"
+                                                            class="block text-sm font-medium text-base-100"
+                                                        >
+                                                            {{ field.label || "Untitled Field" }}
+                                                            <span
+                                                                class="text-alert-red ml-0.5"
+                                                                v-if="field.required"
+                                                            >
+                                                                *
+                                                            </span>
+                                                        </label>
+                                                        <Input
+                                                            v-if="
+                                                                [
+                                                                    'text',
+                                                                    'telephone',
+                                                                    'number',
+                                                                    'email',
+                                                                    'date',
+                                                                ].includes(field.type)
                                                             "
-                                                            :value="
-                                                                option.value
+                                                            :type="field.type"
+                                                            :placeholder="
+                                                                field.placeholder
                                                             "
+                                                            class="mt-1 block w-full"
                                                             :class="{
-                                                                'opacity-50 ':
+                                                                'opacity-50 !bg-base-20':
                                                                     field.disable,
                                                             }"
-                                                           
                                                         />
-                                                    </li>
-                                                </ul>
-                                                <ul
-                                                    class="space-y-2 mt-1.5"
-                                                    v-else-if="
-                                                        field.type === 'radio'
-                                                    "
-                                                >
-                                                    <li
-                                                        v-for="option in field.options"
-                                                        :key="option.value"
-                                                    >
-                                                        <RadioToggle
-                                                            :label="
-                                                                option.label
+                                                      
+                                                        <select
+                                                            v-else-if="
+                                                                ['select'].includes(
+                                                                    field.type,
+                                                                )
                                                             "
-                                                            :value="
-                                                                option.value
-                                                            "
+                                                            class="sass-ui mt-1.5 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
                                                             :name="field.label"
                                                             :class="{
-                                                                'opacity-50 ':
+                                                                'opacity-50 !bg-base-20':
                                                                     field.disable,
                                                             }"
-                                                            
-                                                        />
-                                                    </li>
-                                                </ul>
-                                                <textarea
-                                                    v-else-if="
-                                                        field.type ===
-                                                        'paragraph'
-                                                    "
-                                                    v-model="field.label"
-                                                    placeholder="Enter Description"
-                                                    class="block mt-1.5 w-full text-sm font-medium openInput text-base-100 resize-none [content-sizing:content]"
-                                                    :class="{
-                                                        'opacity-50 !bg-base-20':
-                                                            field.disable,
-                                                    }"
-                                                ></textarea>
-                                                <textarea
-                                                    v-else-if="
-                                                        field.type ===
-                                                        'textarea'
-                                                    "
-                                                    :placeholder="
-                                                        field.placeholder
-                                                    "
-                                                    class="mt-1.5 block py-2.5 w-full px-4 rounded shadow-1 border border-base-30 [content-sizing:content]"
-                                                    :class="{
-                                                        'opacity-50 !bg-base-20':
-                                                            field.disable,
-                                                    }"
-                                                ></textarea>
+                                                        >
+                                                            <option
+                                                                value=""
+                                                                disabled
+                                                                selected
+                                                            >
+                                                                {{
+                                                                    field.placeholder ||
+                                                                    "Select an option"
+                                                                }}
+                                                            </option>
+                                                            <option
+                                                                v-for="option in field.options"
+                                                                :key="option.value"
+                                                                :value="option.value"
+                                                            >
+                                                                {{ option.label }}
+                                                            </option>
+                                                        </select>
+                                                        <select
+                                                            v-else-if="
+                                                                ['country'].includes(
+                                                                    field.type,
+                                                                )
+                                                            "
+                                                            class="sass-ui mt-1.5 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
+                                                            :class="{
+                                                                'opacity-50 !bg-base-20':
+                                                                    field.disable,
+                                                            }"
+                                                            :name="field.label"
+                                                        >
+                                                            <option
+                                                                value=""
+                                                                disabled
+                                                                selected
+                                                            >
+                                                                {{
+                                                                    field.placeholder ||
+                                                                    "Select a country"
+                                                                }}
+                                                            </option>
+                                                            <option
+                                                                v-for="(
+                                                                    country,
+                                                                    countryIndex
+                                                                ) in store.countries"
+                                                                :key="countryIndex"
+                                                                :value="country.id"
+                                                            >
+                                                                {{ country.name }}
+                                                            </option>
+                                                        </select>
+                                                        <ul
+                                                            class="space-y-2 mt-1.5"
+                                                            v-else-if="
+                                                                field.type ===
+                                                                'checkbox'
+                                                            "
+                                                        >
+                                                            <li
+                                                                v-for="option in field.options"
+                                                                :key="option.value"
+                                                            >
+                                                                <CheckBox
+                                                                    :label="
+                                                                        option.label
+                                                                    "
+                                                                    :value="
+                                                                        option.value
+                                                                    "
+                                                                    :class="{
+                                                                        'opacity-50 ':
+                                                                            field.disable,
+                                                                    }"
+                                                                   
+                                                                />
+                                                            </li>
+                                                        </ul>
+                                                        <ul
+                                                            class="space-y-2 mt-1.5"
+                                                            v-else-if="
+                                                                field.type === 'radio'
+                                                            "
+                                                        >
+                                                            <li
+                                                                v-for="option in field.options"
+                                                                :key="option.value"
+                                                            >
+                                                                <RadioToggle
+                                                                    :label="
+                                                                        option.label
+                                                                    "
+                                                                    :value="
+                                                                        option.value
+                                                                    "
+                                                                    :name="field.label"
+                                                                    :class="{
+                                                                        'opacity-50 ':
+                                                                            field.disable,
+                                                                    }"
+                                                                    
+                                                                />
+                                                            </li>
+                                                        </ul>
+                                                        <textarea
+                                                            v-else-if="
+                                                                field.type ===
+                                                                'paragraph'
+                                                            "
+                                                            v-model="field.label"
+                                                            placeholder="Enter Description"
+                                                            class="block mt-1.5 w-full text-sm font-medium openInput text-base-100 resize-none [content-sizing:content]"
+                                                            :class="{
+                                                                'opacity-50 !bg-base-20':
+                                                                    field.disable,
+                                                            }"
+                                                        ></textarea>
+                                                        <textarea
+                                                            v-else-if="
+                                                                field.type ===
+                                                                'textarea'
+                                                            "
+                                                            :placeholder="
+                                                                field.placeholder
+                                                            "
+                                                            class="mt-1.5 block py-2.5 w-full px-4 rounded shadow-1 border border-base-30 [content-sizing:content]"
+                                                            :class="{
+                                                                'opacity-50 !bg-base-20':
+                                                                    field.disable,
+                                                            }"
+                                                        ></textarea>
+                                                    </div>
+                                                </div>
                                             </div>
+                                        </div>
+                                        <!-- Drop placeholder for empty columns -->
+                                        <div
+                                            v-if="column.fields.length === 0"
+                                            class="min-h-[100px] border-2 border-dashed border-base-30 rounded-lg flex items-center justify-center bg-white group hover:border-primary-100 transition-all duration-200 cursor-pointer"
+                                            @dragover.prevent="handleFieldDragOver($event, row.id, column.id)"
+                                            @dragleave.prevent="handleFieldDragLeave($event, row.id, column.id)"
+                                            @drop.prevent="handleFieldDrop($event, row.id, column.id)"
+                                            @click.prevent="handleColumnClick(row.id, column.id)"
+                                        >
+                                            <span class="text-base-50 group-hover:text-primary-100 text-sm">Drop here</span>
+                                        </div>
+                                        <!-- Drop placeholder for dragging over existing fields -->
+                                        <div
+                                            v-if="highlightedColumn.rowId === row.id && highlightedColumn.columnId === column.id && column.fields.length > 0"
+                                            class="min-h-[50px] border-2 border-dashed border-primary-100 rounded-lg flex items-center justify-center bg-primary-100/5"
+                                        >
+                                            <span class="text-primary-100 text-sm">Drop here</span>
                                         </div>
                                     </div>
                                 </div>
@@ -565,6 +703,7 @@ const tabHandler = (item) => {
                             $event,
                         )
                     "
+                    @delete:field="handleFieldDelete"
                 />
             </div>
         </div>
@@ -573,5 +712,25 @@ const tabHandler = (item) => {
 <style scoped>
 .form-element[draggable="true"]:hover {
     background-color: #2a85ff;
+}
+.cursor-move {
+    cursor: move;
+}
+.field-draggable {
+    cursor: move;
+    user-select: none;
+    -webkit-user-drag: element;
+    position: relative;
+    transition: all 0.2s ease;
+}
+.field-draggable:active {
+    opacity: 0.5;
+}
+.field-handle {
+    opacity: 0.5;
+    transition: opacity 0.2s;
+}
+.field-handle:hover {
+    opacity: 1;
 }
 </style>
