@@ -159,7 +159,7 @@ class StripeCheckoutController extends Controller
                 ]);
 
                 $subscribed->update(['expires_at' => date('Y-m-d H:i:s', $updatedStripeSub->current_period_end)]);
-                return redirect(route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}');
+                return redirect(route('stripe-checkout-success'));
             }
 
             // Cancel old subscription before starting a new one
@@ -305,7 +305,8 @@ class StripeCheckoutController extends Controller
      */
     public function success(Request $request)
     {
-        $checkoutSession = Auth::user()->stripe()->checkout->sessions->retrieve($request->get('session_id'));
+        $sessionId = $request->get('session_id') ?? optional(Auth::user()->stripe()->checkout->sessions->all(['limit' => 1])->data[0])->id;
+        $checkoutSession = Auth::user()->stripe()->checkout->sessions->retrieve($sessionId);
         $customerID = $checkoutSession->customer;
         $customer = $this->stripe->customers->retrieve($customerID);
         $plan = PaymentPlan::find($customer->metadata->plan_id);
