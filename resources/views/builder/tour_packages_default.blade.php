@@ -255,10 +255,11 @@
             </div>
             @endif
         </div>
+        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
         <div
             class="mt-8 md:mt-14 cta-button-wrapper px-4 text-center max-w-[326px] w-full mx-auto"
         >
-            @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+          
                 <x-button
                     link="true"
                     href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}"
@@ -267,7 +268,7 @@
                 >
                     {{ $layout_settings[4]->value }}
                 </x-button>
+            </div>
             @endif
-        </div>
     </div>
 </div>
