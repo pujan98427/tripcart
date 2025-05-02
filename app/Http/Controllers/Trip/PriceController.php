@@ -139,7 +139,7 @@ class PriceController extends Controller
                     'selling_price' => $price['sellingPrice'],
                     'selling_type' => $price['sellingType'],
                     'crossed_price' => $price['crossedPrice'],
-                    'min_pax' => $price['minPax'],
+                    'min_pax' => $price['minPax'] ?? 0,
                     'max_pax' => $price['maxPax'],
                     'has_group_discount' => $price['groupDiscountEnabled'],
                     'group_discount_type' => $price['groupDiscountType']
