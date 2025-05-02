@@ -81,29 +81,36 @@ class StripeCheckoutController extends Controller
 
         $customer = $this->getStripeCustomer($user, $planString, $plan->id);
 
+        // Check if user has an active subscription
         if ($subscribed && $subscribed->subscription_id) {
             try {
                 $stripeSub = \Stripe\Subscription::retrieve($subscribed->subscription_id);
 
-                if ($stripeSub->status === 'active' && $stripeSub->items->data[0]->price->id === $priceKey) {
+                // Check if the subscription is active and the price is different
+                if ($stripeSub->status === 'active' && $stripeSub->items->data[0]->price->id !== $priceKey) {
+                    // Update the subscription with the new price and proration behavior
                     $updatedStripeSub = \Stripe\Subscription::update($stripeSub->id, [
                         'items' => [[
                             'id' => $stripeSub->items->data[0]->id,
-                            'price' => $priceKey,
+                            'price' => $priceKey, // New price for Accelerate plan
                         ]],
-                        'proration_behavior' => 'create_prorations',
-                        'billing_cycle_anchor' => 'now',
-                        'cancel_at_period_end' => false,
+                        'proration_behavior' => 'create_prorations',  // Enable proration
+                        'billing_cycle_anchor' => 'now',  // Restart the billing cycle immediately
+                        'cancel_at_period_end' => false,  // Don't cancel at the end of the current period
                     ]);
 
+                    // Update the subscription expiration date with the new period end
                     $subscribed->update(['expires_at' => date('Y-m-d H:i:s', $updatedStripeSub->current_period_end)]);
-                    return redirect(route('stripe-checkout-success'));
+
+                    // Redirect to the success route
+                    return redirect(route('stripe-checkout-success') . '?subscription_id=' . $updatedStripeSub->id);
                 }
             } catch (\Exception $e) {
-                \Log::error('Stripe renewal error: ' . $e->getMessage());
+                \Log::error('Stripe proration error: ' . $e->getMessage());
             }
         }
 
+        // If no active subscription, create a new subscription session
         $encodedPlan = base64_encode(json_encode([
             'plan_id' => $plan->id,
             'plan_name' => $plan->title,
@@ -129,6 +136,90 @@ class StripeCheckoutController extends Controller
 
         return redirect($session->url);
     }
+
+    public function success(Request $request)
+    {
+        $sessionId = $request->get('session_id') ?? optional(Auth::user()->stripe()->checkout->sessions->all(['limit' => 1])->data[0])->id;
+        $checkoutSession = Auth::user()->stripe()->checkout->sessions->retrieve($sessionId);
+        $customerID = $checkoutSession->customer;
+        $customer = $this->stripe->customers->retrieve($customerID);
+        $plan = PaymentPlan::find($customer->metadata->plan_id);
+        
+        $session = [
+            'date' => Carbon::createFromTimestamp($checkoutSession->created),
+            'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency),
+            'plan_id' => sha1(auth()->user()->agency_id),
+            'plan_name' => $plan->title . ' - ' . (str_contains($customer->metadata->stripe_string, 'monthly') ? 'Monthly' : 'Annual'),
+        ];
+        if ($request->has('subscription_id')) {
+            $subscription = Subscription::retrieve($request->get('subscription_id'));
+            $expires_at = Carbon::createFromTimestamp($subscription->current_period_end);
+        } else {
+            $subscription = Subscription::retrieve($checkoutSession->subscription);
+            $expires_at = Carbon::createFromTimestamp($subscription->current_period_end);
+        }
+
+        // Store the subscription data in your database
+        $subscriptionData = [
+            'user_id' => auth()->user()->id,
+            'plan_id' => issetVal($customer->metadata->plan_id),
+            'stripe_string' => issetVal($customer->metadata->stripe_string),
+            'mode' => $checkoutSession->mode,
+            'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency),
+            'email' => issetVal($checkoutSession->customer_details->email),
+            'name' => issetVal($checkoutSession->customer_details->name),
+            'phone' => issetVal($checkoutSession->customer_details->phone),
+            'customer' => $checkoutSession->customer,
+            'currency' => $checkoutSession->currency,
+            'payment_status' => $checkoutSession->payment_status,
+            'status' => $checkoutSession->status,
+            'expires_at' => $expires_at
+        ];
+
+        // Update or create the subscription record in your database
+        $subscription = Auth::user()->agencySubscriptions()->updateOrCreate(
+            [
+                'subscription_id' => $checkoutSession->subscription,
+                'invoice' => $checkoutSession->invoice
+            ],
+            $subscriptionData
+        );
+
+        $user = Auth::user();
+        $user->stripe_id = $customerID;
+        $user->save();
+
+        $pro_plan = PaymentPlan::where('title', 'Scale')->first();
+        if ($subscriptionData['plan_id'] != $pro_plan->id) {
+            $user->agency->feature()->updateOrCreate(
+                [
+                    'agency_id' => $user->agency->id
+                ],
+                [
+                    'is_white_label_enabled' => false,
+                    'user_id' => $user->id
+                ]
+            );
+        }
+
+        // Send subscription success email notification
+        $this->paymentMailService->subscriptionNotification($subscription);
+
+        // Return success view
+        return view('stripe.success', compact('session'));
+    }
+
+    public function error($plan = null)
+    {
+        if (request()->has('session_id')) {
+            $checkoutSession = Auth::user()->stripe()->checkout->sessions->retrieve(request('session_id'));
+            $amount = Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency);
+            $this->paymentMailService->subscriptionFailedNotification($plan, $amount);
+        }
+
+        return view('stripe.error');
+    }
+
 
     public function updateSubscription(Request $request)
     {
@@ -182,93 +273,6 @@ class StripeCheckoutController extends Controller
             DB::rollBack();
             return ApiResponse::error([], 'Failed to update subscription: ' . $e->getMessage(), 500);
         }
-    }
-
-    public function success(Request $request)
-    {
-        $sessionId = $request->get('session_id') ?? optional(Auth::user()->stripe()->checkout->sessions->all(['limit' => 1])->data[0])->id;
-        $checkoutSession = Auth::user()->stripe()->checkout->sessions->retrieve($sessionId);
-        $customerID = $checkoutSession->customer;
-        $customer = $this->stripe->customers->retrieve($customerID);
-        $plan = PaymentPlan::find($customer->metadata->plan_id);
-
-        $session = [
-            'date' => Carbon::createFromTimestamp($checkoutSession->created),
-            'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency),
-            'plan_id' => sha1(auth()->user()->agency_id),
-            'plan_name' => $plan->title . ' - ' . (str_contains($customer->metadata->stripe_string, 'monthly') ? 'Monthly' : 'Annual'),
-        ];
-
-        $subscription = Subscription::retrieve($checkoutSession->subscription);
-        $expires_at = Carbon::createFromTimestamp($subscription->current_period_end);
-
-        $stripeSubscriptions = \Stripe\Subscription::all([
-            'customer' => $customerID,
-            'status' => 'active',
-            'limit' => 100
-        ]);
-
-        foreach ($stripeSubscriptions->data as $stripeSub) {
-            if ($stripeSub->id !== $subscription->id) {
-                try {
-                    $stripeSub->cancel();
-                } catch (\Exception $e) {
-                    \Log::error("Failed to cancel Stripe subscription: " . $e->getMessage());
-                }
-            }
-        }
-
-        $subscriptionData = [
-            'user_id' => auth()->user()->id,
-            'plan_id' => issetVal($customer->metadata->plan_id),
-            'stripe_string' => issetVal($customer->metadata->stripe_string),
-            'mode' => $checkoutSession->mode,
-            'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency),
-            'email' => issetVal($checkoutSession->customer_details->email),
-            'name' => issetVal($checkoutSession->customer_details->name),
-            'phone' => issetVal($checkoutSession->customer_details->phone),
-            'customer' => $checkoutSession->customer,
-            'currency' => $checkoutSession->currency,
-            'payment_status' => $checkoutSession->payment_status,
-            'status' => $checkoutSession->status,
-            'expires_at' => $expires_at
-        ];
-
-        $subscription  = Auth::user()->agencySubscriptions()->updateOrCreate(
-            [
-                'subscription_id' => $checkoutSession->subscription,
-                'invoice' => $checkoutSession->invoice
-            ],
-            $subscriptionData
-        );
-
-        $user = Auth::user();
-        $user->stripe_id = $customerID;
-        $user->save();
-        $pro_plan = PaymentPlan::where('title', 'Scale')->first();
-        if ($subscriptionData['plan_id'] != $pro_plan->id) {
-            $user->agency->feature()->updateOrCreate(
-                [
-                    'agency_id' => $user->agency->id
-                ],
-                [
-                    'is_white_label_enabled' => false,
-                    'user_id' => $user->id
-                ]
-            );
-        }
-        $this->paymentMailService->subscriptionNotification($subscription);
-        return view('stripe.success', compact('session'));
-    }
-
-    public function error($plan = null)
-    {
-        if (request()->has('session_id')) {
-            $checkoutSession = Auth::user()->stripe()->checkout->sessions->retrieve(request('session_id'));
-            $amount = Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency);
-            $this->paymentMailService->subscriptionFailedNotification($plan, $amount);
-        }
-        return view('stripe.error');
     }
 
     public function cancelSubscription(Request $request)
