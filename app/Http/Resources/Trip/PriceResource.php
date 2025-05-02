@@ -28,7 +28,7 @@ class PriceResource extends JsonResource
                 'sellingPrice'         => $this->selling_price ?? null,
                 'sellingType'          => $this->selling_type,
                 'crossedPrice'         => $this->crossed_price,
-                'minPax'               => $this->min_pax == 0 ? null : $this->min_pax,
+                'minPax'               => $this->min_pax,
                 'maxPax'               => $this->max_pax,
                 'groupDiscountType'    => $this->group_discount_type,
                 'groupDiscountEnabled' => $this->has_group_discount === 1,

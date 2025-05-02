@@ -67,7 +67,7 @@
                             {{ $translations['Travellers'] }}
                             <span class="text-alert-red hidden error-element text-[14px] font-normal  items-start my-2 scroll-mt-12" id="traveller-count-error">
                                     <span
-                                        class="error-message-label">Please select at least one traveller</span>
+                                        class="error-message-label">{{ $translations['Please select at least 1 traveller.'] }}</span>
                                 </span>
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
