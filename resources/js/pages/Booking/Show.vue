@@ -416,15 +416,16 @@ const toggleDeleteModal = () => {
 
 const deleteCurrentBooking = async () => {
     isDeleting.value = true;
-    const response = await deleteBooking(location.params.slug as string);
-    if(response.status == 200) {
-        showDeleteModal.value = false;
-        toast.success("Booking deleted successfully");
-        router.push({ name: "booking-report" });
-    } else {
+    try {
+        await deleteBooking(location.params.slug as string);
+            showDeleteModal.value = false;
+            toast.success("Booking deleted successfully");
+            router.push({ name: "booking-report" });
+    } catch (error) {
         toast.error("Error deleting booking");
+    } finally {
+        isDeleting.value = false;
     }
-    isDeleting.value = false;
 }
 </script>
 
@@ -873,6 +874,8 @@ const deleteCurrentBooking = async () => {
 
                                 <!-- Add-ons Details -->
                                 <div class="mt-12" v-if="add_ons.length > 0">
+                                        <pre>{{ add_ons }}</pre>
+
                                     <h3 class="text-xl">Add-ons Details</h3>
 
                                     <div
@@ -945,6 +948,7 @@ const deleteCurrentBooking = async () => {
                                 </div>
 
                                 <!-- Room Details -->
+                                 <pre>{{rooms}}</pre>
                                 <div class="mt-12" v-if="rooms.length > 0">
                                     <h3 class="text-xl">Rooms Details</h3>
 
