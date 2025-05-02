@@ -97,7 +97,7 @@
                                                 {{ $keeping->accountable->label=='Adult' ? $translations['Adult'] : ($keeping->accountable->label=='Child' ? $translations['Child'] : $keeping->accountable->label) }}:
                                                 {{ $keeping->quantity }} x
                                                 {{ $currency }}{{ $keeping->base_price }}
-                                                @if ($booking->discount > 0)
+                                                @if ($booking->discount > 0 && $keeping->base_price > 0)
                                                     {{--
                                                         <span class="text-alert-green block">
                                                         ({{ abs(ceil(($keeping->discount_amount / $keeping->base_price) * 100)) }}%
