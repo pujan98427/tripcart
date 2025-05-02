@@ -85,7 +85,10 @@ class StripeCheckoutController extends Controller
         if ($subscribed && $subscribed->subscription_id) {
             try {
                 $stripeSub = \Stripe\Subscription::retrieve($subscribed->subscription_id);
-
+                if($stripeSub->status === 'active' && $stripeSub->items->data[0]->price->id == $priceKey){
+                    $subscribed->update(['expires_at' => date('Y-m-d H:i:s', $stripeSub->current_period_end)]);
+                    return redirect(route('stripe-checkout-success') . '?subscription_id=' . $stripeSub->id);
+                }
                 // Check if the subscription is active and the price is different
                 if ($stripeSub->status === 'active' && $stripeSub->items->data[0]->price->id !== $priceKey) {
                     // Update the subscription with the new price and proration behavior
