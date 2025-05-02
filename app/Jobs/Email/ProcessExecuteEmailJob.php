@@ -11,7 +11,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 
-class ProcessExecuteEmailJob implements ShouldQueue
+class ProcessExecuteEmailJob implements ShouldQueue, ShouldBeUnique
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
@@ -46,5 +46,10 @@ class ProcessExecuteEmailJob implements ShouldQueue
     {
         $this->entry->is_pending = 0;
         $this->entry->save();
+    }
+
+    public function uniqueId()
+    {
+        return $this->entry->id;
     }
 }
