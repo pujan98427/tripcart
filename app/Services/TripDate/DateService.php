@@ -53,12 +53,16 @@ class DateService extends RepeatDateService
                 'prices.tripPackage:id,slug',
                 'trip:id,slug,type,package_type',
                 'trip.defaultCategoryPrice',
-                'defaultCategoryPrice:id,selling_price,crossed_price,group_discount_type,trip_date_id',
-                'defaultCategoryPrice.groupDiscounts:id,price,group_name',
             ])
             ->where('trip_id', $id)
             ->where('starting_at', '<=', now()->addMonths(config('travel-saas-agent.trip_date_allowed_months')))
             ->get();
+
+        $primaryCategoryId = $trip->primary_trip_price_category_id;
+
+        $dates->each(function ($tripDate) use ($primaryCategoryId) {
+            $tripDate->defaultCategoryPrice = $tripDate->prices->firstWhere('trip_price_category_id', $primaryCategoryId);
+        });
 
 //        static::$dates = $dates;
 
