@@ -209,6 +209,8 @@ interface Booking {
     discount_on_full_payment: null;
 }
 
+const statusOptions = ref(["Completed", "Pending", "Partail Paid"]);
+
 const bookingForm = ref<Booking>({
     booking_id: 0,
     package_name: "",
@@ -1375,14 +1377,21 @@ const deleteRow = (type: string, index: number) => {
                                         </div>
                                     </div>
                                     <div
-                                        class="flex items-center text-base-100 font-semibold justify-between mt-2"
+                                        class="text-base-100 font-semibold mt-2"
                                     >
-                                        <p class="">Status:</p>
-                                        <select name="status" id="status" v-model="bookingForm.status" class="w-full text-tc_sm">
-                                            <option value="Completed" selected>Completed</option>
-                                            <option value="Pending">Pending</option>
-                                            <option value="Partail Paid">Partail Paid</option>
-                                        </select>
+                                    <!-- Make completed as default value -->
+                                        <label for="status" class="text-sm font-semibold my-4 block">Status:</label>
+                                        <v-select
+                                            v-model="bookingForm.status"
+                                            class="  w-full"
+                                            :options="statusOptions"
+                                            clearable
+                                            label="status"
+                                            selectOnTab
+                                            placeholder="Choose Status"
+                                            :value="'Completed'"
+                                        >
+                                        </v-select>
                                     </div>
                                 </div>
                             </div>
