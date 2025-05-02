@@ -4,7 +4,6 @@ import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { createToaster } from "@/toast";
@@ -14,40 +13,29 @@ import "@vuepic/vue-datepicker/dist/main.css";
 import Input from "@/components/Input.vue";
 import UserSvg from "@/svgs/UserSvg.vue";
 import Button from "@/components/Button.vue";
-import Api from "@/services/Api.ts";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import ValidationError from "@/components/ValidationError.vue";
-import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
-import Checkbox from "@/components/CheckBox.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
-import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import { useSeoStore } from "@/store/seo.store.ts";
-import Modal from "@/components/Modal.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import AlertBox from "@/components/AlertBox.vue";
-import DeleteModal from "@/components/DeleteModal.vue";
 import { fetchBasicTours } from "@/services/trip";
 
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
 const location = useRoute();
 const router = useRouter();
-const toast = createToaster();
-const showDeleteModal = ref(false);
 
 const editable = ref(false);
 const paymentComplete = ref(true);
 const roundOffDiscount = ref(0);
-const showMarkAsCompleteModal = ref(false);
 const nationalities = ref([]);
 const booking_fee = ref<BookingFee>([]);
 const currency = authStore.user.agency.currency;
 const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
 const price_details = ref<PriceDetails[]>([]);
 const price_categories = ref<PriceCategories[]>([]);
-const isDeleting = ref(false);
 const trips = ref([]);
 
 const booking = ref<Booking>({
@@ -696,7 +684,7 @@ const deleteRow = (type: string, index: number) => {
                                                     >
                                                     <Input
                                                         v-model="
-                                                            bookingForm.price_per_traveller
+                                                            bookingForm.travelers.price_per_traveller
                                                         "
                                                         placeholder="$100"
                                                         class="w-full min-h-[54px] border-transparent"
@@ -1244,18 +1232,6 @@ const deleteRow = (type: string, index: number) => {
                                         <div
                                             class="space-y-1.5"
                                         >
-                                            <div
-                                                class="flex text-sm justify-between gap-3"
-                                            >
-                                                <label class="basis-[135px] text-base-70 "
-                                                >Package:</label
-                                                >
-                                                <strong class="flex-1">
-                                                    {{
-                                                        bookingForm.package_name
-                                                    }}
-                                                </strong>
-                                            </div>
                                             <div  class="space-y-1.5"  v-if="bookingForm.trip?.type == 'single day'">
                                                 <div
                                                     class="flex text-sm justify-between gap-3"
@@ -1313,7 +1289,7 @@ const deleteRow = (type: string, index: number) => {
                                                     >
                                                 </div>
                                             </div>
-                                            <div v-else class="space-y-1.5">
+                                            <div class="space-y-1.5">
                                                 <div
                                                     class="flex text-sm justify-between gap-3"
                                                 >
@@ -1371,26 +1347,15 @@ const deleteRow = (type: string, index: number) => {
                                                     <label class="text-sm block font-semibold">
                                                         Traveller(s):
                                                     </label>
-                                                    <div v-for="(price_detail, index) in price_details" :key="index"
+                                                    <div
                                                         class="flex justify-between items-center gap-4">
                                                         <span class="block mt-1 flex-1 text-sm text-[rgb(var(--base-color-70))]">
-                                                        {{ price_detail.label }}: {{ price_detail.quantity }} x
+                                                        {{ bookingForm.travelers.total }} x
                                                         {{ currency }}
-                                                        {{ price_detail.price}}
-                                                        <span
-                                                            v-if="price_detail.discount > 0"
-                                                            class="bg-alert-green py-[1px] inline-block px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
-                                                        >
-                                                            <span v-if="roundOffDiscount == 0">
-                                                                {{ parseFloat(Number((price_detail.discount / (price_detail.base_price + price_detail.discount)) * 100).toFixed(2)) }}% Off
-                                                            </span>
-                                                            <span v-else>
-                                                                {{ Math.ceil(Number((price_detail.discount / (price_detail.base_price + price_detail.discount)) * 100)) }}% Off
-                                                            </span>
-                                                        </span>
+                                                        {{ bookingForm.travelers?.price_per_traveller}}
                                                         </span>
                                                         <strong class="font-semibold text-base-100 text-sm">
-                                                            {{ currency }}{{ price_detail.price * price_detail.quantity }}
+                                                            {{ currency }}{{  bookingForm.travelers.total * bookingForm.travelers?.price_per_traveller }}
                                                         </strong>
                                                     </div>
                                                 </p>
@@ -1493,51 +1458,6 @@ const deleteRow = (type: string, index: number) => {
                                                 <option value="Partail Paid">Partail Paid</option>
                                             </select>
                                         </div>
-                                        
-
-                                        <div>
-                                            <div class="my-3 border-base-30 border-b"></div>
-                                            <div
-                                                class="flex items-center text-base-100 justify-between mt-2"
-                                            >
-                                                <p class="text-sm text-base-70">Paid Amount</p>
-                                                <p class=" font-semibold ">
-                                                    {{ currency }}{{ bookingForm.payment.paid }}
-                                                </p>
-                                            </div>
-                                            <div
-                                                v-if="payment.due_amount > 0"
-                                                class="flex items-center text-base-100 justify-between mt-2"
-                                            >
-                                                <p class="text-sm text-base-70">Amount Due</p>
-                                                <p class=" font-semibold ">
-                                                    {{ currency }}{{ payment.due_amount }}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div v-if="!paymentComplete" class="mt-6 px-4">
-                                        <button @click="showMarkAsCompleteModal = !showMarkAsCompleteModal"
-                                                class="bg-secondary-100 inline-flex gap-3 hover:opacity-90 items-center text-white pl-2 pr-6 py-2 text-lg rounded-full"
-                                        >
-                                            <span
-                                                class="w-12 h-12 bg-white text-secondary-100 rounded-full flex items-center justify-center"
-                                            >
-                                                <svg
-                                                    width="24"
-                                                    height="24"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                >
-                                                    <path
-                                                        d="M0.818848 11.7609C4.16338 15.3797 7.40619 18.6375 10.5234 22.7578C13.9124 16.0172 17.3812 9.25312 23.1046 1.92796L21.5624 1.22156C16.7296 6.34687 12.9749 11.1984 9.71244 16.9641C7.44369 14.9203 3.77713 12.0281 1.53838 10.5422L0.818848 11.7609Z"
-                                                        fill="currentcolor"
-                                                    />
-                                                </svg>
-                                            </span>
-                                            Mark Payment Complete
-                                        </button>
                                     </div>
                                 </div>
                             </div>
@@ -1545,57 +1465,6 @@ const deleteRow = (type: string, index: number) => {
                     </div>
                 </div>
             </section>
-            <Modal v-if="showMarkAsCompleteModal"
-                   class=""
-                   :max-height="'max-height-auto'"
-                   :maxWidth="'max-w-[537px]'"
-                   :overflow-true="'overflow-y-hidden'"
-                   title=""
-                   @closeModal="closeCompletedModal"
-            >
-                <div class="text-center">
-                    <span
-                        class="w-12 h-12 mx-auto text-white bg-secondary-100 rounded-full flex items-center justify-center"
-                    >
-                        <svg
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-                            <path
-                                d="M0.818848 11.7609C4.16338 15.3797 7.40619 18.6375 10.5234 22.7578C13.9124 16.0172 17.3812 9.25312 23.1046 1.92796L21.5624 1.22156C16.7296 6.34687 12.9749 11.1984 9.71244 16.9641C7.44369 14.9203 3.77713 12.0281 1.53838 10.5422L0.818848 11.7609Z"
-                                fill="currentcolor"
-                            />
-                        </svg>
-                    </span>
-                    <h3 class="mt-4 text-xl">Mark This Payment Complete</h3>
-                    <p class="mt-3 text-base-70">
-                        By confirming, you acknowledge that this payment will be
-                        marked as complete and cannot be reversed. Please ensure
-                        all details are accurate before proceeding. Are you
-                        certain you want to finalize this action?
-                    </p>
-                    <div class="mt-6">
-                        <Button :disabled="loading" @click.once="markAsComplete">
-                            <spinner-svg1
-                                v-if="loading"
-                                class="mr-1 inline mb-0.5"
-                            />
-                            Confirm!
-                        </Button>
-                    </div>
-                </div>
-            </Modal>
-            <DeleteModal
-                v-if="showDeleteModal"
-                :submitting="isDeleting"
-                @confirm-delete="deleteCurrentBooking"
-                @cancel-delete="
-                    showDeleteModal = false;
-                "
-            />
         </main>
     </Layout>
 </template>
