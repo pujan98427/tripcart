@@ -769,7 +769,7 @@
                             <span class="inline-block mr-2 align-middle">
                                 <x-svgs.ErrorSvg />
                             </span>
-                            <span class="error-message-label">Please select at least one traveller</span>
+                            <span class="error-message-label">{{ $translations['Please select at least 1 traveller.'] }}</span>
                         </span>
                         <div class="border-t border-base-30 mt-4 pt-4"></div>
                     </div>
