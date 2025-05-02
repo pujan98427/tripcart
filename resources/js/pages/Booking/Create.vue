@@ -323,26 +323,6 @@ const fetchTours = async () => {
         trips.value = [];
     }
 };
-
-async function fetchBooking(): void {
-    try {
-        const response = await getBookingBySlug(location.params.slug);
-        booking.value = response.data.data.booking;
-        nationalities.value = response.data.data.nationalities;
-        add_ons.value = response.data.data.extra_services;
-        rooms.value = response.data.data.rooms;
-        booking_fee.value = response.data.data.booking_fee;
-        currency.value = response.data.data.currency;
-        price_details.value = response.data.data.price_details;
-        price_categories.value = response.data.data.price_categories;
-        paymentComplete.value = response.data.data.booking.is_payment_settled;
-        roundOffDiscount.value = response.data.data.round_off_discount;
-        payment.value = (response.data.data.booking.payment?.id) ? response.data.data.booking.payment : response.data.data.booking.incompletepayment;
-    } catch (error) {
-        toast.error(error.response.data.message);
-    }
-}
-
 const addTraveller = (count: number): void => {
     bookingForm.value.travelers.list = [];
     for(let i = 0; i < count; i++) {
@@ -366,65 +346,6 @@ const addTraveller = (count: number): void => {
         });
     }
 
-    //update total costs and no of traveller
-    bookingForm.value.payment.total = add_ons.value
-        .map((add_on) => add_on.cost)
-        .reduce((acc, cost) => acc + cost, 0);
-
-    price_categories.value.forEach((category) => {
-        const group_discounts = bookingForm.value.trip.group_discounts[category.id];
-        Object.entries(price_details.value).forEach((entry) => {
-            const [key, detail] = entry;
-            if (category.slug == "adult" && key == "adult") {
-                price_details.value[category.slug].quantity =
-                    bookingForm.value.travelers.list.filter(
-                        (traveller) => traveller[key]
-                    ).length;
-
-                // adjust group discounts if available
-                if (
-                    group_discounts != undefined &&
-                    price_details.value[category.slug] != undefined
-                ) {
-                    group_discounts.forEach((discount) => {
-                        if (
-                            price_details.value[category.slug].quantity >=
-                            discount.min
-                        ) {
-                            detail.price = discount.price;
-                        }
-                    });
-                }
-
-                detail.cost = detail.quantity * detail.price;
-                bookingForm.value.payment.total += detail.quantity * detail.price;
-            }
-            if (category.slug == "child" && key == "child") {
-                price_details.value[category.slug].quantity =
-                    bookingForm.value.travelers.list.filter(
-                        (traveller) => traveller[key]
-                    ).length;
-
-                // adjust group discounts if available
-                if (
-                    group_discounts != undefined &&
-                    price_details.value[category.slug] != undefined
-                ) {
-                    group_discounts.forEach((discount) => {
-                        if (
-                            price_details.value[category.slug].quantity >=
-                            discount.min
-                        ) {
-                            detail.price = discount.price;
-                        }
-                    });
-                }
-
-                detail.cost = detail.quantity * detail.price;
-                bookingForm.value.payment.total += detail.quantity * detail.price;
-            }
-        });
-    });
 };
 
 onMounted(() => {
@@ -712,7 +633,7 @@ const deleteRow = (type: string, index: number) => {
                                                 Traveller {{ index + 1 }}
                                                 <template
                                                     v-if="!traveller.is_newly_added"
-                                                >({{ index == 0 ? "Lead Traveller" : traveller.category }})</template>
+                                                >{{ index == 0 ? "(Lead Traveller)" : "" }}</template>
                                             </h4>
                                             <div class="">
                                                 <label class="font-semibold">
@@ -1018,6 +939,7 @@ const deleteRow = (type: string, index: number) => {
                                                             type="number"
                                                             class="min-h-[56px]"
                                                             v-model="add_on.quantity"
+                                                            min="1"
                                                         />
                                                     </td>
 
@@ -1029,6 +951,7 @@ const deleteRow = (type: string, index: number) => {
                                                             type="number"
                                                             class="min-h-[56px]"
                                                             v-model="add_on.cost"
+                                                            min="1"
                                                         />
                                                     </td>
                                                     <td>
@@ -1114,6 +1037,7 @@ const deleteRow = (type: string, index: number) => {
                                                             type="number"
                                                             class="min-h-[56px]"
                                                             v-model="room.quantity"
+                                                            min="1"
                                                         />
                                                     </td>
 
@@ -1125,6 +1049,7 @@ const deleteRow = (type: string, index: number) => {
                                                             type="number"
                                                             class="min-h-[56px]"
                                                             v-model="room.cost"
+                                                            min="1"
                                                         />
                                                     </td>
                                                     <td>
@@ -1448,16 +1373,16 @@ const deleteRow = (type: string, index: number) => {
                                                 {{ currency }}{{ bookingForm.payment.total }}
                                             </p>
                                         </div>
-                                        <div
-                                            class="flex items-center text-base-100 font-semibold justify-between mt-2"
-                                        >
-                                            <p class="">Status:</p>
-                                            <select name="status" id="status" v-model="bookingForm.status" class="w-full text-tc_sm">
-                                                <option value="Completed" selected>Completed</option>
-                                                <option value="Pending">Pending</option>
-                                                <option value="Partail Paid">Partail Paid</option>
-                                            </select>
-                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex items-center text-base-100 font-semibold justify-between mt-2"
+                                    >
+                                        <p class="">Status:</p>
+                                        <select name="status" id="status" v-model="bookingForm.status" class="w-full text-tc_sm">
+                                            <option value="Completed" selected>Completed</option>
+                                            <option value="Pending">Pending</option>
+                                            <option value="Partail Paid">Partail Paid</option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
