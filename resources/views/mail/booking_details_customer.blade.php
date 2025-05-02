@@ -13,7 +13,7 @@
                     <span class="block text-base-70 text-sm mt-1 w-2/4">
                         {{ $keeping->accountable->label }}: {{ $keeping->quantity }} x
                         {{ $currency }}{{ $keeping->base_price }}
-                        @if ($booking->discount > 0)
+                        @if ($booking->discount > 0 && $keeping->base_price > 0)
                             <span class="text-alert-green block">
                                 {{ roundOff(($keeping->discount_amount / ($keeping->base_price + $keeping->discount_amount)) * 100, $booking->agency) }}%
                                 Off
