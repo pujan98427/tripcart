@@ -302,15 +302,18 @@ class EmailTemplateFormattingService
             }
         }
         try {
-            $mailer = new Mailer(
-                'dynamic_smtp',
-                app('view'),
-                $smtpTransport,
-                app('events')
-            );
-            \Log::info($mailer);
-            $mailer->to($sender_information['to_email'])
-            ->send(new MasterEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
+            if ($userIntegration && $userIntegration->integration_type == 'other') {
+                $mailer = new Mailer(
+                    'dynamic_smtp',
+                    app('view'),
+                    $smtpTransport,
+                    app('events')
+                );
+                $mailer->to($sender_information['to_email'])
+                ->send(new MasterEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
+            }else{
+                throw new \Exception("Other smtp integration not found");
+            }
         } catch (\Throwable $th) {
             \Log::info($th->getMessage());
         }

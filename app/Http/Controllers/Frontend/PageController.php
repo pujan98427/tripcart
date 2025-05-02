@@ -374,18 +374,22 @@ class PageController extends Controller
                         $smtpTransport->setPassword($mail_config['password']);
                     }
                 }
-                $mailer = new Mailer(
-                    'dynamic_smtp',
-                    app('view'),
-                    $smtpTransport,
-                    app('events')
-                );
-                $mailer->to($customFormSetting->admin_notification_to_address)->send(new CustomFormAdmin(
-                    $customFormSetting,
-                    $request->except(['pageable_id', 'pageable_type']),
-                    $agency,
-                    $customFormFields
-                ));
+                if ($userIntegration && $userIntegration->integration_type == 'other') {
+                    $mailer = new Mailer(
+                        'dynamic_smtp',
+                        app('view'),
+                        $smtpTransport,
+                        app('events')
+                    );
+                    $mailer->to($customFormSetting->admin_notification_to_address)->send(new CustomFormAdmin(
+                        $customFormSetting,
+                        $request->except(['pageable_id', 'pageable_type']),
+                        $agency,
+                        $customFormFields
+                        ));
+                }else{
+                    throw new \Exception("Other smtp integration not found");
+                }
             }
         } catch (\Exception $exception) {
             Log::channel('mail')->error($exception);
