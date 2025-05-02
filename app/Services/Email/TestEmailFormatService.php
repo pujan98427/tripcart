@@ -175,6 +175,7 @@ class TestEmailFormatService
             $smtpTransport,
             app('events')
         );
+        \Log::info($mailer);
         $mailer->to($testEmail ?? $sender_information['to_email'])
             ->send(new TestSequenceEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
     }
