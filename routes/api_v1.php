@@ -586,8 +586,10 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         });
     Route::controller(CustomBookingController::class)->prefix('custom-bookings')->group(function () {
         Route::post('/update-traveller/{booking_code}', 'updateBookingDetails');
+        Route::post('/multi-delete', 'multiDeleteCustomBooking');
         Route::post('/{payment_type}', 'store');
         Route::post('/{payment_type}/{booking_code}', 'update');
+        Route::delete('/{slug}', 'deleteBookingBySlug');
     });
     Route::prefix('coupon')->group(function () {
         Route::get('/list', [CouponController::class, 'index']);

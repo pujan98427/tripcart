@@ -9,6 +9,7 @@ import { createToaster } from "@/toast";
 import {
     getBookingBySlug,
     updateCustomBookingDetails,
+    deleteCustomBookingBySlug,
 } from "@/services/custom-booking";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
@@ -26,6 +27,7 @@ import { useAuthStore } from "@/store/useAuthStore.ts";
 import { useSeoStore } from "@/store/seo.store.ts";
 import AlertBox from "@/components/AlertBox.vue";
 import { CustomBooking } from "@/services/custom-booking/types";
+import DeleteModal from "@/components/DeleteModal.vue";
 
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
@@ -35,7 +37,8 @@ const router = useRouter();
 const toast = createToaster();
 const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
 const editable = ref(false);
-
+const showDeleteModal = ref(false);
+const isDeleting = ref(false);
 const booking = ref<CustomBooking>({
     source: {
         booking_code: "",
@@ -148,6 +151,24 @@ const time24to12 = (time24) => {
 
     return `${hours}:${minutes} ${ampm}`;
 };
+
+const toggleDeleteModal = () => {
+    showDeleteModal.value = !showDeleteModal.value;
+}
+
+const deleteCurrentBooking = async () => {
+    isDeleting.value = true;
+    try{
+        await deleteCustomBookingBySlug(location.params.code as string);
+        showDeleteModal.value = false;
+        toast.success("Deleted successfully");
+        router.push({ name: "custom-booking" });
+    } catch (error) {
+        toast.error("Error deleting booking");
+    } finally {
+        isDeleting.value = false;
+    }
+}
 </script>
 
 <template>
@@ -201,6 +222,14 @@ const time24to12 = (time24) => {
                                     />
                                     Save
                                 </Button>
+                                <Button
+                                    :outline="false"
+                                    @click="toggleDeleteModal"
+                                    danger="true"
+                                >
+                                    Delete
+                                </Button
+                                >
                             </div>
                         </div>
                         <div
@@ -748,6 +777,14 @@ const time24to12 = (time24) => {
                 </div>
             </section>
         </main>
+        <DeleteModal
+            v-if="showDeleteModal"
+            :submitting="isDeleting"
+            @confirm-delete="deleteCurrentBooking"
+            @cancel-delete="
+                showDeleteModal = false;
+            "
+        />
     </Layout>
 </template>
 <style lang="scss">
