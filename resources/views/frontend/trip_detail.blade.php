@@ -583,8 +583,9 @@
                         </button>
                     </div>
 
+                    <div class="border-b border-[rgb(var(--base-color-30))]  mb-4"></div>
+
                     @if ($packages && count($packages) && $tripType == 'single day')
-                        <div class="border-b border-[rgb(var(--base-color-30))] mb-4"></div>
                         <div class="">
                             <label class="text-tc_sm px-8 font-semibold text-[rgb(var(--base-color-100))]">
                                 {{ $translations['Choose a Package'] }}:
@@ -618,10 +619,11 @@
                                 @endforeach
                             </div>
                         </div>
+                        <div class="border-b border-[rgb(var(--base-color-30))] mx-8 mt-4 mb-2"></div>
                     @endif
 
 
-                    <div class="border-b border-[rgb(var(--base-color-30))] mx-8 mt-4 mb-2"></div>
+
                     <div class="px-8 space-y-2">
                         <template x-for="(category, index) in categories" :key="index">
                             <div class="flex items-center justify-between">
@@ -763,6 +765,12 @@
                         </template>
                     </div>
                     <div class="px-8">
+                         <span class="text-alert-red error-element text-[14px] font-normal items-start my-2 scroll-mt-12 hidden" id="traveller-count-error">
+                            <span class="inline-block mr-2 align-middle">
+                                <x-svgs.ErrorSvg />
+                            </span>
+                            <span class="error-message-label">Please select at least one traveller</span>
+                        </span>
                         <div class="border-t border-base-30 mt-4 pt-4"></div>
                     </div>
                     <div class=" px-8">
@@ -862,6 +870,7 @@
                     </template>
                     <div class="px-8 mt-5">
                         <a aria-label="link" :href="getBookingLink()"
+                            @click.prevent="validateTravellers() ? window.location.href = getBookingLink() : null"
                             class="w-full px-6 py-3 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                             :class="{
                                 'cursor-not-allowed opacity-50': !selectedDate || (timeSlots.length &&
@@ -1010,12 +1019,29 @@
                         this.$dispatch('counter-event-updated', this.counterEvent);
                     }
                 },
+                validateTravellers() {
+                    // Check if at least one traveller is selected
+                    const totalTravellers = Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0);
+                    const errorElement = document.getElementById('traveller-count-error');
+
+                    if (totalTravellers <= 0) {
+                        // Show error
+                        errorElement.classList.remove('hidden');
+                        errorElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        return false;
+                    } else {
+                        // Hide error if travellers are selected
+                        errorElement.classList.add('hidden');
+                        return true;
+                    }
+                },
                 getBookingLink() {
-                    if (this.booking && (!this.timeSlots.length || (this.timeSlots.length && this.bookingTime !==
-                        'Time'))) {
+                    if (this.booking && (!this.timeSlots.length || (this.timeSlots.length && this.bookingTime !== 'Time'))) {
                         const counterEventQuery = encodeURIComponent(JSON.stringify(this.counterEvent));
-                        let url =
-                            `${this.booking}${this.bookingTime !== 'Time' ? `&time=${this.bookingTime}` : ''}&counters=${counterEventQuery}`;
+                        let url = `${this.booking}${this.bookingTime !== 'Time' ? `&time=${this.bookingTime}` : ''}&counters=${counterEventQuery}`;
 
                         // Access the selectedPackage from Alpine store
                         const selectedPackage = Alpine.store('packageStore').selectedPackage;

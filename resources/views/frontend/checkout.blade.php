@@ -58,13 +58,17 @@
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
                 <div class="flex-1 space-y-8">
                     <div
-                        class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
+                        class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))] ">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))] text-tc_sm text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
+                                class="bg-[rgb(var(--primary-color-100))] text-tc_sm align-middle text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
                             {{ $translations['Travellers'] }}
+                            <span class="text-alert-red hidden error-element text-[14px] font-normal  items-start my-2 scroll-mt-12" id="traveller-count-error">
+                                    <span
+                                        class="error-message-label">Please select at least one traveller</span>
+                                </span>
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
@@ -442,6 +446,24 @@
         }
         function validationCheck() {
             const container = document.getElementById('checkout-container');
+
+            // Check if at least one traveller is selected
+            const totalTravellers = parseInt(document.getElementById('total-traveller')?.innerHTML || '0', 10);
+            const travellerCountError = document.getElementById('traveller-count-error');
+
+            if (totalTravellers <= 0) {
+                // Show error and scroll to it
+                travellerCountError.classList.remove('hidden');
+                travellerCountError.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                return true; // Has errors
+            } else {
+                // Hide error if travellers are selected
+                travellerCountError.classList.add('hidden');
+            }
+
             // Select all input and select elements except those with id starting with 'accommodation_'
             const elements = Array.from(
                 container.querySelectorAll('input, select'),
