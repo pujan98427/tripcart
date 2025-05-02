@@ -144,10 +144,13 @@ class StripeCheckoutController extends Controller
         $customerID = $checkoutSession->customer;
         $customer = $this->stripe->customers->retrieve($customerID);
         $plan = PaymentPlan::find($customer->metadata->plan_id);
-        
+
+        // Get the customer's latest invoice
+        $invoices = $this->stripe->invoices->all(['customer' => $customerID, 'limit' => 1]);
+        $latestInvoice = $invoices->data[0];
         $session = [
             'date' => Carbon::createFromTimestamp($checkoutSession->created),
-            'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency),
+            'amount' => Cashier::formatAmount($latestInvoice->amount_paid, $latestInvoice->currency),
             'plan_id' => sha1(auth()->user()->agency_id),
             'plan_name' => $plan->title . ' - ' . (str_contains($customer->metadata->stripe_string, 'monthly') ? 'Monthly' : 'Annual'),
         ];
@@ -158,14 +161,14 @@ class StripeCheckoutController extends Controller
             $subscription = Subscription::retrieve($checkoutSession->subscription);
             $expires_at = Carbon::createFromTimestamp($subscription->current_period_end);
         }
-
+        
         // Store the subscription data in your database
         $subscriptionData = [
             'user_id' => auth()->user()->id,
             'plan_id' => issetVal($customer->metadata->plan_id),
             'stripe_string' => issetVal($customer->metadata->stripe_string),
             'mode' => $checkoutSession->mode,
-            'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency),
+            'amount' => Cashier::formatAmount($latestInvoice->amount_paid, $latestInvoice->currency),
             'email' => issetVal($checkoutSession->customer_details->email),
             'name' => issetVal($checkoutSession->customer_details->name),
             'phone' => issetVal($checkoutSession->customer_details->phone),
@@ -175,12 +178,11 @@ class StripeCheckoutController extends Controller
             'status' => $checkoutSession->status,
             'expires_at' => $expires_at
         ];
-
         // Update or create the subscription record in your database
         $subscription = Auth::user()->agencySubscriptions()->updateOrCreate(
             [
                 'subscription_id' => $checkoutSession->subscription,
-                'invoice' => $checkoutSession->invoice
+                'invoice' => $latestInvoice->id
             ],
             $subscriptionData
         );
