@@ -156,6 +156,7 @@ watch(
                 props.layout_settings[11] &&
                 props.layout_settings[11].fields &&
                 props.layout_settings[11].fields[1] &&
+                props.layout_settings[11].fields[1].features &&
                 props.layout_settings[11].fields[1].features.length) ||
             (props.layout_settings &&
                 props.layout_settings[10] &&
@@ -166,6 +167,7 @@ watch(
                 props.layout_settings[10] &&
                 props.layout_settings[10].fields &&
                 props.layout_settings[10].fields[1] &&
+                props.layout_settings[10].fields[1].features &&
                 $props.layout_settings[10].fields[1].features.length) ||
             (props.layout_settings &&
                 props.layout_settings[9] &&
@@ -175,6 +177,7 @@ watch(
                 props.layout_settings[9].fields[0].value == true) ||
             (builderStore.userBlockLayouts[0].layout_settings &&
                 builderStore.userBlockLayouts[0].layout_settings[10] &&
+                builderStore.userBlockLayouts[0].layout_settings[10].value &&
                 builderStore.userBlockLayouts[0].layout_settings[10].value
                     .length)
         "
