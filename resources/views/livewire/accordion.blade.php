@@ -1,4 +1,9 @@
 <div class="accordion" x-data="{ open: false }" @state-show-all-faqs.window="open = $event.detail">
+<style>
+    .accordion-content :is(ul, ol) {
+        padding-left: 20px;
+    }
+</style>
     <div
         class="flex justify-between items-center gap-4 cursor-pointer accordion-title"
         @click="open = !open"
