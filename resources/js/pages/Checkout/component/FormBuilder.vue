@@ -740,10 +740,10 @@ const handleFieldMove = (evt) => {
             </div>
         </div>
         <div
-            class="col-span-5 bg-base-10 space-y-4 p-4 rounded-lg"
+            class="col-span-5 bg-base-10  p-4 rounded-lg"
             v-if="store.formRows.length > 0"
         >
-        <div class="sticky top-20">
+        <div class="sticky top-20 space-y-4">
             <nav aria-label="Tabs" class="-mb-px flex self-end">
                 <button
                     v-for="(item, index) in FieldElementsAttributes"
