@@ -13,6 +13,7 @@ import DeleteModal from "@/components/DeleteModal.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import Accordion from "@/components/Accordion.vue";
 import Editor from "@/components/Editor.vue";
+import { getSelectedTools } from "@/editorjs/editorTools.ts";
 import { saveGlobalFaq, getGlobalFaqs, deleteGlobalFaq } from "@/services/global-faq";
 const toast = createToaster();
 const loading = ref(false);
@@ -99,6 +100,7 @@ const saveFaqs = async () => {
     }
 };
 
+const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
 // Add FAQ section (placeholder for future implementation)
 const addNewFaqSection = () => {
     items.value.push({
@@ -263,6 +265,7 @@ defineExpose({
                                                                                     value,
                                                                                 )
                                                                         "
+                                                                        :tools="selectedEditorTools"
                                                                         placeholder="Provide an answer"
                                                                     />
                                                                 </div>
