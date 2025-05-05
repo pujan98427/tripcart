@@ -229,7 +229,7 @@
 
                             @foreach ($_nationalities as $nationality)
                                 <option
-                                    {{ (isset($oldData['person'][$traveller_index]['nationality']) && $oldData['person'][$traveller_index]['nationality'] == $nationality) ? 'selected' : '' }}>
+                                    {{ (isset($oldData['person'][$loop->parent->index]['nationality']) && $oldData['person'][$loop->parent->index]['nationality'] == $nationality) ? 'selected' : '' }}>
                                     {{ $nationality }}</option>
                             @endforeach
                         </select>
