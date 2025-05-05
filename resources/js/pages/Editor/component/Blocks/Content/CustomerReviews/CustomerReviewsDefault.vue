@@ -131,6 +131,7 @@ interface Style {
     reviewsPerRow: string;
     buttonType: string;
     sectionBackgroundColor: string;
+    textColor: string;
     paddingTop: string;
     paddingRight: string;
     paddingLeft: string;
@@ -159,76 +160,33 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     style_settings: null,
 });
 
+// Helper function to safely get values from props
+const getPropValue = (type: 'layout' | 'style', index: number, option?: string) => {
+    const settings = type === 'layout' ? props.layout_settings : props.style_settings;
+    if (!settings || !settings[index]) return null;
+    
+    if (option && settings[index].options) {
+        return settings[index].options[option]?.value;
+    }
+    return settings[index].value;
+};
+
 const styles = reactive<Style>({
-    reviewsPerRow:
-        props.layout_settings &&
-        props.layout_settings[4] &&
-        props.layout_settings[4].value
-            ? props.layout_settings[4].value
-            : 3,
-    buttonType:
-        props.style_settings &&
-        props.style_settings[0] &&
-        props.style_settings[0].options
-            ? props.style_settings[0].value
-            : "filled",
-    sectionBackgroundColor:
-        props.style_settings &&
-        props.style_settings[1] &&
-        props.style_settings[1].value
-            ? props.style_settings[1].value
-            : "#ffffff",
-    paddingTop:
-        props.style_settings &&
-        props.style_settings[2] &&
-        props.style_settings[2].options
-            ? props.style_settings[2].options["top"].value + "px"
-            : "24px",
-    paddingRight:
-        props.style_settings &&
-        props.style_settings[2] &&
-        props.style_settings[2].options
-            ? props.style_settings[2].options["right"].value + "px"
-            : "24px",
-    paddingLeft:
-        props.style_settings &&
-        props.style_settings[2] &&
-        props.style_settings[2].options
-            ? props.style_settings[2].options["left"].value + "px"
-            : "24px",
-    paddingBottom:
-        props.style_settings &&
-        props.style_settings[2] &&
-        props.style_settings[2].options
-            ? props.style_settings[2].options["bottom"].value + "px"
-            : "24px",
-    marginTop:
-        props.style_settings &&
-        props.style_settings[3] &&
-        props.style_settings[3].options
-            ? props.style_settings[3].options["top"].value + "px"
-            : "24px",
-    marginBottom:
-        props.style_settings &&
-        props.style_settings[3] &&
-        props.style_settings[3].options
-            ? props.style_settings[3].options["bottom"].value + "px"
-            : "24px",
+    reviewsPerRow: getPropValue('layout', 4) || 3,
+    buttonType: getPropValue('style', 0) || 'filled',
+    sectionBackgroundColor: getPropValue('style', 1) || '#ffffff',
+    textColor: getPropValue('style', 2) || '#111322',
+    paddingTop: (getPropValue('style', 3, 'top') || 24) + 'px',
+    paddingRight: (getPropValue('style', 3, 'right') || 24) + 'px',
+    paddingLeft: (getPropValue('style', 3, 'left') || 24) + 'px',
+    paddingBottom: (getPropValue('style', 3, 'bottom') || 24) + 'px',
+    marginTop: (getPropValue('style', 4, 'top') || 24) + 'px',
+    marginBottom: (getPropValue('style', 4, 'bottom') || 24) + 'px',
 });
 
 const layouts = reactive<Layout>({
-    noOfReviews:
-        props.layout_settings &&
-        props.layout_settings[3] &&
-        props.layout_settings[3].value
-            ? props.layout_settings[3].value
-            : 6,
-    reviewsPlatform:
-        props.layout_settings &&
-        props.layout_settings[2] &&
-        props.layout_settings[2].value
-            ? props.layout_settings[2].value
-            : [],
+    noOfReviews: getPropValue('layout', 3) || 6,
+    reviewsPlatform: getPropValue('layout', 2) || [],
 });
 
 watch(
@@ -237,72 +195,18 @@ watch(
         for (const key in platformReviews) {
             delete platformReviews[key];
         }
-        layouts.noOfReviews =
-            props.layout_settings &&
-            props.layout_settings[3] &&
-            props.layout_settings[3].value
-                ? props.layout_settings[3].value
-                : 6;
-        layouts.reviewsPlatform =
-            props.layout_settings &&
-            props.layout_settings[2] &&
-            props.layout_settings[2].value
-                ? props.layout_settings[2].value
-                : [];
-        styles.reviewsPerRow =
-            props.layout_settings &&
-            props.layout_settings[4] &&
-            props.layout_settings[4].value
-                ? props.layout_settings[4].value
-                : 3;
-        styles.sectionBackgroundColor =
-            props.style_settings &&
-            props.style_settings[1] &&
-            props.style_settings[1].value
-                ? props.style_settings[1].value
-                : "#ffffff";
-        styles.buttonType =
-            props.style_settings &&
-            props.style_settings[0] &&
-            props.style_settings[0].value
-                ? props.style_settings[0].value
-                : "filled";
-        styles.paddingTop =
-            props.style_settings &&
-            props.style_settings[2] &&
-            props.style_settings[2].options
-                ? props.style_settings[2].options["top"].value + "px"
-                : "24px";
-        styles.paddingRight =
-            props.style_settings &&
-            props.style_settings[2] &&
-            props.style_settings[2].options
-                ? props.style_settings[2].options["right"].value + "px"
-                : "24px";
-        styles.paddingLeft =
-            props.style_settings &&
-            props.style_settings[2] &&
-            props.style_settings[2].options
-                ? props.style_settings[2].options["left"].value + "px"
-                : "24px";
-        styles.paddingBottom =
-            props.style_settings &&
-            props.style_settings[2] &&
-            props.style_settings[2].options
-                ? props.style_settings[2].options["bottom"].value + "px"
-                : "24px";
-        styles.marginTop =
-            props.style_settings &&
-            props.style_settings[3] &&
-            props.style_settings[3].options
-                ? props.style_settings[3].options["top"].value + "px"
-                : "24px";
-        styles.marginBottom =
-            props.style_settings &&
-            props.style_settings[3] &&
-            props.style_settings[3].options
-                ? props.style_settings[3].options["bottom"].value + "px"
-                : "24px";
+        layouts.noOfReviews = getPropValue('layout', 3) || 6;
+        layouts.reviewsPlatform = getPropValue('layout', 2) || [];
+        styles.reviewsPerRow = getPropValue('layout', 4) || 3;
+        styles.sectionBackgroundColor = getPropValue('style', 1) || '#ffffff';
+        styles.textColor = getPropValue('style', 2) || '#111322';
+        styles.buttonType = getPropValue('style', 0) || 'filled';
+        styles.paddingTop = (getPropValue('style', 3, 'top') || 24) + 'px';
+        styles.paddingRight = (getPropValue('style', 3, 'right') || 24) + 'px';
+        styles.paddingLeft = (getPropValue('style', 3, 'left') || 24) + 'px';
+        styles.paddingBottom = (getPropValue('style', 3, 'bottom') || 24) + 'px';
+        styles.marginTop = (getPropValue('style', 4, 'top') || 24) + 'px';
+        styles.marginBottom = (getPropValue('style', 4, 'bottom') || 24) + 'px';
         filters.value.perPage = layouts.noOfReviews;
         fetchReviews();
     },
@@ -408,34 +312,29 @@ function changeTab(index: number) {
             --paddingLeft:{{styles.paddingLeft}};
             --marginTop:{{styles.marginTop}};
             --marginBottom:{{styles.marginBottom}};
+            --textColor:{{styles.textColor}};
         }
     </component>
     <div
         class="m-[var(--section-spacing)] md:mt-[var(--marginTop)] md:mb-[var(--marginBottom)] relative customer-reviews-section"
     >
         <div
-            class="bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:pt-[var(--paddingTop)] md:pb-[var(--paddingBottom)] md:pr-[var(--paddingRight)] md:pl-[var(--paddingLeft)] relative"
+            class="bg-[var(--sectionBackgroundColor)]  py-6 md:pt-[var(--paddingTop)] md:pb-[var(--paddingBottom)] md:pr-[var(--paddingRight)] md:pl-[var(--paddingLeft)] relative"
         >
             <div class="container-1320 mx-auto">
                 <h2
                     class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
-                    v-if="
-                        props.layout_settings &&
-                        props.layout_settings[0] &&
-                        props.layout_settings[0].value
-                    "
+                    :style="{ color: styles.textColor }"
+                    v-if="getPropValue('layout', 0)"
                 >
-                    {{ props.layout_settings[0].value }}
+                    {{ getPropValue('layout', 0) }}
                 </h2>
                 <p
                     class="mt-2 sm:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
-                    v-if="
-                        props.layout_settings &&
-                        props.layout_settings[1] &&
-                        props.layout_settings[1].value
-                    "
+                    :style="{ color: styles.textColor }"
+                    v-if="getPropValue('layout', 1)"
                 >
-                    {{ props.layout_settings[1].value }}
+                    {{ getPropValue('layout', 1) }}
                 </p>
             </div>
             <div
@@ -643,38 +542,16 @@ function changeTab(index: number) {
                     </TabPanels>
                 </TabGroup>
             </div>
-            <div class="mt-8 sm:mt-14 text-center max-w-[326px] w-full mx-auto">
+            <div class="mt-8 sm:mt-14 text-center max-w-[326px] w-full mx-auto" v-if="getPropValue('layout', 6)">
                 <a
-                    v-if="
-                        props.layout_settings &&
-                        props.layout_settings[4] &&
-                        props.layout_settings[4].value
-                    "
+                    v-if="getPropValue('layout', 5)"
                     class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
                     :class="
-                        props.style_settings &&
-                        props.style_settings[0] &&
-                        props.style_settings[0].value &&
-                        props.style_settings[0].value == 'filled'
+                        getPropValue('style', 0) === 'filled'
                             ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
                             : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
                     "
-                    :target="
-                        props.layout_settings &&
-                        props.layout_settings[6] &&
-                        props.layout_settings[6].value
-                            ? '_blank'
-                            : '_self'
-                    "
-                    :href="
-                        props.layout_settings &&
-                        props.layout_settings[6] &&
-                        props.layout_settings[6].value
-                            ? props.layout_settings[6].value
-                            : 'javascript:void(0);'
-                    "
-                    >{{ props.layout_settings[5].value }}</a
-                >
+                >{{ getPropValue('layout', 5) }}</a>
             </div>
         </div>
     </div>

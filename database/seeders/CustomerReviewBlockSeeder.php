@@ -91,8 +91,16 @@ class CustomerReviewBlockSeeder extends Seeder
                     "type" => "color_picker",
                     "text" => "Background Color",
                     "name" => "background_color",
-                    "value" => "#FFFFFF",
-                    "default" => "#FFFFFF",
+                    "value" => "#111322",
+                    "default" => "#111322",
+                    "classes"=>'py-3',
+                ],
+                [
+                    "type" => "color_picker",
+                    "text" => "Text Color",
+                    "name" => "text_color",
+                    "value" => "#000000",
+                    "default" => "#000000",
                     "classes" => 'border-b my-4',
                 ],
                 [

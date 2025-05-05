@@ -1,13 +1,28 @@
+@php
+    function getSetting($settings, $index, $option = null, $default = null) {
+        if (!$settings || !isset($settings[$index])) {
+            return $default;
+        }
+        
+        if ($option && isset($settings[$index]->options->$option)) {
+            return $settings[$index]->options->$option->value;
+        }
+        
+        return $settings[$index]->value ?? $default;
+    }
+@endphp
+
 <style>
     [id='userBlockLayout-{{ $componentIndex }}'] {
-        --sectionBackgroundColor: {{ $style_settings && $style_settings[1] && $style_settings[1]->value ? $style_settings[1]->value : "#f2f7fc" }};
-        --reviewsPerRow: {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value ? $layout_settings[4]->value : "3" }};
-        --marginTop: {{ $style_settings && $style_settings[3] && $style_settings[3]->options ? $style_settings[3]->options->top->value . "px" : "16" }};
-        --marginBottom: {{ $style_settings && $style_settings[3] && $style_settings[3]->options ? $style_settings[3]->options->bottom->value . "px" : "16" }};
-        --paddingTop: {{ $style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->top->value . "px" : "16" }};
-        --paddingRight: {{ $style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->right->value . "px" : "16" }};
-        --paddingBottom: {{ $style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->bottom->value . "px" : "16" }};
-        --paddingLeft: {{ $style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->left->value . "px" : "16" }};
+        --sectionBackgroundColor: {{ getSetting($style_settings, 1, null, "#ffffff") }};
+        --textColor: {{ getSetting($style_settings, 2, null, "#111322") }};
+        --reviewsPerRow: {{ getSetting($layout_settings, 4, null, "3") }};
+        --marginTop: {{ getSetting($style_settings, 4, 'top', "96") }}px;
+        --marginBottom: {{ getSetting($style_settings, 4, 'bottom', "96") }}px;
+        --paddingTop: {{ getSetting($style_settings, 3, 'top', "16") }}px;
+        --paddingRight: {{ getSetting($style_settings, 3, 'right', "0") }}px;
+        --paddingBottom: {{ getSetting($style_settings, 3, 'bottom', "16") }}px;
+        --paddingLeft: {{ getSetting($style_settings, 3, 'left', "0") }}px;
     }
 
     .review-item {
@@ -22,18 +37,18 @@
     }
 </style>
 
-<div id="userBlockLayout-{{ $componentIndex }}" class="m-[var(--section-spacing)] md:mt-[var(--marginTop)] md:mb-[var(--marginBottom)] relative customer-reviews-section">
-    <div class="bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:pt-[var(--paddingTop)] md:pb-[var(--paddingBottom)] md:pr-[var(--paddingRight)] md:pl-[var(--paddingLeft)] relative">
+<div id="userBlockLayout-{{ $componentIndex }}" class="max-md:m-[var(--section-spacing)] md:mt-[var(--marginTop)] md:mb-[var(--marginBottom)] relative customer-reviews-section">
+    <div class="bg-[var(--sectionBackgroundColor)] py-6 md:pt-[var(--paddingTop)] md:pb-[var(--paddingBottom)] md:pr-[var(--paddingRight)] md:pl-[var(--paddingLeft)] relative">
         <div class="container-1320 mx-auto">
-            @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
-            <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto">
-                {{ $layout_settings[0]->value }}
+            @if (getSetting($layout_settings, 0))
+            <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto !text-[var(--textColor)]" >
+                {{ getSetting($layout_settings, 0) }}
             </h2>
             @endif
-            @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
+            @if (getSetting($layout_settings, 1))
             <p
-                class="mt-2 sm:mt-4 text-center textarea-content lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto">
-                {!! nl2br(e($layout_settings[1]->value)) !!}
+                class="mt-2 sm:mt-4 text-center textarea-content text-[var(--textColor)] lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto">
+                {!! nl2br(e(getSetting($layout_settings, 1))) !!}
             </p>
             @endif
         </div>
@@ -159,13 +174,18 @@
                     @endforeach
                 </div>
             </div>
-        </div>
-        @endif
-        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-        <div class="mt-8 sm:mt-14 text-center max-w-[326px] w-full mx-auto">
-            <x-button link="true" href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}" class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn">
-                {{ $layout_settings[5]->value }}
-            </x-button>
+            @if (getSetting($layout_settings, 6))
+            <div class="mt-8 sm:mt-14 text-center max-w-[326px] w-full mx-auto">
+                <x-button 
+                    link="true" 
+                    href="{{ getSetting($layout_settings, 6, null, '#') }}" 
+                    outline="{{ getSetting($style_settings, 0) === 'ghost' }}" 
+                    class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn"
+                >
+                    {{ getSetting($layout_settings, 5) }}
+                </x-button>
+            </div>
+            @endif
         </div>
         @endif
     </div>
