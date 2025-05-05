@@ -19,3 +19,11 @@ export async function deleteBooking(slug) {
 export async function multiDeleteBooking(payload) {
     return await Api().post("/bookings/multi-delete", payload);
 }
+
+export async function saveManualBooking(booking, add_ons, rooms) {
+    return await Api().post("/bookings/manual", { booking, add_ons, rooms });
+}
+
+export async function getNationalities() {
+    return await Api().get("get-nationalities");
+}

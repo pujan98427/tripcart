@@ -4,15 +4,21 @@ namespace App\Http\Controllers;
 
 use App\Enums\PaymentStatusType;
 use App\Http\Requests\Booking\BookingUpdateRequest;
+use App\Http\Requests\Booking\ManualBookingRequest;
 use App\Http\Resources\BookingResource;
 use App\Http\Resources\BookingShowResource;
 use App\Http\Resources\UpcomingTourResource;
 use App\Models\Booking;
 use Illuminate\Support\Str;
 use App\Models\EmailSequenceEmail;
+use App\Models\ExtraServiceItem;
+use App\Models\Payment;
+use App\Models\PaymentGateway;
 use App\Models\SequenceEntry;
+use App\Models\Trip;
 use App\Models\TripBookingStatus;
 use App\Models\TripPriceCategory;
+use App\Models\TripRoomSetting;
 use App\Response\ApiResponse;
 use App\Services\Booking\BookingService;
 use App\Services\Email\DelayDateTimeService;
@@ -372,6 +378,7 @@ class BookingController extends Controller
             // delete the data related to the booking
             $booking->bookkeepings()->delete();
             $booking->travellers()->delete();
+            $booking->manualBookkeepings()->delete();
 
             // delete the payment data
             $booking->completedPayment()->delete();
@@ -388,5 +395,128 @@ class BookingController extends Controller
         }
 
         return $status;
+    }
+
+    public function getNationalities()
+    {
+        $path = public_path('js/nationalities.json');
+        $nationalities = File::get($path);
+        $nationalities = json_decode($nationalities, true);
+        return ApiResponse::success($nationalities);
+    }
+
+    public function manualBooking(ManualBookingRequest $request)
+    {
+        $agency = userAgency();
+        $priceCategory = $agency->priceCategories()->first();
+
+        // Extract and normalize input
+        $bookingData   = $request->booking;
+        $paymentData   = $bookingData['payment'];
+        $travelersData = $bookingData['travelers'];
+        $dateData      = $bookingData['date'];
+        $vendorName    = $paymentData['vendor']['name'];
+        $isPartialPayment = false;
+        if($bookingData['status'] == "Partial Paid") {
+            // saving the status as completed with deposit amount in bookings table for partial payment
+            $isPartialPayment = true;
+            $status        = 'completed';
+        }else{
+            $status        = strtolower($bookingData['status']);
+        }
+
+        $trip = Trip::where('agency_id', $agency->id)
+            ->where('slug', $bookingData['trip']['slug'])
+            ->first();
+
+        if (!$trip) {
+            return ApiResponse::error([], 'Trip not found', 404);
+        }
+
+        $paymentGateway = PaymentGateway::where('name', $vendorName)->first();
+        if (!$paymentGateway) {
+            return ApiResponse::error([], 'Payment gateway not found', 404);
+        }
+
+        DB::beginTransaction();
+
+        try {
+            // Create Booking
+            $booking = Booking::create([
+                'booking_id'          => Booking::where('agency_id', $agency->id)->max('booking_id') + 1,
+                'agency_id'           => $agency->id,
+                'user_id'             => auth()->user()->id,
+                'trip_id'             => $trip->id,
+                'slug'                => Str::uuid(),
+                'is_manual_booking'   => true,
+                'price_per_traveller' => $travelersData['price_per_traveller'],
+                'subtotal'            => $paymentData['total'],
+                'discount'            => 0,
+                'amount'              => $paymentData['total'],
+                'paid_amount'         => $paymentData['total'],
+                'starts_at'           => $dateData['start'],
+                'ends_at'             => $dateData['end'],
+                'booked_date'         => $dateData['booked'],
+                'note'                => $bookingData['note'] ?? null,
+                'customer_note'       => $bookingData['customer_note'] ?? null,
+                'is_payment_settled'  => true,
+                'booking_fee'         => 0,
+                'deposit_amount'      => $isPartialPayment ? $paymentData['total'] : 0,
+            ]);
+
+            // Add Travellers
+            foreach ($travelersData['list'] as $index => $traveler) {
+                $dob = Carbon::createFromFormat(
+                    'Y-m-d',
+                    "{$traveler['dob']['year']}-{$traveler['dob']['month']}-{$traveler['dob']['day']}"
+                );
+
+                $booking->travellers()->create([
+                    'honorific'              => $traveler['honorific'],
+                    'full_name'              => $traveler['first_name'] . ' ' . $traveler['last_name'],
+                    'trip_price_category_id' => $index === 0 && $priceCategory ? $priceCategory->id : null,
+                    'email'                  => $index === 0 ? $traveler['email'] : null,
+                    'phone'                  => $index === 0 ? $traveler['phone'] : null,
+                    'dob'                    => $dob,
+                    'nationality'            => $traveler['country'],
+                ]);
+            }
+
+            // Handle Room Bookkeeping
+            foreach ($request->rooms as $room) {
+                $booking->manualBookkeepings()->create([
+                    'accountable_type' => TripRoomSetting::class,
+                    'accountable_name' => $room['title'],
+                    'quantity'         => $room['quantity'],
+                    'price'            => $room['cost'],
+                ]);
+            }
+
+            // Handle Add-on Bookkeeping
+            foreach ($request->add_ons as $addOn) {
+                $booking->manualBookkeepings()->create([
+                    'accountable_type' => ExtraServiceItem::class,
+                    'accountable_name' => $addOn['title'],
+                    'quantity'         => $addOn['quantity'],
+                    'price'            => $addOn['cost'],
+                ]);
+            }
+
+            // Create Payment Record
+            Payment::create([
+                'payment_gateway_id' => $paymentGateway->id,
+                'booking_id'         => $booking->id,
+                'status'             => PaymentStatusType::from($status)->value,
+                'token'              => null,
+                'amount'             => $paymentData['total'],
+            ]);
+            
+            DB::commit();
+
+            return ApiResponse::success([], 'Booking created successfully');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return ApiResponse::error([], $e->getMessage(), 500);
+        }
     }
 }

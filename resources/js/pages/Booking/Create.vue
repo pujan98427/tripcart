@@ -5,9 +5,10 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { onMounted, ref, watch } from "vue";
-import { useRoute, useRouter } from "vue-router";
-import { createToaster } from "@/toast";
-import { getBookingBySlug, deleteBooking } from "@/services/booking";
+import {
+    getUserPaymentGateways,
+} from "@/services/payment";
+import { saveManualBooking, getNationalities } from "@/services/booking";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import Input from "@/components/Input.vue";
@@ -21,149 +22,36 @@ import { useAuthStore } from "@/store/useAuthStore.ts";
 import { useSeoStore } from "@/store/seo.store.ts";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import { fetchBasicTours } from "@/services/trip";
+import { useRouter } from "vue-router";
+import { createToaster } from "@/toast";
 
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
-const location = useRoute();
-const router = useRouter();
 
-const editable = ref(false);
-const paymentComplete = ref(true);
-const roundOffDiscount = ref(0);
+const router = useRouter();
+const toast = createToaster();
 const nationalities = ref([]);
 const booking_fee = ref<BookingFee>([]);
 const currency = authStore.user.agency.currency;
 const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
-const price_details = ref<PriceDetails[]>([]);
-const price_categories = ref<PriceCategories[]>([]);
 const trips = ref([]);
-
-const booking = ref<Booking>({
-    booking_id: 0,
-    package_name: "",
-    trip: {
-        name: "",
-        slug: "",
-        duration: "",
-        group_discounts: {}
-    },
-    note: "",
-    customer_note: "",
-    status: "",
-    mark_complete: false,
-    date: {
-        start: "",
-        end: "",
-        booked: ""
-    },
-    travelers: {
-        leader: {
-            name: "",
-            email: "",
-            phone: "",
-            nationality: "",
-            updated: ""
-        },
-        total: 0,
-        price_per_traveller: 0,
-        list: [
-            {
-                leader: false,
-                honorific: "",
-                name: "",
-                first_name: "",
-                last_name: "",
-                email: "",
-                phone: "",
-                child: false,
-                adult: false,
-                dob: {
-                    day: 0,
-                    month: 0,
-                    year: 0
-                },
-                country: "",
-                category: ""
-            }
-        ]
-    },
-    payment: {
-        id: "",
-        status: "",
-        vendor: "",
-        total: 0,
-        paid: 0,
-        due_amount: 0,
-        updated: ""
-    },
-    incompletepayment: {
-        id: "",
-        status: "",
-        vendor: "",
-        total: 0,
-        paid: 0,
-        due_amount: 0,
-        updated: ""
-    },
-    coupon_discount: null,
-    discount_on_full_payment: null,
-});
-const payment = ref({});
-const loading = ref(false);
-const validationErrors = ref<ValidationErrorsInterface>({
-    "booking.note": [],
-    "booking.date.start": [],
-    "booking.date.end": [],
-    "booking.date.booked": [],
-    "booking.travelers.total": []
-});
-
-interface PriceDetails {
-    slug: string;
-    quantity: number;
-    label: string;
-    price: number;
-    cost: number;
-}
-
-interface BookingFee {
-    amount: number;
-    label: string;
-    show_booking_fee: boolean;
-    tooltip: string;
-}
-
-interface PriceCategories {
-    slug: string;
-    label: string;
-}
-
+const paymentGateways = ref([]);
 
 interface Booking {
-    booking_id: number;
-    package_name: string;
-    deposit_amount: number;
     trip: {
         name: string;
         slug: string;
+        duration: number;
     };
     note: string;
     customer_note: string,
     status: string;
-    mark_complete: boolean;
     date: {
         start: string;
         end: string;
         booked: string;
     };
     travelers?: {
-        leader?: {
-            name: string;
-            email: string;
-            phone: string;
-            nationality: string;
-            updated: string;
-        };
         total: number;
         price_per_traveller: number;
         list?: [
@@ -188,54 +76,70 @@ interface Booking {
         ];
     };
     payment?: {
-        id: number | string;
-        status: string;
         vendor: string;
         total: number;
-        paid: number;
-        due_amount: number;
-        updated: string;
     };
-    incompletepayment?: {
-        id: number | string;
-        status: string;
-        vendor: string;
-        total: number;
-        paid: number;
-        due_amount: number;
-        updated: string;
-    };
-    coupon_discount: null;
-    discount_on_full_payment: null;
 }
 
-const statusOptions = ref(["Completed", "Pending", "Partail Paid"]);
+interface BookingValidationErrors {
+    trip?: {
+        name?: string[];
+        slug?: string[];
+        duration?: string[];
+    };
+    note?: string[];
+    customer_note?: string[];
+    status?: string[];
+    date?: {
+        start?: string[];
+        end?: string[];
+        booked?: string[];
+    };
+    travelers?: {
+        total?: string[];
+        price_per_traveller?: string[];
+        list?: Array<{
+            leader?: string[];
+            honorific?: string[];
+            name?: string[];
+            first_name?: string[];
+            last_name?: string[];
+            email?: string[];
+            phone?: string[];
+            child?: string[];
+            adult?: string[];
+            dob?: {
+                day?: string[];
+                month?: string[];
+                year?: string[];
+            };
+            country?: string[];
+            category?: string[];
+        }>;
+    };
+    payment?: {
+        vendor?: string[];
+        total?: string[];
+    };
+}
+
+const statusOptions = ref(["Completed", "Pending", "Partial Paid"]);
 
 const bookingForm = ref<Booking>({
-    booking_id: 0,
-    package_name: "",
-    deposit_amount: 0,
     trip: {
         name: "",
-        slug: ""
+        slug: "",
+        duration: 0,
     },
     note: "",
     customer_note: "",
-    status: "",
-    mark_complete: false,
+    status: "Completed",
     date: {
         start: "",
         end: "",
         booked: ""
     },
     travelers: {
-        leader: {
-            name: "",
-            email: "",
-            phone: "",
-            nationality: "",
-            updated: ""
-        },
         total: 1,
         price_per_traveller: 0,
         list: [
@@ -260,26 +164,12 @@ const bookingForm = ref<Booking>({
         ]
     },
     payment: {
-        id: 0,
-        status: "",
         vendor: "",
         total: 0,
-        paid: 0,
-        due_amount: 0,
-        updated: ""
     },
-    incompletepayment: {
-        id: 0,
-        status: "",
-        vendor: "",
-        total: 0,
-        paid: 0,
-        due_amount: 0,
-        updated: ""
-    },
-    coupon_discount: null,
-    discount_on_full_payment: null
 });
+
+const bookingFormValidationError = ref<BookingValidationErrors>({});
 
 interface Service {
     title: string;
@@ -325,11 +215,35 @@ const fetchTours = async () => {
         trips.value = [];
     }
 };
+
+const fetchPaymentGateways = async () => {
+    paymentGateways.value = [];
+    try {
+        const response = await getUserPaymentGateways();
+        if (response.data.status == "success") {
+            paymentGateways.value = response.data.data;
+        }
+    } catch (error) {
+        paymentGateways.value = [];
+    }
+};
+
+const fetchNationalities = async () => {
+    try {
+        const response = await getNationalities();
+        if (response.data.status == "success") {
+            nationalities.value = response.data.data;
+        }
+    } catch (error) {
+        nationalities.value = [];
+    }
+}
+
 const addTraveller = (count: number): void => {
     bookingForm.value.travelers.list = [];
     for(let i = 0; i < count; i++) {
         bookingForm.value.travelers.list.push({
-            leader: false,
+            leader: i == 0 ? true : false,
             honorific: "",
             name: "",
             first_name: "",
@@ -352,16 +266,11 @@ const addTraveller = (count: number): void => {
 
 onMounted(() => {
     fetchTours();
+    fetchPaymentGateways();
+    fetchNationalities();
     seoStore.dispatchGetSeoData();
 });
 
-interface ValidationErrorsInterface {
-    "booking.note": Array<string>;
-    "booking.date.start": Array<string>;
-    "booking.date.end": Array<string>;
-    "booking.date.booked": Array<string>;
-    "booking.travelers.total": Array<string>;
-}
 
 function __formatLocalDate(selectedDate: string): string {
     const date = new Date(selectedDate);
@@ -400,6 +309,21 @@ const deleteRow = (type: string, index: number) => {
         rooms.value.splice(index, 1);
     }
 }
+
+const saveBooking = async () => {
+    try {
+        const response = await saveManualBooking(bookingForm.value, add_ons.value, rooms.value);
+        if(response.data.status == "success") {
+            toast.success("Booking saved successfully");
+            bookingFormValidationError.value = {};
+            router.push({ name: 'booking-report' });
+        }
+    } catch (error) {
+        bookingFormValidationError.value = error.response.data.errors;
+        toast.error("Unable to save booking");
+    }
+}
+
 </script>
 
 <template>
@@ -419,45 +343,8 @@ const deleteRow = (type: string, index: number) => {
                                     <ArrowLeftSvg />
                                 </router-link>
                                 <h2 class="text-3xl">
-                                    <!-- #{{ booking.booking_id }} -
-                                    {{ booking.travelers.leader.name }} -->
-                                     Bookingid: lead traveller name
+                                    {{ bookingForm.travelers?.list.length > 0 && (bookingForm.travelers?.list[0].first_name || bookingForm.travelers?.list[0].last_name )? bookingForm.travelers?.list[0].honorific + ' ' +bookingForm.travelers?.list[0].first_name + ' ' + bookingForm.travelers?.list[0].last_name : 'Booking' }}
                                 </h2>
-                                <!-- v-if="booking.status == 'Pending'" -->
-                                <span
-                                    class="inline-block text-sm font-medium ml-4 px-3 py-0.5 rounded-2xl capitalize text-[#F79009] bg-[#FFF6EB]"
-                                >
-                                    <!-- {{ booking.status }} -->
-                                      Status
-                                </span>
-                            </div>
-                            <div class="inline-flex gap-4">
-                                <!-- <Button
-                                    :outline="true"
-                                    @click="editable = !editable"
-                                >{{ editable ? "Cancel" : "Edit" }}
-                                </Button
-                                >
-                                <Button
-                                    @click="updateBooking"
-                                    v-show="editable"
-                                    class="inline-flex"
-                                >
-                                    <spinner-svg1
-                                        v-if="loading"
-                                        class="mr-1 mt-0.5"
-                                    />
-                                    Save
-                                </Button
-                                >
-                                <Button
-                                    :outline="false"
-                                    @click="toggleDeleteModal"
-                                    danger="true"
-                                >
-                                    Delete
-                                </Button -->
-                                >
                             </div>
                         </div>
 
@@ -494,6 +381,13 @@ const deleteRow = (type: string, index: number) => {
                                                     <span></span>
                                                 </template>
                                             </v-select>
+                                            <ValidationError
+                                                :errors="
+                                                    bookingFormValidationError[
+                                                        'booking.trip.slug'
+                                                    ]
+                                                "
+                                            />
                                         </div>
                                         <div class="">
                                             <label
@@ -513,8 +407,8 @@ const deleteRow = (type: string, index: number) => {
                                             />
                                             <ValidationError
                                                 :errors="
-                                                    validationErrors[
-                                                        'bookingForm.date.booked'
+                                                    bookingFormValidationError[
+                                                        'booking.date.booked'
                                                     ]
                                                 "
                                             />
@@ -538,8 +432,8 @@ const deleteRow = (type: string, index: number) => {
                                             />
                                             <ValidationError
                                                 :errors="
-                                                    validationErrors[
-                                                        'bookingForm.date.start'
+                                                    bookingFormValidationError[
+                                                        'booking.date.start'
                                                     ]
                                                 "
                                             />
@@ -563,8 +457,8 @@ const deleteRow = (type: string, index: number) => {
                                             />
                                             <ValidationError
                                                 :errors="
-                                                    validationErrors[
-                                                        'bookingForm.date.end'
+                                                    bookingFormValidationError[
+                                                        'booking.date.end'
                                                     ]
                                                 "
                                             />
@@ -589,6 +483,13 @@ const deleteRow = (type: string, index: number) => {
                                                     class="text-base-30 absolute left-3.5 top-3"
                                                 ><UserSvg
                                                 /></span>
+                                                <ValidationError
+                                                    :errors="
+                                                        bookingFormValidationError[
+                                                            'booking.travelers.total'
+                                                        ]
+                                                    "
+                                                />
                                             </div>
                                         </div>
                                         <div class="">
@@ -616,6 +517,13 @@ const deleteRow = (type: string, index: number) => {
                                                     />
                                                 </div>
                                             </div>
+                                            <ValidationError
+                                                :errors="
+                                                    bookingFormValidationError[
+                                                        'booking.travelers.price_per_traveller'
+                                                    ]
+                                                "
+                                            />
                                         </div>
                                     </div>
                                 </form>
@@ -669,8 +577,8 @@ const deleteRow = (type: string, index: number) => {
                                                         </v-select>
                                                         <ValidationError
                                                             :errors="
-                                                                validationErrors[
-                                                                    `bookingForm.travelers.list.${index}.honorific`
+                                                                bookingFormValidationError[
+                                                                    `booking.travelers.list.${index}.honorific`
                                                                 ]
                                                             "
                                                         />
@@ -687,8 +595,8 @@ const deleteRow = (type: string, index: number) => {
                                                         />
                                                         <ValidationError
                                                             :errors="
-                                                                validationErrors[
-                                                                    `bookingForm.travelers.list.${index}.first_name`
+                                                                bookingFormValidationError[
+                                                                    `booking.travelers.list.${index}.first_name`
                                                                 ]
                                                             "
                                                         />
@@ -704,8 +612,8 @@ const deleteRow = (type: string, index: number) => {
                                                         />
                                                         <ValidationError
                                                             :errors="
-                                                                validationErrors[
-                                                                    `bookingForm.travelers.list.${index}.last_name`
+                                                                bookingFormValidationError[
+                                                                    `booking.travelers.list.${index}.last_name`
                                                                 ]
                                                             "
                                                         />
@@ -713,7 +621,7 @@ const deleteRow = (type: string, index: number) => {
                                                 </div>
                                             </div>
                                             <div
-                                                v-if="traveller.leader"
+                                                v-if="index == 0"
                                                 class="flex gap-4 md:gap-6 flex-col md:flex-row"
                                             >
                                                 <div class="space-y-3 flex-1">
@@ -731,8 +639,8 @@ const deleteRow = (type: string, index: number) => {
                                                     />
                                                     <ValidationError
                                                         :errors="
-                                                            validationErrors[
-                                                                `bookingForm.travelers.list.${index}.email`
+                                                            bookingFormValidationError[
+                                                                `booking.travelers.list.${index}.email`
                                                             ]
                                                         "
                                                     />
@@ -746,14 +654,14 @@ const deleteRow = (type: string, index: number) => {
                                                     >
                                                     <Input
                                                         placeholder="Phone Number"
-                                                        type="email"
+                                                        type="tel"
                                                         class="min-h-[56px]"
                                                         v-model="traveller.phone"
                                                     />
                                                     <ValidationError
                                                         :errors="
-                                                            validationErrors[
-                                                                `bookingForm.travelers.list.${index}.phone`
+                                                            bookingFormValidationError[
+                                                                `booking.travelers.list.${index}.phone`
                                                             ]
                                                         "
                                                     />
@@ -788,7 +696,6 @@ const deleteRow = (type: string, index: number) => {
                                                             v-model="
                                                                 traveller.dob.month
                                                             "
-                                                            :readonly="!editable"
                                                         />
 
                                                         <Input
@@ -802,22 +709,22 @@ const deleteRow = (type: string, index: number) => {
                                                     </div>
                                                     <ValidationError
                                                         :errors="
-                                                            validationErrors[
-                                                                `bookingForm.travelers.list.${index}.dob.year`
+                                                            bookingFormValidationError[
+                                                                `booking.travelers.list.${index}.dob.year`
                                                             ]
                                                         "
                                                     />
                                                     <ValidationError
                                                         :errors="
-                                                            validationErrors[
-                                                                `bookingForm.travelers.list.${index}.dob.month`
+                                                            bookingFormValidationError[
+                                                                `booking.travelers.list.${index}.dob.month`
                                                             ]
                                                         "
                                                     />
                                                     <ValidationError
                                                         :errors="
-                                                            validationErrors[
-                                                                `bookingForm.travelers.list.${index}.dob.day`
+                                                            bookingFormValidationError[
+                                                                `booking.travelers.list.${index}.dob.day`
                                                             ]
                                                         "
                                                     />
@@ -846,25 +753,14 @@ const deleteRow = (type: string, index: number) => {
                                                     </v-select>
                                                     <ValidationError
                                                         :errors="
-                                                            validationErrors[
-                                                                `bookingForm.travelers.list.${index}.country`
+                                                            bookingFormValidationError[
+                                                                `booking.travelers.list.${index}.country`
                                                             ]
                                                         "
                                                     />
                                                 </div>
                                             </div>
                                         </template>
-                                        <!--                  <div class="" v-if="editable">-->
-                                        <!--                    <button-->
-                                        <!--                      @click="addTraveller"-->
-                                        <!--                      class="inline-flex items-center gap-1 border-b border-primary-100 text-sm font-normal text-primary-100 hover:text-primary-100/90 hover:pb-0.5"
-                                                        >-->
-                                        <!--                                            <span class="">-->
-                                        <!--                                                <AddSvg />-->
-                                        <!--                                            </span>-->
-                                        <!--                      Add New Traveller-->
-                                        <!--                    </button>-->
-                                        <!--                  </div>-->
                                     </div>
                                 </div>
 
@@ -931,6 +827,13 @@ const deleteRow = (type: string, index: number) => {
                                                             class="min-h-[56px]"
                                                             v-model="add_on.title"
                                                         />
+                                                        <ValidationError
+                                                            :errors="
+                                                                bookingFormValidationError[
+                                                                    `booking.add_ons.list.${index}.title`
+                                                                ]
+                                                            "
+                                                        />
                                                     </td>
 
                                                     <td
@@ -943,6 +846,13 @@ const deleteRow = (type: string, index: number) => {
                                                             v-model="add_on.quantity"
                                                             min="1"
                                                         />
+                                                        <ValidationError
+                                                            :errors="
+                                                                bookingFormValidationError[
+                                                                    `booking.add_ons.list.${index}.quantity`
+                                                                ]
+                                                            "
+                                                        />
                                                     </td>
 
                                                     <td
@@ -954,6 +864,13 @@ const deleteRow = (type: string, index: number) => {
                                                             class="min-h-[56px]"
                                                             v-model="add_on.cost"
                                                             min="1"
+                                                        />
+                                                        <ValidationError
+                                                            :errors="
+                                                                bookingFormValidationError[
+                                                                    `booking.add_ons.list.${index}.cost`
+                                                                ]
+                                                            "
                                                         />
                                                     </td>
                                                     <td>
@@ -1029,6 +946,13 @@ const deleteRow = (type: string, index: number) => {
                                                             class="min-h-[56px]"
                                                             v-model="room.title"
                                                         />
+                                                        <ValidationError
+                                                            :errors="
+                                                                bookingFormValidationError[
+                                                                    `booking.rooms.list.${index}.title`
+                                                                ]
+                                                            "
+                                                        />
                                                     </td>
 
                                                     <td
@@ -1041,6 +965,13 @@ const deleteRow = (type: string, index: number) => {
                                                             v-model="room.quantity"
                                                             min="1"
                                                         />
+                                                        <ValidationError
+                                                            :errors="
+                                                                bookingFormValidationError[
+                                                                    `booking.rooms.list.${index}.quantity`
+                                                                ]
+                                                            "
+                                                        />
                                                     </td>
 
                                                     <td
@@ -1052,6 +983,13 @@ const deleteRow = (type: string, index: number) => {
                                                             class="min-h-[56px]"
                                                             v-model="room.cost"
                                                             min="1"
+                                                        />
+                                                        <ValidationError
+                                                            :errors="
+                                                                bookingFormValidationError[
+                                                                    `booking.rooms.list.${index}.cost`
+                                                                ]
+                                                            "
                                                         />
                                                     </td>
                                                     <td>
@@ -1080,11 +1018,18 @@ const deleteRow = (type: string, index: number) => {
                                                 <label class="font-semibold"
                                                 >Payment Gateway
                                                 </label>
-                                                <Input
-                                                    placeholder="Stripe"
-                                                    type="text"
-                                                    class="min-h-[56px]"
+                                                <v-select
                                                     v-model="bookingForm.payment.vendor"
+                                                    :options="paymentGateways"
+                                                    class="w-full"
+                                                    label="name"
+                                                />
+                                                <ValidationError
+                                                    :errors="
+                                                        bookingFormValidationError[
+                                                            'booking.payment.vendor.name'
+                                                        ]
+                                                    "
                                                 />
                                             </div>
                                             <div class="space-y-1.5 flex-1">
@@ -1111,6 +1056,13 @@ const deleteRow = (type: string, index: number) => {
                                                         />
                                                     </div>
                                                 </div>
+                                                <ValidationError
+                                                    :errors="
+                                                        bookingFormValidationError[
+                                                            'booking.payment.total'
+                                                        ]
+                                                    "
+                                                />
                                             </div>
                                         </div>
                                         <div class="space-y-4 mt-12">
@@ -1121,9 +1073,16 @@ const deleteRow = (type: string, index: number) => {
                                                 v-autoResize
                                                 rows="2"
                                                 class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
-                                                :value="bookingForm.customer_note"
+                                                v-model="bookingForm.customer_note"
                                                 placeholder="Enter your special requests/comments here..."
                                             ></textarea>
+                                            <ValidationError
+                                                :errors="
+                                                    bookingFormValidationError[
+                                                        'booking.customer_note'
+                                                    ]
+                                                "
+                                            />
                                         </div>
 
                                         <div class="space-y-4 mt-12">
@@ -1139,7 +1098,9 @@ const deleteRow = (type: string, index: number) => {
                                             ></textarea>
                                             <ValidationError
                                                 :errors="
-                                                    validationErrors['bookingForm.note']
+                                                    bookingFormValidationError[
+                                                        'booking.note'
+                                                    ]
                                                 "
                                             />
                                         </div>
@@ -1223,9 +1184,8 @@ const deleteRow = (type: string, index: number) => {
                                                     <label class="basis-[135px] text-base-70 "
                                                     >Duration: </label
                                                     >
-                                                    <strong class="flex-1">
-                                                        {{ bookingForm.trip.duration }}</strong
-                                                    >
+                                                    <strong class="flex-1" v-if="bookingForm.date.end && bookingForm.date.start">
+                                                    {{ Math.floor((new Date(bookingForm.date.end).getTime() - new Date(bookingForm.date.start).getTime()) / (24 * 60 * 60 * 1000)) }} days</strong>
                                                 </div>
                                                 <div
                                                     class="flex text-sm justify-between gap-3"
@@ -1393,6 +1353,7 @@ const deleteRow = (type: string, index: number) => {
                                         >
                                         </v-select>
                                     </div>
+                                    <Button class="mt-4" @click="saveBooking">Save</Button>
                                 </div>
                             </div>
                         </div>

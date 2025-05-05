@@ -414,6 +414,8 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::put('bookings/{slug}/mark-as-complete', [BookingController::class, 'markAsComplete']);
     Route::delete('bookings/{slug}', [BookingController::class, 'destroy']);
     Route::post('bookings/multi-delete', [BookingController::class, 'multiDelete']);
+    Route::post('bookings/manual', [BookingController::class, 'manualBooking']);
+    Route::get('get-nationalities', [BookingController::class, 'getNationalities']);
     /**
      * Leads APIs
      */
