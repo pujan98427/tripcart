@@ -1196,6 +1196,14 @@ if (!function_exists('isSocialSharingEnabled')) {
     }
 }
 
+if (!function_exists('isJqueryEnabled')) {
+    function isJqueryEnabled($agencyID = null)
+    {
+        $agencyID = $agencyID ? $agencyID : agency('id');
+        return Feature::where(['is_jquery_enabled' => true, 'agency_id' => $agencyID])->exists();
+    }
+}
+
 if (!function_exists('isCurrencySwitcherEnabled')) {
     function isCurrencySwitcherEnabled($agencyID = null)
     {
