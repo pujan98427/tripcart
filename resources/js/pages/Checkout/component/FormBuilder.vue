@@ -402,7 +402,7 @@ const handleFieldMove = (evt) => {
                                 >
                                     <span
                                         :key="`delete-${column.id}`"
-                                        class="inline-block group absolute top-0 right-0 p-1 invisible bg-base-20 rounded-tr transition-all duration-300 group-hover:visible text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                        class="inline-block group absolute top-0 right-0 p-1 z-10 invisible bg-base-20 rounded-tr transition-all rounded-bl-2xl duration-300 group-hover:visible text-alert-red hover:text-alert-red/90 cursor-pointer"
                                         @click="
                                             store.removeColumn(
                                                 row.id,
@@ -410,7 +410,7 @@ const handleFieldMove = (evt) => {
                                             )
                                         "
                                     >
-                                        <DeleteSvg class="w-5 h-5" />
+                                        <DeleteSvg class="w-[18px] h-[18px]" />
                                     </span>
 
                                     <div
@@ -743,6 +743,7 @@ const handleFieldMove = (evt) => {
             class="col-span-5 bg-base-10 space-y-4 p-4 rounded-lg"
             v-if="store.formRows.length > 0"
         >
+        <div class="sticky top-20">
             <nav aria-label="Tabs" class="-mb-px flex self-end">
                 <button
                     v-for="(item, index) in FieldElementsAttributes"
@@ -800,6 +801,8 @@ const handleFieldMove = (evt) => {
                     @delete:field="handleFieldDelete"
                 />
             </div>
+
+        </div>
         </div>
     </div>
 </template>
