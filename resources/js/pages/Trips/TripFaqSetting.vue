@@ -62,6 +62,7 @@ const faqIDs = computed(() => faqs.value?.map(faq => faq.id) || []);
 
 function addNewFaq(): void {
     faqs.value.push({
+        id: null,
         title: "",
         description: "",
         type: "faq",
@@ -70,6 +71,7 @@ function addNewFaq(): void {
 
 function addSubtitle(): void {
     faqs.value.push({
+        id: null,
         title: "",
         type: "subtitle",
         description: "",
@@ -313,6 +315,7 @@ const faqToGlobal = async (faq: any, index: number) => {
         syncLoading.value.loading = true;
         let isSynced = false;
         syncGlobalIndexes.value.push(index);
+        let faqId = null;
         if(faq?.id){
             const response = await syncFaqToGlobal(useTrip.getOldSlug, faq.id);
             if(response.status === 200){
@@ -324,6 +327,9 @@ const faqToGlobal = async (faq: any, index: number) => {
         }else{
             const response = await createGlobalFaq(useTrip.getOldSlug, {faqs:[{...faq, type: "global-faq"}]});
             if(response.status === 200){
+                if(response.data?.data?.id){
+                    faqId = response.data.data.id;
+                }
                 toast.success(response.data.message || "FAQ successfully synchronized with the Global FAQ library");
                 isSynced = true;
             }else{
@@ -331,7 +337,11 @@ const faqToGlobal = async (faq: any, index: number) => {
             }
         }
         if(isSynced){
-            await fetchSavedFaqs();
+            if(faqId){
+                faqs.value[index].id = faqId;
+            }
+            faqs.value[index].type = 'global-faq';
+            // await fetchSavedFaqs();
         }
     } catch (error) {
         toast.error(error.response.data.message || "Unable to sync the faq");
