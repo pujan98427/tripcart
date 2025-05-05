@@ -199,16 +199,27 @@ const closeSubscriptionModal = () => {
                 </div>
             </div>
             <div v-if="useAuth.user?.is_subscribed" class="border border-base-30 rounded-lg">
-                <div class="p-6">
-                    <span class="font-semibold">Next Bill</span>
-                    <h3 class="mt-2.5 text-3xl">
-                        <span v-if="activePlan.next_bill_amount">{{
-                            activePlan.next_bill_amount
-                        }}</span>
-                    </h3>
-                    <p class="mt-2 text-base-60 text-sm">
-                        on {{ activePlan.next_bill_date }}
-                    </p>
+                <div class="p-6 flex justify-between">
+                    <div class="">
+                        <span class="font-semibold">Next Bill</span>
+                        <h3 class="mt-2.5 text-3xl">
+                            <span v-if="activePlan.next_bill_amount">{{
+                                activePlan.next_bill_amount
+                            }}</span>
+                            
+                        </h3>
+                        <p class="mt-2 text-base-60 text-sm">
+                            on {{ activePlan.next_bill_date }}
+                        </p>
+                    </div>
+                    <div class="space-y-1 text-right">
+                        <span class="font-medium text-base-100 leading-[1.8] block " v-if="activePlan.creditBalance">Credits Remaining: </span>
+                        <span class="text-alert-green  font-semibold text-3xl leading-[1.5] block">
+                            {{
+                            activePlan.creditBalance
+                        }}
+                        </span>
+                    </div>
                 </div>
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">
