@@ -1181,7 +1181,7 @@ const deleteCurrentBooking = async () => {
                                                 <label class="basis-[135px] text-base-70 "
                                                 >Package:</label
                                                 >
-                                                <strong class="flex-1">
+                                                <strong class="flex-1 text-right">
                                                     {{
                                                         booking.package_name
                                                     }}
@@ -1195,7 +1195,7 @@ const deleteCurrentBooking = async () => {
                                                     <label class="basis-[135px] text-base-70 "
                                                     >Duration:</label
                                                     >
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{
                                                             booking.trip.hours
                                                                 ? `${booking.trip.hours} hrs`
@@ -1214,7 +1214,7 @@ const deleteCurrentBooking = async () => {
                                                     <label class="basis-[135px] text-base-70">
                                                         Date:
                                                     </label>
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{
                                                             booking?.bookingDate?.date ??
                                                             booking.date.start
@@ -1227,7 +1227,7 @@ const deleteCurrentBooking = async () => {
                                                     <label class="basis-[135px] text-base-70">
                                                         Time:
                                                     </label>
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{ booking.bookingDate.time }}
                                                     </strong>
                                                 </div>
@@ -1237,7 +1237,7 @@ const deleteCurrentBooking = async () => {
                                                     <label class="basis-[135px] text-base-70">
                                                         No. of Travellers:
                                                     </label>
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{
                                                             booking.travelers.total
                                                         }}</strong
@@ -1251,7 +1251,7 @@ const deleteCurrentBooking = async () => {
                                                     <label class="basis-[135px] text-base-70 "
                                                     >Duration: </label
                                                     >
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{ booking.trip.duration }}</strong
                                                     >
                                                 </div>
@@ -1261,7 +1261,7 @@ const deleteCurrentBooking = async () => {
                                                     <label class="basis-[135px] text-base-70"
                                                     >Starts on:</label
                                                     >
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{ booking.date.start }}
                                                     </strong>
                                                 </div>
@@ -1271,7 +1271,7 @@ const deleteCurrentBooking = async () => {
                                                     <label class="basis-[135px] text-base-70"
                                                     >Ends on:</label
                                                     >
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{ booking.date.end }}
                                                     </strong>
                                                 </div>
@@ -1281,7 +1281,7 @@ const deleteCurrentBooking = async () => {
                                                     <label class="basis-[135px] text-base-70"
                                                     >No. of Travellers:</label
                                                     >
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{
                                                             booking.travelers.total
                                                         }}</strong

@@ -175,33 +175,37 @@ const toggleDeleteModal = (id) => {
             <AsideMenu />
             <section class="pl-[282px]">
                 <div class="max-w-[1139px] p-8 bg-white mx-auto">
-                    <div class="flex justify-between items-center mb-6">
+                    <div class=" mb-6">
                         <h1 class="text-3xl">Booking Reports</h1>
-                        <ul class="flex">
-                            <li
-                                v-for="(status, index) in statusList"
-                                :key="index"
-                                class="group"
-                            >
-                                <input
-                                    type="radio"
-                                    name="status"
-                                    :id="status.value"
-                                    :value="status.value"
-                                    class="hidden peer"
-                                />
+                        <div class="border-b border-base-30 my-6"></div>
+                        <div class="flex justify-between items-center">
+                            <ul class="flex">
+                                <li
+                                    v-for="(status, index) in statusList"
+                                    :key="index"
+                                    class="group"
+                                >
+                                    <input
+                                        type="radio"
+                                        name="status"
+                                        :id="status.value"
+                                        :value="status.value"
+                                        class="hidden peer"
+                                    />
+    
+                                    <label
+                                        :for="status.value"
+                                        class="block py-2.5 px-4 cursor-pointer text-sm font-semibold border peer-checked:border-primary-100 peer:border-primary-100 group-first:rounded-l group-last:rounded-r peer-checked:bg-primary-100 peer-checked:text-white hover:bg-primary-100 hover:border-primary-100 hover:text-white transition-all duration-300 w-full text-center ease-in-out"
+                                        :class="currentStatus == status.value ? 'bg-primary-100 border-primary-100 text-white' : ''"
+                                        @click="changeStatus(index)"
+                                        >
+                                        {{ status.name }}
+                                    </label>
+                                </li>
+                            </ul>
+                            <SearchField v-model="filters.search_booking" class="max-w-[320px]" />
 
-                                <label
-                                    :for="status.value"
-                                    class="block py-2.5 px-4 cursor-pointer text-sm font-semibold border peer-checked:border-primary-100 peer:border-primary-100 group-first:rounded-l group-last:rounded-r peer-checked:bg-primary-100 peer-checked:text-white hover:bg-primary-100 hover:border-primary-100 hover:text-white transition-all duration-300 w-full text-center ease-in-out"
-                                    :class="currentStatus == status.value ? 'bg-primary-100 border-primary-100 text-white' : ''"
-                                    @click="changeStatus(index)"
-                                    >
-                                    {{ status.name }}
-                                </label>
-                            </li>
-                        </ul>
-                        <SearchField v-model="filters.search_booking" class="max-w-[320px]" />
+                        </div>
                     </div>
                     <div v-if="isLoading" class="-mt-6">
                         <TableLoader />
