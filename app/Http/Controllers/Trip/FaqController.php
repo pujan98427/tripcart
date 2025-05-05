@@ -146,10 +146,10 @@ class FaqController extends Controller
         if(!$trip){
             return ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
         }
-
+        $faqable = null;
         if($request->faqs[0]['type'] === 'global-faq'){
-            DB::transaction(function () use ($trip, $request) {
-                $requestFaq=$request->faqs[0];
+            DB::transaction(function () use ($trip, $request, &$faqable) {
+                $requestFaq = $request->faqs[0];
                 $faq = Faq::create([
                     'agency_id' => userAgency('id'),
                     'title' => $requestFaq['title'],
@@ -158,7 +158,7 @@ class FaqController extends Controller
                     'user_id' => auth()->id(),
                 ]);
                 $maxOrder = Faq::userAgency()->globalFaq()->max('order');
-                $trip->faqs()->create([
+                $faqable = $trip->faqs()->create([
                     'faqable_id' => $faq->id,
                     'faqable_type' => Faq::class,
                     'order' => $maxOrder + 1
@@ -166,6 +166,6 @@ class FaqController extends Controller
             });
         }
 
-        return ApiResponse::created('Global FAQ created successfully.', Response::HTTP_OK);
+        return ApiResponse::success(['id'=>$faqable->faqable_id], 'Global FAQ created successfully.', Response::HTTP_OK);
     }
 }
