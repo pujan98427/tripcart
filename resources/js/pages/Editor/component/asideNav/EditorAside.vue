@@ -1051,7 +1051,7 @@ const checkValidation = (block,max) => {
                                         :name="block.name"
                                         :min="3"
                                         :max="block.max ? block.max : 12"
-                                        :step="3"
+                                        :step="block.step ? block.step : 3"
                                     ></Slider>
 
                                     <div class="relative">
