@@ -205,6 +205,9 @@ const closeSubscriptionModal = () => {
                         <span v-if="activePlan.next_bill_amount">{{
                             activePlan.next_bill_amount
                         }}</span>
+                        <span class="text-xs text-base-70" v-if="activePlan.creditBalance">(credit balance: {{
+                            activePlan.creditBalance
+                        }})</span>
                     </h3>
                     <p class="mt-2 text-base-60 text-sm">
                         on {{ activePlan.next_bill_date }}
