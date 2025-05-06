@@ -14,7 +14,7 @@ class CustomPaymentListResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $travelers = $this->bookingTravelers ?? $this->invoiceTravelers;
+        $travelers = count($this->bookingTravelers) > 0 ? $this->bookingTravelers : $this->invoiceTravelers;
 
         return [
             'payment_code' => $this->payment_code,
