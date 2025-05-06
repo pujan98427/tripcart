@@ -26,7 +26,7 @@ class ManualBookingRequest extends FormRequest
             'booking.trip.slug'        => 'required|string|exists:trips,slug',
             'booking.note'             => 'nullable|string',
             'booking.customer_note'    => 'nullable|string',
-            'booking.status'           => 'required|string|in:partial_paid,pending,completed,cancelled,Completed,Cancelled,Partial Paid',
+            'booking.status'           => 'required|string|in:partial_paid,pending,completed,Completed,Pending,Partial Paid',
 
             'booking.date.start'       => 'required|date',
             'booking.date.end'         => 'required|date|after_or_equal:booking.date.start',
@@ -49,14 +49,14 @@ class ManualBookingRequest extends FormRequest
             'booking.payment.vendor.name'         => 'required|string|exists:payment_gateways,name',
 
             'add_ons'                              => 'nullable|array',
-            'add_ons.*.title'                      => 'required|string|max:255',
-            'add_ons.*.quantity'                   => 'required|integer|min:1',
-            'add_ons.*.cost'                       => 'required|numeric|min:0',
+            'add_ons.*.title'                      => 'nullable|string|max:255',
+            'add_ons.*.quantity'                   => 'nullable|integer|min:0',
+            'add_ons.*.cost'                       => 'nullable|numeric|min:0',
 
             'rooms'                                => 'nullable|array',
-            'rooms.*.title'                        => 'required|string|max:255',
-            'rooms.*.quantity'                     => 'required|integer|min:1',
-            'rooms.*.cost'                         => 'required|numeric|min:0',
+            'rooms.*.title'                        => 'nullable|string|max:255',
+            'rooms.*.quantity'                     => 'nullable|integer|min:0',
+            'rooms.*.cost'                         => 'nullable|numeric|min:0',
         ];
     }
 
@@ -120,18 +120,12 @@ class ManualBookingRequest extends FormRequest
 
             // Add-ons
             'add_ons.array'                  => 'Add-ons must be an array.',
-            'add_ons.*.title.required'       => 'Add-on title is required.',
-            'add_ons.*.quantity.required'    => 'Add-on quantity is required.',
             'add_ons.*.quantity.integer'     => 'Add-on quantity must be an integer.',
-            'add_ons.*.cost.required'        => 'Add-on cost is required.',
             'add_ons.*.cost.numeric'         => 'Add-on cost must be a number.',
 
             // Rooms
             'rooms.array'                    => 'Rooms must be an array.',
-            'rooms.*.title.required'         => 'Room title is required.',
-            'rooms.*.quantity.required'      => 'Room quantity is required.',
             'rooms.*.quantity.integer'       => 'Room quantity must be an integer.',
-            'rooms.*.cost.required'          => 'Room cost is required.',
             'rooms.*.cost.numeric'           => 'Room cost must be a number.',
         ];
     }

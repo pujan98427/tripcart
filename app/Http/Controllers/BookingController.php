@@ -417,12 +417,11 @@ class BookingController extends Controller
         $dateData      = $bookingData['date'];
         $vendorName    = $paymentData['vendor']['name'];
         $isPartialPayment = false;
-        if($bookingData['status'] == "Partial Paid") {
-            // saving the status as completed with deposit amount in bookings table for partial payment
+        $status = 'completed';
+
+        if (in_array($bookingData['status'], ['Partial Paid', 'Pending'])) {
             $isPartialPayment = true;
-            $status        = 'completed';
-        }else{
-            $status        = strtolower($bookingData['status']);
+            $status = $bookingData['status'] === 'Pending' ? 'pending' : 'completed';
         }
 
         $trip = Trip::where('agency_id', $agency->id)
@@ -459,9 +458,8 @@ class BookingController extends Controller
                 'booked_date'         => $dateData['booked'],
                 'note'                => $bookingData['note'] ?? null,
                 'customer_note'       => $bookingData['customer_note'] ?? null,
-                'is_payment_settled'  => true,
                 'booking_fee'         => 0,
-                'deposit_amount'      => $isPartialPayment ? $paymentData['total'] : 0,
+                'is_payment_settled'      => $isPartialPayment ? 0 : 1,
             ]);
 
             // Add Travellers
@@ -484,22 +482,26 @@ class BookingController extends Controller
 
             // Handle Room Bookkeeping
             foreach ($request->rooms as $room) {
-                $booking->manualBookkeepings()->create([
-                    'accountable_type' => TripRoomSetting::class,
-                    'accountable_name' => $room['title'],
-                    'quantity'         => $room['quantity'],
-                    'price'            => $room['cost'],
-                ]);
+                if($room['title'] && $room['quantity'] && $room['cost']) {
+                    $booking->manualBookkeepings()->create([
+                        'accountable_type' => TripRoomSetting::class,
+                        'accountable_name' => $room['title'],
+                        'quantity'         => $room['quantity'],
+                        'price'            => $room['cost'],
+                    ]);
+                }
             }
 
             // Handle Add-on Bookkeeping
             foreach ($request->add_ons as $addOn) {
-                $booking->manualBookkeepings()->create([
-                    'accountable_type' => ExtraServiceItem::class,
-                    'accountable_name' => $addOn['title'],
-                    'quantity'         => $addOn['quantity'],
-                    'price'            => $addOn['cost'],
-                ]);
+                if($addOn['title'] && $addOn['quantity'] && $addOn['cost']) {
+                    $booking->manualBookkeepings()->create([
+                        'accountable_type' => ExtraServiceItem::class,
+                        'accountable_name' => $addOn['title'],
+                        'quantity'         => $addOn['quantity'],
+                        'price'            => $addOn['cost'],
+                    ]);
+                }
             }
 
             // Create Payment Record
