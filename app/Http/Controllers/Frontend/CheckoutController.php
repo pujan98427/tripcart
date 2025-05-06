@@ -27,6 +27,7 @@ use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Session;
@@ -122,9 +123,14 @@ class CheckoutController extends Controller
                 return $tripExtraServicesMap->get($extraService->id, PHP_INT_MAX);
             })->values();
         }
+        $prefix = Config::get('database.connections.' . \config('database.default') . '.prefix');
 
-        $date = TripDate::with(['prices' => function ($q) use($tripPackage) {
-                $q->where('trip_package_id', $tripPackage->id ?? null)->with('groupDiscounts');
+        $date = TripDate::with(['prices' => function ($q) use($tripPackage, $prefix, $trip) {
+            $q->join('trip_price_categories', 'trip_date_prices.trip_price_category_id', '=', 'trip_price_categories.id')
+                ->where('trip_package_id', $tripPackage->id ?? null)
+                ->orderByRaw("CASE WHEN ${prefix}trip_date_prices.trip_price_category_id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
+                ->orderByDesc('trip_price_categories.created_at')->where('trip_package_id', $tripPackage->id ?? null)
+                ->with('groupDiscounts');
             }])
             ->where('trip_id', $trip->id)
             ->where('slug', $request->query('reference'))
@@ -151,7 +157,6 @@ class CheckoutController extends Controller
         $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
             ->where('status', 1)
             ->where('agency_id', $agency->id)
-            ->orderByDesc('is_default')
             ->with(['tripPrice' => function ($query) use ($trip) {
                 $query->where('trip_id', $trip['id'])
                     ->select(['id', 'trip_price_category_id', 'min_pax', 'max_pax']);
@@ -168,6 +173,8 @@ class CheckoutController extends Controller
                         : "IF(is_default = 1, 1, 0) AS counter"
                 ),
             ])
+            ->orderByRaw("CASE WHEN id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
+            ->orderByDesc('created_at')
             ->get();
 
         $params = $request->all();

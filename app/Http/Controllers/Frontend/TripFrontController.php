@@ -183,7 +183,7 @@ class TripFrontController extends Controller
                             'is_default',
                             'created_at'
                         ])
-                        ->orderByRaw("CASE WHEN id = ? THEN 0 ELSE 1 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
+                        ->orderByRaw("CASE WHEN id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
                         ->orderByDesc('created_at')
                         ->get()
                         ->map(function ($category) {

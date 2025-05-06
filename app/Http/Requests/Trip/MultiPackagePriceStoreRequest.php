@@ -26,7 +26,7 @@ class MultiPackagePriceStoreRequest extends FormRequest
     {
         $defaultPriceCategory = TripPriceCategory::query()
             ->where('agency_id', userAgency('id'))
-            ->where('is_default', true)
+            ->where('slug', request('primary_price_category_slug'))
             ->first();
         $input                   = $this->all();
 

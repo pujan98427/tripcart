@@ -12,6 +12,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 
 class DateService extends RepeatDateService
@@ -45,12 +46,17 @@ class DateService extends RepeatDateService
             ->where('trip_package_id', $tripDefaultPackageId)
             ->first();
 
+        $prefix = Config::get('database.connections.' . \config('database.default') . '.prefix');
+
         $dates = TripDate::query()
             ->with([
-                'prices.groupDiscounts',
                 'timeSlot',
-                'prices.priceCategory',
-                'prices.tripPackage:id,slug',
+                'prices' => function ($query) use ($trip, $prefix) {
+                    $query->join('trip_price_categories', 'trip_date_prices.trip_price_category_id', '=', 'trip_price_categories.id')
+                        ->orderByRaw("CASE WHEN ${prefix}trip_date_prices.trip_price_category_id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
+                        ->orderByDesc('trip_price_categories.created_at')
+                        ->with('groupDiscounts', 'priceCategory', 'tripPackage:id,slug');
+                },
                 'trip:id,slug,type,package_type',
                 'trip.defaultCategoryPrice',
             ])
@@ -60,6 +66,7 @@ class DateService extends RepeatDateService
 
         $primaryCategoryId = $trip->primary_trip_price_category_id;
 
+//        assign default price for each date based on price category
         $dates->each(function ($tripDate) use ($primaryCategoryId) {
             $tripDate->defaultCategoryPrice = $tripDate->prices->firstWhere('trip_price_category_id', $primaryCategoryId);
         });
