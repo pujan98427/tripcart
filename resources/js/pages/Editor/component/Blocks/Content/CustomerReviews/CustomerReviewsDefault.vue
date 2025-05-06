@@ -542,9 +542,9 @@ function changeTab(index: number) {
                     </TabPanels>
                 </TabGroup>
             </div>
-            <div class="mt-8 sm:mt-14 text-center max-w-[326px] w-full mx-auto" v-if="getPropValue('layout', 6)">
+            <div class="mt-8 sm:mt-14 text-center max-w-[326px] w-full mx-auto" v-if="getPropValue('layout', 6) && getPropValue('layout', 5)">
                 <a
-                    v-if="getPropValue('layout', 5)"
+                   
                     class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
                     :class="
                         getPropValue('style', 0) === 'filled'

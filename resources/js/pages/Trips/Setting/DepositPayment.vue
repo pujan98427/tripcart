@@ -308,7 +308,6 @@ interface validationErrorsType {
                                                 placeholder="$6000"
                                                 class="w-full border-transparent"
                                                 type="text"
-                                                readonly
                                             />
                                             <span
                                                 class="flex items-center text-base-100 whitespace-nowrap py-[10px] px-3 rounded-sm bg-base-20 text-[10px] font-medium"

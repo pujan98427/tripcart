@@ -174,17 +174,17 @@
                     @endforeach
                 </div>
             </div>
-            @if (getSetting($layout_settings, 6))
-            <div class="mt-8 sm:mt-14 text-center max-w-[326px] w-full mx-auto">
-                <x-button 
-                    link="true" 
-                    href="{{ getSetting($layout_settings, 6, null, '#') }}" 
-                    outline="{{ getSetting($style_settings, 0) === 'ghost' }}" 
-                    class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn"
-                >
-                    {{ getSetting($layout_settings, 5) }}
-                </x-button>
-            </div>
+            @if (getSetting($layout_settings, 6) && getSetting($layout_settings, 5) )
+              <div class="mt-8 sm:mt-14 text-center max-w-[326px] w-full mx-auto">
+                  <x-button 
+                      link="true" 
+                      href="{{ getSetting($layout_settings, 6, null, '#') }}" 
+                      outline="{{ getSetting($style_settings, 0) === 'ghost' }}" 
+                      class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn"
+                  >
+                      {{ getSetting($layout_settings, 5) }}
+                  </x-button>
+              </div>
             @endif
         </div>
         @endif
