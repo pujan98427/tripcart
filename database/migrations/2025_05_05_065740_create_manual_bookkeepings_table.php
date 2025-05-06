@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('accountable_type');
             $table->string('accountable_name');
             $table->integer('quantity');
-            $table->unsignedDecimal('price', 11, 0);
+            $table->unsignedDecimal('base_price', 11, 0);
             $table->timestamps();
         });
     }

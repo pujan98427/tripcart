@@ -39,7 +39,10 @@ class Booking extends Model
         'customer_note',
         'group_size',
         'package_name',
-        'discount_on_full_payment'
+        'discount_on_full_payment',
+        'is_manual_booking',
+        'price_per_traveller',
+        'booked_date'
     ];
 
     protected $casts = [

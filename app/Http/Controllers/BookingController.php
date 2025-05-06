@@ -42,7 +42,8 @@ class BookingController extends Controller
             'bookingDate',
             'travellers.category',
             'leadTraveller',
-            'completedPayment' => fn($q) => $q->with('paymentGateway')
+            'completedPayment' => fn($q) => $q->with('paymentGateway'),
+            'manualBookkeepings'
         ])
             ->where('agency_id', $agency->id)
             ->where('slug', $slug)
@@ -66,21 +67,36 @@ class BookingController extends Controller
         )->where("status", 1)->get();
         $trip_prices      = $booking->trip->prices;
 
-        foreach ($booking->bookkeepings as $bookkeeping) {
+        // differentiating the data for manual booking and normal bookings
+        $isManualBooking = $booking->is_manual_booking;
+        $allBookkeepings = $isManualBooking ? $booking->manualBookkeepings : $booking->bookkeepings;
+        foreach ($allBookkeepings as $bookkeeping) {
             if ($bookkeeping->accountable_type == "App\Models\TripPriceCategory") {
-                $price_details[$bookkeeping->accountable->slug] = [
-                    "label"      => $bookkeeping->accountable->label,
-                    "slug"       => $bookkeeping->accountable->slug,
-                    "quantity"   => (float) $bookkeeping->quantity,
-                    "price"      => (float) $bookkeeping->base_price,
-                    "cost"       => (float) ($bookkeeping->base_price * $bookkeeping->quantity),
-                    'discount'   => (float) $bookkeeping->discount_amount,
-                    'base_price' => (float) $bookkeeping->base_price,
-                ];
+                if($isManualBooking){
+                    $price_details['Traveller'] = [
+                        "label"      => "Traveller",
+                        "slug"       => "Traveller",
+                        "quantity"   => (float) $bookkeeping->quantity,
+                        "price"      => (float) $bookkeeping->base_price,
+                        "cost"       => (float) ($bookkeeping->base_price * $bookkeeping->quantity),
+                        'discount'   => (float) 0,
+                        'base_price' => (float) $bookkeeping->base_price,
+                    ];
+                }else{
+                    $price_details[$bookkeeping->accountable->slug] = [
+                        "label"      => $bookkeeping->accountable->label,
+                        "slug"       => $bookkeeping->accountable->slug,
+                        "quantity"   => (float) $bookkeeping->quantity,
+                        "price"      => (float) $bookkeeping->base_price,
+                        "cost"       => (float) ($bookkeeping->base_price * $bookkeeping->quantity),
+                        'discount'   => (float) $bookkeeping->discount_amount,
+                        'base_price' => (float) $bookkeeping->base_price,
+                    ];
+                }
             }
             if ($bookkeeping->accountable_type == "App\Models\ExtraServiceItem") {
                 $extra_services[] = [
-                    "title"      => $bookkeeping->accountable->title ?? "Deleted Add On",
+                    "title"      => ($bookkeeping?->accountable?->title) ?? ($bookkeeping->accountable_name) ?? ("Deleted Add On"),
                     "cost"       => (float) ($bookkeeping->base_price * $bookkeeping->quantity),
                     "quantity"   => (float) $bookkeeping->quantity,
                     "base_price" => (float) $bookkeeping->base_price,
@@ -89,7 +105,7 @@ class BookingController extends Controller
 
             if ($bookkeeping->accountable_type == "App\Models\TripRoomSetting") {
                 $rooms[] = [
-                    "title"      => $bookkeeping->accountable->globalRoomSetting->room_type ?? "Deleted Room",
+                    "title"      => ($bookkeeping?->accountable?->globalRoomSetting?->room_type) ?? ($bookkeeping->accountable_name) ?? ("Deleted Room"),
                     "cost"       => $bookkeeping->base_price * $bookkeeping->quantity,
                     "quantity"   => $bookkeeping->quantity,
                     "base_price" => $bookkeeping->base_price,
@@ -478,6 +494,12 @@ class BookingController extends Controller
                     'dob'                    => $dob,
                     'nationality'            => $traveler['country'],
                 ]);
+                $booking->manualBookkeepings()->create([
+                    'accountable_type' => TripPriceCategory::class,
+                    'accountable_name' => "Traveller",
+                    'quantity'         => 1,
+                    'base_price'            => $travelersData['price_per_traveller'],
+                ]);
             }
 
             // Handle Room Bookkeeping
@@ -487,7 +509,7 @@ class BookingController extends Controller
                         'accountable_type' => TripRoomSetting::class,
                         'accountable_name' => $room['title'],
                         'quantity'         => $room['quantity'],
-                        'price'            => $room['cost'],
+                        'base_price'            => $room['cost'],
                     ]);
                 }
             }
@@ -499,7 +521,7 @@ class BookingController extends Controller
                         'accountable_type' => ExtraServiceItem::class,
                         'accountable_name' => $addOn['title'],
                         'quantity'         => $addOn['quantity'],
-                        'price'            => $addOn['cost'],
+                        'base_price'            => $addOn['cost'],
                     ]);
                 }
             }

@@ -58,6 +58,7 @@ class BookingShowResource extends JsonResource
             'travelers'                  => [
                 'leader' => $this->provisionTripLeader($this->leadTraveller),
                 'total'  => $this->travellers->count(),
+                'price_per_traveller' => $this->price_per_traveller,
                 'list'   => $this->travellers->map(function (BookingTraveller $traveller) {
                     return [
                         'leader'     => $this->leadTraveller->id == $traveller->id,

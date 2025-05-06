@@ -16,7 +16,7 @@ class ManualBookkeeping extends Model
         'accountable_type',
         'accountable_name',
         'quantity',
-        'price',
+        'base_price',
     ];
 
     public function booking(): BelongsTo

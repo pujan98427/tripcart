@@ -75,6 +75,7 @@ const booking = ref<Booking>({
             updated: ""
         },
         total: 0,
+        price_per_traveller: 0,
         list: [
             {
                 leader: false,
@@ -175,6 +176,7 @@ interface Booking {
             updated: string;
         };
         total: number;
+        price_per_traveller: number;
         list?: [
             {
                 leader?: boolean;
@@ -613,6 +615,32 @@ const deleteCurrentBooking = async () => {
                                                 /></span>
                                             </div>
                                         </div>
+                                        <div class="" v-if="booking.travelers.price_per_traveller">
+                                            <label
+                                                for="name"
+                                                class="text-base-90 text-sm font-medium"
+                                            >Price Per Traveller</label
+                                            >
+                                            <div class="flex">
+                                                <div
+                                                    class="flex items-center gap-1.5  pl-1 rounded border border-base-30"
+                                                >
+                                                    <span
+                                                        class="flex items-center text-base-100 whitespace-nowrap py-[13px] px-3  rounded-sm bg-base-20 text-[13px] font-medium"
+                                                        >{{ currency }}</span
+                                                    >
+                                                    <Input
+                                                        v-model="
+                                                            booking.travelers.price_per_traveller
+                                                        "
+                                                        placeholder="$100"
+                                                        class="w-full min-h-[54px] border-transparent"
+                                                        type="number"
+                                                        min="1"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </form>
                                 <!-- Traveller(s) Details -->
@@ -631,7 +659,7 @@ const deleteCurrentBooking = async () => {
                                                 Traveller {{ index + 1 }}
                                                 <template
                                                     v-if="!traveller.is_newly_added"
-                                                >({{ index == 0 ? "Lead Traveller" : traveller.category }})</template>
+                                                >{{ index == 0 ? "(Lead Traveller)" : (traveller.category ? `(${traveller.category})` : '') }}</template>
                                             </h4>
                                             <div class="">
                                                 <label class="font-semibold">
