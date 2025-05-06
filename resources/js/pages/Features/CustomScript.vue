@@ -45,22 +45,6 @@ async function getJqueryStatus() {
     }
 }
 
-async function changeJqueryStatus(section, value) {
-    try {
-        const response = await updateStatus({ section: section, value: value });
-        if (response) {
-            toast.success(response.data.message);
-        }
-    } catch (error) {
-        toast.error("Error while updating status");
-    }
-};
-
-const updateJqueryStatus = (section, value) => {
-    changeJqueryStatus(section, value);
-};
-
-
 async function getRedirections() {
     try {
         const response = await getFeature();
@@ -71,12 +55,20 @@ async function getRedirections() {
 
 async function addCustomScripts() {    
     try {
+        // Save custom scripts
         const response = await storeFeature({
             custom_script: custom_script.value,
         });
-            toast.success("Saved successfully");
+        
+        // Save jQuery status
+        await updateStatus({ 
+            section: 'jquery', 
+            value: enabledFeatures.value.jquery 
+        });
+        
+        toast.success("Saved successfully");
     } catch (error) {
-        toast.error("Error while adding custom scripts");
+        toast.error("Error while saving changes");
     }
 }
 </script>
@@ -133,7 +125,7 @@ async function addCustomScripts() {
                                 </label>
                             </div>
                             <div v-if="!isLoading" class="flex-1 flex items-center">
-                                <SwitchToggle v-model="enabledFeatures.jquery" @update:model-value="updateJqueryStatus('jquery', enabledFeatures.jquery)" />
+                                <SwitchToggle v-model="enabledFeatures.jquery" />
                             </div>
                         </div>
                             <div class="">

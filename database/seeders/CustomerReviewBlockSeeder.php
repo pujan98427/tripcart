@@ -55,6 +55,7 @@ class CustomerReviewBlockSeeder extends Seeder
                     "name"=>"reviews_per_row",
                     "text" => "Reviews per Row",
                     "value"=>3,
+                    "step"=>1,
                     "default"=>3,
                     "max"=>4,
                     "classes"=>'border-b my-4',
