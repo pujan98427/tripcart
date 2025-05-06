@@ -1153,6 +1153,10 @@ const deleteCurrentBooking = async () => {
                                             This booking was marked as complete by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>.
                                         </AlertBox>
 
+                                        <AlertBox v-if="booking.travelers.price_per_traveller" class="mt-4">
+                                            This booking was manually added on <span class="font-semibold">{{ booking.date.booked}}</span>.
+                                        </AlertBox>
+
                                         <div class="space-y-4 mt-12" v-if="booking.customer_note">
                                             <label class="font-semibold text-xl"
                                             >Special Requests/Comments
