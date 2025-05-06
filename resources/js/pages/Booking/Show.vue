@@ -874,7 +874,6 @@ const deleteCurrentBooking = async () => {
 
                                 <!-- Add-ons Details -->
                                 <div class="mt-12" v-if="add_ons.length > 0">
-                                        <pre>{{ add_ons }}</pre>
 
                                     <h3 class="text-xl">Add-ons Details</h3>
 
@@ -948,7 +947,6 @@ const deleteCurrentBooking = async () => {
                                 </div>
 
                                 <!-- Room Details -->
-                                 <pre>{{rooms}}</pre>
                                 <div class="mt-12" v-if="rooms.length > 0">
                                     <h3 class="text-xl">Rooms Details</h3>
 
