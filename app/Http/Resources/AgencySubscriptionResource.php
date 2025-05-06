@@ -132,7 +132,8 @@ class AgencySubscriptionResource extends JsonResource
             $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
             $subscription = Subscription::retrieve($this->subscription_id);
             $customer = \Stripe\Customer::retrieve($subscription->customer);
-            $creditBalance = $customer->balance!=0 ? Cashier::formatAmount(abs($customer->balance)) : null;
+            $balance = abs($customer->balance);
+            $creditBalance = $balance >= 1 ? Cashier::formatAmount($balance) : null;
 
             // Get the next billing date (UNIX timestamp)
             $nextBillingDate = $subscription->current_period_end;
