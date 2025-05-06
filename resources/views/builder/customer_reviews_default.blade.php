@@ -174,7 +174,7 @@
                     @endforeach
                 </div>
             </div>
-            @if (getSetting($layout_settings, 6))
+            @if (getSetting($layout_settings, 6) && getSetting($layout_settings, 5) )
             <div class="mt-8 sm:mt-14 text-center max-w-[326px] w-full mx-auto">
                 <x-button 
                     link="true" 
