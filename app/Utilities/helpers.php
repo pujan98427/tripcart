@@ -817,12 +817,12 @@ if (!function_exists('roundOff')) {
     function roundOff($field = 0, $agency = null): float
     {
         //        $agencyRoundOffDiscount = $agency->agencyValues()->where("key", "round_off_discount")->first();
-        if (is_null($agency)) {
-            $agency = userAgency() ? userAgency() : agency();
-        }
+//        if (is_null($agency)) {
+//            $agency = userAgency() ? userAgency() : agency();
+//        }
         $roundOffDiscount = roundOffDiscount();
         if ($roundOffDiscount == 1) {
-            return ceil($field);
+            return round($field);
         } else {
             return (float) number_format((float) $field, 2, '.', '');
         }
@@ -991,10 +991,10 @@ if (!function_exists('setGeoLocation')) {
  * if enabled in the settings.
  *
  * @param float|null $amount The amount to be formatted. If null, only the currency code and symbol are returned.
- * @return string The formatted currency string.
+ * @return string|array The formatted currency string or array of format, formatted price and exchange rate.
  */
 if (!function_exists('formatCurrency')) {
-    function formatCurrency($amount = null)
+    function formatCurrency($amount = null, $amountPlaceholder = false)
     {
         $agency = userAgency() ?: agency();
         $currencySetting = $agency->currencySetting;
@@ -1085,11 +1085,26 @@ if (!function_exists('formatCurrency')) {
             }
 
 
-            $formatted = str_replace(
-                ['{amount}', '{currency_code}', '{currency_symbol}'],
-                [$formattedAmount, $currency->code ?? '', $currency->symbol ?? ''],
-                $displayFormat
-            );
+
+
+            // Replace placeholders in the display format and if amountPlaceholder is true return :amount
+            if ($amountPlaceholder){
+                $formatted = str_replace(
+                    ['{amount}', '{currency_code}', '{currency_symbol}'],
+                    [':amount', $currency->code ?? '', $currency->symbol ?? ''],
+                    $displayFormat
+                );
+                return ['format' => $formatted, 'formattedAmount' => $formattedAmount, 'exchangeRate' => $exchangeRate ?? 1,
+                        'decimalSeparator' => $decimalSeparator ?? '.', 'thousandSeparator' => $thousandSeparator ?? ',',
+                        'decimal' => $currencySetting->decimal ?? 2, 'decimalRound' => $currencySetting->decimal_round ?? false,
+                ];
+            } else {
+                $formatted = str_replace(
+                    ['{amount}', '{currency_code}', '{currency_symbol}'],
+                    [$formattedAmount, $currency->code ?? '', $currency->symbol ?? ''],
+                    $displayFormat
+                );
+            }
 
             return $formatted;
         }
@@ -1178,6 +1193,14 @@ if (!function_exists('isSocialSharingEnabled')) {
             return $feature->is_social_sharing_enabled ? true : false;
         }
         return true;
+    }
+}
+
+if (!function_exists('isJqueryEnabled')) {
+    function isJqueryEnabled($agencyID = null)
+    {
+        $agencyID = $agencyID ? $agencyID : agency('id');
+        return Feature::where(['is_jquery_enabled' => true, 'agency_id' => $agencyID])->exists();
     }
 }
 

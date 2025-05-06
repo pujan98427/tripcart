@@ -31,7 +31,7 @@ import TopFooterTwoComponent from "../component/Blocks/Footer/TopFooter/TopFoote
 import MidFooterDefaultComponent from "../component/Blocks/Footer/MidFooter/MidFooterDefault.vue";
 import MidFooterOneComponent from "../component/Blocks/Footer/MidFooter/MidFooterOne.vue";
 import MidFooterTwoComponent from "../component/Blocks/Footer/MidFooter/MidFooterTwo.vue";
-
+import CustomerReviewsDefaultComponent from "../component/Blocks/Content/CustomerReviews/CustomerReviewsDefault.vue";
 import { pascalCase } from "change-case";
 
 export  {
@@ -67,5 +67,6 @@ export  {
     MidFooterOneComponent,
     MidFooterTwoComponent,
     HtmlBlockDefaultComponent,
+    CustomerReviewsDefaultComponent,
     pascalCase,
 };

@@ -37,6 +37,10 @@
         padding-top: 0;
         padding-bottom: 0;
     }
+
+    .price-highlights .cdx-block {
+        padding: 0;
+    }
 </style>
 @props([
 "pricing" => "",

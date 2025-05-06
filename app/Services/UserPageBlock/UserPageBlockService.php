@@ -28,10 +28,6 @@ class UserPageBlockService
 
     public function destroy(UserPageBlock $userPageBlock): int
     {
-        if (Gate::denies('destroy', $userPageBlock)) {
-            throw new AccessDeniedHttpException('You are not authorized to delete this block');
-        }
-
         return $this->userPageBlockRepository->destroy([$userPageBlock->id]);
     }
 

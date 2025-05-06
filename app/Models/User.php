@@ -204,13 +204,15 @@ class User extends Authenticatable implements MustVerifyEmail
     }
     protected $appends = ['is_subscribed'];
 
-    public function getIsSubscribedAttribute()
+    public function getIsSubscribedAttribute(): bool
     {
-        $latestSubscription = $this->agencySubscriptions()->latest()->first();
-        if ($latestSubscription) {
-            return $latestSubscription->expires_at > Carbon::now();
-        }
-        return false;
+        $latestSubscription = $this->currentSubscription()->first();
+        return $latestSubscription ? Carbon::parse($latestSubscription->expires_at)->isFuture() : false;
+    }
+
+    public function currentSubscription(): HasOne
+    {
+        return $this->hasOne(AgencySubscription::class, 'agency_id', 'agency_id')->latestOfMany();
     }
     public function feature()
     {

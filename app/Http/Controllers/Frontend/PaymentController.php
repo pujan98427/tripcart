@@ -146,7 +146,7 @@ class PaymentController extends Controller
             // if payment is PayPal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
             $paymentGatewayType = $paymentDetail->paymentGateway->type;
 
-            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource", "authorize_net", "himalayan_bank", "xendit", "global_ime", "razor_pay"]))) {
+            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource", "authorize_net", "himalayan_bank", "xendit", "global_ime", "razor_pay", "revolut", "midtrans"]))) {
                 $booking->paid_amount = $booking->deposit_amount;
                 if ($booking->deposit_amount == 0) {
                     $booking->paid_amount = $booking->amount;
@@ -276,6 +276,7 @@ class PaymentController extends Controller
                             $smtpTransport->setUsername($smtpConfig->username);
                             $smtpTransport->setPassword($smtpConfig->password);
                         } else {
+                            throw new \Exception("Other smtp integration not found");
                             $mail_config = config('travel-sass.secondary_smtp_config');
                             $sender_information['sender_address'] = $mail_config['from_address'];
                             $encryption = strtolower($mail_config['encryption'] ?? '');

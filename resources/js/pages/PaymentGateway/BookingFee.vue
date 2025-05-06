@@ -92,7 +92,7 @@ const saveBookingFeeData = async (): void => {
                     <SwitchToggle v-model="bookingFee.show_booking_fee" />
                 </div>
             </div>
-            <template v-if="bookingFee.show_booking_fee">
+            <div v-if="bookingFee.show_booking_fee" class="bg-base-10 p-6 mt-6 rounded-lg border border-base-20 space-y-6">
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label class="text-sm font-semibold text-base-100">
@@ -153,7 +153,7 @@ const saveBookingFeeData = async (): void => {
                         />
                     </div>
                 </div>
-            </template>
+            </div>
             <div class="border-t border-base-20 pt-2"></div>
             <Button class="pt-2" @click.prevent="saveBookingFeeData"
                 >Save</Button

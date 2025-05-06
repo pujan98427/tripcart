@@ -702,7 +702,12 @@ class AuthController extends Controller
         $user = User::where('email', $request->email)->first();
         if ($user) {
             $token = Password::getRepository()->create($user);
-            $url = route('password.reset', $token);
+//            $url = route('password.reset', $token);
+            // Explicitly use APP_URL from config
+            $appUrl = config('app.url');
+            $resetPath = route('password.reset', $token, false);
+            $url = rtrim($appUrl, '/') . '/' . ltrim($resetPath, '/');
+
             $reset = new PasswordReset();
             $reset->email = $user->email;
             $reset->token = $token;

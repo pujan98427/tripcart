@@ -152,47 +152,20 @@ const closeSubscriptionModal = () => {
             </Button>
         </div>
         <div
-            class="bg-[#FFF5EB] border border-[#E3B98E] mt-12 px-6 py-4 rounded-lg mb-6"
-            v-if="useAuth.user?.is_subscribed === false"
+            v-if="useAuth.user?.trial_remaining_days <= 0 && !useAuth.user?.is_subscribed"
+            class="bg-[#F5DF3A] border border-black border-opacity-[16%] mt-9 px-8 py-6 rounded-xl mb-6"
         >
-            <div class="space-y-1">
-                <p class="text-sm pl-9 relative text-base-100">
-                    <span
-                        class="inline-block mr-4 align-text-bottom absolute left-0 top-0"
-                    >
-                        <svg
-                            width="22"
-                            height="19"
-                            viewBox="0 0 22 19"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-                            <path
-                                d="M0 19L11 0L22 19H0ZM11 16C11.2833 16 11.5208 15.9042 11.7125 15.7125C11.9042 15.5208 12 15.2833 12 15C12 14.7167 11.9042 14.4792 11.7125 14.2875C11.5208 14.0958 11.2833 14 11 14C10.7167 14 10.4792 14.0958 10.2875 14.2875C10.0958 14.4792 10 14.7167 10 15C10 15.2833 10.0958 15.5208 10.2875 15.7125C10.4792 15.9042 10.7167 16 11 16ZM10 13H12V8H10V13Z"
-                                fill="#F2983E"
-                            />
-                        </svg>
-                    </span>
-                    <span v-if="useAuth.user?.trial_remaining_days > 0">
-                        Your free trial will expire in
-                        {{ useAuth.user?.trial_remaining_days }} days.
-                    </span>
-                    <span v-else
-                        >Your
-                        <span
-                            v-text="
-                                useAuth.user?.has_subscription
-                                    ? 'subscription plan'
-                                    : 'free trial'
-                            "
-                        ></span>
-                        has been expired.</span
-                    >
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold">
+                    Your {{useAuth.user?.has_subscription ? 'Subscription Plan' : 'Free Trial'}} Has Expired
+                </h2>
+                <p class="text-base text-base-100 leading-6">
+                    Your {{useAuth.user?.has_subscription ? 'subscription' : 'trial period'}} has ended. To continue enjoying Tripcart’s features, subscribe to one of our plans today. Upgrade now to keep your travel business running smoothly!
                 </p>
             </div>
         </div>
 
-        <div class="grid gap-5  mt-8" :class="(useAuth.user?.trial_remaining_days>0 || useAuth.user?.is_subscribed) ? 'grid-cols-2' : 'grid-cols-1'" v-if="activePlan?.title">
+        <div class="grid gap-5  mt-8" :class="useAuth.user?.is_subscribed ? 'grid-cols-2' : 'grid-cols-1'" v-if="activePlan?.title">
             <div class="border border-base-30 rounded-lg">
                 <div class="p-6">
                     <span class="font-semibold">Your Plan</span>
@@ -225,17 +198,28 @@ const closeSubscriptionModal = () => {
                     </v-select>
                 </div>
             </div>
-            <div v-if="useAuth.user?.trial_remaining_days || useAuth.user?.is_subscribed" class="border border-base-30 rounded-lg">
-                <div class="p-6">
-                    <span class="font-semibold">Next Bill</span>
-                    <h3 class="mt-2.5 text-3xl">
-                        <span v-if="activePlan.next_bill_amount">{{
-                            activePlan.next_bill_amount
-                        }}</span>
-                    </h3>
-                    <p class="mt-2 text-base-60 text-sm">
-                        on {{ activePlan.next_bill_date }}
-                    </p>
+            <div v-if="useAuth.user?.is_subscribed" class="border border-base-30 rounded-lg">
+                <div class="p-6 flex justify-between">
+                    <div class="">
+                        <span class="font-semibold">Next Bill</span>
+                        <h3 class="mt-2.5 text-3xl">
+                            <span v-if="activePlan.next_bill_amount">{{
+                                activePlan.next_bill_amount
+                            }}</span>
+                            
+                        </h3>
+                        <p class="mt-2 text-base-60 text-sm">
+                            on {{ activePlan.next_bill_date }}
+                        </p>
+                    </div>
+                    <div class="space-y-1 text-right">
+                        <span class="font-medium text-base-100 leading-[1.8] block " v-if="activePlan.creditBalance">Credits Remaining: </span>
+                        <span class="text-alert-green  font-semibold text-3xl leading-[1.5] block">
+                            {{
+                            activePlan.creditBalance
+                        }}
+                        </span>
+                    </div>
                 </div>
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">

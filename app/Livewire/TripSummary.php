@@ -66,6 +66,7 @@ class TripSummary extends Component
     public $fullPaymentDiscountValue = 0;
     public $fullPaymentDiscountPercent = 0;
     public $fullPaymentDiscountApplied = false;
+    public $trip_package_id = null;
 
     public function mount(
         Trip $trip,
@@ -105,17 +106,19 @@ class TripSummary extends Component
         $this->currency        = $currency;
         $this->bookingFee      = $bookingFee;
         $this->generateInitialPrice();
+
+
         if ($oldData && $oldData['category']) {
-            foreach ($oldData['category'] as $index=>$category) {
+            foreach ($oldData['category'] as $index => $category) {
                 if ($index == 0) {
-                    if ($category['quantity']>1) {
+                    if ($category['quantity'] > 1) {
                         for ($i = 1; $i < $category['quantity']; $i++) {
                             $this->updateTravelerCount($category['category']);
                         }
-                    }else{
+                    } else {
                         $this->updateTravelerCount($categories[0]['id'], 'update');
                     }
-                }else{
+                } else {
                     for ($i = 0; $i < $category['quantity']; $i++) {
                         $this->updateTravelerCount($category['category']);
                     }
@@ -309,6 +312,9 @@ class TripSummary extends Component
             $tripPackage = $this->trip->packages->where('slug', $this->params['pkg'])->first();
             if ($tripPackage) {
                 $datePrices = $datePrices->where('trip_package_id', $tripPackage->id);
+                $this->dateWithPrice->prices = $datePrices;
+                $this->trip->prices = $this->trip->prices->where('trip_package_id', $tripPackage->id);
+                $this->trip_package_id = $tripPackage->id;
                 $this->tripPackageName = $tripPackage->name;
             }
         }

@@ -4,7 +4,7 @@
 @php
     $tripTitle =
         $trip['title'] .
-        ($trip['type'] == 'single day' ? '' : ' - ' . $trip['duration_value_day'] . ' ' . $translations['Days'])
+        ($trip['type'] == 'single day' ? '' : ' - ' . $trip['duration_value_day'] . ' ' . ($trip['duration_value_day'] == 1 ? $translations['Day'] : $translations['Days']))
 @endphp
 @section('meta')
     @include('frontend.partials.meta-headers', [
@@ -136,7 +136,7 @@
                                 @if ($itineraries && count($itineraries))
                                 <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-16 trip-itinerary">
                                     <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title ?: 'Tour Itinerary'" :tripType="$tripType" :itineraries="$itineraries"
-                                        :durationType="$durationType" :galleries="$galleries" :agency="$agency" :altitudeChart="$altitudeChart" :isItineraryInfoEnabled="$is_itinerary_info_enabled" />
+                                        :durationType="$durationType" :galleries="$galleries" :agency="$agency" :altitudeChart="$altitudeChart" :isItineraryInfoEnabled="$is_itinerary_info_enabled" :chartdesc="$altitude_chart_desc" />
                                 </section>
                                 @endif
                             @elseif ($tourTab['id']=='includeExclude')
@@ -567,7 +567,6 @@
                 }, 5000);
             </script>
         @endif
-
         <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
             x-cloak :class="toggleDate ? '' : 'translate-x-full'">
             <div class="max-w-[485px] w-screen pointer-events-auto">
@@ -662,7 +661,7 @@
                                             class="cursor-pointer inline-block text-[rgb(var(--base-color-50))] group relative ml-1">
                                             <span class="text-tc_xxs inline-block font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)]">Group Pricing</span>
                                             <div
-                                                class="absolute invisible group-hover:visible opacity-0 origin-[50%_0] group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 top-full mt-2 w-[270px]  rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 focus:outline-none [transition:all_0.2s_cubic-bezier(0.5,_0,_0,_1.25),opacity_0.15s_ease-out] text-tc_xs z-10"
+                                                class="absolute invisible group-hover:visible opacity-0 origin-[50%_0] group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 top-full  w-[291px]  rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 focus:outline-none [transition:all_0.2s_cubic-bezier(0.5,_0,_0,_1.25),opacity_0.15s_ease-out] text-tc_xs z-10"
                                             >
                                             <div class="py-5 px-6">
                                                 <div
@@ -680,7 +679,7 @@
                                                     </strong>
                                                 </div>
                                                 <div
-                                                    class="border-b border-[rgb(var(--base-color-30))] separator my-4"
+                                                    class="border-b border-[rgb(var(--base-color-30))] separator  my-4 mx-1"
                                                 ></div>
                                                 <div class="space-y-4 ">
                                                     <template
@@ -704,10 +703,10 @@
                                                                 {{ $translations["Pax"] }}
                                                             </span>
                                                                 <span
-                                                                    class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"
+                                                                    class="text-base-90 border-b border-base-40 border-dashed flex-1 max-w-[80px] mx-1 w-full"
                                                                 ></span>
                                                                 <span
-                                                                    x-text="discount.price"
+                                                                    x-text="$store.packageStore.getPriceWithCurrency(discount.price)"
                                                                 ></span>
                                                             </div>
                                                     </template>
@@ -726,12 +725,14 @@
                                         </span>
                                     </template>
                                 </div>
+
                                 <div>
                                     <div class="flex items-center gap-3">
                                         <!-- Decrease Button -->
                                         <button
                                             class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] font-semibold hover:border-[rgb(var(--primary-color-100))]"
-                                            @click="changeCounter(category, Math.max(0, counterEvent[category.label.replaceAll(' ', '')] - 1))"
+
+                                            @click="changeCounter(category.label, Math.max(0, counterEvent[category.label.replaceAll(' ', '')] - 1), category.min_pax, category.max_pax)"
                                             :disabled="counterEvent[category.label.replaceAll(' ', '')] <= 0"
                                             :class="{ 'opacity-50 cursor-not-allowed': counterEvent[category.label.replaceAll(
                                                     ' ', '')] ===
@@ -749,7 +750,9 @@
                                         <!-- Increase Button -->
                                         <button
                                             class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                                            @click="changeCounter(category, counterEvent[category.label.replaceAll(' ', '')] + 1)">
+
+                                            @click="changeCounter(category.label, counterEvent[category.label.replaceAll(' ', '')] + 1, category.min_pax, category.max_pax)">
+
                                             <span class="w-4 h-4 inline-flex items-center justify-center">
                                                 <x-svgs.AddSvg />
                                             </span>
@@ -971,6 +974,11 @@
                 categories: priceCategories,
                 counterEvent: mapCounterEvent(priceCategories),
                 animating: false,
+                init() {
+                    setTimeout(() => {
+                        this.$dispatch('counter-event-updated', this.counterEvent);
+                    }, 100);
+                },
                 resetData() {
                     this.selectedDate = '';
                     this.pCategories = {};
@@ -985,11 +993,16 @@
                         this.$dispatch('counter-event-updated', this.counterEvent);
                     }, 300);
                 },
-                changeCounter(category, value) {
-                    let label = category.label;
+                changeCounter(label, value, min_pax, max_pax) {
                     const normalizedLabel = label.replaceAll(' ', '');
                     if (this.counterEvent[normalizedLabel] !== undefined) {
                         this.counterEvent[normalizedLabel] = value;
+                        if (min_pax && value < min_pax) {
+                            this.counterEvent[normalizedLabel] = min_pax;
+                        }
+                        if (max_pax && value > max_pax) {
+                            this.counterEvent[normalizedLabel] = max_pax;
+                        }
                         this.animating = true;
                         setTimeout(() => {
                             this.animating = false;
@@ -1031,12 +1044,48 @@
             Alpine.store('packageStore', {
                 selectedPackage: @js($packages->where('is_default')->first() ?? $packages->first()),
                 selectedPackageForDetail: null,
-                formattedCurrency: "{{ formatCurrency(100) }}",
+                formatCurrency: @json(formatCurrency(10000, true)),
                 setSelectedPackage(package) {
                     this.selectedPackage = package;
                 },
                 getPriceWithCurrency(price) {
-                    return this.formattedCurrency.replace("100", price);
+                    // Parse the formatting information
+                    const formatInfo = this.formatCurrency;
+
+                    // Convert price to number and apply exchange rate
+                    let numericPrice = parseFloat(price) * formatInfo.exchangeRate;
+
+                    // round the numericPrice if decimalRound is enabled
+                    if (formatInfo.decimalRound) {
+                        numericPrice = Math.round(numericPrice);
+                    }
+
+                    // Format the number with the exact number of decimal places from settings
+                    let formattedValue = numericPrice.toFixed(formatInfo.decimal);
+
+                    // Apply separators (first convert to string with decimal point)
+                    const parts = formattedValue.split('.');
+
+                    // Apply thousands separator to the integer part
+                    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, formatInfo.thousandSeparator);
+
+                    // Rejoin with the correct decimal separator
+                    formattedValue = parts.join(formatInfo.decimalSeparator);
+
+                    // Replace the placeholder in the format string with the formatted value
+                    return formatInfo.format.replace(':amount', formattedValue);
+                },
+                getConvertedPrice(price) {
+                    // Parse the formatting information
+                    const formatInfo = this.formatCurrency;
+                    let convertedPrice = parseFloat(price) * formatInfo.exchangeRate;
+
+                    // round the numericPrice if decimalRound is enabled
+                    if (formatInfo.decimalRound) {
+                        convertedPrice = Math.round(convertedPrice);
+                    }
+
+                    return (convertedPrice).toFixed();
                 },
             });
         });

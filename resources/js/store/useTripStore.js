@@ -80,6 +80,8 @@ export const useTripStore = defineStore("useTripStore", () => {
         },
         tour_label: "",
         is_deposit_amount_enabled: true,
+        custom_category: [],
+        altitude_chart_desc: "",
     });
 
     const getGeneralTripSlug = computed(() => {
@@ -124,6 +126,10 @@ export const useTripStore = defineStore("useTripStore", () => {
         includes_list: "",
         excludes_title: "",
         excludes_list: "",
+        inclusion_type: "custom",
+        exclude_type: "custom",
+        predefined_includes: [],
+        predefined_excludes: [],
     });
 
     /**
@@ -150,6 +156,9 @@ export const useTripStore = defineStore("useTripStore", () => {
             type: "faq",
         },
     ]);
+
+    const globalFaqs = ref([]);
+    const selectedGlobalFaqs = ref([]);
 
     function saveFaq() {
         return new Promise((resolve, reject) => {
@@ -280,6 +289,8 @@ export const useTripStore = defineStore("useTripStore", () => {
             },
             tour_label: "",
             is_deposit_amount_enabled: true,
+            custom_category: [],
+            altitude_chart_desc: "",
         };
         itinerariesList.value = [
             {
@@ -320,6 +331,8 @@ export const useTripStore = defineStore("useTripStore", () => {
                 type: "faq",
             },
         ];
+        globalFaqs.value = [];
+        selectedGlobalFaqs.value = [];
         pricing.value = [];
         infos.value = [
             {
@@ -376,6 +389,8 @@ export const useTripStore = defineStore("useTripStore", () => {
         itinerariesList,
         includesExcludes,
         faqs,
+        globalFaqs,
+        selectedGlobalFaqs,
         map,
         reviews,
         faqTitle,
