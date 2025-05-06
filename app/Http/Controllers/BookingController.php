@@ -7,10 +7,15 @@ use App\Http\Requests\Booking\BookingUpdateRequest;
 use App\Http\Requests\Booking\ManualBookingRequest;
 use App\Http\Resources\BookingResource;
 use App\Http\Resources\BookingShowResource;
+use App\Http\Resources\Email\EmailSequenceGlobalResource;
 use App\Http\Resources\UpcomingTourResource;
+use App\Mail\AccountCreationNotification;
 use App\Models\Booking;
+use App\Models\Client\ClientUser;
+use App\Models\EmailIntegration;
 use Illuminate\Support\Str;
 use App\Models\EmailSequenceEmail;
+use App\Models\EmailSequenceGlobal;
 use App\Models\ExtraServiceItem;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
@@ -21,11 +26,14 @@ use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
 use App\Response\ApiResponse;
 use App\Services\Booking\BookingService;
+use App\Services\Email\AccountEmailTemplateFormattingService;
 use App\Services\Email\DelayDateTimeService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Mail\Mailer;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 
 class BookingController extends Controller
 {
@@ -534,6 +542,9 @@ class BookingController extends Controller
                 'token'              => null,
                 'amount'             => $paymentData['total'],
             ]);
+
+            // Make client user
+            $this->makeClientUser($booking);
             
             DB::commit();
 
@@ -541,6 +552,97 @@ class BookingController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
             return ApiResponse::error([], $e->getMessage(), 500);
+        }
+    }
+
+    private function makeClientUser($booking = [])
+    {
+        try {
+            if ($booking) {
+                $agency = $booking->agency;
+                $traveler = $booking->travellers->first();
+                $clientUser = ClientUser::where(['agency_id' => $agency->id, 'email' => $traveler->email])->first();
+                if (!$clientUser) {
+                    $slug = sha1(Str::beforeLast($traveler->email, '@') . "-$agency->id");
+                    $user = ClientUser::create(['agency_id' => $agency->id, 'name' => $traveler->full_name, 'email' => $traveler->email, 'slug' => $slug, 'phone' => $traveler->phone, 'is_active' => false]);
+                    $userIntegration = EmailIntegration::select([
+                        'integration_type',
+                        'sender_name',
+                        'sender_email'
+                    ])->where('agency_id', $agency->id)->first();
+                    if ($userIntegration) {
+                        $sender_information['sender_name']    = $userIntegration->sender_name;
+                        if ($userIntegration && $userIntegration->integration_type == 'other') {
+                            $smtpConfig                           = $agency->smtp;
+                            $sender_information['sender_address'] = $userIntegration->sender_email;
+                            $encryption = strtolower($smtpConfig->encryption ?? '');
+                            $isSsl = $encryption === 'ssl';
+                            $port = isset($mail_config['port']) ? intval($mail_config['port']) : ($isSsl ? 465 : 587);
+
+                            $smtpTransport = new EsmtpTransport(
+                                $smtpConfig->host,
+                                $port,
+                                $isSsl
+                            );
+                            $smtpTransport->setUsername($smtpConfig->username);
+                            $smtpTransport->setPassword($smtpConfig->password);
+                        } else {
+                            $mail_config = config('travel-sass.secondary_smtp_config');
+                            $sender_information['sender_address'] = $mail_config['from_address'];
+                            $encryption = strtolower($mail_config['encryption'] ?? '');
+                            $isSsl = $encryption === 'ssl';
+                            $port = isset($mail_config['port']) ? intval($mail_config['port']) : ($isSsl ? 465 : 587);
+                            $smtpTransport = new EsmtpTransport(
+                                $mail_config['host'],
+                                $port,
+                                $isSsl
+                            );
+                            $smtpTransport->setUsername($mail_config['username']);
+                            $smtpTransport->setPassword($mail_config['password']);
+                        }
+                    }
+                    $emailService = new AccountEmailTemplateFormattingService();
+                    $emailTemplate = $emailService->getTemplate('new-account', (string)$agency->id);
+                    // if ($emailTemplate) {
+                    $url = route('client.verify.email', $user->slug);
+                    $formatedTemplate = $emailService->replaceEmailKeyWords($emailTemplate, $user, $url);
+
+                    $mailer = new Mailer(
+                        'dynamic_smtp',
+                        app('view'),
+                        $smtpTransport,
+                        app('events')
+                    );
+                    $email_header_footer_setting = [
+                        'header_image'     => null,
+                        'header_text'      => $agency->title,
+                        'footer_note'      => null,
+                        'redirection_link' => domainToFullURL($agency->custom_domain ?? $agency->sub_domain),
+                    ];
+                    $globalEmailSequence = null;
+
+                    if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $agency->id)->with('galleries')->first()) {
+                        $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
+                        $globalEmailSequence = $globalEmailSequence->resolve();
+                    }
+                    $headerImage = $globalEmailSequence ? $globalEmailSequence['image'] : null;
+                    $footerNote  = $globalEmailSequence ? $globalEmailSequence['footer_note'] : $agency->title;
+
+                    $email_header_footer_setting = [
+                        'header_image'     => $headerImage,
+                        'header_text'      => $agency->title,
+                        'footer_note'      => $footerNote,
+                        'redirection_link' => domainToFullURL($agency->custom_domain ?? $agency->sub_domain),
+                    ];
+                    $sender_information['to_email'] = $user->email;
+                    $sender_information['user_name'] = $userIntegration->sender_name;
+                    $sender_information['from_email'] = $userIntegration->sender_email;
+                    $mailer->to($user)->send(new AccountCreationNotification($booking->agency, $sender_information, $formatedTemplate, $email_header_footer_setting));
+                }
+            }
+        } catch (\Exception $e) {
+            \Log::error('Client User :: ', ['error' => $e]);
+            return null;
         }
     }
 }
