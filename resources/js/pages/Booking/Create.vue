@@ -197,8 +197,6 @@ const rooms = ref<Service[]>([
 watch(
     () => bookingForm.value.travelers.total,
     (newVal) => {
-        console.log(newVal);
-        console.log(bookingForm.value.travelers?.list.length);
         if(bookingForm.value.travelers?.list.length != newVal) {
             addTraveller(newVal);
         }
