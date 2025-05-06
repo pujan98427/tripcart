@@ -23,7 +23,7 @@
         @if($customHeaders && $customHeaders->custom_scripts_body)
             {!! json_decode($customHeaders->custom_scripts_body) !!}
         @endif
-        <div class=" min-h-full  relative pb-40">
+        <div class=" min-h-full  relative pb-[var(--footer-height)]">
             <div id="main ">
             @yield('content')
         </div>

@@ -302,7 +302,7 @@
                         x-on:click="modal = !modal; removeOverflowHidden()"></div>
 
                     <div class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
-                        <div class="bg-white relative rounded-2xl p-8 min-h-[440px]">
+                        <div class="bg-white relative rounded-2xl p-4 md:p-8 min-h-[440px]">
                             <h3 class="text-tc_lg">
                                 {{ $inquiryFormInfo['title'] }}
                             </h3>
