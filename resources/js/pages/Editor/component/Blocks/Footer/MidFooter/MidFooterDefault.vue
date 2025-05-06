@@ -133,8 +133,7 @@ watch(
                 props.layout_settings[3].value) ||
             (props.layout_settings &&
                 props.layout_settings[4] &&
-                props.layout_settings[4].features &&
-                props.layout_settings[4].features.length > 0) ||
+                props.layout_settings[4].features ) ||
             (props.layout_settings &&
                 props.layout_settings[5] &&
                 props.layout_settings[5].menu_id) ||
@@ -156,8 +155,7 @@ watch(
                 props.layout_settings[11] &&
                 props.layout_settings[11].fields &&
                 props.layout_settings[11].fields[1] &&
-                props.layout_settings[11].fields[1].features &&
-                props.layout_settings[11].fields[1].features.length) ||
+                props.layout_settings[11].fields[1].features ) ||
             (props.layout_settings &&
                 props.layout_settings[10] &&
                 props.layout_settings[10].fields &&
@@ -167,8 +165,7 @@ watch(
                 props.layout_settings[10] &&
                 props.layout_settings[10].fields &&
                 props.layout_settings[10].fields[1] &&
-                props.layout_settings[10].fields[1].features &&
-                $props.layout_settings[10].fields[1].features.length) ||
+                props.layout_settings[10].fields[1].features ) ||
             (props.layout_settings &&
                 props.layout_settings[9] &&
                 props.layout_settings[9].fields &&
@@ -177,9 +174,7 @@ watch(
                 props.layout_settings[9].fields[0].value == true) ||
             (builderStore.userBlockLayouts[0].layout_settings &&
                 builderStore.userBlockLayouts[0].layout_settings[10] &&
-                builderStore.userBlockLayouts[0].layout_settings[10].value &&
-                builderStore.userBlockLayouts[0].layout_settings[10].value
-                    .length)
+                builderStore.userBlockLayouts[0].layout_settings[10].value)
         "
     >
         <div class="container-1320 mx-auto">
@@ -455,8 +450,7 @@ watch(
                 (props.layout_settings &&
                     props.layout_settings[11] &&
                     props.layout_settings[11].fields &&
-                    props.layout_settings[11].fields[1] &&
-                    props.layout_settings[11].fields[1].features.length) ||
+                    props.layout_settings[11].fields[1] ) ||
                 (props.layout_settings &&
                     props.layout_settings[10] &&
                     props.layout_settings[10].fields &&
@@ -465,8 +459,7 @@ watch(
                 (props.layout_settings &&
                     props.layout_settings[10] &&
                     props.layout_settings[10].fields &&
-                    props.layout_settings[10].fields[1] &&
-                    $props.layout_settings[10].fields[1].features.length) ||
+                    props.layout_settings[10].fields[1] ) ||
                 (props.layout_settings &&
                     props.layout_settings[9] &&
                     props.layout_settings[9].fields &&
@@ -474,9 +467,7 @@ watch(
                     props.layout_settings[9].fields[1].value &&
                     props.layout_settings[9].fields[0].value == true) ||
                 (builderStore.userBlockLayouts[0].layout_settings &&
-                    builderStore.userBlockLayouts[0].layout_settings[10] &&
-                    builderStore.userBlockLayouts[0].layout_settings[10].value
-                        .length)
+                    builderStore.userBlockLayouts[0].layout_settings[10])
             "
         >
             <div class="container-1320 mx-auto">
