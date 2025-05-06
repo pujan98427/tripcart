@@ -449,6 +449,7 @@ const saveBooking = async () => {
                                                 class="w-full mt-1.5"
                                                 v-model="bookingForm.date.end"
                                                 format="yyyy-MM-dd"
+                                                :min-date="bookingForm.date.start"
                                                 @update:model-value="
                                                     handleDate($event, 'end')
                                                 "
