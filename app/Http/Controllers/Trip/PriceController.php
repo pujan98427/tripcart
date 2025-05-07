@@ -66,7 +66,8 @@ class PriceController extends Controller
         }
         $data = [
             'type' => $trip->packages->count() ? TripPackageType::MULTIPLE->value : TripPackageType::SINGLE->value,
-            'primary_trip_price_category_slug' => $trip->primaryTripPriceCategory?->slug ?? null,
+            'primary_trip_price_category_slug' => $trip->primaryTripPriceCategory?->slug ??
+                TripPriceCategory::query()->where('agency_id', userAgency('id'))->where('is_default', 1)->first()?->slug,
         ];
 
         return ApiResponse::successObject($data);
