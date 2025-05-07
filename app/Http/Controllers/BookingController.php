@@ -470,7 +470,7 @@ class BookingController extends Controller
                 'agency_id'           => $agency->id,
                 'user_id'             => auth()->user()->id,
                 'trip_id'             => $trip->id,
-                'slug'                => Str::uuid(),
+                'slug'                => Str::random(),
                 'is_manual_booking'   => true,
                 'price_per_traveller' => $travelersData['price_per_traveller'],
                 'subtotal'            => $paymentData['total'],
