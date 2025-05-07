@@ -215,6 +215,7 @@
                 document.getElementById("CustomForm{{ $customFormId }}").submit();
             }
         @endforeach
+        // Call the initializeEditor function
         document.addEventListener('DOMContentLoaded', () => {
             window.reInitializeEditor().then(() => {
                 // Load reCAPTCHA script with explicit rendering
