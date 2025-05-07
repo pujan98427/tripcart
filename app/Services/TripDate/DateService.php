@@ -53,6 +53,7 @@ class DateService extends RepeatDateService
                 'timeSlot',
                 'prices' => function ($query) use ($trip, $prefix) {
                     $query->join('trip_price_categories', 'trip_date_prices.trip_price_category_id', '=', 'trip_price_categories.id')
+                        ->select('trip_date_prices.*')
                         ->orderByRaw("CASE WHEN ${prefix}trip_date_prices.trip_price_category_id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
                         ->orderByDesc('trip_price_categories.created_at')
                         ->with('groupDiscounts', 'priceCategory', 'tripPackage:id,slug');

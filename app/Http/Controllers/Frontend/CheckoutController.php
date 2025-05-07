@@ -127,6 +127,7 @@ class CheckoutController extends Controller
 
         $date = TripDate::with(['prices' => function ($q) use($tripPackage, $prefix, $trip) {
             $q->join('trip_price_categories', 'trip_date_prices.trip_price_category_id', '=', 'trip_price_categories.id')
+                ->select("trip_date_prices.*")
                 ->where('trip_package_id', $tripPackage->id ?? null)
                 ->orderByRaw("CASE WHEN ${prefix}trip_date_prices.trip_price_category_id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
                 ->orderByDesc('trip_price_categories.created_at')->where('trip_package_id', $tripPackage->id ?? null)
