@@ -475,15 +475,15 @@ watch(
                     class="flex gap-7 item-center justify-between flex-wrap tablet-md:flex-nowrap"
                 >
                     <!-- //recommended -->
-                    <div class="space-y-6 md:flex-1">
+                    <div class="space-y-6 md:flex-1" v-if=" props.layout_settings[11].fields[0].value !==null || props.layout_settings &&
+                                    props.layout_settings[11] &&
+                                    props.layout_settings[11].fields &&
+                                    props.layout_settings[11].fields[1] !== null">
                         <label
                             for=""
                             class="text-tc_xl font-semibold"
                             v-if="
-                                props.layout_settings &&
-                                props.layout_settings[11] &&
-                                props.layout_settings[11].fields &&
-                                props.layout_settings[11].fields[0]
+                                props.layout_settings[11].fields[0].value
                             "
                             >{{
                                 props.layout_settings[11].fields[0].value
@@ -493,6 +493,7 @@ watch(
                             }}</label
                         >
                         <Recommendations
+                            
                             :recommendation_label="
                                 props.layout_settings &&
                                 props.layout_settings[11] &&
@@ -502,10 +503,10 @@ watch(
                                     : null
                             "
                             :recommendations="
-                                props.layout_settings &&
-                                props.layout_settings[11] &&
-                                props.layout_settings[11].fields &&
-                                props.layout_settings[11].fields[1]
+                                    props.layout_settings &&
+                                    props.layout_settings[11] &&
+                                    props.layout_settings[11].fields &&
+                                    props.layout_settings[11].fields[1]
                                     ? props.layout_settings[11].fields[1]
                                           .features
                                     : null
@@ -514,7 +515,10 @@ watch(
                         />
                     </div>
                     <!-- Affiliated With: -->
-                    <div class="space-y-6 md:flex-1">
+                    <div class="space-y-6 md:flex-1" v-if="props.layout_settings[10].fields[0].value !==null && props.layout_settings &&
+                                props.layout_settings[10] &&
+                                props.layout_settings[10].fields &&
+                                props.layout_settings[10].fields[1] !==null">
                         <label
                             for=""
                             class="text-tc_xl font-semibold"
@@ -532,6 +536,7 @@ watch(
                             }}</label
                         >
                         <Affiliations
+                            v-if="props.layout_settings[10].fields[1] !==null"
                             :affiliations="
                                 props.layout_settings &&
                                 props.layout_settings[10] &&
