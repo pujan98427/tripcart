@@ -344,6 +344,7 @@ const saveBooking = async () => {
                                     {{ bookingForm.travelers?.list.length > 0 && (bookingForm.travelers?.list[0].first_name || bookingForm.travelers?.list[0].last_name )? bookingForm.travelers?.list[0].honorific + ' ' +bookingForm.travelers?.list[0].first_name + ' ' + bookingForm.travelers?.list[0].last_name : 'Booking' }}
                                 </h2>
                             </div>
+                         
                         </div>
                         <div
                             class="border-t border-base-30 mb-8 mt-4 "
@@ -352,9 +353,7 @@ const saveBooking = async () => {
                     <div class="max-w-[1139px] mx-auto  px-8">
                         <div class="flex flex-wrap  gap-8">
                             <div class="flex-1">
-                                <h3 class="text-xl mb-6">
-                                    Add Booking
-                                </h3>
+                             
                                 <form action="  ">
                                     <div class="grid gap-4 grid-cols-3">
                                         <div class="">
@@ -1108,6 +1107,7 @@ const saveBooking = async () => {
                                                 "
                                             />
                                         </div>
+                                        <Button class="mt-8" @click="saveBooking">Save</Button>
                                     </div>
                                 </div>
                             </div>
@@ -1357,7 +1357,7 @@ const saveBooking = async () => {
                                         >
                                         </v-select>
                                     </div>
-                                    <Button class="mt-4" @click="saveBooking">Save</Button>
+                                   
                                 </div>
                             </div>
                         </div>
