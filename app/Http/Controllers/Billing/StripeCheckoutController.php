@@ -80,7 +80,9 @@ class StripeCheckoutController extends Controller
         $billingCycleAnchor = $subscriptionPlan['billingCycleAnchor'];
 
         $customer = $this->getStripeCustomer($user, $planString, $plan->id);
-
+        $this->stripe->customers->update($customer->id, [
+            'email' => $user->email,
+        ]);
         // Check if user has an active subscription
         if ($subscribed && $subscribed->subscription_id) {
             try {
