@@ -141,7 +141,7 @@ const bookingForm = ref<Booking>({
     },
     travelers: {
         total: 1,
-        price_per_traveller: 0,
+        price_per_traveller: null,
         list: [
             {
                 leader: true,
@@ -154,9 +154,9 @@ const bookingForm = ref<Booking>({
                 child: false,
                 adult: true,
                 dob: {
-                    day: 0,
-                    month: 0,
-                    year: 0
+                    day: null,
+                    month: null,
+                    year: null
                 },
                 country: "",
                 category: ""
@@ -180,16 +180,16 @@ interface Service {
 const add_ons = ref<Service[]>([
     {
         title: "",
-        quantity: 0,
-        cost: 0
+        quantity: null,
+        cost: null
     }
 ]);
 
 const rooms = ref<Service[]>([
     {
         title: "",
-        quantity: 0,
-        cost: 0,
+        quantity: null,
+        cost: null,
     }
 ]);
 
@@ -251,9 +251,9 @@ const addTraveller = (count: number): void => {
             child: false,
             adult: true,
             dob: {
-                day: 0,
-                month: 0,
-                year: 0
+                day: null,
+                month: null,
+                year: null
             },
             country: "",
             category: ""
@@ -288,14 +288,14 @@ const addRow = (type: string) => {
     if(type == "add_on") {
         add_ons.value.push({
             title: "",
-            quantity: 0,
-            cost: 0
+            quantity: null,
+            cost: null
         });
     }else {
         rooms.value.push({
             title: "",
-            quantity: 0,
-            cost: 0
+            quantity: null,
+            cost: null
         });
     }
 }
@@ -345,9 +345,8 @@ const saveBooking = async () => {
                                 </h2>
                             </div>
                         </div>
-
                         <div
-                            class="border-t border-base-30 mb-8 mt-6 "
+                            class="border-t border-base-30 mb-8 mt-4 "
                         ></div>
                     </div>
                     <div class="max-w-[1139px] mx-auto  px-8">
@@ -371,7 +370,7 @@ const saveBooking = async () => {
                                                     bookingForm.trip
                                                 "
                                                 :clearable="false"
-                                                class="max-w-[512px] text-sm"
+                                                class="max-w-[512px] text-sm mt-1.5"
                                                 placeholder="Select Tour"
                                                 required
                                             >
@@ -497,12 +496,12 @@ const saveBooking = async () => {
                                                 class="text-base-90 text-sm font-medium"
                                             >Price Per Traveller</label
                                             >
-                                            <div class="flex">
+                                            <div class="flex mt-1.5">
                                                 <div
                                                     class="flex items-center gap-1.5  pl-1 rounded border border-base-30"
                                                 >
                                                     <span
-                                                        class="flex items-center text-base-100 whitespace-nowrap py-[13px] px-3  rounded-sm bg-base-20 text-[13px] font-medium"
+                                                        class="flex items-center text-base-100 whitespace-nowrap py-[10px] px-3  rounded-sm bg-base-20 text-[13px] font-medium"
                                                         >{{ currency }}</span
                                                     >
                                                     <Input
@@ -510,7 +509,7 @@ const saveBooking = async () => {
                                                             bookingForm.travelers.price_per_traveller
                                                         "
                                                         placeholder="$100"
-                                                        class="w-full min-h-[54px] border-transparent"
+                                                        class="w-full min-h-[45px] border-transparent "
                                                         type="number"
                                                         min="1"
                                                     />
@@ -741,6 +740,7 @@ const saveBooking = async () => {
                                                         v-model="traveller.country"
                                                         :options="nationalities"
                                                         class="w-full nationality"
+                                                        placeholder="Select Nationality"
                                                         label="Select Filter"
                                                     >
                                                         <template #no-options>
@@ -766,9 +766,9 @@ const saveBooking = async () => {
                                 <!-- Add-ons Details -->
                                 <div class="mt-12" v-if="add_ons.length > 0">
                                     <h3 class="text-xl">Add-ons Details</h3>
-
+                                   
                                     <div
-                                        class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
+                                        class="mt-6 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
                                     >
                                         <table class="w-full rounded-lg">
                                             <thead class="w-full">
@@ -872,15 +872,18 @@ const saveBooking = async () => {
                                                             "
                                                         />
                                                     </td>
-                                                    <td>
-                                                        <span class="inline-flex cursor-pointer" @click="deleteRow('add_on', index)"><DeleteSvg /></span>
+                                                    
+                                                    <td class="text-center px-6 py-4">
+                                                        <span class="inline-flex cursor-pointer text-alert-red"  @click="deleteRow('add_on', index)"><DeleteSvg /></span>
                                                     </td>
                                                 </tr>
+                                            
                                             </template>
                                         </tbody>
-                                        <span class="inline-flex cursor-pointer" @click="addRow('add_on')"><AddSvg /></span>
                                         </table>
-
+                                    </div>
+                                    <div class="mt-6">
+                                        <Button class="inline-flex gap-2 items-center  py-[11px] px-6 " outline="true" @click="addRow('add_on')"><AddSvg /> Add More Add-ons</Button>
                                     </div>
                                 </div>
 
@@ -889,7 +892,7 @@ const saveBooking = async () => {
                                     <h3 class="text-xl">Rooms Details</h3>
 
                                     <div
-                                        class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
+                                        class="mt-6 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
                                     >
                                         <table class="w-full rounded-lg">
                                             <thead class="w-full">
@@ -991,14 +994,16 @@ const saveBooking = async () => {
                                                             "
                                                         />
                                                     </td>
-                                                    <td>
-                                                        <span class="inline-flex cursor-pointer" @click="deleteRow('room', index)"><DeleteSvg /></span>
+                                                    <td class="text-center px-6 py-4">
+                                                        <span class="inline-flex cursor-pointer text-alert-red" @click="deleteRow('room', index)"><DeleteSvg /></span>
                                                     </td>
                                                 </tr>
                                             </template>
                                         </tbody>
-                                        <span class="inline-flex cursor-pointer" @click="addRow('room')"><AddSvg /></span>
                                         </table>
+                                    </div>
+                                    <div class="mt-6">
+                                        <Button class="inline-flex gap-2 items-center  py-[11px] px-6 " outline="true" @click="addRow('room')"><AddSvg /> Add More Rooms</Button>
                                     </div>
                                 </div>
 
@@ -1020,7 +1025,7 @@ const saveBooking = async () => {
                                                 <v-select
                                                     v-model="bookingForm.payment.vendor"
                                                     :options="paymentGateways"
-                                                    class="w-full"
+                                                    class="w-full payment-gateway-select"
                                                     label="name"
                                                 />
                                                 <ValidationError
@@ -1363,7 +1368,9 @@ const saveBooking = async () => {
     </Layout>
 </template>
 <style lang="scss">
-.nationality.vs--searchable .vs__dropdown-toggle {
+
+.nationality.vs--searchable .vs__dropdown-toggle ,
+.payment-gateway-select.vs--searchable .vs__dropdown-toggle {
     @apply min-h-[56px];
 }
 </style>

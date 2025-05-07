@@ -186,9 +186,20 @@ const addNewBooking = () => {
             <section class="pl-[282px]">
                 <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <div class=" mb-6">
-                        <h1 class="text-3xl">Booking Reports</h1>
+                        <div class="flex justify-between items-center gap-4">
+                            <h1 class="text-3xl">Booking Reports</h1>
+                            <Button
+                                classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                                @click="addNewBooking"
+                            >
+                                <span class="inline-flex">
+                                    <AddSvg />
+                                </span>
+                                Add New Booking
+                            </Button>
+                        </div>
                         <div class="border-b border-base-30 my-6"></div>
-                        <div class="flex justify-between items-center">
+                        <div class="flex justify-between items-center gap-4">
                             <ul class="flex">
                                 <li
                                     v-for="(status, index) in statusList"
@@ -217,15 +228,7 @@ const addNewBooking = () => {
 
                         </div>
                     </div>
-                    <Button
-                        classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                        @click="addNewBooking"
-                    >
-                        <span class="inline-flex">
-                            <AddSvg />
-                        </span>
-                        Add New Booking
-                    </Button>
+                   
                     <div v-if="isLoading" class="-mt-6">
                         <TableLoader />
                     </div>
@@ -311,34 +314,37 @@ const addNewBooking = () => {
                                 <tbody class="w-full">
                                 <template v-for="(booking, index) in bookings.data" :key="index">
                                     <tr class="rounded-2xl border-b border-base-20 last:border-b-0" >
-                                        <td class="flex items-center gap-3 px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle">
-                                            <span
-                                                class="inline-flex items-center"
-                                            >
-                                                <input
-                                                    class="hidden simple-checkbox"
-                                                    type="checkbox"
-                                                    :id="booking.id"
-                                                    :value="booking.id"
-                                                    v-model="
-                                                        checkedBookings
-                                                    "
-                                                />
-                                                <label
-                                                    :for="booking.id"
-                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
-                                                ></label>
-                                            </span>
-                                            <router-link
-                                                class="align-middle text-primary-100 inline-block overflow-hidden"
-                                                :to="{
-                                                    name: 'single-booking-report',
-                                                    params: {
-                                                        slug: booking.id,
-                                                    },
-                                                }"
-                                            >#{{ booking.booking_id }}</router-link
-                                            >
+                                        <td class=" px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle">
+                                            <div class="flex items-center gap-3">
+                                                <span
+                                                    class="inline-flex items-center"
+                                                >
+                                                    <input
+                                                        class="hidden simple-checkbox"
+                                                        type="checkbox"
+                                                        :id="booking.id"
+                                                        :value="booking.id"
+                                                        v-model="
+                                                            checkedBookings
+                                                        "
+                                                    />
+                                                    <label
+                                                        :for="booking.id"
+                                                        class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                    ></label>
+                                                </span>
+                                                <router-link
+                                                    class="align-middle text-primary-100 inline-block overflow-hidden"
+                                                    :to="{
+                                                        name: 'single-booking-report',
+                                                        params: {
+                                                            slug: booking.id,
+                                                        },
+                                                    }"
+                                                >#{{ booking.booking_id }}</router-link
+                                                >
+
+                                            </div>
                                         </td>
 
                                         <td class="px-6 py-4 whitespace-nowrap text-sm">
