@@ -776,27 +776,27 @@ const saveBooking = async () => {
                                                 class="rounded-t-2xl bg-base-10 border-b border-base-20"
                                             >
                                                 <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm text-center"
+                                                    class="px-4 py-3 text-base-70 font-medium text-sm text-center"
                                                 >
                                                     S.N
                                                 </th>
                                                 <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                                    class="px-4 py-3 text-base-70 font-medium text-sm text-left"
                                                 >
                                                     Add-on
                                                 </th>
                                                 <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                                    class="px-4 py-3 text-base-70 font-medium text-sm text-left"
                                                 >
                                                     Qty
                                                 </th>
                                                 <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
+                                                    class="px-4 py-3 text-base-70 font-medium text-sm w-[130px]"
                                                 >
                                                     Cost
                                                 </th>
                                                 <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
+                                                    class="px-4 py-3 text-base-70 font-medium text-sm w-[130px]"
                                                 >
                                                     Action
                                                 </th>
@@ -812,13 +812,13 @@ const saveBooking = async () => {
                                                     class="even:bg-base-10  odd:rounded-lg rounded-2xl border-b border-base-20 last:border-b-0"
                                                 >
                                                     <td
-                                                        class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
+                                                        class="px-4 py-4 font-medium whitespace-nowrap text-sm text-center text-base-90 w-40px]"
                                                     >
                                                         {{ index + 1 }}.
                                                     </td>
 
                                                     <td
-                                                        class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                        class="px-4 py-4  min-w-[200px] w-full text-base-100"
                                                     >
                                                         <Input
                                                             placeholder="Title"
@@ -836,7 +836,7 @@ const saveBooking = async () => {
                                                     </td>
 
                                                     <td
-                                                        class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                        class="px-4 py-4  min-w-[115px] text-base-100"
                                                     >
                                                         <Input
                                                             placeholder="Quantity"
@@ -855,7 +855,7 @@ const saveBooking = async () => {
                                                     </td>
 
                                                     <td
-                                                        class="px-6 py-4 text-sm text-center text-base-70"
+                                                        class="px-4 py-4  text-center min-w-[115px] text-base-70"
                                                     >
                                                         <Input
                                                             placeholder="Cost"
@@ -873,7 +873,7 @@ const saveBooking = async () => {
                                                         />
                                                     </td>
                                                     
-                                                    <td class="text-center px-6 py-4">
+                                                    <td class="text-center px-4 py-4 min-w-[75px]">
                                                         <span class="inline-flex cursor-pointer text-alert-red"  @click="deleteRow('add_on', index)"><DeleteSvg /></span>
                                                     </td>
                                                 </tr>
@@ -900,27 +900,27 @@ const saveBooking = async () => {
                                                 class="rounded-t-2xl bg-base-10 border-b border-base-20"
                                             >
                                                 <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm text-center"
+                                                    class="px-4 py-3 text-base-70 font-medium text-sm text-center"
                                                 >
                                                     S.N
                                                 </th>
                                                 <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                                    class="px-4 py-3 text-base-70 font-medium text-sm text-left"
                                                 >
                                                     Room
                                                 </th>
                                                 <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                                    class="px-4 py-3 text-base-70 font-medium text-sm text-left"
                                                 >
                                                     Qty
                                                 </th>
                                                 <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
+                                                    class="px-4 py-3 text-base-70 font-medium text-sm w-[130px]"
                                                 >
                                                     Cost
                                                 </th>
                                                 <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
+                                                    class="px-4 py-3 text-base-70 font-medium text-sm w-[130px]"
                                                 >
                                                     Action
                                                 </th>
@@ -931,16 +931,16 @@ const saveBooking = async () => {
                                                 v-for="(room, index) in rooms"
                                             >
                                                 <tr
-                                                    class="rounded-2xl border-b border-base-20 last:border-b-0"
+                                                    class="even:bg-base-10  odd:rounded-lg rounded-2xl border-b border-base-20 last:border-b-0"
                                                 >
                                                     <td
-                                                        class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
+                                                        class="px-4 py-4 font-medium whitespace-nowrap text-center text-sm text-base-90 w-[40px]"
                                                     >
                                                         {{ index + 1 }}.
                                                     </td>
 
                                                     <td
-                                                        class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                        class="px-4 py-4  min-w-[200px] w-full text-base-100"
                                                     >
                                                         <Input
                                                             placeholder="Title"
@@ -958,10 +958,10 @@ const saveBooking = async () => {
                                                     </td>
 
                                                     <td
-                                                        class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                        class="px-4 py-4  min-w-[115px] text-base-100"
                                                     >
                                                         <Input
-                                                            placeholder="Quantity"
+                                                            placeholder="Qty"
                                                             type="number"
                                                             class="min-h-[56px]"
                                                             v-model="room.quantity"
@@ -977,12 +977,12 @@ const saveBooking = async () => {
                                                     </td>
 
                                                     <td
-                                                        class="px-6 py-4 text-sm text-center text-base-70"
+                                                        class="px-4 py-4 text-center min-w-[115px] text-base-70"
                                                     >
                                                         <Input
                                                             placeholder="Cost"
                                                             type="number"
-                                                            class="min-h-[56px]"
+                                                            class="min-h-[56px] "
                                                             v-model="room.cost"
                                                             min="1"
                                                         />
@@ -994,7 +994,7 @@ const saveBooking = async () => {
                                                             "
                                                         />
                                                     </td>
-                                                    <td class="text-center px-6 py-4">
+                                                    <td class="text-center px-4 py-4 min-w-[75px]">
                                                         <span class="inline-flex cursor-pointer text-alert-red" @click="deleteRow('room', index)"><DeleteSvg /></span>
                                                     </td>
                                                 </tr>
