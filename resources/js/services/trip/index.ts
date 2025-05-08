@@ -457,8 +457,8 @@ export async function fetchMultiPackages($slug) {
     return await Api().get(`trip/${$slug}/packages`);
 }
 
-export async function fetchPackageType($slug) {
-    return await Api().get(`trip/${$slug}/get-package-type`);
+export async function fetchTripPriceOtherInfo($slug) {
+    return await Api().get(`trip/${$slug}/get-trip-price-other-info`);
 }
 
 export async function fetchPackages($slug) {

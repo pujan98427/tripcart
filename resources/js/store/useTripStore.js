@@ -14,6 +14,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     const router = useRouter();
     const route = useRoute();
     const initialTrip = ref(true);
+    const primaryPriceCategorySlug = ref(null);
     const tripCheckerStack = ref({
         slug: "",
         current_slug: "",
@@ -168,7 +169,7 @@ export const useTripStore = defineStore("useTripStore", () => {
                     title: faqTitle.value,
                     is_published: tripCheckerStack.value.is_published,
                     published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
-                   
+
                 })
                 .then((response) => resolve(response))
                 .catch((error) => reject(error));
@@ -199,6 +200,7 @@ export const useTripStore = defineStore("useTripStore", () => {
                 deposit_value: depositValue.value,
                 published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
                 is_deposit_amount_enabled: generalTrip.value.is_deposit_amount_enabled,
+                primary_price_category_slug: primaryPriceCategorySlug.value
             };
 
             axios
@@ -258,6 +260,7 @@ export const useTripStore = defineStore("useTripStore", () => {
 
     function $reset() {
         initialTrip.value = true;
+        primaryPriceCategorySlug.value = null;
         tripSaved.value = false;
         oldSlug.value = "";
         generalTrip.value = {
@@ -377,8 +380,13 @@ export const useTripStore = defineStore("useTripStore", () => {
         }
     });
 
+    const setPrimaryPriceCategorySlug = (slug) => {
+        primaryPriceCategorySlug.value = slug;
+    };
+
     return {
         isInitialTrip,
+        primaryPriceCategorySlug,
         setInitialTripSaved,
         isTripSaved,
         markTripAsSaved,
@@ -413,5 +421,6 @@ export const useTripStore = defineStore("useTripStore", () => {
         extraServiceWithItems,
         selectExtraServices,
         fetchDates,
+        setPrimaryPriceCategorySlug,
     };
 });
