@@ -48,7 +48,7 @@ class UserPageBlockService
         if (count($userBlockLayouts) > 0) {
             $userPageBlock = UserPageBlock::where('id', $blockLayouts['user_block_layouts'][0]['id'])->first();
             if ($userPageBlock && $userPageBlock->agency_id !== userAgency('id')) {
-                throw new AccessDeniedHttpException('Agency switched.');
+                throw new AccessDeniedHttpException('To save your settings, please close all other open instances of the website builder. Multiple instances from different workspaces are currently active. Saving now may overwrite content on your other sites with content on this site.');
             }
         }
         $this->userPageBlockRepository->deleteAllByUserIdAndPageId($userId, $page->id);
