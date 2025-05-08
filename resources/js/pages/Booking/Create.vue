@@ -332,7 +332,7 @@ const saveBooking = async () => {
             <section class=" pl-[282px] ">
                 <div class="bg-white pb-6">
                     <div class="pt-6 bg-white sticky top-[60px] z-20">
-                        <div class=" max-w-[1139px] px-8 mx-auto flex items-center justify-between gap-4">
+                        <div class=" max-w-[1139px] px-8 max-laptop-xl:pr-14 mx-auto flex items-center justify-between gap-4">
                             <div class="flex items-center">
                                 <router-link
                                     :to="{ name: 'booking-report' }"
@@ -351,7 +351,7 @@ const saveBooking = async () => {
                         ></div>
                     </div>
                     <div class="max-w-[1139px] mx-auto  px-8">
-                        <div class="flex flex-wrap  gap-8">
+                        <div class="flex flex-col xl:flex-row   gap-8">
                             <div class="flex-1">
                              
                                 <form action="  ">
@@ -385,7 +385,7 @@ const saveBooking = async () => {
                                         />
                                     </div>
                                     <div class="border-b border-base-20 my-6"></div>
-                                    <div class="grid gap-4 grid-cols-3 ">
+                                    <div class="grid gap-4 grid-cols-2 md:grid-cols-3 ">
                                         <div class="">
                                             <label
                                                 for="name"
@@ -551,7 +551,7 @@ const saveBooking = async () => {
                                                 >
                                                 </label>
                                                 <div
-                                                    class="flex gap-4 items-center mt-3"
+                                                    class="flex gap-4 md:flex-row flex-col md:items-center mt-3"
                                                 >
                                                     <div>
                                                         <v-select
@@ -1109,11 +1109,11 @@ const saveBooking = async () => {
                                                 "
                                             />
                                         </div>
-                                        <Button class="mt-8" @click="saveBooking">Save</Button>
+                                      
                                     </div>
                                 </div>
                             </div>
-                            <div class=" max-w-[352px] w-full ">
+                            <div class=" xl:max-w-[352px] w-full ">
                                 <div class="sticky top-[180px]">
                                     <div
                                         class="   bg-primary-10  rounded-lg p-6 "
@@ -1364,6 +1364,7 @@ const saveBooking = async () => {
                                 </div>
                             </div>
                         </div>
+                        <Button class="mt-8" @click="saveBooking">Save</Button>
                     </div>
                 </div>
             </section>
