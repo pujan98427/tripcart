@@ -527,7 +527,7 @@ const saveBooking = async () => {
                                 </form>
                                 <!-- Traveller(s) Details -->
 
-                                <div class="mt-12">
+                                <div class="mt-8">
                                     <h3 class="text-xl">Traveller(s) Details</h3>
                                     <div
                                         class="border-b border-base-30 mt-4 mb-6"
@@ -764,7 +764,7 @@ const saveBooking = async () => {
                                 </div>
 
                                 <!-- Add-ons Details -->
-                                <div class="mt-12" v-if="add_ons.length > 0">
+                                <div class="mt-8" v-if="add_ons.length > 0">
                                     <h3 class="text-xl">Add-ons Details</h3>
                                    
                                     <div
@@ -888,7 +888,7 @@ const saveBooking = async () => {
                                 </div>
 
                                 <!-- Room Details -->
-                                <div class="mt-12" v-if="rooms.length > 0">
+                                <div class="mt-8" v-if="rooms.length > 0">
                                     <h3 class="text-xl">Rooms Details</h3>
 
                                     <div
@@ -1008,7 +1008,7 @@ const saveBooking = async () => {
                                 </div>
 
                                 <!-- Payment Details -->
-                                <div class="mt-12">
+                                <div class="mt-8">
                                     <h3 class="text-xl">Payment Details</h3>
 
                                     <div
@@ -1070,7 +1070,7 @@ const saveBooking = async () => {
                                                 />
                                             </div>
                                         </div>
-                                        <div class="space-y-4 mt-12">
+                                        <div class="space-y-4 mt-8">
                                             <label class="font-semibold text-xl"
                                             >Special Requests/Comments
                                             </label>
@@ -1090,7 +1090,7 @@ const saveBooking = async () => {
                                             />
                                         </div>
 
-                                        <div class="space-y-4 mt-12">
+                                        <div class="space-y-4 mt-8">
                                             <label class="font-semibold text-xl"
                                             >Your Notes
                                             </label>
