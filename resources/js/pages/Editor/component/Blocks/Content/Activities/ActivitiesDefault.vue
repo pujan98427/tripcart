@@ -12,6 +12,10 @@ interface PropsInterface {
 }
 interface Style {
     buttonType: string;
+    animation: string;
+    animationSpeed: string;
+    animationDelay: string;
+    cardAnimation: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -29,6 +33,10 @@ const styles = reactive<Style>({
         props.style_settings[0].options
             ? props.style_settings[0].value
             : "filled",
+    animation: props.style_settings && props.style_settings[1] && props.style_settings[1].value ? props.style_settings[1].value : 'none',
+    animationSpeed: props.style_settings && props.style_settings[2] && props.style_settings[2].value ? props.style_settings[2].value : 'slow',
+    animationDelay: props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : 'none',
+    cardAnimation: props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : 'none',
 });
 
 const activitiesData = ref([]);
@@ -96,6 +104,94 @@ const defaultStyleSettings = ref([
         classes: "border-b my-4",
     },
     {
+        type: "select",
+        name: "animation",
+        text: "Animation",
+        value: "none",
+        options: ["none",
+            "slide_up_fade_in",
+            "slide_down_fade_in",
+            "slide_left_fade_in",
+            "slide_right_fade_in",
+            "clip_in",
+            "zoom_in",
+            "zoom_out",
+            "zoom_in_up",
+            "zoom_in_down",
+            "zoom_in_left",
+            "zoom_in_right",
+            "zoom_out_up",
+            "zoom_out_down",
+            "zoom_out_left",
+            "zoom_out_right",
+            "flip_left",
+            "flip_right",
+            "flip_up",
+            "flip_down"],
+        classes: "mt-4"
+    },
+    {
+        type: "selection_option",
+        name: "animation_speed",
+        text: "Animation Speed",
+        value: "slow",
+        options: {
+            slow : {
+                text: "Slow",
+                value: "slow"
+            },
+            medium : {
+                text: "Medium",
+                value: "medium"
+            },
+            fast : {
+                text: "Fast",
+                value: "fast"
+            },
+        },
+        classes: "mt-4"
+    },
+    {
+        type: "select",
+        name: "animation_delay",
+        text: "Animation Delay",
+        value: "none",
+        options: ["none",
+            "100ms",
+            "200ms",
+            "300ms",
+            "400ms",
+            "500ms",],
+        classes: "mt-4"
+    },
+    {
+        type: "select",
+        name: "card_animation",
+        text: "Card Animation",
+        value: "none",
+        options: ["none",
+            "slide_up_fade_in",
+            "slide_down_fade_in",
+            "slide_left_fade_in",
+            "slide_right_fade_in",
+            "clip_in",
+            "zoom_in",
+            "zoom_out",
+            "zoom_in_up",
+            "zoom_in_down",
+            "zoom_in_left",
+            "zoom_in_right",
+            "zoom_out_up",
+            "zoom_out_down",
+            "zoom_out_left",
+            "zoom_out_right",
+            "flip_left",
+            "flip_right",
+            "flip_up",
+            "flip_down"],
+        classes: "mt-4"
+    },
+    {
         name: "custom_css",
         type: "custom_css",
         text: "Custom CSS",
@@ -111,6 +207,10 @@ watch(props, () => {
         props.style_settings[0].value
             ? props.style_settings[0].value
             : "filled";
+    styles.animation = props.style_settings && props.style_settings[1] && props.style_settings[1].value ? props.style_settings[1].value : 'none';
+    styles.animationSpeed = props.style_settings && props.style_settings[2] && props.style_settings[2].value ? props.style_settings[2].value : 'slow';
+    styles.animationDelay = props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : 'none';
+    styles.cardAnimation = props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : 'none';
     getActivitiesData();
 }, { deep: true });
 onMounted(() => {
@@ -142,12 +242,16 @@ const getActivitiesData = async () => {
 </script>
 <template>
     <component :is="'style'">
-        {{ props.style_settings[1] ? props.style_settings[1].value : "" }}
+        {{ props.style_settings[5] ? props.style_settings[5].value : "" }}
     </component>
     <div class="m-[var(--section-spacing)] relative activity-section">
         <div class="container-1320 mx-auto">
             <h2
                 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
+                :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                :style="styles.animation !== 'none' ? {
+                '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
+            } : {}"
                 v-if="
                     props.layout_settings &&
                     props.layout_settings[1] &&
@@ -158,6 +262,10 @@ const getActivitiesData = async () => {
             </h2>
             <p
                 class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+                :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*1}ms`
+                } : {}"
                 v-if="
                     props.layout_settings &&
                     props.layout_settings[2] &&
@@ -175,6 +283,10 @@ const getActivitiesData = async () => {
                     v-for="(item, index) in 6"
                     :key="index"
                     class="text-center basis-[193px] shrink-0"
+                    :class="[styles.cardAnimation !== 'none' ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                    :style="styles.cardAnimation !== 'none' ? {
+                        '--animation-delay': `${parseFloat(styles.animationDelay)*(item+2)}ms`
+                    } : {}"
                 >
                     <figure class="pt-[139%] relative">
                         <!-- <div class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full fallback-img"></div> -->
@@ -202,6 +314,10 @@ const getActivitiesData = async () => {
                     v-for="(activity, index) in activitiesData"
                     :key="index"
                     class="text-center basis-[200px] shrink-0"
+                    :class="[styles.cardAnimation !== 'none' ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                    :style="styles.cardAnimation !== 'none' ? {
+                        '--animation-delay': `${parseFloat(styles.animationDelay)*(index+2)}ms`
+                    } : {}"
                 >
                     <figure class="pt-[139%] relative act-thumbnail">
                         <img
@@ -245,13 +361,17 @@ const getActivitiesData = async () => {
                 "
                 class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
                 :class="
-                    props.style_settings &&
-                    props.style_settings[0] &&
-                    props.style_settings[0].value &&
-                    props.style_settings[0].value == 'filled'
-                        ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
-                        : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
-                "
+                        [ props.style_settings &&
+                        props.style_settings[0] &&
+                        props.style_settings[0].value &&
+                        props.style_settings[0].value == 'filled'
+                            ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]',
+                        styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '',
+                    ]"
+                    :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)}ms`
+                    } : {}"
                 :target="
                     props.layout_settings &&
                     props.layout_settings[5] &&
