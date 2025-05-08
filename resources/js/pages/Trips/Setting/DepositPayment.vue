@@ -205,11 +205,11 @@ interface validationErrorsType {
                         travelers:
                         <ul class="list-disc list-inside pl-3">
                             <li>
-                                <b>Percentage (20%)</b>will apply a $200
+                                <b>Percentage (20%)</b> will apply a $200
                                 deposit.
                             </li>
                             <li>
-                                <b>Fixed Amount ($200)</b>will apply a $400
+                                <b>Fixed Amount ($200)</b> will apply a $400
                                 deposit ($200 per traveler).
                             </li>
                         </ul>
