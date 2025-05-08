@@ -186,7 +186,7 @@ class TripFrontController extends Controller
                         ->orderByRaw("CASE WHEN id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
                         ->orderByDesc('created_at')
                         ->get()
-                        ->map(function ($category) {
+                        ->map(function ($category) use ($trip) {
                             return [
                                 'label' => $category->label,
                                 'age_group' => $category->age_group,
@@ -195,7 +195,7 @@ class TripFrontController extends Controller
                                 'counter' => $category->tripPrice->min_pax ?? 0,
                                 'selling_price' => $category->tripPrice->selling_price ?? null,
                                 'crossed_price' => $category->tripPrice->crossed_price ?? null,
-                                'is_default' => $category->is_default,
+                                'is_default' => $category->id == $trip['primary_trip_price_category_id'], // trip wise price category
                                 'min_pax' => $category->tripPrice->min_pax ?? null,
                                 'max_pax' => $category->tripPrice->max_pax ?? null,
                             ];
