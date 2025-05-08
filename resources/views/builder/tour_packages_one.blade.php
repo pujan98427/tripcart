@@ -277,7 +277,7 @@
     @endif
     @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
     <div class="mt-8 md:mt-14 cta-button-wrapper text-center max-w-[326px] w-full mx-auto px-4 {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
-    @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*2 }}ms;" @endif
+    @if ($animation != 'none') style="--animation-delay: {{ $animationDelay }}ms;" @endif
     >
             <x-button
                 link="true"

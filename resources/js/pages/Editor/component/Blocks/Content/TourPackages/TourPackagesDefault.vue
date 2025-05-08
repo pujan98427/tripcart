@@ -810,7 +810,7 @@ function showMoreDestinations(index) {
                         styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '',
                     ]"
                     :style="styles.animation !== 'none' ? {
-                    '--animation-delay': `${parseFloat(styles.animationDelay)*(tripsData.length+2)}ms`
+                    '--animation-delay': `${parseFloat(styles.animationDelay)}ms`
                     } : {}"
                     :target="
                         props.layout_settings &&
