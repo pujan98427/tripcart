@@ -938,6 +938,10 @@
             document.getElementById(`CustomForm{{ $formId }}`).submit();
         }
 
+        function onSubmitCustomForm{{ $soldOutFormId }}(token) {
+            document.getElementById(`CustomForm{{ $soldOutFormId }}`).submit();
+        }
+
         function timeComponent() {
             return {
                 open: false,
