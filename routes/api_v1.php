@@ -273,7 +273,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::post('packages', [PriceController::class, 'storePackages']);
         Route::get('packages', [PriceController::class, 'getPackages']);
         Route::get('get-packages', [TripDateController::class, 'getPackages']);
-        Route::get('get-package-type', [PriceController::class, 'getPackageType']);
+        Route::get('get-trip-price-other-info', [PriceController::class, 'getTripPriceOtherInfo']);
         Route::post('update-altitude-chart-description', [ItineraryController::class, 'updateAltitudeChartDescription']);
         Route::post('sync-global-faq/{faqId}', [FaqController::class, 'syncGlobalFaq']);
     });
@@ -373,7 +373,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
             Route::delete('/{id}', [CustomTourCategoryController::class, 'subCategoryDestroy']);
         });
     });
-    
+
     /**
      * Payment Gateway APIs
      */
