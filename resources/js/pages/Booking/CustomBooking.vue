@@ -206,7 +206,7 @@ const toggleDeleteModal = (id) => {
                     </div>
                     <div v-else>
                         <div
-                            class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
+                            class="mt-4 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
                         >
                             <EmptyCase
                                 v-if="bookings.data.length < 1 && !isLoading"

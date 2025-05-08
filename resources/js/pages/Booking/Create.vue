@@ -129,7 +129,7 @@ const bookingForm = ref<Booking>({
     trip: {
         name: "",
         slug: "",
-        duration: 0,
+        duration: null,
     },
     note: "",
     customer_note: "",
@@ -165,7 +165,7 @@ const bookingForm = ref<Booking>({
     },
     payment: {
         vendor: "",
-        total: 0,
+        total: null,
     },
 });
 
@@ -355,36 +355,37 @@ const saveBooking = async () => {
                             <div class="flex-1">
                              
                                 <form action="  ">
-                                    <div class="grid gap-4 grid-cols-3">
-                                        <div class="">
-                                            <label
-                                                for="name"
-                                                class="text-base-90 text-sm font-medium"
-                                            >Choose Tour</label
-                                            >
-                                            <v-select
-                                                :options="trips"
-                                                label="name"
-                                                v-model="
-                                                    bookingForm.trip
-                                                "
-                                                :clearable="false"
-                                                class="max-w-[512px] text-sm mt-1.5"
-                                                placeholder="Select Tour"
-                                                required
-                                            >
-                                                <template #no-options>
-                                                    <span></span>
-                                                </template>
-                                            </v-select>
-                                            <ValidationError
-                                                :errors="
-                                                    bookingFormValidationError[
-                                                        'booking.trip.slug'
-                                                    ]
-                                                "
-                                            />
-                                        </div>
+                                    <div class="">
+                                        <h4
+                                            for="name"
+                                            class="text-base-100 text-lg "
+                                        >Choose Tour</h4
+                                        >
+                                        <v-select
+                                            :options="trips"
+                                            label="name"
+                                            v-model="
+                                                bookingForm.trip
+                                            "
+                                            :clearable="false"
+                                            class=" text-sm mt-1.5"
+                                            placeholder="Select Tour"
+                                            required
+                                        >
+                                            <template #no-options>
+                                                <span></span>
+                                            </template>
+                                        </v-select>
+                                        <ValidationError
+                                            :errors="
+                                                bookingFormValidationError[
+                                                    'booking.trip.slug'
+                                                ]
+                                            "
+                                        />
+                                    </div>
+                                    <div class="border-b border-base-20 my-6"></div>
+                                    <div class="grid gap-4 grid-cols-3 ">
                                         <div class="">
                                             <label
                                                 for="name"
@@ -838,7 +839,7 @@ const saveBooking = async () => {
                                                         class="px-4 py-4  min-w-[115px] text-base-100"
                                                     >
                                                         <Input
-                                                            placeholder="Quantity"
+                                                            placeholder="Qty"
                                                             type="number"
                                                             class="min-h-[56px]"
                                                             v-model="add_on.quantity"
@@ -1024,6 +1025,7 @@ const saveBooking = async () => {
                                                 <v-select
                                                     v-model="bookingForm.payment.vendor"
                                                     :options="paymentGateways"
+                                                    placeholder="Select Payment Gateway"
                                                     class="w-full payment-gateway-select"
                                                     label="name"
                                                 />
@@ -1253,6 +1255,7 @@ const saveBooking = async () => {
                                             </div>
 
                                             <!-- Accommodation(s) Section -->
+                                             
                                             <div  v-if="rooms.length">
                                                 <label class="text-sm block font-semibold">
                                                     Accommodation(s):

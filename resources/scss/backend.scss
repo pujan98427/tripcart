@@ -240,6 +240,8 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 
 .vs__dropdown-toggle .vs__search::placeholder {
     font-size: 14px;
+    @apply text-base-50 font-normal;
+
 }
 
 .vs__search,
