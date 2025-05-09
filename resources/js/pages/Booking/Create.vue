@@ -1114,7 +1114,7 @@ const saveBooking = async () => {
                                 </div>
                             </div>
                             <div class=" xl:max-w-[352px] w-full ">
-                                <div class="sticky top-[180px]">
+                                <div class="sticky top-[180px] transition-all duration-300 ease-in-out">
                                     <div
                                         class="   bg-primary-10  rounded-lg p-6 "
                                     >
@@ -1350,7 +1350,7 @@ const saveBooking = async () => {
                                         <label for="status" class="text-sm font-semibold my-4 block">Status:</label>
                                         <v-select
                                             v-model="bookingForm.status"
-                                            class="  w-full"
+                                            class="  w-full payment-status"
                                             :options="statusOptions"
                                             clearable
                                             label="status"
@@ -1376,5 +1376,8 @@ const saveBooking = async () => {
 .nationality.vs--searchable .vs__dropdown-toggle ,
 .payment-gateway-select.vs--searchable .vs__dropdown-toggle {
     @apply min-h-[56px];
+}
+.payment-status .vs__dropdown-menu {
+    @apply relative transition-all duration-300 ease-in-out;
 }
 </style>
