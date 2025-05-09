@@ -1163,7 +1163,7 @@ const deleteCurrentBooking = async () => {
 
                                         <!-- need to look onto this for updated status -->
                                         <AlertBox v-if="booking.is_status_updated && booking.status_updated_at && booking.status_updated_by_user" class="mt-4">
-                                            This booking was marked as <strong>{{ booking.status }}</strong> by <span class="font-semibold">{{ booking.status_updated_by_user}}</span> on <span class="font-semibold">{{ booking.status_updated_at}}</span>.
+                                            This booking was marked as <strong class="lowercase">{{ booking.status }}</strong> by <span class="font-semibold">{{ booking.status_updated_by_user}}</span> on <span class="font-semibold">{{ booking.status_updated_at}}</span>.
                                         </AlertBox>
 
                                         <AlertBox v-if="booking.travelers.price_per_traveller" class="mt-4">
