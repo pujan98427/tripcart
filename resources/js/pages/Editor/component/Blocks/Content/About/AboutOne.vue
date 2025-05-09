@@ -83,14 +83,13 @@ watch(props, () => {
         <div
             class="container-1320 mx-auto flex items-center gap-6 lg:gap-24 about-alignment"
         >
-            <figure class="md:max-w-[572px] flex-1 thumbnail-wrapper"
-                :class="[styles.imageAnimation !== 'none' ? `${styles.imageAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
-                :style="styles.imageAnimation !== 'none' ? {
-                    '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
-                } : {}"
-            >
+            <figure class="md:max-w-[572px] flex-1 thumbnail-wrapper">
                 <img
                     class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-lg md:rounded-full primary"
+                    :class="[styles.imageAnimation !== 'none' ? `${styles.imageAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                    :style="styles.imageAnimation !== 'none' ? {
+                        '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
+                    } : {}"
                     :src="primaryImage?.path"
                     :alt="primaryImage?.alt_text"
                     v-if="primaryImage"
@@ -99,9 +98,18 @@ watch(props, () => {
                     src="/images/blocks/about/about-1.jpg"
                     alt="about fallback image"
                     class="rounded-full primary-fallback-img"
+                    :class="[styles.imageAnimation !== 'none' ? `${styles.imageAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                    :style="styles.imageAnimation !== 'none' ? {
+                        '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
+                    } : {}"
                 />
                
-                <div class="hidden md:block border-8 border-white max-w-[256px] relative rounded-full h-[354px] ml-auto -mt-[50%]">
+                <div class="hidden md:block border-8 border-white max-w-[256px] relative rounded-full h-[354px] ml-auto -mt-[50%]"
+                :class="[styles.imageAnimation !== 'none' ? `${styles.imageAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                :style="styles.imageAnimation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*1}ms`
+                } : {}"
+                >
                     <img
                         class="w-full h-full object-cover rounded-full secondary"
                         :src="secondaryImage?.path"

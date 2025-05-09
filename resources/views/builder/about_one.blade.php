@@ -41,12 +41,12 @@
     <div
         class="container-1320 mx-auto flex flex-col-reverse md:flex-row items-center flex-wrap gap-6 md:gap-24 about-alignment"
     >
-        <figure class="md:basis-[572px] thumbnail-wrapper {{ $imageAnimation == 'none' ? '' : $imageAnimation . '-animation' }} {{ $imageAnimation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
-            @if ($imageAnimation != 'none') style="--animation-delay: {{ $animationDelay }}ms;" @endif
+        <figure class="md:basis-[572px] thumbnail-wrapper"
         >
             @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
                 <div
-                    class="max-md:max-h-[350px] rounded-lg max-md:overflow-hidden"
+                    class="max-md:max-h-[350px] rounded-lg max-md:overflow-hidden {{ $imageAnimation == 'none' ? '' : $imageAnimation . '-animation' }} {{ $imageAnimation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                    @if ($imageAnimation != 'none') style="--animation-delay: {{ $animationDelay*0 }}ms;" @endif
                 >
                     <img
                         loading="lazy"
@@ -68,7 +68,8 @@
                 />
             @endif
             <div
-                class="border-8 border-white max-w-[256px] relative rounded-full h-[300px] md:h-[354px] -mt-[34%] md:-mt-[50%] mx-auto md:ml-auto"
+                class="border-8 border-white max-w-[256px] relative rounded-full h-[300px] md:h-[354px] -mt-[34%] md:-mt-[50%] mx-auto md:ml-auto {{ $imageAnimation == 'none' ? '' : $imageAnimation . '-animation' }} {{ $imageAnimation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                @if ($imageAnimation != 'none') style="--animation-delay: {{ $animationDelay*1 }}ms;" @endif
             >
                 @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->options->image->value)
                     <img
