@@ -305,6 +305,14 @@ class CheckoutController extends Controller
                 'home' => $this->useAgencyHomePage($agency)
             ]);
         }
+        //if query string has pkg then save package name in booking table
+        $package = null;
+        if ($request->query('pkg')) {
+            $package = $trip->packages->where('slug', $request->query('pkg'))->first();
+            $date->prices = $trip->prices->where('trip_package_id', $package->id);
+            $trip->prices = $trip->prices->where('trip_package_id', $package->id);
+        }
+
         BookingService::setUserId($agency->user_id);
         BookingService::setAgencyId($agency->id);
         BookingService::setTripDatePrice($date->prices);
@@ -313,7 +321,6 @@ class CheckoutController extends Controller
         BookingService::setCategoryAccounting($request->category)
             ->setExtraAccounting($request->extra)
             ->setRoomAccounting($request->trip_rooms, $trip->id);
-
 
         /**
          * Partial Payment Section
@@ -385,12 +392,7 @@ class CheckoutController extends Controller
             ]);
         }
 
-        //        if query string has pkg then save package name in booking table
-        if ($request->query('pkg')) {
-            $pkg = $trip->packages->where('slug', $request->query('pkg'))->first()?->name;
-        } else {
-            $pkg = null;
-        }
+
 
         $booking = BookingService::save(
             $amount,
@@ -408,7 +410,7 @@ class CheckoutController extends Controller
             $request->customerNote ?? null,
             $request->applied_coupon_value ?? null,
             $request->query('group_size_title') ?? null,
-            $pkg,
+            $package->name ?? null,
             $fullPaymentDiscount
         );
 
