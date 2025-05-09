@@ -18,6 +18,8 @@ class Payment extends Model
         'abandon_cart_email_sent_at',
         'is_due_payment',
         'amount',
+        'is_status_updated',
+        'status_updated_at',
     ];
 
     protected $casts = [

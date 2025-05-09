@@ -60,6 +60,9 @@ const booking = ref<Booking>({
     note: "",
     customer_note: "",
     status: "",
+    is_status_updated: false,
+    status_updated_at: "",
+    status_updated_by_user: "",
     mark_complete: false,
     date: {
         start: "",
@@ -164,6 +167,9 @@ interface Booking {
     note: string;
     customer_note: string,
     status: string;
+    is_status_updated: boolean;
+    status_updated_at: string;
+    status_updated_by_user: string;
     mark_complete: boolean;
     date: {
         start: string;
@@ -642,6 +648,7 @@ const deleteCurrentBooking = async () => {
                                                         class="w-full min-h-[54px] border-transparent"
                                                         type="number"
                                                         min="1"
+                                                        :readonly="!editable"
                                                     />
                                                 </div>
                                             </div>
@@ -1155,8 +1162,8 @@ const deleteCurrentBooking = async () => {
                                         </div>
 
                                         <!-- need to look onto this for updated status -->
-                                        <AlertBox v-if="booking.manually_completed" class="mt-4">
-                                            This booking was marked as <strong>{{ booking.status }}</strong> by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>.
+                                        <AlertBox v-if="booking.is_status_updated && booking.status_updated_at && booking.status_updated_by_user" class="mt-4">
+                                            This booking was marked as <strong>{{ booking.status }}</strong> on <span class="font-semibold">{{ booking.status_updated_at}}</span> by <span class="font-semibold">{{ booking.status_updated_by_user}}</span>.
                                         </AlertBox>
 
                                         <AlertBox v-if="booking.travelers.price_per_traveller" class="mt-4">
@@ -1338,7 +1345,19 @@ const deleteCurrentBooking = async () => {
                                                     <label class="text-sm block font-semibold">
                                                         Traveller(s):
                                                     </label>
-                                                    <div v-for="(price_detail, index) in price_details" :key="index"
+                                                    <div
+                                                        v-if="booking.travelers.price_per_traveller"
+                                                        class="flex justify-between items-center gap-4">
+                                                        <span class="block mt-1 flex-1 text-sm text-[rgb(var(--base-color-70))]">
+                                                        {{ booking.travelers.total }} x
+                                                        {{ currency }}
+                                                        {{ booking.travelers?.price_per_traveller}}
+                                                        </span>
+                                                        <strong class="font-semibold text-base-100 text-sm">
+                                                            {{ currency }}{{  booking.travelers.total * booking.travelers.price_per_traveller }}
+                                                        </strong>
+                                                    </div>
+                                                    <div v-else v-for="(price_detail, index) in price_details" :key="index"
                                                         class="flex justify-between items-center gap-4">
                                                         <span class="block mt-1 flex-1 text-sm text-[rgb(var(--base-color-70))]">
                                                         {{ price_detail.label }}: {{ price_detail.quantity }} x

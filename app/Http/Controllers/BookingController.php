@@ -245,11 +245,12 @@ class BookingController extends Controller
                 $result = $paymentStatus();
                 if ($result) {
                     if($result['status'] == PaymentStatusType::COMPLETED) {
-                        $booking->incompletedPayment()->update(['status' => $result['status']]);
+                        $booking->incompletedPayment()->update(['status' => $result['status'], 'is_status_updated' => true, 'status_updated_at' => now()]);
                     } else {
-                        $booking->completedPayment()->update(['status' => $result['status']]);
+                        $booking->completedPayment()->update(['status' => $result['status'], 'is_status_updated' => true, 'status_updated_at' => now()]);
                     }
                     $booking->is_payment_settled = $result['settled'];
+                    $booking->user_id = auth()->user()->id;
                     $booking->save();
                 }
             }
