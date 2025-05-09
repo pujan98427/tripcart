@@ -166,7 +166,7 @@
             <div class="flex justify-between">
                 <p class="text-base-70 w-2/4 leading-[1.5] flex">
                     <span class="mr-3">
-                        <img src='{{ asset('images/packages.png') }}' alt="" srcset="">
+                        <img src='{{ asset('images/package_img.png') }}' alt="" srcset="">
                     </span>
                     Package:
                 </p>
