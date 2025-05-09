@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import {reactive, watch} from 'vue';
+import { reactive, watch, computed } from 'vue';
 
 interface PropsInterface {
     name: string;
@@ -24,20 +24,40 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     style_settings: null,
 })
 
+// Helper function to safely get values from props
+const getPropValue = (type: 'layout' | 'style', index: number, option?: string) => {
+    const settings = type === 'layout' ? props.layout_settings : props.style_settings;
+    if (!settings || !settings[index]) return null;
+    
+    if (option && settings[index].options) {
+        return settings[index].options[option]?.value;
+    }
+    return settings[index].value;
+};
+
 const styles= reactive<Styles>({
-    "imageAlignment": props.style_settings && props.style_settings[0] ? props.style_settings[0].value : 'left',
-    "buttonType": props.style_settings && props.style_settings[1] ? props.style_settings[1].value : 'ghost',
-    "titleFontSize": props.style_settings && props.style_settings[2].options['title'] ? props.style_settings[2].options['title'].value + 'px' : 40 + 'px',
-    "descriptionFontSize": props.style_settings && props.style_settings[2].options['description'] ? props.style_settings[2].options['description'].value + 'px' : 18 + 'px',
+    "imageAlignment": getPropValue('style', 0) || 'left',
+    "buttonType": getPropValue('style', 1) || 'ghost',
+    "titleFontSize": (getPropValue('style', 2, 'title') || 40) + 'px',
+    "descriptionFontSize": (getPropValue('style', 2, 'description') || 18) + 'px',
 })
 
-watch(props, () => {
-    styles.imageAlignment = props.style_settings && props.style_settings[0] ? props.style_settings[0].value : 'left';
-    styles.buttonType = props.style_settings && props.style_settings[1] ? props.style_settings[1].value : 'ghost';
-    styles.titleFontSize = props.style_settings && props.style_settings[2].options['title'] ? props.style_settings[2].options['title'].value + 'px' : 40+ 'px';
-    styles.descriptionFontSize = props.style_settings && props.style_settings[2].options['description'] ? props.style_settings[2].options['description'].value + 'px' : 18+ 'px';
-}, {deep: true});
+// Computed properties for layout values
+const primaryImage = computed(() => getPropValue('layout', 0, 'image'));
+const secondaryImage = computed(() => getPropValue('layout', 1, 'image'));
+const title = computed(() => getPropValue('layout', 3));
+const description = computed(() => getPropValue('layout', 4));
+const buttonText = computed(() => getPropValue('layout', 5) || "More About Us");
+const buttonUrl = computed(() => getPropValue('layout', 6) || 'javascript:void(0)');
+const customStyle = computed(() => getPropValue('style', 3));
+const isFilledButton = computed(() => styles.buttonType === 'filled');
 
+watch(props, () => {
+    styles.imageAlignment = getPropValue('style', 0) || 'left';
+    styles.buttonType = getPropValue('style', 1) || 'ghost';
+    styles.titleFontSize = (getPropValue('style', 2, 'title') || 40) + 'px';
+    styles.descriptionFontSize = (getPropValue('style', 2, 'description') || 18) + 'px';
+}, {deep: true});
 </script>
 <template>
     <component :is="'style'">
@@ -45,65 +65,56 @@ watch(props, () => {
             --titleFontSize:{{ styles.titleFontSize }};
             --descriptionFontSize:{{styles.descriptionFontSize}};
         }
-        {{ props.style_settings[3]?props.style_settings[3].value:'' }}
+        {{ customStyle }}
     </component>
-    <div  class="m-[var(--section-spacing)] relative about-section" :alignment="styles.imageAlignment">
+    <div class="m-[var(--section-spacing)] relative about-section" :alignment="styles.imageAlignment">
         <div
-            class="container-1320 mx-auto flex items-center  gap-6 md:gap-24 about-alignment"
+            class="container-1320 mx-auto flex items-center gap-6 lg:gap-24 about-alignment"
         >
-            <figure class="md:basis-[572px] thumbnail-wrapper">
+            <figure class="md:max-w-[572px] flex-1 thumbnail-wrapper">
                 <img
                     class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-lg md:rounded-full primary"
-                    :src="props.layout_settings[0].options['image'].value.path"
-                    :alt="props.layout_settings[0].options['image'].value.alt_text"
-                    v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options['image'] && props.layout_settings[0].options['image'].value"
+                    :src="primaryImage?.path"
+                    :alt="primaryImage?.alt_text"
+                    v-if="primaryImage"
                 />
                 <img v-else
-                            src="/images/blocks/about/about-1.jpg"
-                            alt="about fallback image"
-                            class="rounded-full primary-fallback-img"
-                        />
+                    src="/images/blocks/about/about-1.jpg"
+                    alt="about fallback image"
+                    class="rounded-full primary-fallback-img"
+                />
                
-                <div class="hidden md:block border-8 border-white max-w-[256px] relative rounded-full h-[354px] ml-auto  -mt-[50%]">
+                <div class="hidden md:block border-8 border-white max-w-[256px] relative rounded-full h-[354px] ml-auto -mt-[50%]">
                     <img
-                        class=" w-full h-full object-cover rounded-full secondary"
-                        :src="props.layout_settings[1].options['image'].value.path"
-                        :alt="props.layout_settings[1].options['image'].value.alt_text"
-                        v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options['image'] && props.layout_settings[1].options['image'].value"
+                        class="w-full h-full object-cover rounded-full secondary"
+                        :src="secondaryImage?.path"
+                        :alt="secondaryImage?.alt_text"
+                        v-if="secondaryImage"
                     />
-                   
                     <img v-else
-                            src="/images/blocks/about/about-2.jpg"
-                            alt="about fallback image"
-                            class="rounded-full secondary-fallback-img"
-                        />
+                        src="/images/blocks/about/about-2.jpg"
+                        alt="about fallback image"
+                        class="rounded-full secondary-fallback-img"
+                    />
                 </div>
             </figure>
             <div class="flex-1">
-                <h2 class="text-5xl md:[font-size:var(--titleFontSize,40px)] about-title" v-if="props.layout_settings &&
-                        props.layout_settings[3] &&
-                        props.layout_settings[3].value">
-                    {{props.layout_settings[3].value}}
+                <h2 class="text-5xl md:[font-size:var(--titleFontSize,40px)] about-title" v-if="title">
+                    {{ title }}
                 </h2>
-                <div class="space-y-6 mt-6   text-base md:[font-size:var(--descriptionFontSize,18px)]  about-description">
-                    <p v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value">{{props.layout_settings[4].value}}</p>
+                <div class="space-y-6 mt-6 text-base md:[font-size:var(--descriptionFontSize,18px)] about-description">
+                    <p v-if="description">{{ description }}</p>
                 </div>
                 <a
-                    :href="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].value ? props.layout_settings[6].value :'javascript:void(0)'"
+                    :href="buttonUrl"
                     class="inline-block text-tc_sm group rounded mt-10 py-3.5 px-6 section-btn"
-                    v-if="props.layout_settings &&
-                        props.layout_settings[5] &&
-                        props.layout_settings[5].value"
+                    v-if="buttonUrl !== 'javascript:void(0)'"
                     :class="
-                            props.style_settings &&
-                            props.style_settings[1] &&
-                            props.style_settings[1].value &&
-                            props.style_settings[1].value == 'filled'
+                        isFilledButton
                             ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
                             : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
-                        "
-                >{{props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value ? props.layout_settings[5].value : "More About Us"}}</a
-                >
+                    "
+                >{{ buttonText }}</a>
             </div>
         </div>
     </div>
@@ -117,6 +128,5 @@ watch(props, () => {
     &[alignment="left"] .about-alignment{
         @apply flex-col-reverse md:flex-row;
     }
-
 }
 </style>

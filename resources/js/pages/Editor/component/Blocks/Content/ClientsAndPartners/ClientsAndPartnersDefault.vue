@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { reactive, watch } from "vue";
+import { reactive, watch, computed } from "vue";
 
 interface PropsInterface {
     name: string;
@@ -19,12 +19,28 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     style_settings:null
 });
 
-const styles = reactive<Styles>({
-    titleFontSize: props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['title'].value+'px':'16px',
-})
+// Helper function to safely get values from props
+const getPropValue = (type: 'layout' | 'style', index: number, option?: string) => {
+    const settings = type === 'layout' ? props.layout_settings : props.style_settings;
+    if (!settings || !settings[index]) return null;
+    
+    if (option && settings[index].options) {
+        return settings[index].options[option]?.value;
+    }
+    return settings[index].value;
+};
 
-watch( props, () => {
-    styles.titleFontSize = props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['title'].value+'px':'16px';
+const styles = reactive<Styles>({
+    titleFontSize: getPropValue('style', 0, 'title') ? getPropValue('style', 0, 'title') + 'px' : '16px',
+});
+
+// Computed properties for layout values
+const title = computed(() => getPropValue('layout', 0));
+const partners = computed(() => getPropValue('layout', 1)?.features || []);
+const customStyle = computed(() => getPropValue('style', 1));
+
+watch(props, () => {
+    styles.titleFontSize = getPropValue('style', 0, 'title') ? getPropValue('style', 0, 'title') + 'px' : '16px';
 }, { deep: true });
 </script>
 <template>
@@ -32,45 +48,34 @@ watch( props, () => {
         #userBlockLayout-{{index}} {
             --titleFontSize:{{ styles.titleFontSize }};
         }
-        {{ props.style_settings[1]?props.style_settings[1].value:'' }}
+        {{ customStyle }}
     </component>
     <div class="m-[var(--section-spacing)] relative partner-section">
-        <div class=" container-1320 mx-auto">
-            <h2 class=" text-center text-tc_sm  relative before:content-[''] before:absolute before:top-[50%] before:-translate-y-[50%] before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0] section-title" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
-                <span class="bg-[rgb(var(--white-color))] relative text-[clamp(16px,5vw,_var(--titleFontSize))]  inline-block px-6">
-                    {{ props.layout_settings[0].value }}
+        <div class="container-1320 mx-auto">
+            <h2 class="text-center text-tc_sm relative before:content-[''] before:absolute before:top-[50%] before:-translate-y-[50%] before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0] section-title" v-if="title">
+                <span class="bg-[rgb(var(--white-color))] relative text-[clamp(16px,5vw,_var(--titleFontSize))] inline-block px-6">
+                    {{ title }}
                 </span>
             </h2>
-            <div class="flex items-center justify-center flex-wrap gap-8 md:gap-x-[100px] md:gap-y-[32px] mt-8 "
-                v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].features.length">
-                    <div class="max-w-[245px]" v-for="(brand, index) in props.layout_settings[1].features" :key="index"
-                        >
-                        <figure class="thumbnail" v-if="brand[0].value">
-                            <a :href="brand[2].value?brand[2].value:'javascript:void(0);'" :target="brand[2].value?'_blank':'_self'">
-                                <img :src="brand[0].value.path"
-                                    class=" " :alt="brand[1].value" srcset="">
-                            </a>
-                        </figure>
-                        <figure class="fallback-img" v-else>
-                            <img
-                            :src="`/images/blocks/clientandpartner/${index}.svg`"
-                            alt="associated  fallback image"
-                           class=" rounded-lg "
-                        />
-                        </figure>
-                    </div>
+            <div class="flex items-center justify-center flex-wrap gap-8 md:gap-x-[100px] md:gap-y-[32px] mt-8"
+                v-if="partners.length">
+                <div class="max-w-[245px]" v-for="(brand, index) in partners" :key="index">
+                    <figure class="thumbnail" v-if="brand[0].value">
+                        <a :href="brand[2].value ? brand[2].value : 'javascript:void(0);'" :target="brand[2].value ? '_blank' : '_self'">
+                            <img :src="brand[0].value.path" class="" :alt="brand[1].value" srcset="">
+                        </a>
+                    </figure>
+                    <figure class="fallback-img" v-else>
+                        <img :src="`/images/blocks/clientandpartner/${index}.svg`" alt="associated fallback image" class="rounded-lg" />
+                    </figure>
+                </div>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 md:gap-x-[100px] md:gap-y-[32px] mt-8 " v-else>
-                    <div v-for="(i,index) in 6" class=" "  :key="i"
-                        >
-                        <figure class="fallback-img" >
-                            <img
-                            :src="`/images/blocks/clientandpartner/${index}.svg`"
-                            alt="associated  fallback image"
-                           class=" rounded-lg "
-                        />
-                        </figure>
-                    </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 md:gap-x-[100px] md:gap-y-[32px] mt-8" v-else>
+                <div v-for="(i,index) in 6" class="" :key="i">
+                    <figure class="fallback-img">
+                        <img :src="`/images/blocks/clientandpartner/${index}.svg`" alt="associated fallback image" class="rounded-lg" />
+                    </figure>
+                </div>
             </div>
         </div>
     </div>

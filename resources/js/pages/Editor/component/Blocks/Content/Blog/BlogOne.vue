@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, reactive, ref, watch } from "vue";
+import { onMounted, reactive, ref, watch, computed } from "vue";
 import { getPost } from "@/services/editor";
 
 const showDummyData = ref(true);
@@ -93,24 +93,35 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     layout_settings: null,
     style_settings: null,
 });
+
+// Helper function to safely get values from props
+const getPropValue = (type: 'layout' | 'style', index: number, option?: string) => {
+    const settings = type === 'layout' ? props.layout_settings : props.style_settings;
+    if (!settings || !settings[index]) return null;
+    
+    if (option && settings[index].options) {
+        return settings[index].options[option]?.value;
+    }
+    return settings[index].value;
+};
+
 const postsData = ref([]);
 const styles = reactive<Style>({
-    buttonType:
-        props.style_settings &&
-        props.style_settings[0] &&
-        props.style_settings[0].value
-            ? props.style_settings[0].value
-            : "filled",
+    buttonType: getPropValue('style', 0) || "filled",
 });
+
+// Computed properties for layout values
+const title = computed(() => getPropValue('layout', 0));
+const description = computed(() => getPropValue('layout', 1));
+const readMoreLabel = computed(() => getPropValue('layout', 3));
+const buttonLabel = computed(() => getPropValue('layout', 4));
+const buttonUrl = computed(() => getPropValue('layout', 5) || 'javascript:void(0);');
+const customStyle = computed(() => getPropValue('style', 1));
+const isFilledButton = computed(() => styles.buttonType === 'filled');
 
 watch(props, () => {
     showDummyData.value = false;
-    styles.buttonType =
-        props.style_settings &&
-        props.style_settings[0] &&
-        props.style_settings[0].value
-            ? props.style_settings[0].value
-            : "filled";
+    styles.buttonType = getPropValue('style', 0) || "filled";
     getPostsData();
 }, { deep: true });
 
@@ -144,28 +155,20 @@ const getPostsData = async () => {
 </script>
 <template>
     <component :is="'style'">
-        {{ props.style_settings[1] ? props.style_settings[1].value : "" }}
+        {{ customStyle }}
     </component>
     <div class="m-[var(--section-spacing)] relative blog-section">
         <h2
             class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
-            v-if="
-                props.layout_settings &&
-                props.layout_settings[0] &&
-                props.layout_settings[0].value
-            "
+            v-if="title"
         >
-            {{ props.layout_settings[0].value }}
+            {{ title }}
         </h2>
         <p
             class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))] section-description max-w-[870px] mx-auto"
-            v-if="
-                props.layout_settings &&
-                props.layout_settings[1] &&
-                props.layout_settings[1].value
-            "
+            v-if="description"
         >
-            {{ props.layout_settings[1].value }}
+            {{ description }}
         </p>
         <div
             class="container-1320 mx-auto grid md:grid-cols-2 gap-5 md:gap-8 lg:gap-14 mt-8 md:mt-14"
@@ -373,34 +376,15 @@ const getPostsData = async () => {
             <a
                 class="inline-block group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
                 :class="
-                    props.style_settings &&
-                    props.style_settings[0] &&
-                    props.style_settings[0].value &&
-                    props.style_settings[0].value == 'filled'
+                    isFilledButton
                         ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
                         : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
                 "
-                :target="
-                    props.layout_settings &&
-                    props.layout_settings[5] &&
-                    props.layout_settings[5].value
-                        ? '_blank'
-                        : '_self'
-                "
-                v-if="
-                    props.layout_settings &&
-                    props.layout_settings[4] &&
-                    props.layout_settings[4].value
-                "
-                :href="
-                    props.layout_settings &&
-                    props.layout_settings[5] &&
-                    props.layout_settings[5].value
-                        ? props.layout_settings[5].value
-                        : 'javascript:void(0);'
-                "
+                :target="buttonUrl !== 'javascript:void(0);' ? '_blank' : '_self'"
+                v-if="buttonLabel"
+                :href="buttonUrl"
             >
-                {{ props.layout_settings[4].value }}
+                {{ buttonLabel }}
             </a>
         </div>
     </div>
