@@ -8,7 +8,7 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import draggable from "vuedraggable";
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref, onMounted, onUnmounted, watch } from "vue";
 import Editor from "@/components/Editor.vue";
 import { usePackageStore } from "@/store/usePackageStore.js";
 import { useTripStore } from "@/store/useTripStore.js";
@@ -111,6 +111,28 @@ function handleDefaultPackageChange() {
         });
     }
 }
+// Add watch for pricing changes to update groupDiscountType
+watch(
+    () => useTrip.primaryPriceCategorySlug,
+    (newValue, oldValue) => {
+        // Reorder navigation to show the selected category first
+        const reorderedCategories = useTrip.priceCategories
+            .map((category) => ({
+                label: category.name,
+                key: category.slug,
+            }))
+            .filter((category) => category.key !== newValue);
+
+        navigation.value = [
+            { label: "General", key: "general" },
+            ...[{ label: useTrip.priceCategories.find((category) => category.slug === newValue)?.name, key: newValue }],
+            ...reorderedCategories,
+            { label: "Details", key: "details" },
+        ];
+    },
+    { immediate: true }
+);
+
 
 onMounted(async () => {
     await fetchPackages();
@@ -674,7 +696,8 @@ defineExpose({
                                                 <Input
                                                     v-model="priceCategory.min_pax"
                                                     type="number"
-                                                    placeholder="2"
+                                                    placeholder="0"
+                                                    min="0"
                                                     class="max-w-[152px] mt-1.5"
                                                 />
                                                 <ValidationError
