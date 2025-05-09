@@ -180,6 +180,12 @@ class AddAnimationsToBlocks extends Seeder
             'animation_delay' => $this->animation_delay,
             'image_animation' => $this->image_animation,
         ]);
+        $this->updateBlockAnimationSettings('clients_and_partners', [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'image_animation' => $this->image_animation,
+        ]);
 
         // Update user page blocks with specific animations
         $this->updateUserPageBlocksSettings([3], [
@@ -217,6 +223,12 @@ class AddAnimationsToBlocks extends Seeder
             'animation_delay' => $this->animation_delay,
         ]);
         $this->updateUserPageBlocksSettings([10, 14, 15], [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'image_animation' => $this->image_animation,
+        ]);
+        $this->updateUserPageBlocksSettings([11], [
             'animation' => $this->animation,
             'animation_speed' => $this->animation_speed,
             'animation_delay' => $this->animation_delay,
