@@ -128,6 +128,9 @@ const validationErrors = ref<ValidationErrorsInterface>({
     "booking.travelers.total": []
 });
 
+const statusOptions = ref(["Completed", "Pending", "Partial Paid"]);
+
+
 interface PriceDetails {
     slug: string;
     quantity: number;
@@ -452,8 +455,10 @@ const deleteCurrentBooking = async () => {
                                     {{ booking.travelers.leader.name }}
                                 </h2>
                                 <span
-                                    v-if="booking.status == 'Pending'"
-                                    class="inline-block text-sm font-medium ml-4 px-3 py-0.5 rounded-2xl capitalize text-[#F79009] bg-[#FFF6EB]"
+                                    class="inline-block text-sm font-medium ml-4 px-3 py-0.5 rounded-2xl capitalize "
+                                    :class="booking.status ==='Completed'
+                                                ? 'text-alert-green bg-[#E6F5EE]'
+                                                : (booking.status === 'Pending' ? 'text-alert-red bg-alert-red/10' : 'text-alert-yellow bg-[#FEEFEE]')"
                                 >
                                     {{ booking.status }}
                                 </span>
@@ -1149,8 +1154,9 @@ const deleteCurrentBooking = async () => {
                                             </div>
                                         </div>
 
+                                        <!-- need to look onto this for updated status -->
                                         <AlertBox v-if="booking.manually_completed" class="mt-4">
-                                            This booking was marked as complete by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>.
+                                            This booking was marked as <strong>{{ booking.status }}</strong> by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>.
                                         </AlertBox>
 
                                         <AlertBox v-if="booking.travelers.price_per_traveller" class="mt-4">
@@ -1192,7 +1198,7 @@ const deleteCurrentBooking = async () => {
                                 </div>
                             </div>
                             <div class=" max-w-[352px] w-full ">
-                                <div class="sticky top-[180px]">
+                                <div class="sticky top-[180px] transition-all duration-300 ease-in-out">
                                     <div
                                         class="   bg-primary-10  rounded-lg p-6 "
                                     >
@@ -1467,7 +1473,7 @@ const deleteCurrentBooking = async () => {
                                         </div>
                                     </div>
                                     <div v-if="!paymentComplete" class="mt-6 px-4">
-                                        <button @click="showMarkAsCompleteModal = !showMarkAsCompleteModal"
+                                        <!-- <button @click="showMarkAsCompleteModal = !showMarkAsCompleteModal"
                                                 class="bg-secondary-100 inline-flex gap-3 hover:opacity-90 items-center text-white pl-2 pr-6 py-2 text-lg rounded-full"
                                         >
                                             <span
@@ -1486,8 +1492,25 @@ const deleteCurrentBooking = async () => {
                                                     />
                                                 </svg>
                                             </span>
-                                            Mark Payment Complete
-                                        </button>
+                                            Payment Complete
+                                        </button> -->
+                                        <div
+                                            class="text-base-100 font-semibold mt-2"
+                                        >
+                                            <label for="status" class="text-sm font-semibold my-4 block">Status:</label>
+                                            <v-select
+                                                v-model="booking.status"
+                                                class="  w-full payment-status"
+                                                :options="statusOptions"
+                                                clearable
+                                                label="status"
+                                                selectOnTab
+                                                placeholder="Choose Status"
+                                                :value="'Completed'"
+                                                :disabled="!editable"
+                                            >
+                                            </v-select>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1552,5 +1575,8 @@ const deleteCurrentBooking = async () => {
 <style lang="scss">
 .nationality.vs--searchable .vs__dropdown-toggle {
     @apply min-h-[56px];
+}
+.payment-status .vs__dropdown-menu {
+    @apply relative transition-all duration-300 ease-in-out;
 }
 </style>

@@ -162,31 +162,38 @@ class BookingController extends Controller
         $trip_price_categories = TripPriceCategory::whereIn("slug", array_keys($request["price_details"]))
             ->where('agency_id', userAgency('id'))
             ->get();
+        $requestStatus = data_get($request, 'booking.status');
 
         try {
             DB::beginTransaction();
-            foreach ($request["price_details"] as $price_category_slug => $price_detail) {
-                $trip_price_category = $trip_price_categories->where("slug", $price_category_slug)->first();
-                $bookkeeping         = $bookkeepings->where("accountable_id", $trip_price_category->id)->first();
-                if ($bookkeeping) {
-                    $bookkeeping->quantity        = $price_detail["quantity"];
-                    $bookkeeping->discount_amount = $bookkeeping->base_price - floatval($price_detail["price"]);
-                    $bookkeeping->save();
+            // manual booking updates and remaining as previous data
+            if ($booking->is_manual_booking) {
+                $booking->booked_date = Carbon::parse($request["booking"]["date"]["booked"]);
+                $booking->price_per_traveller = $request["booking"]["travelers"]["price_per_traveller"];
+            } else {
+                $booking->created_at = Carbon::parse($request["booking"]["date"]["booked"]);
+                foreach ($request["price_details"] as $price_category_slug => $price_detail) {
+                    $trip_price_category = $trip_price_categories->where("slug", $price_category_slug)->first();
+                    $bookkeeping         = $bookkeepings->where("accountable_id", $trip_price_category->id)->first();
+                    if ($bookkeeping) {
+                        $bookkeeping->quantity        = $price_detail["quantity"];
+                        $bookkeeping->discount_amount = $bookkeeping->base_price - floatval($price_detail["price"]);
+                        $bookkeeping->save();
+                    }
                 }
-            }
-            $bookkeepings = $booking->bookkeepings->map(function ($bookkeeping) {
-                $bookkeeping->subtotal = $bookkeeping->quantity * $bookkeeping->base_price;
-                $bookkeeping->discount = $bookkeeping->quantity * ($bookkeeping->discount_amount ?? 0);
+                $bookkeepings = $booking->bookkeepings->map(function ($bookkeeping) {
+                    $bookkeeping->subtotal = $bookkeeping->quantity * $bookkeeping->base_price;
+                    $bookkeeping->discount = $bookkeeping->quantity * ($bookkeeping->discount_amount ?? 0);
 
-                return $bookkeeping;
-            });
+                    return $bookkeeping;
+                });
+            }
 
             $booking->subtotal   = $bookkeepings->sum("subtotal");
             $booking->discount   = $bookkeepings->sum("discount");
             $booking->amount     = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
             $booking->starts_at  = Carbon::parse($request["booking"]["date"]["start"]);
             $booking->ends_at    = Carbon::parse($request["booking"]["date"]["end"]);
-            $booking->created_at = Carbon::parse($request["booking"]["date"]["booked"]);
             $booking->note       = $request["booking"]["note"] ?? "";
             $booking->save();
 
@@ -209,6 +216,43 @@ class BookingController extends Controller
                     "nationality" => $traveller["country"],
                 ];
             })->toArray());
+
+            // Handle payment status updates based on booking status changes
+            $paymentStatus = match($requestStatus) {
+                'Completed' => function() use ($booking) {
+                    if ($booking->incompletedPayment()->exists() || ($booking->completedPayment()->exists() && (!$booking->is_payment_settled))) {
+                        $this->markAsComplete(request(), $booking->slug);
+                        return ['status' => PaymentStatusType::COMPLETED, 'settled' => true];
+                    }
+                    return null;
+                },
+                'Partial Paid' => function() use ($booking) {
+                    if ($booking->incompletedPayment()->exists()) {
+                        return ['status' => PaymentStatusType::COMPLETED, 'settled' => false];
+                    }
+                    return null;
+                },
+                'Pending' => function() use ($booking) {
+                    if ($booking->completedPayment()->exists()) {
+                        return ['status' => PaymentStatusType::PENDING, 'settled' => false];
+                    }
+                    return null;
+                },
+                default => null
+            };
+
+            if ($paymentStatus) {
+                $result = $paymentStatus();
+                if ($result) {
+                    if($result['status'] == PaymentStatusType::COMPLETED) {
+                        $booking->incompletedPayment()->update(['status' => $result['status']]);
+                    } else {
+                        $booking->completedPayment()->update(['status' => $result['status']]);
+                    }
+                    $booking->is_payment_settled = $result['settled'];
+                    $booking->save();
+                }
+            }
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
