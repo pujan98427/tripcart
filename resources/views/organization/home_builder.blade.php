@@ -117,12 +117,10 @@
     @keyframes slide-up-fade-in {
         0% {
             opacity: 0;
-            filter: blur(5px);
             transform: translate(0px, 6.25rem);
         }
         100% {
             opacity: 1;
-            filter: blur(0);
             transform: translate(0px, 0px);
         }
     }
@@ -141,12 +139,10 @@
     @keyframes slide-left-fade-in {
         0% {
             opacity: 0;
-            filter: blur(5px);
             transform: translate(-6.25rem, 0px);
         }
         100% {
             opacity: 1;
-            filter: blur(0);
             transform: translate(0px, 0px);
         }
     }
@@ -154,23 +150,19 @@
     @keyframes slide-right-fade-in {
         0% {
             opacity: 0;
-            filter: blur(5px);
             transform: translate(6.25rem, 0px);
         }
         100% {
             opacity: 1;
-            filter: blur(0);
             transform: translate(0px, 0px);
         }
     }
 
     @keyframes clipIn {
         0% {
-            filter: blur(5px);
             clip-path: polygon(0 0, 10% 0, 0% 100%, 0% 100%);
         }
         100% {
-            filter: blur(0);
             clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
         }
     }
@@ -229,8 +221,7 @@
     @keyframes zoom-in {
         from {
             opacity: 0;
-            filter: blur(5px);
-            transform: scale(0.6);
+            transform: scale(0.9);
         }
         to {
             opacity: 1;
@@ -242,7 +233,6 @@
     @keyframes zoom-out {
         from {
             opacity: 0;
-            filter: blur(5px);
             transform: scale(1.2);
         }
         to {
@@ -255,8 +245,7 @@
     @keyframes zoom-in-up {
         from {
             opacity: 0;
-            filter: blur(5px);
-            transform: translate3d(0, 100px, 0) scale(0.6);
+            transform: translate3d(0, 100px, 0) scale(0.9);
         }
         to {
             opacity: 1;
@@ -268,8 +257,7 @@
     @keyframes zoom-in-down {
         from {
             opacity: 0;
-            filter: blur(5px);
-            transform: translate3d(0, -100px, 0) scale(0.6);
+            transform: translate3d(0, -100px, 0) scale(0.9);
         }
         to {
             opacity: 1;
@@ -281,12 +269,10 @@
     @keyframes zoom-in-left {
         from {
             opacity: 0;
-            filter: blur(5px);
-            transform: translate3d(100px, 0, 0) scale(0.6);
+            transform: translate3d(100px, 0, 0) scale(0.9);
         }
         to {
             opacity: 1;
-            filter: blur(0);
             transform: translateZ(0) scale(1);
         }
     }
@@ -294,8 +280,7 @@
     @keyframes zoom-in-right {
         from {
             opacity: 0;
-            filter: blur(5px);
-            transform: translate3d(-100px, 0, 0) scale(0.6);
+            transform: translate3d(-100px, 0, 0) scale(0.9);
         }
         to {
             opacity: 1;
@@ -308,7 +293,6 @@
     @keyframes zoom-out-up {
         from {
             opacity: 0;
-            filter: blur(5px);
             transform: translate3d(0, 100px, 0) scale(1.2);
         }
         to {
@@ -321,7 +305,6 @@
     @keyframes zoom-out-down {
         from {
             opacity: 0;
-            filter: blur(5px);
             transform: translate3d(0, -100px, 0) scale(1.2);
         }
         to {
@@ -334,7 +317,6 @@
     @keyframes zoom-out-left {
         from {
             opacity: 0;
-            filter: blur(5px);
             transform: translate3d(100px, 0, 0) scale(1.2);
         }
         to {
@@ -347,7 +329,6 @@
     @keyframes zoom-out-right {
         from {
             opacity: 0;
-            filter: blur(5px);
             transform: translate3d(-100px, 0, 0) scale(1.2);
         }
         to {
@@ -388,12 +369,10 @@
     @keyframes flip-left {
         from {
             opacity: 0;
-            filter: blur(5px);
             transform: perspective(2500px) rotateY(-100deg);
         }
         to {
             opacity: 1;
-            filter: blur(0);
             transform: perspective(2500px) rotateY(0);
         }
     }
@@ -401,7 +380,6 @@
     @keyframes flip-right {
         from {
             opacity: 0;
-            filter: blur(5px);
             transform: perspective(2500px) rotateY(100deg);
         }
         to {
@@ -414,7 +392,6 @@
     @keyframes flip-up {
         from {
             opacity: 0;
-            filter: blur(5px);
             transform: perspective(2500px) rotateX(-100deg);
         }
         to {
@@ -427,7 +404,6 @@
     @keyframes flip-down {
         from {
             opacity: 0;
-            filter: blur(5px);
             transform: perspective(2500px) rotateX(100deg);
         }
         to {
@@ -482,6 +458,8 @@
     }
 
     scrollTrigger(animationClasses, {
+        rootMargin: '0px 0px -10% 0px',
+        threshold: 0
     });
 
 </script>

@@ -803,7 +803,7 @@ const customCss = computed(() => props.style_settings?.[7]?.value || '');
                 <a
                     v-if="buttonUrl"
                     class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
-                    :class="buttonType"
+                    :class="[buttonType, styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '']"
                     :style="styles.animation !== 'none' ? {
                     '--animation-delay': `${parseFloat(styles.animationDelay)}ms`
                     } : {}"

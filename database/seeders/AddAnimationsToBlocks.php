@@ -186,6 +186,12 @@ class AddAnimationsToBlocks extends Seeder
             'animation_delay' => $this->animation_delay,
             'image_animation' => $this->image_animation,
         ]);
+        $this->updateBlockAnimationSettings('blog', [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'card_animation' => $this->card_animation,
+        ]);
 
         // Update user page blocks with specific animations
         $this->updateUserPageBlocksSettings([3], [
@@ -233,6 +239,12 @@ class AddAnimationsToBlocks extends Seeder
             'animation_speed' => $this->animation_speed,
             'animation_delay' => $this->animation_delay,
             'image_animation' => $this->image_animation,
+        ]);
+        $this->updateUserPageBlocksSettings([9, 16], [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'card_animation' => $this->card_animation,
         ]);
     }
 
