@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, ref, reactive, watch } from 'vue';
+import { onMounted, ref, reactive, watch, computed } from 'vue';
 import { getActivity } from "@/services/editor";
 
 interface PropsInterface {
@@ -25,13 +25,32 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     style_settings:null
 });
 
+// Helper function to safely get values from props
+const getPropValue = (type: 'layout' | 'style', index: number, option?: string) => {
+    const settings = type === 'layout' ? props.layout_settings : props.style_settings;
+    if (!settings || !settings[index]) return null;
+    
+    if (option && settings[index].options) {
+        return settings[index].options[option]?.value;
+    }
+    return settings[index].value;
+};
+
 const styles = reactive<Style>({
-    "buttonType": props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].value:'filled',
-    animation: props.style_settings && props.style_settings[1] && props.style_settings[1].value ? props.style_settings[1].value : 'none',
-    animationSpeed: props.style_settings && props.style_settings[2] && props.style_settings[2].value ? props.style_settings[2].value : 'slow',
-    animationDelay: props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : 'none',
-    cardAnimation: props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : 'none',
-})
+    buttonType: getPropValue('style', 0) || 'filled',
+    animation: getPropValue('style', 1) || 'none',
+    animationSpeed: getPropValue('style', 2) || 'slow',
+    animationDelay: getPropValue('style', 3) || 'none',
+    cardAnimation: getPropValue('style', 4) || 'none',
+});
+
+// Computed properties for layout values
+const title = computed(() => props.layout_settings?.[1]?.value);
+const description = computed(() => props.layout_settings?.[2]?.value);
+const buttonLabel = computed(() => props.layout_settings?.[4]?.value);
+const buttonUrl = computed(() => props.layout_settings?.[5]?.value);
+const customStyle = computed(() => props.style_settings?.[5]?.value || '');
+const isFilledButton = computed(() => props.style_settings?.[0]?.value === 'filled');
 
 const activitiesData = ref([]);
 const showDummyData = ref(true);
@@ -197,15 +216,15 @@ const defaultStyleSettings = ref(
             "classes": "",
         },
     ]);
-watch( props, () => {
+watch(props, () => {
     showDummyData.value = false;
-    styles.buttonType= props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'filled';
-    styles.animation = props.style_settings && props.style_settings[1] && props.style_settings[1].value ? props.style_settings[1].value : 'none';
-    styles.animationSpeed = props.style_settings && props.style_settings[2] && props.style_settings[2].value ? props.style_settings[2].value : 'slow';
-    styles.animationDelay = props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : 'none';
-    styles.cardAnimation = props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : 'none';
+    styles.buttonType = getPropValue('style', 0) || 'filled';
+    styles.animation = getPropValue('style', 1) || 'none';
+    styles.animationSpeed = getPropValue('style', 2) || 'slow';
+    styles.animationDelay = getPropValue('style', 3) || 'none';
+    styles.cardAnimation = getPropValue('style', 4) || 'none';
     getActivitiesData();
-},{deep:true});
+}, { deep: true });
 onMounted(() => {
     if(JSON.stringify(props.layout_settings) !== JSON.stringify(defaultLayoutSettings.value)){
         showDummyData.value = false;
@@ -226,7 +245,7 @@ const getActivitiesData = async () => {
 </script>
 <template>
     <component :is="'style'">
-        {{ props.style_settings[5]?props.style_settings[5].value:'' }}
+        {{ customStyle }}
     </component>
     <div  class="m-[var(--section-spacing)] relative activity-section">
         <div class="container-1320 mx-auto">
@@ -236,7 +255,7 @@ const getActivitiesData = async () => {
                 '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
                 } : {}" 
                 v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
-                {{ props.layout_settings[1].value }}
+                {{ title }}
             </h2>
             <p
                 class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
@@ -246,7 +265,7 @@ const getActivitiesData = async () => {
                 } : {}"
                 v-if="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value"
             >
-                {{ props.layout_settings[2].value }}
+                {{ description }}
             </p>
         </div>
         <div
@@ -328,11 +347,7 @@ const getActivitiesData = async () => {
                 v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
                 class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
                 :class="
-                        [ props.style_settings &&
-                        props.style_settings[0] &&
-                        props.style_settings[0].value &&
-                        props.style_settings[0].value == 'filled'
-                            ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                        [ isFilledButton ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
                             : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]',
                         styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '',
                     ]"
@@ -346,8 +361,8 @@ const getActivitiesData = async () => {
                         ? '_blank'
                         : '_self'
                 "
-                :href="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:'javascript:void(0);'"
-            >{{ props.layout_settings[4].value }}</a
+                :href="buttonUrl"
+            >{{ buttonLabel }}</a
             >
         </div>
     </div>
