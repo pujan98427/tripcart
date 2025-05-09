@@ -231,13 +231,15 @@ onUnmounted(() => {
                             <div
                                 class="rounded border border-base-30 px-3.5 py-2.5 flex items-center justify-center"
                             >
-                                <span
-                                    class="rounded-full w-5 h-5 aspect-square overflow-hidden flex items-center justify-center"
+                                <div
+                                    v-if="column.flag"
+                                    :class="`fflag fflag-${currencyStore.currencies.find(currency => currency.id === column.currency_id)?.country_code} ff-round ff-md`"
+                                    :style="{
+                                        backgroundImage: `url('/images/flagSprite42.png')`,
+                                    }"
                                 >
-                                    <span class="text-[25px]">
-                                        {{ column.flag ?? "-" }}
-                                    </span>
-                                </span>
+                                </div>
+                                <div v-else class="rounded-full w-5 h-5 aspect-square bg-base-20 overflow-hidden flex items-center justify-center"></div>
                             </div>
                         </td>
                         <td
@@ -439,11 +441,3 @@ onUnmounted(() => {
     <!-- <pre>{{ selectedColumn }}</pre>
     <pre>{{ currencyStore.agencyCurrency.exchange_rate }}</pre> -->
 </template>
-<style scoped lang="scss">
-.emoji-flag {
-    font-family:
-        "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif;
-    /* Optional: Explicitly enable emoji rendering */
-    font-feature-settings: "emoji";
-}
-</style>
