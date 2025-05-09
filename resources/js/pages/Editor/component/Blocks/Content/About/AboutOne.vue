@@ -14,6 +14,10 @@ interface Styles{
     imageAlignment: string,
     titleFontSize: string,
     descriptionFontSize: string,
+    animation: string;
+    animationSpeed: string;
+    animationDelay: string;
+    imageAnimation: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -40,6 +44,10 @@ const styles= reactive<Styles>({
     "buttonType": getPropValue('style', 1) || 'ghost',
     "titleFontSize": (getPropValue('style', 2, 'title') || 40) + 'px',
     "descriptionFontSize": (getPropValue('style', 2, 'description') || 18) + 'px',
+    animation: getPropValue('style', 3) || 'none',
+    animationSpeed: getPropValue('style', 4) || 'slow',
+    animationDelay: getPropValue('style', 5) || 'none',
+    imageAnimation: getPropValue('style', 6) || 'none',
 })
 
 // Computed properties for layout values
@@ -57,6 +65,10 @@ watch(props, () => {
     styles.buttonType = getPropValue('style', 1) || 'ghost';
     styles.titleFontSize = (getPropValue('style', 2, 'title') || 40) + 'px';
     styles.descriptionFontSize = (getPropValue('style', 2, 'description') || 18) + 'px';
+    styles.animation = getPropValue('style', 3) || 'none';
+    styles.animationSpeed = getPropValue('style', 4) || 'slow';
+    styles.animationDelay = getPropValue('style', 5) || 'none';
+    styles.imageAnimation = getPropValue('style', 6) || 'none';
 }, {deep: true});
 </script>
 <template>
@@ -71,7 +83,12 @@ watch(props, () => {
         <div
             class="container-1320 mx-auto flex items-center gap-6 lg:gap-24 about-alignment"
         >
-            <figure class="md:max-w-[572px] flex-1 thumbnail-wrapper">
+            <figure class="md:max-w-[572px] flex-1 thumbnail-wrapper"
+                :class="[styles.imageAnimation !== 'none' ? `${styles.imageAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                :style="styles.imageAnimation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
+                } : {}"
+            >
                 <img
                     class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-lg md:rounded-full primary"
                     :src="primaryImage?.path"
@@ -99,21 +116,36 @@ watch(props, () => {
                 </div>
             </figure>
             <div class="flex-1">
-                <h2 class="text-5xl md:[font-size:var(--titleFontSize,40px)] about-title" v-if="title">
+                <h2 class="text-5xl md:[font-size:var(--titleFontSize,40px)] about-title"
+                    :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                    :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
+                    } : {}"
+                    v-if="title"
+                >
                     {{ title }}
                 </h2>
-                <div class="space-y-6 mt-6 text-base md:[font-size:var(--descriptionFontSize,18px)] about-description">
+                <div class="space-y-6 mt-6 text-base md:[font-size:var(--descriptionFontSize,18px)] about-description"
+                    :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                    :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*1}ms`
+                    } : {}"
+                >
                     <p v-if="description">{{ description }}</p>
                 </div>
                 <a
                     :href="buttonUrl"
                     class="inline-block text-tc_sm group rounded mt-10 py-3.5 px-6 section-btn"
                     v-if="buttonUrl !== 'javascript:void(0)'"
-                    :class="
+                    :class="[
                         isFilledButton
                             ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
-                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
-                    "
+                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]',
+                        styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '',
+                    ]"
+                    :style="styles.animation !== 'none' ? {
+                        '--animation-delay': `${parseFloat(styles.animationDelay)*2}ms`
+                    } : {}"
                 >{{ buttonText }}</a>
             </div>
         </div>
