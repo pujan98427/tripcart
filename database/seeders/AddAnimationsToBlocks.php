@@ -132,7 +132,7 @@ class AddAnimationsToBlocks extends Seeder
         "classes" => 'mt-4',
     ];
 
-    private array $order = ['animation', 'animation_speed', 'animation_delay', 'card_animation'];
+    private array $order = ['animation', 'animation_speed', 'animation_delay', 'card_animation', 'image_animation'];
 
     /**
      * Run the database seeds.
@@ -169,6 +169,17 @@ class AddAnimationsToBlocks extends Seeder
             'animation_delay' => $this->animation_delay,
             'card_animation' => $this->card_animation,
         ]);
+        $this->updateBlockAnimationSettings('call_to_action', [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+        ]);
+        $this->updateBlockAnimationSettings('about', [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'image_animation' => $this->image_animation,
+        ]);
 
         // Update user page blocks with specific animations
         $this->updateUserPageBlocksSettings([3], [
@@ -199,6 +210,17 @@ class AddAnimationsToBlocks extends Seeder
             'animation_speed' => $this->animation_speed,
             'animation_delay' => $this->animation_delay,
             'card_animation' => $this->card_animation,
+        ]);
+        $this->updateUserPageBlocksSettings([8], [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+        ]);
+        $this->updateUserPageBlocksSettings([10, 14, 15], [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'image_animation' => $this->image_animation,
         ]);
     }
 
@@ -236,7 +258,7 @@ class AddAnimationsToBlocks extends Seeder
 
         // Remove existing animation settings
         $style_settings = array_filter($decoded_style_settings, function($setting) {
-            return !in_array($setting['name'], ['animation', 'animation_speed', 'animation_delay', 'card_animation']);
+            return !in_array($setting['name'], ['animation', 'animation_speed', 'animation_delay', 'card_animation', 'image_animation']);
         });
 
         // Add the new settings in the specified order
@@ -297,7 +319,7 @@ class AddAnimationsToBlocks extends Seeder
 
             // Remove existing animation settings
             $style_settings = array_filter($style_settings, function($setting) {
-                return !in_array($setting['name'], ['animation', 'animation_speed', 'animation_delay', 'card_animation']);
+                return !in_array($setting['name'], ['animation', 'animation_speed', 'animation_delay', 'card_animation', 'image_animation']);
             });
 
             // Add the new settings in the specified order
