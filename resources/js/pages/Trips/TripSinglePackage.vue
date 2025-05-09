@@ -243,9 +243,9 @@ function updateDiscounts(
 
     if (discountIndex === 0) {
         pricing.value[pricingIndex].discounts[discountIndex].min = 1;
-        if (currentMaxValue < 2) {
-            pricing.value[pricingIndex].discounts[discountIndex].max = 2;
-        } else {
+        // if (currentMaxValue < 2) {
+        //     pricing.value[pricingIndex].discounts[discountIndex].max = 2;
+        // } else {
             if (pricing.value[pricingIndex].discounts.length === 1) {
                 pricing.value[pricingIndex].discounts.push({
                     min: currentMaxValue + 1,
@@ -256,7 +256,7 @@ function updateDiscounts(
                 pricing.value[pricingIndex].discounts[discountIndex + 1].min =
                     currentMaxValue + 1;
             }
-        }
+        // }
         return;
     }
 
