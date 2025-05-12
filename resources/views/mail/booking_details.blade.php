@@ -162,6 +162,17 @@
                 <p class=" text-base-100 w-2/4 text-right">{{ $booking->group_size }}</p>
             </div>
         @endif
+        @if ($booking->package_name)
+            <div class="flex justify-between">
+                <p class="text-base-70 w-2/4 leading-[1.5] flex">
+                    <span class="mr-3">
+                        <img src='{{ asset('images/package_img.png') }}' alt="" srcset="">
+                    </span>
+                    Package:
+                </p>
+                <p class=" text-base-100 w-2/4 text-right">{{ $booking->package_name }}</p>
+            </div>
+        @endif
     </div>
 </div>
 <div class="hr mt-6 mb-8"></div>
