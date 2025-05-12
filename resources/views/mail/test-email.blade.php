@@ -509,7 +509,7 @@
                                     <p
                                         class="text-center max-w-[470px] mx-auto"
                                     >
-                                        This is an automated email from Tripcart. Please do not reply to this emails.
+                                        This is an automated email from Tripcart. Please do not reply to this email.
                                     </p>
                                 </td>
                             </tr>
