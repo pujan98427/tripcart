@@ -104,18 +104,38 @@
     @endif
     <script>
         function bookingTabs() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const bookingSlug = urlParams.get('booking');
+            let bookings = null;
+            if(bookingSlug && urlParams){
+                bookings = Object.values(@json($bookings));
+            }
+            let booking = null;
+            console.log(bookings);
+
+            if(bookings){
+                booking = bookings.find(b => b.slug === bookingSlug) || null;
+            }
+            
             return {
                 init() {
                     this.singleBooking = false;
+                    this.selectedBooking = "";
+                    this.selectedBookingTab = 0;
                     this.$watch('selectedBooking', (value) => {
                         if (value) {
                             Livewire.dispatch('updateBookingDetails', {booking: value});
                         }
                     });
+                    if (booking) {
+                        this.selectedBooking = booking;
+                        this.singleBooking = true;
+                        Livewire.dispatch('updateBookingDetails', {booking: booking});
+                    }
                 },
-                // singleBooking: false,
                 selectedBooking: "",
-                selectedBookingTab: 0, // Default to the first tab
+                selectedBookingTab: 0,
+                singleBooking: false,
                 statusTranslations: {!! json_encode([
                 'Partial Paid' => $translations['Partial Paid'] ?? 'Partial Paid',
                 'Completed' => $translations['Completed'] ?? 'Completed',
@@ -125,11 +145,9 @@
                 getTranslatedStatus(status) {
                     return this.statusTranslations[status] || status;
                 },
-                // Select a tab based on the index
                 selectBookingTab(index) {
                     this.selectedBookingTab = index;
                 },
-
                 changePaymentMethod(e) {
                     let type = document.querySelector(
                         'input[name="payment_type"]:checked',
@@ -153,7 +171,6 @@
                     console.log('clicked');
                 },
                 showRazorPayForm() {
-                    // sending the total price to the razor pay in smallest units as per the documentation
                     const currencyExponents = {
                         "AED": 2, "ALL": 2, "AMD": 2, "ARS": 2, "AUD": 2, "AWG": 2, "AZN": 2,
                         "BAM": 2, "BBD": 2, "BDT": 2, "BGN": 2, "BHD": 3, "BIF": 0, "BMD": 2,
@@ -190,7 +207,6 @@
                         "description": 'Booking for ' + bookingData.trip.name,
                         "image": "{{ getAgencyLogo() ?? '' }}",
                         "handler": function (response){
-                            // sending the payment id for verification of payment
                             const hiddenInput = document.createElement('input');
                             hiddenInput.type = 'hidden';
                             hiddenInput.name = 'razorpay_payment_id';

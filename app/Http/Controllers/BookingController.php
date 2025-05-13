@@ -28,6 +28,7 @@ use App\Response\ApiResponse;
 use App\Services\Booking\BookingService;
 use App\Services\Email\AccountEmailTemplateFormattingService;
 use App\Services\Email\DelayDateTimeService;
+use App\Traits\AgencyHomePage;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Mail\Mailer;
@@ -37,6 +38,7 @@ use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 
 class BookingController extends Controller
 {
+    use AgencyHomePage;
     public function index(Request $request)
     {
         return BookingResource::collection(Booking::filteredBookingList(userAgency('id')));
@@ -138,6 +140,8 @@ class BookingController extends Controller
                 'tooltip'  => null,
             ];
         }
+        $partialPaymentLink = $booking->status == 'Partial Paid' ? url(userDomain() . "/" . data_get($agency->seo, 'client_account') . "/dashboard?booking=" . $booking->slug . "#checkout") : null;
+
         return ApiResponse::success(data: [
             "booking"          => new BookingShowResource($booking),
             "currency"         => $currency,
@@ -149,6 +153,7 @@ class BookingController extends Controller
             "price_categories" => $price_categories,
             "trip_prices"      => $trip_prices,
             "booking_fee"      => $booking_fee,
+            "payment_link"     => $partialPaymentLink,
         ]);
     }
 

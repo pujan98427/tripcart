@@ -26,6 +26,7 @@ import Modal from "@/components/Modal.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import AlertBox from "@/components/AlertBox.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
+import { CheckIcon } from "@heroicons/vue/20/solid";
 
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
@@ -47,6 +48,8 @@ const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
 const price_details = ref<PriceDetails[]>([]);
 const price_categories = ref<PriceCategories[]>([]);
 const isDeleting = ref(false);
+const payment_link = ref("");
+const isCopied = ref(false);
 
 const booking = ref<Booking>({
     booking_id: 0,
@@ -120,6 +123,9 @@ const booking = ref<Booking>({
     },
     coupon_discount: null,
     discount_on_full_payment: null,
+    manually_completed: false,
+    manually_completed_by_user: "",
+    manually_completed_at: ""
 });
 const payment = ref({});
 const loading = ref(false);
@@ -227,6 +233,9 @@ interface Booking {
     };
     coupon_discount: null;
     discount_on_full_payment: null;
+    manually_completed: boolean;
+    manually_completed_by_user: string;
+    manually_completed_at: string;
 }
 
 // watch booking.value.travelers.list.length and update total travellers
@@ -251,6 +260,7 @@ async function fetchBooking(): void {
         paymentComplete.value = response.data.data.booking.is_payment_settled;
         roundOffDiscount.value = response.data.data.round_off_discount;
         payment.value = (response.data.data.booking.payment?.id) ? response.data.data.booking.payment : response.data.data.booking.incompletepayment;
+        payment_link.value = response.data.data.payment_link;
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -438,6 +448,30 @@ const deleteCurrentBooking = async () => {
         isDeleting.value = false;
     }
 }
+
+
+function copyToClipboard() {
+    const inputText = document.getElementById("payment_link");
+    if (inputText) {
+        inputText.select();
+        inputText.setSelectionRange(0, inputText.value.length);
+        try {
+            const successful = document.execCommand("copy");
+            if (!successful) {
+                console.error("Failed to copy text");
+            }
+        } catch (err) {
+            console.error("Error copying text to clipboard:", err);
+        }
+        isCopied.value = true;
+        setTimeout(() => {
+            isCopied.value = false;
+        }, 3000);
+    } else {
+        console.error('Element with ID "payment_full_link" not found.');
+    }
+}
+
 </script>
 
 <template>
@@ -1161,12 +1195,15 @@ const deleteCurrentBooking = async () => {
                                             </div>
                                         </div>
 
-                                        <!-- need to look onto this for updated status -->
-                                        <AlertBox v-if="booking.is_status_updated && booking.status_updated_at && booking.status_updated_by_user" class="mt-4">
+                                        <AlertBox v-else-if="booking.manually_completed" class="mt-4">
+                                            This booking was marked as complete by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>.
+                                        </AlertBox>
+                                         
+                                        <AlertBox v-else-if="booking.is_status_updated && booking.status_updated_at && booking.status_updated_by_user" class="mt-4">
                                             This booking was marked as <strong class="lowercase">{{ booking.status }}</strong> by <span class="font-semibold">{{ booking.status_updated_by_user}}</span> on <span class="font-semibold">{{ booking.status_updated_at}}</span>.
                                         </AlertBox>
 
-                                        <AlertBox v-if="booking.travelers.price_per_traveller" class="mt-4">
+                                        <AlertBox v-if="booking.travelers.price_per_traveller && booking.date.booked" class="mt-4">
                                             This booking was manually added on <span class="font-semibold">{{ booking.date.booked}}</span>.
                                         </AlertBox>
 
@@ -1492,6 +1529,43 @@ const deleteCurrentBooking = async () => {
                                         </div>
                                     </div>
                                     <div v-if="!paymentComplete" class="mt-6 px-4">
+                                        <div
+                                            v-if="booking.status == 'Partial Paid' && payment_link"
+                                            class="text-base-100 font-semibold mt-2"
+                                        >
+                                            <label for="status" class="text-sm font-semibold my-4 block">Remaining Payment Link:</label>
+                                            <div class="relative">
+                                                <Input
+                                                    id="payment_link"
+                                                    class="w-full"
+                                                    type="text"
+                                                    readonly
+                                                    :value="
+                                                        payment_link
+                                                    "
+                                                />
+                                               <button
+                                                    type="button"
+                                                    class="relative text-sm font-medium text-primary-100 mt-2 underline decoration-solid underline-offset-4 hover:underline-offset-[6px]"
+                                                    @click="copyToClipboard"
+                                                >
+                                                    <CheckIcon
+                                                        class="w-4 h-4 inline-block absolute top-1/2 transform -translate-y-1/2 left-0"
+                                                        v-if="isCopied"
+                                                    />
+                                                    <span
+                                                        class="ml-0 transition-[margin]"
+                                                        :class="{ 'ml-6': isCopied }"
+                                                    >
+                                                        {{
+                                                            isCopied
+                                                                ? "Copied to clipboard"
+                                                                : "Click to Copy"
+                                                        }}
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        </div>
                                         <!-- <button @click="showMarkAsCompleteModal = !showMarkAsCompleteModal"
                                                 class="bg-secondary-100 inline-flex gap-3 hover:opacity-90 items-center text-white pl-2 pr-6 py-2 text-lg rounded-full"
                                         >
