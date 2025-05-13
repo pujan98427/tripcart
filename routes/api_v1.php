@@ -52,6 +52,7 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
+use App\Http\Controllers\Tour\GlobalFaqController;
 use App\Http\Controllers\Tour\GlobalIncludeExcludeController;
 use App\Http\Controllers\Tour\ItineraryInfoController;
 use App\Http\Controllers\Travel\AgencyController;
@@ -248,7 +249,8 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::prefix('trip/{slug}')->middleware('can:manage_tours')->group(function () {
         Route::post('publish', [TripController::class, 'publish']);
         Route::post('draft', [TripController::class, 'draft']);
-
+        Route::post('create-global-faq', [FaqController::class, 'createGlobalFaq']);
+        
         Route::post('update-itinerary-title', [ItineraryController::class, 'updateItineraryTitle']);
         Route::get('get-trip-itineraries', [ItineraryController::class, 'getTripItineraries']);
         Route::apiResource('itineraries', ItineraryController::class)->except('show');
@@ -273,6 +275,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('get-packages', [TripDateController::class, 'getPackages']);
         Route::get('get-trip-price-other-info', [PriceController::class, 'getTripPriceOtherInfo']);
         Route::post('update-altitude-chart-description', [ItineraryController::class, 'updateAltitudeChartDescription']);
+        Route::post('sync-global-faq/{faqId}', [FaqController::class, 'syncGlobalFaq']);
     });
 
     /**
@@ -462,7 +465,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
      */
     Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);
     Route::get('/user-page-blocks/{page}', [UserPageBlockController::class, 'index']);
-    Route::delete('/user-page-blocks/{userPageBlock}', [UserPageBlockController::class, 'destroy']);
+    Route::delete('/user-page-blocks/{userPageBlock}', [UserPageBlockController::class, 'destroy'])->middleware('can:admin_access');
 
     /**
      * Email Integration APIs
@@ -470,7 +473,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::prefix('email-settings')->group(function () {
         Route::get('/', [EmailIntegrationController::class, 'index']);
         Route::post('/', [EmailIntegrationController::class, 'store']);
-        Route::post('/test-email-config', [EmailIntegrationController::class, 'testEmailConfig'])->middleware('throttle:1,5');
+        Route::post('/test-email-config', [EmailIntegrationController::class, 'testEmailConfig'])->middleware('throttle:3,2');
         Route::get('brevo', [BrevoController::class, 'index']);
         Route::get('brevo/brevo-list-ids', [BrevoController::class, 'brevoListIds']);
         Route::get('smtp', [SmtpController::class, 'index']);
@@ -485,7 +488,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         });
         Route::get('/notifications', [EmailNotificationController::class, 'index']);
         Route::post('/notifications', [EmailNotificationController::class, 'store']);
-        Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail'])->middleware('throttle:1,5');
+        Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail'])->middleware('throttle:2,5');
         Route::delete('/notifications/{notification_id}', [EmailNotificationController::class, 'destroy']);
         Route::get('/logs', [EmailLogController::class, 'index']);
         Route::get('/logs/{email_log_id}/resend', [EmailLogController::class, 'resendEmail']);
@@ -550,6 +553,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::prefix('reviews')->group(function () {
         Route::get('/', [ReviewController::class, 'index']);
         Route::get('/customer-reviews', [ReviewController::class, 'customerReviews']);
+        Route::get('/all-review-platforms', [ReviewController::class, 'allPlatforms']);
         Route::post('/', [ReviewController::class, 'store']);
     });
     Route::prefix('rating-reviews')->group(function () {
@@ -642,6 +646,12 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('/', [GlobalIncludeExcludeController::class, 'excludes'])->name('excludes');
         Route::post('/', [GlobalIncludeExcludeController::class, 'saveExclude'])->name('saveExclude');
         Route::delete('/{id}', [GlobalIncludeExcludeController::class, 'deleteExclude'])->name('deleteExclude');
+    });
+
+    Route::prefix('global-faqs')->group(function () {
+        Route::get('/', [GlobalFaqController::class, 'index'])->name('index');
+        Route::post('/', [GlobalFaqController::class, 'store'])->name('store');
+        Route::delete('/{id}', [GlobalFaqController::class, 'destroy'])->name('destroy');
     });
 });
 

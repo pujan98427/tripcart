@@ -18,7 +18,7 @@ class FaqRequest extends FormRequest
         return [
             'title' => ['nullable', 'string', 'min:2', 'max:255'],
             'faqs.*.title' => ['required', 'string', 'max:255'],
-            'faqs.*.type' => ['required', 'string', Rule::in(['faq', 'subtitle'])],
+            'faqs.*.type' => ['required', 'string', Rule::in(['faq', 'subtitle', 'global-faq'])],
             'faqs.*.description' => [new FaqDescriptionRule()]
         ];
     }

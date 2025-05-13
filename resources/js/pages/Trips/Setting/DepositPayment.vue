@@ -197,10 +197,22 @@ interface validationErrorsType {
                     ></div>
 
                     <AlertBox class="mb-6">
-                        Select <b>Percentage</b> to set and calculate the
-                        deposit as a portion of the total booking cost. Or,
-                        select <b>Fixed Amount</b> to apply a set deposit per
-                        traveler.
+                        Select <b>Percentage</b> to calculate the deposit as a
+                        percentage of the total booking cost. Choose
+                        <b>Fixed Amount</b> to apply a set deposit per traveler.
+                        <br />
+                        For example, if the total booking cost is $1,000 for 2
+                        travelers:
+                        <ul class="list-disc list-inside pl-3">
+                            <li>
+                                <b>Percentage (20%)</b> will apply a $200
+                                deposit.
+                            </li>
+                            <li>
+                                <b>Fixed Amount ($200)</b> will apply a $400
+                                deposit ($200 per traveler).
+                            </li>
+                        </ul>
                     </AlertBox>
 
                     <form
@@ -208,9 +220,7 @@ interface validationErrorsType {
                         @submit.prevent="storeDepositPayment"
                     >
                         <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div
-                                class="min-w-[280px]"
-                            >
+                            <div class="min-w-[339px]">
                                 <label
                                     for="currency"
                                     class="text-sm font-semibold text-base-100"
@@ -231,7 +241,7 @@ interface validationErrorsType {
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div
-                                        class="basis-[250px] inline-flex items-center gap-1.5"
+                                        class="basis-[313px] w-full inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             for="currency"
@@ -241,7 +251,7 @@ interface validationErrorsType {
                                         </label>
                                     </div>
                                     <div
-                                        class="w-full flex items-center space-x-4"
+                                        class="flex-1 flex items-center space-x-4"
                                     >
                                         <RadioToggle
                                             v-model="depositType"
@@ -266,7 +276,7 @@ interface validationErrorsType {
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div
-                                        class="basis-[250px] inline-flex items-center gap-1.5"
+                                        class="basis-[313px] w-full inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             for="currency"
@@ -282,10 +292,12 @@ interface validationErrorsType {
                                             ></span>
                                         </label>
                                     </div>
-                                    <div class="w-full">
-                                        <div class="flex max-w-[155px]">
+                                    <div class="flex-1 max-w-[190px]">
+                                        <div
+                                            class="flex items-center gap-1.5 bg-white px-1 rounded border border-base-30"
+                                        >
                                             <span
-                                                class="border border-base-30 rounded-l-lg px-3 font-medium py-2"
+                                                class="flex items-center text-base-100 whitespace-nowrap py-[10px] px-3 rounded-sm bg-base-20 text-[13px] font-medium"
                                                 v-if="
                                                     depositType !== 'percentage'
                                                 "
@@ -293,16 +305,12 @@ interface validationErrorsType {
                                             >
                                             <Input
                                                 v-model.number="depositValue"
-                                                class="remove-spin-button"
-                                                type="number"
-                                                :class="
-                                                    depositType === 'percentage'
-                                                        ? 'rounded-r-[0]'
-                                                        : 'rounded-l-[0]'
-                                                "
+                                                placeholder="$6000"
+                                                class="w-full border-transparent"
+                                                type="text"
                                             />
                                             <span
-                                                class="border border-base-30 rounded-r px-3 font-medium py-2"
+                                                class="flex items-center text-base-100 whitespace-nowrap py-[10px] px-3 rounded-sm bg-base-20 text-[10px] font-medium"
                                                 v-if="
                                                     depositType === 'percentage'
                                                 "
@@ -323,13 +331,14 @@ interface validationErrorsType {
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div
-                                        class="basis-[250px] inline-flex items-center gap-1.5"
+                                        class="basis-[313px] w-full inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             for="currency"
                                             class="flex items-center gap-1 text-sm font-semibold text-base-100"
                                         >
-                                            Due Payment Reminder
+                                            Final Payment Due In
+
                                             <span
                                                 class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                             >
@@ -339,14 +348,14 @@ interface validationErrorsType {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    This feature sets when
-                                                    automated reminders are sent
-                                                    before a payment is due.
+                                                    Set how many days after
+                                                    booking the remaining
+                                                    payment must be completed.
                                                 </ToolTip>
                                             </span>
                                         </label>
                                     </div>
-                                    <div class="w-full">
+                                    <div class="flex-1">
                                         <div class="flex max-w-[155px]">
                                             <div
                                                 class="bg-base-20 rounded w-full"
@@ -376,16 +385,40 @@ interface validationErrorsType {
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div
-                                        class="basis-[250px] inline-flex items-center gap-1.5"
+                                        class="basis-[313px] w-full inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             for="currency"
-                                            class="text-sm font-semibold text-base-100"
+                                            class="text-sm font-semibold relative text-base-100"
                                         >
-                                            Checkout Message
+                                            Deposit Message at Checkout
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="!z-[99999]"
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >
+                                                    This message is shown at
+                                                    checkout to let customers
+                                                    know when the remaining
+                                                    payment is due. Use
+                                                    {payment_due_date} to
+                                                    automatically display the
+                                                    due date. The message will
+                                                    be hidden if "Allow Deposit
+                                                    for Last-Minute Bookings" is
+                                                    enabled, as the booking
+                                                    falls within the final
+                                                    payment period and requires
+                                                    full payment upfront.
+                                                </ToolTip>
+                                            </span>
                                         </label>
                                     </div>
-                                    <div class="w-full">
+                                    <div class="flex-1">
                                         <Input
                                             v-model.text="checkoutMessage"
                                             class="remove-spin-button rounded-r-[0]"
@@ -402,13 +435,15 @@ interface validationErrorsType {
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div
-                                        class="basis-[250px] inline-flex items-center gap-1.5"
+                                        class="basis-[313px] w-full inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             for="currency"
                                             class="flex items-center gap-1 text-sm font-semibold text-base-100"
                                         >
-                                            Deposit for Late Bookings
+                                            Allow Deposit for Last-Minute
+                                            Bookings
+
                                             <span
                                                 class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                             >
@@ -418,18 +453,20 @@ interface validationErrorsType {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    This feature hides the
-                                                    deposit payment option for
-                                                    bookings made within the set
-                                                    due payment reminder days,
-                                                    ensuring full payment is
-                                                    required.
+                                                    Enable this option to allow
+                                                    deposit payments for
+                                                    last-minute bookings made
+                                                    within the "Final Payment
+                                                    Due In" period. If disabled,
+                                                    customers will be required
+                                                    to pay the full amount at
+                                                    checkout.
                                                 </ToolTip>
                                             </span>
                                         </label>
                                     </div>
                                     <div
-                                        class="flex items-center w-full space-x-4"
+                                        class="flex flex-1 items-center w-full space-x-4"
                                     >
                                         <switch-toggle
                                             v-model="depositForLateBookings"
@@ -440,11 +477,11 @@ interface validationErrorsType {
                         </div>
 
                         <template v-if="acceptDepositPayment">
-                            <div class="border-t border-base-20 mt-6 mb-8"></div>
                             <div
-                                class="flex flex-col tablet-md:flex-row gap-4"
-                            >
-                                <div class="min-w-[280px]">
+                                class="border-t border-base-20 mt-6 mb-8"
+                            ></div>
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                <div class="min-w-[339px]">
                                     <label
                                         class="flex items-center gap-1 text-sm font-semibold text-base-100"
                                         for="package_type"
@@ -458,16 +495,18 @@ interface validationErrorsType {
                                                 :centerMode="true"
                                                 :bottomMode="true"
                                             >
-                                                Offer travelers a discount when they
-                                                pay the full trip amount while
-                                                booking. Enable to set a discount
-                                                percentage.
+                                                Offer travelers a discount when
+                                                they pay the full trip amount
+                                                while booking. Enable to set a
+                                                discount percentage.
                                             </ToolTip>
                                         </span>
                                     </label>
                                 </div>
                                 <div class="flex-1">
-                                    <SwitchToggle v-model="discountOnFullPayment" />
+                                    <SwitchToggle
+                                        v-model="discountOnFullPayment"
+                                    />
                                 </div>
                             </div>
                             <div
@@ -494,9 +533,9 @@ interface validationErrorsType {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Enter the full payment discount
-                                                    percentage travelers will
-                                                    receive.
+                                                    Enter the full payment
+                                                    discount percentage
+                                                    travelers will receive.
                                                 </ToolTip>
                                             </span>
                                         </label>
@@ -507,7 +546,8 @@ interface validationErrorsType {
                                         >
                                             <span
                                                 v-if="
-                                                    depositType !== 'percentage' &&
+                                                    depositType !==
+                                                        'percentage' &&
                                                     currency.length > 0
                                                 "
                                                 class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
@@ -517,7 +557,9 @@ interface validationErrorsType {
                                                 id="full_payment_discount"
                                                 class="w-full border-transparent h-[42px] remove-spin-button"
                                                 type="number"
-                                                v-model="discountOnFullPaymentValue"
+                                                v-model="
+                                                    discountOnFullPaymentValue
+                                                "
                                             />
                                             <span
                                                 class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
@@ -551,8 +593,8 @@ interface validationErrorsType {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Provide additional details about
-                                                    the discount, such as
+                                                    Provide additional details
+                                                    about the discount, such as
                                                     eligibility, terms, or
                                                     restrictions.
                                                 </ToolTip>

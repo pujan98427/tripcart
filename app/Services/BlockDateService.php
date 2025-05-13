@@ -58,6 +58,10 @@ class BlockDateService
                 $currentRepeatedBlockEndDate = $blockDate->repeat_every_year
                     ? $currentStartDate->format('Y') . '-' . $blockEndDate->format('m-d')
                     : null;
+                //check if currentrepeatstartdate is higher than currentrepeatedblockstartdate
+                if($currentRepeatedBlockStartDate > $currentRepeatedBlockEndDate){
+                    $currentRepeatedBlockEndDate = $currentEndDate->format('Y')+1 . '-' . $blockEndDate->format('m-d');
+                }
 
                 // Check if the current start date falls within the block date range
                 if ($currentStartDate->between($blockStartDate, $blockEndDate)) {

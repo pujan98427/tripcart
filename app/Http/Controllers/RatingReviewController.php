@@ -145,6 +145,7 @@ class RatingReviewController extends Controller
                 $trip->ratingReviews()->syncWithoutDetaching($review);
             }
         }
+        $this->redisService->flushAll('homepage-review-list');
         return response()->json([
             'message' => 'Reviews stored successfully'
         ]);
@@ -155,6 +156,7 @@ class RatingReviewController extends Controller
         $trip = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first();
         $trip->ratingReviews()->detach($id);
         $this->redisService->flushAll("$trip->slug-review");
+        $this->redisService->flushAll('homepage-review-list');
         return response()->json([
             'message' => 'Review deleted successfully'
         ]);
@@ -166,6 +168,7 @@ class RatingReviewController extends Controller
         $review->disable_review = !$review->disable_review;
         $review->save();
         $this->redisService->deleteMatching('review');
+        $this->redisService->flushAll('homepage-review-list');
         return response()->json([
             'message' => 'Review disabled successfully'
         ]);
