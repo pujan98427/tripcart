@@ -359,7 +359,7 @@ class PageController extends Controller
                         $smtpTransport->setUsername($smtpConfig->username);
                         $smtpTransport->setPassword($smtpConfig->password);
                     } else {
-                        throw new \Exception("Other smtp integration not found");
+                        // throw new \Exception("Other smtp integration not found");
                         $mail_config = config('travel-sass.secondary_smtp_config');
                         $sender_information['sender_address'] = $mail_config['from_address'];
                         $encryption = strtolower($mail_config['encryption'] ?? '');
@@ -374,6 +374,7 @@ class PageController extends Controller
                         $smtpTransport->setPassword($mail_config['password']);
                     }
                 }
+
                 if ($userIntegration && $userIntegration->integration_type == 'other') {
                     $mailer = new Mailer(
                         'dynamic_smtp',

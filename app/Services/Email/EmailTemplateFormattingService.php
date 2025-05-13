@@ -283,7 +283,7 @@ class EmailTemplateFormattingService
                 $smtpTransport->setUsername($smtpConfig->username);
                 $smtpTransport->setPassword($smtpConfig->password);
             }else{
-                throw new \Exception("Other smtp integration not found");
+                // throw new \Exception("Other smtp integration not found");
                 $mail_config = config('travel-sass.secondary_smtp_config');
                 $sender_information['from_email'] = $userIntegration->sender_email??  $user?->email;
                 $sender_information['reply_to'] = $userIntegration->sender_email??  $user?->email;
