@@ -28,6 +28,22 @@ const location = useRoute();
 const router = useRouter();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
+// Add watch for pricing changes to update groupDiscountType
+watch(() => useTrip.primaryPriceCategorySlug, (newValue, oldValue) => {
+  if (oldValue && (newValue !== oldValue) && pricing.value && pricing.value.length > 0) {
+    // Update all pricing entries to use group_range_discount
+    pricing.value.forEach(price => {
+        // Disable the group discount for the previously selected primary category if it was using a group size discount
+        if (oldValue && (price.for === oldValue) && (price.groupDiscountType === 'group_size_discount')){
+            price.groupDiscountEnabled = false;
+        }
+        if (price.groupDiscountType && price.groupDiscountType !== 'group_range_discount') {
+            price.groupDiscountType = 'group_range_discount';
+        }
+    });
+  }
+}, { immediate: true });
+
 /**
  * Pricing
  */
@@ -582,11 +598,15 @@ const props = withDefaults(defineProps<Props>(), {
                                 <!--end toggle group discount-->
 
                                 <!-- field  -->
-                                <!--show group discount type if group discount is enabled and index is 0(index -0 means primary price category)-->
+                                <!--show group discount type if group discount is enabled
+                                and matches selected primary category
+                                and trip is multi day
+                                and group size enabled from global setting-->
                                 <div
                                     v-if="
                                         price.groupDiscountEnabled &&
-                                        index == 0 &&
+                                        (price.for == useTrip.primaryPriceCategorySlug) &&
+                                        generalTrip.type === 'multi day' &&
                                         packageStore.groupSizeDiscountEnabled
                                     "
                                     class="flex flex-col tablet-md:flex-row gap-4"

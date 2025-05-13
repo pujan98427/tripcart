@@ -162,7 +162,6 @@ class TripFrontController extends Controller
                         $this->tourCacheService->updateReviewCache($trip, $agency);
                         $reviews = $this->redisService->get("$slug-review");
                     }
-                    $priceCategories = [];
                     $dateIDs = TripDate::where('trip_id', $trip['id'])->pluck('id');
                     $priceCategories = TripPriceCategory::whereIn('id', function ($query) use ($dateIDs) {
                         $query->select('trip_price_category_id')
@@ -171,7 +170,6 @@ class TripFrontController extends Controller
                     })
                         ->where('status', 1)
                         ->where('agency_id', agency()->id)
-                        ->orderByDesc('is_default')
                         ->with(['tripPrice' => function ($query) use ($trip) {
                             $query->where('trip_id', $trip['id'])
                                 ->select(['id', 'trip_price_category_id', 'selling_price', 'crossed_price', 'min_pax', 'max_pax']);
@@ -183,9 +181,12 @@ class TripFrontController extends Controller
                             'description',
                             'localized',
                             'is_default',
+                            'created_at'
                         ])
+                        ->orderByRaw("CASE WHEN id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
+                        ->orderByDesc('created_at')
                         ->get()
-                        ->map(function ($category) {
+                        ->map(function ($category) use ($trip) {
                             return [
                                 'label' => $category->label,
                                 'age_group' => $category->age_group,
@@ -194,7 +195,7 @@ class TripFrontController extends Controller
                                 'counter' => $category->tripPrice->min_pax ?? 0,
                                 'selling_price' => $category->tripPrice->selling_price ?? null,
                                 'crossed_price' => $category->tripPrice->crossed_price ?? null,
-                                'is_default' => $category->is_default,
+                                'is_default' => $category->id == $trip['primary_trip_price_category_id'], // trip wise price category
                                 'min_pax' => $category->tripPrice->min_pax ?? null,
                                 'max_pax' => $category->tripPrice->max_pax ?? null,
                             ];
@@ -212,8 +213,6 @@ class TripFrontController extends Controller
                     }
                     $altitudeChart = $this->getAltitudeChart($trip['id'], $agency->id, $trip['type']);
                     $whatsapp_info = $contactNumbers->where('type', 'whatsapp')->first();
-
-
 
                     $isItineraryInfoEnabled  = Feature::where(['agency_id' => $agency->id, 'is_itinerary_info_enabled' => true])->exists();
                     $tourTabs = $this->getTourTabs();

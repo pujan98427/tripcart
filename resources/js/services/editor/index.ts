@@ -15,6 +15,11 @@ export async function getAllDestinations()
     return await Api().get("/trip/destinations/all-destinations");
 }
 
+export async function getAllReviewPlatforms()
+{
+    return await Api().get("/reviews/all-review-platforms");
+}
+
 export async function getAllPosts()
 {
     return await Api().get("/posts/all-posts-list");

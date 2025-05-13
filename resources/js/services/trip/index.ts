@@ -143,6 +143,18 @@ export async function getTripFaqs(tripSlug) {
     return await Api().get(`/trip/${tripSlug}/faqs`);
 }
 
+export async function deleteFaqItem(tripSlug, faqId) {
+    return await Api().delete(`/trip/${tripSlug}/faqs/${faqId}`);
+}
+
+export async function syncFaqToGlobal(tripSlug, faqId) {
+    return await Api().post(`/trip/${tripSlug}/sync-global-faq/${faqId}`);
+}
+
+export async function createGlobalFaq(tripSlug, formData) {
+    return await Api().post(`/trip/${tripSlug}/create-global-faq`, formData);
+}
+
 export async function getTripMap(tripSlug) {
     return await Api().get(`/trip/${tripSlug}/get-trip-map`);
 }
@@ -445,8 +457,8 @@ export async function fetchMultiPackages($slug) {
     return await Api().get(`trip/${$slug}/packages`);
 }
 
-export async function fetchPackageType($slug) {
-    return await Api().get(`trip/${$slug}/get-package-type`);
+export async function fetchTripPriceOtherInfo($slug) {
+    return await Api().get(`trip/${$slug}/get-trip-price-other-info`);
 }
 
 export async function fetchPackages($slug) {
