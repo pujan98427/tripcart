@@ -111,7 +111,8 @@ function handleDefaultPackageChange() {
         });
     }
 }
-// Add watch for pricing changes to update groupDiscountType
+
+// Add watch for reordering navigation
 watch(
     () => useTrip.primaryPriceCategorySlug,
     (newValue, oldValue) => {

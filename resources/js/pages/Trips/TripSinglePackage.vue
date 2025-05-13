@@ -28,11 +28,12 @@ const location = useRoute();
 const router = useRouter();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
-// Add watch for pricing changes to update groupDiscountType
+// Watch for primary price category changes
 watch(() => useTrip.primaryPriceCategorySlug, (newValue, oldValue) => {
-  if (oldValue && (newValue !== oldValue) && pricing.value && pricing.value.length > 0) {
-    // Update all pricing entries to use group_range_discount
-    pricing.value.forEach(price => {
+  if (pricing.value && pricing.value.length > 0) {
+    // Update groupDiscountType
+    if (oldValue && (newValue !== oldValue)) {
+      pricing.value.forEach(price => {
         // Disable the group discount for the previously selected primary category if it was using a group size discount
         if (oldValue && (price.for === oldValue) && (price.groupDiscountType === 'group_size_discount')){
             price.groupDiscountEnabled = false;
@@ -40,7 +41,28 @@ watch(() => useTrip.primaryPriceCategorySlug, (newValue, oldValue) => {
         if (price.groupDiscountType && price.groupDiscountType !== 'group_range_discount') {
             price.groupDiscountType = 'group_range_discount';
         }
-    });
+      });
+    }
+
+    // Reorder pricing array
+    if (newValue) {
+    // Create a map from slug to index for quick lookup
+    const orderMap = Object.fromEntries(useTrip.priceCategories.map((item, index) => [item.slug, index]));
+
+      // Find the primary category and the other categories
+      const primaryCategory = pricing.value.find(price => price.for === newValue);
+      const otherCategories = pricing.value.filter(price => price.for !== newValue);
+
+      // Sort other categories according to original order
+      otherCategories.sort((a, b) =>{
+        return orderMap[a.for] - orderMap[b.for];
+      });
+
+      // Create new array with primary category first, followed by others in original order
+      if (primaryCategory) {
+        pricing.value = [primaryCategory, ...otherCategories];
+      }
+    }
   }
 }, { immediate: true });
 
