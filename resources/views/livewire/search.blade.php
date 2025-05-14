@@ -1209,6 +1209,11 @@
                                                                 </span>
                                                             </div>
                                                         @endif
+
+                                                        @if ($trip->customCategory->count() > 0)
+                                                            
+                                                            <x-custom-tour-category :categories="$trip->customCategory"  :tripId="$trip->id"  />
+                                                        @endif
                                                     </div>
                                                 </div>
                                                 <div class="tablet-md:max-w-[225px] ">
