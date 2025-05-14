@@ -134,7 +134,7 @@
                 },
                 selectedBooking: "",
                 selectedBookingTab: 0,
-                singleBooking: false,
+                // singleBooking: false,
                 statusTranslations: {!! json_encode([
                 'Partial Paid' => $translations['Partial Paid'] ?? 'Partial Paid',
                 'Completed' => $translations['Completed'] ?? 'Completed',
