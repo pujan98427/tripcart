@@ -39,6 +39,12 @@ class ClientController extends Controller
         if (Auth::guard('client')->check()) {
             return redirect()->route('client.dashboard');
         }
+
+        // Store the intended URL only if it's not already stored
+        if (!session()->has('url.intended')) {
+            session(['url.intended' => url()->full()]);
+        }
+        
         $navigations = agency()->navigationMenuProvider();
         $seoMataHeaders = $this->seoMetaHeaders();
         return view('client.auth.login', compact('navigations', 'seoMataHeaders'));
