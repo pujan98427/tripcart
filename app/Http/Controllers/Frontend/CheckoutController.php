@@ -350,6 +350,7 @@ class CheckoutController extends Controller
                     ]);
                 }
             }
+            $discount += $request->applied_coupon_value;
         }
 
         /**
@@ -358,6 +359,7 @@ class CheckoutController extends Controller
         $fullPaymentDiscount = 0;
         if ($request->deposit_type === 'full') {
             $fullPaymentDiscount = $request->discount_on_full_value;
+            $discount += $request->discount_on_full_value;
         }
 
         /**

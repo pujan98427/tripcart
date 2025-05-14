@@ -39,9 +39,7 @@ class BookingService extends SetterService
         $verification->startProcess();
 
         [$generatedSubtotal, $generatedDiscount] = $verification->get();
-        // Incase of both full payment and coupon discount is applied
-        $totalDiscount = (float)$discount + (float)$fullPaymentDiscount;
-        if ((float)$discount !== $generatedDiscount && (float)$fullPaymentDiscount !== $generatedDiscount && (float)$totalDiscount !== $generatedDiscount) {
+        if ((float)$discount !== $generatedDiscount) {
             return false;
         }
 
