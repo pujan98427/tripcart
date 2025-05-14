@@ -10,7 +10,7 @@
     opacity: 0;
 }
 
-@media screen and (min-width: 420px) {
+@media screen and (min-width: 768px) {
     [class*="-animation"]:not(.clip_in-animation) {
         animation-delay: var(--animation-delay, 0.2s);
     }

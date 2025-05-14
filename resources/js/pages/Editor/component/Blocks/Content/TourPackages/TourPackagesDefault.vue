@@ -274,7 +274,6 @@ watch(props, () => {
 }, { deep: true });
 
 onMounted(() => {
-    console.log(props.style_settings);
     if (
         JSON.stringify(props.layout_settings) !==
         JSON.stringify(defaultLayoutSettings.value)

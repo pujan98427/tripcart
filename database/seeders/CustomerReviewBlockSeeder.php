@@ -126,6 +126,13 @@ class CustomerReviewBlockSeeder extends Seeder
                     ],
                     "classes"=>'border-b my-4',
                 ],
+                [
+                    "name"=>"custom_css",
+                    "type"=>"custom_css",
+                    "text" => "Custom CSS",
+                    "value" => null,
+                    "classes"=>'',
+                ],
                 // Add more style settings as needed
             ]),
             'created_at' => now(),
