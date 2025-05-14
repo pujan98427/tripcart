@@ -11,18 +11,24 @@
 } */
 </style>
 
-@if ($style_settings && $style_settings[1] && $style_settings[1]->value)
+@if ($style_settings && $style_settings[5] && $style_settings[5]->value)
     <style>
-        {{ $style_settings[1]->value }}
+        {{ $style_settings[5]->value }}
     </style>
 @endif
-
+@php
+    $animation = $style_settings && $style_settings[1] && $style_settings[1]->value ? $style_settings[1]->value : "none";
+    $animationSpeed = $style_settings && $style_settings[2] && $style_settings[2]->value ? $style_settings[2]->value : "slow";
+    $animationDelay = $style_settings && $style_settings[3] && $style_settings[3]->value ? floatval($style_settings[3]->value) : 0;
+    $cardAnimation = $style_settings && $style_settings[4] && $style_settings[4]->value ? $style_settings[4]->value : "none";
+@endphp
 <div class="m-[var(--section-spacing)] relative destination-section">
     @if (($layout_settings && $layout_settings[1] && $layout_settings[1]->value) || ($layout_settings && $layout_settings[2] && $layout_settings[2]->value))
         <div class="container-1320 mx-auto">
             @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
                 <h2
-                    class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
+                    class="text-center text-tc_5xl section-title max-w-[870px] mx-auto {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                    @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*0 }}ms;" @endif
                 >
                     {{ $layout_settings[1]->value }}
                 </h2>
@@ -30,7 +36,8 @@
 
             @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
                 <p
-                    class="mt-2 md:mt-4 textarea-content text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+                    class="mt-2 md:mt-4 textarea-content text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                    @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*1 }}ms;" @endif
                 >
                     {!! nl2br(e($layout_settings[2]->value)) !!}
                 </p>
@@ -53,7 +60,8 @@
             @endphp
 
             <div
-                class="relative group overflow-hidden max-h-[450px] rounded-3xl {{ in_array($index + 1, $longImageIndex) ? "lg:col-span-2" : "" }}"
+                class="relative group overflow-hidden max-h-[450px] rounded-3xl {{ in_array($index + 1, $longImageIndex) ? "lg:col-span-2" : "" }} {{ $cardAnimation == 'none' ? '' : $cardAnimation . '-animation' }} {{ $cardAnimation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                @if ($cardAnimation != 'none') style="--animation-delay: {{ $animationDelay * ($loop->index+2) }}ms;" @endif
             >
                 <figure
                     class="w-full h-full thumbnail {{ $destination->defaultImage ? "" : "rounded-3xl " }}"
@@ -124,7 +132,9 @@
         @endforeach
     </div>
     @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
-    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto px-4">
+    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto px-4 {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+        @if ($animation != 'none') style="--animation-delay: {{ $animationDelay }}ms;" @endif
+    >
             <x-button
                 link="true"
                 aria-label="link"

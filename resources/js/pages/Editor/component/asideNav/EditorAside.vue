@@ -2155,6 +2155,39 @@ const checkValidation = (block,max) => {
                                     </div>
                                 </fieldset>
                             </div>
+                            <div class="px-6" v-if="block.type == 'select'">
+                                <label class="text-sm inline-block font-medium">
+                                    {{ block.text }}
+                                </label>
+                                <fieldset
+                                    class="mt-1.5"
+                                    v-if="block.options.length > 1"
+                                >
+                                    <v-select
+                                        v-model="block.value"
+                                        :options="block.options"
+                                        :label="option"
+                                        class="w-full text-sm"
+                                        clearable
+                                        placeholder="Select option"
+                                        selectOnTab
+                                    >
+                                        <template #selected-option="option">
+                                            <span>{{
+                                                snakeToTitle(option.label)
+                                            }}</span>
+                                        </template>
+                                        <template #option="option">
+                                            <span>{{
+                                                snakeToTitle(option.label)
+                                            }}</span>
+                                        </template>
+                                        <template v-slot:no-options>
+                                            <span></span>
+                                        </template>
+                                    </v-select>
+                                </fieldset>
+                            </div>
                             <div
                                 class="px-6 flex items-center justify-between"
                                 v-if="block.type == 'color_picker' && block.text !=='Main Bar Text'"
