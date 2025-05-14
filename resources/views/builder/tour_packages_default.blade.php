@@ -104,7 +104,6 @@
                                     :destinations="$trip->destinations"
                                     :seoDestinationSlug="$seoDestinationSlug"
                                     :tripId="$trip->id"
-                                    :showMore="false"
                                     :class="'text-tc_sm'"
                                     :key="'destinations-' . $trip->destinations"
                                 />
