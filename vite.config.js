@@ -23,6 +23,7 @@ export default defineConfig((configEnv) => {
                     "resources/scss/app.scss",
                     "resources/scss/backend.scss",
                     "resources/scss/font-awesome.scss",
+                    "resources/scss/animation.scss",
                     "resources/js/app.js",
                     "resources/js/oauth-message.js",
                     "resources/js/livewire.js",
