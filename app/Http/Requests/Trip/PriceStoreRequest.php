@@ -47,7 +47,7 @@ class PriceStoreRequest extends FormRequest
                 }
             }],
             'pricing.*.minPax'               => [
-                'required', 'integer', 'min:0', function ($attribute, $value, $fail) {
+                'nullable', 'integer', 'min:0', function ($attribute, $value, $fail) {
                     $index              = explode('.', $attribute)[1];
                     $currentIndexMaxPax = $this->input("pricing.".$index.".maxPax");
                     if ($currentIndexMaxPax && $value > $currentIndexMaxPax) {

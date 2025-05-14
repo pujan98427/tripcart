@@ -143,7 +143,7 @@ function populatePriceAndDiscount(): void {
             sellingPrice: null,
             sellingType: "per_person",
             crossedPrice: null,
-            minPax: 1,
+            minPax: null,
             maxPax: null,
             groupDiscountType: "group_range_discount",
             groupDiscountEnabled: false,
@@ -182,7 +182,7 @@ async function fetchPriceCategory(): void {
                     sellingPrice: null,
                     sellingType: "per_person",
                     crossedPrice: null,
-                    minPax: 1,
+                    minPax: null,
                     maxPax: null,
                     groupDiscountType: "group_range_discount",
                     groupDiscountEnabled: false,
@@ -323,7 +323,7 @@ function validateGroupDiscount(
 function populateDiscountField(pricingIndex: number): void {
     if (pricing.value[pricingIndex].discounts.length == 0) {
         pricing.value[pricingIndex].discounts.push({
-            min: pricing.value[pricingIndex].minPax,
+            min: pricing.value[pricingIndex].minPax ?? 1,
             max: pricing.value[pricingIndex].maxPax,
             amount: pricing.value[pricingIndex].sellingPrice,
         });
@@ -557,9 +557,9 @@ defineExpose({
                                             </label>
                                             <Input
                                                 type="number"
-                                                placeholder="1"
+                                                placeholder="0"
                                                 class="max-w-[152px] mt-1.5"
-                                                min="1"
+                                                min="0"
                                                 v-model.number="price.minPax"
                                                 v-optimistic
                                                 v-numericOnly

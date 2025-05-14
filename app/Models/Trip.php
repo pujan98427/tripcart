@@ -20,6 +20,8 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Routing\Pipeline;
 use App\Services\Redis\Client\RedisService;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+
 class Trip extends Model
 {
     use HasFactory, SoftDeletes, Cacheable;
@@ -143,6 +145,10 @@ class Trip extends Model
     public function faqs(): HasMany
     {
         return $this->hasMany(TripFaq::class)->orderBy('order');
+    }
+    public function faqable(): MorphTo
+    {
+        return $this->morphTo();
     }
     public function customBookingLink(): HasOne
     {

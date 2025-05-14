@@ -26,6 +26,7 @@ import ValidationError from "@/components/ValidationError.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import GlobalIncludeExclude from "./GlobalIncludeExclude.vue";
+import GlobalFaq from "./GlobalFaq.vue";
 
 const toast = createToaster();
 const submitting = ref(false);
@@ -44,6 +45,7 @@ const inquiryFormLabelMobile = ref("Need help with booking?");
 const displayWhatsAppInfo = ref(false);
 const includeRef = ref();
 const excludeRef = ref();
+const faqRef = ref();
 const whatsAppInfo = ref({
     name: "",
     photoId: "",
@@ -145,7 +147,8 @@ async function submitForm() {
           // Save include/exclude items
           await Promise.all([
             includeRef.value?.saveIncludeExcludeItems(),
-            excludeRef.value?.saveIncludeExcludeItems()
+            excludeRef.value?.saveIncludeExcludeItems(),
+            faqRef.value?.saveFaqs()
         ]);
         if (response) {
             toast.success("Saved!");
@@ -666,6 +669,9 @@ onBeforeMount(async () => {
                         <!--end whats app-->
                         <GlobalIncludeExclude ref="includeRef" title="Global Cost Include" type="include" buttonText="Add Cost Inclusion" />
                         <GlobalIncludeExclude ref="excludeRef" title="Global Cost Exclude" type="exclude" buttonText="Add Cost Exclusion" />
+                        <div class="border-t border-base-30"></div>
+                        <GlobalFaq ref="faqRef" title="Global FAQ" type="faq"  />
+                      
                         <div class="border-t border-base-30"></div>
                         <Button type="submit" classes="py-[11px] px-6 ">
                             <spinner-svg1

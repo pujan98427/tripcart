@@ -158,6 +158,9 @@ export const useTripStore = defineStore("useTripStore", () => {
         },
     ]);
 
+    const globalFaqs = ref([]);
+    const selectedGlobalFaqs = ref([]);
+
     function saveFaq() {
         return new Promise((resolve, reject) => {
             axios
@@ -331,6 +334,8 @@ export const useTripStore = defineStore("useTripStore", () => {
                 type: "faq",
             },
         ];
+        globalFaqs.value = [];
+        selectedGlobalFaqs.value = [];
         pricing.value = [];
         infos.value = [
             {
@@ -392,6 +397,8 @@ export const useTripStore = defineStore("useTripStore", () => {
         itinerariesList,
         includesExcludes,
         faqs,
+        globalFaqs,
+        selectedGlobalFaqs,
         map,
         reviews,
         faqTitle,

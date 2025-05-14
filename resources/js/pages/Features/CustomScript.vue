@@ -11,9 +11,13 @@ import Button from "@/components/Button.vue";
 import { ref, onMounted } from "vue";
 import {
     getFeature,
-    storeFeature, 
+    storeFeature,
+    updateStatus,
 } from "@/services/features/index.ts";
 import { createToaster } from "@/toast";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
 
 const toast = createToaster();
 const custom_script = ref({
@@ -22,9 +26,24 @@ const custom_script = ref({
     footer: "",
 });
 
+const enabledFeatures = ref({
+    jquery: false,
+});
+const isLoading = ref(true);
+
 onMounted(() => {
     getRedirections();
+    getJqueryStatus();
 });
+
+async function getJqueryStatus() {
+    try {
+        const response = await getFeature();
+        enabledFeatures.value = response.data.is_feature_enabled;
+    } finally {
+        isLoading.value = false;
+    }
+}
 
 async function getRedirections() {
     try {
@@ -36,12 +55,20 @@ async function getRedirections() {
 
 async function addCustomScripts() {    
     try {
+        // Save custom scripts
         const response = await storeFeature({
             custom_script: custom_script.value,
         });
-            toast.success("Saved successfully");
+        
+        // Save jQuery status
+        await updateStatus({ 
+            section: 'jquery', 
+            value: enabledFeatures.value.jquery 
+        });
+        
+        toast.success("Saved successfully");
     } catch (error) {
-        toast.error("Error while adding custom scripts");
+        toast.error("Error while saving changes");
     }
 }
 </script>
@@ -71,8 +98,36 @@ async function addCustomScripts() {
                             Add custom scripts to header, body and footer of your website.
                         </p>
                         <div class="border-t border-base-30 my-6"></div>
-
+                        
+                       
+                        
                         <form class="space-y-8" @submit.prevent="addCustomScripts">
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div
+                                class="basis-[200px] inline-flex items-center gap-1.5"
+                            >
+                                <label
+                                    class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
+                                    for="coupon_code"
+                                >
+                                    Load jQuery Library
+                                    <span
+                                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                    >
+                                        <HelpToolSvg />
+                                        <ToolTip
+                                            class="!z-[99999]"
+                                            :centerMode="true"
+                                        >
+                                            This option loads the jQuery library to ensure any scripts that depend on it run smoothly.
+                                        </ToolTip>
+                                    </span>
+                                </label>
+                            </div>
+                            <div v-if="!isLoading" class="flex-1 flex items-center">
+                                <SwitchToggle v-model="enabledFeatures.jquery" />
+                            </div>
+                        </div>
                             <div class="">
                                 <label
                                     class="text-sm font-semibold text-base-100"

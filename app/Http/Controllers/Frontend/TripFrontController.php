@@ -213,7 +213,7 @@ class TripFrontController extends Controller
                             $custom_booking_link = $show_custom_booking_link ? $trip['custom_booking_link'] : null;
                         }
                     }
-                    $altitudeChart = $this->getAltitudeChart($trip['id'], $agency->id);
+                    $altitudeChart = $this->getAltitudeChart($trip['id'], $agency->id, $trip['type']);
                     $whatsapp_info = $contactNumbers->where('type', 'whatsapp')->first();
 
                     $isItineraryInfoEnabled  = Feature::where(['agency_id' => $agency->id, 'is_itinerary_info_enabled' => true])->exists();
@@ -317,7 +317,7 @@ class TripFrontController extends Controller
         return $contactNumbers;
     }
 
-    public function getAltitudeChart($tripId, $agencyId)
+    public function getAltitudeChart($tripId, $agencyId, $tripType)
     {
         $altitudeChartConfigs = AltitudeChartConfig::select('position', 'theme_color', 'altitude_unit')->where(['agency_id' => $agencyId, 'is_enabled' => true])->first();
         if ($altitudeChartConfigs) {
@@ -335,6 +335,7 @@ class TripFrontController extends Controller
                 if (empty($chart->locations)) continue;
 
                 $day = $chart->itinerary->day;
+                
                 if (!isset($dayGroups[$day])) {
                     $dayGroups[$day] = [];
                 }
@@ -361,9 +362,15 @@ class TripFrontController extends Controller
                     $location = $item['location'];
                     if (isset($location['name']) && $location['name']) {
                         // Add location name only if there are multiple locations for this day
-                        $xLabel = $singleLocation
-                            ? "Day {$day}"
-                            : "Day {$day} {$location['name']}";
+                        if($tripType == 'single day'){
+                            $xLabel = $singleLocation
+                                ? "{$day}"
+                                : " {$day} {$location['name']}";
+                        }else{
+                            $xLabel = $singleLocation
+                                ? "Day {$day}"
+                                : "Day {$day} {$location['name']}";
+                        }
 
                         $mappedAltitudeChart[] = [
                             'x'        => $xLabel,

@@ -28,10 +28,6 @@ class UserPageBlockService
 
     public function destroy(UserPageBlock $userPageBlock): int
     {
-        if (Gate::denies('destroy', $userPageBlock)) {
-            throw new AccessDeniedHttpException('You are not authorized to delete this block');
-        }
-
         return $this->userPageBlockRepository->destroy([$userPageBlock->id]);
     }
 
@@ -48,6 +44,12 @@ class UserPageBlockService
                 'order'           => $blockLayout['order'],
                 'settings'        => $blockLayout['layout_settings'] ? json_encode([['layout_settings' => $blockLayout['layout_settings']], ['style_settings' => $blockLayout['style_settings']]]) : null,
             ];
+        }
+        if (count($userBlockLayouts) > 0) {
+            $userPageBlock = UserPageBlock::where('id', $blockLayouts['user_block_layouts'][0]['id'])->first();
+            if ($userPageBlock && $userPageBlock->agency_id !== userAgency('id')) {
+                throw new AccessDeniedHttpException('Agency switched.');
+            }
         }
         $this->userPageBlockRepository->deleteAllByUserIdAndPageId($userId, $page->id);
 
