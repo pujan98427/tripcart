@@ -11,6 +11,8 @@ use App\Http\Resources\Trip\TripPageBuilderResource;
 use App\Http\Resources\Trip\TripResource;
 use App\Http\Resources\Trip\TripRoomSettingResource;
 use App\Http\Resources\Trip\TripSingleResource;
+use App\Models\AgencyNavigation;
+use App\Models\AgencyNavigationMenu;
 use App\Models\CustomTourSubCategory;
 use App\Models\DifficultyLevel;
 use App\Models\ExtraService;
@@ -108,6 +110,13 @@ class TripController extends Controller
             $seo = userAgency()->seo;
 
             BulkImportRedirectionService::addNewRediretcion($trip->slug, $validatedData['slug'], $seo->trip);
+            //check in menu table if the menu is using the old slug and update it
+            $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
+            $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug','like' ,"%$trip->slug%")->get();
+            foreach ($navigationMenu as $menu) {
+                $menu->initial_slug = "/tour".'/'.$validatedData['slug'];
+                $menu->save();
+            }
         }
         try {
             //            if ($request->filled('slug')) {

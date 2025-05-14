@@ -36,8 +36,8 @@ class EmailIntegrationRequest extends FormRequest
                 $customRules = [
                     'integration_data.host' => ['required', 'string', 'max:200'],
                     'integration_data.port' => ['required', 'integer'],
-                    'integration_data.username' => ['required', 'string', 'max:50'],
-                    'integration_data.password' => ['required', 'string', 'max:100'],
+                    'integration_data.username' => ['required', 'string', 'max:100'],
+                    'integration_data.password' => ['required', 'string', 'max:200'],
                     'integration_data.encryption' => ['required', 'string', 'max:15'],
                 ];
                 break;

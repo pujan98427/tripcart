@@ -304,13 +304,13 @@ const saveNote = (note) => {
                                 :errors="validationErrors.name"
                             />
                             <div class="border-b border-base-20 my-6"></div>
-                            <div class="flex gap-10">
-                                <div class="space-y-6 flex-1">
+                            <div class="flex flex-col lg:flex-row gap-4 lg:gap-10">
+                                <div class="flex-1 space-y-4 lg:space-y-6">
                                     <div
                                         class="flex flex-col tablet-md:flex-row gap-4 w-full"
                                     >
                                         <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                            class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 class="text-sm font-semibold text-base-100"
@@ -345,7 +345,7 @@ const saveNote = (note) => {
                                         class="flex flex-col tablet-md:flex-row gap-4"
                                     >
                                         <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                            class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 class="text-sm font-semibold text-base-100"
@@ -409,18 +409,7 @@ const saveNote = (note) => {
 
                                     <div class="border-b border-base-20"></div>
 
-                                    <div class="pt-2">
-                                        <Button
-                                            class="flex"
-                                            type="submit"
-                                            @click="isDestinationDraft = false"
-                                        >
-                                            <spinner-svg1
-                                                class="mr-1 mt-0.5"
-                                                v-if="submitting"
-                                            />Update
-                                        </Button>
-                                    </div>
+                             
                                 </div>
                                 <div class="max-w-[352px] w-full">
                                     <div class="">
@@ -492,6 +481,19 @@ const saveNote = (note) => {
                                     </div>
                                 </div>
                             </div>
+                            <div class="border-b border-base-20 xl:hidden my-4"></div>
+                            <div class="xl:pt-6">
+                                        <Button
+                                            class="flex"
+                                            type="submit"
+                                            @click="isDestinationDraft = false"
+                                        >
+                                            <spinner-svg1
+                                                class="mr-1 mt-0.5"
+                                                v-if="submitting"
+                                            />Update
+                                        </Button>
+                                    </div>
                         </form>
                     </div>
 

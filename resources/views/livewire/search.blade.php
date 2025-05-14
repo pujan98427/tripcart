@@ -472,7 +472,6 @@
                             </div>
                         </div>
 
-
                         @foreach($tourCustomFilters as $customFilter)
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
@@ -583,7 +582,7 @@
                                     <span class="hidden sm:block">{{ $translations['Sort & Filter'] }}</span>
                                 </button>
                                 <div
-                                    class="pointer-events-none fixed mobile-filter-content inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full">
+                                    class="pointer-events-none fixed mobile-filter-content  right-0 top-0 min-h-screen h-full flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full">
                                     <div class="max-w-md w-screen pointer-events-auto">
                                         <div
                                             class="bg-[rgb(var(--white-color))] pb-9 px-5 shadow-xl h-full small-scroll overflow-y-auto">
@@ -954,6 +953,59 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            @foreach($tourCustomFilters as $customFilter)
+                                            <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+                                            @php
+                                                $isCustomFilterAvailable = 'false';
+                                            @endphp
+                                            <div class="filter-item" x-data="{ activeCustomFilter: {{ $isCustomFilterAvailable }} }" x-cloak>
+                                                <div class="flex items-center justify-between filter-toggle cursor-pointer"
+                                                    x-on:click="activeCustomFilter = !activeCustomFilter">
+                                                    <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
+                                                        {{ $customFilter['title'] }}
+                                                    </strong>
+                                                    <span
+                                                        class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
+                                                        :class="activeCustomFilter ? 'rotate-0' : 'rotate-180'">
+                                                        <x-svgs.ChevronDownSvg />
+                                                    </span>
+                                                </div>
+                                                <div class="overflow-hidden transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                                    x-show="activeCustomFilter" x-cloak x-transition:enter="ease-out duration-300"
+                                                    x-transition:enter-start="opacity-0 scale-y-75"
+                                                    x-transition:enter-end="opacity-100 scale-y-100"
+                                                    x-transition:leave="ease-in duration-200"
+                                                    x-transition:leave-start="opacity-100 scale-y-100"
+                                                    x-transition:leave-end="opacity-0 scale-y-75">
+                                                    <div class="mt-4 space-y-6 difficulty-list">
+                                                        @foreach ($customFilter['subCategories'] as $subCategory)
+                                                            <div class="flex items-center justify-between">
+                                                                <div class="inline-flex items-center">
+                                                                    <span class="inline-flex items-center">
+                                                                        <input wire:model.live="customTourCategoryFilters"
+                                                                            :key="{{ $subCategory['id'] }}"
+                                                                            name="custom-tour-categories"
+                                                                            value="{{ $subCategory['id'] }}"
+                                                                            class="hidden simple-checkbox" type="checkbox"
+                                                                            {{ $subCategory['id'] == ($params[$customFilter['slug']] ?? null) ? 'checked' : '' }}"
+                                                                            id="{{ $subCategory['id'] }}" />
+                                                                        <label for="{{ $subCategory['id'] }}"
+                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                    </span>
+                                                                    <label for="{{ $subCategory['id'] }}"
+                                                                        class="ml-3 text-tc_sm cursor-pointer">
+                                                                        {{ $subCategory['title'] }}
+                                                                    </label>
+                                                                </div>
+                                                                <span class="text-tc_sm text-[rgb(var(--base-color-50))]">
+                                                                    {{ $subCategory['trips_count'] }}
+                                                                </span>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            @endforeach
                                         </div>
                                     </div>
                                 </div>
@@ -1437,11 +1489,13 @@
                     const mobileFilterContent = mobileFilterToggle.nextElementSibling;
                     mobileFilterContent.classList.remove('translate-x-full');
                     mobileFilterContent.classList.add('translate-x-0');
+                    document.body.style.overflow = 'hidden';
                 },
                 removeMobileFilter: function(removemMobileFilter) {
                     const mobileFilterContent = removemMobileFilter.parentElement.closest('.mobile-filter-content');
                     mobileFilterContent.classList.remove('translate-x-0');
                     mobileFilterContent.classList.add('translate-x-full');
+                    document.body.style.overflow = '';
                 }
             };
 

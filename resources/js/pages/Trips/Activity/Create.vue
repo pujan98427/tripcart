@@ -306,13 +306,13 @@ const saveNote = (note) => {
                             <ValidationError :errors="validationErrors.name" />
                         </div>
                         <div class="border-b border-base-20 my-6"></div>
-                        <div class="flex gap-10">
-                            <div class="flex-1 space-y-6">
+                        <div class="flex flex-col lg:flex-row gap-4 lg:gap-10">
+                            <div class="flex-1 space-y-4 lg:space-y-6">
                                 <div
                                     class="flex flex-col tablet-md:flex-row gap-4 w-full"
                                 >
                                     <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                        class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             class="text-sm font-semibold text-base-100"
@@ -343,7 +343,7 @@ const saveNote = (note) => {
                                     <!-- field  -->
                                     <div class="">
                                         <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                            class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 class="text-sm font-semibold text-base-100"
@@ -416,6 +416,12 @@ const saveNote = (note) => {
                                 </div>
                             </div>
                         </div>
+                        <div class="border-b border-base-20 xl:hidden my-4"></div>
+                        <div class="xl:pt-6">
+                                    <Button class="flex" type="submit" @click="formData.is_active = true">
+                                        <spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"/>{{ btnText }}
+                                    </Button>
+                                </div>
                     </form>
                 </div>
 

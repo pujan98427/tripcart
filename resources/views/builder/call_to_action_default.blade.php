@@ -42,7 +42,7 @@
         alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : "center" }}"
     >
         <div
-            class="relative overflow-hidden rounded-[32px] bg-fixed bg-cover" 
+            class="relative overflow-hidden rounded-[32px] {{ \Agent::is('iPhone') ? 'bg-scroll' : 'bg-fixed' }} bg-cover" 
             style="{{ $thumbnail ? "background-image: url(" . $thumbnail . ");" : "" }}"
         >
             <div

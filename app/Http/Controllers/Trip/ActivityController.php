@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Trip;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\ActivityRequest;
 use App\Http\Resources\Trip\ActivityResource;
+use App\Models\AgencyNavigation;
+use App\Models\AgencyNavigationMenu;
 use App\Models\Galleryable;
 use App\Models\TripActivity;
 use App\Repositories\ActivityRepository;
@@ -101,6 +103,13 @@ class ActivityController extends Controller
             $seo = userAgency()->seo;
 
             BulkImportRedirectionService::addNewRediretcion($activity->slug, $validatedData['slug'], $seo->activity);
+            //check in menu table if the menu is using the old slug and update it
+            $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
+            $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug','like' ,"%$activity->slug%")->get();
+            foreach ($navigationMenu as $menu) {
+                $menu->initial_slug = "/activities".'/'.$validatedData['slug'];
+                $menu->save();
+            }
         }
 
         $validatedData['is_active'] = $request->is_active ? 1 : 0;
