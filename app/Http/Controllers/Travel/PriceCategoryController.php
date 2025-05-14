@@ -25,7 +25,7 @@ class PriceCategoryController extends Controller
         $category = TripPriceCategory::query()
             ->where('agency_id', userAgency('id'))
             ->where('status', 1)
-            ->orderBy('is_default', 'DESC')
+            ->orderBy('created_at')
             ->get(['label', 'localized', 'slug']);
 
         return SwiftPriceCategoryResource::collection($category);

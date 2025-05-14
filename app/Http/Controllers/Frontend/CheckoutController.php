@@ -175,7 +175,7 @@ class CheckoutController extends Controller
                 ),
             ])
             ->orderByRaw("CASE WHEN id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
-            ->orderByDesc('created_at')
+            ->orderBy('created_at')
             ->get();
 
         $params = $request->all();

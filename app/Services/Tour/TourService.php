@@ -52,7 +52,7 @@ class TourService
                 $query->join('trip_price_categories', 'trip_prices.trip_price_category_id', '=', 'trip_price_categories.id')
                     ->select('trip_prices.*')
                     ->orderByRaw("CASE WHEN ${prefix}trip_prices.trip_price_category_id = ? THEN 1 ELSE 0 END DESC", [$tour['primary_trip_price_category_id'] ?? 0])
-                    ->orderByDesc('trip_price_categories.created_at')
+                    ->orderBy('trip_price_categories.created_at')
                     ->with('TripPriceCategory');
             },
             'packages.galleries',

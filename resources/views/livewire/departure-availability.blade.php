@@ -494,7 +494,7 @@
             },
             getTripPriceGroupDiscounts(){
                 if (@json($isTripMultiPackage)) {
-                    return this.tripPriceGroupDiscounts[this.selectedTripPackageSlug][this.tripDefaultPrice.categoryLabel];
+                    return this.tripPriceGroupDiscounts.length ? this.tripPriceGroupDiscounts[this.selectedTripPackageSlug][this.tripDefaultPrice.categoryLabel]: null;
                 }
                 return this.tripPriceGroupDiscounts[this.tripDefaultPrice.categoryLabel];
             },

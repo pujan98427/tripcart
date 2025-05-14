@@ -83,7 +83,7 @@ class MultiPackagePriceStoreRequest extends FormRequest
                 'min:0',
             ],
             'packages.*.priceCategories.*.crossed_price'                => ['nullable', 'numeric', 'min:0'],
-            'packages.*.priceCategories.*.min_pax'                      => ['nullable', 'integer', 'min:1'],
+            'packages.*.priceCategories.*.min_pax'                      => ['nullable', 'integer', 'min:0'],
             'packages.*.priceCategories.*.max_pax'                      => ['nullable', 'integer', 'min:1'],
             'packages.*.priceCategories.*.is_selling_price_changed'     => ['nullable', 'boolean'],
             'packages.*.priceCategories.*.is_group_discount_enabled'    => ['nullable', 'boolean'],

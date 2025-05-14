@@ -142,6 +142,7 @@ class TripFrontController extends Controller
                     }
                     $related_trips = $this->redisService->get("$slug-related-tours");
                     $packages = $this->redisService->get("$slug-packages");
+                    $defaultPackage = $packages->where('is_default', 1)->first();
                     // Get the data for the inquiry form and sold out form
                     $inquiryFormData = $this->redisService->get("trip-inquiry-form") ?? $this->tripInquiryForm();
                     $soldOutFormData = $this->redisService->get("trip-sold-out-form") ?? $this->soldOutForm();
@@ -170,8 +171,9 @@ class TripFrontController extends Controller
                     })
                         ->where('status', 1)
                         ->where('agency_id', agency()->id)
-                        ->with(['tripPrice' => function ($query) use ($trip) {
+                        ->with(['tripPrice' => function ($query) use ($trip, $defaultPackage) {
                             $query->where('trip_id', $trip['id'])
+                                ->where('trip_package_id', $defaultPackage->id ?? null)
                                 ->select(['id', 'trip_price_category_id', 'selling_price', 'crossed_price', 'min_pax', 'max_pax']);
                         }])
                         ->select([
@@ -184,9 +186,9 @@ class TripFrontController extends Controller
                             'created_at'
                         ])
                         ->orderByRaw("CASE WHEN id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
-                        ->orderByDesc('created_at')
+                        ->orderBy('created_at')
                         ->get()
-                        ->map(function ($category) {
+                        ->map(function ($category) use ($trip) {
                             return [
                                 'label' => $category->label,
                                 'age_group' => $category->age_group,
@@ -195,7 +197,7 @@ class TripFrontController extends Controller
                                 'counter' => $category->tripPrice->min_pax ?? 0,
                                 'selling_price' => $category->tripPrice->selling_price ?? null,
                                 'crossed_price' => $category->tripPrice->crossed_price ?? null,
-                                'is_default' => $category->is_default,
+                                'is_default' => $category->id == $trip['primary_trip_price_category_id'], // trip wise price category
                                 'min_pax' => $category->tripPrice->min_pax ?? null,
                                 'max_pax' => $category->tripPrice->max_pax ?? null,
                             ];
