@@ -162,7 +162,6 @@ class TripFrontController extends Controller
                         $this->tourCacheService->updateReviewCache($trip, $agency);
                         $reviews = $this->redisService->get("$slug-review");
                     }
-                    $priceCategories = [];
                     $dateIDs = TripDate::where('trip_id', $trip['id'])->pluck('id');
                     $priceCategories = TripPriceCategory::whereIn('id', function ($query) use ($dateIDs) {
                         $query->select('trip_price_category_id')
@@ -171,7 +170,6 @@ class TripFrontController extends Controller
                     })
                         ->where('status', 1)
                         ->where('agency_id', agency()->id)
-                        ->orderByDesc('is_default')
                         ->with(['tripPrice' => function ($query) use ($trip) {
                             $query->where('trip_id', $trip['id'])
                                 ->select(['id', 'trip_price_category_id', 'selling_price', 'crossed_price', 'min_pax', 'max_pax']);
@@ -183,7 +181,10 @@ class TripFrontController extends Controller
                             'description',
                             'localized',
                             'is_default',
+                            'created_at'
                         ])
+                        ->orderByRaw("CASE WHEN id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
+                        ->orderByDesc('created_at')
                         ->get()
                         ->map(function ($category) {
                             return [
@@ -205,15 +206,13 @@ class TripFrontController extends Controller
                     $custom_booking_link = null;
                     if (PaymentGateway::with('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->exists()) {
                         $gatewayStatus = PaymentGateway::with('label')->whereHas('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->first();
-                        if ($gatewayStatus) {
-                            $show_custom_booking_link = (bool) $gatewayStatus->label->is_active && ($agencyUsages['custom_booking_link'] ? (bool)$agencyUsages['custom_booking_link'] : false) && ($trip['custom_booking_link']->enabled ?? false);
+                        if($gatewayStatus){
+                            $show_custom_booking_link = (bool) $gatewayStatus->label->is_active && (isset($agencyUsages['custom_booking_link']) && $agencyUsages['custom_booking_link'] && (bool) $agencyUsages['custom_booking_link']) && ($trip['custom_booking_link']->enabled??false);
                             $custom_booking_link = $show_custom_booking_link ? $trip['custom_booking_link'] : null;
                         }
                     }
-                    $altitudeChart = $this->getAltitudeChart($trip['id'], $agency->id);
+                    $altitudeChart = $this->getAltitudeChart($trip['id'], $agency->id, $trip['type']);
                     $whatsapp_info = $contactNumbers->where('type', 'whatsapp')->first();
-
-
 
                     $isItineraryInfoEnabled  = Feature::where(['agency_id' => $agency->id, 'is_itinerary_info_enabled' => true])->exists();
                     $tourTabs = $this->getTourTabs();
@@ -316,7 +315,7 @@ class TripFrontController extends Controller
         return $contactNumbers;
     }
 
-    public function getAltitudeChart($tripId, $agencyId)
+    public function getAltitudeChart($tripId, $agencyId, $tripType)
     {
         $altitudeChartConfigs = AltitudeChartConfig::select('position', 'theme_color', 'altitude_unit')->where(['agency_id' => $agencyId, 'is_enabled' => true])->first();
         if ($altitudeChartConfigs) {
@@ -334,6 +333,7 @@ class TripFrontController extends Controller
                 if (empty($chart->locations)) continue;
 
                 $day = $chart->itinerary->day;
+                
                 if (!isset($dayGroups[$day])) {
                     $dayGroups[$day] = [];
                 }
@@ -360,9 +360,15 @@ class TripFrontController extends Controller
                     $location = $item['location'];
                     if (isset($location['name']) && $location['name']) {
                         // Add location name only if there are multiple locations for this day
-                        $xLabel = $singleLocation
-                            ? "Day {$day}"
-                            : "Day {$day} {$location['name']}";
+                        if($tripType == 'single day'){
+                            $xLabel = $singleLocation
+                                ? "{$day}"
+                                : " {$day} {$location['name']}";
+                        }else{
+                            $xLabel = $singleLocation
+                                ? "Day {$day}"
+                                : "Day {$day} {$location['name']}";
+                        }
 
                         $mappedAltitudeChart[] = [
                             'x'        => $xLabel,

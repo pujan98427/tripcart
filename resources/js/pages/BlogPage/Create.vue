@@ -379,9 +379,7 @@ const removeSeoSelectedImage = (socialType) => {
 };
 
 
-function PageTitle(text) {
-    formData.value.title = text;
-}
+
 
 </script>
 <template>
@@ -423,16 +421,13 @@ function PageTitle(text) {
                 <section class="">
                     <div class="max-w-[1127px] px-8 bg-white mx-auto">
                         <div class="mt-14">
-                            <h2
-                                class="text-48 openInput pageTitle"
-                                placeholder="Add title"
-                                contenteditable="true"
-                                @blur="PageTitle($event.target.innerText)"
-                                autofocus
+                            
+                            <textarea  class="text-48 openInput resize-none pageTitle font-semibold placeholder:text-base-50 text-base-100 [field-sizing:content] w-full"
+                            v-model="formData.title"
+                            cols="50"
+                            placeholder="Add title"
                             >
-                                {{ formData.title }}
-                            </h2>
-
+                            </textarea>
                             <ValidationError :errors="validationErrors.title" />
                             <span class="inline-flex items-center gap-4">
                                 <span>
@@ -483,8 +478,8 @@ function PageTitle(text) {
                             </span>
 
                             <ValidationError :errors="validationErrors.slug" />
-                            <p class="text-base-50 mt-6 font-medium">
-                                <strong>{{ authStore.user.name }}</strong> published
+                            <p class="text-base-50 mt-6 font-medium" v-if="formData?.id">
+                                <strong>{{ formData?.author?.first_name }} {{ formData?.author?.last_name }}</strong> published
                                 this on
                                 <strong>{{ formData.published_on }}.</strong>
                             </p>

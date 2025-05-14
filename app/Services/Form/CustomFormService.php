@@ -307,7 +307,7 @@ class CustomFormService
     {
         $customFormFields = CustomForm::query()
             ->join('custom_form_fields as cff', 'custom_forms.id', '=', 'cff.custom_form_id')
-            ->select("cff.id","custom_forms.id as custom_form_id", "cff.label", "cff.type", "cff.slug", "cff.options", "cff.placeholder", "cff.is_required")
+            ->select("cff.id","custom_forms.id as custom_form_id", "cff.label", "cff.type", "cff.slug", "cff.options", "cff.placeholder", "cff.description", "cff.is_required")
             ->where('agency_id', $agencyId ?? userAgency('id'))
             ->where('cff.is_active', true)
             ->where('custom_forms.' . $idColumn, $idValue)

@@ -28,6 +28,22 @@ const location = useRoute();
 const router = useRouter();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
+// Add watch for pricing changes to update groupDiscountType
+watch(() => useTrip.primaryPriceCategorySlug, (newValue, oldValue) => {
+  if (oldValue && (newValue !== oldValue) && pricing.value && pricing.value.length > 0) {
+    // Update all pricing entries to use group_range_discount
+    pricing.value.forEach(price => {
+        // Disable the group discount for the previously selected primary category if it was using a group size discount
+        if (oldValue && (price.for === oldValue) && (price.groupDiscountType === 'group_size_discount')){
+            price.groupDiscountEnabled = false;
+        }
+        if (price.groupDiscountType && price.groupDiscountType !== 'group_range_discount') {
+            price.groupDiscountType = 'group_range_discount';
+        }
+    });
+  }
+}, { immediate: true });
+
 /**
  * Pricing
  */
@@ -105,7 +121,7 @@ function populatePriceAndDiscount(): void {
             sellingPrice: null,
             sellingType: "per_person",
             crossedPrice: null,
-            minPax: 1,
+            minPax: null,
             maxPax: null,
             groupDiscountType: "group_range_discount",
             groupDiscountEnabled: false,
@@ -144,7 +160,7 @@ async function fetchPriceCategory(): void {
                     sellingPrice: null,
                     sellingType: "per_person",
                     crossedPrice: null,
-                    minPax: 1,
+                    minPax: null,
                     maxPax: null,
                     groupDiscountType: "group_range_discount",
                     groupDiscountEnabled: false,
@@ -285,7 +301,7 @@ function validateGroupDiscount(
 function populateDiscountField(pricingIndex: number): void {
     if (pricing.value[pricingIndex].discounts.length == 0) {
         pricing.value[pricingIndex].discounts.push({
-            min: pricing.value[pricingIndex].minPax,
+            min: pricing.value[pricingIndex].minPax ?? 1,
             max: pricing.value[pricingIndex].maxPax,
             amount: pricing.value[pricingIndex].sellingPrice,
         });
@@ -515,9 +531,9 @@ const props = withDefaults(defineProps<Props>(), {
                                             </label>
                                             <Input
                                                 type="number"
-                                                placeholder="1"
+                                                placeholder="0"
                                                 class="max-w-[152px] mt-1.5"
-                                                min="1"
+                                                min="0"
                                                 v-model.number="price.minPax"
                                                 v-optimistic
                                                 v-numericOnly
@@ -582,11 +598,15 @@ const props = withDefaults(defineProps<Props>(), {
                                 <!--end toggle group discount-->
 
                                 <!-- field  -->
-                                <!--show group discount type if group discount is enabled and index is 0(index -0 means primary price category)-->
+                                <!--show group discount type if group discount is enabled
+                                and matches selected primary category
+                                and trip is multi day
+                                and group size enabled from global setting-->
                                 <div
                                     v-if="
                                         price.groupDiscountEnabled &&
-                                        index == 0 &&
+                                        (price.for == useTrip.primaryPriceCategorySlug) &&
+                                        generalTrip.type === 'multi day' &&
                                         packageStore.groupSizeDiscountEnabled
                                     "
                                     class="flex flex-col tablet-md:flex-row gap-4"

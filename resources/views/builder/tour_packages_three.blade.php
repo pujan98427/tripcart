@@ -90,7 +90,7 @@
                                 <span>{{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}</span>% {{ $translations['Off'] }}
                             </span>
                         @endif
-                        
+
                     </figure>
                     <div
                         class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
@@ -253,12 +253,14 @@
                                         <del
                                             class="text-tc_sm text-alert-red crossed-price"
                                         >
-                                            {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
+                                            {{ formatCurrency($trip->defaultPrice->crossed_price) }}
+{{--                                            {{ $currency }}{{ $trip->defaultPrice->crossed_price }}--}}
                                         </del>
                                     @endif
 
                                     <strong class="text-tc_4xl selling-price">
-                                        {{ $currency }}{{ $trip->defaultPrice->selling_price }}
+                                        {{ formatCurrency($trip->defaultPrice->selling_price) }}
+{{--                                        {{ $currency }}{{ $trip->defaultPrice->selling_price }}--}}
                                     </strong>
                                 </span>
                             @endif
@@ -276,8 +278,8 @@
             @endforeach
         </div>
         @endif
+        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
         <div class="mt-8 md:mt-14 text-center cta-button-wrapper max-w-[326px] w-full mx-auto">
-            @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
             @if ($animation != 'none') <div class="{{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}" @if ($animation != 'none') style="--animation-delay: {{ $animationDelay }}ms;" @endif> @endif
                 <x-button
                     link="true"
@@ -288,7 +290,7 @@
                     {{ $layout_settings[4]->value }}
                 </x-button>
                 @if ($animation != 'none') </div> @endif
+            </div>
             @endif
-        </div>
     </div>
 </div>

@@ -58,13 +58,17 @@
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
                 <div class="flex-1 space-y-8">
                     <div
-                        class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
+                        class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))] ">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))] text-tc_sm text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
+                                class="bg-[rgb(var(--primary-color-100))] text-tc_sm align-middle text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
                             {{ $translations['Travellers'] }}
+                            <span class="text-alert-red hidden error-element text-[14px] font-normal  items-start my-2 scroll-mt-12" id="traveller-count-error">
+                                    <span
+                                        class="error-message-label">{{ $translations['Please select at least 1 traveller.'] }}</span>
+                                </span>
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
@@ -174,10 +178,9 @@
                                 <livewire:coupon-discount />
                                 <input type="hidden" name="reference"
                                     value="{{ request()->has('reference') ? request()->reference : '' }}" />
-
-                                @if ($isDepositBooking && $acceptDepositPayment and $depositPayment)
+                                @if ($acceptDepositPayment && $depositPayment)
                                     <livewire:deposit-amount :checkoutMessage="$checkoutMessage" :trip="$trip" :currency="$currency"
-                                        :default-consent="$defaultConsent" />
+                                        :default-consent="$defaultConsent" :is-deposit-booking="$isDepositBooking" />
                                 @endif
                                 @php
                                     $payment_gateway_id = $defaultConsent
@@ -423,8 +426,44 @@
     <script>
         const accommodation = {{ $accommodation ? 'true' : 'false' }};
 
+        function removeUnrequiredTripSummary(){
+            // Before submitting, remove the inactive trip-summary component
+            const isMobile = window.innerWidth < 1024;
+
+            // Find both mobile and desktop summary components
+            const mobileSummary = document.querySelector('.block.lg\\:hidden .trip-summary-component');
+            const desktopSummary = document.querySelector('.hidden.lg\\:block .trip-summary-component');
+
+            if (mobileSummary && desktopSummary) {
+                if (isMobile) {
+                    // On mobile view, remove desktop summary
+                    desktopSummary.parentNode.removeChild(desktopSummary);
+                } else {
+                    // On desktop view, remove mobile summary
+                    mobileSummary.parentNode.removeChild(mobileSummary);
+                }
+            }
+        }
         function validationCheck() {
             const container = document.getElementById('checkout-container');
+
+            // Check if at least one traveller is selected
+            const totalTravellers = parseInt(document.getElementById('total-traveller')?.innerHTML || '0', 10);
+            const travellerCountError = document.getElementById('traveller-count-error');
+
+            if (totalTravellers <= 0) {
+                // Show error and scroll to it
+                travellerCountError.classList.remove('hidden');
+                travellerCountError.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                return true; // Has errors
+            } else {
+                // Hide error if travellers are selected
+                travellerCountError.classList.add('hidden');
+            }
+
             // Select all input and select elements except those with id starting with 'accommodation_'
             const elements = Array.from(
                 container.querySelectorAll('input, select'),
@@ -556,11 +595,12 @@
                 // Get the container element
 
                 if (!validationCheck()) {
+                    removeUnrequiredTripSummary();
+
                     checkoutLoader.style.display = 'flex';
                     document.getElementById('checkout-form').submit();
                 }
                 // Submit the form if there are no errors
-
             });
 
 
@@ -615,14 +655,14 @@
         document.querySelector('#Authorize-net').addEventListener('click', function(e) {
             e.preventDefault();
             if (!validationCheck()) {
-
+                removeUnrequiredTripSummary();
                 document.querySelector('#AcceptUI').click();
             }
         });
         document.querySelector('#rzp-button1').addEventListener('click', function(e) {
             e.preventDefault();
             if (!validationCheck()) {
-
+                removeUnrequiredTripSummary();
                 // sending the total price to the razor pay in smallest units as per the documentation
                 const currencyExponents = {
                     "AED": 2, "ALL": 2, "AMD": 2, "ARS": 2, "AUD": 2, "AWG": 2, "AZN": 2,
@@ -683,7 +723,7 @@
                 };
 
                 const rzp1 = new Razorpay(razorPayOptions);
-                rzp1.open(); 
+                rzp1.open();
             }
         });
     </script>

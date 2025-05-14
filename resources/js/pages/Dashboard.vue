@@ -72,11 +72,11 @@ const fetchData = async () => {
         chartRevenues.value = records.value.chart_revenues;
         adminNotification.value = records.value.admin_notification;
         noticeModal.value = !!adminNotification.value;
-        if (localStorage.getItem("noticeDismissed") === "yes") {
+        if (localStorage.getItem("noticeDismissed"+ adminNotification.value?.id) == "yes") {
             noticeModal.value = false;
         }
     } catch (error) {
-        // console.error(error);
+        console.error(error);
     }
 };
 // onMounted get data from api
@@ -139,7 +139,7 @@ async function handleDateFilter(date, type) {
 }
 function closeModal(){
     noticeModal.value = false;
-    localStorage.setItem("noticeDismissed", "yes");
+    localStorage.setItem("noticeDismissed"+ adminNotification.value?.id, "yes");
 }
 </script>
 

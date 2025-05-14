@@ -44,6 +44,7 @@ class ItineraryController extends Controller
                 ApiResponse::error([], 'Tour not found');
             }
             updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
+            $trip->altitudeCharts()->delete();
 
             if ($trip->itineraries()->count() > 0) {
                 $trip->itineraries()->get()->each(function ($tripItinerary) {
@@ -82,7 +83,6 @@ class ItineraryController extends Controller
                             ]);
                         });
                 }
-                $tripItinerary->altitudeChart()->delete();
                 if (isset($data['altitude_chart']) && !empty($data['altitude_chart']) && $data['altitude_chart'] != null && $data['altitude_chart']['locations']) {
                     $altitudeChartConfig = AltitudeChartConfig::select('is_enabled', 'altitude_unit', 'theme_color')->where('agency_id', userAgency('id'))->first();
                     $altitudeChartLocations = collect($data['altitude_chart']['locations'])->map(function ($location) use ($altitudeChartConfig) {

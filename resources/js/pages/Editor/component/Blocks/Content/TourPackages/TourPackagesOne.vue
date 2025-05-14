@@ -551,7 +551,7 @@ function showMoreDestinations(index) {
                                 v-if="roundOffDiscount == 1"
                                 class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
                                 >{{
-                                    Math.ceil(
+                                    Math.round(
                                         ((trip.default_price
                                                     .crossed_price -
                                                 trip.default_price

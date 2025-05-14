@@ -59,12 +59,12 @@ abstract class Payment
 
     protected function createPayment(PaymentStatusType $status, string $token = null)
     {
-        $currency = currencyDetails(agency('currency'));
+//        $currency = currencyDetails(agency('currency'));
         $this->booking->fill([
             'payment_gateway_id' => $this->paymentGateway->id,
             'status' => $status,
             'token' => $token,
-            'currency' => $currency['symbol'],
+//            'currency' => $currency['symbol'],
         ])->save();
         $this->booking = $this->booking->refresh();
         return $this->booking;

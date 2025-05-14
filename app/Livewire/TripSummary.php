@@ -66,6 +66,7 @@ class TripSummary extends Component
     public $fullPaymentDiscountValue = 0;
     public $fullPaymentDiscountPercent = 0;
     public $fullPaymentDiscountApplied = false;
+    public $trip_package_id = null;
 
     public function mount(
         Trip $trip,
@@ -158,6 +159,7 @@ class TripSummary extends Component
     #[On('update-traveller-count')] public function updateTravelerCount(int $id, string $type = 'add'): void
     {
         $this->dispatch('update-deposit-amount');
+        $this->dispatch('update-full-payment-discount', 'full', null, true);
 
         if ($type === 'update') {
             if (isset($this->params["group_size"])) {
@@ -212,6 +214,7 @@ class TripSummary extends Component
             }
         }
         $this->dispatch('update-deposit-amount');
+        $this->dispatch('update-full-payment-discount', 'full', null, true);
     }
 
     #[On('update-total-rooms')] public function updateTripRoomPrice(array $trip_rooms): void
@@ -230,6 +233,7 @@ class TripSummary extends Component
             }
         }
         $this->dispatch('update-deposit-amount');
+        $this->dispatch('update-full-payment-discount', 'full', null, true);
     }
 
     #[Computed] public function totalTraveller(): int
@@ -287,7 +291,10 @@ class TripSummary extends Component
 
     #[Computed] public function travellerTotalGrandPrice(): int
     {
-        $total = $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->travellerBookingFee + $this->tripRoomPriceTotal;
+        if ($this->partialPayment) {
+            $this->fullPaymentDiscountValue = 0;
+        }
+        $total = $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->travellerBookingFee + $this->tripRoomPriceTotal - $this->fullPaymentDiscountValue;
         if ($this->partialPayment) {
             $this->dispatch('payingAmount', $this->depositAmount());
         } else {
@@ -305,6 +312,9 @@ class TripSummary extends Component
             $tripPackage = $this->trip->packages->where('slug', $this->params['pkg'])->first();
             if ($tripPackage) {
                 $datePrices = $datePrices->where('trip_package_id', $tripPackage->id);
+                $this->dateWithPrice->prices = $datePrices;
+                $this->trip->prices = $this->trip->prices->where('trip_package_id', $tripPackage->id);
+                $this->trip_package_id = $tripPackage->id;
                 $this->tripPackageName = $tripPackage->name;
             }
         }
@@ -409,20 +419,19 @@ class TripSummary extends Component
     }
 
     #[On('update-full-payment-discount')]
-    public function updateFullPaymentDiscount($paymentOption = 'full', $paymentMethod = null)
+    public function updateFullPaymentDiscount($paymentOption = 'full', $paymentMethod = null, $nextUpdate = false)
     {
-
         $agency = agency();
+        $agencyUsages = agencyUsages($agency->id);
+        $depositPayment = data_get($agencyUsages, 'deposit_payment');
         $discountOnFullValue = $agency->discount_on_full_payment_value;
         $discount = ceil($this->travellerTotalPrice * ($discountOnFullValue / 100));
-
-        if (!$agency->discount_on_full_payment) {
+        if (!$agency->discount_on_full_payment || !$depositPayment) {
             return;
         }
 
         if ($paymentMethod === 'book_now_and_pay_later') {
             if ($this->fullPaymentDiscountApplied) {
-                $this->travellerDiscount = $this->travellerDiscount - $this->fullPaymentDiscountValue;
                 $this->fullPaymentDiscountApplied = false;
             }
             return;
@@ -430,17 +439,21 @@ class TripSummary extends Component
 
         if ($paymentOption === 'partial') {
             if ($this->fullPaymentDiscountApplied) {
-                $this->travellerDiscount = $this->travellerDiscount - $this->fullPaymentDiscountValue;
                 $this->fullPaymentDiscountApplied = false;
             }
         }
-        if ($paymentOption === 'full') {
+        if ($paymentOption === 'full' && !$this->partialPayment) {
             if ($this->fullPaymentDiscountApplied) {
+                if($this->fullPaymentDiscountValue !== $discount && $nextUpdate){
+                    $this->fullPaymentDiscountValue = $discount;
+                    $this->fullPaymentDiscountPercent = $discountOnFullValue;
+                    $this->fullPaymentDiscountApplied = true;
+                    $this->dispatch('update-discount-on-full-payment', $this->fullPaymentDiscountValue);
+                }
                 return;
             }
             $this->fullPaymentDiscountValue = $discount;
             $this->fullPaymentDiscountPercent = $discountOnFullValue;
-            $this->travellerDiscount = $this->travellerDiscount + $discount;
             $this->fullPaymentDiscountApplied = true;
             $this->dispatch('update-discount-on-full-payment', $this->fullPaymentDiscountValue);
         }

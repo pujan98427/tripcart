@@ -426,7 +426,7 @@
                                         height="auto"
                                         class=""
                                         src="{{ $email_header_footer_setting['header_image'] }}"
-                                        alt="Tripcart logo"
+                                        alt="{{ $email_header_footer_setting['header_text'] }}"
                                     />
                                 @else
                                     <img

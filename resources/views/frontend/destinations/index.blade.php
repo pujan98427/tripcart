@@ -106,6 +106,7 @@
         </div>
     </div>
     <div class="container-1320 mx-auto mt-8 md:mt-14">
+        @if(!\Agent::isMobile())
         <div class="grid-cols-3 gap-5 hidden md:grid">
             @foreach ($destinations as $index => $destination)
                 @php
@@ -212,6 +213,8 @@
                 </div>
             @endforeach
         </div>
+        @endif
+        @if(\Agent::isMobile())
         <div
             class="block md:hidden [&>*:not(:first-child)]:z-[1] transition-all ease-in-out"
         >
@@ -275,8 +278,8 @@
                     <div
                         class="group-hover:opacity-0 absolute top-6 z-10 left-6 duration-200 transition-all ease-in-out"
                     >
-                        <h2
-                            class="text-tc_lg text-[rgb(var(--white-color))] dest-title"
+                        <span
+                            class="text-tc_lg font-semibold block text-[rgb(var(--white-color))]  dest-title"
                         >
                             <a
                                 href="{{ $url }}"
@@ -285,7 +288,7 @@
                             >
                                 {{ $destination["name"] }}
                             </a>
-                        </h2>
+                        </span>
                         @if ($destination["trips_count"] > 0)
                             <p
                                 class="text-[rgb(var(--white-color))] mt-2 tour-count-btn"
@@ -333,6 +336,7 @@
                 </div>
             @endforeach
         </div>
+        @endif
     </div>
     <div class="md:mt-16 mt-6 text-center">
         {{--

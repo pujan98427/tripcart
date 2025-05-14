@@ -560,7 +560,7 @@ function showMoreDestinations(index) {
                                 <span
                                     v-if="roundOffDiscount == 1"
                                     >{{
-                                        Math.ceil(
+                                        Math.round(
                                             ((trip.default_price.crossed_price -
                                                 trip.default_price
                                                     .selling_price) *

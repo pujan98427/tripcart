@@ -22,6 +22,7 @@ class DepositAmount extends Component
     public $trip;
     public $paymentOption;
     public $paymentMethod;
+    public $isDepositBooking = false;
     public $checkoutMessage = null;
 
     // Discount On Full Payment
@@ -29,7 +30,7 @@ class DepositAmount extends Component
     public $discountOnFullValue = 0;
     public $discountOnFullDescription = '';
     public $isDepositAmountEnabled = true;
-    public function mount(Trip $trip, $currency, $defaultConsent, $checkoutMessage = null)
+    public function mount(Trip $trip, $currency, $defaultConsent, $checkoutMessage = null, $isDepositBooking = false)
     {
         $this->trip = $trip;
         $this->currency = $currency;
@@ -40,6 +41,8 @@ class DepositAmount extends Component
         if ($defaultConsent && $defaultConsent->payment_gateway_id) {
             $defaultGateway = PaymentGateway::find($defaultConsent->payment_gateway_id)->type;
         }
+        $this->isDepositBooking = $isDepositBooking;
+        $this->dispatch('change-payment-method', $defaultGateway ? $defaultGateway->value : null);
         $this->paymentMethod = $defaultGateway ? $defaultGateway->value : null;
         $this->isDepositAmountEnabled = (bool)$trip->is_deposit_amount_enabled;
     }

@@ -71,6 +71,7 @@ class TripActivityCacheService extends BaseCacheService
                 }
             ])->get();
         $this->redisService->set('trip-activities', $activities);
+        $this->seoMetaHeader();
         $formatted_activities = ActivityIndexResource::collection($activities);
         $this->redisService->set('activities_listing', $formatted_activities);
     }

@@ -124,11 +124,9 @@ class TestEmailFormatService
         $headerText = null;
         $redirectionLink = 'https://tripcart.com';
         $user_name = $user?->first_name . ' ' . $user?->last_name;
-        if ($headerImage===null) {
-            $agency = Agency::where('user_id', $user->id)->first();
-            $headerText = $agency->title;
-            $redirectionLink = domainToFullURL($agency->custom_domain ?? $agency->sub_domain);
-        }
+        $agency = Agency::where('user_id', $user->id)->first();
+        $headerText = $agency->title;
+        $redirectionLink = domainToFullURL($agency->custom_domain ?? $agency->sub_domain);
         $sender_information = [
             'user_name' => $user_name,
             'to_email' => $user?->email,
@@ -157,6 +155,7 @@ class TestEmailFormatService
             $smtpTransport->setUsername($smtpConfig->username);
             $smtpTransport->setPassword($smtpConfig->password);
         }else{
+            throw new \Exception("Other smtp integration not found");
             $mail_config = config('travel-sass.secondary_smtp_config');
             $sender_information['sender_address'] = $mail_config['from_address'];
             $encryption = strtolower($mail_config['encryption'] ?? '');
@@ -170,13 +169,17 @@ class TestEmailFormatService
             $smtpTransport->setUsername($mail_config['username']);
             $smtpTransport->setPassword($mail_config['password']);
         }
-        $mailer = new Mailer(
-            'dynamic_smtp',
-            app('view'),
-            $smtpTransport,
-            app('events')
-        );
-        $mailer->to($testEmail ?? $sender_information['to_email'])
-            ->send(new TestSequenceEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
+        if ($userIntegration && $userIntegration->integration_type == 'other') {
+            $mailer = new Mailer(
+                'dynamic_smtp',
+                app('view'),
+                $smtpTransport,
+                app('events')
+            );
+            $mailer->to($testEmail ?? $sender_information['to_email'])
+                ->send(new TestSequenceEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
+        }else{
+            throw new \Exception("Other smtp integration not found");
+        }
     }
 }

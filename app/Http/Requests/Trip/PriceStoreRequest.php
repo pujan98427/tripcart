@@ -32,29 +32,22 @@ class PriceStoreRequest extends FormRequest
     public function rules(): array
     {
         $input = $this->all();
-        $defaultPriceCategory = TripPriceCategory::query()
-            ->where('agency_id', userAgency('id'))
-            ->orderByDesc('is_default')
-            ->orderBy('created_at', 'asc')
-            ->first();
 
         return [
             'pricing.*.for'                  => ['required', 'string'],
-            'pricing.*.sellingPrice'         => ['required', 'numeric', 'min:0', function ($attribute, $value, $fail) use ($defaultPriceCategory) {
-                $index = explode('.', $attribute)[1];
-                $categorySlug = $this->input("pricing.".$index.".for");
-                if ($defaultPriceCategory->slug === $categorySlug) {
-                    $this->hasDefaultCategory = true;
-                    if (!$value || $value <= 0) {
-                        $name = $defaultPriceCategory->label ?? 'default';
-                        $fail("A valid selling price greater than 0 is required for the {$name} price category.");
+            'pricing.*.sellingPrice'         => ['required', 'numeric', 'min:0'],
+            'pricing.*.sellingType'          => ['required', 'string', Rule::in(SellingType::toArray())],
+            'pricing.*.crossedPrice'         => ['nullable', 'numeric', 'min:0', function ($attribute, $value, $fail) {
+                if ($value !== null) {
+                    $index = explode('.', $attribute)[1];
+                    $sellingPrice = $this->input("pricing.{$index}.sellingPrice");
+                    if ($value <= $sellingPrice) {
+                        $fail('The crossed price must be greater than the selling price.');
                     }
                 }
             }],
-            'pricing.*.sellingType'          => ['required', 'string', Rule::in(SellingType::toArray())],
-            'pricing.*.crossedPrice'         => ['nullable', 'numeric', 'min:0'],
             'pricing.*.minPax'               => [
-                'required', 'integer', 'min:1', function ($attribute, $value, $fail) {
+                'nullable', 'integer', 'min:1', function ($attribute, $value, $fail) {
                     $index              = explode('.', $attribute)[1];
                     $currentIndexMaxPax = $this->input("pricing.".$index.".maxPax");
                     if ($currentIndexMaxPax && $value > $currentIndexMaxPax) {
@@ -65,12 +58,68 @@ class PriceStoreRequest extends FormRequest
             'pricing.*.maxPax'               => ['nullable'],
             'pricing.*.groupDiscountEnabled' => ['required', 'boolean'],
             'pricing.*.groupDiscountType'    => ['required_if:pricing.*.groupDiscountEnabled,true', 'string', Rule::in(GroupDiscountType::toArray())],
-            'pricing.*.discounts.*.min'      => ['required_if:pricing.*.groupDiscountType,'.GroupDiscountType::GROUP_RANGE_DISCOUNT->value, 'integer', 'min:1'],
-            'pricing.*.discounts.*.max'      => ['nullable', 'integer', 'min:2'],
-            'pricing.*.discounts.*.amount'   => ['required_if:pricing.*.groupDiscountType,'.GroupDiscountType::GROUP_RANGE_DISCOUNT->value],
-            'pricing.*.groupSizeDiscounts.*.group_name' => ['required_if:pricing.*.groupDiscountType,'.GroupDiscountType::GROUP_SIZE_DISCOUNT->value,],
-            'pricing.*.groupSizeDiscounts.*.group_size' => ['required_if:pricing.*.groupDiscountType,'.GroupDiscountType::GROUP_SIZE_DISCOUNT->value],
-            'pricing.*.groupSizeDiscounts.*.amount' => ['required_if:pricing.*.groupDiscountType,'.GroupDiscountType::GROUP_SIZE_DISCOUNT->value],
+            'pricing.*.discounts.*.min'      => [
+                function ($attribute, $value, $fail) {
+                    $index = explode('.', $attribute)[1];
+                    $groupDiscountEnabled = $this->input("pricing.{$index}.groupDiscountEnabled");
+                    $groupDiscountType = $this->input("pricing.{$index}.groupDiscountType");
+
+                    if ($groupDiscountEnabled && $groupDiscountType === GroupDiscountType::GROUP_RANGE_DISCOUNT->value && $value === null) {
+                        $fail("The minimum number of person field is required when group discount is enabled and type is range discount.");
+                    }
+                },
+                'integer',
+                'min:1'
+            ],
+            'pricing.*.discounts.*.max'      => [
+                'nullable',
+                'integer',
+                'min:2'
+            ],
+            'pricing.*.discounts.*.amount'   => [
+                function ($attribute, $value, $fail) {
+                    $index = explode('.', $attribute)[1];
+                    $groupDiscountEnabled = $this->input("pricing.{$index}.groupDiscountEnabled");
+                    $groupDiscountType = $this->input("pricing.{$index}.groupDiscountType");
+
+                    if ($groupDiscountEnabled && $groupDiscountType === GroupDiscountType::GROUP_RANGE_DISCOUNT->value && $value === null) {
+                        $fail("The amount field is required when group discount is enabled and type is range discount.");
+                    }
+                }
+            ],
+            'pricing.*.groupSizeDiscounts.*.group_name' => [
+                function ($attribute, $value, $fail) {
+                    $index = explode('.', $attribute)[1];
+                    $groupDiscountEnabled = $this->input("pricing.{$index}.groupDiscountEnabled");
+                    $groupDiscountType = $this->input("pricing.{$index}.groupDiscountType");
+
+                    if ($groupDiscountEnabled && $groupDiscountType === GroupDiscountType::GROUP_SIZE_DISCOUNT->value && $value === null) {
+                        $fail("The group name field is required when group discount is enabled and type is group size discount.");
+                    }
+                }
+            ],
+            'pricing.*.groupSizeDiscounts.*.group_size' => [
+                function ($attribute, $value, $fail) {
+                    $index = explode('.', $attribute)[1];
+                    $groupDiscountEnabled = $this->input("pricing.{$index}.groupDiscountEnabled");
+                    $groupDiscountType = $this->input("pricing.{$index}.groupDiscountType");
+
+                    if ($groupDiscountEnabled && $groupDiscountType === GroupDiscountType::GROUP_SIZE_DISCOUNT->value && $value === null) {
+                        $fail("The group size field is required when group discount is enabled and type is group size discount.");
+                    }
+                }
+            ],
+            'pricing.*.groupSizeDiscounts.*.amount' => [
+                function ($attribute, $value, $fail) {
+                    $index = explode('.', $attribute)[1];
+                    $groupDiscountEnabled = $this->input("pricing.{$index}.groupDiscountEnabled");
+                    $groupDiscountType = $this->input("pricing.{$index}.groupDiscountType");
+
+                    if ($groupDiscountEnabled && $groupDiscountType === GroupDiscountType::GROUP_SIZE_DISCOUNT->value && $value === null) {
+                        $fail("The amount field is required when group discount is enabled and type is group size discount.");
+                    }
+                }
+            ],
             'deposit_value'                  => [
                 'nullable',
                 'numeric',
@@ -82,6 +131,12 @@ class PriceStoreRequest extends FormRequest
                 },
             ],
             'is_deposit_amount_enabled' => ['nullable', 'boolean'],
+            'primary_price_category_slug' => [
+                'required',
+                Rule::exists('trip_price_categories', 'slug')->where(function ($query) {
+                    $query->where('agency_id', userAgency('id'));
+                }),
+            ],
         ];
     }
 
@@ -90,13 +145,26 @@ class PriceStoreRequest extends FormRequest
      */
     public function withValidator($validator)
     {
-        $validator->after(function ($validator) {
-            if (!$this->hasDefaultCategory) {
-                $defaultPriceCategory = TripPriceCategory::query()
-                    ->where('agency_id', userAgency('id'))
-                    ->where('is_default', true)
-                    ->first();
+        $defaultPriceCategory = TripPriceCategory::query()
+            ->where('agency_id', userAgency('id'))
+            ->where('slug', request('primary_price_category_slug'))
+            ->first();
 
+    //  if no default price category
+        if(!$defaultPriceCategory) {
+            return;
+        }
+
+        foreach (request('pricing') as $pricing) {
+            if ($pricing['for'] === $defaultPriceCategory->slug) {
+                $this->hasDefaultCategory = true;
+                break;
+            }
+        }
+
+        $validator->after(function ($validator) use ($defaultPriceCategory) {
+//            if any pricing is set but price for default category is not set
+            if (!$this->hasDefaultCategory && count(request('pricing'))) {
                 $name = $defaultPriceCategory->label ?? 'default';
                 $validator->errors()->add(
                     'pricing',
@@ -123,6 +191,7 @@ class PriceStoreRequest extends FormRequest
             'pricing.*.groupSizeDiscounts.*.group_size' => 'group size',
             'pricing.*.groupSizeDiscounts.*.amount'     => 'amount',
             'deposit_value'                             => 'deposit amount',
+            'primary_price_category_slug'                => 'primary pricing category',
         ];
     }
 

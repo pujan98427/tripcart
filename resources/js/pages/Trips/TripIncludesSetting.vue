@@ -381,7 +381,7 @@ const showLessExcludes = () => {
                                         :key="include.id"
                                     >
                                         <CheckBox
-                                            :cssClass="'!text-base !font-normal '"
+                                            :cssClass="'!text-base !font-normal leading-[1.5]'"
                                             :label="include.title"
                                             @click.prevent="
                                                 togglePredefinedInclude(

@@ -50,6 +50,7 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
                         <Button
                             class="inline-flex"
                             :danger="true"
+                            :disabled="submitting"
                             @click="emits('confirmDelete')"
                             ><spinner-svg1
                                 v-if="submitting"

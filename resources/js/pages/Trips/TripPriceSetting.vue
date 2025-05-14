@@ -19,6 +19,7 @@ import TripDepositAmout from "./TripDepositAmout.vue";
 import { useAccountStore } from "@/store/account.store";
 import { useAuthStore } from "@/store/useAuthStore";
 import moment from "moment";
+import VSelect from "vue-select";
 const router = useRouter();
 const toast = createToaster();
 const packageStore = usePackageStore();
@@ -130,7 +131,8 @@ async function saveMultiPackage(payload: any = {}) {
             deposit_type: useTrip.depositType,
             deposit_value: useTrip.depositValue,
             published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
-            is_deposit_amount_enabled: generalTrip.value.is_deposit_amount_enabled
+            is_deposit_amount_enabled: generalTrip.value.is_deposit_amount_enabled,
+            primary_price_category_slug: useTrip.primaryPriceCategorySlug
         });
 
         await multiPackageRef.value?.fetchPackages();
@@ -210,7 +212,6 @@ const priceError = ref<PriceError>({});
 onMounted(async () => {
     await store.dispatchGetAgencyProfile();
     await initializePackageType();
-    console.log(useAuth.user.currency);
     await packageStore.fetchCurrency(useAuth.user.currency);
     await packageStore.fetchFeatures();
     onEvent("tripChangeEventHandler", (data) => {
@@ -293,6 +294,44 @@ onBeforeUnmount(() => {
                 </fieldset>
             </div>
         </div>
+
+        <div
+            class="flex md:items-center flex-col mt-4 tablet-md:flex-row gap:4 md:gap-8"
+        >
+            <div class="basis-[280px] inline-flex items-center gap-1.5">
+                <label
+                    class="text-sm font-medium text-base-100"
+                    for="package_type"
+                >Select Primary Pricing Category</label
+                >
+                <span
+                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                >
+                    <HelpToolSvg />
+                    <ToolTip
+                        class="!z-[99999]"
+                        :centerMode="true"
+                        :bottomMode="true"
+                    >This is the default pricing category displayed across all listings and websites.</ToolTip
+                    >
+                </span>
+            </div>
+            <div class="basis-[399px]">
+                <v-select
+                    v-model="useTrip.primaryPriceCategorySlug"
+                    :options="useTrip.priceCategories"
+                    class="w-full  text-sm"
+                    placeholder="Select  category"
+                    label="name"
+                    :reduce="(category) => category.slug"
+                >
+                    <template #no-options>
+                        <span></span>
+                    </template>
+                </v-select>
+            </div>
+        </div>
+
 
         <TripSinglePackage
             v-show="packageStore.packageType === 'single'"

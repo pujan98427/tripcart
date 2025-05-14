@@ -263,10 +263,10 @@
             </div>
             @endif
         </div>
+        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
         <div
             class="mt-8 md:mt-14 cta-button-wrapper px-4 text-center max-w-[326px] w-full mx-auto"
         >
-            @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                 @if ($animation != 'none') <div class="{{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}" @if ($animation != 'none') style="--animation-delay: {{ $animationDelay }}ms;" @endif> @endif
                     <x-button
                         link="true"
@@ -277,7 +277,7 @@
                         {{ $layout_settings[4]->value }}
                     </x-button>
                 @if ($animation != 'none') </div> @endif
+            </div>
             @endif
-        </div>
     </div>
 </div>

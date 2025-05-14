@@ -26,7 +26,7 @@ class MultiPackagePriceStoreRequest extends FormRequest
     {
         $defaultPriceCategory = TripPriceCategory::query()
             ->where('agency_id', userAgency('id'))
-            ->where('is_default', true)
+            ->where('slug', request('primary_price_category_slug'))
             ->first();
         $input                   = $this->all();
 
@@ -124,6 +124,12 @@ class MultiPackagePriceStoreRequest extends FormRequest
                 },
             ],
             'is_deposit_amount_enabled' => ['nullable', 'boolean'],
+            'primary_price_category_slug' => [
+                'required',
+                Rule::exists('trip_price_categories', 'slug')->where(function ($query) {
+                    $query->where('agency_id', userAgency('id'));
+                }),
+            ],
         ];
     }
 
@@ -145,6 +151,7 @@ class MultiPackagePriceStoreRequest extends FormRequest
             'packages.*.priceCategories.*.max_pax'       => 'maximum pax',
             'packages.*.details.description'             => 'description',
             'deposit_value'                              => 'deposit amount',
+            'primary_price_category_slug'                => 'primary pricing category',
         ];
     }
 

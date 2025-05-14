@@ -417,7 +417,7 @@
                                         <img
                                             class="max-w-[150px] mx-auto"
                                             src="{{ $email_header_footer_setting['header_image'] }}"
-                                            alt="Tripcart logo"
+                                            alt="{{ $email_header_footer_setting['header_text'] }}"
                                         />
                                     @elseif(isset($email_header_footer_setting['header_text']) && ($email_header_footer_setting['header_text'] != null))
                                         <span

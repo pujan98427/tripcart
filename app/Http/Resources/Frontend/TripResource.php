@@ -184,6 +184,7 @@ class TripResource extends JsonResource
             'show_review'        => $this->show_review,
             'tour_label'         => $this->tour_label,
             'altitude_chart_desc' => $this->altitude_chart_desc,
+            'primary_trip_price_category_id' => $this->primary_trip_price_category_id,
         ];
     }
 
@@ -311,8 +312,8 @@ class TripResource extends JsonResource
         if (!$list || !isset($list->blocks)) {
             return false;
         }
- 
- 
+
+
         // Combine all list items into a single array
         $allItems = [];
         foreach ($list->blocks as $block) {
@@ -322,8 +323,8 @@ class TripResource extends JsonResource
                 }
             }
         }
- 
- 
+
+
         // Create a new single list block
         if (!empty($allItems)) {
             $list->blocks = [
@@ -338,19 +339,19 @@ class TripResource extends JsonResource
             ];
             $excludes_list = json_encode($list);
         }
- 
- 
+
+
         return !empty($allItems);
     }
     private function predefinedInclusions(): string
     {
         $items = $this->predefinedIncludes ? $this->predefinedIncludes->pluck('title')->toArray() : [];
-       
+
         if (empty($items)) {
             return '';
         }
- 
- 
+
+
         return json_encode([
             "time" => now()->timestamp,
             "blocks" => [
@@ -370,12 +371,12 @@ class TripResource extends JsonResource
     private function predefinedExclusions(): string
     {
         $items = $this->predefinedExcludes ? $this->predefinedExcludes->pluck('title')->toArray() : [];
-       
+
         if (empty($items)) {
             return '';
         }
- 
- 
+
+
         return json_encode([
             "time" => now()->timestamp,
             "blocks" => [
@@ -392,4 +393,4 @@ class TripResource extends JsonResource
         ]);
     }
  }
- 
+

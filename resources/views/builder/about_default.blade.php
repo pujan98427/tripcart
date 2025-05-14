@@ -39,7 +39,7 @@
     alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : "left" }}"
 >
     <div
-        class="container-1320 mx-auto flex items-center gap-10 md:gap-24 about-alignment"
+        class="container-1320 mx-auto flex items-center gap-10 lg:gap-24 about-alignment"
     >
         <figure class="md:basis-[572px] thumbnail-wrapper {{ $imageAnimation == 'none' ? '' : $imageAnimation . '-animation' }} {{ $imageAnimation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
             @if ($imageAnimation != 'none') style="--animation-delay: {{ $animationDelay }}ms;" @endif

@@ -54,8 +54,10 @@ class CurrencyController extends Controller
         $agencyCurrency->thousand_separator = $request->thousand_separator;
         $agencyCurrency->save();
 
-        $redisService = new \App\Services\Redis\Agency\RedisService();
-        $redisService->flushAll();
+//        $redisService = new \App\Services\Redis\Agency\RedisService();
+//        $redisService->flushAll();
+        $agencyCacheService = new AgencyCacheService();
+        $agencyCacheService->updateCache($agency);
         return response()->json(['message' => 'Agency currency updated successfully.']);
     }
 

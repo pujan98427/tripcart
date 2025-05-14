@@ -817,12 +817,12 @@ if (!function_exists('roundOff')) {
     function roundOff($field = 0, $agency = null): float
     {
         //        $agencyRoundOffDiscount = $agency->agencyValues()->where("key", "round_off_discount")->first();
-        if (is_null($agency)) {
-            $agency = userAgency() ? userAgency() : agency();
-        }
+//        if (is_null($agency)) {
+//            $agency = userAgency() ? userAgency() : agency();
+//        }
         $roundOffDiscount = roundOffDiscount();
         if ($roundOffDiscount == 1) {
-            return ceil($field);
+            return round($field);
         } else {
             return (float) number_format((float) $field, 2, '.', '');
         }
@@ -1193,6 +1193,14 @@ if (!function_exists('isSocialSharingEnabled')) {
             return $feature->is_social_sharing_enabled ? true : false;
         }
         return true;
+    }
+}
+
+if (!function_exists('isJqueryEnabled')) {
+    function isJqueryEnabled($agencyID = null)
+    {
+        $agencyID = $agencyID ? $agencyID : agency('id');
+        return Feature::where(['is_jquery_enabled' => true, 'agency_id' => $agencyID])->exists();
     }
 }
 
