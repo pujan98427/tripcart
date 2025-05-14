@@ -140,7 +140,7 @@ class BookingController extends Controller
                 'tooltip'  => null,
             ];
         }
-        $partialPaymentLink = $booking->status == 'Partial Paid' ? url(userDomain() . "/" . data_get($agency->seo, 'client_account') . "/dashboard?booking=" . $booking->slug . "#checkout") : null;
+        $partialPaymentLink = $booking->status == 'Partial Paid' ? url(userDomain() . "/" . data_get($agency->seo, 'client_account') . "/dashboard?booking=" . $booking->slug) : null;
 
         return ApiResponse::success(data: [
             "booking"          => new BookingShowResource($booking),
