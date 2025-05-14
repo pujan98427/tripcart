@@ -307,7 +307,6 @@ class TripSummary extends Component
         if (!$this->bookingFee || ($this->bookingFee && $this->bookingFee->show_booking_fee == false)) {
             return 0;
         }
-        $this->bookingFeePrice = $this->bookingFee->booking_fee_percentage / 100;
         return ($this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->tripRoomPriceTotal) * $this->bookingFee->booking_fee_percentage / 100;
     }
 
@@ -316,7 +315,7 @@ class TripSummary extends Component
         if ($this->partialPayment) {
             $this->fullPaymentDiscountValue = 0;
         }
-        $total = $this->actualSubTotal() - $this->fullPaymentDiscountValue - $this->couponDiscount;
+        $total = $this->actualSubTotal() - $this->fullPaymentDiscountValue - $this->couponDiscount + $this->travellerBookingFee();
 
         if ($this->partialPayment) {
             $this->dispatch('payingAmount', $this->depositAmount());
@@ -589,13 +588,13 @@ class TripSummary extends Component
      * Actual subtotal: get the total price of traveller, extra service, trip room and booking fee
      */
     #[Computed]
-    public function actualSubTotal()
+    public function actualSubTotal($showInFrontend = false)
     {
         $subTotal = 0;
-        $subTotal = $this->travellerSubtotal + $this->extraServiceSubtotal + $this->tripRoomPriceTotal;
-        if ($this->bookingFeePrice) {
-            $subTotal = $subTotal * $this->bookingFeePrice;
+        $subTotal = $this->travellerSubtotal + $this->extraServiceSubtotal + $this->tripRoomPriceTotal - $this->travellerDiscount;
+        if($showInFrontend){
+            return $subTotal + $this->travellerBookingFee();
         }
-        return $subTotal - $this->travellerDiscount;
+        return $subTotal;
     }
 }
