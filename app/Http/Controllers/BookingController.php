@@ -28,7 +28,6 @@ use App\Response\ApiResponse;
 use App\Services\Booking\BookingService;
 use App\Services\Email\AccountEmailTemplateFormattingService;
 use App\Services\Email\DelayDateTimeService;
-use App\Traits\AgencyHomePage;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Mail\Mailer;
@@ -38,7 +37,6 @@ use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 
 class BookingController extends Controller
 {
-    use AgencyHomePage;
     public function index(Request $request)
     {
         return BookingResource::collection(Booking::filteredBookingList(userAgency('id')));
