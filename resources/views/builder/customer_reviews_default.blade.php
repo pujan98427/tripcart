@@ -1,17 +1,3 @@
-@php
-    function getSetting($settings, $index, $option = null, $default = null) {
-        if (!$settings || !isset($settings[$index])) {
-            return $default;
-        }
-        
-        if ($option && isset($settings[$index]->options->$option)) {
-            return $settings[$index]->options->$option->value;
-        }
-        
-        return $settings[$index]->value ?? $default;
-    }
-@endphp
-
 <style>
     [id='userBlockLayout-{{ $componentIndex }}'] {
         --sectionBackgroundColor: {{ getSetting($style_settings, 1, null, "#ffffff") }};
