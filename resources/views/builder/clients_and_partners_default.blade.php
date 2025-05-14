@@ -4,12 +4,17 @@
     }
 </style>
 
-@if ($style_settings && $style_settings[1] && $style_settings[1]->value)
+@if ($style_settings && $style_settings[5] && $style_settings[5]->value)
     <style>
-        {{ $style_settings[1]->value }}
+        {{ $style_settings[5]->value }}
     </style>
 @endif
-
+@php
+    $animation = $style_settings && $style_settings[1] && $style_settings[1]->value ? $style_settings[1]->value : "none";
+    $animationSpeed = $style_settings && $style_settings[2] && $style_settings[2]->value ? $style_settings[2]->value : "slow";
+    $animationDelay = $style_settings && $style_settings[3] && $style_settings[3]->value ? floatval($style_settings[3]->value) : 0;
+    $imageAnimation = $style_settings && $style_settings[4] && $style_settings[4]->value ? $style_settings[4]->value : "none";
+@endphp
 <div
     id="userBlockLayout-{{ $componentIndex }}"
     class="m-[var(--section-spacing)] relative partner-section"
@@ -17,7 +22,8 @@
     <div class="container-1320 mx-auto">
         @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
             <h2
-                class="text-center relative before:content-[''] before:absolute before:top-[50%] before:-translate-y-[50%] before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0] section-title"
+                class="text-center relative before:content-[''] before:absolute before:top-[50%] before:-translate-y-[50%] before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0] section-title {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*0 }}ms;" @endif
             >
                 <span
                     class="bg-[rgb(var(--white-color))] relative text-[clamp(16px,5vw,_var(--titleFontSize))] inline-block px-6"
@@ -32,7 +38,9 @@
                 class="flex items-center justify-center flex-wrap gap-8 md:gap-x-[100px] md:gap-y-[32px] mt-8"
             >
                 @foreach ($layout_settings[1]->features as $index => $brand)
-                    <div class="max-w-[245px]">
+                    <div class="max-w-[245px] {{ $imageAnimation == 'none' ? '' : $imageAnimation . '-animation' }} {{ $imageAnimation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                    @if ($imageAnimation != 'none') style="--animation-delay: {{ $animationDelay*($index+1) }}ms;" @endif
+                    >
                         @if ($brand[0] && $brand[0]->value)
                             <figure class="thumbnail">
                                 <a

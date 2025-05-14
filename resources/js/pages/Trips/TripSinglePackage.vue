@@ -366,6 +366,10 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
     priceError: () => ({}),
 });
+
+defineExpose({
+    fetchPriceCategoryAndCheckIfItIsEditPage
+});
 </script>
 
 <template>

@@ -3,6 +3,7 @@
     @include('frontend.partials.meta-headers', ['section_title' => $agencyTitle])
 @endsection
 @push("styles")
+    @vite('resources/scss/animation.scss')
     <style>
         :root {
             --section-spacing: 40px 0 0 0;
@@ -45,6 +46,7 @@
             transition: transform 0.3s ease;
             /* Smooth transition duration and easing */
         }
+
     </style>
 @endpush
 
@@ -56,5 +58,43 @@
 {{-- <h3>This will be your subdomain : <b>{{ $domain }}</b></h3>--}}
 @endsection
 @push('scripts')
-<script></script>
+<script>
+    const animationClasses = ['[class*="animation"]', ".clipIn"];
+
+    function scrollTrigger(selector, options = {}) {
+    const elements = [];
+    selector.forEach((selector) => {
+        const els = document.querySelectorAll(selector);
+        if (els) {
+            elements.push(...Array.from(els));
+        }
+    });
+
+    elements.forEach((el) => {
+        addObserver(el, options);
+    });
+    }
+
+    function addObserver(el, options) {
+        if (!("IntersectionObserver" in window)) {
+            entry.target.classList.add("animate-visible");
+            return;
+        }
+        let observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting && !entry.target.classList.contains("animate-visible")) {
+                    entry.target.classList.add("animate-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, options);
+        observer.observe(el);
+    }
+
+    scrollTrigger(animationClasses, {
+        rootMargin: '0px 0px -10% 0px',
+        threshold: 0
+    });
+
+</script>
 @endpush

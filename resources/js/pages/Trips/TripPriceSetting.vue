@@ -47,6 +47,7 @@ const checkIfTripExists = async (slug = "") => {
 
 // Add ref to multiPackage component
 const multiPackageRef = ref();
+const singlePackageRef = ref();
 
 // Function to initialize package type
 async function initializePackageType() {
@@ -73,6 +74,9 @@ async function saveSinglePackage(payload: any = { is_toster: false }) {
         await useTrip.savePricing();
         if (!is_updated) {
             await checkIfTripExists(generalTrip.value.slug);
+        }
+        if (singlePackageRef.value) {
+            await singlePackageRef.value?.fetchPriceCategoryAndCheckIfItIsEditPage();
         }
         if (showToast && !isCatchError) {
             emitEvent("tripSavedEventHandler");
@@ -335,6 +339,7 @@ onBeforeUnmount(() => {
 
         <TripSinglePackage
             v-show="packageStore.packageType === 'single'"
+            ref="singlePackageRef"
             :priceError="priceError"
         />
         <TripMultiPackage

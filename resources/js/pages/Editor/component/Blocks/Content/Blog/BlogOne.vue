@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, reactive, ref, watch } from "vue";
+import { onMounted, reactive, ref, watch, computed } from "vue";
 import { getPost } from "@/services/editor";
 
 const showDummyData = ref(true);
@@ -68,6 +68,94 @@ const defaultStyleSettings = ref([
         classes: "border-b my-4",
     },
     {
+        type: "select",
+        name: "animation",
+        text: "Animation",
+        value: "none",
+        options: ["none",
+            "slide_up_fade_in",
+            "slide_down_fade_in",
+            "slide_left_fade_in",
+            "slide_right_fade_in",
+            "clip_in",
+            "zoom_in",
+            "zoom_out",
+            "zoom_in_up",
+            "zoom_in_down",
+            "zoom_in_left",
+            "zoom_in_right",
+            "zoom_out_up",
+            "zoom_out_down",
+            "zoom_out_left",
+            "zoom_out_right",
+            "flip_left",
+            "flip_right",
+            "flip_up",
+            "flip_down"],
+        classes: "mt-4"
+    },
+    {
+        type: "selection_option",
+        name: "animation_speed",
+        text: "Animation Speed",
+        value: "slow",
+        options: {
+            slow : {
+                text: "Slow",
+                value: "slow"
+            },
+            medium : {
+                text: "Medium",
+                value: "medium"
+            },
+            fast : {
+                text: "Fast",
+                value: "fast"
+            },
+        },
+        classes: "mt-4"
+    },
+    {
+        type: "select",
+        name: "animation_delay",
+        text: "Animation Delay",
+        value: "none",
+        options: ["none",
+            "100ms",
+            "200ms",
+            "300ms",
+            "400ms",
+            "500ms",],
+        classes: "mt-4"
+    },
+    {
+        type: "select",
+        name: "card_animation",
+        text: "Card Animation",
+        value: "none",
+        options: ["none",
+            "slide_up_fade_in",
+            "slide_down_fade_in",
+            "slide_left_fade_in",
+            "slide_right_fade_in",
+            "clip_in",
+            "zoom_in",
+            "zoom_out",
+            "zoom_in_up",
+            "zoom_in_down",
+            "zoom_in_left",
+            "zoom_in_right",
+            "zoom_out_up",
+            "zoom_out_down",
+            "zoom_out_left",
+            "zoom_out_right",
+            "flip_left",
+            "flip_right",
+            "flip_up",
+            "flip_down"],
+        classes: "mt-4"
+    },
+    {
         name: "custom_css",
         type: "custom_css",
         text: "Custom CSS",
@@ -84,6 +172,10 @@ interface PropsInterface {
 }
 interface Style {
     buttonType: string;
+    animation: string;
+    animationSpeed: string;
+    animationDelay: string;
+    cardAnimation: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -93,24 +185,46 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     layout_settings: null,
     style_settings: null,
 });
+
+// Helper function to safely get values from props
+const getPropValue = (type: 'layout' | 'style', index: number, option?: string) => {
+    const settings = type === 'layout' ? props.layout_settings : props.style_settings;
+    if (!settings || !settings[index]) return null;
+    
+    if (option && settings[index].options) {
+        return settings[index].options[option]?.value;
+    }
+    return settings[index].value;
+};
+
 const postsData = ref([]);
 const styles = reactive<Style>({
-    buttonType:
-        props.style_settings &&
-        props.style_settings[0] &&
-        props.style_settings[0].value
-            ? props.style_settings[0].value
-            : "filled",
+    buttonType: getPropValue('style', 0) || "filled",
+    animation: getPropValue('style', 1) || "none",
+    animationSpeed: getPropValue('style', 2) || "slow",
+    animationDelay: getPropValue('style', 3) || "none",
+    cardAnimation: getPropValue('style', 4) || "none",
 });
+
+// Computed properties for layout values
+const title = computed(() => getPropValue('layout', 0));
+const description = computed(() => getPropValue('layout', 1));
+const readMoreLabel = computed(() => getPropValue('layout', 3));
+const buttonLabel = computed(() => getPropValue('layout', 4));
+const buttonUrl = computed(() => getPropValue('layout', 5) || 'javascript:void(0);');
+const customStyle = computed(() => getPropValue('style', 1));
+const buttonType = computed(() => props.style_settings?.[0]?.value === 'filled' 
+    ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+    : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
+);
 
 watch(props, () => {
     showDummyData.value = false;
-    styles.buttonType =
-        props.style_settings &&
-        props.style_settings[0] &&
-        props.style_settings[0].value
-            ? props.style_settings[0].value
-            : "filled";
+    styles.buttonType = getPropValue('style', 0) || "filled";
+    styles.animation = getPropValue('style', 1) || "none";
+    styles.animationSpeed = getPropValue('style', 2) || "slow";
+    styles.animationDelay = getPropValue('style', 3) || "none";
+    styles.cardAnimation = getPropValue('style', 4) || "none";
     getPostsData();
 }, { deep: true });
 
@@ -144,34 +258,39 @@ const getPostsData = async () => {
 </script>
 <template>
     <component :is="'style'">
-        {{ props.style_settings[1] ? props.style_settings[1].value : "" }}
+        {{ customStyle }}
     </component>
     <div class="m-[var(--section-spacing)] relative blog-section">
         <h2
             class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
-            v-if="
-                props.layout_settings &&
-                props.layout_settings[0] &&
-                props.layout_settings[0].value
-            "
+            :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+            :style="styles.animation !== 'none' ? {
+                '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
+            } : {}"
+            v-if="title"
         >
-            {{ props.layout_settings[0].value }}
+            {{ title }}
         </h2>
         <p
             class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))] section-description max-w-[870px] mx-auto"
-            v-if="
-                props.layout_settings &&
-                props.layout_settings[1] &&
-                props.layout_settings[1].value
-            "
+            :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+            :style="styles.animation !== 'none' ? {
+                '--animation-delay': `${parseFloat(styles.animationDelay)*1}ms`
+            } : {}"
+            v-if="description"
         >
-            {{ props.layout_settings[1].value }}
+            {{ description }}
         </p>
         <div
             class="container-1320 mx-auto grid md:grid-cols-2 gap-5 md:gap-8 lg:gap-14 mt-8 md:mt-14"
         >
             <template v-if="showDummyData">
-                <div class="">
+                <div class=""
+                :class="[styles.cardAnimation !== 'none' ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                :style="styles.cardAnimation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*2}ms`
+                } : {}"
+                >
                     <div class=" ">
                         <figure class="elative blog-thumbnail">
                             <img
@@ -217,6 +336,10 @@ const getPostsData = async () => {
                 <div class="space-y-8">
                     <div
                         class="flex items-center"
+                        :class="[styles.cardAnimation !== 'none' ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                        :style="styles.cardAnimation !== 'none' ? {
+                            '--animation-delay': `${parseFloat(styles.animationDelay)*(index+3)}ms`
+                        } : {}"
                         v-for="(i, index) in 4"
                         :key="i"
                     >
@@ -260,7 +383,12 @@ const getPostsData = async () => {
             </template>
             <template v-else>
                 <div class="" v-if="postsData.length > 0">
-                    <div class=" ">
+                    <div class=""
+                    :class="[styles.cardAnimation !== 'none' ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                    :style="styles.cardAnimation !== 'none' ? {
+                        '--animation-delay': `${parseFloat(styles.animationDelay)*2}ms`
+                    } : {}"
+                    >
                         <figure class="relative blog-thumbnail">
                             <img
                                 :src="postsData[0].featured_image"
@@ -311,7 +439,12 @@ const getPostsData = async () => {
                 </div>
                 <div class="space-y-6 sm:space-y-8">
                     <template v-for="(post, index) in postsData" :key="index">
-                        <div class="flex items-center" v-if="index !== 0">
+                        <div class="flex items-center"
+                        :class="[styles.cardAnimation !== 'none' ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                        :style="styles.cardAnimation !== 'none' ? {
+                            '--animation-delay': `${parseFloat(styles.animationDelay)*(index+2)}ms`
+                        } : {}"
+                        >
                             <figure
                                 class="max-w-[150px] sm:max-w-[202px] h-[135px] rounded-2xl overflow-hidden blog-thumbnail"
                                 :class="post.featured_image ? '' : 'w-full  '"
@@ -372,35 +505,15 @@ const getPostsData = async () => {
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
                 class="inline-block group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
-                :class="
-                    props.style_settings &&
-                    props.style_settings[0] &&
-                    props.style_settings[0].value &&
-                    props.style_settings[0].value == 'filled'
-                        ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
-                        : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
-                "
-                :target="
-                    props.layout_settings &&
-                    props.layout_settings[5] &&
-                    props.layout_settings[5].value
-                        ? '_blank'
-                        : '_self'
-                "
-                v-if="
-                    props.layout_settings &&
-                    props.layout_settings[4] &&
-                    props.layout_settings[4].value
-                "
-                :href="
-                    props.layout_settings &&
-                    props.layout_settings[5] &&
-                    props.layout_settings[5].value
-                        ? props.layout_settings[5].value
-                        : 'javascript:void(0);'
-                "
+                :class="[buttonType, styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '']"
+                :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)}ms`
+                } : {}"
+                :target="buttonUrl !== 'javascript:void(0);' ? '_blank' : '_self'"
+                v-if="buttonLabel"
+                :href="buttonUrl"
             >
-                {{ props.layout_settings[4].value }}
+                {{ buttonLabel }}
             </a>
         </div>
     </div>

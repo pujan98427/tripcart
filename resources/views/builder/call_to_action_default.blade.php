@@ -23,12 +23,16 @@
     }
 </style>
 
-@if ($style_settings && $style_settings[2] && $style_settings[2]->value)
+@if ($style_settings && $style_settings[5] && $style_settings[5]->value)
     <style>
-        {{ $style_settings[2]->value }}
+        {{ $style_settings[5]->value }}
     </style>
 @endif
-
+@php
+    $animation = $style_settings && $style_settings[2] && $style_settings[2]->value ? $style_settings[2]->value : "none";
+    $animationSpeed = $style_settings && $style_settings[3] && $style_settings[3]->value ? $style_settings[3]->value : "slow";
+    $animationDelay = $style_settings && $style_settings[4] && $style_settings[4]->value ? floatval($style_settings[4]->value) : 0;
+@endphp
 <div
     id="userBlockLayout-{{ $componentIndex }}"
     class="container-1320 mx-auto cta"
@@ -49,7 +53,9 @@
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[874px] cta-alignment" style="">
                         @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value )
-                            <h2 class="text-tc_4xl md:[font-size:var(--titleFontSize,40px)] text-[rgb(var(--white-color))] cta-title" >
+                            <h2 class="text-tc_4xl md:[font-size:var(--titleFontSize,40px)] text-[rgb(var(--white-color))] cta-title {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}" 
+                                @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*0 }}ms;" @endif
+                            >
                                 {{ $layout_settings[2]->value }}
                             </h2>
                         @endif
@@ -57,7 +63,8 @@
                             @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
                             
                                 <p
-                                    class="description  textarea-content  text-tc_sm md:[font-size:var(--descriptionFontSize,18px)] mt-6 text-[rgb(var(--white-color))]"
+                                    class="description  textarea-content  text-tc_sm md:[font-size:var(--descriptionFontSize,18px)] mt-6 text-[rgb(var(--white-color))] {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                                    @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*1 }}ms;" @endif
                                 >
                                     {!! nl2br(e($layout_settings[3]->value)) !!}
                                 </p>
@@ -65,9 +72,11 @@
                         
                     
                         @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-                            <x-button link="true" href="{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value :'javascript:void(0);'}}" outline="true" class=" inline-block mt-8 py-3.5 px-6 !border-none [&:not(:hover)]:!text-[rgb(var(--base-color-80))] cta-btn">
-                                {{ $layout_settings[4]->value }}
-                            </x-button>
+                            @if ($animation != 'none') <div class="{{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}" @if ($animation != 'none') style="--animation-delay: {{ $animationDelay }}ms;" @endif> @endif
+                                <x-button link="true" href="{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value :'javascript:void(0);'}}" outline="true" class=" inline-block mt-8 py-3.5 px-6 !border-none [&:not(:hover)]:!text-[rgb(var(--base-color-80))] cta-btn">
+                                    {{ $layout_settings[4]->value }}
+                                </x-button>
+                            @if ($animation != 'none') </div> @endif
                         @endif
                     </div>
                 </div>
