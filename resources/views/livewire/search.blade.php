@@ -546,8 +546,8 @@
                             </div>
                                 <select wire:change="setSorting($event.target.value)" aria-label="trip sorting"
                                     class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded hidden min-[1201px]:block max-w-[260px]">
-                                    <option value="created_at,desc"
-                                        {{ $sorting === 'created_at,desc' ? 'selected' : '' }}>
+                                    <option value="published_on,desc"
+                                        {{ $sorting === 'published_on,desc' ? 'selected' : '' }}>
                                         {{ $translations['Latest'] }}
                                     </option>
                                     <option value="name,asc" {{ $sorting === 'name,asc' ? 'selected' : '' }}>
@@ -962,8 +962,8 @@
                             @if ($trips->total() > 0)
                                 <select wire:change="setSorting($event.target.value)" aria-label="trip sorting"
                                     class="sass-ui trip-filter text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl block lg:hidden max-w-[260px]">
-                                    <option value="created_at,desc"
-                                        {{ $sorting === 'created_at,desc' ? 'selected' : '' }}>
+                                    <option value="published_on,desc"
+                                        {{ $sorting === 'published_on,desc' ? 'selected' : '' }}>
                                         {{ $translations['Latest'] }}
                                     </option>
                                     <option value="name,asc" {{ $sorting === 'name,asc' ? 'selected' : '' }}>
