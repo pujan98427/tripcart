@@ -42,7 +42,7 @@
                         <a
                         target="_blank"
                         class="group-hover:opacity-80"
-                        href="https://api.whatsapp.com/send?phone={{ $this->contact_phone }}"
+                        href="https://api.whatsapp.com/send?phone={{ $this->whatsapp_number }}"
                         aria-label="Contact Number"
                     >
                             {{ $this->contact_phone }}
