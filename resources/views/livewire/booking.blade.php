@@ -111,7 +111,6 @@
                 bookings = Object.values(@json($bookings));
             }
             let booking = null;
-            console.log(bookings);
 
             if(bookings){
                 booking = bookings.find(b => b.slug === bookingSlug) || null;
@@ -168,7 +167,6 @@
                 },
                 showAuthorizeNetForm() {
                     document.querySelector('#AcceptUI').click();
-                    console.log('clicked');
                 },
                 showRazorPayForm() {
                     const currencyExponents = {
