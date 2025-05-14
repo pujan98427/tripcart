@@ -118,7 +118,11 @@ class PriceCategoryController extends Controller
             return ApiResponse::error(message: 'Price category not found');
         }
 
-        $category->delete();
+        try {
+            $category->delete();
+        }catch (\Exception $exception){
+            return ApiResponse::error(message: 'Cannot delete this category, it is used in trip price', statusCode: 400);
+        }
         return ApiResponse::noContent();
     }
 }
