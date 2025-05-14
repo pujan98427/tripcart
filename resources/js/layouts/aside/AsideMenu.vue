@@ -311,6 +311,12 @@ const allMenuItems = [
     },
     {
         type: "LEVEL_1",
+        label: "Reusable Blocks",
+        icon: FileCheckSvg,
+        to: { name: "reusable-block" },
+    },
+    {
+        type: "LEVEL_1",
         label: "Media",
         icon: MediaSvg,
         to: { name: "media" },
