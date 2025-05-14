@@ -176,13 +176,13 @@ const getCategory = async () => {
                     <div class="flex-1">
                         <IconList
                             v-model="customTourCategory.icon"
-                            class="rounded-lg w-full twelve-cols"
+                            class="rounded-lg w-full text-sm twelve-cols"
                         />
                     </div>
                 </div>
                     <form class="space-y-6" @submit.prevent="saveCategory">
                         <div
-                            class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                            class="text-left mt-6 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
                             <table class="w-full rounded-lg">
                                 <thead class="w-full">

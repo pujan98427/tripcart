@@ -216,7 +216,6 @@ class TripFrontController extends Controller
 
                     $isItineraryInfoEnabled  = Feature::where(['agency_id' => $agency->id, 'is_itinerary_info_enabled' => true])->exists();
                     $tourTabs = $this->getTourTabs();
-
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
                         'pageable'            => $pagable,
@@ -279,7 +278,8 @@ class TripFrontController extends Controller
                         "altitudeChart"       => $altitudeChart,
                         "whatsapp_info"       => $whatsapp_info,
                         "is_itinerary_info_enabled" => $isItineraryInfoEnabled,
-                        "tourTabs"            => $tourTabs
+                        "tourTabs"            => $tourTabs,
+                        "customCategory"      => $trip['customCategory'] ?? []
                     ]);
                 }
             }

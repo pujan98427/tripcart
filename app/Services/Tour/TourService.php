@@ -61,7 +61,8 @@ class TourService
             },
             'predefinedExcludes'=>function($query){
                 $query->orderBy('order');
-            }
+            },
+            'customCategory.customTourCategory:id,title,icon',
             ]);
     }
 
