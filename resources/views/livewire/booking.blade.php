@@ -132,9 +132,9 @@
                         Livewire.dispatch('updateBookingDetails', {booking: booking});
                     }
                 },
-                selectedBooking: "",
-                selectedBookingTab: 0,
                 // singleBooking: false,
+                selectedBooking: "",
+                selectedBookingTab: 0, // Default to first tab
                 statusTranslations: {!! json_encode([
                 'Partial Paid' => $translations['Partial Paid'] ?? 'Partial Paid',
                 'Completed' => $translations['Completed'] ?? 'Completed',
