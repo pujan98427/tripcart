@@ -218,7 +218,7 @@ const getCategory = async () => {
                                             >
                                                 <Input
                                                     class="min-w-[200px]"
-                                                    placeholder="Enter category title"
+                                                    placeholder="Enter filter title"
                                                     v-model="subCategory.title"
                                                 />
                                             </td>
