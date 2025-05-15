@@ -306,7 +306,7 @@ onBeforeUnmount(() => {
                 <label
                     class="text-sm font-medium text-base-100"
                     for="package_type"
-                >Select Primary Pricing Category</label
+                >Select Primary Price Category</label
                 >
                 <span
                     class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"

@@ -130,7 +130,7 @@ class CheckoutController extends Controller
                 ->select("trip_date_prices.*")
                 ->where('trip_package_id', $tripPackage->id ?? null)
                 ->orderByRaw("CASE WHEN ${prefix}trip_date_prices.trip_price_category_id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
-                ->orderByDesc('trip_price_categories.created_at')->where('trip_package_id', $tripPackage->id ?? null)
+                ->orderBy('trip_price_categories.created_at')
                 ->with('groupDiscounts');
             }])
             ->where('trip_id', $trip->id)
