@@ -88,14 +88,14 @@ const confirmDelete = async (): Promise<void> => {
                     <div
                         class="flex items-center justify-between gap-4"
                     >
-                        <h2 class="text-3xl">Custom Category</h2>
+                        <h2 class="text-3xl">Custom Filter</h2>
 
                         <Button
                             classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                             @click="addNewCategory"
                         >
                             <span class="inline-flex"><AddSvg /></span>
-                            Add New Category
+                            Add New Filter
                         </Button>
                     </div>
                 </div>
