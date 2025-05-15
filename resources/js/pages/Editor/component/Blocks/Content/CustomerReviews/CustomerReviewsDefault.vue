@@ -87,7 +87,7 @@ const styles = reactive<Style>({
     animationDelay: getPropValue("style", 7) || 0,
     cardAnimation: getPropValue("style", 8) || "none",
 });
-console.log(props.style_settings);
+
 const layouts = reactive<Layout>({
     noOfReviews: getPropValue("layout", 3) || 6,
     reviewsPlatform: getPropValue("layout", 2) || [],

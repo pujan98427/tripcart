@@ -841,57 +841,68 @@ const initializeScrollAnimations = () => {
     if (!iframe) return;
 
     const processIframeContent = () => {
-        const iframeDocument = iframe.contentDocument || iframe.contentWindow.document;
+        const iframeDocument = iframe.contentDocument || iframe.contentWindow?.document;
         if (!iframeDocument) {
             console.warn("Unable to access iframe content.");
             return;
         }
         
         const animationClasses = ['[class*="animation"]', ".clipIn"];
+        let observer: IntersectionObserver | null = null;
 
-        function scrollTrigger(selector: string[], options: IntersectionObserverInit = {}) {
+        function createObserver() {
+            if (observer) {
+                observer.disconnect();
+            }
+
+            observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting && !entry.target.classList.contains("animate-visible")) {
+                        entry.target.classList.add("animate-visible");
+                        // Unobserve after animation is triggered
+                        observer?.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px 0px -10% 0px',
+                threshold: 0
+            });
+
+            return observer;
+        }
+
+        function observeElements() {
             const elements: Element[] = [];
-            selector.forEach((selector) => {
+            animationClasses.forEach(selector => {
                 const els = iframeDocument.querySelectorAll(selector);
-                console.debug(els);
-                if (els) {
+                if (els.length) {
                     elements.push(...Array.from(els));
                 }
             });
 
-            elements.forEach((el) => {
-                addObserver(el, options);
-            });
+            if (!elements.length) return;
+
+            const currentObserver = createObserver();
+            elements.forEach(el => currentObserver?.observe(el));
         }
 
-        function addObserver(el: Element, options: IntersectionObserverInit) {
-            if (!("IntersectionObserver" in window)) {
-                el.classList.add("animate-visible");
-                return;
+        // Initial observation
+        observeElements();
+
+        // Return cleanup function
+        return () => {
+            if (observer) {
+                observer.disconnect();
+                observer = null;
             }
-            let observer = new IntersectionObserver((entries, observer) => {
-                    entries.forEach((entry) => {
-                    if (entry.isIntersecting && !entry.target.classList.contains("animate-visible")) {
-                        entry.target.classList.add("animate-visible");
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, options);
-            observer.observe(el);
-        }
+        };
+    };
 
-        scrollTrigger(animationClasses, {
-            rootMargin: '0px 0px -10% 0px',
-            threshold: 0
-        });
-    }
-
-    
     // Wait until the iframe is fully loaded before trying to access its content
     if (iframe.contentDocument?.readyState === "complete") {
-    processIframeContent();
+        return processIframeContent();
     } else {
-        iframe.onload = processIframeContent;
+        iframe.onload = () => processIframeContent();
     }
 };
 
@@ -916,6 +927,8 @@ const setupIframeObserver = () => {
     ) as HTMLIFrameElement | null;
     if (!iframe) return;
 
+    let cleanupAnimationObserver: (() => void) | null = null;
+
     const setupObserver = () => {
         const iframeDocument = iframe.contentDocument || iframe.contentWindow?.document;
         if (!iframeDocument?.body) {
@@ -930,14 +943,22 @@ const setupIframeObserver = () => {
             iframeMutationObserver.disconnect();
         }
 
+        // Cleanup previous animation observer if it exists
+        if (cleanupAnimationObserver) {
+            cleanupAnimationObserver();
+        }
+
         // Options for the observer (watch for additions/removals of nodes, attribute changes in the subtree)
         const config = { childList: true, subtree: true, attributes: true };
 
         // Callback function to execute when mutations are observed
         const callback = (mutationsList: MutationRecord[], observer: MutationObserver) => {
-            // We only need to know that *something* changed, so we re-initialize.
-            // Debounce or throttle this if it causes performance issues
-            initializeScrollAnimations();
+            // Cleanup previous animation observer
+            if (cleanupAnimationObserver) {
+                cleanupAnimationObserver();
+            }
+            // Initialize new animation observer
+            cleanupAnimationObserver = initializeScrollAnimations();
         };
 
         // Create an observer instance linked to the callback function
@@ -945,6 +966,9 @@ const setupIframeObserver = () => {
 
         // Start observing the target node for configured mutations
         iframeMutationObserver.observe(iframeDocument.body, config);
+
+        // Initialize initial animation observer
+        cleanupAnimationObserver = initializeScrollAnimations();
     };
 
     // Wait for the iframe to load before setting up the observer
