@@ -121,7 +121,7 @@ class PriceCategoryController extends Controller
         try {
             $category->delete();
         }catch (\Exception $exception){
-            return ApiResponse::error(message: 'Cannot delete this category, it is used in trip price', statusCode: 400);
+            return ApiResponse::error(message: "Can't delete this category. It is currently set as the primary price category for one or more tours in your listing.", statusCode: 400);
         }
         return ApiResponse::noContent();
     }
