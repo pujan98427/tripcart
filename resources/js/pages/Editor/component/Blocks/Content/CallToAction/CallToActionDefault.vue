@@ -56,7 +56,7 @@ const title = computed(() => getPropValue('layout', 2));
 const description = computed(() => getPropValue('layout', 3));
 const buttonText = computed(() => getPropValue('layout', 4));
 const buttonLink = computed(() => getPropValue('layout', 5) || 'javascript:void(0);');
-const customStyle = computed(() => getPropValue('style', 2));
+const customStyle = computed(() => getPropValue('style', 5));
 
 watch(props, () => {
     styles.textAlignment = getPropValue('style', 0) || "center";

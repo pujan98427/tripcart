@@ -27,7 +27,7 @@
         <div class="container-1320 mx-auto">
             @if (getSetting($layout_settings, 0))
             <h2 
-                class="text-center text-tc_5xl section-title max-w-[870px] mx-auto !text-[var(--textColor)] {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}" 
+                class="text-center text-tc_5xl section-title max-w-[870px] mx-auto text-[var(--textColor)] {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}" 
                 @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*0 }}ms;" @endif
             >
                 {{ getSetting($layout_settings, 0) }}
@@ -53,7 +53,7 @@
                     class="overflow-hidden {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
                     @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*2 }}ms;" @endif
                 >
-                    <div class="flex gap-3 space-x-1 rounded-[60px] bg-[#FAFAFB] border border-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto">
+                    <div class="review-tabs flex gap-3 space-x-1 rounded-[60px] bg-[#FAFAFB] border border-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto">
                         @foreach ($reviews as $key => $review)
                         <button x-on:click="selectedTab = '{{ $key }}'" x-bind:aria-selected="selectedTab === '{{ $key }}'" x-bind:tabindex="selectedTab === '{{ $key }}' ? '0' : '-1'" x-bind:class="selectedTab === '{{ $key }}' ? 'bg-white shadow-2 text-[rgb(var(--base-color-100))]' : 'text-[rgba(var(--base-color-100),0.5)] hover:bg-white hover:shadow-2 hover:text-[rgb(var(--base-color-100))]'" class="snap-center whitespace-nowrap w-full rounded-[60px] py-2 px-4 text-sm flex items-center justify-center gap-2 focus:bg-white" type="button" role="tab" aria-controls="tabpanel{{ $key }}">
                             @if ($key == "Google")
@@ -115,7 +115,7 @@
                         id="tabpanel{{ $key }}"
                         role="tabpanel"
                         aria-label="tab{{ $key }}"
-                        class="relative w-full overflow-hidden">
+                        class="relative w-full overflow-hidden tabpanel-{{ $key }}">
                         <!-- Previous button -->
                         <button x-show="slides.length > 1" type="button" class="sm:hidden  h-[calc(100%-32px)] absolute outline-none btn-prev -left-0 top-0 z-[1] flex w-8 text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center" aria-label="previous slide" x-on:click="previous()">
                             <span
@@ -145,7 +145,7 @@
                                     class="sm:!block {{ $cardAnimation == 'none' ? '' : $cardAnimation . '-animation' }} {{ $cardAnimation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
                                     x-bind:style="cardAnimation !== 'none' ? '--animation-delay: ' + (animationDelay * (index + 2)) + 'ms' : ''"
                                 >
-                                    <div class="p-8 sm:p-6 bg-white border border-[rgb(var(--base-color-30))] rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]">
+                                    <div class="review-item p-8 sm:p-6 bg-white border border-[rgb(var(--base-color-30))] rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]">
                                         <div class="flex gap-3 items-center">
                                             <img :src="item.user_avatar" alt="avatar" class="rounded-full w-12 h-12 aspect-square" loading="lazy" width="48" height="48">
                                             <div class="flex flex-col gap-0.5">
