@@ -1,6 +1,6 @@
 [class*="-animation"]:not(.clip_in-animation) {
-    --ease: cubic-bezier(0.25, 0.1, 0, 1);
-    --ease-in-out: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.6, 1);
     transition-property: opacity, transform, filter;
     transition-duration: var(--animation-duration, 1s);
     animation-duration: var(--animation-duration, 1s);
@@ -8,9 +8,10 @@
     animation-iteration-count: 1;
     animation-fill-mode: forwards;
     opacity: 0;
+    will-change: transform, opacity;
 }
 
-@media screen and (min-width: 420px) {
+@media screen and (min-width: 768px) {
     [class*="-animation"]:not(.clip_in-animation) {
         animation-delay: var(--animation-delay, 0.2s);
     }

@@ -1284,3 +1284,17 @@ if (!function_exists('getExchangeRate')) {
         return $exchangeRate;
     }
 }
+
+if (!function_exists('getSetting')) {
+    function getSetting($settings, $index, $option = null, $default = null) {
+        if (!$settings || !isset($settings[$index])) {
+            return $default;
+        }
+        
+        if ($option && isset($settings[$index]->options->$option)) {
+            return $settings[$index]->options->$option->value;
+        }
+        
+        return $settings[$index]->value ?? $default;
+    }
+}

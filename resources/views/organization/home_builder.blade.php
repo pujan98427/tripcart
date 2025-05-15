@@ -59,42 +59,37 @@
 @endsection
 @push('scripts')
 <script>
-    const animationClasses = ['[class*="animation"]', ".clipIn"];
-
+    const animationClasses = ['[class*="animation"]'];
+    
     function scrollTrigger(selector, options = {}) {
-    const elements = [];
-    selector.forEach((selector) => {
-        const els = document.querySelectorAll(selector);
-        if (els) {
-            elements.push(...Array.from(els));
-        }
-    });
-
-    elements.forEach((el) => {
-        addObserver(el, options);
-    });
-    }
-
-    function addObserver(el, options) {
-        if (!("IntersectionObserver" in window)) {
-            entry.target.classList.add("animate-visible");
-            return;
-        }
-        let observer = new IntersectionObserver((entries, observer) => {
+        // Since we only have one selector, we can use it directly
+        const elements = document.querySelectorAll(selector[0]);
+        
+        if (!elements.length) return;
+        
+        // Create a single observer for all elements
+        const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting && !entry.target.classList.contains("animate-visible")) {
                     entry.target.classList.add("animate-visible");
+                    // Unobserve after animation is triggered
                     observer.unobserve(entry.target);
                 }
             });
-        }, options);
-        observer.observe(el);
+        }, {
+            ...options,
+            // Add a small delay to batch process entries
+            rootMargin: '0px 0px -10% 0px',
+            threshold: 0
+        });
+
+        // Observe all elements at once
+        elements.forEach(el => observer.observe(el));
     }
 
-    scrollTrigger(animationClasses, {
-        rootMargin: '0px 0px -10% 0px',
-        threshold: 0
+    // Add a small delay before initializing to ensure DOM is ready
+    requestAnimationFrame(() => {
+        scrollTrigger(animationClasses);
     });
-
 </script>
 @endpush
