@@ -179,6 +179,7 @@
             prices: {},
             datePricesFlatMap: [],
             tripPriceGroupDiscounts: @json($groupDiscounts),
+            packageWisePriceCategories:@json($packageWisePriceCategories),
             getFormattedPrice(year, month, day) {
                 const formattedMonth = ('0' + month).slice(-2);
                 const formattedDay = ('0' + day).slice(-2);
@@ -383,7 +384,6 @@
             // Method to handle package change
             handlePackageChange(package) {
                 if (package) {
-
                     this.selectedTripPackageSlug = package.slug;
                     // Update datePricesFlatMap with the new package pricing
                     this.datePricesFlatMap = dates.flatMap((date) => date).map(item => ({
@@ -412,6 +412,10 @@
 
                     // Re-dispatch date data to ensure UI updates
                     this.dispatchData();
+
+                    this.$dispatch('package-changed', {
+                        categories: this.packageWisePriceCategories[package.slug]
+                    });
                 }
             },
         };
