@@ -56,7 +56,7 @@ const title = computed(() => getPropValue('layout', 3));
 const description = computed(() => getPropValue('layout', 4));
 const buttonText = computed(() => getPropValue('layout', 5));
 const buttonUrl = computed(() => getPropValue('layout', 6) || 'javascript:void(0);');
-const customStyle = computed(() => getPropValue('style', 3) || '');
+const customStyle = computed(() => getPropValue('style', 7) || '');
 const isFilledButton = computed(() => styles.buttonType === 'filled');
 
 watch(props, () => {

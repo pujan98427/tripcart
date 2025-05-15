@@ -84,9 +84,8 @@
                     <h1 class="text-tc_5xl trip-title">{{ $tripTitle }}</h1>
 
                     {{-- Trip Info Section --}}
-
                     <div class="mb-10">
-                        <livewire:trip-info :tripInfos="$tripInfos" :tripType="$tripType" :hours="$hours" :minutes="$minutes" />
+                        <livewire:trip-info :tripInfos="$tripInfos" :tripType="$tripType" :hours="$hours" :minutes="$minutes" :customCategory="$customCategory" />
                         <div class="lg:hidden mt-6">
                             <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
                                 :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"

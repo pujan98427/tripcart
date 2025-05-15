@@ -299,7 +299,7 @@ function changeTab(index: number) {
                         v-if="layouts.reviewsPlatform.length > 1"
                     >
                         <TabList
-                            class="flex gap-3 space-x-1 rounded-[60px] bg-[#FAFAFB] border border-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto small-scroll small-v-scroll"
+                            class="review-tabs flex gap-3 space-x-1 rounded-[60px] bg-[#FAFAFB] border border-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto small-scroll small-v-scroll"
                         >
                             <Tab
                                 v-for="platformReview in Object.keys(
@@ -349,7 +349,7 @@ function changeTab(index: number) {
                                 platformReviews,
                             )"
                             :key="idx"
-                            :class="['relative w-full overflow-hidden']"
+                            :class="['relative w-full overflow-hidden', 'tabpanel-' + platformReview[0]]"
                         >
                             <!-- Previous button -->
                             <button
@@ -408,7 +408,7 @@ function changeTab(index: number) {
                                         ]"
                                     >
                                         <div
-                                            class="p-8 sm:p-6 bg-white border border-[rgb(var(--base-color-30))] rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]"
+                                            class="review-item p-8 sm:p-6 bg-white border border-[rgb(var(--base-color-30))] rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]"
                                         >
                                             <div
                                                 class="flex gap-3 items-center"

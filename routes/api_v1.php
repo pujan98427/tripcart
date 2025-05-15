@@ -177,6 +177,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::post('check-connection', [AgencyController::class, 'checkConnection']);
     Route::put('domain', [AgencyController::class, 'updateDomain']);
     Route::post('switch-agency', [AgencyController::class, 'switchAgency']);
+    Route::post('remove-agency', [AgencyController::class, 'removeAgency']);
     Route::post('toggle-site-password', [AgencyController::class, 'toggleSitePassword']);
 
     // Currency New API

@@ -63,7 +63,7 @@
                             @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
                             
                                 <p
-                                    class="description  textarea-content  text-tc_sm md:[font-size:var(--descriptionFontSize,18px)] mt-6 text-[rgb(var(--white-color))] {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                                    class="cta-description  textarea-content  text-tc_sm md:[font-size:var(--descriptionFontSize,18px)] mt-6 text-[rgb(var(--white-color))] {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
                                     @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*1 }}ms;" @endif
                                 >
                                     {!! nl2br(e($layout_settings[3]->value)) !!}

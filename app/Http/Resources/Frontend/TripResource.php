@@ -185,6 +185,7 @@ class TripResource extends JsonResource
             'tour_label'         => $this->tour_label,
             'altitude_chart_desc' => $this->altitude_chart_desc,
             'primary_trip_price_category_id' => $this->primary_trip_price_category_id,
+            'customCategory'     => $this->customCategory->groupBy('customTourCategory.title'),
         ];
     }
 
