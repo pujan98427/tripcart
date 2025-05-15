@@ -82,3 +82,7 @@ export async function oAuthLogin(provider) {
 export async function switchAgency(payload) {
     return await Api().post("/switch-agency", payload);
 }
+
+export async function removeAgency() {
+    return await Api().post("/remove-agency");
+}
