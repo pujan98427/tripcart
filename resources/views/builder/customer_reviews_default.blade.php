@@ -115,7 +115,7 @@
                         id="tabpanel{{ $key }}"
                         role="tabpanel"
                         aria-label="tab{{ $key }}"
-                        class="relative w-full overflow-hidden">
+                        class="relative w-full overflow-hidden tabpanel-{{ $key }}">
                         <!-- Previous button -->
                         <button x-show="slides.length > 1" type="button" class="sm:hidden  h-[calc(100%-32px)] absolute outline-none btn-prev -left-0 top-0 z-[1] flex w-8 text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center" aria-label="previous slide" x-on:click="previous()">
                             <span

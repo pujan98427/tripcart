@@ -349,7 +349,7 @@ function changeTab(index: number) {
                                 platformReviews,
                             )"
                             :key="idx"
-                            :class="['relative w-full overflow-hidden']"
+                            :class="['relative w-full overflow-hidden', 'tabpanel-' + platformReview[0]]"
                         >
                             <!-- Previous button -->
                             <button
