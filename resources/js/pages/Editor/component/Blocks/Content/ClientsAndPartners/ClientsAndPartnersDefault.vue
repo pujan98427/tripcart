@@ -45,7 +45,7 @@ const styles = reactive<Styles>({
 // Computed properties for layout values
 const title = computed(() => getPropValue('layout', 0));
 const partners = computed(() => props.layout_settings?.[1]?.features || []);
-const customStyle = computed(() => getPropValue('style', 1));
+const customStyle = computed(() => getPropValue('style', 5));
 
 watch(props, () => {
     styles.titleFontSize = getPropValue('style', 0, 'title') ? getPropValue('style', 0, 'title') + 'px' : '16px';

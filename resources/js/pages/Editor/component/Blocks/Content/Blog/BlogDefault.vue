@@ -237,7 +237,7 @@ const description = computed(() => getPropValue('layout', 1));
 const readMoreLabel = computed(() => getPropValue('layout', 3));
 const buttonLabel = computed(() => getPropValue('layout', 4));
 const buttonUrl = computed(() => getPropValue('layout', 5) || 'javascript:void(0);');
-const customStyle = computed(() => getPropValue('style', 1));
+const customStyle = computed(() => getPropValue('style', 5));
 const buttonType = computed(() => props.style_settings?.[0]?.value === 'filled' 
     ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
     : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
