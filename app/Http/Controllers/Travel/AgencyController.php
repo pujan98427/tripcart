@@ -648,16 +648,18 @@ class AgencyController extends Controller
     public function removeAgency()
     {
         $agency = userAgency();
-        if ($agency->id == auth()->user()->agency_id) {
-            $user_agency = UserAgency::where('user_id', auth()->user()->id)->first();
-            if ($user_agency) {
-                $authUser = auth()->user();
-                $authUser->agency_id = $user_agency->agency_id ?: null;
-                $authUser->save();
+        if($agency){
+            if ($agency->id == auth()->user()->agency_id) {
+                $user_agency = UserAgency::where('user_id', auth()->user()->id)->first();
+                if ($user_agency) {
+                    $authUser = auth()->user();
+                    $authUser->agency_id = $user_agency->agency_id ?: null;
+                    $authUser->save();
+                }
+                DB::table('agencies')->where('id', $agency->id)->delete();
+                return ApiResponse::success([], 'Agency removed successfully');
             }
-            DB::table('agencies')->where('id', $agency->id)->delete();
-            return ApiResponse::success([], 'Agency removed successfully');
         }
-        return ApiResponse::error([], 'Agency not found');
+        return ApiResponse::success([], 'Agency not found');
     }
 }

@@ -39,7 +39,7 @@ const logOut = async () => {
 };
 const back = async () => {
     if(agencies?.value?.length){
-        const agency_response = await removeAgency();
+        await removeAgency();
         if(agencies.value.length==1){
             const response = await switchAgency({agency_id:agencies.value[0].id});
             if (response) {
