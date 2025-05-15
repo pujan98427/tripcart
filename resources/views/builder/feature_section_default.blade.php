@@ -5,9 +5,9 @@
     }
 </style>
 
-@if ($style_settings && $style_settings[1] && $style_settings[1]->value)
+@if ($style_settings && $style_settings[5] && $style_settings[5]->value)
     <style>
-        {{ $style_settings[1]->value }}
+        {{ $style_settings[5]->value }}
     </style>
 @endif
 
