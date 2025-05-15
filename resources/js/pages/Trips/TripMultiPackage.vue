@@ -267,6 +267,33 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
     let priceMaxPax = Number(priceCategory.max_pax);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
 
+    // Add dynamic min/max constraints for max input
+    const maxInput = document.querySelector(`input[data-discount-max="${packageIndex}-${categoryIndex}-${discountIndex}"]`) as HTMLInputElement;
+    if (maxInput) {
+        // Set min constraint - allow max to be equal to min
+        if (discountIndex === 0) {
+            maxInput.min = "1"; // First discount min is 1, so max can be 1
+        } else {
+            maxInput.min = String(currentMinValue);
+        }
+
+        // Set max constraint only if there's a limit
+        if (priceMaxPax !== 0) {
+            maxInput.max = String(priceMaxPax);
+        } else if (discountIndex < priceCategory.group_discounts.length - 1) {
+            const nextMin = Number(priceCategory.group_discounts[discountIndex + 1].min_person);
+            maxInput.max = String(nextMin);
+        } else {
+            maxInput.removeAttribute('max'); // Remove max constraint if no limit
+        }
+    }
+
+    // Auto-set min field when max is added
+    if (currentMaxValue && !currentMinValue) {
+        priceCategory.group_discounts[discountIndex].min_person = discountIndex === 0 ? 1 : 
+            (discountIndex > 0 ? Number(priceCategory.group_discounts[discountIndex - 1].max_person) + 1 : 1);
+    }
+
     if (priceMaxPax !== 0) {
         if (priceMaxPax <= currentMaxValue) {
             priceCategory.group_discounts[discountIndex].max_person = priceMaxPax;
@@ -277,15 +304,16 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
 
     if (discountIndex === 0) {
         priceCategory.group_discounts[discountIndex].min_person = 1;
-        if (currentMaxValue < 2) {
-            priceCategory.group_discounts[discountIndex].max_person = 2;
+        if (priceCategory.group_discounts.length === 1) {
+            priceCategory.group_discounts.push({
+                min_person: currentMaxValue + 1,
+                max_person: priceCategory.max_pax ?? null,
+                price: priceCategory.selling_price,
+            });
         } else {
-            if (priceCategory.group_discounts.length === 1) {
-                priceCategory.group_discounts.push({
-                    min_person: currentMaxValue + 1,
-                    max_person: priceCategory.max_pax ?? null,
-                    price: priceCategory.selling_price,
-                });
+            // If max equals next min, decrease next min
+            if (currentMaxValue === Number(priceCategory.group_discounts[discountIndex + 1].min_person)) {
+                priceCategory.group_discounts[discountIndex + 1].min_person = currentMaxValue + 1;
             } else {
                 priceCategory.group_discounts[discountIndex + 1].min_person = currentMaxValue + 1;
             }
@@ -293,7 +321,7 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
         return;
     }
 
-    if (currentMaxValue > currentMinValue) {
+    if (currentMaxValue >= currentMinValue) {
         if (priceCategory.group_discounts.length - 1 === discountIndex) {
             priceCategory.group_discounts.push({
                 min_person: currentMaxValue + 1,
@@ -301,7 +329,12 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
                 price: priceCategory.selling_price,
             });
         } else {
-            priceCategory.group_discounts[discountIndex + 1].min_person = currentMaxValue + 1;
+            // If max equals next min, decrease next min
+            if (currentMaxValue === Number(priceCategory.group_discounts[discountIndex + 1].min_person)) {
+                priceCategory.group_discounts[discountIndex + 1].min_person = currentMaxValue + 1;
+            } else {
+                priceCategory.group_discounts[discountIndex + 1].min_person = currentMaxValue + 1;
+            }
         }
     }
     validateGroupDiscount(packageIndex, categoryIndex, discountIndex);
@@ -774,6 +807,7 @@ defineExpose({
                                                             type="number"
                                                             min="0"
                                                             placeholder="∞"
+                                                            :data-discount-max="`${packageIndex}-${categoryIndex}-${discountIndex}`"
                                                             @update:model-value="updateDiscounts(packageIndex, categoryIndex, discountIndex)"
                                                             v-numericOnly
                                                         />
