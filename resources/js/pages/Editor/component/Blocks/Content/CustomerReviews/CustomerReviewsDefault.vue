@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref, reactive, onMounted, watch } from "vue";
+import { ref, reactive, onMounted, watch, computed } from "vue";
 import { TabGroup, TabList, Tab, TabPanels, TabPanel } from "@headlessui/vue";
 import { fetchPlatformReviews } from "@/services/review";
 import TrustpilotColorSvg from "@/svgs/TrustpilotColorSvg.vue";
@@ -9,115 +9,6 @@ import TripadvisorRating from "@/pages/Reviews/components/TripadvisorRating.vue"
 import TrustpilotRating from "@/pages/Reviews/components/TrustpilotRating.vue";
 import GoogleRating from "@/pages/Reviews/components/GoogleRating.vue";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
-
-// const defaultLayoutSettings = ref([
-//     {
-//         type: "text",
-//         name: "title",
-//         text: "Title",
-//         value: "Trusted by Thousands of Explorers",
-//         classes: "my-2",
-//     },
-//     {
-//         type: "description",
-//         name: "description",
-//         text: "Description",
-//         value: "Hear directly from our travelers - real experiences, honest feedback, and memories that last a lifetime.",
-//         classes: "border-b my-4",
-//     },
-//     {
-//         type: "select",
-//         name: "review_platforms",
-//         text: "Review Platforms",
-//         value: "custom",
-//         options: ["custom"],
-//         platform_id: null,
-//         classes: "my-4",
-//     },
-//     {
-//         type: "slider",
-//         name: "no_of_reviews",
-//         text: "No. of Reviews",
-//         value: 6,
-//         default: 6,
-//         max: 12,
-//         classes: "my-4",
-//     },
-//     {
-//         type: "slider",
-//         name: "reviews_per_row",
-//         text: "Reviews per Row",
-//         value: 3,
-//         default: 3,
-//         max: 4,
-//         classes: "border-b my-4",
-//     },
-//     {
-//         type: "text",
-//         name: "button_label",
-//         text: "Button Label",
-//         value: "View All Reviews",
-//         classes: "my-2",
-//     },
-//     {
-//         type: "url",
-//         name: "button_url",
-//         text: "Button URL",
-//         value: null,
-//         classes: "border-b my-4",
-//     },
-// ]);
-
-// const defaultStyleSettings = ref([
-//     {
-//         type: "selection_option",
-//         text: "Button Type",
-//         name: "button_type",
-//         value: "ghost",
-//         options: {
-//             filled: {
-//                 text: "Filled",
-//                 value: null,
-//             },
-//             ghost: {
-//                 text: "Ghost",
-//                 value: null,
-//             },
-//         },
-//         classes: "border-b my-4",
-//     },
-//     {
-//         type: "color_picker",
-//         text: "Background Color",
-//         name: "background_color",
-//         value: "#FFFFFF",
-//         default: "#FFFFFF",
-//         classes: "py-3",
-//     },
-//     {
-//         type: "slider",
-//         text: "Padding",
-//         name: "padding",
-//         options: {
-//             top: { text: "Top", value: 24, default: 24, name: "padding" },
-//             right: { text: "Right", value: 24, default: 24, name: "padding" },
-//             bottom: { text: "Bottom", value: 24, default: 24, name: "padding" },
-//             left: { text: "Left", value: 24, default: 24, name: "padding" },
-//         },
-//         classes: "border-b my-4",
-//     },
-//     {
-//         type: "slider",
-//         text: "Margin",
-//         name: "margin",
-//         options: {
-//             top: { text: "Top", value: 24, default: 24, name: "margin" },
-//             bottom: { text: "Bottom", value: 24, default: 24, name: "margin" },
-//         },
-//         classes: "border-b my-4",
-//     },
-//     // Add more style settings as needed
-// ]);
 
 interface PropsInterface {
     name: string;
@@ -138,6 +29,10 @@ interface Style {
     paddingBottom: string;
     marginTop: string;
     marginBottom: string;
+    animation: string;
+    animationSpeed: string;
+    animationDelay: string;
+    cardAnimation: string;
 }
 
 interface ReviewPlatformData {
@@ -161,10 +56,15 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 
 // Helper function to safely get values from props
-const getPropValue = (type: 'layout' | 'style', index: number, option?: string) => {
-    const settings = type === 'layout' ? props.layout_settings : props.style_settings;
+const getPropValue = (
+    type: "layout" | "style",
+    index: number,
+    option?: string,
+) => {
+    const settings =
+        type === "layout" ? props.layout_settings : props.style_settings;
     if (!settings || !settings[index]) return null;
-    
+
     if (option && settings[index].options) {
         return settings[index].options[option]?.value;
     }
@@ -172,21 +72,25 @@ const getPropValue = (type: 'layout' | 'style', index: number, option?: string) 
 };
 
 const styles = reactive<Style>({
-    reviewsPerRow: getPropValue('layout', 4) || 3,
-    buttonType: getPropValue('style', 0) || 'filled',
-    sectionBackgroundColor: getPropValue('style', 1) || '#ffffff',
-    textColor: getPropValue('style', 2) || '#111322',
-    paddingTop: (getPropValue('style', 3, 'top') || 24) + 'px',
-    paddingRight: (getPropValue('style', 3, 'right') || 24) + 'px',
-    paddingLeft: (getPropValue('style', 3, 'left') || 24) + 'px',
-    paddingBottom: (getPropValue('style', 3, 'bottom') || 24) + 'px',
-    marginTop: (getPropValue('style', 4, 'top') || 24) + 'px',
-    marginBottom: (getPropValue('style', 4, 'bottom') || 24) + 'px',
+    reviewsPerRow: getPropValue("layout", 4) || 3,
+    buttonType: getPropValue("style", 0) || "filled",
+    sectionBackgroundColor: getPropValue("style", 1) || "#ffffff",
+    textColor: getPropValue("style", 2) || "#111322",
+    paddingTop: (getPropValue("style", 3, "top") || 24) + "px",
+    paddingRight: (getPropValue("style", 3, "right") || 24) + "px",
+    paddingLeft: (getPropValue("style", 3, "left") || 24) + "px",
+    paddingBottom: (getPropValue("style", 3, "bottom") || 24) + "px",
+    marginTop: (getPropValue("style", 4, "top") || 24) + "px",
+    marginBottom: (getPropValue("style", 4, "bottom") || 24) + "px",
+    animation: getPropValue("style", 5) || "none",
+    animationSpeed: getPropValue("style", 6) || "slow",
+    animationDelay: getPropValue("style", 7) || 0,
+    cardAnimation: getPropValue("style", 8) || "none",
 });
 
 const layouts = reactive<Layout>({
-    noOfReviews: getPropValue('layout', 3) || 6,
-    reviewsPlatform: getPropValue('layout', 2) || [],
+    noOfReviews: getPropValue("layout", 3) || 6,
+    reviewsPlatform: getPropValue("layout", 2) || [],
 });
 
 watch(
@@ -195,22 +99,33 @@ watch(
         for (const key in platformReviews) {
             delete platformReviews[key];
         }
-        layouts.noOfReviews = getPropValue('layout', 3) || 6;
-        layouts.reviewsPlatform = getPropValue('layout', 2) || [];
-        styles.reviewsPerRow = getPropValue('layout', 4) || 3;
-        styles.sectionBackgroundColor = getPropValue('style', 1) || '#ffffff';
-        styles.textColor = getPropValue('style', 2) || '#111322';
-        styles.buttonType = getPropValue('style', 0) || 'filled';
-        styles.paddingTop = (getPropValue('style', 3, 'top') || 24) + 'px';
-        styles.paddingRight = (getPropValue('style', 3, 'right') || 24) + 'px';
-        styles.paddingLeft = (getPropValue('style', 3, 'left') || 24) + 'px';
-        styles.paddingBottom = (getPropValue('style', 3, 'bottom') || 24) + 'px';
-        styles.marginTop = (getPropValue('style', 4, 'top') || 24) + 'px';
-        styles.marginBottom = (getPropValue('style', 4, 'bottom') || 24) + 'px';
+        layouts.noOfReviews = getPropValue("layout", 3) || 6;
+        layouts.reviewsPlatform = getPropValue("layout", 2) || [];
+        styles.reviewsPerRow = getPropValue("layout", 4) || 3;
+        styles.sectionBackgroundColor = getPropValue("style", 1) || "#ffffff";
+        styles.textColor = getPropValue("style", 2) || "#111322";
+        styles.buttonType = getPropValue("style", 0) || "filled";
+        styles.paddingTop = (getPropValue("style", 3, "top") || 24) + "px";
+        styles.paddingRight = (getPropValue("style", 3, "right") || 24) + "px";
+        styles.paddingLeft = (getPropValue("style", 3, "left") || 24) + "px";
+        styles.paddingBottom =
+            (getPropValue("style", 3, "bottom") || 24) + "px";
+        styles.marginTop = (getPropValue("style", 4, "top") || 24) + "px";
+        styles.marginBottom = (getPropValue("style", 4, "bottom") || 24) + "px";
+        styles.animation = getPropValue("style", 5) || "none";
+        styles.animationSpeed = getPropValue("style", 6) || "slow";
+        styles.animationDelay = getPropValue("style", 7) || 0;
+        styles.cardAnimation = getPropValue("style", 8) || "none";
         filters.value.perPage = layouts.noOfReviews;
         fetchReviews();
     },
     { deep: true },
+);
+
+const buttonType = computed(() =>
+    getPropValue("style", 0) === "filled"
+        ? "border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]"
+        : "border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]",
 );
 
 const platformReviews = reactive<Record<string, ReviewPlatformData>>({});
@@ -303,38 +218,63 @@ function changeTab(index: number) {
 
 <template>
     <component :is="'style'">
-        #userBlockLayout-{{ index }}{ 
-            --sectionBackgroundColor:{{styles.sectionBackgroundColor}};
-            --reviewsPerRow:{{styles.reviewsPerRow}};
-            --paddingTop:{{styles.paddingTop}};
-            --paddingRight:{{styles.paddingRight}};
-            --paddingBottom:{{styles.paddingBottom}};
-            --paddingLeft:{{styles.paddingLeft}};
-            --marginTop:{{styles.marginTop}};
-            --marginBottom:{{styles.marginBottom}};
-            --textColor:{{styles.textColor}};
-        }
+        #userBlockLayout-{{ index }}{ --sectionBackgroundColor:{{
+            styles.sectionBackgroundColor
+        }}; --reviewsPerRow:{{ styles.reviewsPerRow }}; --paddingTop:{{
+            styles.paddingTop
+        }}; --paddingRight:{{ styles.paddingRight }}; --paddingBottom:{{
+            styles.paddingBottom
+        }}; --paddingLeft:{{ styles.paddingLeft }}; --marginTop:{{
+            styles.marginTop
+        }}; --marginBottom:{{ styles.marginBottom }}; --textColor:{{
+            styles.textColor
+        }}; }
+        {{ getPropValue("style", 9) }}
     </component>
     <div
         class="m-[var(--section-spacing)] md:mt-[var(--marginTop)] md:mb-[var(--marginBottom)] relative customer-reviews-section"
     >
         <div
-            class="bg-[var(--sectionBackgroundColor)]  py-6 md:pt-[var(--paddingTop)] md:pb-[var(--paddingBottom)] md:pr-[var(--paddingRight)] md:pl-[var(--paddingLeft)] relative"
+            class="bg-[var(--sectionBackgroundColor)] py-6 md:pt-[var(--paddingTop)] md:pb-[var(--paddingBottom)] md:pr-[var(--paddingRight)] md:pl-[var(--paddingLeft)] relative"
         >
             <div class="container-1320 mx-auto">
                 <h2
                     class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
-                    :style="{ color: styles.textColor }"
+                    :class="[
+                        styles.animation !== 'none'
+                            ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}`
+                            : '',
+                    ]"
+                    :style="[
+                        { color: styles.textColor },
+                        styles.animation !== 'none'
+                            ? {
+                                  '--animation-delay': `${parseFloat(styles.animationDelay) * 0}ms`,
+                              }
+                            : {},
+                    ]"
                     v-if="getPropValue('layout', 0)"
                 >
-                    {{ getPropValue('layout', 0) }}
+                    {{ getPropValue("layout", 0) }}
                 </h2>
                 <p
                     class="mt-2 sm:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
-                    :style="{ color: styles.textColor }"
+                    :class="[
+                        styles.animation !== 'none'
+                            ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}`
+                            : '',
+                    ]"
+                    :style="[
+                        { color: styles.textColor },
+                        styles.animation !== 'none'
+                            ? {
+                                  '--animation-delay': `${parseFloat(styles.animationDelay) * 1}ms`,
+                              }
+                            : {},
+                    ]"
                     v-if="getPropValue('layout', 1)"
                 >
-                    {{ getPropValue('layout', 1) }}
+                    {{ getPropValue("layout", 1) }}
                 </p>
             </div>
             <div
@@ -344,10 +284,22 @@ function changeTab(index: number) {
                 <TabGroup @change="changeTab">
                     <div
                         class="overflow-hidden"
+                        :class="[
+                            styles.animation !== 'none'
+                                ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}`
+                                : '',
+                        ]"
+                        :style="[
+                            styles.animation !== 'none'
+                                ? {
+                                      '--animation-delay': `${parseFloat(styles.animationDelay) * 2}ms`,
+                                  }
+                                : {},
+                        ]"
                         v-if="layouts.reviewsPlatform.length > 1"
                     >
                         <TabList
-                            class="flex gap-3 space-x-1 rounded-[60px] bg-[#FAFAFB] border border-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto small-scroll small-v-scroll"
+                            class="review-tabs flex gap-3 space-x-1 rounded-[60px] bg-[#FAFAFB] border border-[rgb(var(--base-color-30))] p-1 max-w-[874px] mx-auto snap-x snap-mandatory flex-nowrap overflow-auto small-scroll small-v-scroll"
                         >
                             <Tab
                                 v-for="platformReview in Object.keys(
@@ -397,7 +349,7 @@ function changeTab(index: number) {
                                 platformReviews,
                             )"
                             :key="idx"
-                            :class="['relative w-full overflow-hidden']"
+                            :class="['relative w-full overflow-hidden', 'tabpanel-' + platformReview[0]]"
                         >
                             <!-- Previous button -->
                             <button
@@ -443,10 +395,20 @@ function changeTab(index: number) {
                                             currentSlideIndex === index + 1
                                                 ? 'block'
                                                 : 'max-[640px]:hidden',
+                                            styles.cardAnimation !== 'none'
+                                                ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}`
+                                                : '',
+                                        ]"
+                                        :style="[
+                                            styles.cardAnimation !== 'none'
+                                                ? {
+                                                      '--animation-delay': `${parseFloat(styles.animationDelay) * (index + 3)}ms`,
+                                                  }
+                                                : {},
                                         ]"
                                     >
                                         <div
-                                            class="p-8 sm:p-6 bg-white border border-[rgb(var(--base-color-30))] rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]"
+                                            class="review-item p-8 sm:p-6 bg-white border border-[rgb(var(--base-color-30))] rounded-3xl space-y-5 break-inside-avoid-column mb-[22px]"
                                         >
                                             <div
                                                 class="flex gap-3 items-center"
@@ -542,16 +504,18 @@ function changeTab(index: number) {
                     </TabPanels>
                 </TabGroup>
             </div>
-            <div class="mt-8 sm:mt-14 text-center max-w-[326px] w-full mx-auto" v-if="getPropValue('layout', 6) && getPropValue('layout', 5)">
+            <div
+                class="mt-8 sm:mt-14 text-center max-w-[326px] w-full mx-auto"
+                v-if="getPropValue('layout', 6) && getPropValue('layout', 5)"
+            >
                 <a
-                   
                     class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
-                    :class="
-                        getPropValue('style', 0) === 'filled'
-                            ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
-                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
-                    "
-                >{{ getPropValue('layout', 5) }}</a>
+                    :class="[buttonType, styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '']"
+                    :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)}ms`
+                    } : {}"
+                    >{{ getPropValue("layout", 5) }}</a
+                >
             </div>
         </div>
     </div>

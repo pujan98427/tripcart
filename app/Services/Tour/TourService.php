@@ -9,6 +9,7 @@ use App\Models\UserTripInfo;
 use App\Models\CustomTripInfo;
 use App\Services\Redis\Agency\RedisService;
 use App\Traits\AgencyHomePage;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
 
 class TourService
@@ -22,6 +23,8 @@ class TourService
     }
     public function tripDetail(Trip $tour)
     {
+        $prefix = Config::get('database.connections.' . \config('database.default') . '.prefix');
+
         return $tour->load([
             'seoSetting',
             'seoSocialSetting.galleries',
@@ -45,14 +48,21 @@ class TourService
             'defaultPrice',
             'customBookingLink',
             'ratingReviews',
-            'packages.tripPrices.TripPriceCategory',
+            'packages.tripPrices' => function($query) use ($tour, $prefix) {
+                $query->join('trip_price_categories', 'trip_prices.trip_price_category_id', '=', 'trip_price_categories.id')
+                    ->select('trip_prices.*')
+                    ->orderByRaw("CASE WHEN ${prefix}trip_prices.trip_price_category_id = ? THEN 1 ELSE 0 END DESC", [$tour['primary_trip_price_category_id'] ?? 0])
+                    ->orderBy('trip_price_categories.created_at')
+                    ->with('TripPriceCategory');
+            },
             'packages.galleries',
             'predefinedIncludes'=>function($query){
                 $query->orderBy('order');
             },
             'predefinedExcludes'=>function($query){
                 $query->orderBy('order');
-            }
+            },
+            'customCategory.customTourCategory:id,title,icon',
             ]);
     }
 

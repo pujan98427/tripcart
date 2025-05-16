@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Trip;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\DestinationRequest;
 use App\Http\Resources\Trip\DestinationResource;
+use App\Models\AgencyNavigation;
+use App\Models\AgencyNavigationMenu;
 use App\Models\Galleryable;
 use App\Models\TripDestination;
 use App\Repositories\DestinationRepository;
@@ -79,6 +81,13 @@ class DestinationController extends Controller
             $seo = userAgency()->seo;
 
             BulkImportRedirectionService::addNewRediretcion($destination->slug, $validatedData['slug'], $seo->destination);
+            //check in menu table if the menu is using the old slug and update it
+            $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
+            $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug','like' ,"%$destination->slug%")->get();
+            foreach ($navigationMenu as $menu) {
+                $menu->initial_slug = "/destination".'/'.$validatedData['slug'];
+                $menu->save();
+            }
         }
         
         if ($request->filled('gallery_id') && ($request->gallery_id != $destination->galleries->first()?->id)) {

@@ -17,6 +17,7 @@ class TourCategoryResource extends JsonResource
         return [
             'id' => $this->id,
             'title' => $this->title,
+            'icon' => $this->icon,
             'subCategories' => $this->subCategories?->map(function ($subCategory) {
                 return [
                     'id' => $subCategory->id,

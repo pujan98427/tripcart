@@ -125,6 +125,8 @@ const accountStore = useAccountStore();
 const authStore = useAuthStore();
 const responsiveSize = ref("desktop");
 const attrs = useAttrs();
+let iframeMutationObserver: MutationObserver | null = null;
+
 onMounted(() => {
     onEvent("removeSeoSelectedImage", (data) => {
         removeSeoSelectedImage(data?.socialType);
@@ -140,10 +142,28 @@ onMounted(() => {
     });
 
     getSetting();
+
+    // Initial scroll if hash exists
+    if (route.hash) {
+        const id = route.hash.substring(1);
+        // Add slight delay to ensure iframe content is loaded
+        setTimeout(() => scrollToElement(id), 500);
+        setTimeout(() => initializeScrollAnimations(), 500);
+    } else {
+        // Initialize animations even without a hash
+        setTimeout(() => initializeScrollAnimations(), 500);
+    }
+
+    // Setup MutationObserver for iframe content changes
+    setupIframeObserver();
 });
 
 onUnmounted(() => {
     offEvent("removeSeoSelectedImage");
+    // Disconnect the observer when the component is unmounted
+    if (iframeMutationObserver) {
+        iframeMutationObserver.disconnect();
+    }
 });
 const globalSettings = reactive<globalSetting>({
     color_setting: [],
@@ -814,24 +834,153 @@ const scrollToElement = (id) => {
     }
 };
 
+const initializeScrollAnimations = () => {
+    const iframe = document.querySelector(
+        ".tripcart-iframe__body",
+    ) as HTMLIFrameElement | null;
+    if (!iframe) return;
+
+    const processIframeContent = () => {
+        const iframeDocument = iframe.contentDocument || iframe.contentWindow?.document;
+        if (!iframeDocument) {
+            console.warn("Unable to access iframe content.");
+            return;
+        }
+        
+        const animationClasses = ['[class*="animation"]', ".clipIn"];
+        let observer: IntersectionObserver | null = null;
+
+        function createObserver() {
+            if (observer) {
+                observer.disconnect();
+            }
+
+            observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting && !entry.target.classList.contains("animate-visible")) {
+                        entry.target.classList.add("animate-visible");
+                        // Unobserve after animation is triggered
+                        observer?.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px 0px -10% 0px',
+                threshold: 0
+            });
+
+            return observer;
+        }
+
+        function observeElements() {
+            const elements: Element[] = [];
+            animationClasses.forEach(selector => {
+                const els = iframeDocument.querySelectorAll(selector);
+                if (els.length) {
+                    elements.push(...Array.from(els));
+                }
+            });
+
+            if (!elements.length) return;
+
+            const currentObserver = createObserver();
+            elements.forEach(el => currentObserver?.observe(el));
+        }
+
+        // Initial observation
+        observeElements();
+
+        // Return cleanup function
+        return () => {
+            if (observer) {
+                observer.disconnect();
+                observer = null;
+            }
+        };
+    };
+
+    // Wait until the iframe is fully loaded before trying to access its content
+    if (iframe.contentDocument?.readyState === "complete") {
+        return processIframeContent();
+    } else {
+        iframe.onload = () => processIframeContent();
+    }
+};
+
 // Watch for changes in the route's hash
 watch(
     () => route.hash,
     (newHash) => {
         if (newHash) {
             const id = newHash.substring(1);
-            setTimeout(() => scrollToElement(id), 200);
+            // Add slight delay to ensure iframe content is loaded and animations can re-run
+            setTimeout(() => scrollToElement(id), 500);
+            setTimeout(() => initializeScrollAnimations(), 500);
         }
     },
+    { immediate: false } // Don't run immediately, onMounted handles initial load
 );
 
-// Trigger scroll on initial load if there is a hash in the URL
-onMounted(() => {
-    if (route.hash) {
-        const id = route.hash.substring(1);
-        setTimeout(() => scrollToElement(id), 200);
+// Function to setup the MutationObserver for the iframe
+const setupIframeObserver = () => {
+    const iframe = document.querySelector(
+        ".tripcart-iframe__body",
+    ) as HTMLIFrameElement | null;
+    if (!iframe) return;
+
+    let cleanupAnimationObserver: (() => void) | null = null;
+
+    const setupObserver = () => {
+        const iframeDocument = iframe.contentDocument || iframe.contentWindow?.document;
+        if (!iframeDocument?.body) {
+            console.warn("Unable to access iframe body for observer.");
+            // Retry after a short delay if the body isn't ready yet
+            setTimeout(setupObserver, 300);
+            return;
+        }
+
+        // Disconnect previous observer if it exists
+        if (iframeMutationObserver) {
+            iframeMutationObserver.disconnect();
+        }
+
+        // Cleanup previous animation observer if it exists
+        if (cleanupAnimationObserver) {
+            cleanupAnimationObserver();
+        }
+
+        // Options for the observer (watch for additions/removals of nodes, attribute changes in the subtree)
+        const config = { childList: true, subtree: true, attributes: true };
+
+        // Callback function to execute when mutations are observed
+        const callback = (mutationsList: MutationRecord[], observer: MutationObserver) => {
+            // Cleanup previous animation observer
+            if (cleanupAnimationObserver) {
+                cleanupAnimationObserver();
+            }
+            // Initialize new animation observer
+            cleanupAnimationObserver = initializeScrollAnimations();
+        };
+
+        // Create an observer instance linked to the callback function
+        iframeMutationObserver = new MutationObserver(callback);
+
+        // Start observing the target node for configured mutations
+        iframeMutationObserver.observe(iframeDocument.body, config);
+
+        // Initialize initial animation observer
+        cleanupAnimationObserver = initializeScrollAnimations();
+    };
+
+    // Wait for the iframe to load before setting up the observer
+    if (iframe.contentDocument?.readyState === "complete") {
+        setupObserver();
+    } else {
+        iframe.onload = setupObserver;
     }
-});
+};
+
+// Trigger scroll/animation on initial load if there is a hash in the URL
+// Note: Moved the initial call logic to the main onMounted section
 </script>
 
 <template>
@@ -1102,6 +1251,7 @@ onMounted(() => {
 @use "../../../scss/frontend.scss";
 </style>
 <style lang="scss">
+@use "../../../scss/animation.scss";
 :root {
     --section-spacing: 40px 0 0 0;
 }
@@ -1145,4 +1295,5 @@ body:has(.builder-content) {
         0 calc(100% - 8px)
     );
 }
+
 </style>

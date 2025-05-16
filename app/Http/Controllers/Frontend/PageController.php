@@ -374,7 +374,7 @@ class PageController extends Controller
                         $smtpTransport->setPassword($mail_config['password']);
                     }
                 }
-                // if ($userIntegration && $userIntegration->integration_type == 'other') {
+                if ($userIntegration && $userIntegration->integration_type == 'other') {
                     $mailer = new Mailer(
                         'dynamic_smtp',
                         app('view'),
@@ -387,9 +387,9 @@ class PageController extends Controller
                         $agency,
                         $customFormFields
                         ));
-                // }else{
-                //     throw new \Exception("Other smtp integration not found");
-                // }
+                }else{
+                    throw new \Exception("Other smtp integration not found");
+                }
             }
         } catch (\Exception $exception) {
             Log::channel('mail')->error($exception);

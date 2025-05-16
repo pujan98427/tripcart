@@ -142,6 +142,30 @@ class TripFrontController extends Controller
                     }
                     $related_trips = $this->redisService->get("$slug-related-tours");
                     $packages = $this->redisService->get("$slug-packages");
+                    $packageWisePriceCategories = [];
+                    if ($packages->count()){
+                        $packageWisePriceCategories = $packages->mapWithKeys(function ($package) use ($trip) {
+                            return [
+                                $package->slug => $package->tripPrices->map(function ($price) use ($trip) {
+                                    return [
+                                        'label'         => $price->TripPriceCategory->label,
+                                        'age_group'     => $price->TripPriceCategory->age_group,
+                                        'description'   => $price->TripPriceCategory->description,
+                                        'localized'     => $price->TripPriceCategory->localized,
+                                        'counter'       => $price->min_pax ?? 0,
+                                        'selling_price' => $price->selling_price ?? null,
+                                        'crossed_price' => $price->crossed_price ?? null,
+                                        'is_default'    => $price->TripPriceCategory->id == $trip['primary_trip_price_category_id'], // trip wise price category
+                                        'min_pax'       => $price->min_pax ?? null,
+                                        'max_pax'       => $price->max_pax ?? null,
+                                    ];
+                                })
+                            ];
+                        })->toArray();
+
+                    }
+
+                    $defaultPackage = $packages->where('is_default', 1)->first();
                     // Get the data for the inquiry form and sold out form
                     $inquiryFormData = $this->redisService->get("trip-inquiry-form") ?? $this->tripInquiryForm();
                     $soldOutFormData = $this->redisService->get("trip-sold-out-form") ?? $this->soldOutForm();
@@ -162,7 +186,6 @@ class TripFrontController extends Controller
                         $this->tourCacheService->updateReviewCache($trip, $agency);
                         $reviews = $this->redisService->get("$slug-review");
                     }
-                    $priceCategories = [];
                     $dateIDs = TripDate::where('trip_id', $trip['id'])->pluck('id');
                     $priceCategories = TripPriceCategory::whereIn('id', function ($query) use ($dateIDs) {
                         $query->select('trip_price_category_id')
@@ -171,9 +194,9 @@ class TripFrontController extends Controller
                     })
                         ->where('status', 1)
                         ->where('agency_id', agency()->id)
-                        ->orderByDesc('is_default')
-                        ->with(['tripPrice' => function ($query) use ($trip) {
+                        ->with(['tripPrice' => function ($query) use ($trip, $defaultPackage) {
                             $query->where('trip_id', $trip['id'])
+                                ->where('trip_package_id', $defaultPackage->id ?? null)
                                 ->select(['id', 'trip_price_category_id', 'selling_price', 'crossed_price', 'min_pax', 'max_pax']);
                         }])
                         ->select([
@@ -183,9 +206,12 @@ class TripFrontController extends Controller
                             'description',
                             'localized',
                             'is_default',
+                            'created_at'
                         ])
+                        ->orderByRaw("CASE WHEN id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
+                        ->orderBy('created_at')
                         ->get()
-                        ->map(function ($category) {
+                        ->map(function ($category) use ($trip) {
                             return [
                                 'label' => $category->label,
                                 'age_group' => $category->age_group,
@@ -194,7 +220,7 @@ class TripFrontController extends Controller
                                 'counter' => $category->tripPrice->min_pax ?? 0,
                                 'selling_price' => $category->tripPrice->selling_price ?? null,
                                 'crossed_price' => $category->tripPrice->crossed_price ?? null,
-                                'is_default' => $category->is_default,
+                                'is_default' => $category->id == $trip['primary_trip_price_category_id'], // trip wise price category
                                 'min_pax' => $category->tripPrice->min_pax ?? null,
                                 'max_pax' => $category->tripPrice->max_pax ?? null,
                             ];
@@ -213,11 +239,8 @@ class TripFrontController extends Controller
                     $altitudeChart = $this->getAltitudeChart($trip['id'], $agency->id, $trip['type']);
                     $whatsapp_info = $contactNumbers->where('type', 'whatsapp')->first();
 
-
-
                     $isItineraryInfoEnabled  = Feature::where(['agency_id' => $agency->id, 'is_itinerary_info_enabled' => true])->exists();
                     $tourTabs = $this->getTourTabs();
-
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
                         'pageable'            => $pagable,
@@ -280,7 +303,9 @@ class TripFrontController extends Controller
                         "altitudeChart"       => $altitudeChart,
                         "whatsapp_info"       => $whatsapp_info,
                         "is_itinerary_info_enabled" => $isItineraryInfoEnabled,
-                        "tourTabs"            => $tourTabs
+                        "tourTabs"            => $tourTabs,
+                        'packageWisePriceCategories' => $packageWisePriceCategories
+                        "customCategory"      => $trip['customCategory'] ?? []
                     ]);
                 }
             }
@@ -334,7 +359,7 @@ class TripFrontController extends Controller
                 if (empty($chart->locations)) continue;
 
                 $day = $chart->itinerary->day;
-                
+
                 if (!isset($dayGroups[$day])) {
                     $dayGroups[$day] = [];
                 }

@@ -186,7 +186,7 @@ export default [
         },
     },
     {
-        path: "/custom-category",
+        path: "/custom-filter",
         name: "custom-category",
         component: importFromTripsSettingDir("CustomCategory", "Index"),
         meta: {

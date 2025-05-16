@@ -10,12 +10,13 @@ class TripInfo extends Component
     public $tripType;
     public $hours='';
     public $minutes='';
-
-    public function mount($tripInfos, $tripType, $hours='', $minutes=''): void
+    public $customCategory;
+    public function mount($tripInfos, $tripType, $hours='', $minutes='', $customCategory): void
     {
+        $iconList = file_get_contents(public_path('icons/icons.json'));
+        $icons = json_decode($iconList, true);
+        
         if (isset($tripInfos) && $tripInfos && $tripInfos->count() > 0) {
-            $iconList = file_get_contents(public_path('icons/icons.json'));
-            $icons = json_decode($iconList, true);
             $this->tripInfos = $tripInfos->map(function($info) use($icons) {
                 // Setting the value to null if it's value is null
                 if($info && !isset($info['value']) && !$info['value']){
@@ -38,6 +39,33 @@ class TripInfo extends Component
             // Filtering the infos which don't have value
             $this->tripInfos = array_filter($this->tripInfos);
         }
+        
+        // Transform the customCategory data
+        $this->customCategory = collect($customCategory)->map(function($subCategories, $categoryTitle) use($icons) {
+            // Get the first subcategory to access the category relation
+            $firstSubCategory = $subCategories->first();
+            $category = $firstSubCategory->customTourCategory;
+            
+            // Get icon details from icons.json
+            $iconName = $category->icon ?? null;
+            $iconDetails = $iconName && isset($icons[$iconName]) ? $icons[$iconName] : null;
+            
+            return [
+                'title' => $categoryTitle,
+                'icon' => $iconName,
+                'iconDetails' => $iconDetails ? [
+                    'path' => $iconDetails['path'],
+                    'viewBox' => $iconDetails['viewBox']
+                ] : null,
+                'subcategories' => $subCategories->map(function($subCategory) {
+                    return [
+                        'name' => $subCategory->title ?? $subCategory->name ?? $subCategory,
+                        'value' => $subCategory->value ?? null
+                    ];
+                })->toArray()
+            ];
+        })->toArray();
+            
         $this->tripType = $tripType;
         $this->hours = $hours;
         $this->minutes = $minutes;

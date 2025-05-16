@@ -7,6 +7,8 @@ import Subdued from "@/components/Subdued.vue";
 import ReviewSetting from "./ReviewSetting.vue";
 import Show from "./Show.vue";
 import Button from "@/components/Button.vue";
+import FileSvg from "@/svgs/FileSvg.vue";
+
 const currentActiveReview = ref({
     label: "All Reviews",
     key: "all-reviews",
@@ -45,9 +47,21 @@ const syncReviews = async () => {
                             platforms.
                         </Subdued>
                     </div>
-                    <Button
-                        v-if="currentActiveReview.key == 'all-reviews'"
-                        @click="syncReviews"
+                    <div class="flex items-center gap-4">
+                        <a
+                            href="https://docs.tripcart.com/article/reviews/"
+                            rel="noopener noreferrer nofollow"
+                            target="_blank"
+                            class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
+                        >
+                            <span class="text-base-50">
+                                <FileSvg />
+                            </span>
+                            Documentation
+                        </a>
+                        <Button
+                            v-if="currentActiveReview.key == 'all-reviews'"
+                            @click="syncReviews"
                         class="inline-flex items-center gap-2"
                     >
                     <span >
@@ -68,7 +82,8 @@ const syncReviews = async () => {
 
                     </span>
                         Sync Reviews
-                    </Button>
+                        </Button>
+                    </div>
                 </div>
                 <div class="border-b border-base-20 my-6">
                     <nav aria-label="Tabs" class="-mb-px flex space-x-5">

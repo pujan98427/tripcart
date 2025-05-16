@@ -45,6 +45,12 @@ class UserPageBlockService
                 'settings'        => $blockLayout['layout_settings'] ? json_encode([['layout_settings' => $blockLayout['layout_settings']], ['style_settings' => $blockLayout['style_settings']]]) : null,
             ];
         }
+        if (count($userBlockLayouts) > 0) {
+            $userPageBlock = UserPageBlock::where('id', $blockLayouts['user_block_layouts'][0]['id'])->first();
+            if ($userPageBlock && $userPageBlock->agency_id !== userAgency('id')) {
+                throw new AccessDeniedHttpException('To save your settings, please close all other open instances of the website builder. Multiple instances from different workspaces are currently active. Saving now may overwrite content on your other sites with content on this site.');
+            }
+        }
         $this->userPageBlockRepository->deleteAllByUserIdAndPageId($userId, $page->id);
 
         $pageLayouts = $page->userPageBlocks()->createMany($userBlockLayouts);

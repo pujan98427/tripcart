@@ -86,16 +86,24 @@ const confirmDelete = async (): Promise<void> => {
             <section class="pl-[282px] pb-8">
                 <div class="max-w-[1139px] pt-8 px-8 bg-white mx-auto" >
                     <div
-                        class="flex items-center justify-between gap-4"
+                        class="flex items-center justify-between gap-8"
                     >
-                        <h2 class="text-3xl">Custom Category</h2>
+                    <div class="flex-1">
+                        <h2 class="text-3xl">Custom Filter</h2>
+                        <Subdued>
+                            Create flexible filter categories with custom options — like “Food Type,” “Difficulty,” or “Experience Style.”
+                            Assign these filters to your tours so customers can easily sort and find tours based on what matters to them — such as “Vegan Friendly,” “Easy Trek,” or “Best for Families.”
+
+                            Improve tour discovery and help travelers navigate your offerings effortlessly.
+                        </Subdued>
+                    </div>
 
                         <Button
                             classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                             @click="addNewCategory"
                         >
                             <span class="inline-flex"><AddSvg /></span>
-                            Add New Category
+                            Add New Filter
                         </Button>
                     </div>
                 </div>

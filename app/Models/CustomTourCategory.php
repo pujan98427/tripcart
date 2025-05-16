@@ -9,7 +9,7 @@ class CustomTourCategory extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'slug', 'order', 'agency_id'];
+    protected $fillable = ['title', 'slug', 'order', 'agency_id', 'icon'];
 
     public function agency()
     {
