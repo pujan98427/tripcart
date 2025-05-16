@@ -42,11 +42,11 @@
         alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : "center" }}"
     >
         <div
-            class="relative overflow-hidden rounded-[32px] {{ \Agent::is('iPhone') ? 'bg-scroll' : 'bg-fixed' }} bg-cover" 
-            style="{{ $thumbnail ? "background-image: url(" . $thumbnail . ");" : "" }}"
+            class="relative overflow-hidden rounded-[32px] lazy-bg {{ \Agent::is('iPhone') ? 'bg-scroll' : 'bg-fixed' }} bg-cover" 
+            data-bg="{{ $thumbnail ? $thumbnail : '' }}"
         >
             <div
-                class="relative rounded-[32px] bg-gradient"
+                class="relative rounded-[32px] bg-gradient "
                 style="background:rgba(0,0,0,calc({{ $layout_settings && $layout_settings[0] &&  $layout_settings[0]->options &&  $layout_settings[0]->options->image &&  $layout_settings[0]->options->image->opacity ? $layout_settings[0]->options->image->opacity : 80 }}%));"
             >
                 <div class="relative container-1320 mx-auto py-16 md:py-32 text-center">
