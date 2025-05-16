@@ -74,7 +74,7 @@ class PriceStoreRequest extends FormRequest
             'pricing.*.discounts.*.max'      => [
                 'nullable',
                 'integer',
-                'min:2'
+                'min:1'
             ],
             'pricing.*.discounts.*.amount'   => [
                 function ($attribute, $value, $fail) {
