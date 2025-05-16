@@ -47,7 +47,7 @@ watch(props, () => {
         </div>
         <div class="hidden lg:block" v-if="props.stickyMenu">
             <ul
-                class="lg:flex desktop-menu font-medium lg:gap-x-8"
+                class="lg:flex desktop-menu font-medium lg:gap-x-8 flex-wrap"
                 
             >
                 <li
@@ -63,7 +63,7 @@ watch(props, () => {
                     <a
                         v-if="navigation.links && navigation.links.length < 1"
                         href="javascript:void(0);"
-                        class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-base-100 group-hover:text-[rgb(var(--primary-color-100))]"
+                        class="whitespace-nowrap text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-base-100 group-hover:text-[rgb(var(--primary-color-100))]"
                        
                         >{{ navigation.label }}</a
                     >
@@ -143,7 +143,7 @@ watch(props, () => {
 
         <div class="hidden lg:block" v-else>
             <ul
-                class="lg:flex font-medium desktop-menu"
+                class="lg:flex font-medium desktop-menu flex-wrap"
                 :class="
                     (builderStore.userBlockLayouts[0].identifier,
                     builderStore.userBlockLayouts[0].identifier == 'header_four'
@@ -164,7 +164,7 @@ watch(props, () => {
                     <a
                         v-if="navigation.links && navigation.links.length < 1"
                         href="javascript:void(0);"
-                        class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-[rgb(var(--header-nav-text-color))]"
+                        class="whitespace-nowrap text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-[rgb(var(--header-nav-text-color))]"
                         :class="
                             builderStore.userBlockLayouts[0].identifier ==
                             'header_four'

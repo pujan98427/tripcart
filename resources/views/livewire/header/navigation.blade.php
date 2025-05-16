@@ -80,27 +80,27 @@
 <div>
     @if ($sticky_menu)
         <div class="hidden lg:block">
-            <ul class="lg:flex desktop-menu sticky-menu header_default font-medium lg:gap-x-8 ">
+            <ul class="lg:flex desktop-menu sticky-menu header_default font-medium lg:gap-x-8 flex-wrap">
                 @if (isset($navigations) and !blank($navigations))
                     @foreach ($navigations as $navigation)
                         <li class="relative group py-1 {{ count($navigation['links']) ? 'has-children' : '' }}">
                             @if (count($navigation['links']) < 1)
                                 <a href="{{ $navigation['link'] ? str_replace('//', '/', "$navigation[link]/") : ($navigation['custom_link'] ?: '#') }}"
                                     aria-label=" {{ $navigation['name'] }}"
-                                    class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-base-100 group-hover:[rgb(var(--primary-color-100))]">
+                                    class="whitespace-nowrap text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-base-100 group-hover:[rgb(var(--primary-color-100))]">
                                     {{ $navigation['name'] }}
                                 </a>
                             @else
                                 <a href="{{ $navigation['link'] ? "$navigation[link]/" : ($navigation['custom_link'] ?: '#') }}"
                                     aria-label=" {{ $navigation['name'] }}"
-                                    class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))]  group   text-base-100">
+                                    class="whitespace-nowrap text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))]  group   text-base-100">
                                     {{ $navigation['name'] }}
                                     <span
                                         class="inline-block icon-arrow  rotate-180 text-base-100 all duration-300 ease-in-out group-hover:rotate-0 group-hover:text-[rgb(var(--primary-color-100))] pr-1">
                                         <x-svgs.ChevronDownSvg />
                                     </span>
                                 </a>
-                                <ul class="sub-menu opacity-0    divide-y divide-solid divided-base-30 invisible absolute right-0 z-10 bg-[rgb(var(--white-color))] shadow-8 w-[var(--siteNavigationSubMenuWidth,_344px)] text-[rgb(var(--navigationSubMenuColor))]"
+                                <ul class="sub-menu opacity-0 divide-y divide-solid divided-base-30 invisible absolute right-0 z-10 bg-[rgb(var(--white-color))] shadow-8 w-[var(--siteNavigationSubMenuWidth,_344px)] text-[rgb(var(--navigationSubMenuColor))]"
                                     role="list">
                                     @foreach ($navigation['links'] as $secondLevel)
                                         <li
@@ -145,14 +145,14 @@
     @else
         <div class="hidden lg:block">
             <ul
-                class="lg:flex desktop-menu font-medium {{ $layout }} {{ $layout == 'header_four' ? ' ' : 'lg:gap-x-8' }}">
+                class="lg:flex desktop-menu font-medium flex-wrap {{ $layout }} {{ $layout == 'header_four' ? ' ' : 'lg:gap-x-8' }}">
                 @if (isset($navigations) and !blank($navigations))
                     @foreach ($navigations as $navigation)
                         <li class="relative group {{ count($navigation['links']) ? 'has-children' : '' }}">
                             @if (count($navigation['links']) < 1)
                                 <a href="{{ $navigation['link'] ? str_replace('//', '/', "$navigation[link]/") : ($navigation['custom_link'] ?: '#') }}"
                                     aria-label=" {{ $navigation['name'] }}"
-                                    class="text-[rgb(var(--header-nav-text-color))]  text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] {{ $layout == 'header_four' ? ' inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]' : 'group-hover:text-[rgb(var(--primary-color-100))]' }}">
+                                    class="whitespace-nowrap text-[rgb(var(--header-nav-text-color))]  text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] {{ $layout == 'header_four' ? ' inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]' : 'group-hover:text-[rgb(var(--primary-color-100))]' }}">
                                     @if (isset($navigation["gid"]) && strpos($navigation["gid"], ":id/client") !== false)
                                         <span class="inline-block align-text-top mr-1">
                                     <x-svgs.UserCircleSvg />
@@ -163,7 +163,7 @@
                             @else
                                 <a href="{{ $navigation['link'] ? "$navigation[link]/" : ($navigation['custom_link'] ?: '#') }}"
                                     aria-label=" {{ $navigation['name'] }}"
-                                    class="text-[rgb(var(--header-nav-text-color))] text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] {{ $layout == 'header_four' ? ' inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]' : 'group-hover:text-[rgb(var(--primary-color-100))]' }}">
+                                    class="whitespace-nowrap text-[rgb(var(--header-nav-text-color))] text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] {{ $layout == 'header_four' ? ' inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]' : 'group-hover:text-[rgb(var(--primary-color-100))]' }}">
                                     {{ $navigation['name'] }}
                                     <span
                                         class="inline-block icon-arrow pr-1 rotate-180 group-hover:rotate-0 transition-all duration-300 ease-in-out text-[rgb(var(--header-nav-text-color))] {{ $layout == 'header_four' ? ' group-hover:text-[rgb(var(--white-color))]' : 'group-hover:text-[rgb(var(--primary-color-100))]' }}">
