@@ -173,8 +173,8 @@ class TourService
             'slug'        => $item->slug,
             'placeholder' => $item->placeholder,
             'type'        => $item->type,
-            'tooltip'     => $item->name == 'Difficulty' ? ($difficultyLevel ? $difficultyLevel->description : null) : null,
-            'icon'        => $item->name == 'Difficulty' ? ($difficultyLevel ? $difficultyLevel->icon : null) : $item->icon,
+            'tooltip'     => $item->slug == 'difficulty' ? ($difficultyLevel ? $difficultyLevel->description : null) : null,
+            'icon'        => $item->slug == 'difficulty' ? ($difficultyLevel ? $difficultyLevel->icon : null) : $item->icon,
             'value'       => $value ?: $this->getTripInfo($item->name, $trip, $item->slug),
             'link'        => $this->getTripInfoLink($item->name, $trip, $seo, $home_page_url, $item->slug),
         ];

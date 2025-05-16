@@ -13,7 +13,7 @@
                         <span class="block text-base-70 text-sm mt-1 w-2/4">
                             {{ $keeping->accountable->label }}: {{ $keeping->quantity }} x
                             {{ $currency }}{{ $keeping->base_price }}
-                            @if ($booking->discount > 0)
+                            @if ($booking->discount > 0 && $keeping->base_price > 0)
                                 <span class="text-alert-green block">
                                     {{ roundOff(($keeping->discount_amount / ($keeping->base_price + $keeping->discount_amount)) * 100, $booking->agency) }}%
                                     Off
@@ -160,6 +160,17 @@
                     Group Size:
                 </p>
                 <p class=" text-base-100 w-2/4 text-right">{{ $booking->group_size }}</p>
+            </div>
+        @endif
+        @if ($booking->package_name)
+            <div class="flex justify-between">
+                <p class="text-base-70 w-2/4 leading-[1.5] flex">
+                    <span class="mr-3">
+                        <img src='{{ asset('images/package_img.png') }}' alt="" srcset="">
+                    </span>
+                    Package:
+                </p>
+                <p class=" text-base-100 w-2/4 text-right">{{ $booking->package_name }}</p>
             </div>
         @endif
     </div>

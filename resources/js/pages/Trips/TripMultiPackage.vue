@@ -137,7 +137,7 @@ onMounted(async () => {
                     key: category.slug,
                     selling_price: null,
                     crossed_price: null,
-                    min_pax: 1,
+                    min_pax: null,
                     max_pax: null,
                     is_group_discount_enabled:false,
                     group_discounts: [],
@@ -176,7 +176,7 @@ function addNewPackage() {
             key: category.slug,
             selling_price: null,
             crossed_price: null,
-            min_pax: 1,
+            min_pax: null,
             max_pax: null,
             is_group_discount_enabled: false,
             group_discounts: [],
@@ -674,7 +674,7 @@ defineExpose({
                                                 <Input
                                                     v-model="priceCategory.min_pax"
                                                     type="number"
-                                                    placeholder="2"
+                                                    placeholder="0"
                                                     class="max-w-[152px] mt-1.5"
                                                 />
                                                 <ValidationError
