@@ -284,8 +284,8 @@ function handleCancelDelete() {
 
 function updateDiscounts(packageIndex: number, categoryIndex: number, discountIndex: number): void {
     const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
-    const currentMinValue = Number(priceCategory.group_discounts[discountIndex].min_person) ?? 0;
-    const currentMaxValue = Number(priceCategory.group_discounts[discountIndex].max_person) ?? 0;
+    const currentMinValue = Number(priceCategory.group_discounts[discountIndex].min_person);
+    const currentMaxValue = Number(priceCategory.group_discounts[discountIndex].max_person);
 
     let priceMaxPax = Number(priceCategory.max_pax);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
