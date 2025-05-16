@@ -651,81 +651,78 @@ function calculatePriceDiscount(discountIndex: string | number): void {
             .discounts[discountIndex].max,
     );
 
-    if (currentMaxValue <= 0) {
-        dates.value[selectedDateIndex.value].pricing[
-            selectedPriceIndex.value
-        ].discounts.length = discountIndex ? discountIndex : 1;
+    let priceMaxPax = Number(dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].maxPax);
+    priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
+
+    const maxInput = document.querySelector(`input[data-discount-max="${selectedDateIndex.value}-${selectedPriceIndex.value}-${discountIndex}"]`) as HTMLInputElement;
+    if (maxInput) {
+        if (discountIndex === 0) {
+            maxInput.min = "1";
+        } else {
+            maxInput.min = String(currentMinValue);
+        }
+        if (priceMaxPax !== 0) {
+            maxInput.max = String(priceMaxPax);
+        } else if (Number(discountIndex) < dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts.length - 1) {
+            const nextMin = Number(dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[Number(discountIndex) + 1].min);
+            maxInput.max = String(nextMin);
+        } else {
+            maxInput.removeAttribute('max');
+        }
     }
 
-    let datePriceMaxPax = Number(dates.value[selectedDateIndex.value].totalPax);
-    datePriceMaxPax = Number.isNaN(datePriceMaxPax) ? 0 : datePriceMaxPax;
-
-    if (datePriceMaxPax !== 0 && datePriceMaxPax <= currentMaxValue) {
+    if (currentMaxValue && !currentMinValue) {
         dates.value[selectedDateIndex.value].pricing[
             selectedPriceIndex.value
-        ].discounts[discountIndex].max = datePriceMaxPax;
+        ].discounts[discountIndex].min = discountIndex === 0 ? 1 : 
+            (Number(discountIndex) > 0 ? Number(dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[Number(discountIndex) - 1].max) +1 : 1);
+    }
 
-        dates.value[selectedDateIndex.value].pricing[
-            selectedPriceIndex.value
-        ].discounts.length = Number(discountIndex) + 1;
-
-        return;
+    if(priceMaxPax !== 0) {
+        if (priceMaxPax <= currentMaxValue) {
+            dates.value[selectedDateIndex.value].pricing[
+                selectedPriceIndex.value
+            ].discounts[discountIndex].max = priceMaxPax;
+            dates.value[selectedDateIndex.value].pricing[
+                selectedPriceIndex.value
+            ].discounts.length = Number(discountIndex) + 1;
+            return;
+        }
     }
 
     if (discountIndex === 0) {
         dates.value[selectedDateIndex.value].pricing[
             selectedPriceIndex.value
         ].discounts[0].min = 1;
-        if (currentMaxValue < 2) {
-            dates.value[selectedDateIndex.value].pricing[
-                selectedPriceIndex.value
-            ].discounts[0].max = 2;
-        } else {
-            if (
-                dates.value[selectedDateIndex.value].pricing[
-                    selectedPriceIndex.value
-                ].discounts.length === 1
-            ) {
-                dates.value[selectedDateIndex.value].pricing[
-                    selectedPriceIndex.value
-                ].discounts.push({
-                    min: currentMaxValue + 1,
-                    max: dates.value[selectedDateIndex.value].totalPax ?? null,
-                    amount:
-                        dates.value[selectedDateIndex.value].pricing[
-                            selectedPriceIndex.value
-                        ].sellingPrice ?? null,
-                });
-            } else {
-                dates.value[selectedDateIndex.value].pricing[
-                    selectedPriceIndex.value
-                ].discounts[discountIndex + 1].min = currentMaxValue + 1;
-            }
-        }
-        return;
-    }
-
-    if (currentMinValue < currentMaxValue) {
-        if (
-            dates.value[selectedDateIndex.value].pricing[
-                selectedPriceIndex.value
-            ].discounts.length -
-                1 ===
-            discountIndex
-        ) {
+        if (dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts.length === 1) {
             dates.value[selectedDateIndex.value].pricing[
                 selectedPriceIndex.value
             ].discounts.push({
                 min: currentMaxValue + 1,
-                max: dates.value[selectedDateIndex.value].totalPax,
-                amount: dates.value[selectedDateIndex.value].pricing[
-                    selectedPriceIndex.value
-                ].sellingPrice,
+                max: dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].maxPax ?? null,
+                amount: dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].sellingPrice ?? null,
             });
         } else {
             dates.value[selectedDateIndex.value].pricing[
                 selectedPriceIndex.value
-            ].discounts[discountIndex + 1].min = currentMaxValue + 1;
+            ].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
+        }
+        return;
+    }
+
+    if (currentMaxValue >= currentMinValue) {
+        if (dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts.length - 1 === discountIndex) {
+            dates.value[selectedDateIndex.value].pricing[
+                selectedPriceIndex.value
+            ].discounts.push({
+                min: currentMaxValue + 1,
+                max: dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].maxPax ?? null,
+                amount: dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].sellingPrice ?? null,
+            });
+        } else {
+            dates.value[selectedDateIndex.value].pricing[
+                selectedPriceIndex.value
+            ].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
         }
     }
 }
@@ -2040,6 +2037,7 @@ const dayNight = ref([
                                     type="number"
                                     min="0"
                                     placeholder="∞"
+                                    :data-discount-max="`${selectedDateIndex}-${selectedPriceIndex}-${discountIndex}`"
                                     @update:model-value="
                                         calculatePriceDiscount(discountIndex)
                                     "

@@ -70,14 +70,14 @@ const deleteSubCategory = async (subCategory: any, index: number) => {
 const saveCategory = async () => {
     try {
         if (!customTourCategory.value.title) {
-            toast.error("Category name is required");
+            toast.error("Filter name is required");
             return;
         }
         const emptySubCategory = customTourCategory.value.subCategories.find(
             (subCategory) => !subCategory.title,
         );
         if (emptySubCategory) {
-            toast.error("Please provide titles for all subcategories");
+            toast.error("Please provide titles for all subfilters");
             return;
         }
 
@@ -88,7 +88,7 @@ const saveCategory = async () => {
             );
             if (response.status == 200) {
                 toast.success(
-                    response.data.message ?? "Category created successfully",
+                    response.data.message ?? "Filter created successfully",
                 );
                 router.push({
                     name: "custom-category-edit",
@@ -96,7 +96,7 @@ const saveCategory = async () => {
                 });
             } else {
                 toast.error(
-                    response.data.message ?? "Failed to create category",
+                    response.data.message ?? "Failed to create filter",
                 );
             }
         } else {
@@ -106,16 +106,16 @@ const saveCategory = async () => {
             );
             if (response.status == 200) {
                 toast.success(
-                    response.data.message ?? "Category updated successfully",
+                    response.data.message ?? "Filter updated successfully",
                 );
             } else {
                 toast.error(
-                    response.data.message ?? "Failed to update category",
+                    response.data.message ?? "Failed to update filter",
                 );
             }
         }
     } catch (error) {
-        toast.error(error.response.data.message ?? "Failed to create category");
+        toast.error(error.response.data.message ?? "Failed to create filter");
     } finally {
         loading.value = false;
     }
@@ -153,7 +153,7 @@ const getCategory = async () => {
                             v-model="customTourCategory.title"
                             type="text"
                             class="text-3xl openInput text-base-100 font-medium p-1"
-                            placeholder="Category Name"
+                            placeholder="Custom Filter Name"
                             autofocus
                         />
                     </div>
