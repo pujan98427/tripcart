@@ -22,49 +22,52 @@
             <div class="container-1320 mx-auto">
                 <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16 {{ $shouldApplyGridClass ? 'md:grid-cols-[400px,repeat(auto-fit,_minmax(180px,_1fr))]':'' }}">
                     <!-- column 1 -->
-                    <div class="space-y-6 widget">
-                        @if ($showLogo)
-                            <div class="">
+                    @if($layout_settings && $layout_settings[4] && $layout_settings[4]->features && count($layout_settings[4]->features) >0 || $showLogo || $layout_settings && $layout_settings[3] && $layout_settings[3]->value)
+                        <div class="space-y-6 widget">
+                            <div class="space-y-2">
+                                @if ($showLogo)
                                 <figure class="site-logo">
-                                    <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " aria-label="link" href="/">
-                                        @if ($siteLogo)
-                                            <img
-                                                loading="lazy"
-                                                alt="Logo"
-                                                 width="{{ $logoMaxWidth }}"
-                                                height="40px"
-                                                class="mx-auto "
-                                                src="{{ $siteLogo }}"
-                                            />
-                                        @endif
-                                    </a>
-                                </figure>
-                                @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
-                                    <p class="mt-2 textarea-content logo-description">{!! nl2br(e($layout_settings[3]->value)) !!}</p>
-                                @endif
-                            </div>
-                        @endif
-                        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->features && count($layout_settings[4]->features) >0)
-                            <div class="space-y-5">
-                                @foreach ($layout_settings[4]->features as $field)
-                                    <div
-                                        class="flex items-center gap-2 text-tc_sm text-[rgb(var(--footerTextColor))]"
-                                    >
-                                        <span
-                                            class="inline-block align-middle text-[rgb(var(--footerTextColor))] icon"
-                                        >
-                                            @if ($field[0] && ($field[0]->value || $field[0]->value === "0"))
-                                                <svg width="16" height="16" viewBox="{{$field[0]->viewBox}}" fill="currentcolor">
-                                                    <path d="{{$field[0]->path}}" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                </svg>
+                                        <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " aria-label="link" href="/">
+                                            @if ($siteLogo)
+                                                <img
+                                                    loading="lazy"
+                                                    alt="Logo"
+                                                    width="{{ $logoMaxWidth }}"
+                                                    height="40px"
+                                                    class="mx-auto "
+                                                    src="{{ $siteLogo }}"
+                                                />
                                             @endif
-                                        </span>
-                                        <a href="{{ $field && $field[2]->value? $field[2]->value:'#' }}" aria-label="link" class="field-title">{{ $field && $field[1]->value ? $field[1]->value:'' }}</a>
-                                    </div>
-                                @endforeach
-                            </div>
-                        @endif
-                    </div>
+                                        </a>
+                                    </figure>
+                                    @endif
+                                    @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
+                                        <p class=" textarea-content logo-description">{!! nl2br(e($layout_settings[3]->value)) !!}</p>
+                                    @endif
+                                </div>
+                        
+                            @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->features && count($layout_settings[4]->features) >0)
+                                <div class="space-y-5">
+                                    @foreach ($layout_settings[4]->features as $field)
+                                        <div
+                                            class="flex items-center gap-2 text-tc_sm text-[rgb(var(--footerTextColor))]"
+                                        >
+                                            <span
+                                                class="inline-block align-middle text-[rgb(var(--footerTextColor))] icon"
+                                            >
+                                                @if ($field[0] && ($field[0]->value || $field[0]->value === "0"))
+                                                    <svg width="16" height="16" viewBox="{{$field[0]->viewBox}}" fill="currentcolor">
+                                                        <path d="{{$field[0]->path}}" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                                    </svg>
+                                                @endif
+                                            </span>
+                                            <a href="{{ $field && $field[2]->value? $field[2]->value:'#' }}" aria-label="link" class="field-title">{{ $field && $field[1]->value ? $field[1]->value:'' }}</a>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endif
+                        </div>
+                    @endif
                     <!-- column 2 -->
                     @if ($navigations_2)
                         <livewire:footer.navigation

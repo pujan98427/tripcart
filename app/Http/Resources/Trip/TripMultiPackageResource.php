@@ -43,7 +43,7 @@ class TripMultiPackageResource extends JsonResource
                     'key'                       => $category->slug,
                     'selling_price'             => $existingPrice ? (float) $existingPrice->selling_price : null,
                     'crossed_price'             => $existingPrice && $existingPrice->crossed_price !== null ? (float) $existingPrice->crossed_price : null,
-                    'min_pax'                   => $existingPrice ? (int) $existingPrice->min_pax : 1,
+                    'min_pax'                   => $existingPrice && $existingPrice->min_pax ? (int) $existingPrice->min_pax : null,
                     'max_pax'                   => $existingPrice && $existingPrice->max_pax ? (int) $existingPrice->max_pax : null,
                     'is_selling_price_changed'  => $existingPrice && $existingPrice->is_selling_price_changed,
                     'is_group_discount_enabled' => $existingPrice && $existingPrice->has_group_discount,

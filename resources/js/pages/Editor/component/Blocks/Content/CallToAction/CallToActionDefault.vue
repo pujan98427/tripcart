@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { reactive, watch } from "vue";
+import { reactive, watch, computed } from "vue";
 
 interface PropsInterface {
     name: string;
@@ -13,6 +13,9 @@ interface Styles {
     textAlignment: string;
     titleFontSize: string;
     descriptionFontSize: string;
+    animation: string;
+    animationSpeed: string;
+    animationDelay: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -23,42 +26,58 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     style_settings: null,
 });
 
+// Helper function to safely get values from props
+const getPropValue = (type: 'layout' | 'style', index: number, option?: string) => {
+    const settings = type === 'layout' ? props.layout_settings : props.style_settings;
+    if (!settings || !settings[index]) return null;
+    
+    if (option && settings[index].options) {
+        return settings[index].options[option]?.value;
+    }
+    return settings[index].value;
+};
+
 const styles = reactive<Styles>({
-    textAlignment:
-        props.style_settings && props.style_settings[0]
-            ? props.style_settings[0].value
-            : "center",
-    titleFontSize:
-        props.style_settings && props.style_settings[1].options["title"]
-            ? props.style_settings[1].options["title"].value + "px"
-            : 40 + "px",
-    descriptionFontSize:
-        props.style_settings && props.style_settings[1].options["description"]
-            ? props.style_settings[1].options["description"].value + "px"
-            : 18 + "px",
+    textAlignment: getPropValue('style', 0) || "center",
+    titleFontSize: getPropValue('style', 1, 'title') ? getPropValue('style', 1, 'title') + 'px' : '40px',
+    descriptionFontSize: getPropValue('style', 1, 'description') ? getPropValue('style', 1, 'description') + 'px' : '18px',
+    animation: props.style_settings && props.style_settings[2] && props.style_settings[2].value ? props.style_settings[2].value : "none",
+    animationSpeed: props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : "none",
+    animationDelay: props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : "none",
 });
 
+// Computed properties for layout values
+const backgroundImage = computed(() => {
+    const image = getPropValue('layout', 0, 'image');
+    return image && image.path ? `background-image: url(${image.path});` : 'background-image:url(/images/static/hero_bg.jpg)';
+});
+
+const title = computed(() => getPropValue('layout', 2));
+const description = computed(() => getPropValue('layout', 3));
+const buttonText = computed(() => getPropValue('layout', 4));
+const buttonLink = computed(() => getPropValue('layout', 5) || 'javascript:void(0);');
+const customStyle = computed(() => getPropValue('style', 5));
+
 watch(props, () => {
-    styles.textAlignment =
-        props.style_settings && props.style_settings[0]
-            ? props.style_settings[0].value
-            : "center";
-    styles.titleFontSize =
-        props.style_settings && props.style_settings[1].options["title"]
-            ? props.style_settings[1].options["title"].value + "px"
-            : 40 + "px";
-    styles.descriptionFontSize =
-        props.style_settings && props.style_settings[1].options["description"]
-            ? props.style_settings[1].options["description"].value + "px"
-            : 18 + "px";
+    styles.textAlignment = getPropValue('style', 0) || "center";
+    styles.titleFontSize = getPropValue('style', 1, 'title') ? getPropValue('style', 1, 'title') + 'px' : '40px';
+    styles.descriptionFontSize = getPropValue('style', 1, 'description') ? getPropValue('style', 1, 'description') + 'px' : '18px';
+    styles.animation = props.style_settings && props.style_settings[2] && props.style_settings[2].value ? props.style_settings[2].value : "none";
+    styles.animationSpeed = props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : "none";
+    styles.animationDelay = props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : "none";
 }, { deep: true });
+
+const overlayComputed = computed(() => {
+    const opacity = props.layout_settings?.[0]?.options?.image?.opacity || 80;
+    return {
+        backgroundColor: `rgba(0,0,0,${opacity/100})`
+    };
+});
 </script>
 <template>
     <component :is="'style'">
-        #userBlockLayout-{{ index }} .cta{ --titleFontSize:{{
-            styles.titleFontSize
-        }}; --descriptionFontSize:{{ styles.descriptionFontSize }}; }
-        {{ props.style_settings[2] ? props.style_settings[2].value : "" }}
+        #userBlockLayout-{{ index }} .cta{ --titleFontSize:{{ styles.titleFontSize }}; --descriptionFontSize:{{ styles.descriptionFontSize }}; }
+        {{ customStyle }}
     </component>
 
     <div
@@ -68,67 +87,49 @@ watch(props, () => {
     >
         <div
             class="relative overflow-hidden rounded-[32px] bg-fixed bg-cover"
-            :style="
-                props.layout_settings[0].options['image'].value &&
-                props.layout_settings[0].options['image'].value.path
-                    ? `background-image: url(${props.layout_settings[0].options['image'].value.path});`
-                    : 'background-image:url(/images/static/hero_bg.jpg)'
-            "
+            :style="backgroundImage"
         >
             <div
                 class="relative rounded-[32px] bg-gradient"
-                :style="`background:rgba(0,0,0,calc(${props?.layout_settings[0]?.options['image']?.opacity ?? 80}%))`"
+                :style="overlayComputed"
             >
                 <div class="relative container-1320 mx-auto py-16 md:py-32 text-center">
-                    <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[874px] cta-alignment" style="">
                         <h2
                             class="text-5xl md:[font-size:var(--titleFontSize,40px)] !text-[rgb(var(--white-color))] cta-title"
-                            v-if="
-                                props.layout_settings &&
-                                props.layout_settings[2] &&
-                                props.layout_settings[2].value
-                            "
+                            :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                            :style="styles.animation !== 'none' ? {
+                                '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
+                            } : {}"
+                            v-if="title"
                         >
-                            {{ props.layout_settings[2].value }}
+                            {{ title }}
                         </h2>
                         <div
                             class="space-y-6 mt-6 text-[rgb(var(--white-color))] text-lg"
                         >
                             <p
                                 class="text-base md:[font-size:var(--descriptionFontSize,22px)] cta-description"
-                                v-if="
-                                    props.layout_settings &&
-                                    props.layout_settings[3] &&
-                                    props.layout_settings[3].value
-                                "
+                                :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                                :style="styles.animation !== 'none' ? {
+                                    '--animation-delay': `${parseFloat(styles.animationDelay)*1}ms`
+                                } : {}"
+                                v-if="description"
                             >
-                                {{ props.layout_settings[3].value }}
+                                {{ description }}
                             </p>
                         </div>
                         <a
-                            v-if="
-                                props.layout_settings &&
-                                props.layout_settings[4] &&
-                                props.layout_settings[4].value
-                            "
-                            :href="
-                                props.layout_settings &&
-                                props.layout_settings[5] &&
-                                props.layout_settings[5].value
-                                    ? props.layout_settings[5].value
-                                    : 'javascript:void(0);'
-                            "
-                            :target="
-                                props.layout_settings &&
-                                props.layout_settings[5] &&
-                                props.layout_settings[5].value
-                                    ? '_blank'
-                                    : '_self'
-                            "
+                            v-if="buttonText"
+                            :href="buttonLink"
+                            :target="buttonLink !== 'javascript:void(0);' ? '_blank' : '_self'"
                             class="inline-block text-tc_sm rounded mt-8 font-medium transition-all bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] py-3.5 px-6 cta-btn"
+                            :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                            :style="styles.animation !== 'none' ? {
+                                '--animation-delay': `${parseFloat(styles.animationDelay)*2}ms`
+                            } : {}"
                         >
-                            {{ props.layout_settings[4].value }}
+                            {{ buttonText }}
                         </a>
                     </div>
                 </div>

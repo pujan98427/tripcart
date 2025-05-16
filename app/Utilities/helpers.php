@@ -1196,6 +1196,14 @@ if (!function_exists('isSocialSharingEnabled')) {
     }
 }
 
+if (!function_exists('isJqueryEnabled')) {
+    function isJqueryEnabled($agencyID = null)
+    {
+        $agencyID = $agencyID ? $agencyID : agency('id');
+        return Feature::where(['is_jquery_enabled' => true, 'agency_id' => $agencyID])->exists();
+    }
+}
+
 if (!function_exists('isCurrencySwitcherEnabled')) {
     function isCurrencySwitcherEnabled($agencyID = null)
     {
@@ -1274,5 +1282,19 @@ if (!function_exists('getExchangeRate')) {
         }
 
         return $exchangeRate;
+    }
+}
+
+if (!function_exists('getSetting')) {
+    function getSetting($settings, $index, $option = null, $default = null) {
+        if (!$settings || !isset($settings[$index])) {
+            return $default;
+        }
+        
+        if ($option && isset($settings[$index]->options->$option)) {
+            return $settings[$index]->options->$option->value;
+        }
+        
+        return $settings[$index]->value ?? $default;
     }
 }

@@ -20,6 +20,8 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Routing\Pipeline;
 use App\Services\Redis\Client\RedisService;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+
 class Trip extends Model
 {
     use HasFactory, SoftDeletes, Cacheable;
@@ -71,7 +73,8 @@ class Trip extends Model
         'is_sticky',
         'inclusion_type',
         'exclude_type',
-        'altitude_chart_desc'
+        'altitude_chart_desc',
+        'primary_trip_price_category_id'
     ];
 
     protected $hidden = [
@@ -142,6 +145,10 @@ class Trip extends Model
     public function faqs(): HasMany
     {
         return $this->hasMany(TripFaq::class)->orderBy('order');
+    }
+    public function faqable(): MorphTo
+    {
+        return $this->morphTo();
     }
     public function customBookingLink(): HasOne
     {
@@ -307,8 +314,13 @@ class Trip extends Model
         return $this->belongsToMany(GlobalIncludes::class, 'predefined_tour_includes', 'trip_id', 'global_include_id');
     }
 
-    public function predefinedExcludes(): BelongsToMany 
+    public function predefinedExcludes(): BelongsToMany
     {
         return $this->belongsToMany(GlobalExcludes::class, 'predefined_tour_excludes', 'trip_id', 'global_exclude_id');
+    }
+
+    public function primaryTripPriceCategory()
+    {
+        return $this->belongsTo(TripPriceCategory::class, 'primary_trip_price_category_id');
     }
 }

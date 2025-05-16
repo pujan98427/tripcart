@@ -9,7 +9,7 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { createToaster } from "@/toast";
 import LocationSvg from "@/svgs/LocationSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
-import {logoutSession, switchAgency} from "@/services/auth";
+import {logoutSession, switchAgency, removeAgency} from "@/services/auth";
 import { useRouter } from "vue-router";
 
 const authStore = useAuthStore();
@@ -39,6 +39,7 @@ const logOut = async () => {
 };
 const back = async () => {
     if(agencies?.value?.length){
+        await removeAgency();
         if(agencies.value.length==1){
             const response = await switchAgency({agency_id:agencies.value[0].id});
             if (response) {
@@ -46,7 +47,8 @@ const back = async () => {
             }
             window.location.reload();
         }else{
-            return router.push({ name: "my-agencies" });
+            // redirect to my-agencies page with page refresh
+            window.location.href = '/my-agencies';
         }
     }else{
         logOut();

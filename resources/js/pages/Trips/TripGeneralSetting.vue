@@ -1248,7 +1248,7 @@ const selectedEditorTools = getAllTools();
                                 class="w-full text-[12px] font-medium"
                                 clearable
                                 multiple
-                                placeholder="Select Custom Category"
+                                placeholder="Select Custom Filter"
                                 selectOnTab
                             >
                                 <template v-slot:no-options>
@@ -1258,7 +1258,7 @@ const selectedEditorTools = getAllTools();
                                     <input
                                         v-bind="attributes"
                                         v-on="events"
-                                        placeholder="Tour Category"
+                                        placeholder="Tour Custom Filter"
                                         class="vs__search !bg-white"
                                     />
                                 </template>

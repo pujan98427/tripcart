@@ -302,7 +302,8 @@ class EmailTemplateFormattingService
             }
         }
         try {
-            // if ($userIntegration && $userIntegration->integration_type == 'other') {
+            if ($userIntegration && $userIntegration->integration_type == 'other') {
+                \Log::info(config('mail.mailers.dynamic_smtp'));
                 $mailer = new Mailer(
                     'dynamic_smtp',
                     app('view'),
@@ -311,9 +312,9 @@ class EmailTemplateFormattingService
                 );
                 $mailer->to($sender_information['to_email'])
                 ->send(new MasterEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
-            // }else{
-            //     throw new \Exception("Other smtp integration not found");
-            // }
+            }else{
+                throw new \Exception("Other smtp integration not found");
+            }
         } catch (\Throwable $th) {
             \Log::info($th->getMessage());
         }
