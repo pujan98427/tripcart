@@ -47,7 +47,7 @@ watch(props, () => {
         </div>
         <div class="hidden lg:block" v-if="props.stickyMenu">
             <ul
-                class="lg:flex desktop-menu font-medium lg:gap-x-8 flex-wrap"
+                class="lg:flex desktop-menu font-medium lg:gap-x-8 lg:gap-y-4 flex-wrap"
                 
             >
                 <li
@@ -148,7 +148,7 @@ watch(props, () => {
                     (builderStore.userBlockLayouts[0].identifier,
                     builderStore.userBlockLayouts[0].identifier == 'header_four'
                         ? ''
-                        : 'lg:gap-x-8 ')
+                        : 'lg:gap-x-8 lg:gap-y-4')
                 "
             >
                 <li

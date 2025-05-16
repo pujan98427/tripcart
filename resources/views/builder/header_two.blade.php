@@ -59,9 +59,9 @@
                 <div
                     class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8 {{$button_label ? '' : 'py-3'}}"
                 >
-                    <livewire:header.navigation :navigations="$navigations" :layout="$render_page"/>
+                    <div class="py-3"><livewire:header.navigation :navigations="$navigations" :layout="$render_page"/></div>
                     @if ($button_label)
-                        <livewire:header.button :button_label="$button_label" :button_url="$button_url ?? '#'" />
+                        <div class="flex-shrink-0"><livewire:header.button :button_label="$button_label" :button_url="$button_url ?? '#'" /></div>
                     @endif
                 </div>
             </div>
@@ -85,13 +85,13 @@
     </div>
     @if ($stickyMenu)
         <x-sticky-header>
-            <nav class="hidden lg:flex items-center justify-between" aria-label="Global">
-                <div class="flex lg:flex-1" >
+            <nav class="hidden lg:flex items-center justify-between gap-x-10 gap-y-5 flex-wrap" aria-label="Global">
+                <div class="flex" >
                     @if ($siteLogo || $siteTitle || $siteTagline)
                         <livewire:site-branding :site_logo="$siteLogo" :sticky_menu="true" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                     @endif
                 </div>
-                <livewire:header.navigation :navigations="$navigations" :layout="$render_page" :sticky_menu="true"/>
+                <div class="flex-1 max-w-fit"><livewire:header.navigation :navigations="$navigations" :layout="$render_page" :sticky_menu="true"/></div>
             </nav>
             <livewire:header.mobile-navigation
                 :mobileNavigations="$navigations"

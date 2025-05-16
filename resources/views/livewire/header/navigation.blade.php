@@ -145,7 +145,7 @@
     @else
         <div class="hidden lg:block">
             <ul
-                class="lg:flex desktop-menu font-medium flex-wrap {{ $layout }} {{ $layout == 'header_four' ? ' ' : 'lg:gap-x-8' }}">
+                class="lg:flex desktop-menu font-medium flex-wrap {{ $layout }} {{ $layout == 'header_four' ? ' ' : 'lg:gap-x-8 lg:gap-y-4' }}">
                 @if (isset($navigations) and !blank($navigations))
                     @foreach ($navigations as $navigation)
                         <li class="relative group {{ count($navigation['links']) ? 'has-children' : '' }}">
