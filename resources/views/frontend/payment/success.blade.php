@@ -195,7 +195,7 @@
                             @endif
                         </div>
                     </div>
-                    @if (!blank($booking->coupon_discount))
+                    @if (!blank($booking->coupon_discount) && $booking->coupon_discount > 0)
                         <div class="border-b border-[rgb(var(--base-color-30))] my-3"></div>
                         <div class="flex r justify-between gap-4">
                             <label class="text-tc_xs" for="">
@@ -206,7 +206,7 @@
                             </span>
                         </div>
                     @endif
-                    @if (!blank($booking->discount_on_full_payment))
+                    @if (!blank($booking->discount_on_full_payment) && $booking->discount_on_full_payment > 0)
                         <div class="border-b border-[rgb(var(--base-color-30))] my-3"></div>
                         <div class="flex r justify-between gap-4">
                             <label class="text-tc_xs" for="">

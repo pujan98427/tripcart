@@ -374,7 +374,6 @@ class PageController extends Controller
                         $smtpTransport->setPassword($mail_config['password']);
                     }
                 }
-
                 if ($userIntegration && $userIntegration->integration_type == 'other') {
                     $mailer = new Mailer(
                         'dynamic_smtp',
