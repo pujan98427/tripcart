@@ -389,7 +389,7 @@ function populateDiscountField(packageIndex: number, categoryIndex: number): voi
     const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
     if (priceCategory.group_discounts.length == 0) {
         priceCategory.group_discounts.push({
-            min_person: priceCategory.min_pax,
+            min_person: priceCategory.min_pax?? 1,
             max_person: priceCategory.max_pax,
             price: priceCategory.selling_price,
         });
