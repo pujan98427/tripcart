@@ -102,11 +102,13 @@ class TotalVerificationService
                 if ($crossedPrice) {
                     $discountAmount = ($crossedPrice - (int) $discount->price) * $travelers['quantity'];
                     $this->discount += $discountAmount;
+                } else {
+                    $this->discount += ((int) $sellingPrice - (int) $discount->price) * $travelers['quantity'];
                 }
                 return;
             }
             //            for group size discount where group name is not null
-            if (!is_null($discount->group_name) && !is_null(request()->query('group_size_title')) && ($discount->group_name == request()->query('group_size_title'))) {
+            if (!is_null($discount->group_name) && $travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
                 $this->total    += (int) $discount->price * $travelers['quantity'];
                 if ($crossedPrice) {
                     $this->discount += ($crossedPrice - (int) $discount->price) * $travelers['quantity'];

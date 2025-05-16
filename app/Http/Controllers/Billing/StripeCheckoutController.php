@@ -114,12 +114,11 @@ class StripeCheckoutController extends Controller
                 \Log::error('Stripe proration error: ' . $e->getMessage());
             }
         }
-
         // Check if user has an active subscription
         if ($subscribed && $subscribed->subscription_id) {
             try {
                 $stripeSub = \Stripe\Subscription::retrieve($subscribed->subscription_id);
-                if($stripeSub->status === 'active' && $stripeSub->items->data[0]->price->id == $priceKey){
+                if ($stripeSub->status === 'active' && $stripeSub->items->data[0]->price->id == $priceKey) {
                     $subscribed->update(['expires_at' => date('Y-m-d H:i:s', $stripeSub->current_period_end)]);
                     return redirect(route('stripe-checkout-success') . '?subscription_id=' . $stripeSub->id);
                 }
@@ -198,7 +197,7 @@ class StripeCheckoutController extends Controller
             $subscription = Subscription::retrieve($checkoutSession->subscription);
             $expires_at = Carbon::createFromTimestamp($subscription->current_period_end);
         }
-        
+
         // Store the subscription data in your database
         $subscriptionData = [
             'user_id' => auth()->user()->id,
