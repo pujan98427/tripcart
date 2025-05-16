@@ -27,6 +27,7 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import AlertBox from "@/components/AlertBox.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import { CheckIcon } from "@heroicons/vue/20/solid";
+import CopySvg from "@/svgs/CopySvg.vue";
 
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
@@ -1535,9 +1536,9 @@ function copyToClipboard() {
                                         >
                                             <label for="status" class="text-sm font-semibold my-4 block">Remaining Payment Link:</label>
                                             <div class="relative">
-                                                <Input
+                                                <input
                                                     id="payment_link"
-                                                    class="w-full"
+                                                    class="rounded shadow-1 h-11 border border-base-30 w-full text-base-100 placeholder-base-50 text-sm py-2.5 pl-4 pr-12 overflow-hidden text-ellipsis "
                                                     type="text"
                                                     readonly
                                                     :value="
@@ -1546,23 +1547,17 @@ function copyToClipboard() {
                                                 />
                                                <button
                                                     type="button"
-                                                    class="relative text-sm font-medium text-primary-100 mt-2 underline decoration-solid underline-offset-4 hover:underline-offset-[6px]"
+                                                    class="absolute top-1/2 right-2 -translate-y-1/2 text-sm font-medium text-base-70 hover:text-primary-100 p-2"
                                                     @click="copyToClipboard"
                                                 >
                                                     <CheckIcon
-                                                        class="w-4 h-4 inline-block absolute top-1/2 transform -translate-y-1/2 left-0"
+                                                        class="w-5 h-5 inline-block"
                                                         v-if="isCopied"
                                                     />
-                                                    <span
-                                                        class="ml-0 transition-[margin]"
-                                                        :class="{ 'ml-6': isCopied }"
-                                                    >
-                                                        {{
-                                                            isCopied
-                                                                ? "Copied to clipboard"
-                                                                : "Click to Copy"
-                                                        }}
-                                                    </span>
+                                                    <CopySvg 
+                                                        v-else
+                                                        class="w-5 h-5 inline-block"
+                                                    />
                                                 </button>
                                             </div>
                                         </div>
