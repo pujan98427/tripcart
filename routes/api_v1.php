@@ -370,7 +370,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
             Route::delete('/{id}', [CustomTourCategoryController::class, 'subCategoryDestroy']);
         });
     });
-    
+
     /**
      * Payment Gateway APIs
      */
@@ -429,6 +429,11 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('/blocks', [BlockController::class, 'index']);
         Route::apiResource('/blog-pages', BlogPageController::class);
     });
+
+    Route::middleware("can:manage_pages")->group(function () {
+        Route::apiResource('/reusable-blocks', BlogPageController::class);
+    });
+
     Route::prefix('page-seo-settings')->group(function () {
         Route::get('{seoableId}/{seoableType}/{agencyId}', [PageSeoSettingController::class, 'show']);
         Route::post('/', [PageSeoSettingController::class, 'store']);

@@ -376,7 +376,7 @@ let routes = [
         },
     },
     {
-        path: "/reusable-block/all",
+        path: "/reusable-blocks/all",
         name: "reusable-block",
         component: importPageFromDir("ReusableBlock", "Index"),
         meta: {
@@ -386,17 +386,17 @@ let routes = [
         },
     },
     {
-        path: "/reusable-block/create",
+        path: "/reusable-blocks/create",
         name: "reusable-block-create",
         component: importPageFromDir("ReusableBlock", "Create"),
         meta: {
-            title: "Add Reusable Block",
+            title: "Reusable Blocks",
             middleware: [checkPermission],
             permissions: ["manage_pages"],
         },
     },
     {
-        path: "/reusable-block/edit/:slug",
+        path: "/reusable-blocks/edit/:slug",
         name: "update-reusable-block",
         component: importPageFromDir("ReusableBlock", "Create"),
         meta: {
