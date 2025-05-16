@@ -165,6 +165,19 @@ const menus = computed(() => {
     if (generalTrip.value?.type === 'single day') {
         menus= menus.filter(item => item.name !== 'Accommodation');
     }
+    const tourTabIndex = menus.findIndex(item => item.name === 'Tour Tabs');
+    if(tourTabIndex !== -1){
+        const dynamicItems = tourTabs.value.map(info => ({
+            name: info.name,
+            icon: GridSvg,
+            event: 'CustomTourSetting',
+            sectionTitle: `${info.id}`,
+            type: 'menu'
+        }));
+        const before = menus.slice(0, tourTabIndex );
+        const after = menus.slice(tourTabIndex + 1);
+        menus = [...before, ...dynamicItems, ...after];
+    }
     return menus;
 });
 </script>

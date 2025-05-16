@@ -156,6 +156,10 @@ export async function updateTripOtherInfo(tripSlug, formData) {
     return await Api().post(`/trips/${tripSlug}/store_other_info`, formData);
 }
 
+export async function updateTripCustomTourSetting(tripSlug, formData) {
+    return await Api().post(`/trips/${tripSlug}/store_custom_tour_setting`, formData);
+}
+
 // DESTINATION
 export async function getParentDestination() {
     return await Api().get("/trip/get-parent-destinations");

@@ -5,11 +5,12 @@ import { useTripStore } from "@/store/useTripStore";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
 import { useRouter } from "vue-router";
-import { checkTripExists, updateTripOtherInfo } from "@/services/trip";
+import { checkTripExists, updateTripCustomTourSetting } from "@/services/trip";
 import { onMounted, onUnmounted, watch } from "vue";
 import { useEventBus } from '@/eventBus';
 import { getAllTools } from "@/editorjs/editorTools.ts";
 import moment from "moment";
+import { computed } from "vue";
 
 const toast = createToaster();
 const router = useRouter();
@@ -20,20 +21,32 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
+const props = defineProps<{
+    sectionTitle?: string;
+}>();
+
+const currentSection = computed(() => {
+    if (!props.sectionTitle) return 'default';
+    return props.sectionTitle;
+});
+
 const saveNote = (note) => {
-    generalTrip.value.other_info = note;
+    if (!generalTrip.value.custom_tour_setting) {
+        generalTrip.value.custom_tour_setting = {};
+    }
+    generalTrip.value.custom_tour_setting[currentSection.value] = note;
 };
 onMounted(() => {
     onEvent('tripChangeEventHandler', (data) => {
-        if(data.component== 'TripOthersSetting'){
-            updateOtherInfo({...data,is_toster:true});
+        if(data.component== 'CustomTourSetting'){
+            updateCustomTourSetting({...data,is_toster:true});
         }
       });
 });
 onUnmounted(() => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
-        updateOtherInfo({is_toster:false});
+        updateCustomTourSetting({is_toster:false});
     }
     tripStore.$resetLoading()
 });
@@ -53,12 +66,13 @@ const checkIfTripExists = async (slug = "") => {
         console.log(error);
     }
 };
-const updateOtherInfo = async (payload:any) => {
+const updateCustomTourSetting = async (payload:any) => {
     let showToast = true;
     let isCatchError = false;
     try {
         const form = new FormData();
-        form.append("other_info", JSON.stringify(generalTrip.value.other_info));
+        form.append("custom_tour_setting", JSON.stringify(generalTrip.value.custom_tour_setting));
+        form.append("section_title", currentSection.value);
         let is_updated = false;
         if(typeof payload=='object'){
             const objectKeys = Object.keys(payload);
@@ -67,7 +81,7 @@ const updateOtherInfo = async (payload:any) => {
             is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
             form.append("published_on", objectKeys.includes('published_on')?payload.published_on:generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'');
         }
-        const response = await updateTripOtherInfo(tripStore.getOldSlug, form);
+        const response = await updateTripCustomTourSetting(tripStore.getOldSlug, form);
         tripStore.setOldSlug(generalTrip.value.slug);
         tripStore.setInitialTripSaved();
         tripStore.markTripAsSaved();
@@ -76,10 +90,10 @@ const updateOtherInfo = async (payload:any) => {
         }        
     } catch (error) {
         isCatchError=true
-        toast.error("Unable to save other info");
+        toast.error("Unable to save custom tour setting");
     } finally {
         tripStore.$resetLoading()
-        if (showToast && !isCatchError) {            
+        if (showToast && !isCatchError) {
             emitEvent('tripSavedEventHandler');
         }
     }
@@ -87,7 +101,11 @@ const updateOtherInfo = async (payload:any) => {
 watch(
     generalTrip,
     () => {
-        emitEvent("trip-detail-event-handler",{type:"others", blocks: generalTrip.value?.other_info?.blocks });
+        emitEvent("trip-detail-event-handler",{
+            type: "custom-tour-setting", 
+            blocks: generalTrip.value?.custom_tour_setting?.[currentSection.value]?.blocks,
+            sectionTitle: currentSection.value
+        });
     },
     { deep: true },
 );
@@ -96,15 +114,12 @@ const selectedEditorTools = getAllTools();
 <template>
     <div>
         <Editor
-          :note="generalTrip.other_info"
+          :note="generalTrip.custom_tour_setting?.[currentSection]"
           class=""
           @save-note="saveNote"
           :tools="selectedEditorTools"
           :galleryImageTool="true"
         />
 
-        <!-- <Button classes="py-[7px] px-6 px-6 mt-8" @click="updateOtherInfo">
-            Save
-        </Button> -->
     </div>
 </template>
