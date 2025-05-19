@@ -74,7 +74,19 @@ class PriceStoreRequest extends FormRequest
             'pricing.*.discounts.*.max'      => [
                 'nullable',
                 'integer',
-                'min:1'
+                'min:1',
+                function ($attribute, $value, $fail) {
+                    if ($value !== null) {
+                        $parts = explode('.', $attribute);
+                        $index = $parts[1];
+                        $discountIndex = $parts[3];
+                        $minValue = $this->input("pricing.{$index}.discounts.{$discountIndex}.min");
+                        
+                        if ($value < $minValue) {
+                            $fail('The maximum number of person must be greater than or equal to the minimum number of person.');
+                        }
+                    }
+                }
             ],
             'pricing.*.discounts.*.amount'   => [
                 function ($attribute, $value, $fail) {

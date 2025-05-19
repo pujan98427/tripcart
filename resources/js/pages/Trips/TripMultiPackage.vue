@@ -341,6 +341,9 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
                 priceCategory.group_discounts[discountIndex + 1].min_person = currentMaxValue + 1;
             }
         }
+        if (priceCategory.group_discounts.length > 1 && (priceCategory.group_discounts[discountIndex].max_person == null || priceCategory.group_discounts[discountIndex].max_person == '')) {
+            priceCategory.group_discounts[discountIndex].max_person = priceCategory.group_discounts[discountIndex].min_person;
+        }
         return;
     }
 
