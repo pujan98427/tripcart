@@ -449,6 +449,7 @@ class TripCacheService extends BaseCacheService
         $this->redisService->delete("$tour->slug-custom-trip-info");
         $this->redisService->delete("$tour->slug-next-departures");
         $this->redisService->delete("$tour->slug-review");
+        $this->redisService->delete("$tour->slug-custom-tour-tab");
         $this->redisService->delete("trip-min-max-price");
         $this->redisService->delete("trip-prices");
         $this->redisService->flushAll("homepage-tour-list");

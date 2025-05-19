@@ -279,6 +279,6 @@ class Trip extends Model
 
     public function customTourTabs() : HasMany
     {
-        return $this->hasMany(CustomTourTab::class);
+        return $this->hasMany(CustomTourTab::class, 'trip_id', 'id');
     }
 }

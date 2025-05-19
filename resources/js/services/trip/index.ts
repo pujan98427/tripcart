@@ -156,10 +156,6 @@ export async function updateTripOtherInfo(tripSlug, formData) {
     return await Api().post(`/trips/${tripSlug}/store_other_info`, formData);
 }
 
-export async function updateTripCustomTourSetting(tripSlug, formData) {
-    return await Api().post(`/trips/${tripSlug}/store_custom_tour_setting`, formData);
-}
-
 // DESTINATION
 export async function getParentDestination() {
     return await Api().get("/trip/get-parent-destinations");
@@ -487,9 +483,9 @@ export async function getTourExtraTabs() {
 }
 
 export async function fetchCustomTourSetting(tripId, tourTabId) {
-    return await Api().get(`/trip/${tripId}/custom-tour-setting/${tourTabId}`);
+    return await Api().get(`/trips/${tripId}/custom-tour-setting/${tourTabId}`);
 }
 
-export async function updateCustomTourSetting(tripId, tourTabId, formData) {
-    return await Api().post(`/trip/${tripId}/custom-tour-setting/${tourTabId}`, formData);
+export async function updateTripCustomTourSetting(tourTabId, tripId, formData) {
+    return await Api().post(`/trips/${tourTabId}/custom-tour-setting/${tripId}`, formData);
 }

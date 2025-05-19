@@ -10,7 +10,7 @@ import { onMounted, onUnmounted, watch } from "vue";
 import { useEventBus } from '@/eventBus';
 import { getAllTools } from "@/editorjs/editorTools.ts";
 import moment from "moment";
-import { computed } from "vue";
+import { computed, ref } from "vue";
 
 const toast = createToaster();
 const router = useRouter();
@@ -28,25 +28,23 @@ const props = defineProps({
     },
 });
 
+const custom_description = ref('');
+const loading = ref(true);
 const currentSection = computed(() => {
     if (!props.currentSection) return 'default';
     return props.currentSection.replace('CustomTourSetting-', '');
 });
 
 const saveNote = (note) => {
-    if (!generalTrip.value.custom_tour_setting) {
-        generalTrip.value.custom_tour_setting = {};
-    }
-    generalTrip.value.custom_tour_setting[currentSection.value] = note;
+    custom_description.value = note;
 };
-onMounted(() => {
+onMounted(async () => {
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'CustomTourSetting'){
             updateCustomTourSetting({...data,is_toster:true});
         }
       });
-    //   yesma kaam garnu parcha hai
-    fetchCustomTourSetting(currentSection.value,generalTrip.value.id);
+    fetchCustomTourData(currentSection.value,generalTrip.value.id);
 });
 onUnmounted(() => {
     offEvent('tripChangeEventHandler');
@@ -76,8 +74,7 @@ const updateCustomTourSetting = async (payload:any) => {
     let isCatchError = false;
     try {
         const form = new FormData();
-        form.append("custom_tour_setting", JSON.stringify(generalTrip.value.custom_tour_setting));
-        form.append("section_title", currentSection.value);
+        form.append("custom_tour_setting", JSON.stringify(custom_description.value));
         let is_updated = false;
         if(typeof payload=='object'){
             const objectKeys = Object.keys(payload);
@@ -86,7 +83,7 @@ const updateCustomTourSetting = async (payload:any) => {
             is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
             form.append("published_on", objectKeys.includes('published_on')?payload.published_on:generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'');
         }
-        const response = await updateTripCustomTourSetting(tripStore.getOldSlug, form);
+        const response = await updateTripCustomTourSetting(currentSection.value,generalTrip.value.id, form);
         tripStore.setOldSlug(generalTrip.value.slug);
         tripStore.setInitialTripSaved();
         tripStore.markTripAsSaved();
@@ -103,6 +100,13 @@ const updateCustomTourSetting = async (payload:any) => {
         }
     }
 };
+
+const fetchCustomTourData = async (tourTabId:string,tripId:string) => {
+    loading.value = true;
+    const response = await fetchCustomTourSetting(tourTabId,tripId);
+    custom_description.value = response.data.data.customTourTab?JSON.parse(response.data.data.customTourTab.description):null;
+    loading.value = false;
+}
 watch(
     generalTrip,
     () => {
@@ -114,12 +118,21 @@ watch(
     },
     { deep: true },
 );
+watch(
+    currentSection,
+    (newValue, oldValue) => {
+        if(newValue!=oldValue){
+            fetchCustomTourData(newValue,generalTrip.value.id);
+        }
+    },
+    { deep: true }
+);
 const selectedEditorTools = getAllTools();
 </script>
 <template>
-    <div>
+    <div v-if="!loading">
         <Editor
-          :note="generalTrip.custom_tour_setting?.[currentSection]"
+          :note="custom_description"
           class=""
           @save-note="saveNote"
           :tools="selectedEditorTools"
