@@ -253,14 +253,18 @@ class CheckoutController extends Controller
         $feature = Feature::select('custom_checkout')->filterByAgency()->first();
         $leadTraveller = null;
         $additionalTraveller = null;
-        if($feature?->custom_checkout){
+        if ($feature?->custom_checkout) {
             $leadTraveller = CheckoutFormTraveler::agency()->leadTraveller()->select('form_fields')->first();
             $additionalTraveller = CheckoutFormTraveler::agency()->additionalTraveller()->select('form_fields')->first();
         }
+        $customCheckoutEnabled = $feature->custom_checkout 
+            && $leadTraveller?->form_fields 
+            && $additionalTraveller?->form_fields;
+
         return [
-            'lead_travelers' => $leadTraveller->form_fields??null,
-            'additional_travelers' => $additionalTraveller->form_fields??null,
-            'custom_checkout_enabled' => (bool)($feature->custom_checkout ?? false),
+            'lead_travelers' => $leadTraveller->form_fields ?? null,
+            'additional_travelers' => $additionalTraveller->form_fields ?? null,
+            'custom_checkout_enabled' => (bool)$customCheckoutEnabled,
         ];
     }
 
