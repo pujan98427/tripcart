@@ -209,8 +209,28 @@
             });
     }
 </script>
-    <script src="https://www.google.com/recaptcha/api.js" defer></script>
     <script>
+        // Add recaptcha script loader
+        function loadRecaptcha() {
+            if (typeof grecaptcha === 'undefined') {
+                const script = document.createElement('script');
+                script.src = 'https://www.google.com/recaptcha/api.js';
+                script.async = true;
+                script.defer = true;
+                script.onerror = function() {
+                    console.error('reCAPTCHA failed to load. Retrying...');
+                    setTimeout(loadRecaptcha, 1000); // Retry after 1 second
+                };
+                document.head.appendChild(script);
+            }
+        }
+
+        // Initialize recaptcha and other scripts
+        document.addEventListener('DOMContentLoaded', () => {
+            loadRecaptcha();
+            reInitializeEditor();
+        });
+
         @foreach($customFormIds as $customFormId)
             function onSubmitCustomForm{{ $customFormId }}(token) {
                 document.getElementById("CustomForm{{ $customFormId }}").submit();
@@ -218,8 +238,37 @@
         @endforeach
         // Call the initializeEditor function
         document.addEventListener('DOMContentLoaded', () => {
-            reInitializeEditor();
+            window.reInitializeEditor().then(() => {
+                // Load reCAPTCHA script with explicit rendering
+                let script = document.createElement('script');
+                script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit';
+                script.defer = true;
+                document.body.appendChild(script);
+            });
         });
+
+        // Callback function to render reCAPTCHA instances dynamically
+        function onRecaptchaLoadCallback() {
+            if (typeof grecaptcha !== 'undefined') {
+                // Find all elements with the .g-recaptcha class
+                document.querySelectorAll('.g-recaptcha').forEach((element) => {
+                    const sitekey = element.getAttribute('data-sitekey');
+                    const formId = element.getAttribute('data-form-id');
+
+                    // Render reCAPTCHA only if it hasn't been rendered on this element yet
+                    if (element && sitekey && !element.getAttribute('data-rendered')) {
+                        grecaptcha.render(element, {
+                            'sitekey': sitekey
+                        });
+
+                        // Mark the element as rendered to avoid duplicate renders
+                        element.setAttribute('data-rendered', 'true');
+                    }
+                });
+            } else {
+                console.log("grecaptcha is not defined");
+            }
+        }
     </script>
 @endpush
 

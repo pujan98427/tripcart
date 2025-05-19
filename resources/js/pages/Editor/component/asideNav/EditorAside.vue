@@ -42,6 +42,7 @@ import {
     getAllActivities,
     getAllNavigations,
     getAllPosts,
+    getAllReviewPlatforms,
 } from "@/services/editor";
 import SeoSettingAside from "@/pages/Editor/component/asideNav/SeoSettingAside.vue";
 
@@ -96,6 +97,7 @@ const expandDropdown = ref();
 const selectedOption = ref("layout");
 const tripsData = ref([]);
 const postsData = ref([]);
+const reviewPlatforms = ref([]);
 const clickedImage = ref(null);
 const destinationsData = ref([]);
 const activitiesData = ref([]);
@@ -131,6 +133,7 @@ onMounted(() => {
     getTrips();
     getDestinations();
     getActivities();
+    getReviewPlatforms();
     getPosts();
     getNavigations();
 });
@@ -148,6 +151,16 @@ const getTrips = async (): void => {
                     trip.formattedLabel = trip.label;
                 }
             });
+        }
+    } catch (error) {
+        console.log(error);
+    }
+};
+const getReviewPlatforms = async (): void => {
+    try {
+        const response = await getAllReviewPlatforms();
+        if (response) {
+            reviewPlatforms.value = response.data.platforms;
         }
     } catch (error) {
         console.log(error);
@@ -1038,7 +1051,7 @@ const checkValidation = (block,max) => {
                                         :name="block.name"
                                         :min="3"
                                         :max="block.max ? block.max : 12"
-                                        :step="3"
+                                        :step="block.step ? block.step : 3"
                                     ></Slider>
 
                                     <div class="relative">
@@ -2007,6 +2020,41 @@ const checkValidation = (block,max) => {
                                             </fieldset>
                                         </div>
                                     </template>
+                                </div>
+                            </div>
+                            <div
+                                class="px-6"
+                                v-if="block.type == 'review_platforms'"
+                            >
+                                <div class="">
+                                    <label class="block font-medium">{{
+                                        block.text
+                                    }}</label>
+                                    <fieldset class="mt-1.5">
+                                        <v-select
+                                            v-model="block.value"
+                                            :options="reviewPlatforms"
+                                            class="w-full text-sm"
+                                            clearable
+                                            multiple
+                                            placeholder="Select option"
+                                            selectOnTab
+                                        >
+                                            <template #selected-option="option">
+                                                <span>{{
+                                                    snakeToTitle(option.label)
+                                                }}</span>
+                                            </template>
+                                            <template #option="option">
+                                                <span>{{
+                                                    snakeToTitle(option.label)
+                                                }}</span>
+                                            </template>
+                                            <template v-slot:no-options>
+                                                <span></span>
+                                            </template>
+                                        </v-select>
+                                    </fieldset>
                                 </div>
                             </div>
                             <div

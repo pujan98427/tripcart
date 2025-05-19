@@ -145,6 +145,7 @@ class FeatureController extends Controller
             'google_translate' => 'is_google_translate_enabled',
             'white_label' => 'is_white_label_enabled',
             'social_sharing' => 'is_social_sharing_enabled',
+            'jquery' => 'is_jquery_enabled',
         ];
 
         $dbField = $sections[$request->section] ?? null;

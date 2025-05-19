@@ -26,7 +26,7 @@ class MultiPackagePriceStoreRequest extends FormRequest
     {
         $defaultPriceCategory = TripPriceCategory::query()
             ->where('agency_id', userAgency('id'))
-            ->where('is_default', true)
+            ->where('slug', request('primary_price_category_slug'))
             ->first();
         $input                   = $this->all();
 
@@ -83,11 +83,24 @@ class MultiPackagePriceStoreRequest extends FormRequest
                 'min:0',
             ],
             'packages.*.priceCategories.*.crossed_price'                => ['nullable', 'numeric', 'min:0'],
-            'packages.*.priceCategories.*.min_pax'                      => ['nullable', 'integer', 'min:1'],
+            'packages.*.priceCategories.*.min_pax'                      => ['nullable', 'integer', 'min:0'],
             'packages.*.priceCategories.*.max_pax'                      => ['nullable', 'integer', 'min:1'],
             'packages.*.priceCategories.*.is_selling_price_changed'     => ['nullable', 'boolean'],
             'packages.*.priceCategories.*.is_group_discount_enabled'    => ['nullable', 'boolean'],
-            'packages.*.priceCategories.*.group_discounts'              => ['nullable', 'array'],
+            'packages.*.priceCategories.*.group_discounts'              => ['nullable', 'array', 
+                function ($attribute, $value, $fail) {
+                    if (!is_array($value)) return;
+
+                    foreach ($value as $index => $discount) {
+                        $currentMax = $discount['max_person'] ?? null;
+                        $nextMin = $value[$index + 1]['min_person'] ?? null;
+
+                        if ($nextMin !== null && $currentMax == null) {
+                            $fail("The max person count must be set.");
+                        }
+                    }
+                }
+            ],
             'packages.*.priceCategories.*.group_discounts.*.min_person' => [
                 'required_with:packages.*.priceCategories.*.group_discounts', 'nullable', 'integer', 'min:1'
             ],
@@ -124,6 +137,12 @@ class MultiPackagePriceStoreRequest extends FormRequest
                 },
             ],
             'is_deposit_amount_enabled' => ['nullable', 'boolean'],
+            'primary_price_category_slug' => [
+                'required',
+                Rule::exists('trip_price_categories', 'slug')->where(function ($query) {
+                    $query->where('agency_id', userAgency('id'));
+                }),
+            ],
         ];
     }
 
@@ -145,6 +164,7 @@ class MultiPackagePriceStoreRequest extends FormRequest
             'packages.*.priceCategories.*.max_pax'       => 'maximum pax',
             'packages.*.details.description'             => 'description',
             'deposit_value'                              => 'deposit amount',
+            'primary_price_category_slug'                => 'primary pricing category',
         ];
     }
 
@@ -161,6 +181,8 @@ class MultiPackagePriceStoreRequest extends FormRequest
             'packages.*.priceCategories.*.min_pax.min'       => 'The minimum pax must be at least 1.',
             'packages.*.priceCategories.*.max_pax.min'       => 'The maximum pax must be at least 1.',
             'deposit_value.min'                              => 'The deposit amount must be at least 0.',
+            'packages.*.priceCategories.*.group_discounts.*.max_person.required_with' => 'The max person count must be set.',
+            'packages.*.priceCategories.*.group_discounts.*.max_person.min' => 'The min person count must be at least 1.',
         ];
     }
 }

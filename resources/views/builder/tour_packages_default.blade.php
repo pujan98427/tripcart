@@ -5,7 +5,7 @@
     }
 </style>
 
-@if ($style_settings && $style_settings[3] && $style_settings[3]->value)
+@if ($style_settings && $style_settings[7] && $style_settings[7]->value)
     <style>
         {{ $style_settings[7]->value }}
     </style>
@@ -112,7 +112,6 @@
                                     :destinations="$trip->destinations"
                                     :seoDestinationSlug="$seoDestinationSlug"
                                     :tripId="$trip->id"
-                                    :showMore="false"
                                     :class="'text-tc_sm'"
                                     :key="'destinations-' . $trip->destinations"
                                 />
@@ -262,12 +261,27 @@
                 @endforeach
             </div>
             @endif
+            @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+            <div
+                class="mt-8 md:mt-14 cta-button-wrapper px-4 text-center max-w-[326px] w-full mx-auto"
+            >
+              
+                    <x-button
+                        link="true"
+                        href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}"
+                        outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"
+                        class="py-3.5 px-6 inline-block group relative w-full overflow-hidden  font-medium transition-all section-btn"
+                    >
+                        {{ $layout_settings[4]->value }}
+                    </x-button>
+                </div>
+                @endif
         </div>
+        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
         <div
             class="mt-8 md:mt-14 cta-button-wrapper px-4 text-center max-w-[326px] w-full mx-auto"
         >
-            @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-                @if ($animation != 'none') <div class="{{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}" @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*2 }}ms;" @endif> @endif
+                @if ($animation != 'none') <div class="{{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}" @if ($animation != 'none') style="--animation-delay: {{ $animationDelay }}ms;" @endif> @endif
                     <x-button
                         link="true"
                         href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}"
@@ -277,7 +291,7 @@
                         {{ $layout_settings[4]->value }}
                     </x-button>
                 @if ($animation != 'none') </div> @endif
+            </div>
             @endif
-        </div>
     </div>
 </div>

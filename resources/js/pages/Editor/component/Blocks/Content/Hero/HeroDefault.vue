@@ -32,53 +32,44 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     style_settings: null,
 });
 
+// Helper function to safely get values from props
+const getPropValue = (type: 'layout' | 'style', index: number, option?: string) => {
+    const settings = type === 'layout' ? props.layout_settings : props.style_settings;
+    if (!settings || !settings[index]) return null;
+    
+    if (option && settings[index].options) {
+        return settings[index].options[option]?.value;
+    }
+    return settings[index].value;
+};
+
 const styles = reactive<Styles>({
-    textAlignment:
-        props.style_settings &&
-        props.style_settings[0] &&
-        props.style_settings[0].value
-            ? props.style_settings[0].value
-            : "left",
-    headingFontSize:
-        props.style_settings &&
-        props.style_settings[1] &&
-        props.style_settings[1].options
-            ? props.style_settings[1].options["title"].value + "px"
-            : "16px",
-    descriptionFontSize:
-        props.style_settings &&
-        props.style_settings[1] &&
-        props.style_settings[1].options
-            ? props.style_settings[1].options["description"].value + "px"
-            : "16px",
+    textAlignment: getPropValue('style', 0) || "left",
+    headingFontSize: (getPropValue('style', 1, 'title') || 16) + "px",
+    descriptionFontSize: (getPropValue('style', 1, 'description') || 16) + "px",
     selector: ".hero-section",
-    animation: props.style_settings && props.style_settings[2] && props.style_settings[2].value ? props.style_settings[2].value : "none",
-    animationSpeed: props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : "none",
-    animationDelay: props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : "none",
+    animation: getPropValue('style', 2) || 'none',
+    animationSpeed: getPropValue('style', 3) || 'none',
+    animationDelay: getPropValue('style', 4) || 'none',
 });
 
+// Add computed properties for layout values
+const layoutType = computed(() => getPropValue('layout', 0));
+const videoContent = computed(() => getPropValue('layout', 0, 'video'));
+const imageContent = computed(() => getPropValue('layout', 0, 'image'));
+const title = computed(() => getPropValue('layout', 1));
+const description = computed(() => getPropValue('layout', 2));
+const buttonLabel = computed(() => getPropValue('layout', 3));
+const buttonUrl = computed(() => getPropValue('layout', 4));
+const showSearch = computed(() => getPropValue('layout', 5));
+
 watch(props, () => {
-    styles.textAlignment =
-        props.style_settings &&
-        props.style_settings[0] &&
-        props.style_settings[0].value
-            ? props.style_settings[0].value
-            : "left";
-    styles.headingFontSize =
-        props.style_settings &&
-        props.style_settings[1] &&
-        props.style_settings[1].options
-            ? props.style_settings[1].options["title"].value + "px"
-            : "16px";
-    styles.descriptionFontSize =
-        props.style_settings &&
-        props.style_settings[1] &&
-        props.style_settings[1].options
-            ? props.style_settings[1].options["description"].value + "px"
-            : "16px";
-    styles.animation = props.style_settings && props.style_settings[2] && props.style_settings[2].value ? props.style_settings[2].value : "none";
-    styles.animationSpeed = props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : "none";
-    styles.animationDelay = props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : "none";
+    styles.textAlignment = getPropValue('style', 0) || "left";
+    styles.headingFontSize = (getPropValue('style', 1, 'title') || 16) + "px";
+    styles.descriptionFontSize = (getPropValue('style', 1, 'description') || 16) + "px";
+    styles.animation = getPropValue('style', 2) || 'none';
+    styles.animationSpeed = getPropValue('style', 3) || 'none';
+    styles.animationDelay = getPropValue('style', 4) || 'none';
 }, { deep: true });
 // const getYouTubeVideoId = (url) => {
 //     const match = url.match(/(?:youtube\.com\/(?:embed|watch\?v=|v\/|.+\?v=|.+\/)|youtu\.be\/)([^"&?\/\s]{11})/);
@@ -86,7 +77,7 @@ watch(props, () => {
 // };
 
 const autoplayVideo = computed(() => {
-    let iframeCode = props.layout_settings[0].options.video.value;
+    let iframeCode = getPropValue('layout', 0, 'video');
     let doc = new DOMParser().parseFromString(iframeCode, "text/html");
     let iframe = doc.querySelector("iframe");
 
@@ -124,21 +115,22 @@ const autoplayVideo = computed(() => {
     return iframeCode;
 });
 const overlayComputed = computed(() => {
+    const opacity = props.layout_settings?.[0]?.options?.image?.opacity || 80;
     if (styles.textAlignment == "left") {
         return {
-            backgroundImage: `linear-gradient(90deg, rgba(0,0,0,calc(${props.layout_settings[0].options["image"].opacity}/100)) 0%, rgba(0,0,0,0) 69.03%)`,
+            backgroundImage: `linear-gradient(90deg, rgba(0,0,0,${opacity/100}) 0%, rgba(0,0,0,0) 69.03%)`,
         };
     } else if (styles.textAlignment == "center") {
         return {
-            backgroundColor: `rgba(0,0,0,calc(${props.layout_settings[0].options["image"].opacity}/100))`,
+            backgroundColor: `rgba(0,0,0,${opacity/100})`,
         };
     } else if (styles.textAlignment == "right") {
         return {
-            backgroundImage: `linear-gradient(270deg, rgba(0,0,0,calc(${props.layout_settings[0].options["image"].opacity}/100)) 0%, rgba(0,0,0,0) 69.03%)`,
+            backgroundImage: `linear-gradient(270deg, rgba(0,0,0,${opacity/100}) 0%, rgba(0,0,0,0) 69.03%)`,
         };
     } else {
         return {
-            backgroundImage: `linear-gradient(90deg, rgba(0,0,0,calc(${props.layout_settings[0].options["image"].opacity}/100)) 0%, rgba(0,0,0,0) 69.03%)`,
+            backgroundImage: `linear-gradient(90deg, rgba(0,0,0,${opacity/100}) 0%, rgba(0,0,0,0) 69.03%)`,
         };
     }
 });
@@ -149,7 +141,7 @@ const overlayComputed = computed(() => {
         #userBlockLayout-{{ index }}{ --headingFontSize:{{
             styles.headingFontSize
         }}; --descriptionFontSize:{{ styles.descriptionFontSize }}; }
-        {{ props.style_settings[5] ? props.style_settings[5].value : "" }}
+        {{ getPropValue('style', 5) }}
     </component>
 
     <div
@@ -159,9 +151,9 @@ const overlayComputed = computed(() => {
     >
         <div class="relative overflow-hidden">
             <div class="absolute inset-0">
-                <template v-if="props.layout_settings[0].value == 'video'">
+                <template v-if="layoutType === 'video'">
                     <div
-                        v-if="props.layout_settings[0].options['video'].value"
+                        v-if="videoContent"
                         v-html="autoplayVideo"
                         class="aspect-[16/9] max-xl:h-full object-cover object-center hero-video-wrapper"
                     ></div>
@@ -173,16 +165,11 @@ const overlayComputed = computed(() => {
                         class="object-cover w-full h-full mx-auto hero-image-wrapper"
                     />
                 </template>
-                <template v-else-if="props.layout_settings[0].value == 'image'">
+                <template v-else-if="layoutType === 'image'">
                     <img
-                        :src="
-                            props.layout_settings[0].options['image'].value.path
-                        "
-                        :alt="
-                            props.layout_settings[0].options['image'].value
-                                .alt_text
-                        "
-                        v-if="props.layout_settings[0].options['image'].value"
+                        :src="imageContent?.path"
+                        :alt="imageContent?.alt_text"
+                        v-if="imageContent"
                         class="object-cover w-full h-full mx-auto hero-image-wrapper"
                     />
 
@@ -204,8 +191,8 @@ const overlayComputed = computed(() => {
             <div
                 class="relative bg-overlay"
                 :style="
-                    props.layout_settings[0].value == 'image' ||
-                    props.layout_settings[0].value == 'video'
+                    layoutType === 'image' ||
+                    layoutType === 'video'
                         ? overlayComputed
                         : ''
                 "
@@ -213,7 +200,7 @@ const overlayComputed = computed(() => {
                 <div
                     class="relative container-1320 mx-auto pb-[100px] pt-[60px] md:pt-[170px]"
                     :class="
-                        props.layout_settings[0].value == 'video'
+                        layoutType === 'video'
                             ? 'md:pb-[220px]'
                             : 'md:pb-[276px]'
                     "
@@ -226,13 +213,9 @@ const overlayComputed = computed(() => {
                             :style="styles.animation !== 'none' ? {
                                 '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
                             } : {}"
-                            v-if="
-                                props.layout_settings &&
-                                props.layout_settings[1] &&
-                                props.layout_settings[1].value
-                            "
+                            v-if="title"
                         >
-                            {{ props.layout_settings[1].value }}
+                            {{ title }}
                         </h2>
                         <p
                             class="text-base md:[font-size:var(--descriptionFontSize,22px)] mt-6 text-white description"
@@ -240,41 +223,21 @@ const overlayComputed = computed(() => {
                             :style="styles.animation !== 'none' ? {
                                 '--animation-delay': `${parseFloat(styles.animationDelay)*1}ms`
                             } : {}"
-                            v-if="
-                                props.layout_settings &&
-                                props.layout_settings[2] &&
-                                props.layout_settings[2].value
-                            "
+                            v-if="description"
                         >
-                            {{ props.layout_settings[2].value }}
+                            {{ description }}
                         </p>
                         <a
-                            v-if="
-                                props.layout_settings &&
-                                props.layout_settings[3] &&
-                                props.layout_settings[3].value
-                            "
+                            v-if="buttonLabel"
                             class="inline-block px-10 text-tc_sm py-3.5 mt-8 rounded font-semibold bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-80))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] outline-btn"
                             :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
                             :style="styles.animation !== 'none' ? {
                                 '--animation-delay': `${parseFloat(styles.animationDelay)*2}ms`
                             } : {}"
-                            :target="
-                                props.layout_settings &&
-                                props.layout_settings[4] &&
-                                props.layout_settings[4].value
-                                    ? '_blank'
-                                    : '_self'
-                            "
-                            :href="
-                                props.layout_settings &&
-                                props.layout_settings[4] &&
-                                props.layout_settings[4].value
-                                    ? props.layout_settings[4].value
-                                    : 'javascript:void(0);'
-                            "
+                            :target="buttonUrl ? '_blank' : '_self'"
+                            :href="buttonUrl || 'javascript:void(0);'"
                         >
-                            {{ props.layout_settings[3].value }}
+                            {{ buttonLabel }}
                         </a>
                     </div>
                 </div>
@@ -282,11 +245,7 @@ const overlayComputed = computed(() => {
         </div>
         <div
             class="-mt-[46px] px-4 relative"
-            v-if="
-                props.layout_settings &&
-                props.layout_settings[5] &&
-                props.layout_settings[5].value
-            "
+            v-if="showSearch"
         >
             <div
                 class="shadow-15 bg-white max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl"

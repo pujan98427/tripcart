@@ -27,6 +27,7 @@ use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Session;
@@ -122,9 +123,15 @@ class CheckoutController extends Controller
                 return $tripExtraServicesMap->get($extraService->id, PHP_INT_MAX);
             })->values();
         }
+        $prefix = Config::get('database.connections.' . \config('database.default') . '.prefix');
 
-        $date = TripDate::with(['prices' => function ($q) use($tripPackage) {
-                $q->where('trip_package_id', $tripPackage->id ?? null)->with('groupDiscounts');
+        $date = TripDate::with(['prices' => function ($q) use($tripPackage, $prefix, $trip) {
+            $q->join('trip_price_categories', 'trip_date_prices.trip_price_category_id', '=', 'trip_price_categories.id')
+                ->select("trip_date_prices.*")
+                ->where('trip_package_id', $tripPackage->id ?? null)
+                ->orderByRaw("CASE WHEN ${prefix}trip_date_prices.trip_price_category_id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
+                ->orderBy('trip_price_categories.created_at')
+                ->with('groupDiscounts');
             }])
             ->where('trip_id', $trip->id)
             ->where('slug', $request->query('reference'))
@@ -151,7 +158,6 @@ class CheckoutController extends Controller
         $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
             ->where('status', 1)
             ->where('agency_id', $agency->id)
-            ->orderByDesc('is_default')
             ->with(['tripPrice' => function ($query) use ($trip) {
                 $query->where('trip_id', $trip['id'])
                     ->select(['id', 'trip_price_category_id', 'min_pax', 'max_pax']);
@@ -168,6 +174,8 @@ class CheckoutController extends Controller
                         : "IF(is_default = 1, 1, 0) AS counter"
                 ),
             ])
+            ->orderByRaw("CASE WHEN id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
+            ->orderBy('created_at')
             ->get();
 
         $params = $request->all();
@@ -305,6 +313,14 @@ class CheckoutController extends Controller
                 'home' => $this->useAgencyHomePage($agency)
             ]);
         }
+        //if query string has pkg then save package name in booking table
+        $package = null;
+        if ($request->query('pkg')) {
+            $package = $trip->packages->where('slug', $request->query('pkg'))->first();
+            $date->prices = $trip->prices->where('trip_package_id', $package->id);
+            $trip->prices = $trip->prices->where('trip_package_id', $package->id);
+        }
+
         BookingService::setUserId($agency->user_id);
         BookingService::setAgencyId($agency->id);
         BookingService::setTripDatePrice($date->prices);
@@ -313,7 +329,6 @@ class CheckoutController extends Controller
         BookingService::setCategoryAccounting($request->category)
             ->setExtraAccounting($request->extra)
             ->setRoomAccounting($request->trip_rooms, $trip->id);
-
 
         /**
          * Partial Payment Section
@@ -350,14 +365,16 @@ class CheckoutController extends Controller
                     ]);
                 }
             }
+            $discount += $request->applied_coupon_value;
         }
 
         /**
          * Discount on Full Payment
          */
         $fullPaymentDiscount = 0;
-        if ($request->discount_on_full_value) {
+        if ($request->deposit_type === 'full') {
             $fullPaymentDiscount = $request->discount_on_full_value;
+            $discount += $request->discount_on_full_value;
         }
 
         /**
@@ -385,12 +402,7 @@ class CheckoutController extends Controller
             ]);
         }
 
-        //        if query string has pkg then save package name in booking table
-        if ($request->query('pkg')) {
-            $pkg = $trip->packages->where('slug', $request->query('pkg'))->first()?->name;
-        } else {
-            $pkg = null;
-        }
+
 
         $booking = BookingService::save(
             $amount,
@@ -408,7 +420,7 @@ class CheckoutController extends Controller
             $request->customerNote ?? null,
             $request->applied_coupon_value ?? null,
             $request->query('group_size_title') ?? null,
-            $pkg,
+            $package->name ?? null,
             $fullPaymentDiscount
         );
 

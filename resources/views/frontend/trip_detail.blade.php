@@ -4,7 +4,7 @@
 @php
     $tripTitle =
         $trip['title'] .
-        ($trip['type'] == 'single day' ? '' : ' - ' . $trip['duration_value_day'] . ' ' . $translations['Days'])
+        ($trip['type'] == 'single day' ? '' : ' - ' . $trip['duration_value_day'] . ' ' . ($trip['duration_value_day'] == 1 ? $translations['Day'] : $translations['Days']))
 @endphp
 @section('meta')
     @include('frontend.partials.meta-headers', [
@@ -84,9 +84,8 @@
                     <h1 class="text-tc_5xl trip-title">{{ $tripTitle }}</h1>
 
                     {{-- Trip Info Section --}}
-
                     <div class="mb-10">
-                        <livewire:trip-info :tripInfos="$tripInfos" :tripType="$tripType" :hours="$hours" :minutes="$minutes" />
+                        <livewire:trip-info :tripInfos="$tripInfos" :tripType="$tripType" :hours="$hours" :minutes="$minutes" :customCategory="$customCategory" />
                         <div class="lg:hidden mt-6">
                             <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
                                 :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
@@ -297,12 +296,12 @@
                 x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75"
                 x-transition:leave-start="transform opacity-100 scale-100"
                 x-transition:leave-end="transform opacity-0 scale-95" x-cloak x-init="modal" x-show="modal">
-                <div class="flex justify-center relative z-1 items-center h-full w-full p-4">
+                <div class="flex justify-center relative z-1 items-center h-full w-full ">
                     <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
                         x-on:click="modal = !modal; removeOverflowHidden()"></div>
 
                     <div class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
-                        <div class="bg-white relative rounded-2xl p-8 min-h-[440px]">
+                        <div class="bg-white relative rounded-2xl mx-4 my-6 p-4 md:p-8 min-h-[440px]">
                             <h3 class="text-tc_lg">
                                 {{ $inquiryFormInfo['title'] }}
                             </h3>
@@ -572,6 +571,7 @@
             <div class="max-w-[485px] w-screen pointer-events-auto">
                 <div x-data="initializeData({{ json_encode($priceCategories) }})" @counter-event-changed.window="validateAvailability($event.detail)"
                     @date-selected.window="(e) => { selectedDate = e.detail.date; pCategories = e.detail.priceCategories; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; bookingTime='Time'; }"
+                     @package-changed.window="(e) => {categories = e.detail.categories; counterEvent= mapCounterEvent(e.detail.categories)}"
                     class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto">
                     <div
                         class="flex items-center px-8 py-4 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]">
@@ -583,8 +583,9 @@
                         </button>
                     </div>
 
+                    <div class="border-b border-[rgb(var(--base-color-30))]  mb-4"></div>
+
                     @if ($packages && count($packages) && $tripType == 'single day')
-                        <div class="border-b border-[rgb(var(--base-color-30))] mb-4"></div>
                         <div class="">
                             <label class="text-tc_sm px-8 font-semibold text-[rgb(var(--base-color-100))]">
                                 {{ $translations['Choose a Package'] }}:
@@ -618,10 +619,11 @@
                                 @endforeach
                             </div>
                         </div>
+                        <div class="border-b border-[rgb(var(--base-color-30))] mx-8 mt-4 mb-2"></div>
                     @endif
 
 
-                    <div class="border-b border-[rgb(var(--base-color-30))] mx-8 mt-4 mb-2"></div>
+
                     <div class="px-8 space-y-2">
                         <template x-for="(category, index) in categories" :key="index">
                             <div class="flex items-center justify-between">
@@ -763,6 +765,12 @@
                         </template>
                     </div>
                     <div class="px-8">
+                         <span class="text-alert-red error-element text-[14px] font-normal items-start my-2 scroll-mt-12 hidden" id="traveller-count-error">
+                            <span class="inline-block mr-2 align-middle">
+                                <x-svgs.ErrorSvg />
+                            </span>
+                            <span class="error-message-label">{{ $translations['Please select at least 1 traveller.'] }}</span>
+                        </span>
                         <div class="border-t border-base-30 mt-4 pt-4"></div>
                     </div>
                     <div class=" px-8">
@@ -775,6 +783,7 @@
                                 :dates="isset($dates['dates']) ? $dates['dates'] : []"
                                 :currency="$currency"
                                 :groupDiscounts="$groupDiscounts"
+                                :packageWisePriceCategories="$packageWisePriceCategories"
                                 x-bind:counter-event="counterEvent" />
                         </div>
                     </div>
@@ -862,6 +871,7 @@
                     </template>
                     <div class="px-8 mt-5">
                         <a aria-label="link" :href="getBookingLink()"
+                            @click.prevent="validateTravellers() ? window.location.href = getBookingLink() : null"
                             class="w-full px-6 py-3 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                             :class="{
                                 'cursor-not-allowed opacity-50': !selectedDate || (timeSlots.length &&
@@ -927,6 +937,10 @@
 
         function onSubmitCustomForm{{ $formId }}(token) {
             document.getElementById(`CustomForm{{ $formId }}`).submit();
+        }
+
+        function onSubmitCustomForm{{ $soldOutFormId }}(token) {
+            document.getElementById(`CustomForm{{ $soldOutFormId }}`).submit();
         }
 
         function timeComponent() {
@@ -1010,12 +1024,29 @@
                         this.$dispatch('counter-event-updated', this.counterEvent);
                     }
                 },
+                validateTravellers() {
+                    // Check if at least one traveller is selected
+                    const totalTravellers = Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0);
+                    const errorElement = document.getElementById('traveller-count-error');
+
+                    if (totalTravellers <= 0) {
+                        // Show error
+                        errorElement.classList.remove('hidden');
+                        errorElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        return false;
+                    } else {
+                        // Hide error if travellers are selected
+                        errorElement.classList.add('hidden');
+                        return true;
+                    }
+                },
                 getBookingLink() {
-                    if (this.booking && (!this.timeSlots.length || (this.timeSlots.length && this.bookingTime !==
-                        'Time'))) {
+                    if (this.booking && (!this.timeSlots.length || (this.timeSlots.length && this.bookingTime !== 'Time'))) {
                         const counterEventQuery = encodeURIComponent(JSON.stringify(this.counterEvent));
-                        let url =
-                            `${this.booking}${this.bookingTime !== 'Time' ? `&time=${this.bookingTime}` : ''}&counters=${counterEventQuery}`;
+                        let url = `${this.booking}${this.bookingTime !== 'Time' ? `&time=${this.bookingTime}` : ''}&counters=${counterEventQuery}`;
 
                         // Access the selectedPackage from Alpine store
                         const selectedPackage = Alpine.store('packageStore').selectedPackage;

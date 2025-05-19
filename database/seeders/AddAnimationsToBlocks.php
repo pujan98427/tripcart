@@ -132,6 +132,8 @@ class AddAnimationsToBlocks extends Seeder
         "classes" => 'mt-4',
     ];
 
+    private array $order = ['animation', 'animation_speed', 'animation_delay', 'card_animation', 'image_animation'];
+
     /**
      * Run the database seeds.
      */
@@ -161,6 +163,41 @@ class AddAnimationsToBlocks extends Seeder
             'card_animation' => $this->card_animation,
             'animation_delay' => $this->animation_delay,
         ]);
+        $this->updateBlockAnimationSettings('activities', [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'card_animation' => $this->card_animation,
+        ]);
+        $this->updateBlockAnimationSettings('call_to_action', [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+        ]);
+        $this->updateBlockAnimationSettings('about', [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'image_animation' => $this->image_animation,
+        ]);
+        $this->updateBlockAnimationSettings('clients_and_partners', [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'image_animation' => $this->image_animation,
+        ]);
+        $this->updateBlockAnimationSettings('blog', [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'card_animation' => $this->card_animation,
+        ]);
+        $this->updateBlockAnimationSettings('customer_reviews', [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'card_animation' => $this->card_animation,
+        ]);
 
         // Update user page blocks with specific animations
         $this->updateUserPageBlocksSettings([3], [
@@ -185,6 +222,41 @@ class AddAnimationsToBlocks extends Seeder
             'animation_speed' => $this->animation_speed,
             'card_animation' => $this->card_animation,
             'animation_delay' => $this->animation_delay,
+        ]);
+        $this->updateUserPageBlocksSettings([7, 17], [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'card_animation' => $this->card_animation,
+        ]);
+        $this->updateUserPageBlocksSettings([8], [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+        ]);
+        $this->updateUserPageBlocksSettings([10, 14, 15], [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'image_animation' => $this->image_animation,
+        ]);
+        $this->updateUserPageBlocksSettings([11], [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'image_animation' => $this->image_animation,
+        ]);
+        $this->updateUserPageBlocksSettings([9, 16], [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'card_animation' => $this->card_animation,
+        ]);
+        $this->updateUserPageBlocksSettings([35], [
+            'animation' => $this->animation,
+            'animation_speed' => $this->animation_speed,
+            'animation_delay' => $this->animation_delay,
+            'card_animation' => $this->card_animation,
         ]);
     }
 
@@ -220,31 +292,30 @@ class AddAnimationsToBlocks extends Seeder
             $decoded_style_settings = []; // Initialize if invalid
         }
 
-        // Only process the animations that were passed in
-        $elements_to_insert = [];
-        foreach ($animationSettings as $key => $setting) {
-            $setting_index = array_search($setting['name'], array_column($decoded_style_settings, 'name'));
+        // Remove existing animation settings
+        $style_settings = array_filter($decoded_style_settings, function($setting) {
+            return !in_array($setting['name'], ['animation', 'animation_speed', 'animation_delay', 'card_animation', 'image_animation']);
+        });
 
-            if ($setting_index !== false) {
-                $decoded_style_settings[$setting_index] = $setting;
-            } else {
-                $elements_to_insert[] = $setting;
+        // Add the new settings in the specified order
+        $orderedSettings = [];
+        foreach ($this->order as $settingName) {
+            if (isset($animationSettings[$settingName])) {
+                $orderedSettings[] = $animationSettings[$settingName];
             }
         }
 
         // If there are new elements to insert, find 'custom_css' index
-        if (!empty($elements_to_insert)) {
-            $custom_css_index = array_search('custom_css', array_column($decoded_style_settings, 'name'));
+        $custom_css_index = array_search('custom_css', array_column($style_settings, 'name'));
 
-            if ($custom_css_index !== false) {
-                array_splice($decoded_style_settings, $custom_css_index, 0, $elements_to_insert);
-            } else {
-                $decoded_style_settings = array_merge($decoded_style_settings, $elements_to_insert);
-            }
+        if ($custom_css_index !== false) {
+            array_splice($style_settings, $custom_css_index, 0, $orderedSettings);
+        } else {
+            $style_settings = array_merge($orderedSettings, $style_settings);
         }
 
         // Encode the settings back to JSON and save the block
-        $block->style_settings = json_encode($decoded_style_settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+        $block->style_settings = json_encode($style_settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
         $block->save();
 
         // Add confirmation message
@@ -282,27 +353,26 @@ class AddAnimationsToBlocks extends Seeder
 
             $style_settings = $settings['1']['style_settings'];
 
-            // Only process the animations that were passed in
-            $elements_to_insert = [];
-            foreach ($animationSettings as $key => $setting) {
-                $setting_index = array_search($setting['name'], array_column($style_settings, 'name'));
+            // Remove existing animation settings
+            $style_settings = array_filter($style_settings, function($setting) {
+                return !in_array($setting['name'], ['animation', 'animation_speed', 'animation_delay', 'card_animation', 'image_animation']);
+            });
 
-                if ($setting_index !== false) {
-                    $style_settings[$setting_index] = $setting;
-                } else {
-                    $elements_to_insert[] = $setting;
+            // Add the new settings in the specified order
+            $orderedSettings = [];
+            foreach ($this->order as $settingName) {
+                if (isset($animationSettings[$settingName])) {
+                    $orderedSettings[] = $animationSettings[$settingName];
                 }
             }
 
             // If there are new elements to insert, find 'custom_css' index
-            if (!empty($elements_to_insert)) {
-                $custom_css_index = array_search('custom_css', array_column($style_settings, 'name'));
+            $custom_css_index = array_search('custom_css', array_column($style_settings, 'name'));
 
-                if ($custom_css_index !== false) {
-                    array_splice($style_settings, $custom_css_index, 0, $elements_to_insert);
-                } else {
-                    $style_settings = array_merge($style_settings, $elements_to_insert);
-                }
+            if ($custom_css_index !== false) {
+                array_splice($style_settings, $custom_css_index, 0, $orderedSettings);
+            } else {
+                $style_settings = array_merge($orderedSettings, $style_settings);
             }
 
             // Update the style_settings in the settings array

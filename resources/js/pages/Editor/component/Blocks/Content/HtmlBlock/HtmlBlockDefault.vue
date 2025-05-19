@@ -22,11 +22,20 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     style_settings: null,
 });
 
+// Helper function to safely get values from props
+const getPropValue = (type: 'layout' | 'style', index: number, option?: string) => {
+    const settings = type === 'layout' ? props.layout_settings : props.style_settings;
+    if (!settings || !settings[index]) return null;
+    
+    if (option && settings[index].options) {
+        return settings[index].options[option]?.value;
+    }
+    return settings[index].value;
+};
+
 const styles = reactive<Styles>({
-    spacingTop:
-        props.style_settings?.[0]?.options?.["top"]?.value + "px" || "96px",
-    spacingBottom:
-        props.style_settings?.[0]?.options?.["bottom"]?.value + "px" || "0px",
+    spacingTop: getPropValue('style', 0, 'top') ? getPropValue('style', 0, 'top') + 'px' : '96px',
+    spacingBottom: getPropValue('style', 0, 'bottom') ? getPropValue('style', 0, 'bottom') + 'px' : '0px',
 });
 
 const contentRef = ref(null);
@@ -93,7 +102,7 @@ onMounted(() => {
 
 // Watch for content changes
 watch(
-    () => props.layout_settings?.[0]?.value,
+    () => getPropValue('layout', 0),
     () => {
         nextTick(() => {
             executeScripts();
@@ -105,10 +114,8 @@ watch(
 watch(
     props,
     () => {
-        styles.spacingTop =
-            props.style_settings?.[0]?.options?.["top"]?.value + "px" || "96px";
-        styles.spacingBottom =
-            props.style_settings?.[0]?.options?.["bottom"]?.value + "px" || "0px";
+        styles.spacingTop = getPropValue('style', 0, 'top') ? getPropValue('style', 0, 'top') + 'px' : '96px';
+        styles.spacingBottom = getPropValue('style', 0, 'bottom') ? getPropValue('style', 0, 'bottom') + 'px' : '0px';
     },
     { deep: true }
 );
@@ -120,7 +127,7 @@ watch(
             --spacingTop: {{ styles.spacingTop }};
             --spacingBottom: {{ styles.spacingBottom }};
         }
-        {{ props.style_settings[1]?.value || "" }}
+        {{ getPropValue('style', 1) }}
     </component>
 
     <div
@@ -128,8 +135,8 @@ watch(
     >
         <div class="container-1320 mx-auto">
             <div
-                v-if="props.layout_settings?.[0]?.value"
-                v-html="props.layout_settings[0].value"
+                v-if="getPropValue('layout', 0)"
+                v-html="getPropValue('layout', 0)"
                 class="html-content"
                 ref="contentRef"
             ></div>

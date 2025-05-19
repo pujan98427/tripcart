@@ -5,7 +5,7 @@
     }
 </style>
 
-@if ($style_settings && $style_settings[3] && $style_settings[3]->value)
+@if ($style_settings && $style_settings[7] && $style_settings[7]->value)
     <style>
         {{ $style_settings[7]->value }}
     </style>
@@ -249,13 +249,15 @@
                                         <del
                                             class="text-tc_sm text-alert-red crossed-price"
                                         >
-                                            {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
+                                            {{ formatCurrency($trip->defaultPrice->crossed_price) }}
+{{--                                            {{ $currency }}{{ $trip->defaultPrice->crossed_price }}--}}
                                         </del>
                                     @endif
 
                                     @if ($trip->defaultPrice !== null)
                                         <strong class="text-tc_4xl selling-price">
-                                            {{ $currency }}{{ $trip->defaultPrice->selling_price }}
+                                            {{ formatCurrency($trip->defaultPrice->selling_price) }}
+{{--                                            {{ $currency }}{{ $trip->defaultPrice->selling_price }}--}}
                                         </strong>
                                     @endif
                                 </span>
@@ -277,7 +279,7 @@
     @endif
     @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
     <div class="mt-8 md:mt-14 cta-button-wrapper text-center max-w-[326px] w-full mx-auto px-4 {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
-    @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*2 }}ms;" @endif
+    @if ($animation != 'none') style="--animation-delay: {{ $animationDelay }}ms;" @endif
     >
             <x-button
                 link="true"

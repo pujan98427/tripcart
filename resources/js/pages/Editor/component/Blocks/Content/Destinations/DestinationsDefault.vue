@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import axios from "axios";
-import { ref, reactive, watch, onMounted } from "vue";
+import { ref, reactive, watch, onMounted, computed } from "vue";
 import { getActivity } from "@/services/editor";
 import { getDestination } from "@/services/editor";
 
@@ -27,18 +27,25 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     style_settings: null,
 });
 
+// Helper function to safely get values from props
+const getPropValue = (type: 'layout' | 'style', index: number, option?: string) => {
+    const settings = type === 'layout' ? props.layout_settings : props.style_settings;
+    if (!settings || !settings[index]) return null;
+    
+    if (option && settings[index].options) {
+        return settings[index].options[option]?.value;
+    }
+    return settings[index].value;
+};
+
 const styles = reactive<Style>({
-    buttonType:
-        props.style_settings &&
-        props.style_settings[0] &&
-        props.style_settings[0].options
-            ? props.style_settings[0].value
-            : "filled",
-    animation: props.style_settings && props.style_settings[1] && props.style_settings[1].value ? props.style_settings[1].value : 'none',
-    animationSpeed: props.style_settings && props.style_settings[2] && props.style_settings[2].value ? props.style_settings[2].value : 'slow',
-    animationDelay: props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : 'none',
-    cardAnimation: props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : 'none',
+    buttonType: getPropValue('style', 0) || 'filled',
+    animation: getPropValue('style', 1) || 'none',
+    animationSpeed: getPropValue('style', 2) || 'slow',
+    animationDelay: getPropValue('style', 3) || 'none',
+    cardAnimation: getPropValue('style', 4) || 'none',
 });
+
 const destinationsData = ref([]);
 const showDummyData = ref(true);
 const defaultLayoutSettings =ref(
@@ -210,18 +217,22 @@ const defaultStyleSettings = ref(
             "classes": "",
         },
     ]);
+
+// Computed properties for layout values
+const title = computed(() => props.layout_settings?.[1]?.value);
+const description = computed(() => props.layout_settings?.[2]?.value);
+const buttonLabel = computed(() => props.layout_settings?.[4]?.value);
+const buttonUrl = computed(() => props.layout_settings?.[5]?.value);
+const customStyle = computed(() => props.style_settings?.[5]?.value || '');
+const isFilledButton = computed(() => props.style_settings?.[0]?.value === 'filled');
+
 watch( props, () => {
     showDummyData.value = false;
-    styles.buttonType =
-        props.style_settings &&
-        props.style_settings[0] &&
-        props.style_settings[0].value
-            ? props.style_settings[0].value
-            : "filled";
-    styles.animation = props.style_settings && props.style_settings[1] && props.style_settings[1].value ? props.style_settings[1].value : 'none';
-    styles.animationSpeed = props.style_settings && props.style_settings[2] && props.style_settings[2].value ? props.style_settings[2].value : 'slow';
-    styles.animationDelay = props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : 'none';
-    styles.cardAnimation = props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : 'none';
+    styles.buttonType = getPropValue('style', 0) || 'filled';
+    styles.animation = getPropValue('style', 1) || 'none';
+    styles.animationSpeed = getPropValue('style', 2) || 'slow';
+    styles.animationDelay = getPropValue('style', 3) || 'none';
+    styles.cardAnimation = getPropValue('style', 4) || 'none';
     getDestinationsData();
 }, { deep: true });
 onMounted(() => {
@@ -435,7 +446,7 @@ const getDestinationsData = async () => {
                         styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '',
                     ]"
                     :style="styles.animation !== 'none' ? {
-                    '--animation-delay': `${parseFloat(styles.animationDelay)*(destinationsData.length+2)}ms`
+                    '--animation-delay': `${parseFloat(styles.animationDelay)}ms`
                     } : {}"
                 :target="
                     props.layout_settings &&
