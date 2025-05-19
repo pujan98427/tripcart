@@ -48,7 +48,7 @@ class BookingShowResource extends JsonResource
                 })->groupBy('trip_price_category_id'),
             ],
             'date'                       => [
-                'booked' => Carbon::parse($this->booked_date ?? $this->created_at)->format('d M, Y'),
+                'booked' => $this->created_at->format('d M, Y'),
                 'start'  => $this->starts_at->format('d M, Y'),
                 'end'    => $this->provisionEndDate(
                     $this->starts_at,

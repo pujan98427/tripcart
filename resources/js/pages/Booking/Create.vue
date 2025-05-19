@@ -199,9 +199,44 @@ watch(
     (newVal) => {
         if(bookingForm.value.travelers?.list.length != newVal) {
             addTraveller(newVal);
+            calculateTotal();
         }
     }
 );
+
+watch(
+    [
+        () => bookingForm.value.travelers?.price_per_traveller,
+        () => bookingForm.value.travelers?.total
+    ],
+    () => {
+        calculateTotal();
+    }
+);
+
+const calculateTotal = () => {
+    // travellers total
+    let travellers_total = bookingForm.value.travelers.price_per_traveller * bookingForm.value.travelers.total;
+    
+    // add_ons total
+    let add_ons_total = 0;
+    if(add_ons.value.length > 0 && add_ons.value.some(add_on => add_on.cost && add_on.quantity)) {
+        add_ons.value.forEach((add_on) => {
+            add_ons_total += add_on.quantity * add_on.cost;
+        });
+    }
+
+    // rooms total
+    let rooms_total = 0;
+    if(rooms.value.length > 0 && rooms.value.some(room => room.cost && room.quantity)) {
+        rooms.value.forEach((room) => {
+            rooms_total += room.quantity * room.cost;
+        });
+    }
+
+    bookingForm.value.payment.total = travellers_total + add_ons_total + rooms_total;
+}
+
 const fetchTours = async () => {
     trips.value = [];
     try {
@@ -844,6 +879,7 @@ const saveBooking = async () => {
                                                             class="min-h-[56px]"
                                                             v-model="add_on.quantity"
                                                             min="1"
+                                                            @change="calculateTotal"
                                                         />
                                                         <ValidationError
                                                             :errors="
@@ -863,6 +899,7 @@ const saveBooking = async () => {
                                                             class="min-h-[56px]"
                                                             v-model="add_on.cost"
                                                             min="1"
+                                                            @change="calculateTotal"
                                                         />
                                                         <ValidationError
                                                             :errors="
@@ -966,6 +1003,7 @@ const saveBooking = async () => {
                                                             class="min-h-[56px]"
                                                             v-model="room.quantity"
                                                             min="1"
+                                                            @change="calculateTotal"
                                                         />
                                                         <ValidationError
                                                             :errors="
@@ -985,6 +1023,7 @@ const saveBooking = async () => {
                                                             class="min-h-[56px] "
                                                             v-model="room.cost"
                                                             min="1"
+                                                            @change="calculateTotal"
                                                         />
                                                         <ValidationError
                                                             :errors="
@@ -1055,7 +1094,7 @@ const saveBooking = async () => {
                                                                 bookingForm.payment.total
                                                             "
                                                             placeholder="$6000"
-
+                                                            @input="calculateTotal"
                                                             class="w-full min-h-[54px] border-transparent"
                                                             type="number"
                                                         />

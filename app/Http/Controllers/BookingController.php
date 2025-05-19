@@ -138,7 +138,7 @@ class BookingController extends Controller
                 'tooltip'  => null,
             ];
         }
-        $partialPaymentLink = $booking->status == 'Partial Paid' ? url(userDomain() . "/" . data_get($agency->seo, 'client_account') . "/dashboard?booking=" . $booking->slug) : null;
+        $partialPaymentLink = $booking->status == 'Partial Paid' ? url(userDomain() . "/" . data_get($agency->seo, 'client_account') . "/dashboard/?booking=" . $booking->slug) : null;
 
         return ApiResponse::success(data: [
             "booking"          => new BookingShowResource($booking),
@@ -230,7 +230,7 @@ class BookingController extends Controller
                     return null;
                 },
                 'Partial Paid' => function() use ($booking) {
-                    if ($booking->incompletedPayment()->exists()) {
+                    if ($booking->completedPayment()->exists() || $booking->incompletedPayment()->exists()) {
                         return ['status' => PaymentStatusType::COMPLETED, 'settled' => false];
                     }
                     return null;
@@ -521,10 +521,10 @@ class BookingController extends Controller
                 'slug'                => Str::random(),
                 'is_manual_booking'   => true,
                 'price_per_traveller' => $travelersData['price_per_traveller'],
-                'subtotal'            => $paymentData['total'],
+                'subtotal'            => (int) $paymentData['total'],
                 'discount'            => 0,
-                'amount'              => $paymentData['total'],
-                'paid_amount'         => $paymentData['total'],
+                'amount'              => (int) $paymentData['total'],
+                'paid_amount'         => (int) $paymentData['total'],
                 'starts_at'           => $dateData['start'],
                 'ends_at'             => $dateData['end'],
                 'booked_date'         => $dateData['booked'],

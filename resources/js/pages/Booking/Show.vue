@@ -1197,7 +1197,7 @@ function copyToClipboard() {
                                         </div>
 
                                         <AlertBox v-else-if="booking.manually_completed" class="mt-4">
-                                            This booking was marked as complete by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>.
+                                            This booking was marked as <strong class="font-semibold">complete</strong> by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>.
                                         </AlertBox>
                                          
                                         <AlertBox v-else-if="booking.is_status_updated && booking.status_updated_at && booking.status_updated_by_user" class="mt-4">
@@ -1529,9 +1529,9 @@ function copyToClipboard() {
                                             </div>
                                         </div>
                                     </div>
-                                    <div v-if="!paymentComplete" class="mt-6 px-4">
+                                    <div class="mt-6 px-4">
                                         <div
-                                            v-if="booking.status == 'Partial Paid' && payment_link"
+                                            v-if="!paymentComplete && booking.status == 'Partial Paid' && payment_link"
                                             class="text-base-100 font-semibold mt-2"
                                         >
                                             <label for="status" class="text-sm font-semibold my-4 block">Remaining Payment Link:</label>
