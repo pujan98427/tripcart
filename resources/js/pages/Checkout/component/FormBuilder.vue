@@ -316,14 +316,14 @@ const handleGroupLabelBackspace = (event, row) => {
                                 <DragSvg />
                             </span>
                             <div class="flex justify-between items-center mb-2">
-                                <div class="flex items-center gap-2">
+                                <div class="flex items-center items-center gap-2">
                                     <template v-if="!row.isEditingGroupLabel">
                                         <span class="text-sm text-gray-500">Row</span>
                                         <button 
                                             @click="row.isEditingGroupLabel = true"
-                                            class="text-primary-100 hover:text-primary-100/90 cursor-pointer"
+                                            class="text-primary-100 inline-flex hover:text-primary-100/90 cursor-pointer"
                                         >
-                                            <EditSvg class="w-5 h-5" />
+                                            <EditSvg class="w-[18px] h-[18px]" />
                                         </button>
                                     </template>
                                     <template v-else>
