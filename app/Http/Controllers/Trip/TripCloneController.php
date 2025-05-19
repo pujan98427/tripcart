@@ -46,6 +46,7 @@ class TripCloneController extends Controller
         $newTrip = $trip->replicateQuietly()->fill([
             "name" => $trip->name . " Copy",
             "slug" => Str::slug($trip->slug) . "-".$previouslyClonedTripsCount,
+            "published_on" => now(),
         ]);
 
         try {
