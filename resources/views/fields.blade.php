@@ -8,11 +8,13 @@
     .g-recaptcha + div:empty {
         display: none;
     }
-    .g-recaptcha >div {
-        width: 100% !important;
-    }
-    .g-recaptcha iframe {
-        width: 100% ;
+    @media (max-width: 400px) {
+        .g-recaptcha >div {
+            width: 100% !important;
+        }
+        .g-recaptcha iframe {
+            width: 100% !important;
+        }
     }
 </style>
 <form

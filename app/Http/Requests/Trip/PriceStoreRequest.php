@@ -200,7 +200,7 @@ class PriceStoreRequest extends FormRequest
         return [
             'pricing.*.minPax.min'                                  => 'The min pax must be at least 1.',
             'pricing.*.discounts.*.min.min'                         => 'The minimum number of person must be at least 1.',
-            'pricing.*.discounts.*.max.min'                         => 'The maximum number of person must be at least 2.',
+            'pricing.*.discounts.*.max.min'                         => 'The maximum number of person must be at least 1.',
             'pricing.*.discounts.*.amount.min'                      => 'The amount must be at least 0.',
             'pricing.*.groupSizeDiscounts.*.group_size.min'         => 'The group size must be at least 1.',
             'pricing.*.groupSizeDiscounts.*.amount.min'             => 'The amount must be at least 0.',

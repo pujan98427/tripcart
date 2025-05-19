@@ -59,6 +59,30 @@
 @endsection
 @push('scripts')
 <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const lazyBackgrounds = document.querySelectorAll(".lazy-bg");
+  
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              el.style.backgroundImage = `url('${el.dataset.bg}')`;
+              el.classList.remove("lazy-bg");
+              obs.unobserve(el);
+            }
+          });
+        });
+  
+        lazyBackgrounds.forEach(bg => observer.observe(bg));
+      } else {
+        // Fallback for old browsers
+        lazyBackgrounds.forEach(bg => {
+          bg.style.backgroundImage = `url('${bg.dataset.bg}')`;
+        });
+      }
+    });
+
     const animationClasses = ['[class*="animation"]'];
     
     function scrollTrigger(selector, options = {}) {
