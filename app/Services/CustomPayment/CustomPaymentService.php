@@ -31,12 +31,14 @@ class CustomPaymentService
     public function filters($request)
     {
         $searchKey = $request->has('search_key') ? $request->search_key : '';
+        $statusKey = $request->has('status') ? $request->status : '';
         $payments = CustomPayment::filterByUserAgency()->with(['booking.trip', 'booking.leadTraveler', 'invoice.leadTraveler'])
-            ->where(function ($query) use ($searchKey) {
+            ->where(function ($query) use ($searchKey, $statusKey) {
                 $query->when($searchKey, function ($query, $searchKey) {
-                    $query->whereHas('booking.leadTraveler', function ($q) use ($searchKey) {
-                        $q->where(DB::raw("CONCAT(first_name, ' ', last_name)"), 'like', '%' . $searchKey . '%');
-                    })
+                    $query->where(function($q) use ($searchKey) {
+                        $q->whereHas('booking.leadTraveler', function ($q) use ($searchKey) {
+                            $q->where(DB::raw("CONCAT(first_name, ' ', last_name)"), 'like', '%' . $searchKey . '%');
+                        })
                         ->orWhereHas('invoice.leadTraveler', function ($q) use ($searchKey) {
                             $q->where(DB::raw("CONCAT(first_name, ' ', last_name)"), 'like', '%' . $searchKey . '%');
                         })
@@ -44,6 +46,9 @@ class CustomPaymentService
                             $q->where('name', 'like', '%' . $searchKey . '%');
                         })
                         ->orWhere('amount', 'like', '%' . $searchKey . '%');
+                    });
+                })->when($statusKey && $statusKey !== 'all_status', function ($query) use ($statusKey) {
+                    $query->where('status', $statusKey);
                 });
             })
             ->orderByDesc('created_at')->paginate(10);

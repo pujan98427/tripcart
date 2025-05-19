@@ -10,6 +10,7 @@ use App\Models\CustomPayment\CustomBooking;
 use App\Models\CustomPayment\CustomBookingTraveler;
 use App\Models\CustomPayment\CustomInvoice;
 use App\Models\CustomPayment\CustomInvoiceTraveler;
+use App\Models\CustomPayment\CustomPayment;
 use App\Models\Trip;
 use Carbon\Carbon;
 use Exception;
@@ -255,6 +256,36 @@ class CustomBookingRepository
             }
         } catch (\Exception $e) {
             Log::error('Error updating general travelers: ' . $e->getMessage());
+        }
+    }
+
+    public function deleteCustomBookingAndRelatedData($code): bool
+    {
+        $customPayment = CustomPayment::filterByUserAgency()->with(['paymentGateway' => function ($q) {
+            $q->select('id', 'name');
+        }, 'bookingTravelers', 'invoiceTravelers'])->select('id', 'payment_gateway_id', 'payment_code', 'payment_flag', 'title', 'currency', 'amount', 'status', 'created_at as booked_at')
+            ->where('payment_code', $code)
+            ->first();
+
+        if (!$customPayment) {
+            return false;
+        }
+
+        try{
+            DB::beginTransaction();
+            // Delete travelers
+            $customPayment->bookingTravelers()->delete();
+            $customPayment->invoiceTravelers()->delete();
+            
+            // Finally delete the payment itself
+            $customPayment->delete();
+            
+            DB::commit();
+            return true;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Error deleting custom payment: ' . $e->getMessage());
+            return false;
         }
     }
 }
