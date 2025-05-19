@@ -41,8 +41,7 @@
 @section('content')
     @php
         $path = public_path('js/nationalities.json');
-        $nationalities = \File::get($path);
-        $_nationalities = json_decode($nationalities, true);
+        $_nationalities = json_decode(\File::get($path), true);
         $order = 1;
 
         $agency = agency();

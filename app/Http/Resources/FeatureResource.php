@@ -39,6 +39,7 @@ class FeatureResource extends JsonResource
                 'white_label' => $this->is_white_label_enabled ?? false,
                 'social_sharing' => $this->is_social_sharing_enabled ?? true,
                 'jquery' => $this->is_jquery_enabled ?? false,
+                'custom_checkout' => $this->custom_checkout ?? false,
             ],
             'redirection' => $redirections ?? null,
             'custom_script' => [

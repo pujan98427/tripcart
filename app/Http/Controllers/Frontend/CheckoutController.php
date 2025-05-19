@@ -11,6 +11,7 @@ use App\Models\Country;
 use App\Models\Coupon;
 use App\Models\CouponUseLog;
 use App\Models\ExtraService;
+use App\Models\Feature;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
 use App\Models\Trip;
@@ -242,18 +243,24 @@ class CheckoutController extends Controller
             }
         }
         $nationalities = Country::select('id', 'name')->get();
-         $travellerFormElements = $this->checkoutTravellerFormElements();
+        $travellerFormElements = $this->checkoutTravellerFormElements();
 
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'razor_pay_keys', 'currencySymbol', 'nationalities', 'travellerFormElements'));
     }
 
     public function checkoutTravellerFormElements()
     {
-        $leadTraveller = CheckoutFormTraveler::agency()->leadTraveller()->select('form_fields')->first();
-        $additionalTraveller = CheckoutFormTraveler::agency()->additionalTraveller()->select('form_fields')->first();
+        $feature = Feature::select('custom_checkout')->filterByAgency()->first();
+        $leadTraveller = null;
+        $additionalTraveller = null;
+        if($feature?->custom_checkout){
+            $leadTraveller = CheckoutFormTraveler::agency()->leadTraveller()->select('form_fields')->first();
+            $additionalTraveller = CheckoutFormTraveler::agency()->additionalTraveller()->select('form_fields')->first();
+        }
         return [
             'lead_travelers' => $leadTraveller->form_fields??null,
             'additional_travelers' => $additionalTraveller->form_fields??null,
+            'custom_checkout_enabled' => (bool)($feature->custom_checkout ?? false),
         ];
     }
 
