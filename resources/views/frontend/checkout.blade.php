@@ -121,7 +121,7 @@
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         @if($travellerFormElements['custom_checkout_enabled'])
-                                <x-alpine-traveller-form  />
+                                <x-alpine-traveller-form :formData="$travellerFormElements" />
                             @else
                             <livewire:traveller-detail :primary_category="$priceCategories->first()->label" :_nationalities="$_nationalities" :errors="$errors->any() ? $errors->all() : null"
                                 :oldData="old()" />
