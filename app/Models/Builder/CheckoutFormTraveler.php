@@ -24,6 +24,11 @@ class CheckoutFormTraveler extends Model
         return $query->where('agency_id', userAgency('id'));
     }
 
+    public function scopeAgency($query)
+    {
+        return $query->where('agency_id', agency('id'));
+    }
+
     public function scopeLeadTraveller($query)
     {
         return $query->where('type', 'lead_traveller');

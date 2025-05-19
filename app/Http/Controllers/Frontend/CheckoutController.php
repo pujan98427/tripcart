@@ -6,6 +6,8 @@ use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreBookingRequest;
 use App\Models\Booking;
+use App\Models\Builder\CheckoutFormTraveler;
+use App\Models\Country;
 use App\Models\Coupon;
 use App\Models\CouponUseLog;
 use App\Models\ExtraService;
@@ -239,7 +241,20 @@ class CheckoutController extends Controller
                 $isDepositBooking = true;
             }
         }
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'razor_pay_keys', 'currencySymbol'));
+        $nationalities = Country::select('id', 'name')->get();
+        $travellerFormElements = $this->checkoutTravellerFormElements();
+
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'razor_pay_keys', 'currencySymbol', 'nationalities', 'travellerFormElements'));
+    }
+
+    public function checkoutTravellerFormElements()
+    {
+        $leadTraveller = CheckoutFormTraveler::agency()->leadTraveller()->select('form_fields')->first();
+        $additionalTraveller = CheckoutFormTraveler::agency()->additionalTraveller()->select('form_fields')->first();
+        return [
+            'lead_travelers' => $leadTraveller->form_fields,
+            'additional_travelers' => $additionalTraveller->form_fields,
+        ];
     }
 
     public function store(StoreBookingRequest $request)
