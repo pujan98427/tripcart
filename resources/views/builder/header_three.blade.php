@@ -49,12 +49,12 @@
         <div class="container-1320 mx-auto">
             <div
                   
-                class="hidden lg:flex items-center justify-between"
+                class="hidden lg:flex items-center justify-between gap-x-10 gap-y-5 flex-wrap"
             >
                 @if ($siteLogo || $siteTitle || $siteTagline)
                     <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                 @endif
-                <livewire:header.navigation :navigations="$navigations" :layout="$render_page"/>
+                <div class="flex-1 max-w-fit"><livewire:header.navigation :navigations="$navigations" :layout="$render_page"/></div>
                 @if($social_icons)
                     <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
                 @endif
@@ -79,13 +79,13 @@
     </div>
     @if ($stickyMenu)
         <x-sticky-header>
-            <nav class="hidden lg:flex items-center justify-between" aria-label="Global">
-                <div class="flex lg:flex-1" >
+            <nav class="hidden lg:flex items-center justify-between gap-x-10 gap-y-5 flex-wrap" aria-label="Global">
+                <div class="flex" >
                     @if ($siteLogo || $siteTitle || $siteTagline)
                         <livewire:site-branding :site_logo="$siteLogo" :sticky_menu="true" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                     @endif
                 </div>
-                <livewire:header.navigation :navigations="$navigations" :layout="$render_page" :sticky_menu="true"/>
+                <div class="flex-1 max-w-fit"><livewire:header.navigation :navigations="$navigations" :layout="$render_page" :sticky_menu="true"/></div>
             </nav>
             <livewire:header.mobile-navigation
                 :mobileNavigations="$navigations"
