@@ -1,9 +1,7 @@
 <script lang="ts" setup>
-import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import layout from "@/layouts/Layout.vue";
 import Heading from "@/components/Header.vue";
 import asideMenu from "@/layouts/aside/AsideMenu.vue";
-import { useAuthStore } from "@/store/useAuthStore";
 import TableLoader from "@/components/TableLoader.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
@@ -11,7 +9,6 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import SearchField from "@/components/SearchField.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import { onMounted, ref, watch } from "vue";
-import EyeSvg from "@/svgs/EyeSvg.vue";
 import Pagination from "@/components/Pagination.vue";
 import { useDebounceFn } from "@vueuse/core";
 import MultiDelete from "@/components/MultiDelete.vue";
@@ -22,42 +19,36 @@ import { computed } from "@vue/reactivity";
 import { useRouter } from "vue-router";
 import EmptyCase from "@/components/EmptyCase.vue";
 import {
-    getBlogPages,
-    deleteBlogPage,
-    getSeo,
-    deleteSelectedBlogPage,
-    cloneBlogPage,
-} from "@/services/blogpage";
-import PreviewSvg from "@/svgs/PreviewSvg.vue";
-import PreviewLink from "@/components/PreviewLink.vue";
+    getReusableBlocks,
+    deleteReusableBlock,
+    deleteSelectedReusableBlock,
+    cloneReusableBlock,
+} from "@/services/reusable-blocks";
 
 const showDeleteModal = ref(false);
 const deleteSlug = ref("");
 const loading = ref(true);
-const pages = ref<Array<any>>([]);
+const reusableBlocks = ref<Array<any>>([]);
 const toast = createToaster();
 const router = useRouter();
-const authStore = useAuthStore();
 const emptyMessage = ref({
-    title: "No pages available",
+    title: "No Blocks available",
 });
 const seoData = ref<Array<any>>([]);
-// const store = usePageStore();
 
 onMounted(() => {
-    fetchPages();
-    fetchSeo();
+    fetchReusableBlocks();
 });
 const debounceFn = useDebounceFn(() => {
     loading.value = true;
-    fetchPages();
+    fetchReusableBlocks();
 }, 500);
 
-async function deleteBlogPages(slug: string) {
+async function destroyReusableBlock(slug: string) {
     try {
-        const response = await deleteBlogPage(slug);
+        const response = await deleteReusableBlock(slug);
         toast.success("Deleted successfully");
-        fetchPages();
+        await fetchReusableBlocks();
     } catch (e) {
         toast.error(e.response.data.message);
     }
@@ -70,18 +61,18 @@ const toggleDeleteModal = (slug: string): void => {
 
 const confirmDelete = (): void => {
     showDeleteModal.value = false;
-    if (checkedBlogPages.value.length > 0) {
+    if (checkedReusableBlock.value.length > 0) {
         deleteSelected();
-        checkedBlogPages.value = [];
+        checkedReusableBlock.value = [];
     } else {
-        deleteBlogPages(deleteSlug.value);
+        destroyReusableBlock(deleteSlug.value);
     }
 };
 async function deleteSelected() {
     try {
-        const response = await deleteSelectedBlogPage(checkedBlogPages.value);
+        const response = await deleteSelectedReusableBlock(checkedReusableBlock.value);
         toast.success("Deleted successfully");
-        fetchPages();
+        await fetchReusableBlocks();
     } catch (e) {
         toast.error("Unable to delete");
     }
@@ -91,10 +82,10 @@ const cancelDelete = (): void => {
     showDeleteModal.value = false;
 };
 
-async function clonePage(slug: string) {
+async function duplicate(slug: string) {
     try {
-        const response = await cloneBlogPage(slug);
-        await fetchPages();
+        await cloneReusableBlock(slug);
+        await fetchReusableBlocks();
         toast.success("Cloned successfully");
     } catch (e) {
         toast.error("Can not clone contact system admin");
@@ -102,26 +93,26 @@ async function clonePage(slug: string) {
 }
 
 const cancelDeleteSelected = () => {
-    checkedBlogPages.value = [];
+    checkedReusableBlock.value = [];
     isAllSelected.value = false;
 };
 
 const isAllSelected = ref(false);
 
-const checkedBlogPages = ref([]);
+const checkedReusableBlock = ref([]);
 
 const checkAllBlogPages = () => {
     isAllSelected.value = !isAllSelected.value;
 
     if (isAllSelected.value == true) {
-        checkedBlogPages.value = pages.value.data.map((page) => page.slug);
+        checkedReusableBlock.value = reusableBlocks.value.data.map((page) => page.slug);
     } else {
-        checkedBlogPages.value = [];
+        checkedReusableBlock.value = [];
     }
 };
 
 const isAllChecked = computed(() => {
-    return checkedBlogPages.value.length === pages.value.data?.length;
+    return checkedReusableBlock.value.length === reusableBlocks.value.data?.length;
 });
 
 function addReusableBlock() {
@@ -134,7 +125,7 @@ const filters = ref({
     perPage: 10,
     search_status: null,
     page: 1,
-    search_blog_page: "",
+    search_reusable_block: "",
 });
 watch(
     filters,
@@ -177,20 +168,14 @@ function paginationData(pagination_param, page_no) {
     }
 }
 
-async function fetchSeo() {
+async function fetchReusableBlocks() {
     try {
-        const response = await getSeo();
-        seoData.value = response.data.data;
-    } catch (error) {}
-}
-async function fetchPages() {
-    try {
-        const response = await getBlogPages(filters.value);
-        pages.value = response.data;
+        const response = await getReusableBlocks(filters.value);
+        reusableBlocks.value = response.data;
         if (
             filters.value.page != 1 &&
             response.data.data.length < 1 &&
-            filters.value.search_blog_page.length > 0
+            filters.value.search_reusable_block.length > 0
         ) {
             loading.value = true;
             filters.value.page = 1;
@@ -203,10 +188,10 @@ async function fetchPages() {
     } finally {
         loading.value = false;
         if (
-            pages.value.data.length < 1 &&
-            filters.value.search_blog_page.length > 0
+            reusableBlocks.value.data.length < 1 &&
+            filters.value.search_reusable_block.length > 0
         ) {
-            emptyMessage.value.title = `${filters.value.search_blog_page} doesn't exist`;
+            emptyMessage.value.title = `${filters.value.search_reusable_block} doesn't exist`;
         }
     }
 }
@@ -227,14 +212,14 @@ async function fetchPages() {
                             <span
                                 class="text-[12px] inline-block text-white bg-alert-green font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
                             >
-                                {{ pages.meta?.total }}
+                                {{ reusableBlocks.meta?.total }}
                             </span>
                         </h2>
 
                         <div class="flex justify-center items-center gap-3">
                             <SearchField
                                 class="max-w-[320px]"
-                                v-model="filters.search_blog_page"
+                                v-model="filters.search_reusable_block"
                             />
 
                             <router-link
@@ -280,7 +265,7 @@ async function fetchPages() {
                         class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden mt-4"
                     >
                         <EmptyCase
-                            v-if="pages.data?.length < 1 && !loading"
+                            v-if="reusableBlocks.data?.length < 1 && !loading"
                             :title="emptyMessage.title"
                         >
                         </EmptyCase>
@@ -326,7 +311,7 @@ async function fetchPages() {
                             </thead>
                             <tbody class="w-full">
                                 <template
-                                    v-for="(page, index) in pages.data"
+                                    v-for="(reusableBlock, index) in reusableBlocks.data"
                                     :key="index"
                                 >
                                     <tr
@@ -344,14 +329,14 @@ async function fetchPages() {
                                                     <input
                                                         class="hidden simple-checkbox"
                                                         type="checkbox"
-                                                        :id="page.slug"
-                                                        :value="page.slug"
+                                                        :id="reusableBlock.slug"
+                                                        :value="reusableBlock.slug"
                                                         v-model="
-                                                            checkedBlogPages
+                                                            checkedReusableBlock
                                                         "
                                                     />
                                                     <label
-                                                        :for="page.slug"
+                                                        :for="reusableBlock.slug"
                                                         class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                     ></label>
                                                 </span>
@@ -360,21 +345,21 @@ async function fetchPages() {
                                             <span class="inline-block pl-8">
                                                 <router-link
                                                     :to="{
-                                                        name: 'update-blog-page',
+                                                        name: 'update-reusable-block',
                                                         params: {
-                                                            slug: page.slug,
+                                                            slug: reusableBlock.slug,
                                                         },
                                                     }"
                                                     class="hover:text-primary-100 cursor-pointer"
                                                 >
-                                                    {{ page.title }}
+                                                    {{ reusableBlock.title }}
                                                 </router-link>
                                             </span>
                                         </td>
 
                                         <td class="px-6 py-4 text-center">
                                             <span
-                                                v-if="page.published"
+                                                v-if="reusableBlock.published"
                                                 class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
                                                 >Published</span
                                             >
@@ -386,7 +371,7 @@ async function fetchPages() {
                                         </td>
                                         <td class="px-6 py-4 text-sm text-base-70">
                                             <span class="whitespace-nowrap">
-                                                {{ page.created_at }}
+                                                {{ reusableBlock.created_at }}
                                             </span>
                                         </td>
 
@@ -394,15 +379,15 @@ async function fetchPages() {
                                             class="px-6 py-4 whitespace-nowrap"
                                         >
                                             <span class="space-x-4">
-                                                <PreviewLink
-                                                    :url="`${authStore.user.agency_domain}/${page.published ? '' : 'preview/'}${page.parent_slug ? `${page.parent_slug}/` : ''}${page.slug}/`"
-                                                />
+<!--                                                <PreviewLink-->
+<!--                                                    :url="`${authStore.user.agency_domain}/${reusableBlock.published ? '' : 'preview/'}${reusableBlock.parent_slug ? `${reusableBlock.parent_slug}/` : ''}${reusableBlock.slug}/`"-->
+<!--                                                />-->
 
                                                 <router-link
                                                     :to="{
-                                                        name: 'update-blog-page',
+                                                        name: 'update-reusable-block',
                                                         params: {
-                                                            slug: page.slug,
+                                                            slug: reusableBlock.slug,
                                                         },
                                                     }"
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
@@ -420,7 +405,7 @@ async function fetchPages() {
                                                 <span
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                     @click="
-                                                        clonePage(page.slug)
+                                                        duplicate(reusableBlock.slug)
                                                     "
                                                 >
                                                     <CopySvg />
@@ -438,7 +423,7 @@ async function fetchPages() {
                                                     class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                     @click="
                                                         toggleDeleteModal(
-                                                            page.slug,
+                                                            reusableBlock.slug,
                                                         )
                                                     "
                                                 >
@@ -464,8 +449,8 @@ async function fetchPages() {
                             />
 
                             <MultiDelete
-                                v-if="checkedBlogPages.length > 0"
-                                :imageIds="checkedBlogPages"
+                                v-if="checkedReusableBlock.length > 0"
+                                :imageIds="checkedReusableBlock"
                                 @deleteClicked="toggleDeleteModal"
                                 @deleteCancelled="cancelDeleteSelected"
                             ></MultiDelete>
@@ -474,7 +459,7 @@ async function fetchPages() {
                     <div class="flex items-center justify-between flex-wrap">
                         <fieldset
                             class="flex items-center gap-2 pt-5 flex-shrink-0"
-                            v-if="pages.data?.length >= 1 && !loading"
+                            v-if="reusableBlocks.data?.length >= 1 && !loading"
                         >
                             <label
                                 class="text-sm block text-base-100 font-medium"
@@ -510,19 +495,19 @@ async function fetchPages() {
                                 class="text-base-100 text-sm font-medium ml-2"
                             >
                                 <span class="font-bold">
-                                    {{ pages.meta?.from }} -
-                                    {{ pages.meta?.to }}
+                                    {{ reusableBlocks.meta?.from }} -
+                                    {{ reusableBlocks.meta?.to }}
                                 </span>
-                                of {{ pages.meta?.total }}
+                                of {{ reusableBlocks.meta?.total }}
                             </span>
                         </fieldset>
                         <Pagination
                             v-if="
-                                pages.meta && pages.meta.total > filters.perPage
+                                reusableBlocks.meta && reusableBlocks.meta.total > filters.perPage
                             "
-                            :meta="pages.meta"
+                            :meta="reusableBlocks.meta"
                             :class="'pb-0'"
-                            :links="pages.links"
+                            :links="reusableBlocks.links"
                             @buttonClicked="paginationData"
                         ></Pagination>
                     </div>

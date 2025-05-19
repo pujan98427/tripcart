@@ -1,37 +1,23 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
 import Button from "@/components/Button.vue";
-import RankSvg from "@/svgs/RankSvg.vue";
-import KidStarSvg from "@/svgs/KidStarSvg.vue";
-import DataFlowSvg from "@/svgs/DataFlowSvg.vue";
-import UploadSvg from "@/svgs/UploadSvg.vue";
 import { useEventBus } from "@/eventBus";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import DropdownCard from "@/components/DropdownCard.vue";
-import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
-import ValidationError from "@/components/ValidationError.vue";
 import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import DeleteModal from "@/components/DeleteModal.vue";
-import { deleteBlogPage } from "@/services/page";
-import { usePageStore } from "@/store/page.store.ts";
-import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import {deleteReusableBlock} from "@/services/reusable-blocks";
 import { Image } from "@/services/gallery/types.ts";
-import { deleteSinglePost } from "@/services/post";
-import PreviewLink from "@/components/PreviewLink.vue";
-import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
-import moment from "moment";
-import DateSvg from "@/svgs/DateSvg.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import SyncSvg from "@/svgs/SyncSvg.vue";
 const { emitEvent } = useEventBus();
 const toast = createToaster();
 const router = useRouter();
-const store = usePageStore();
 const expandDropdown = ref<boolean>(false);
 
 function showDropdown() {
@@ -39,11 +25,7 @@ function showDropdown() {
 }
 
 const emits = defineEmits([
-    "toggleImageModalPost",
-    "removeImageFromGallery",
     "submit",
-    "toggleSeoModal",
-    "imageSelected",
 ]);
 
 // Delete
@@ -61,35 +43,12 @@ const cancelDelete = (): void => {
 const confirmDelete = async () => {
     showDeleteModal.value = false;
     try {
-        const response = await store.dispatchDeletePage(deleteSlug.value);
+        const response = deleteReusableBlock(deleteSlug.value);
         toast.success("Deleted successfully");
-        await router.push({ name: "blog-page" });
+        await router.push({ name: "reusable-block" });
     } catch (error) {
         toast.error(error.response.data.message);
     }
-};
-
-const deletePage = async (slug: string): void => {
-    try {
-        const response = await deleteBlogPage(slug);
-        router.push({ name: "blog-page" });
-        toast.success("Deleted successfully");
-    } catch (error) {
-        toast.error(error.response.data.message);
-    }
-};
-// end delete
-
-const toggleImageModal = () => {
-    return emits("toggleImageModalPost");
-};
-
-const toggleSeoModal = () => {
-    return emits("toggleSeoModal");
-};
-
-const removeImageFromGallery = (imageId) => {
-    return emits("removeImageFromGallery", imageId);
 };
 
 const submit = (published) => {
@@ -107,7 +66,6 @@ const props = defineProps<{
     loading: false;
 }>();
 
-const publishedOn = ref(props.formData.published_on??new Date());
 const emitAfterClickOutside = (event) => {
     const classNames = [
         ".postSetting",
@@ -131,12 +89,6 @@ onMounted(() => {
 onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
-function fileSelected(file: Image) {
-    emits("imageSelected", file);
-}
-const updatePublishedOn = (date: string) => {
-    props.formData.published_on = moment(date).format('DD MMM, YYYY');
-}
 </script>
 
 <template>
@@ -144,7 +96,7 @@ const updatePublishedOn = (date: string) => {
         class="flex bg-white items-center justify-between px-8 py-4 sticky top-0 z-[99999] border-b"
     >
         <router-link
-            :to="{ name: 'blog-page' }"
+            :to="{ name: 'reusable-block' }"
             class="flex items-center gap-3 text-base-100 hover:text-primary-100"
         >
             <span class="bg-[#F1F1F1] p-3 rounded-xl">

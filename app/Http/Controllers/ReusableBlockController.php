@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Blog\PageRequest;
-use App\Http\Resources\Blog\PageResource;
+use App\Http\Requests\ReusableBlockRequest;
+use App\Http\Resources\ReusableBlockResource;
 use App\Models\BlogPage;
 use App\Models\Galleryable;
+use App\Models\ReusableBlock;
 use App\Response\ApiResponse;
 use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
-use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -19,103 +19,100 @@ use Illuminate\Support\Str;
 
 class ReusableBlockController extends Controller
 {
-    protected RedisService $redisService;
-
-    public function __construct()
-    {
-        $this->redisService    = new RedisService();
-    }
-
     public function index(): AnonymousResourceCollection
     {
-        return PageResource::collection(BlogPage::filteredBlogPageList());
+        return ReusableBlockResource::collection(ReusableBlock::filteredReusableBlockList());
     }
 
-    public function store(PageRequest $request): JsonResponse
+    public function store(ReusableBlockRequest $request): JsonResponse
     {
         $validatedData                 = $request->validated();
-        $validatedData["user_id"]      = auth()->id();
-        $validatedData["author_id"]    = auth()->id();
-        $validatedData["published_on"] = now();
         $validatedData["agency_id"]    = userAgency('id');
         try {
             DB::beginTransaction();
-            $page = BlogPage::create($validatedData);
+            $reusableBlock = ReusableBlock::create($validatedData);
 
-            if ($request->filled('gallery_id')) {
-                GalleryService::storeGalleryAssociations($request->gallery_id, $page->id, BlogPage::class);
-            }
             DB::commit();
 
             return ApiResponse::success([
-                'id'    => $page->id,
-                'label' => $page->title,
+                'id'    => $reusableBlock->id,
+                'label' => $reusableBlock->title,
             ], 'Created successfully');
 
         } catch (\Exception $exception) {
             DB::rollBack();
-            return ApiResponse::error([], 'Error Occurred, try contact system admin.');
+            return ApiResponse::error([], 'Error Occurred, try system admin.');
         }
-
-
     }
 
     public function show(string $slug, CustomFormService $customFormService): JsonResponse
     {
-        $page = BlogPage::query()
-            ->with('galleries')
+        $reusableBlock = ReusableBlock::query()
             ->whereSlug($slug)
             ->where('agency_id', userAgency('id'))
             ->first();
 
-        $page->description = $customFormService->decodeDescription(data_get($page, 'description'));
-        return ApiResponse::success([
-            'page'       => new PageResource($page),
-            'parentSlug' => $page->parent?->slug,
-        ]);
+        $reusableBlock->content = $customFormService->decodeDescription(data_get($reusableBlock, 'content'));
+        return ApiResponse::successObject(new ReusableBlockResource($reusableBlock));
     }
 
-    public function update(PageRequest $request, string $slug): JsonResponse
+    public function update(ReusableBlockRequest $request, string $slug): JsonResponse
     {
-        $blogPage                   = BlogPage::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
+        $reusableBlock                   = ReusableBlock::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
         $validatedData              = $request->validated();
-        $validatedData["agency_id"] = userAgency('id');
         // Create redirection if the slug is changed
-        if ($blogPage && $blogPage->slug != $validatedData['slug']) {
-            BulkImportRedirectionService::addNewRediretcion($blogPage->slug, $validatedData['slug']);
+        if ($reusableBlock && $reusableBlock->slug != $validatedData['slug']) {
+            BulkImportRedirectionService::addNewRediretcion($reusableBlock->slug, $validatedData['slug']);
         }
-        $blogPage->update($validatedData);
+        $reusableBlock->update($validatedData);
 
-        $blogPage->parentSlug = $blogPage->parent?->slug;
+        return ApiResponse::success(['page' => $reusableBlock], 'Blog page updated successfully');
+    }
 
-        if ($request->filled('gallery_id') &&( $request->gallery_id !== $blogPage->galleries->first()?->id)) {
-            GalleryService::removeAllGalleryAssociations($blogPage->id, BlogPage::class);
-            GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $blogPage->id, 'galleryable_type' => BlogPage::class]);
+    public function clone(Request $request)
+    {
+        $oldBlogReusableBlock = ReusableBlock::query()
+            ->where('agency_id', userAgency('id'))
+            ->whereSlug($request["slug"])
+            ->first();
+        if ($oldBlogReusableBlock) {
+            try {
+                DB::beginTransaction();
+                $reusableBlock = $oldBlogReusableBlock->replicate()->fill([
+                    "title"     => $oldBlogReusableBlock->title . " Copy",
+                    "slug"      => Str::slugify(ReusableBlock::class, $oldBlogReusableBlock->title),
+                    "published" => false,
+                ]);
+                $reusableBlock->save();
+
+                DB::commit();
+
+                return ApiResponse::success([], 'Cloned successfully!!!');
+
+            } catch (\Exception $e) {
+                DB::rollBack();
+            }
+
         }
-        $this->redisService->delete('navigation');
-        $this->redisService->flushAll("navigation");
-        return ApiResponse::success(['page' => $blogPage], 'Blog page updated successfully');
+
+        return ApiResponse::error([], 'Could not clone!!!');
     }
 
     public function destroy(string $slug): JsonResponse
     {
-        if ($post = BlogPage::whereSlug($slug)->where('agency_id', userAgency('id'))->first()) {
-            Galleryable::where([
-                ['galleryable_id', $post->id],
-                ['galleryable_type', BlogPage::class],
-            ])->delete();
-            $this->redisService->delete('navigation');
-            $this->redisService->flushAll("navigation");
-            $post->delete();
+        if ($reusableBlock = ReusableBlock::whereSlug($slug)->where('agency_id', userAgency('id'))->first()) {
+
+            $reusableBlock->delete();
         }
 
         return ApiResponse::noContent();
     }
 
-    public function deleteSelectedReusableBlocks(Request $request): void
+    public function deleteSelectedReusableBlocks(Request $request): JsonResponse
     {
         $agency = userAgency();
-        BlogPage::whereIn('slug', $request->blog_page_slugs)->where('agency_id', $agency->id)->delete();
-        ApiResponse::noContent();
+        ReusableBlock::whereIn('slug', $request->reusable_blocks_slugs)->where('agency_id', $agency->id)->delete();
+
+        return ApiResponse::noContent();
     }
 }

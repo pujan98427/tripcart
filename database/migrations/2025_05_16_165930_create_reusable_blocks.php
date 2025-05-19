@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('slug');
-            $table->string('content');
+            $table->longText('content');
+            $table->foreignId('agency_id')->constrained()->cascadeOnDelete();
             $table->boolean('sync_content')->default(true);
             $table->boolean('published')->default(true);
             $table->timestamps();

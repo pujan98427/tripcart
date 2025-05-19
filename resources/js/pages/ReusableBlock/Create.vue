@@ -1,32 +1,21 @@
 <script lang="ts" setup>
 import Header from "./Header.vue";
-import EditSvg from "@/svgs/EditSvg.vue";
 import layout from "@/layouts/Layout.vue";
-import CheckedSvg from "@/svgs/CheckedSvg.vue";
-import CrossSvg from "@/svgs/CrossSvg.vue";
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { debounce } from "lodash";
 import { createToaster } from "@/toast";
 import { useAuthStore } from "@/store/useAuthStore";
-import Input from "@/components/Input.vue";
 import ValidationError from "@/components/ValidationError.vue";
-import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import ArticleLoader from "@/components/ArticleLoader.vue";
-import { useSeoStore } from "@/store/seo.store.ts";
 import Api from "@/services/Api.ts";
-import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import PageEditor from "@/components/PageEditor.vue";
-import { useAccountStore } from "@/store/account.store.ts";
 import { AxiosError, AxiosResponse } from "axios";
 import { useEventBus } from "@/eventBus";
-import { Image } from "@/services/gallery/types.ts";
 import PreviewLink from "@/components/PreviewLink.vue";
-import SeoAnalyzer from "../PageSeoSetting/SeoAnalyzer.vue";
-import moment from "moment";
+
 const { onEvent, offEvent } = useEventBus();
 
-const editTitle = ref(false);
 const slug = ref(null);
 const route = useRoute();
 const btnText = ref("Publish");
@@ -36,105 +25,33 @@ const submitting = ref(false);
 const parentSlug = ref(null);
 const router = useRouter();
 const toast = createToaster();
-const seoData = ref<Array<any>>([]);
 const authStore = useAuthStore();
-const seoStore = useSeoStore();
-const accountStore = useAccountStore();
-const pageSeo = ref(false);
-const seoSnippets = ref(false);
-let seoSocialType = ref(null);
-const originalImageId = ref(null);
 const selectedImage = ref(null);
-const showTempPreviewLink = ref(false);
+const showTempPreviewMessage = ref(false);
 const tempPreviewMessage = ref("");
-
-let seoSelectedImage = ref({
-    facebook: null,
-    twitter: null,
-});
-
-function toggleSeoModal() {
-    pageSeo.value = !pageSeo.value;
-}
-function handleSeoModal() {
-    seoSnippets.value = !seoSnippets.value;
-}
-function closeSeoAnalyzer() {
-    pageSeo.value = !pageSeo.value;
-}
-const removeSelectedImage = () => {
-    selectedImage.value = null;
-};
-const pageUrl = computed(() => {
-    const { agency_domain } = authStore.user;
-    const { slug, published } = formData.value;
-    const parentSlugValue = parentSlug.value;
-
-    if (parentSlugValue) {
-        return published?`${agency_domain}/${parentSlugValue}/${slug}/`:`${agency_domain}/preview/${parentSlugValue}/${slug}/`;
-    }
-    if (slug) {
-        return published? `${agency_domain}/${slug}/`: `${agency_domain}/preview/${slug}/`;
-    }
-    return `${agency_domain}/`;
-});
-
 
 interface FormDataInterface {
     id: number;
     title: string;
     slug: string;
-    status: boolean;
+    content: object|string;
+    sync_content: boolean;
     published: boolean;
-    description: object;
-    gallery_id: string;
-    parent_id: number;
-    published_on: string;
 }
 
 interface ValidationErrorsInterface {
     title?: Array<string>;
     slug?: Array<string>;
-    description?: Array<string>;
-    parent_id?: Array<string>;
-    images?: Array<string>;
+    content?: Array<string>;
 }
-
-const defaultPublishedDate = () => {
-    // Get today's date
-    let today = new Date();
-
-    // Extract day, month, and year
-    let day = today.getDate();
-    let month = today.toLocaleString("default", { month: "long" });
-    let year = today.getFullYear();
-
-    // Add "th" to day if it's 1st, 2nd, 3rd, or 21st, 22nd, 23rd, 31st
-    let daySuffix = "";
-    if (day === 1 || day === 21 || day === 31) {
-        daySuffix = "st";
-    } else if (day === 2 || day === 22) {
-        daySuffix = "nd";
-    } else if (day === 3 || day === 23) {
-        daySuffix = "rd";
-    } else {
-        daySuffix = "th";
-    }
-
-    // Format the date
-    return day + daySuffix + " " + month + " " + year;
-};
 
 const formData = ref<FormDataInterface>({
     id: null,
     title: "",
     slug: "",
-    status: true,
+    content: {},
+    sync_content: true,
     published: false,
-    description: {},
-    gallery_id: "",
-    parent_id: null,
-    published_on: defaultPublishedDate(),
 });
 
 const validationErrors = ref<ValidationErrorsInterface>(
@@ -142,24 +59,14 @@ const validationErrors = ref<ValidationErrorsInterface>(
 );
 
 onMounted(() => {
-    onEvent("removeSeoSelectedImage", (data) => {
-        removeSeoSelectedImage(data?.socialType);
-    });
     slug.value = route.params.slug;
-    fetchSeo();
     if (typeof slug.value != "undefined") {
-        fetchParentData(slug.value);
-        fetchBlogPage(slug.value);
+        fetchReusableBlock(slug.value);
         btnText.value = "Update";
         createMode.value = false;
     } else {
-        fetchParentData();
         loaded.value = true;
     }
-});
-
-onUnmounted(() => {
-    offEvent("removeSeoSelectedImage");
 });
 
 // generate slug from title and skip other characters than alphabets, numbers and hyphen
@@ -188,22 +95,13 @@ watch(
     }, 600),
 );
 
-const fetchBlogPage = (slug: string): void => {
+const fetchReusableBlock = (slug: string): void => {
     loaded.value = false;
     Api()
-        .get(`/blog-pages/${slug}`)
+        .get(`/reusable-blocks/${slug}`)
         .then((response: AxiosResponse) => {
-            formData.value = response.data.data.page;
+            formData.value = response.data.data;
             loaded.value = true;
-            parentSlug.value = response.data.data.parentSlug;
-            if (response.data.data.page.image_id) {
-                const imageId = response.data.data.page.image_id;
-                selectedImage.value = {
-                    id: imageId,
-                    path: response.data.data.page.image,
-                };
-                originalImageId.value = imageId;
-            }
         })
         .catch((error: AxiosError) => {
             /**
@@ -213,31 +111,29 @@ const fetchBlogPage = (slug: string): void => {
         });
 };
 
-const createPage = (): void => {
+const createReusableBlock = (): void => {
     submitting.value = true;
     // JSON.stringify the description object if it is not a string
-    if (typeof formData.value.description !== "string") {
-        formData.value.description = JSON.stringify(formData.value.description);
+    if (typeof formData.value.content !== "string") {
+        formData.value.content = JSON.stringify(formData.value.content);
     }
 
-    formData.value.gallery_id = selectedImage.value?.id ?? "";
     Api()
-        .post("/blog-pages", { ...formData.value })
+        .post("/reusable-blocks", { ...formData.value })
         .then((response: AxiosResponse) => {
-            // toast.success("Created successfully");
-            showTempPreviewLink.value = true;
-            tempPreviewMessage.value = "Page created successfully";
+            showTempPreviewMessage.value = true;
+            tempPreviewMessage.value = "Reusable Block created successfully";
             setTimeout(() => {
-                showTempPreviewLink.value = false;
+                showTempPreviewMessage.value = false;
             }, 10000);
 
             router.push({
-                name: "update-blog-page",
+                name: "update-reusable-block",
                 params: { slug: formData.value.slug },
             });
             createMode.value = false;
             slug.value = formData.value.slug;
-            fetchBlogPage(slug.value);
+            fetchReusableBlock(slug.value);
             btnText.value = "Update";
         })
         .catch((error: AxiosError) => {
@@ -251,33 +147,25 @@ const createPage = (): void => {
         });
 };
 
-const updatePage = (): void => {
+const updateReusableBlock = (): void => {
     if (formData.value.published) {
         submitting.value = true;
     }
-    if (typeof formData.value.description !== "string") {
-        formData.value.description = JSON.stringify(formData.value.description);
-    }
-    formData.value.gallery_id = selectedImage.value?.id ?? "";
-    if (
-        originalImageId.value &&
-        originalImageId.value != selectedImage.value?.id
-    ) {
-        formData.value.previous_image_id = originalImageId.value ?? "";
+    if (typeof formData.value.content !== "string") {
+        formData.value.content = JSON.stringify(formData.value.content);
     }
     Api()
-        .put(`/blog-pages/${slug.value}`, { ...formData.value, published_on: moment(formData.value.published_on).format("YYYY-MM-DD") })
+        .put(`/reusable-blocks/${slug.value}`, formData.value)
         .then((response: AxiosResponse) => {
             router.push({
-                name: "update-blog-page",
+                name: "update-reusable-block",
                 params: { slug: formData.value.slug },
             });
             slug.value = formData.value.slug;
-            parentSlug.value = response.data.data.page.parentSlug;
-            showTempPreviewLink.value = true;
-            tempPreviewMessage.value = "Page updated successfully";
+            showTempPreviewMessage.value = true;
+            tempPreviewMessage.value = "Reusable Block updated successfully";
             setTimeout(() => {
-                showTempPreviewLink.value = false;
+                showTempPreviewMessage.value = false;
             }, 10000);
         })
         .catch((error: AxiosError) => {
@@ -289,96 +177,19 @@ const updatePage = (): void => {
         });
 };
 
-const fetchSeo = (): void => {
-    seoData.value = seoStore.seoData;
-};
 const saveNote = (note) => {
-    formData.value.description = note;
+    formData.value.content = note;
 };
 
 const submitForm = (publishedVal) => {
     formData.value.published = publishedVal;
     validationErrors.value = [];
     if (typeof route.params.slug != "undefined") {
-        updatePage();
+        updateReusableBlock();
     } else {
-        createPage();
+        createReusableBlock();
     }
 };
-
-const pages = ref();
-
-const fetchParentData = (slug = null) => {
-    Api()
-        .post("blog-page/get-parent-data", { slug: slug })
-        .then((response: AxiosResponse) => {
-            pages.value = response.data.data.pages;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
-};
-
-const removeImageFromGallery = (id): void => {
-    if (originalImageId.value && originalImageId.value == id) {
-        Api()
-            .post(`/delete-blog-page-image`, {
-                image_id: id,
-                slug: slug.value,
-            })
-            .then((response: AxiosResponse) => {
-                originalImageId.value = "";
-                toast.success("Deleted successfully");
-            })
-            .catch((error: AxiosError) => {
-                // @ts-expect-error
-                toast.error("Unable to delete image");
-            });
-    }
-    removeSelectedImage();
-    validationErrors.value.images = [];
-};
-
-/**
- * Modal functions
- */
-const pageCover = ref(null);
-const pageSocial = ref(null);
-
-const toggleImageModalPost = (args = null): void => {
-    seoSocialType = args;
-    validationErrors.value.images = [];
-    pageCover.value.openDialog(seoSocialType);
-};
-
-const toggleImageModalPostSocial = (args = null): void => {
-    seoSocialType = args;
-    validationErrors.value.images = [];
-    pageSocial.value.openDialog(seoSocialType);
-};
-
-
-function closeSeoModal() {
-    document.body.classList.remove("overflow-hidden");
-    seoSnippets.value = false;
-}
-
-function selectThisImage(image: Image, socialType = null) {
-    seoSocialType = socialType;
-    if (seoSocialType && socialType != "image") {
-        seoSelectedImage.value[seoSocialType] = image;
-    } else {
-        selectedImage.value = image;
-    }
-}
-
-
-const removeSeoSelectedImage = (socialType) => {
-    seoSelectedImage.value[socialType] = null;
-};
-
-
 
 
 </script>
@@ -389,43 +200,24 @@ const removeSeoSelectedImage = (socialType) => {
         </div>
 
         <div v-else class="bg-white min-h-full">
-            <select-file
-                ref="pageCover"
-                title="Select Image"
-                @file-selected="selectThisImage"
-                class="!z-[9999999]"
-            />
-            <select-file
-                ref="pageSocial"
-                title="Select Image"
-                @file-selected="selectThisImage"
-                class="!z-[9999999]"
-            />
             <Header
-                @image-selected="fileSelected"
                 :selectedImage="selectedImage"
                 :formData="formData"
                 :validationErrors="validationErrors"
                 :btnText="btnText"
                 :createMode="createMode"
-                :pageSeo="pageSeo"
-                :pageUrl="pageUrl"
-                :pages="pages"
                 @submit="submitForm"
-                @toggleSeoModal="toggleSeoModal"
-                @toggleImageModalPost="toggleImageModalPost"
-                @removeImageFromGallery="removeImageFromGallery"
                 :loading="submitting"
             />
-            <main >
+            <main>
                 <section class="">
                     <div class="max-w-[1127px] px-8 bg-white mx-auto">
                         <div class="mt-14">
-
-                            <textarea  class="text-48 openInput resize-none pageTitle font-semibold placeholder:text-base-50 text-base-100 [field-sizing:content] w-full"
-                            v-model="formData.title"
-                            cols="50"
-                            placeholder="Add title"
+                            <textarea
+                                class="text-48 openInput resize-none pageTitle font-semibold placeholder:text-base-50 text-base-100 [field-sizing:content] w-full"
+                                v-model="formData.title"
+                                cols="50"
+                                placeholder="Add title"
                             >
                             </textarea>
                             <ValidationError :errors="validationErrors.title" />
@@ -433,61 +225,27 @@ const removeSeoSelectedImage = (socialType) => {
                             <div class="py-14 text-lg">
                                 <PageEditor
                                     v-if="loaded"
-                                    :note="formData.description"
+                                    :note="formData.content"
                                     :customForm="true"
                                     :customerReview="true"
                                     @save-note="saveNote"
                                 />
+                                <ValidationError :errors="validationErrors.content" />
+
                             </div>
                         </div>
                     </div>
 
                     <div
                         class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6 z-[99999]"
-                        v-if="showTempPreviewLink"
+                        v-if="showTempPreviewMessage"
                     >
                         <p class="inline-flex items-center">
                             {{ tempPreviewMessage }}
-                            <PreviewLink
-                                v-if="formData.published"
-                                :url="pageUrl"
-                                class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
-                            >
-                                <template #linkContent>
-                                    View Page
-                                </template>
-                            </PreviewLink>
                         </p>
                     </div>
                 </section>
-                <SeoAnalyzer
-                    :mode="pageSeo"
-                    :page-id="formData.id"
-                    :agency-id="accountStore.companyProfile.id"
-                    page-type="page"
-                    :url="`${authStore.user.agency_domain}/${formData.slug}/`"
-                    :title="formData.title"
-                    :content="formData?.description"
-                    :focus-keywords="formData?.focus_keywords??[]"
-                    @handleSeoModal="handleSeoModal"
-                    @closeSeoAnalyzer="closeSeoAnalyzer"
-                />
             </main>
-            <PageSeoSetting
-                        v-if="seoSnippets"
-                        :page-id="formData.id"
-                        :agency-id="accountStore.companyProfile.id"
-                        :seoSelectedImage="seoSelectedImage"
-                        :slug="formData.slug"
-                        :title="formData.title"
-                        :url="`${authStore.user.agency_domain}/${formData.slug}/`"
-                        page-type="page"
-                        style="z-index: 9999"
-                        @closeModal="closeSeoModal"
-                        @openSeoGallery="toggleImageModalPostSocial"
-                        @selectSeoImage="selectThisImage"
-                        class="!z-[999999]"
-                    />
         </div>
     </layout>
 </template>

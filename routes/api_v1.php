@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ReusableBlockController;
 use App\Http\Controllers\SocialSharingController;
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\Auth\AuthController;
@@ -431,7 +432,9 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     });
 
     Route::middleware("can:manage_pages")->group(function () {
-        Route::apiResource('/reusable-blocks', BlogPageController::class);
+        Route::post('reusable-block/clone', [ReusableBlockController::class, 'clone']);
+        Route::post('delete-selected-reusable-blocks', [ReusableBlockController::class, 'deleteSelectedReusableBlocks']);
+        Route::apiResource('/reusable-blocks', ReusableBlockController::class);
     });
 
     Route::prefix('page-seo-settings')->group(function () {
