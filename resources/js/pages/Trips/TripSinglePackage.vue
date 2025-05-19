@@ -307,6 +307,7 @@ function validateGroupDiscount(
     const priceElement = { ...pricing.value[pricingIndex] };
     const discountElement = priceElement.discounts[discountIndex];
     const sellingPrice = parseFloat(priceElement.sellingPrice);
+    console.log(discountElement);
     if (
         (discountElement.max == "" || discountElement.max == null) &&
         (discountElement.amount == "" || discountElement.amount == null)
@@ -320,6 +321,15 @@ function validateGroupDiscount(
     }
     if (discountElement.max && discountElement.max <= discountElement.min) {
         discountElement.max = discountElement.min + 1;
+    }
+    if (discountElement.max == '' || discountElement.max == null) {
+        //check if there is a next discount
+        if (Number(discountIndex) < pricing.value[pricingIndex].discounts.length - 1) {
+            discountElement.max = pricing.value[pricingIndex].discounts[Number(discountIndex) + 1].min - 1;
+            if (discountElement.max < discountElement.min) {
+                discountElement.max = discountElement.min + 1;
+            }
+        }
     }
 }
 
