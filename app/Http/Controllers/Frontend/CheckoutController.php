@@ -242,7 +242,7 @@ class CheckoutController extends Controller
             }
         }
         $nationalities = Country::select('id', 'name')->get();
-        $travellerFormElements = $this->checkoutTravellerFormElements();
+         $travellerFormElements = $this->checkoutTravellerFormElements();
 
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'razor_pay_keys', 'currencySymbol', 'nationalities', 'travellerFormElements'));
     }
@@ -252,8 +252,8 @@ class CheckoutController extends Controller
         $leadTraveller = CheckoutFormTraveler::agency()->leadTraveller()->select('form_fields')->first();
         $additionalTraveller = CheckoutFormTraveler::agency()->additionalTraveller()->select('form_fields')->first();
         return [
-            'lead_travelers' => $leadTraveller->form_fields,
-            'additional_travelers' => $additionalTraveller->form_fields,
+            'lead_travelers' => $leadTraveller->form_fields??null,
+            'additional_travelers' => $additionalTraveller->form_fields??null,
         ];
     }
 
