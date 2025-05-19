@@ -1072,13 +1072,13 @@
                                                                 <span class="flex-shrink-0">
                                                                     <x-svgs.CrownSvg />
                                                                 </span>
-                                                                <span class="truncate">{{ $trip->tour_label }}</span>
+                                                                <span class="truncate leading-5">{{ $trip->tour_label }}</span>
                                                             </div>
                                                         </div>
                                                     @endif
                                                     @if ($trip->galleries->count() > 0)
                                                         <div id="carouselExampleCaptions{{ $trip->id }}"
-                                                            class="relative slider-wrapper group z-[1] "
+                                                            class="relative slider-wrapper group z-[1] overflow-hidden"
                                                             data-te-carousel-init data-te-ride="false">
                                                             <!--Carousel indicators-->
                                                             @if ($trip->galleries->count() > 1)
