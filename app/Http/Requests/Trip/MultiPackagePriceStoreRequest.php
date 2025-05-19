@@ -104,7 +104,24 @@ class MultiPackagePriceStoreRequest extends FormRequest
             'packages.*.priceCategories.*.group_discounts.*.min_person' => [
                 'required_with:packages.*.priceCategories.*.group_discounts', 'nullable', 'integer', 'min:1'
             ],
-            'packages.*.priceCategories.*.group_discounts.*.max_person' => ['nullable', 'integer', 'min:1'],
+            'packages.*.priceCategories.*.group_discounts.*.max_person' => [
+                'nullable', 
+                'integer', 
+                'min:1',
+                function ($attribute, $value, $fail) {
+                    if ($value !== null) {
+                        $parts = explode('.', $attribute);
+                        $packageIndex = $parts[1];
+                        $categoryIndex = $parts[3];
+                        $discountIndex = $parts[5];
+                        $minValue = $this->input("packages.{$packageIndex}.priceCategories.{$categoryIndex}.group_discounts.{$discountIndex}.min_person");
+                        
+                        if ($value < $minValue) {
+                            $fail('The maximum number of person must be greater than or equal to the minimum number of person.');
+                        }
+                    }
+                }
+            ],
             'packages.*.priceCategories.*.group_discounts.*.price'      => [
                 'required_with:packages.*.priceCategories.*.group_discounts', 'nullable', 'numeric', 'min:0'
             ],
