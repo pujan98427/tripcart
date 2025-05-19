@@ -317,6 +317,7 @@ const updatePost = async () => {
             name: "update-post",
             params: { slug: formData.value.slug },
         });
+        formData.value.author = response.data.data.post.author;
         slug.value = formData.value.slug;
         showTempPreviewLink.value = true;
         tempPreviewMessage.value = "Post updated.";
@@ -499,10 +500,10 @@ const removeSeoSelectedImage = (socialType) => {
                                 </span>
                             </span>
                             <ValidationError :errors="validationErrors.slug" />
-                            <p class="text-base-50 mt-6 font-medium">
-                                <strong>{{ authStore.user.name }}</strong>
+                            <p class="text-base-50 mt-6 font-medium" v-if="formData?.id">
+                                <strong>{{ formData?.author?.first_name }} {{ formData?.author?.last_name }}</strong>
                                 published this on
-                                <strong>{{ formData.published_on }}.</strong>
+                                <strong>{{ formData?.published_on }}.</strong>
                             </p>
                             <div class="py-14 text-lg">
                                 <PageEditor

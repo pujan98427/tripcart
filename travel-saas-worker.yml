@@ -1,5 +1,5 @@
 apps:
-  - name: Default-Queue-1
+  - name: Default-Queue
     script: artisan
     args: queue:work --queue=default,emails,notifications --tries=1 --timeout=180 --sleep=3
     interpreter: php
@@ -10,44 +10,9 @@ apps:
       APP_DEBUG: false
       QUEUE_CONNECTION: redis
 
-  - name: Default-Queue-2
+  - name: Review-Queue
     script: artisan
-    args: queue:work --queue=default,emails,notifications --tries=1 --timeout=180 --sleep=3
-    interpreter: php
-    exec_mode: fork
-    cwd: /var/www/tripcart
-    env:
-      APP_ENV: production
-      APP_DEBUG: false
-      QUEUE_CONNECTION: redis
-
-  - name: Trustpilot-Queue
-    script: artisan
-    args: queue:work --queue=trustpilot --tries=1 --timeout=180 --sleep=3
-    interpreter: php
-    exec_mode: fork
-    cwd: /var/www/tripcart
-    max_memory_restart: 200M
-    env:
-      APP_ENV: production
-      APP_DEBUG: false
-      QUEUE_CONNECTION: redis
-
-  - name: Tripadvisor-Queue
-    script: artisan
-    args: queue:work --queue=tripadvisor --tries=1 --timeout=180 --sleep=3
-    interpreter: php
-    exec_mode: fork
-    cwd: /var/www/tripcart
-    max_memory_restart: 200M
-    env:
-      APP_ENV: production
-      APP_DEBUG: false
-      QUEUE_CONNECTION: redis
-
-  - name: Google-Queue
-    script: artisan
-    args: queue:work --queue=google --tries=1 --timeout=180 --sleep=3
+    args: queue:work --queue=review --tries=1 --timeout=180 --sleep=3
     interpreter: php
     exec_mode: fork
     cwd: /var/www/tripcart

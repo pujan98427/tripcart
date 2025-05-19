@@ -126,7 +126,7 @@ class GalleryController extends Controller
     public function generateMissingThumbnail()
     {
         // Get all gallery images
-        $gallery = Gallery::get();
+        $gallery = Gallery::whereNull('thumbnail')->orWhereNull('mobile_thumbnail')->latest()->limit(150)->get();
         foreach ($gallery as $image) {
             $fileLocation = 'storage/' . storageOrigin('gallery', $image->user_id) . '/' . $image->image;
             if (!$image->thumbnail) {

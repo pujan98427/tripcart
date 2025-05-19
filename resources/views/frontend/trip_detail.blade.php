@@ -974,6 +974,11 @@
                 categories: priceCategories,
                 counterEvent: mapCounterEvent(priceCategories),
                 animating: false,
+                init() {
+                    setTimeout(() => {
+                        this.$dispatch('counter-event-updated', this.counterEvent);
+                    }, 100);
+                },
                 resetData() {
                     this.selectedDate = '';
                     this.pCategories = {};
