@@ -192,6 +192,18 @@ class PageController extends Controller
         ], 'Fetched successfully');
     }
 
+    public function getReusableBlock(Request $request, CustomFormService $customFormService)
+    {
+        $customFormFields  = $customFormService->customFormFields("slug", $request->slug);
+        $renderForFrontend = false;
+        $view              = view("fields", compact('customFormFields', 'renderForFrontend'))->render();
+        return ApiResponse::success([
+            'customFormHtml' => $view,
+            'customFormId'   => $customFormFields->first()->custom_form_id,
+        ], 'Fetched successfully');
+    }
+
+
     public function getCustomerReview(Request $request, CustomFormService $customFormService)
     {
         $view = '';

@@ -39,12 +39,15 @@ const emits = defineEmits(["saveNote"]);
 
 const notes = ref(props.note);
 const customFormModal = ref(false);
+const showReusableBlockModal = ref(false);
 const customerReviewModal = ref(false);
 const customForms = ref([]);
 const customerReviews = ref([]);
 const selectedCustomForm = ref(null);
 const selectedCustomerReview = ref<string[]>([]);
+const selectedReusableBlock = ref(null);
 const addCustomForm = ref(null);
+const _addReusableBlock = ref(null);
 const _addCustomerReview = ref(null);
 const editorId = props?.note?.time
     ? props.note.time
@@ -252,6 +255,11 @@ const addForm = (args = null) => {
     addCustomForm.value = args;
 };
 
+const addReusableBlock = (args = null) => {
+    showReusableBlockModal.value = true;
+    _addReusableBlock.value = args;
+};
+
 const addCustomerReview = (args = null) => {
     customerReviewModal.value = true;
     _addCustomerReview.value = args;
@@ -284,6 +292,29 @@ const selectCustomForm = async (form) => {
         });
     addCustomForm.value.addCustomForm(customFormHtml, customFormId);
 };
+
+const selectReusableBlock = async (block) => {
+    if (!block) {
+        showReusableBlockModal.value = false;
+        return;
+    }
+    selectedReusableBlock.value = block;
+    showReusableBlockModal.value = false;
+    let reusableBlockHtml = [],
+        reusableBlockId = null;
+    await Api()
+        .post("blog-page/get-custom-form", { slug: block })
+        .then((response: AxiosResponse) => {
+            reusableBlockHtml = response.data.data.reusableBlockHtml;
+            reusableBlockId = response.data.data.reusableBlockId;
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            toast.error(error.response.data.message);
+        });
+    _addReusableBlock.value.addReusableBlock(reusableBlockHtml, reusableBlockId);
+};
+
 
 const selectCustomerReview = async () => {
     if (
