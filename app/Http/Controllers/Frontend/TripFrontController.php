@@ -12,6 +12,7 @@ use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Tour\TourNavResource;
 use App\Models\ContactNumber;
+use App\Models\CustomTourTab;
 use App\Models\Feature;
 use App\Models\PaymentGateway;
 use App\Models\Tour\TourAltitudeChart;
@@ -241,6 +242,17 @@ class TripFrontController extends Controller
 
                     $isItineraryInfoEnabled  = Feature::where(['agency_id' => $agency->id, 'is_itinerary_info_enabled' => true])->exists();
                     $tourTabs = $this->getTourTabs();
+                    $customTabsData = $this->redisService->get("$slug-custom-tour-tab");
+                    if(!$customTabsData){
+                        $customTourTabs = CustomTourTab::where('trip_id', $trip['id'])->get();
+                        $customTabsData = [];
+                        foreach ($customTourTabs as $key => $value) {
+                            $customTabsData[$value->tourTab->target_id] = $value->description;
+                        }
+                        $this->redisService->set("$slug-custom-tour-tab", $customTabsData);
+                        $customTabsData = $this->redisService->get("$slug-custom-tour-tab");
+                    }
+
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
                         'pageable'            => $pagable,
@@ -304,6 +316,7 @@ class TripFrontController extends Controller
                         "whatsapp_info"       => $whatsapp_info,
                         "is_itinerary_info_enabled" => $isItineraryInfoEnabled,
                         "tourTabs"            => $tourTabs,
+                        "customTourTabs"      => $customTabsData
                         'packageWisePriceCategories' => $packageWisePriceCategories,
                         "customCategory"      => $trip['customCategory'] ?? []
                     ]);

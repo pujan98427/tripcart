@@ -213,6 +213,8 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
             Route::post('/{trip}/restore', [TripController::class, 'restore']);
             Route::post('/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
             Route::post('/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
+            Route::get('/{tourTabId}/custom-tour-setting/{tourId}', [TripController::class, 'getCustomTourSetting']);
+            Route::post('/{tourTabId}/custom-tour-setting/{tourId}', [TripController::class, 'updateCustomTourSetting']);
             Route::post('/{tripId}/clone', [TripCloneController::class, 'clone']);
             Route::post('/delete-selected-trips', [TripController::class, 'deleteSelectedTrips']);
             Route::post('deposit-payment', [TripController::class, 'saveDepositPayment'])->middleware('throttle:5,1');
@@ -246,6 +248,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('get-trip-info', [TripInfoController::class, 'index']);
         Route::apiResource('trip-infos', GlobalTripInfoController::class)->except(['show', 'create', 'edit']);
         Route::apiResource('tour-tabs', GlobalTourTabController::class)->except(['show', 'create', 'edit']);
+        Route::get('tour-tabs/extra', [GlobalTourTabController::class, 'getTourExtraTabs']);
     });
     Route::prefix('trip/{slug}')->middleware('can:manage_tours')->group(function () {
         Route::post('publish', [TripController::class, 'publish']);
