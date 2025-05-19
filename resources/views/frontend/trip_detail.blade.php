@@ -121,7 +121,7 @@
                                 'reviews' =>
                                     $tripadvisor_reviews || $google_reviews || $trustpilot_reviews ? true : false,
                                 'packages' => $packages && count($packages) && $tripType != 'single day' ? true : false,
-                            ]" :tourTabs="$tourTabs"/>
+                            ]" :tourTabs="$tourTabs" :customTourTabs="$customTourTabs"/>
                         </div>
                         @foreach ($tourTabs as $tourTab)
                             @if ($tourTab['id']=='overview')
@@ -185,6 +185,13 @@
                                     <x-overview :content="$other_info" title="" page="other_info" />
                                 </section>
                                 @endif
+                            @endif
+                        @endforeach 
+                        @foreach ($customTourTabs as $index => $customTourTab)
+                            @if ($customTourTab != null)
+                                <section id="{{ $index }}" class="lg:mb-16 mb-8 scroll-mt-16">
+                                    <x-overview :content="$customTourTab" title="" page="custom_tour_tab_{{$index}}" />
+                                </section>
                             @endif
                         @endforeach
                         {{-- <livewire:social-media :trip="$trip" /> --}}

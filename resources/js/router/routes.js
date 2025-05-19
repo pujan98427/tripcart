@@ -247,6 +247,14 @@ let routes = [
         },
     },
     {
+        path: "/bookings/create",
+        name: "booking-create",
+        component: importPageFromDir("Booking", "Create"),
+        meta: {
+            title: "Add Booking",
+        },
+    },
+    {
 
         path: "/customers",
         name: "customers",

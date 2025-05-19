@@ -12,6 +12,8 @@ class TripBookingStatus extends Model
     use HasFactory, Cacheable;
     protected $table = 'trip_booking_status';
 
+    public $timestamps = false;
+
     protected $fillable = ['trip_id', 'trip_date_id', 'booking_count', 'starts_at', 'last_transaction'];
 
     public function trip(): BelongsTo

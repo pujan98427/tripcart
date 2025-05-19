@@ -43,6 +43,7 @@ class TourTabRequest extends FormRequest
             'tabs.*.slug' => ['nullable', 'string', 'max:255', 'min:2'],
             'tabs.*.status' => ['nullable', 'boolean'],
             'tabs.*.order' => ['nullable', 'integer', 'min:1'],
+            'tabs.*.target_id' => ['nullable', 'string', 'max:255', 'min:2'],
         ];
     }
 
@@ -53,6 +54,7 @@ class TourTabRequest extends FormRequest
             'tabs.*.slug' => 'link',
             'tabs.*.order' => 'order',
             'tabs.*.status' => 'status',
+            'tabs.*.target_id' => 'target_id',
         ];
     }
 }

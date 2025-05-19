@@ -98,4 +98,25 @@ class CustomBookingService
         }
         return ApiResponse::error([], "An error occurred.", HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
     }
+
+    public function deleteCustomBooking($bookingCode)
+    {
+        $response = $this->customBookingRepository->deleteCustomBookingAndRelatedData($bookingCode);
+        if ($response) {
+            return ApiResponse::success([], "Success");
+        }
+        return ApiResponse::error([], "An error occurred. Please try again later.", HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
+    }
+
+    public function deleteMultipleCustomBooking($bookingCodes)
+    {
+        foreach($bookingCodes as $bookingCode){
+            $response = $this->customBookingRepository->deleteCustomBookingAndRelatedData($bookingCode);
+            if(!$response){
+                return ApiResponse::error([], "An error occurred. Please try again later.", HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
+                break;
+            }
+        }
+        return ApiResponse::success([], "Success");
+    }
 }

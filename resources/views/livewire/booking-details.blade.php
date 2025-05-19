@@ -2,7 +2,7 @@
     <div class="flex items-center gap-4">
         <button
             class="bg-[#F1F1F1] hover:bg-[rgb(var(--primary-color-100))] hover:text-white h-9 w-9 flex items-center justify-center rounded-xl rotate-180"
-            x-on:click="singleBooking = false">
+            x-on:click="singleBooking = false; selectedBookingTab = 0;">
             <x-svgs.ArrowRightSvg />
         </button>
         <strong
