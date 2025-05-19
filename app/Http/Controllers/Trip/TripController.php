@@ -616,4 +616,23 @@ class TripController extends Controller
             'destinations' => $destinations
         ]);
     }
+
+    public function getCustomTourSetting($tripId, $tourTabId)
+    {
+        $trip = Trip::find($tripId);
+        $customTourTab = $trip->customTourTabs()->where('tour_tab_id', $tourTabId)->first();
+        return ApiResponse::success([
+            'customTourTab' => $customTourTab
+        ]);
+    }
+
+    public function updateCustomTourSetting($tripId, $tourTabId, Request $request)
+    {
+        $trip = Trip::find($tripId);
+        $customTourTab = $trip->customTourTabs()->where('tour_tab_id', $tourTabId)->first();
+        $customTourTab->update([
+            'description' => $request->description
+        ]);
+        return ApiResponse::success([], 'Custom tour setting updated successfully');
+    }
 }

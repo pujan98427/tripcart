@@ -485,3 +485,11 @@ export async function deleteTourTab(slug) {
 export async function getTourExtraTabs() {
     return await Api().get("/trip/tour-tabs/extra");
 }
+
+export async function fetchCustomTourSetting(tripId, tourTabId) {
+    return await Api().get(`/trip/${tripId}/custom-tour-setting/${tourTabId}`);
+}
+
+export async function updateCustomTourSetting(tripId, tourTabId, formData) {
+    return await Api().post(`/trip/${tripId}/custom-tour-setting/${tourTabId}`, formData);
+}

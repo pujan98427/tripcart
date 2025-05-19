@@ -5,7 +5,7 @@ import { useTripStore } from "@/store/useTripStore";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
 import { useRouter } from "vue-router";
-import { checkTripExists, updateTripCustomTourSetting } from "@/services/trip";
+import { checkTripExists, updateTripCustomTourSetting,fetchCustomTourSetting } from "@/services/trip";
 import { onMounted, onUnmounted, watch } from "vue";
 import { useEventBus } from '@/eventBus';
 import { getAllTools } from "@/editorjs/editorTools.ts";
@@ -21,13 +21,16 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const props = defineProps<{
-    sectionTitle?: string;
-}>();
+const props = defineProps({
+    currentSection: {
+        type: String,
+        required: true,
+    },
+});
 
 const currentSection = computed(() => {
-    if (!props.sectionTitle) return 'default';
-    return props.sectionTitle;
+    if (!props.currentSection) return 'default';
+    return props.currentSection.replace('CustomTourSetting-', '');
 });
 
 const saveNote = (note) => {
@@ -42,6 +45,8 @@ onMounted(() => {
             updateCustomTourSetting({...data,is_toster:true});
         }
       });
+    //   yesma kaam garnu parcha hai
+    fetchCustomTourSetting(currentSection.value,generalTrip.value.id);
 });
 onUnmounted(() => {
     offEvent('tripChangeEventHandler');

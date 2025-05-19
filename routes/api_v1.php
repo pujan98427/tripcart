@@ -209,6 +209,8 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
             Route::post('/{trip}/restore', [TripController::class, 'restore']);
             Route::post('/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
             Route::post('/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
+            Route::get('/{tripId}/custom-tour-setting/{tourTabId}', [TripController::class, 'getCustomTourSetting']);
+            Route::post('/{tripId}/custom-tour-setting/{tourTabId}', [TripController::class, 'updateCustomTourSetting']);
             Route::post('/{tripId}/clone', [TripCloneController::class, 'clone']);
             Route::post('/delete-selected-trips', [TripController::class, 'deleteSelectedTrips']);
             Route::post('deposit-payment', [TripController::class, 'saveDepositPayment'])->middleware('throttle:5,1');

@@ -68,6 +68,9 @@ const customizeField = computed(() => {
         case "CustomBookingLinkSetting":
             return CustomBookingLink;
         default:
+            if (currentSection.value.includes('CustomTourSetting')) {
+                return CustomTourSetting;
+            }
             return TripGeneralSetting;
     }
 });
@@ -220,6 +223,7 @@ watchEffect(() => {
                         <transition name="slide-anim">
                             <component
                                 :is="customizeField"
+                                :current-section="currentSection"
                                 @saved="showNextComponent"
                             ></component>
                         </transition>

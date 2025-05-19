@@ -154,7 +154,7 @@ watch(tourTabs, (newVal) => {
 });
 
 const activeTab = computed(() => {
-    return asideMenus.findIndex((m) => m.event === props.active);
+    return menus.value.findIndex((m) => m.event === props.active);
 });
 
 const menus = computed(() => {
@@ -170,8 +170,8 @@ const menus = computed(() => {
         const dynamicItems = tourTabs.value.map(info => ({
             name: info.name,
             icon: GridSvg,
-            event: 'CustomTourSetting',
-            sectionTitle: `${info.id}`,
+            event: `CustomTourSetting-${info.target_id}`,
+            sectionTitle: `${info.target_id}`,
             type: 'menu'
         }));
         const before = menus.slice(0, tourTabIndex );
