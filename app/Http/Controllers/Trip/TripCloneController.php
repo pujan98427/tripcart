@@ -55,7 +55,15 @@ class TripCloneController extends Controller
 
 
             if ($trip->galleries->count()) {
-                $newTrip->galleries()->attach($trip->galleries->pluck("id")->toArray());
+                foreach ($trip->galleries as $gallery) {
+                    $thumbnailPath = GalleryService::makeThumbnail($gallery->image, 'storage/tour-thumbnails/', 500, 500);
+                    GalleryService::updateOrCreateGalleryAssociations([
+                        'gallery_id' => $gallery->id,
+                        'galleryable_id' => $newTrip->id,
+                        'galleryable_type' => Trip::class,
+                        'thumbnail_path' => $thumbnailPath,
+                    ]);
+                }
             }
             //attach destinations
             if ($trip->destinations->count()) {
