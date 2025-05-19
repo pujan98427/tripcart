@@ -28,112 +28,138 @@ class CheckoutTravelerFormSeeder extends Seeder
 
     private function getLeadTravelerFormFields(): array
     {
-        $id = $this->generateRandomId();
+        $id = 1;
         return [
             [
-                "id" => $id,
+                "id" => $id++,
+                "groupLabel" => "Full Name",
+                "isEditingGroupLabel" => true,
                 "columns" => [
                     [
-                        "id" => ++$id,
+                        "id" => $id++,
                         "fields" => [
                             [
-                                "id" => ++$id,
+                                "id" => $id++,
                                 "type" => "select",
-                                "label" => "Title",
+                                "label" => null,
+                                "placeholder" => "Title",
+                                "description" => null,
                                 "required" => true,
                                 "disable" => false,
                                 "options" => [
-                                    ["label" => "Mr.", "value" => "Mr."],
-                                    ["label" => "Ms.", "value" => "Ms."],
-                                    ["label" => "Mrs.", "value" => "Mrs."],
-                                    ["label" => "Miss", "value" => "Miss"]
-                                ]
+                                    ["label" => "Mr.", "value" => "Option 1"],
+                                    ["label" => "Ms.", "value" => "Option 2"],
+                                    ["label" => "Mrs.", "value" => "Option 3"],
+                                    ["label" => "Miss", "value" => "Option 4"]
+                                ],
+                                "class" => "default-first-row"
                             ]
                         ]
                     ],
                     [
-                        "id" => ++$id,
+                        "id" => $id++,
                         "fields" => [
                             [
-                                "id" => ++$id,
+                                "id" => $id++,
                                 "type" => "text",
-                                "label" => "First Name",
+                                "label" => null,
+                                "placeholder" => "First Name",
+                                "description" => null,
                                 "required" => true,
-                                "disable" => false
+                                "disable" => false,
+                                "class" => "default-first-row"
                             ]
                         ]
                     ],
                     [
-                        "id" => ++$id,
+                        "id" => $id++,
                         "fields" => [
                             [
-                                "id" => ++$id,
+                                "id" => $id++,
                                 "type" => "text",
-                                "label" => "Last Name",
+                                "label" => null,
+                                "placeholder" => "Last Name",
+                                "description" => null,
                                 "required" => true,
-                                "disable" => false
+                                "disable" => false,
+                                "class" => "default-first-row"
                             ]
                         ]
                     ]
                 ]
             ],
             [
-                "id" => ++$id,
+                "id" => $id++,
+                "groupLabel" => null,
+                "isEditingGroupLabel" => false,
                 "columns" => [
                     [
-                        "id" => ++$id,
+                        "id" => $id++,
                         "fields" => [
                             [
-                                "id" => ++$id,
+                                "id" => $id++,
                                 "type" => "email",
                                 "label" => "Email Address",
+                                "placeholder" => "Email Address",
+                                "description" => null,
                                 "required" => true,
                                 "disable" => false
                             ]
                         ]
                     ],
                     [
-                        "id" => ++$id,
+                        "id" => $id++,
                         "fields" => [
                             [
-                                "id" => ++$id,
+                                "id" => $id++,
                                 "type" => "telephone",
                                 "label" => "Phone Number",
+                                "placeholder" => "1234567890",
+                                "description" => null,
                                 "required" => true,
-                                "disable" => false
+                                "disable" => false,
+                                "class" => "remove-spin-button"
                             ]
                         ]
                     ]
                 ]
             ],
             [
-                "id" => ++$id,
+                "id" => $id++,
+                "groupLabel" => null,
+                "isEditingGroupLabel" => false,
                 "columns" => [
                     [
-                        "id" => ++$id,
+                        "id" => $id++,
                         "fields" => [
                             [
-                                "id" => ++$id,
+                                "id" => $id++,
                                 "type" => "date",
                                 "label" => "Date of Birth",
+                                "placeholder" => null,
+                                "description" => null,
                                 "required" => true,
-                                "disable" => false
+                                "disable" => false,
+                                "class" => "default-dob-column"
                             ]
                         ]
                     ],
                     [
-                        "id" => ++$id,
+                        "id" => $id++,
                         "fields" => [
                             [
-                                "id" => ++$id,
+                                "id" => $id++,
                                 "type" => "country",
                                 "label" => "Nationality",
+                                "placeholder" => "Select Nationality",
+                                "description" => null,
                                 "required" => true,
                                 "disable" => false,
                                 "options" => [
                                     ["label" => "Option 1", "value" => "Option 1"],
                                     ["label" => "Option 2", "value" => "Option 2"]
-                                ]
+                                ],
+                                "class" => "default-nationality-column"
                             ]
                         ]
                     ]
@@ -144,83 +170,102 @@ class CheckoutTravelerFormSeeder extends Seeder
 
     private function getAdditionalTravelerFormFields(): array
     {
-        $id = $this->generateRandomId();
+        $id = 1;
         return [
             [
-                "id" => $id,
+                "id" => $id++,
+                "groupLabel" => "Full Name",
+                "isEditingGroupLabel" => true,
                 "columns" => [
                     [
-                        "id" => ++$id,
+                        "id" => $id++,
                         "fields" => [
                             [
-                                "id" => ++$id,
+                                "id" => $id++,
                                 "type" => "select",
-                                "label" => "Title",
+                                "label" => null,
+                                "placeholder" => "Title",
+                                "description" => null,
                                 "required" => true,
                                 "disable" => false,
                                 "options" => [
-                                    ["label" => "Mr.", "value" => "Mr."],
-                                    ["label" => "Ms.", "value" => "Ms."],
-                                    ["label" => "Mrs.", "value" => "Mrs."],
-                                    ["label" => "Miss", "value" => "Miss"]
-                                ]
+                                    ["label" => "Mr.", "value" => "Option 1"],
+                                    ["label" => "Ms.", "value" => "Option 2"],
+                                    ["label" => "Mrs.", "value" => "Option 3"],
+                                    ["label" => "Miss", "value" => "Option 4"]
+                                ],
+                                "class" => "default-first-row"
                             ]
                         ]
                     ],
                     [
-                        "id" => ++$id,
+                        "id" => $id++,
                         "fields" => [
                             [
-                                "id" => ++$id,
+                                "id" => $id++,
                                 "type" => "text",
-                                "label" => "First Name",
+                                "label" => null,
+                                "placeholder" => "First Name",
+                                "description" => null,
                                 "required" => true,
-                                "disable" => false
+                                "disable" => false,
+                                "class" => "default-first-row"
                             ]
                         ]
                     ],
                     [
-                        "id" => ++$id,
+                        "id" => $id++,
                         "fields" => [
                             [
-                                "id" => ++$id,
+                                "id" => $id++,
                                 "type" => "text",
-                                "label" => "Last Name",
+                                "label" => null,
+                                "placeholder" => "Last Name",
+                                "description" => null,
                                 "required" => true,
-                                "disable" => false
+                                "disable" => false,
+                                "class" => "default-first-row"
                             ]
                         ]
                     ]
                 ]
             ],
             [
-                "id" => ++$id,
+                "id" => $id++,
+                "groupLabel" => null,
+                "isEditingGroupLabel" => false,
                 "columns" => [
                     [
-                        "id" => ++$id,
+                        "id" => $id++,
                         "fields" => [
                             [
-                                "id" => ++$id,
+                                "id" => $id++,
                                 "type" => "date",
                                 "label" => "Date of Birth",
+                                "placeholder" => null,
+                                "description" => null,
                                 "required" => true,
-                                "disable" => false
+                                "disable" => false,
+                                "class" => "default-dob-column"
                             ]
                         ]
                     ],
                     [
-                        "id" => ++$id,
+                        "id" => $id++,
                         "fields" => [
                             [
-                                "id" => ++$id,
+                                "id" => $id++,
                                 "type" => "country",
                                 "label" => "Nationality",
+                                "placeholder" => "Select Nationality",
+                                "description" => null,
                                 "required" => true,
                                 "disable" => false,
                                 "options" => [
                                     ["label" => "Option 1", "value" => "Option 1"],
                                     ["label" => "Option 2", "value" => "Option 2"]
-                                ]
+                                ],
+                                "class" => "default-nationality-column"
                             ]
                         ]
                     ]
