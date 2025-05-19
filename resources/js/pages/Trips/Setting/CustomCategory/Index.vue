@@ -89,7 +89,7 @@ const confirmDelete = async (): Promise<void> => {
                         class="flex items-center justify-between gap-8"
                     >
                     <div class="flex-1">
-                        <h2 class="text-3xl">Custom Filter</h2>
+                        <h2 class="text-3xl">Custom Filters</h2>
                         <Subdued>
                             Create flexible filter categories with custom options — like “Food Type,” “Difficulty,” or “Experience Style.”
                             Assign these filters to your tours so customers can easily sort and find tours based on what matters to them — such as “Vegan Friendly,” “Easy Trek,” or “Best for Families.”
