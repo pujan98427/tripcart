@@ -143,7 +143,7 @@ watch( props, () => {
             <div class="container-1320 mx-auto">
                 <nav
                     aria-label="Global"
-                    class="flex items-center justify-between py-4 gap-x-10 gap-y-5 flex-wrap"
+                    class="flex items-center justify-between py-4 gap-x-10 gap-y-5"
                 >
                     <div class="flex" v-if=" (props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value) || (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value)|| (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value)">
                         <SiteTitle

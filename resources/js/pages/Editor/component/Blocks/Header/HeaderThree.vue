@@ -136,7 +136,7 @@ watch( props, () => {
             <div class="container-1320 mx-auto">
                 <div
                   
-                    class="flex items-center justify-between py-5 gap-x-10 gap-y-5 flex-wrap"
+                    class="flex items-center justify-between py-5 gap-x-10 gap-y-5"
                 >
                     <SiteTitle
                         :centered="false"
@@ -152,7 +152,9 @@ watch( props, () => {
                             :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
                         />
                     </div>
-                    <SocialIcon :social_icons="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].value)?props.layout_settings[11].value:null" :urls="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].url)?props.layout_settings[11].url:null"/>
+                    <div class="hidden md:block">
+                        <SocialIcon :social_icons="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].value)?props.layout_settings[11].value:null" :urls="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].url)?props.layout_settings[11].url:null"/>
+                    </div>
                 </div>
             </div>
 
