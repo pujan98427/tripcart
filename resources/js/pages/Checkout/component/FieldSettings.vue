@@ -120,6 +120,22 @@ watch(
                     Add new option
                 </button>
             </fieldset>
+            <fieldset>
+                <label class="block text-sm font-medium text-base-100"
+                    >Column Class</label
+                >
+                <div class="relative">
+                    <Input
+                        v-model="localField.class"
+                        placeholder="Enter CSS class for column"
+                        type="text"
+                        class="mt-1.5"
+                    />
+                    <span class="text-xs text-gray-500 mt-1 block">
+                        Add unique custom CSS classes to style this column. Classes will be applied to the column container.
+                    </span>
+                </div>
+            </fieldset>
 
             <fieldset class="flex items-center justify-between gap-4">
                 <label class="text-sm font-medium text-base-100"

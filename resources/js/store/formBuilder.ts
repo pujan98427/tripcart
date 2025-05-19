@@ -38,6 +38,8 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
     function addRow() {
         const newRow = {
             id: Date.now(),
+            groupLabel: "",
+            isEditingGroupLabel: false,
             columns: [
                 { id: Date.now() + 1, fields: [] },
                 { id: Date.now() + 2, fields: [] }

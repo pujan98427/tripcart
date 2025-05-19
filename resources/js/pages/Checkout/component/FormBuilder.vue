@@ -11,6 +11,8 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import Button from "@/components/Button.vue";
 import draggable from "vuedraggable";
 import DragSvg from "@/svgs/DragSvg.vue";
+import CrossSvg from "@/svgs/CrossSvg.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
 
 const store = useFormBuilderStore();
 const highlightedColumn = ref({ rowId: null, columnId: null });
@@ -273,6 +275,13 @@ const handleFieldMove = (evt) => {
     // Always allow dropping in any column
     return true;
 };
+
+const handleGroupLabelBackspace = (event, row) => {
+    if (row.groupLabel === '') {
+        row.isEditingGroupLabel = false;
+        row.groupLabel = '';
+    }
+};
 </script>
 
 <template>
@@ -307,7 +316,26 @@ const handleFieldMove = (evt) => {
                                 <DragSvg />
                             </span>
                             <div class="flex justify-between items-center mb-2">
-                                <span class="text-sm text-gray-500">Row</span>
+                                <div class="flex items-center gap-2">
+                                    <template v-if="!row.isEditingGroupLabel">
+                                        <span class="text-sm text-gray-500">Row</span>
+                                        <button 
+                                            @click="row.isEditingGroupLabel = true"
+                                            class="text-primary-100 hover:text-primary-100/90 cursor-pointer"
+                                        >
+                                            <EditSvg class="w-5 h-5" />
+                                        </button>
+                                    </template>
+                                    <template v-else>
+                                        <input
+                                            v-model="row.groupLabel"
+                                            placeholder="Enter group label"
+                                            type="text"
+                                            class="w-full block bg-transparent border-none openInput outline-none text-sm font-medium text-base-100"
+                                            @keydown.backspace="handleGroupLabelBackspace($event, row)"
+                                        />
+                                    </template>
+                                </div>
                                 <div class="flex gap-2">
                                     <span
                                         @click="
@@ -379,7 +407,7 @@ const handleFieldMove = (evt) => {
                                     </span>
                                 </div>
                             </div>
-
+                          
                             <div
                                 class="grid gap-4"
                                 :class="`grid-cols-${row.columns.length}`"
@@ -388,17 +416,17 @@ const handleFieldMove = (evt) => {
                                     v-for="column in row.columns"
                                     :key="`column-${column.id}`"
                                     class="min-h-[100px] bg-white p-4 group rounded relative border border-dashed border-base-30 hover:border-primary-100 transition-all duration-200"
-                                    :class="{
-                                        'border-primary-100 !border-solid ':
-                                            highlightedColumn.rowId ===
-                                                row.id &&
-                                            highlightedColumn.columnId ===
-                                                column.id,
-                                        'border-primary-100 !border-solid':
-                                            selectedColumn.rowId === row.id &&
-                                            selectedColumn.columnId ===
-                                                column.id,
-                                    }"
+                                    :class="[
+                                        {
+                                            'border-primary-100 !border-solid':
+                                                highlightedColumn.rowId === row.id &&
+                                                highlightedColumn.columnId === column.id,
+                                            'border-primary-100 !border-solid':
+                                                selectedColumn.rowId === row.id &&
+                                                selectedColumn.columnId === column.id,
+                                        },
+                                        column.fields.length > 0 ? column.fields[0].class : ''
+                                    ]"
                                     @dragover.prevent="
                                         handleDragOver(
                                             $event,
