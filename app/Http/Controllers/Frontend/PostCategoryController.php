@@ -81,6 +81,7 @@ class PostCategoryController extends Controller
                 })
                 ->wherePublished(true)
                 ->where('agency_id', $agency->id)
+                ->orderByRaw('CASE WHEN is_sticky = 1 THEN 0 ELSE 1 END, published_on DESC')
                 ->paginate(config('travel-sass.search_per_page'));
 
             $this->redisService->set("paginated_posts_post_category_{$category->id}_{$agency->id}_{$page}", $paginated_posts);

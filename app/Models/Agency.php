@@ -54,7 +54,7 @@ class Agency extends Model
     }
     public function getCurrencyAttribute()
     {
-        return formatCurrency();
+        return formatUserCurrency();
     }
 
     public function seo(): HasOne
@@ -335,6 +335,10 @@ class Agency extends Model
     public function currencySetting(): HasOne
     {
         return $this->hasOne(AgencyCurrencySetting::class);
+    }
 
+    public function defaultPriceCategory()
+    {
+        return $this->hasOne(TripPriceCategory::class);
     }
 }

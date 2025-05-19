@@ -34,6 +34,7 @@ use App\Services\Redis\Agency\RedisService;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\RateLimiter;
@@ -248,7 +249,7 @@ class AgencyController extends Controller
             'nameserver_2'      => $agency->cloudflare_nameserver_2,
         ], 'Domain information fetched');
         if ($agency->has_custom_domain && !$agency->setup_widget_complete) {
-           $brevo = new BrevoService(config('travel-sass.trip_cart_user_list_id'));
+           $brevo = new BrevoService(intval(config('travel-sass.trip_cart_user_list_id')));
            $brevo->updateWebsiteCustomized(userAgency()->user->email);
         }
     }
@@ -346,6 +347,7 @@ class AgencyController extends Controller
              * Throttle the request only if successful
              */
             RateLimiter::hit(throttleKey('domain-update'), 60);
+            Artisan::call('app:generate-agency-sitemap', ['agency_id' => $agency->id]);
             return ApiResponse::created('Domain updated successfully');
         } catch (Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
@@ -641,5 +643,23 @@ class AgencyController extends Controller
         } catch (Exception $e) {
             return ApiResponse::error([], $e->getMessage());
         }
+    }
+
+    public function removeAgency()
+    {
+        $agency = userAgency();
+        if($agency){
+            if ($agency->id == auth()->user()->agency_id) {
+                $user_agency = UserAgency::where('user_id', auth()->user()->id)->first();
+                if ($user_agency) {
+                    $authUser = auth()->user();
+                    $authUser->agency_id = $user_agency->agency_id ?: null;
+                    $authUser->save();
+                }
+                DB::table('agencies')->where('id', $agency->id)->delete();
+                return ApiResponse::success([], 'Agency removed successfully');
+            }
+        }
+        return ApiResponse::success([], 'Agency not found');
     }
 }

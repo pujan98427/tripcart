@@ -46,7 +46,6 @@ class Payment extends ActionRequest
                 ],
             ];
 
-            \Log::info("Request: " . json_encode($request));
 
             $payload = [
                 "request" => $request,
@@ -58,7 +57,6 @@ class Payment extends ActionRequest
                 "exp" => $now->addHour()->unix(),
             ];
 
-            \Log::info("Payload: " . json_encode($payload));
 
             $stringPayload = json_encode($payload);
             $signingKey = $this->GetPrivateKey($merchantSigningPrivateKey);

@@ -283,30 +283,68 @@ class RepeatDateService
     /**
      * Provide array containing price according to the dates.
      *
+     * @param  Trip  $trip
      * @param  TripDate  $tripDate
      * @return static
      */
-    public static function provisionDatePrice(TripDate $tripDate): static
+    public static function provisionDatePrice(Trip $trip, TripDate $tripDate): static
     {
         // Added the date group discounts in a single variable
-        $groupDiscounts = $tripDate->prices->flatMap(function ($price) {
-            $groupDiscountData = [];
-            if ($price->trip_price_category_id == static::$defaultPriceCategoryId) {
+        if ($trip->package_type == TripPackageType::SINGLE->value){
+            $groupDiscounts = $tripDate->prices->mapToGroups(function ($price) {
+                $categoryLabel = $price->priceCategory->label;
+                $groupDiscountData = [];
+
                 foreach ($price->groupDiscounts as $discount) {
                     if ($discount->is_active) {
-                        $tempData            = [
+                        $groupDiscountData[] = [
                             'id'         => $discount->discountable_id,
                             'min_person' => $discount->min_person,
                             'max_person' => $discount->max_person,
                             'price'      => $discount->price,
                             'group_name' => $discount->group_name,
                         ];
-                        $groupDiscountData[] = $tempData;
                     }
                 }
-            }
-            return $groupDiscountData;
-        })->toArray();
+
+                return [$categoryLabel => $groupDiscountData];
+            })->map(function ($discounts) {
+                return collect($discounts)->flatten(1)->toArray();
+            })->toArray();
+        } else {
+            // Group discounts by package slug and price category for multiple packages
+            $groupDiscounts = $tripDate->prices
+                ->filter(function ($price) {
+                    return $price->tripPackage !== null;
+                })
+                ->groupBy(function ($price) {
+                    return $price->tripPackage->slug;
+                })
+                ->map(function ($packagePrices) {
+                    return $packagePrices->mapToGroups(function ($price) {
+                        $categoryLabel = $price->priceCategory->label;
+                        $discountData = collect($price->groupDiscounts)
+                            ->filter(function ($discount) {
+                                return $discount->is_active;
+                            })
+                            ->map(function ($discount) {
+                                return [
+                                    'id'         => $discount->discountable_id,
+                                    'min_person' => $discount->min_person,
+                                    'max_person' => $discount->max_person,
+                                    'price'      => $discount->price,
+                                    'group_name' => $discount->group_name,
+                                ];
+                            })
+                            ->toArray();
+
+                        return [$categoryLabel => $discountData];
+                    })->map(function ($discounts) {
+                        return collect($discounts)->flatten(1)->toArray();
+                    })->toArray();
+                })
+                ->toArray();
+        }
 
         static::$dateGroupDiscounts = $groupDiscounts;
         $sellingPrice               = (int) $tripDate->defaultCategoryPrice->selling_price;
@@ -333,7 +371,7 @@ class RepeatDateService
                         'crossed'             => $packageCrossedPrice,
                         'discount'            => $packageCrossedPrice > $packageSellingPrice ? $packageCrossedPrice - $packageSellingPrice : null,
                         'discount_percentage' => $packageCrossedPrice !== 0 ? roundOff((($packageCrossedPrice - $packageSellingPrice) / $packageCrossedPrice) * 100) : null,
-                        'group_discount_type' => GroupDiscountType::GROUP_RANGE_DISCOUNT->value,//group discount type will group range discount for multiple packages
+                        'group_discount_type' => GroupDiscountType::GROUP_RANGE_DISCOUNT->value,//group discount type will be group range discount for multiple packages
                         'group_size_details'  => [], //group size details will be empty for multiple packages
                     ]
                 ]:[];
@@ -354,7 +392,7 @@ class RepeatDateService
                     $tripDefaultPrice->group_discount_type,
                     self::getGroupDiscountDetails($tripDefaultPrice, $crossedPrice)
                 ];
-            } else {
+            }  else{
                 return [
                     $tripDateDefaultPrice->group_discount_type,
                     self::getGroupDiscountDetails($tripDateDefaultPrice, $crossedPrice)

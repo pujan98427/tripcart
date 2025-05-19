@@ -13,6 +13,8 @@ use App\Models\Payment;
 use App\Models\PaymentGateway;
 use App\Models\Trip;
 use App\Models\TripDate;
+use App\Models\TripPackage;
+use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
 use App\Services\Booking\AcceptedCurrencyService;
@@ -25,6 +27,7 @@ use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Session;
@@ -50,7 +53,6 @@ class CheckoutController extends Controller
                 return redirect(route('trip.detail', $requestTrip));
             }
         }
-
         $agency = agency();
         $currency = $agency->currency_symbol;
 
@@ -78,14 +80,24 @@ class CheckoutController extends Controller
                     $authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
                 }
             }
-            if($paymentGateway->type == PaymentGatewayType::RAZOR_PAY){
+            if ($paymentGateway->type == PaymentGatewayType::RAZOR_PAY) {
                 $razor_pay_keys = [];
                 foreach ($paymentGateway->credentialFields as $credentialField) {
                     $razor_pay_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
                 }
             }
         }
-        $trip = Trip::with(["tripExtraServices", 'prices' => fn($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
+
+        $tripPackage = TripPackage::where('slug', $request->query('pkg'))
+            ->whereHas('trip', function ($query) use ($request) {
+                $query->where('slug', $request->query('trip'));
+            })
+            ->first();
+
+        $trip = Trip::with(["tripExtraServices", 'prices' => function ($q) use ($tripPackage) {
+            $q->where('trip_package_id', $tripPackage->id ?? null)
+                ->with('groupDiscounts');
+        }, 'defaultImage.image'])
             ->where('slug', $request->query('trip'))
             ->where('agency_id', $agency->id)
             ->where('is_active', 1)
@@ -111,8 +123,16 @@ class CheckoutController extends Controller
                 return $tripExtraServicesMap->get($extraService->id, PHP_INT_MAX);
             })->values();
         }
+        $prefix = Config::get('database.connections.' . \config('database.default') . '.prefix');
 
-        $date = TripDate::with(['prices' => fn($query) => $query->with('groupDiscounts')])
+        $date = TripDate::with(['prices' => function ($q) use($tripPackage, $prefix, $trip) {
+            $q->join('trip_price_categories', 'trip_date_prices.trip_price_category_id', '=', 'trip_price_categories.id')
+                ->select("trip_date_prices.*")
+                ->where('trip_package_id', $tripPackage->id ?? null)
+                ->orderByRaw("CASE WHEN ${prefix}trip_date_prices.trip_price_category_id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
+                ->orderBy('trip_price_categories.created_at')
+                ->with('groupDiscounts');
+            }])
             ->where('trip_id', $trip->id)
             ->where('slug', $request->query('reference'))
             ->first();
@@ -124,19 +144,24 @@ class CheckoutController extends Controller
         $counters = [];
         if ($request->has('counters')) {
             $counters = json_decode(urldecode($request->counters), true);
+        } else {
+            foreach ($trip->prices as $price) {
+                $counters[$price->TripPriceCategory->label] = $price->min_pax;
+            }
         }
-
         $caseStatement = !empty($counters)
             ? collect($counters)->map(function ($value, $label) {
                 $normalizedLabel = str_replace(' ', '', $label);
                 return "WHEN REPLACE(label, ' ', '') = '$normalizedLabel' THEN " . intval($value);
             })->implode(' ')
             : null;
-
         $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
             ->where('status', 1)
-            ->where('agency_id', agency()->id)
-            ->orderByDesc('is_default')
+            ->where('agency_id', $agency->id)
+            ->with(['tripPrice' => function ($query) use ($trip) {
+                $query->where('trip_id', $trip['id'])
+                    ->select(['id', 'trip_price_category_id', 'min_pax', 'max_pax']);
+            }])
             ->select([
                 'id',
                 'label',
@@ -149,9 +174,9 @@ class CheckoutController extends Controller
                         : "IF(is_default = 1, 1, 0) AS counter"
                 ),
             ])
+            ->orderByRaw("CASE WHEN id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
+            ->orderBy('created_at')
             ->get();
-
-
 
         $params = $request->all();
 
@@ -214,7 +239,6 @@ class CheckoutController extends Controller
                 $isDepositBooking = true;
             }
         }
-
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'razor_pay_keys', 'currencySymbol'));
     }
 
@@ -289,6 +313,14 @@ class CheckoutController extends Controller
                 'home' => $this->useAgencyHomePage($agency)
             ]);
         }
+        //if query string has pkg then save package name in booking table
+        $package = null;
+        if ($request->query('pkg')) {
+            $package = $trip->packages->where('slug', $request->query('pkg'))->first();
+            $date->prices = $trip->prices->where('trip_package_id', $package->id);
+            $trip->prices = $trip->prices->where('trip_package_id', $package->id);
+        }
+
         BookingService::setUserId($agency->user_id);
         BookingService::setAgencyId($agency->id);
         BookingService::setTripDatePrice($date->prices);
@@ -297,7 +329,6 @@ class CheckoutController extends Controller
         BookingService::setCategoryAccounting($request->category)
             ->setExtraAccounting($request->extra)
             ->setRoomAccounting($request->trip_rooms, $trip->id);
-
 
         /**
          * Partial Payment Section
@@ -334,14 +365,16 @@ class CheckoutController extends Controller
                     ]);
                 }
             }
+            $discount += $request->applied_coupon_value;
         }
 
         /**
          * Discount on Full Payment
          */
         $fullPaymentDiscount = 0;
-        if ($request->discount_on_full_value) {
+        if ($request->deposit_type === 'full') {
             $fullPaymentDiscount = $request->discount_on_full_value;
+            $discount += $request->discount_on_full_value;
         }
 
         /**
@@ -357,7 +390,7 @@ class CheckoutController extends Controller
         }
 
         // Validate that the requested currency code is accepted by the payment gateway
-        $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol($agency->currency));
+        $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol());
 
         $checkCurrencyValidation = AcceptedCurrencyService::isCurrencyAccepted($currencyCode, $request->get('payment_type'));
         if (!$checkCurrencyValidation) {
@@ -369,12 +402,7 @@ class CheckoutController extends Controller
             ]);
         }
 
-        //        if query string has pkg then save package name in booking table
-        if ($request->query('pkg')) {
-            $pkg = $trip->packages->where('slug', $request->query('pkg'))->first()?->name;
-        } else {
-            $pkg = null;
-        }
+
 
         $booking = BookingService::save(
             $amount,
@@ -392,11 +420,11 @@ class CheckoutController extends Controller
             $request->customerNote ?? null,
             $request->applied_coupon_value ?? null,
             $request->query('group_size_title') ?? null,
-            $pkg,
+            $package->name ?? null,
             $fullPaymentDiscount
         );
 
-        if($request->razorpay_payment_id){
+        if ($request->razorpay_payment_id) {
             Session::put("booking_razor_pay_$booking->id", $request->razorpay_payment_id);
         }
         if ($appliedCoupon) {

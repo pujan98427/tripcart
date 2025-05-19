@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, reactive, ref, watch } from "vue";
+import { onMounted, reactive, ref, watch, computed } from "vue";
 import axios from "axios";
 import { getTrip } from "@/services/editor";
 import CrownSvg from "@/svgs/CrownSvg.vue";
@@ -15,6 +15,10 @@ interface Style {
     sectionBackgroundColor: string;
     batchBackgroundColor: string;
     buttonType: string;
+    animation: string;
+    animationSpeed: string;
+    animationDelay: string;
+    cardAnimation: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -111,6 +115,94 @@ const defaultStyleSettings = ref([
         classes: "border-b my-4",
     },
     {
+        type: "select",
+        name: "animation",
+        text: "Animation",
+        value: "none",
+        options: ["none",
+            "slide_up_fade_in",
+            "slide_down_fade_in",
+            "slide_left_fade_in",
+            "slide_right_fade_in",
+            "clip_in",
+            "zoom_in",
+            "zoom_out",
+            "zoom_in_up",
+            "zoom_in_down",
+            "zoom_in_left",
+            "zoom_in_right",
+            "zoom_out_up",
+            "zoom_out_down",
+            "zoom_out_left",
+            "zoom_out_right",
+            "flip_left",
+            "flip_right",
+            "flip_up",
+            "flip_down"],
+        classes: "mt-4"
+    },
+    {
+        type: "selection_option",
+        name: "animation_speed",
+        text: "Animation Speed",
+        value: "slow",
+        options: {
+            slow : {
+                text: "Slow",
+                value: "slow"
+            },
+            medium : {
+                text: "Medium",
+                value: "medium"
+            },
+            fast : {
+                text: "Fast",
+                value: "fast"
+            },
+        },
+        classes: "mt-4"
+    },
+    {
+        type: "select",
+        name: "animation_delay",
+        text: "Animation Delay",
+        value: "none",
+        options: ["none",
+            "100ms",
+            "200ms",
+            "300ms",
+            "400ms",
+            "500ms",],
+        classes: "mt-4"
+    },
+    {
+        type: "select",
+        name: "card_animation",
+        text: "Card Animation",
+        value: "none",
+        options: ["none",
+            "slide_up_fade_in",
+            "slide_down_fade_in",
+            "slide_left_fade_in",
+            "slide_right_fade_in",
+            "clip_in",
+            "zoom_in",
+            "zoom_out",
+            "zoom_in_up",
+            "zoom_in_down",
+            "zoom_in_left",
+            "zoom_in_right",
+            "zoom_out_up",
+            "zoom_out_down",
+            "zoom_out_left",
+            "zoom_out_right",
+            "flip_left",
+            "flip_right",
+            "flip_up",
+            "flip_down"],
+        classes: "mt-4"
+    },
+    {
         name: "custom_css",
         type: "custom_css",
         text: "Custom CSS",
@@ -138,8 +230,23 @@ const styles = reactive<Style>({
         props.style_settings[0].value
             ? props.style_settings[0].value
             : "filled",
+    animation: props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : 'none',
+    animationSpeed: props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : 'slow',
+    animationDelay: props.style_settings && props.style_settings[5] && props.style_settings[5].value ? props.style_settings[5].value : 'none',
+    cardAnimation: props.style_settings && props.style_settings[6] && props.style_settings[6].value ? props.style_settings[6].value : 'none',
 });
 
+const title = computed(() => props.layout_settings?.[0]?.value);
+const description = computed(() => props.layout_settings?.[1]?.value);
+const numberOfTrips = computed(() => props.layout_settings?.[2]?.value || 6);
+const buttonLabel = computed(() => props.layout_settings?.[4]?.value);
+const buttonUrl = computed(() => props.layout_settings?.[5]?.value || 'javascript:void(0);');
+const buttonTarget = computed(() => props.layout_settings?.[5]?.value ? '_blank' : '_self');
+const buttonType = computed(() => props.style_settings?.[0]?.value === 'filled' 
+    ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+    : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
+);
+const customCss = computed(() => props.style_settings?.[7]?.value || '');
 
 watch(props, () => {
     showDummyData.value = false;
@@ -161,6 +268,10 @@ watch(props, () => {
         props.style_settings[0].value
             ? props.style_settings[0].value
             : "filled";
+    styles.animation = props.style_settings && props.style_settings[3] && props.style_settings[3].value ? props.style_settings[3].value : 'none';
+    styles.animationSpeed = props.style_settings && props.style_settings[4] && props.style_settings[4].value ? props.style_settings[4].value : 'slow';
+    styles.animationDelay = props.style_settings && props.style_settings[5] && props.style_settings[5].value ? props.style_settings[5].value : 'none';
+    styles.cardAnimation = props.style_settings && props.style_settings[6] && props.style_settings[6].value ? props.style_settings[6].value : 'none';
     getTripsData();
 }, { deep: true });
 
@@ -206,29 +317,29 @@ function showMoreDestinations(index) {
         {{ styles.sectionBackgroundColor }}; --batchBackgroundColor:{{
             styles.batchBackgroundColor
         }}; }
-        {{ props.style_settings[3] ? props.style_settings[3].value : "" }}
+        {{ customCss }}
     </component>
     <div class="m-[var(--section-spacing)] relative tour-package-section">
         <div class="container-1320 mx-auto">
             <h2
                 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
-                v-if="
-                    props.layout_settings &&
-                    props.layout_settings[0] &&
-                    props.layout_settings[0].value
-                "
+                :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
+                } : {}"
+                v-if="title"
             >
-                {{ props.layout_settings[0].value }}
+                {{ title }}
             </h2>
             <p
                 class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
-                v-if="
-                    props.layout_settings &&
-                    props.layout_settings[1] &&
-                    props.layout_settings[1].value
-                "
+                :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*1}ms`
+                } : {}"
+                v-if="description"
             >
-                {{ props.layout_settings[1].value }}
+                {{ description }}
             </p>
         </div>
         <!-- grid sm:grid-cols-2 lg:grid-cols-3 -->
@@ -237,13 +348,14 @@ function showMoreDestinations(index) {
         >
             <template v-if="showDummyData">
                 <div
-                    v-for="items in props.layout_settings &&
-                    props.layout_settings[2] &&
-                    props.layout_settings[2].value
-                        ? props.layout_settings[2].value
-                        : 6"
+                    v-for="item in numberOfTrips"
                     :key="item"
                     class="sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full"
+                    :class="[styles.cardAnimation !== 'none' ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                    :style="styles.cardAnimation !== 'none' ? {
+                        '--animation-delay': `${parseFloat(styles.animationDelay)*(item+2)}ms`
+                    } : {}"
+                    
                 >
                     <figure>
                         <img
@@ -409,6 +521,10 @@ function showMoreDestinations(index) {
                     v-for="(trip, index) in tripsData"
                     :key="index"
                     class="sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full"
+                    :class="[styles.cardAnimation !== 'none' ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                    :style="styles.cardAnimation !== 'none' ? {
+                        '--animation-delay': `${parseFloat(styles.animationDelay)*(index+2)}ms`
+                    } : {}"
                 >
                     <figure class="relative tour-thumbnail">
                         <img
@@ -435,7 +551,7 @@ function showMoreDestinations(index) {
                                 v-if="roundOffDiscount == 1"
                                 class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
                                 >{{
-                                    Math.ceil(
+                                    Math.round(
                                         ((trip.default_price
                                                     .crossed_price -
                                                 trip.default_price
@@ -680,36 +796,16 @@ function showMoreDestinations(index) {
         </div>
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
-                v-if="
-                    props.layout_settings &&
-                    props.layout_settings[4] &&
-                    props.layout_settings[4].value
-                "
+                v-if="buttonTarget"
                 class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
-                :class="
-                    props.style_settings &&
-                    props.style_settings[0] &&
-                    props.style_settings[0].value &&
-                    props.style_settings[0].value == 'filled'
-                        ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
-                        : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
-                "
-                :target="
-                    props.layout_settings &&
-                    props.layout_settings[5] &&
-                    props.layout_settings[5].value
-                        ? '_blank'
-                        : '_self'
-                "
-                :href="
-                    props.layout_settings &&
-                    props.layout_settings[5] &&
-                    props.layout_settings[5].value
-                        ? props.layout_settings[5].value
-                        : 'javascript:void(0);'
-                "
+                :class="[buttonType, styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '']"
+                :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)}ms`
+                } : {}"
+                :target="buttonTarget"
+                :href="buttonUrl"
             >
-                {{ props.layout_settings[4].value }}
+                {{ buttonLabel }}
             </a>
         </div>
     </div>

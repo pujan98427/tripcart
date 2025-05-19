@@ -130,7 +130,7 @@ async function SaveCustomDomain() {
 
         <AsideMenu />
         <main class="pl-[282px] h-full custom-domain">
-            <section class="max-w-[1139px] p-8 bg-white mx-auto">
+            <section class="max-w-[1139px] p-8 max-laptop-xl:pr-14 bg-white mx-auto">
                 <div class="flex items-center justify-between">
                     <h2 class="text-3xl text-base-90 leading-[1.5]">
                         Custom Domain
@@ -173,9 +173,9 @@ async function SaveCustomDomain() {
                 </Subdued>
                 <div class="border-t border-base-20 my-6"></div>
                 <div class="space-y-6">
-                    <div class="flex flex-col tablet-md:flex-row gap-4 mt-4">
+                    <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-4 mt-4">
                         <div
-                            class="basis-[248px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"
@@ -276,10 +276,10 @@ async function SaveCustomDomain() {
                         "
                     >
                         <div
-                            class="flex flex-col tablet-md:flex-row gap-4 mt-4"
+                            class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-4 mt-4"
                         >
                             <div
-                                class="basis-[248px] inline-flex items-center gap-1.5"
+                                class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                             >
                                 <label
                                     for="email_address"

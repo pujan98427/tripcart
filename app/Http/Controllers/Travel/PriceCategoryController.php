@@ -25,7 +25,7 @@ class PriceCategoryController extends Controller
         $category = TripPriceCategory::query()
             ->where('agency_id', userAgency('id'))
             ->where('status', 1)
-            ->orderBy('is_default', 'DESC')
+            ->orderBy('created_at')
             ->get(['label', 'localized', 'slug']);
 
         return SwiftPriceCategoryResource::collection($category);
@@ -38,9 +38,9 @@ class PriceCategoryController extends Controller
         ]);
 
         $agency = userAgency();
-        
+
         TripPriceCategory::updateOrCreate(['agency_id' => $agency->id, 'slug' => Str::slugify(TripPriceCategory::class, $request->name)],[
-            'user_id' => auth()->id(),            
+            'user_id' => auth()->id(),
             'label' => $request->name,
             'age_group' => $request->age_group,
             'description' => $request->description,
@@ -110,11 +110,19 @@ class PriceCategoryController extends Controller
         $agency = userAgency();
         $category = TripPriceCategory::where('agency_id', $agency->id)->where('slug', $slug)->first();
 
+//        does not allow to delete default category
+        if ($category->is_default) {
+            return ApiResponse::error(message: 'Cannot delete default category', statusCode: 400);
+        }
         if (!$category) {
             return ApiResponse::error(message: 'Price category not found');
         }
 
-        $category->delete();
+        try {
+            $category->delete();
+        }catch (\Exception $exception){
+            return ApiResponse::error(message: "Can't delete this category. It is currently set as the primary price category for one or more tours in your listing.", statusCode: 400);
+        }
         return ApiResponse::noContent();
     }
 }

@@ -178,11 +178,14 @@
             blankdays: [],
             prices: {},
             datePricesFlatMap: [],
+            tripPriceGroupDiscounts: @json($groupDiscounts),
+            packageWisePriceCategories:@json($packageWisePriceCategories),
             getFormattedPrice(year, month, day) {
                 const formattedMonth = ('0' + month).slice(-2);
                 const formattedDay = ('0' + day).slice(-2);
                 const dateKey = `${year}-${formattedMonth}-${formattedDay}`;
-                return this.prices[dateKey];
+                return this.prices[dateKey] ? this.$store.packageStore.getConvertedPrice(this.prices[dateKey]) : '';
+                // return this.prices[dateKey];
             },
             initDate() {
                 let today;
@@ -236,6 +239,39 @@
                 const d = new Date(this.year, this.month, date);
                 return today.toDateString() === d.toDateString() ? true : false;
             },
+            updateSellingPrice(){
+                // Update selling prices for all dates in datePricesFlatMap
+                this.datePricesFlatMap.forEach(date => {
+                    Object.entries(this.counterEvent).forEach(([category, count]) => {
+                        if (date.priceCategories?.[category]) {
+                            let selectedGroupDiscount;
+                            const selectedPackage = Alpine.store('packageStore').selectedPackage;
+
+                            if (selectedPackage) {
+                                selectedGroupDiscount = date.datePriceDiscount?.[selectedPackage.slug]?.[category]?.length ?
+                                    date.datePriceDiscount?.[selectedPackage.slug]?.[category] :
+                                    this.tripPriceGroupDiscounts?.[selectedPackage.slug]?.[category];
+                            } else {
+                                selectedGroupDiscount = date.datePriceDiscount?.[category]?.length ?
+                                    date.datePriceDiscount?.[category] :
+                                    this.tripPriceGroupDiscounts?.[category];
+                            }
+
+                            if (selectedGroupDiscount?.length) {
+                                const discount = selectedGroupDiscount.find(discount => {
+                                    return count >= discount.min_person && (count <= discount.max_person || discount.max_person === null);
+                                });
+
+                                date.priceCategories[category].discounts = selectedGroupDiscount;
+
+                                if (discount) {
+                                    date.priceCategories[category].selling_price = discount.price;
+                                }
+                            }
+                        }
+                    });
+                });
+            },
             getDateValue(date) {
                 let selectedDate = new Date(this.year, this.month, date);
                 this.datepickerValue = this.formatDateForDisplay(selectedDate);
@@ -248,10 +284,12 @@
                 const [day, month, year] = this.datepickerValue.split('-');
                 let generatedDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
                 const totalTravelers = Math.max(Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0), 1);
+
                 let matchedDate = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers).find((item) => {
                     let startDate = item.start.start_at.split(' ')[0];
                     return startDate === generatedDate;
                 });
+
                 let timeSlots = [];
                 let booking = '';
                 let priceCategories = {};
@@ -259,12 +297,12 @@
                 let priceDispatch=''
                 if (matchedDate) {
                     this.price = Object.entries(counterEvent).reduce((acc, [category, count]) => {
-                        const sellingPrice = parseFloat(matchedDate.priceCategories?.[category]?.selling_price || 1);
+                        let sellingPrice = parseFloat(matchedDate.priceCategories?.[category]?.selling_price || 1);
+
                         acc += sellingPrice * count;
                         return acc;
                     }, 0);
                     priceDispatch = `${this.price}`;
-                    let selectedDate = new Date(`${year}-${month}-${day}`);
                     timeSlots = matchedDate.timeSlots;
                     booking = matchedDate.booking;
                     priceCategories = matchedDate.priceCategories;
@@ -314,26 +352,30 @@
                 this.getNoOfDays();
             },
             validateAvailability(counterEvent) {
+
                 // Step 1: Calculate total travelers
                 const totalTravelers = Math.max(Object.values(counterEvent).reduce((sum, count) => sum + count, 0), 1);
 
-                // Step 2: Filter datePricesFlatMap based on availability
+                // Step 2: Update selling prices based on counterEvent
+                this.updateSellingPrice();
+
+                // Step 3: Filter datePricesFlatMap based on availability
                 const filteredDates = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers);
 
-                // Step 3: Calculate prices for each date based on priceCategories
+                // Step 4: Calculate prices for each date based on priceCategories
                 const datePricesByTravelers = filteredDates.map(date => {
                     const totalPrice = Object.entries(counterEvent).reduce((acc, [category, count]) => {
-                        const sellingPrice = parseFloat(date.priceCategories?.[category]?.selling_price || 1);
+                        let sellingPrice = parseFloat(date.priceCategories?.[category]?.selling_price || 1);
+
                         acc += sellingPrice * count;
                         return acc;
                     }, 0);
 
                     return {
-                        [date.start.start_at.split(' ')[0]]: `${currency}${totalPrice}`, // Format the calculated price
+                        [date.start.start_at.split(' ')[0]]: `${totalPrice}`, // Format the calculated price
                     };
                 });
-
-                // Step 4: Merge the results into a single object
+                // Step 5: Merge the results into a single object
                 this.prices = Object.assign({}, ...datePricesByTravelers);
                 this.dispatchData();
             },
@@ -349,21 +391,31 @@
                         price: item.price[package.slug] ? item.price[package.slug] : {},
                         priceCategories: item.priceCategories[package.slug] ? item.priceCategories[package.slug] : {},
                     }));
+                    //Update selling prices based on counterEvent and group discounts
+                    this.updateSellingPrice();
+                    // Calculate prices based on current counter values
+                    const totalTravelers = Math.max(Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0), 1);
+                    const filteredDates = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers);
+                    const datePricesByTravelers = filteredDates.map(date => {
+                        const totalPrice = Object.entries(this.counterEvent).reduce((acc, [category, count]) => {
+                            let sellingPrice = parseFloat(date.priceCategories?.[category]?.selling_price || 1);
+                            acc += sellingPrice * count;
+                            return acc;
+                        }, 0);
 
-
-                    // Update the prices object based on the new datePricesFlatMap
-                    let datePrices = this.datePricesFlatMap.map((date) => {
                         return {
-                            [date.start.start_at.split(' ')[0]]:
-                                `${date.price.selling || ''}`,
+                            [date.start.start_at.split(' ')[0]]: `${totalPrice}`, // Format the calculated price
                         };
                     });
-                    this.prices = Object.assign({}, ...datePrices);
-                    // Calculate availability based on current counter values
-                    // this.validateAvailability(this.counterEvent);
+
+                    this.prices = Object.assign({}, ...datePricesByTravelers);
 
                     // Re-dispatch date data to ensure UI updates
                     this.dispatchData();
+
+                    this.$dispatch('package-changed', {
+                        categories: this.packageWisePriceCategories[package.slug]
+                    });
                 }
             },
         };

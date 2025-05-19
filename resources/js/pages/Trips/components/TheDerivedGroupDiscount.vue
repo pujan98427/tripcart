@@ -44,7 +44,8 @@ function populateGroupDiscountField(): void {
     });
 }
 
-onMounted(() => {
+onMounted(async() => {
+    await useTrip.fetchDates();
     populateGroupDiscountField();
 });
 
@@ -133,60 +134,64 @@ function reUpdateDiscounts(
 
 <template>
     <template v-for="(price, index) in groupDiscounts">
-        <p class="mt-4 text-sm text-base-70">
-            Group discount for selling price - ${{ price.sellingPrice ?? 0 }}
-        </p>
-        <div class="max-w-[527px] flex gap-5 mt-6">
-            <div class="">
-                <div class="inline-flex items-center gap-1.5 mb-1.5">
-                    <label
-                        for="email_address"
-                        class="text-sm font-semibold text-base-500"
-                        >Number of person</label
-                    >
-                </div>
-                <div class="space-y-4">
-                    <div
-                        class="flex items-center"
-                        v-for="(discount, discountIndex) in price.discounts"
-                    >
-                        <Input
-                            v-model="discount.min"
-                            type="number"
-                            min="0"
-                            readonly
-                            tabindex="-1"
-                        />
-                        <span class="text-black inline-block mx-3"> - </span>
-                        <Input
-                            v-model="discount.max"
-                            type="number"
-                            min="0"
-                            placeholder="Unlimited"
-                            @change="reUpdateDiscounts(index, discountIndex)"
-                        />
+        <div class="bg-base-10 p-6 mt-6 rounded-lg border border-base-20">
+            <p class="text-sm text-base-70">
+                Group discount for selling price - {{ price.sellingPrice ?? 0 }}
+            </p>
+            <div class="max-w-[527px] flex gap-5 mt-6">
+                <div class="">
+                    <div class="inline-flex items-center gap-1.5 mb-1.5">
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-500"
+                            >Number of person</label
+                        >
+                    </div>
+                    <div class="space-y-4">
+                        <div
+                            class="flex items-center"
+                            v-for="(discount, discountIndex) in price.discounts"
+                        >
+                            <Input
+                                v-model="discount.min"
+                                type="number"
+                                min="0"
+                                readonly
+                                tabindex="-1"
+                            />
+                            <span class="text-black inline-block mx-3"> - </span>
+                            <Input
+                                v-model="discount.max"
+                                type="number"
+                                min="0"
+                                placeholder="Unlimited"
+                                readonly
+                                @change="reUpdateDiscounts(index, discountIndex)"
+                            />
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="">
-                <div class="inline-flex items-center gap-1.5 mb-1.5">
-                    <label
-                        for="email_address"
-                        class="text-sm font-semibold text-base-500"
-                        >Price/person</label
-                    >
-                </div>
-                <div class="space-y-4">
-                    <div
-                        class="flex items-center"
-                        v-for="discount in price.discounts"
-                    >
-                        <Input
-                            v-model="discount.amount"
-                            type="number"
-                            min="0"
-                            @change="pushToDepartureDate(index)"
-                        />
+                <div class="">
+                    <div class="inline-flex items-center gap-1.5 mb-1.5">
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-500"
+                            >Price/person</label
+                        >
+                    </div>
+                    <div class="space-y-4">
+                        <div
+                            class="flex items-center"
+                            v-for="discount in price.discounts"
+                        >
+                            <Input
+                                v-model="discount.amount"
+                                type="number"
+                                min="0"
+                                readonly
+                                @change="pushToDepartureDate(index)"
+                            />
+                        </div>
                     </div>
                 </div>
             </div>

@@ -190,7 +190,7 @@
                                                             </label>
                                                         </span>
 
-                                                        @if ($paymentGateway->name == "Stripe" || $paymentGateway->name == "Authorize.Net" || $paymentGateway->name == "Himalayan Bank")
+                                                        @if ($paymentGateway->name == "Stripe" || $paymentGateway->name == "Authorize.Net" || $paymentGateway->name == "Himalayan Bank" || $paymentGateway->name == "Revolut")
                                                             <img
                                                                 loading="lazy"
                                                                 width="125"
@@ -223,7 +223,7 @@
                                                             />
                                                         @endif
 
-                                                        @if ($paymentGateway->name == 'Xendit')
+                                                        @if ($paymentGateway->name == 'Xendit' || $paymentGateway->name == 'Midtrans')
                                                             <img loading="lazy" width="185" height="28"
                                                                 class="max-h-[28px] object-contain"
                                                                 src="{{ asset('images/payment/payWithXendit.png') }}"
@@ -244,7 +244,9 @@
                                                             $paymentGateway->name != 'Razor Pay' &&
                                                             $paymentGateway->name != 'Authorize.Net' &&
                                                             $paymentGateway->name != 'Himalayan Bank' &&
-                                                            $paymentGateway->name != 'Xendit' )
+                                                            $paymentGateway->name != 'Xendit' &&
+                                                            $paymentGateway->name != 'Revolut' &&
+                                                            $paymentGateway->name != 'Midtrans')
                                                             <img
                                                                 loading="lazy"
                                                                 width="32"
@@ -472,7 +474,6 @@
                     document.querySelector('#paymentButton').style.display = 'none';
                     document.querySelector('#rzp-button1').style.display = 'block';
                 } else {
-                    clearFormData();
                     document.querySelector('#paymentButton').style.display = 'none';
                     document.querySelector('#rzp-button1').style.display = 'block';
                 }
@@ -527,8 +528,8 @@
                     "key": "{{ $razor_pay_keys && $razor_pay_keys['key_id'] ? $razor_pay_keys['key_id'] : '' }}",
                     "amount": {{ $bookingDetail['price'] }} * Math.pow(10, currencyExponents["{{ $currencySymbol }}"]),
                     "currency": "{{ $currencySymbol }}",
-                    "name": "{{ $bookingDetail['trip']['name'] }}",
-                    "description": "Booking for {{ $bookingDetail['trip']['name'] }}",
+                    "name": "{{ $paymentTitle }}",
+                    "description": "Booking for {{ $paymentTitle }}",
                     "image": "{{ getAgencyLogo() ?? '' }}",
                     "handler": function (response){
                         // sending the payment id for verification of payment

@@ -1,4 +1,4 @@
-<div x-data="{ tripType: @entangle('type') }" class="space-y-6"
+<div x-data="{ tripType: @entangle('type') }" class="space-y-6 trip-summary-component"
     :class="{
         '  md:flex-[0_0_380px] md:h-full  hidden lg:block ': tripType === 'desktop',
         '': !(tripType === 'desktop')
@@ -232,7 +232,7 @@
                                     <div class="text-tc_xs" wire:key="{{ strtolower($price['label']) }}">
                                         <div class="{{ $price['discount_percentage'] ? 'has-group-discount' : '' }}">
                                             <span>
-                                                {{ $price['label'] }}:
+                                                {{ $price['label']=='Adult' ? $translations['Adult'] : ($price['label']=='Child' ? $translations['Child'] : $price['label']) }}:
                                             </span>
                                             <span>
                                                 {{ $travellerDetail[$price['category']] }}
@@ -391,17 +391,10 @@
                 @endif
             </div>
 
-            {{-- Discount Coupon --}}
-            @if ($couponDiscount or $fullPaymentDiscountApplied)
-                <?php
-                $subtotal = $this->travellerTotalGrandPrice();
-                if ($couponDiscount) {
-                    $subtotal += $couponDiscount;
-                }
-                if ($fullPaymentDiscountValue) {
-                    $subtotal += $fullPaymentDiscountValue;
-                }
-                ?>
+            <?php
+                $subtotal = $this->actualSubTotal(true);
+            ?>
+            @if ($couponDiscount || $fullPaymentDiscountApplied)
                 <div class="border-b border-[rgb(var(--base-color-30))] my-2"></div>
                 <div class="space-y-1">
                     <div class="flex items-center justify-between">

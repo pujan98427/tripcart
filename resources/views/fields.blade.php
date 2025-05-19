@@ -8,6 +8,14 @@
     .g-recaptcha + div:empty {
         display: none;
     }
+    @media (max-width: 400px) {
+        .g-recaptcha >div {
+            width: 100% !important;
+        }
+        .g-recaptcha iframe {
+            width: 100% !important;
+        }
+    }
 </style>
 <form
     action="{{ $url }}"
@@ -22,7 +30,7 @@
         value="{{ $customFormFields->first() ? $customFormFields->first()->custom_form_id : null }}"
     />
     <div class="flex gap-4 pb-4">
-        <div class="flex-1 p-5 md:p-8 bg-base-10 rounded-lg border border-base-30 space-y-6">
+        <div class="flex-1 p-4  md:p-8 bg-base-10 rounded-lg border border-base-30 space-y-4 md:space-y-6">
             @foreach ($customFormFields as $field)
                 <div>
                     <div class="">
@@ -118,7 +126,7 @@
 
                     @if ($field->type == "select")
                         <select
-                            class="sass-ui mt-2 text-tc_xs border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
+                            class="sass-ui mt-2 text-tc_xs border text-base-100 border-base-30 pl-4 py-[10px] pr-8 w-full rounded"
                             name="{{ $field->slug }}"
                             @if ($field->is_required)
                                 required
@@ -137,7 +145,11 @@
                             @endforeach
                         </select>
                     @endif
-
+                    @if(isset($field->description) && $field->description)
+                        <p class="text-tc_xxs text-base-60 mt-1">
+                            {{ $field->description }}
+                        </p>
+                    @endif
                     @include("frontend.partials.error_message", ["field" => $field->slug])
                 </div>
             @endforeach
@@ -146,7 +158,7 @@
                 @include("frontend.partials.error_message", ["field" => "g-recaptcha-response"])
                 @if ($recaptchaVersion == "v2-checkbox")
                     <div
-                        class="g-recaptcha"
+                        class="g-recaptcha overflow-auto"
                         data-size="inline"
                         data-sitekey="{{ $siteKey }}"
                         data-form-id="recaptcha{{ $formId }}"

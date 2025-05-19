@@ -9,6 +9,7 @@ use App\Models\UserTripInfo;
 use App\Models\CustomTripInfo;
 use App\Services\Redis\Agency\RedisService;
 use App\Traits\AgencyHomePage;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
 
 class TourService
@@ -22,6 +23,8 @@ class TourService
     }
     public function tripDetail(Trip $tour)
     {
+        $prefix = Config::get('database.connections.' . \config('database.default') . '.prefix');
+
         return $tour->load([
             'seoSetting',
             'seoSocialSetting.galleries',
@@ -35,7 +38,7 @@ class TourService
             'itineraries.galleries',
             'include_excludes',
             'prices' => function ($query) {
-                $query->with('groupDiscounts');
+                $query->with(['groupDiscounts', 'tripPackage:id,slug', 'TripPriceCategory:id,label,slug']);
             },
             'cutOfDetail',
             'destinations.parentDestination',
@@ -45,8 +48,21 @@ class TourService
             'defaultPrice',
             'customBookingLink',
             'ratingReviews',
-            'packages.tripPrices.TripPriceCategory',
-            'packages.galleries'
+            'packages.tripPrices' => function($query) use ($tour, $prefix) {
+                $query->join('trip_price_categories', 'trip_prices.trip_price_category_id', '=', 'trip_price_categories.id')
+                    ->select('trip_prices.*')
+                    ->orderByRaw("CASE WHEN ${prefix}trip_prices.trip_price_category_id = ? THEN 1 ELSE 0 END DESC", [$tour['primary_trip_price_category_id'] ?? 0])
+                    ->orderBy('trip_price_categories.created_at')
+                    ->with('TripPriceCategory');
+            },
+            'packages.galleries',
+            'predefinedIncludes'=>function($query){
+                $query->orderBy('order');
+            },
+            'predefinedExcludes'=>function($query){
+                $query->orderBy('order');
+            },
+            'customCategory.customTourCategory:id,title,icon',
             ]);
     }
 
@@ -61,7 +77,7 @@ class TourService
     public function seoMetaHeader($tour)
     {
         $seoMetaHeader  = $tour->seoSetting ?: new \stdClass();
-        if ($tour->seoSocialSetting && count($tour->seoSocialSetting) > 0) {
+        if ($tour->seoSetting) {
             $seoMetaHeader->socialSettings = $tour->seoSocialSetting;
             $mapper                        = new SeoMapper();
             $seoMetaHeaders                = $mapper->toArray($seoMetaHeader);
@@ -167,8 +183,8 @@ class TourService
             'slug'        => $item->slug,
             'placeholder' => $item->placeholder,
             'type'        => $item->type,
-            'tooltip'     => $item->name == 'Difficulty' ? ($difficultyLevel ? $difficultyLevel->description : null) : null,
-            'icon'        => $item->name == 'Difficulty' ? ($difficultyLevel ? $difficultyLevel->icon : null) : $item->icon,
+            'tooltip'     => $item->slug == 'difficulty' ? ($difficultyLevel ? $difficultyLevel->description : null) : null,
+            'icon'        => $item->slug == 'difficulty' ? ($difficultyLevel ? $difficultyLevel->icon : null) : $item->icon,
             'value'       => $value ?: $this->getTripInfo($item->name, $trip, $item->slug),
             'link'        => $this->getTripInfoLink($item->name, $trip, $seo, $home_page_url, $item->slug),
         ];

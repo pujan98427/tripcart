@@ -34,6 +34,7 @@ class PostResource extends JsonResource
             'author'           => $this->author,
             'author_id'        => $this->author_id,
             'created_at'       => $this->created_at->format("d M, Y"),
+            'is_sticky'        => (bool)$this->is_sticky,
         ];
     }
 }

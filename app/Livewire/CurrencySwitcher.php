@@ -21,23 +21,40 @@ class CurrencySwitcher extends Component
         $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
         $this->displayCurrencySwitcher = $agencyCurrency->display_currency_switcher ?? false;
         $this->displayStickyCurrencySwitcher = $agencyCurrency->sticky_switcher ?? false;
-        $this->currencies = Currency::all();
         $this->exchangeCurrency = $agencyCurrency->exchange_rate ?? null;
-        // Filter currencies to only include those with exchange rates
+
+        // Initialize currencies as an empty collection
+        $this->currencies = collect();
+
         if ($this->exchangeCurrency) {
             $exchangeRates = json_decode($this->exchangeCurrency, true) ?? [];
-            $currencyIds = collect($exchangeRates)->pluck('currency_id')->toArray();
 
-            // Filter currencies to only include those with exchange rates
-            $this->currencies = $this->currencies->filter(function ($currency) use ($currencyIds) {
-                return in_array($currency->id, $currencyIds);
-            })->values();
+            // Filter out exchange rates with null values
+            $filteredExchangeRates = array_filter($exchangeRates, function ($rate) {
+                return isset($rate['exchange_rate']) && $rate['exchange_rate'] !== null;
+            });
+
+            // Extract currency IDs in original order after filtering
+            $orderedCurrencyIds = array_column($filteredExchangeRates, 'currency_id');
+
+            if (!empty($orderedCurrencyIds)) {
+                // Fetch currencies preserving the order from filtered exchange rates
+                $currencies = Currency::whereIn('id', $orderedCurrencyIds)->get();
+                $currencyMap = $currencies->keyBy('id');
+
+                $this->currencies = collect($orderedCurrencyIds)
+                    ->map(function ($id) use ($currencyMap) {
+                        return $currencyMap->get($id);
+                    })
+                    ->filter(); // Remove null entries in case of invalid IDs
+            }
         }
 
-        // Ensure we have at least one currency
-        if ($this->currencies->isEmpty()) {
-            $this->currencies = Currency::all()->take(1);
-        }
+        // Fallback if no valid currencies found
+        // if ($this->currencies->isEmpty()) {
+        //     $this->currencies = Currency::all()->take(1);
+        // }
+
         $this->selectedCurrency = session('selectedCurrency') ?? $agencyCurrency->currency;
     }
 

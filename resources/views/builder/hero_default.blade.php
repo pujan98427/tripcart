@@ -103,9 +103,9 @@
         height: 100%;
     }
 </style>
-@if ($style_settings && $style_settings[2] && $style_settings[2]->value)
+@if ($style_settings && $style_settings[5] && $style_settings[5]->value)
     <style>
-        {{ $style_settings[2]->value }}
+        {{ $style_settings[5]->value }}
     </style>
 @endif
 
@@ -207,6 +207,9 @@
             } else {
                 $imageOverlay = "background-image:linear-gradient(90deg, rgba(0,0,0,calc($overlay / 100)) 0%, rgba(0,0,0,0) 69.03%)";
             }
+            $animation = $style_settings && $style_settings[2] && $style_settings[2]->value ? $style_settings[2]->value : "none";
+            $animationSpeed = $style_settings && $style_settings[3] && $style_settings[3]->value ? $style_settings[3]->value : "slow";
+            $animationDelay = $style_settings && $style_settings[4] && $style_settings[4]->value ? floatval($style_settings[4]->value) : 0;
         @endphp
 
         <div
@@ -222,24 +225,27 @@
                 <div class="relative max-w-[634px] hero-alignment" style="">
                     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
                         <h1
-                            class="text-white title text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.3]"
+                            class="text-white title text-tc_5xl md:[font-size:var(--headingFontSize,64px)] font-bold md:leading-[1.3] {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                            @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*0 }}ms;" @endif
                         >
                             {!! $layout_settings[1]->value !!}
                         </h1>
                     @endif
 
                     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
-                   
+
                         <p
-                            class=" description textarea-content text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white "
+                            class=" description textarea-content text-tc_sm md:[font-size:var(--descriptionFontSize,22px)]  mt-6 text-white {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                            @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*1 }}ms;" @endif
                         >
                             {!! nl2br(e($layout_settings[2]->value))     !!}
                         </p>
 
-              
+
                     @endif
 
                     @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
+                        @if ($animation != 'none') <div class="{{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}" @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*2 }}ms;" @endif> @endif
                         <x-button
                             link="true"
                             href="{{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value ? $layout_settings[4]->value :'javascript:void(0);' }}"
@@ -248,6 +254,7 @@
                         >
                             {{ $layout_settings[3]->value }}
                         </x-button>
+                        @if ($animation != 'none') </div> @endif
                     @endif
                 </div>
             </div>
@@ -256,7 +263,8 @@
     @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
         <div class="-mt-[46px] px-4 relative trip-search">
             <div
-                class="shadow-15 bg-white max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl"
+                class="shadow-15 bg-white max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*3 }}ms;" @endif
             >
                 <div
                     class="relative pl-7 search-item text-tc_sm flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
@@ -520,7 +528,7 @@ async function loadNoUiSlider() {
     let startDuration = null;
     let endDuration = null;
     let date = null;
-   
+
 
 
     function budgetComponent() {
@@ -528,7 +536,7 @@ async function loadNoUiSlider() {
             open: false,
             budgetLable: "{{ $translations['Budget'] }}",
             minPrice: 0,
-            maxPrice: 4000,
+            maxPrice: {{ $maxPrice }},
             scriptLoaded: false,
             async toggle() {
             try {
@@ -555,12 +563,12 @@ async function loadNoUiSlider() {
                     this.$refs.panel.querySelector('.budgetSlider');
                 if (!budgetSlider.noUiSlider) {
                     noUiSlider.create(budgetSlider, {
-                        start: [0, 4000],
+                        start: [0, {{ $maxPrice }}],
                         step: 10,
                         connect: true,
                         range: {
                             min: 0,
-                            max: 4000,
+                            max: {{ $maxPrice }},
                         },
 
                         format: {

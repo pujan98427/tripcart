@@ -21,6 +21,7 @@ import {
     getTripItinerary,
     updateItinerary,
     updateItineraryTitle,
+    updateAltitudeChartDescription
 } from "@/services/trip";
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
@@ -63,6 +64,13 @@ interface validationTitleErrorInterface {
 
 const validationTitleErrors = ref<validationTitleErrorInterface>({
     itinerary_title: [],
+});
+interface validationAltitudeDescErrorInterface {
+    altitude_chart_desc: Array<string>;
+}
+
+const validationAltitudeDescErrors = ref<validationAltitudeDescErrorInterface>({
+    altitude_chart_desc: [],
 });
 const showdescription = ref(false);
 const mealList = ref([]);
@@ -231,6 +239,11 @@ const saveItineraries = async (payload: any): void => {
             itineraries: itinerariesList.value,
             is_published: is_published,
             published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
+        });
+
+        await updateAltitudeChartDescription(tripSlug, {
+            altitude_chart_desc: generalTrip.value.altitude_chart_desc,
+            is_published: is_published,
         });
         if (!is_updated) {
             checkIfTripExists(generalTrip.value?.slug ?? "");
@@ -703,6 +716,7 @@ const editorTools = {
                 <div class="border-b border-base-20 mt-6 mb-8" v-if="altitudeChartConfig?.is_enabled"></div>
                 <AltitudeChart v-if="altitudeChartConfig?.is_enabled"
                     :altitude-chart-config="altitudeChartConfig"
+                    :validation-altitude-errors="validationAltitudeDescErrors"
                 />
             </div>
         </form>

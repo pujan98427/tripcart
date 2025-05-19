@@ -29,7 +29,9 @@ class TripPackageService
                 ->get(['id', 'slug', 'is_default']);
 
             $tripPriceCategories = $categories->mapWithKeys(fn($category) => [$category->slug => $category->id])->all();
-            $defaultCategory = $categories->firstWhere('is_default', 1);
+            $tripPriceCategory = TripPriceCategory::where('agency_id', userAgency('id'))
+                ->where('slug', $request['primary_price_category_slug'])
+                ->first();
 
             // Ensure trip has at least one date
             $this->ensureTripHasDate($trip);
@@ -65,7 +67,7 @@ class TripPackageService
                     $tripPrice = TripPrice::create([
                         'trip_id'                => $trip->id,
                         'trip_price_category_id' => $tripPriceCategories[$category['key']],
-                        'is_default'             => $package->is_default && ($category['key'] == $defaultCategory->slug),
+                        'is_default'             => $package->is_default && ($category['key'] == $tripPriceCategory->slug),
                         'trip_package_id'        => $package->id,
                         'selling_price'          => $category['selling_price'],
                         'crossed_price'          => $category['crossed_price'] ?? null,
@@ -117,12 +119,18 @@ class TripPackageService
                 DB::table('trip_date_prices')->insert($tripDatePrices);
             }
 
-            $trip->update([
-                'is_published'  => booleanValToNum($request['is_published']),
-                'deposit_type'  => $request['deposit_type'],
-                'deposit_value' => $request['deposit_value'],
-                'package_type'  => TripPackageType::MULTIPLE->value,
-            ]);
+
+            $tripUpdateData = [
+                'is_published'                   => booleanValToNum($request['is_published']),
+                'deposit_type'                   => $request['deposit_type'],
+                'deposit_value'                  => $request['deposit_value'],
+                'package_type'                   => TripPackageType::MULTIPLE->value,
+                'primary_trip_price_category_id' => $tripPriceCategory->id
+            ];
+            if(request()->has('is_deposit_amount_enabled')){
+                $tripUpdateData['is_deposit_amount_enabled'] = booleanValToNum($request['is_deposit_amount_enabled']);
+            }
+            $trip->update($tripUpdateData);
 
             DB::commit();
             if (!$trip->wasRecentlyUpdated) {

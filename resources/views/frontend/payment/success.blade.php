@@ -94,10 +94,10 @@
                                     @if ($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
                                         <div class="flex justify-between items-center gap-4">
                                             <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
-                                                {{ $keeping->accountable->label }}:
+                                                {{ $keeping->accountable->label=='Adult' ? $translations['Adult'] : ($keeping->accountable->label=='Child' ? $translations['Child'] : $keeping->accountable->label) }}:
                                                 {{ $keeping->quantity }} x
                                                 {{ $currency }}{{ $keeping->base_price }}
-                                                @if ($booking->discount > 0)
+                                                @if ($booking->discount > 0 && $keeping->base_price > 0)
                                                     {{--
                                                         <span class="text-alert-green block">
                                                         ({{ abs(ceil(($keeping->discount_amount / $keeping->base_price) * 100)) }}%
@@ -195,7 +195,7 @@
                             @endif
                         </div>
                     </div>
-                    @if (!blank($booking->coupon_discount))
+                    @if (!blank($booking->coupon_discount) && $booking->coupon_discount > 0)
                         <div class="border-b border-[rgb(var(--base-color-30))] my-3"></div>
                         <div class="flex r justify-between gap-4">
                             <label class="text-tc_xs" for="">
@@ -206,7 +206,7 @@
                             </span>
                         </div>
                     @endif
-                    @if (!blank($booking->discount_on_full_payment))
+                    @if (!blank($booking->discount_on_full_payment) && $booking->discount_on_full_payment > 0)
                         <div class="border-b border-[rgb(var(--base-color-30))] my-3"></div>
                         <div class="flex r justify-between gap-4">
                             <label class="text-tc_xs" for="">
@@ -349,12 +349,15 @@
                                 <p class="inline-flex text-tc_sm items-center gap-3 text-[rgb(var(--base-color-70))]">
                                     <span class="  ">
 
-                                        <svg width="20" height="14" viewBox="0 0 20 14" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <path
-                                                d="M10 0C11.1046 0 12 0.89543 12 2C12 3.10457 11.1046 4 10 4C8.89543 4 8 3.10457 8 2C8 0.89543 8.89543 0 10 0ZM10 5C12.2091 5 14 6.79086 14 9V10H6V9C6 6.79086 7.79086 5 10 5ZM2 6C3.10457 6 4 6.89543 4 8C4 9.10457 3.10457 10 2 10C0.89543 10 0 9.10457 0 8C0 6.89543 0.89543 6 2 6ZM2 11C3.65685 11 5 12.3431 5 14H0C0 12.3431 1.34315 11 3 11ZM18 6C19.1046 6 20 6.89543 20 8C20 9.10457 19.1046 10 18 10C16.8954 10 16 9.10457 16 8C16 6.89543 16.8954 6 18 6ZM18 11C19.6569 11 21 12.3431 21 14H16C16 12.3431 17.3431 11 19 11Z"
-                                                fill="currentcolor" />
-                                        </svg>
+                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M21.1996 20.8574H11.3992V6.9406H21.1996V20.8574ZM2.80029 10.3557H10.1101V20.8573H2.80029V10.3557ZM5.79831 4.99373H7.00917V9.06665H5.79831V4.99373ZM15.1384 2.28906H17.3276V5.65154H15.1384V2.28906ZM21.8441 5.65154H18.6166V2.28906H18.8497C19.2056 2.28906 19.4942 2.00049 19.4942 1.64453C19.4942 1.28858 19.2056 1 18.8497 1H13.6163C13.2603 1 12.9718 1.28858 12.9718 1.64453C12.9718 2.00049 13.2603 2.28906 13.6163 2.28906H13.8494V5.65154H10.7546C10.3987 5.65154 10.1101 5.94012 10.1101 6.29607V9.06665H8.29823V4.99373H8.33415C8.69015 4.99373 8.97868 4.70515 8.97868 4.3492C8.97868 3.99325 8.69015 3.70467 8.33415 3.70467H4.47328C4.11733 3.70467 3.82875 3.99325 3.82875 4.3492C3.82875 4.70515 4.11733 4.99373 4.47328 4.99373H4.50925V9.06665H2.15576C1.79981 9.06665 1.51123 9.35523 1.51123 9.71118V21.5019C1.51123 21.8578 1.79981 22.1464 2.15576 22.1464H2.98549V22.3555C2.98549 22.7114 3.27407 23 3.63002 23C3.98597 23 4.27455 22.7114 4.27455 22.3555V22.1464H8.63584V22.3555C8.63584 22.7114 8.92441 23 9.28037 23C9.63636 23 9.9249 22.7114 9.9249 22.3555V22.1464H12.0113V22.3555C12.0113 22.7114 12.2999 23 12.6559 23C13.0118 23 13.3004 22.7114 13.3004 22.3555V22.1464H19.2984V22.3555C19.2984 22.7114 19.5869 23 19.9429 23C20.2988 23 20.5874 22.7114 20.5874 22.3555V22.1464H21.8441C22.2001 22.1464 22.4887 21.8578 22.4887 21.5019V6.29607C22.4887 5.94012 22.2001 5.65154 21.8441 5.65154Z" fill="currentcolor"/>
+                                    <path d="M14.4045 9.50905C14.0486 9.50905 13.76 9.79763 13.76 10.1536V17.6444C13.76 18.0004 14.0486 18.2889 14.4045 18.2889C14.7605 18.2889 15.0491 18.0004 15.0491 17.6444V10.1536C15.0491 9.79763 14.7605 9.50905 14.4045 9.50905Z" fill="currentcolor"/>
+                                    <path d="M17.5496 10.1536V17.6444C17.5496 18.0004 17.8381 18.2889 18.1941 18.2889C18.55 18.2889 18.8386 18.0004 18.8386 17.6444V10.1536C18.8386 9.79763 18.55 9.50905 18.1941 9.50905C17.8381 9.50905 17.5496 9.79763 17.5496 10.1536Z" fill="currentcolor"/>
+                                    <path d="M4.98608 12.0577C4.63013 12.0577 4.34155 12.3463 4.34155 12.7023V18.5107C4.34155 18.8667 4.63013 19.1553 4.98608 19.1553C5.34204 19.1553 5.63062 18.8667 5.63062 18.5107V12.7023C5.63062 12.3463 5.34204 12.0577 4.98608 12.0577Z" fill="currentcolor"/>
+                                    <path d="M7.92456 12.0577C7.56861 12.0577 7.28003 12.3463 7.28003 12.7023V18.5107C7.28003 18.8667 7.56861 19.1553 7.92456 19.1553C8.28051 19.1553 8.56909 18.8667 8.56909 18.5107V12.7023C8.56909 12.3463 8.28051 12.0577 7.92456 12.0577Z" fill="currentcolor"/>
+                                </svg>
+
+
                                     </span>
                                     {{ $translations['Package'] }}:
                                 </p>
@@ -458,7 +461,7 @@
                             @if ($traveller->email || $loop->index === 0)
                                 ({{ $translations['Lead Traveller'] }})
                             @elseif($traveller->category && $traveller->category->label)
-                                ({{ $traveller->category->label }})
+                                ({{ $traveller->category->label=='Adult' ? $translations['Adult'] : ($traveller->category->label=='Child' ? $translations['Child'] : $traveller->category->label) }})
                             @endif
                         </h2>
                         <div class="border-b border-[rgb(var(--base-color-30))]"></div>

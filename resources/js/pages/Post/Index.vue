@@ -32,6 +32,7 @@ import {
 } from "@/services/post";
 import { getSeoData } from "@/services/seo";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
+import SmallStarSvg from "@/svgs/SmallStarSvg.vue";
 
 const showDeleteModal = ref(false);
 const deleteSlug = ref("");
@@ -361,11 +362,22 @@ const fetchCategories = async (): void => {
                                     :key="index"
                                 >
                                     <tr
-                                        class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0 even:bg-base-10"
+                                        class="odd:bg-base-150 relative rounded-2xl border-b border-base-20 last:border-b-0 even:bg-base-10"
                                     >
                                         <td
-                                            class="px-6 py-4 tablet-md:min-w-[600px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                            class="px-6 py-4 tablet-md:min-w-[600px]  tablet-md:max-w-[400px]  font-medium text-sm text-base-100 text-left align-middle"
                                         >
+                                        <span
+                                                   v-if="post.is_sticky"
+                                                    class="inline-flex  absolute top-0 left-0 before:content-[''] before:absolute before:-top-[13px] before:-right-[6px] before:border-alert-yellow  before:border-transparent rotate-[45deg] before:border-r-alert-yellow before:border-[20px] before:-z-10 text-white"
+                                                >
+                                                    <span
+                                                        class="relative top-0 left-[3.5px]"
+                                                    >
+                                                        <SmallStarSvg
+                                                        />
+                                                    </span>
+                                                </span>
                                             <span
                                                 class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
                                             >

@@ -12,6 +12,7 @@ export const useCurrencyStore = defineStore("useCurrencyStore", {
             exchange_provider_id: 0,
             currency_exchange_provider_api_key: '',
             exchange_rate: [],
+            exchange_rate_base_currency_id: 0,
             base_currency: '',
             display_format: '',
             decimal_separator: '',

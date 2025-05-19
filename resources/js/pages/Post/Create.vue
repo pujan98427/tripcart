@@ -131,6 +131,7 @@ interface FormDataInterface {
     author_id: number | null;
     post_category_id: [];
     published_on: string;
+    is_sticky: boolean;
 }
 
 interface ValidationErrorsInterface {
@@ -178,6 +179,7 @@ const formData = ref<FormDataInterface>({
     author_id: null,
     post_category_id: [],
     published_on: defaultPublishedDate(),
+    is_sticky: false,
 });
 
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -315,6 +317,7 @@ const updatePost = async () => {
             name: "update-post",
             params: { slug: formData.value.slug },
         });
+        formData.value.author = response.data.data.post.author;
         slug.value = formData.value.slug;
         showTempPreviewLink.value = true;
         tempPreviewMessage.value = "Post updated.";
@@ -401,9 +404,7 @@ const removeSeoSelectedImage = (socialType) => {
     seoSelectedImage.value[socialType] = null;
 };
 
-function PostTitle(text) {
-    formData.value.title = text;
-}
+
 </script>
 <template>
     <Layout>
@@ -441,14 +442,13 @@ function PostTitle(text) {
                 <section>
                     <div class="max-w-[1127px] px-8 bg-white mx-auto">
                         <div class="mt-14">
-                            <h2
-                                class="text-48 openInput postTitle"
-                                contenteditable="true"
-                                @input="PostTitle($event.target.innerText)"
-                                autofocus
+                            
+                            <textarea  class="text-48 openInput resize-none postTitle font-semibold placeholder:text-base-50 text-base-100 [field-sizing:content] w-full"
+                            v-model="formData.title"
+                            cols="50"
+                            placeholder="Add title"
                             >
-                                {{ formData.title }}
-                            </h2>
+                            </textarea>
                             <ValidationError :errors="validationErrors.title" />
                             <span class="inline-flex items-center gap-4 mt-4">
                                 <span>
@@ -500,10 +500,10 @@ function PostTitle(text) {
                                 </span>
                             </span>
                             <ValidationError :errors="validationErrors.slug" />
-                            <p class="text-base-50 mt-6 font-medium">
-                                <strong>{{ authStore.user.name }}</strong>
+                            <p class="text-base-50 mt-6 font-medium" v-if="formData?.id">
+                                <strong>{{ formData?.author?.first_name }} {{ formData?.author?.last_name }}</strong>
                                 published this on
-                                <strong>{{ formData.published_on }}.</strong>
+                                <strong>{{ formData?.published_on }}.</strong>
                             </p>
                             <div class="py-14 text-lg">
                                 <PageEditor
@@ -624,9 +624,4 @@ function PostTitle(text) {
         </div>
     </Layout>
 </template>
-<style lang="scss" scoped>
-.postTitle:empty:before {
-    content: "Add title";
-    color: #7d89af;
-}
-</style>
+

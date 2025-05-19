@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { reactive, watch } from "vue";
+import { reactive, watch, computed } from "vue";
 
 interface PropsInterface {
     name: string;
@@ -14,6 +14,10 @@ interface Styles {
     imageAlignment: string;
     titleFontSize: string;
     descriptionFontSize: string;
+    animation: string;
+    animationSpeed: string;
+    animationDelay: string;
+    imageAnimation: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -24,121 +28,118 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     style_settings: null,
 });
 
+// Helper function to safely get values from props
+const getPropValue = (type: 'layout' | 'style', index: number, option?: string) => {
+    const settings = type === 'layout' ? props.layout_settings : props.style_settings;
+    if (!settings || !settings[index]) return null;
+    
+    if (option && settings[index].options) {
+        return settings[index].options[option]?.value;
+    }
+    return settings[index].value;
+};
+
 const styles = reactive<Styles>({
-    imageAlignment:
-        props.style_settings && props.style_settings[0]
-            ? props.style_settings[0].value
-            : "left",
-    buttonType:
-        props.style_settings && props.style_settings[1]
-            ? props.style_settings[1].value
-            : "ghost",
-    titleFontSize:
-        props.style_settings && props.style_settings[2].options["title"]
-            ? props.style_settings[2].options["title"].value + "px"
-            : 40 + "px",
-    descriptionFontSize:
-        props.style_settings && props.style_settings[2].options["description"]
-            ? props.style_settings[2].options["description"].value + "px"
-            : 18 + "px",
+    imageAlignment: getPropValue('style', 0) || 'left',
+    buttonType: getPropValue('style', 1) || 'ghost',
+    titleFontSize: (getPropValue('style', 2, 'title') || 40) + 'px',
+    descriptionFontSize: (getPropValue('style', 2, 'description') || 18) + 'px',
+    animation: getPropValue('style', 3) || 'none',
+    animationSpeed: getPropValue('style', 4) || 'slow',
+    animationDelay: getPropValue('style', 5) || 'none',
+    imageAnimation: getPropValue('style', 6) || 'none',
 });
 
+// Computed properties for layout values
+const primaryImage = computed(() => getPropValue('layout', 0, 'image'));
+const title = computed(() => getPropValue('layout', 3));
+const description = computed(() => getPropValue('layout', 4));
+const buttonText = computed(() => getPropValue('layout', 5));
+const buttonUrl = computed(() => getPropValue('layout', 6) || 'javascript:void(0);');
+const customStyle = computed(() => getPropValue('style', 7) || '');
+const isFilledButton = computed(() => styles.buttonType === 'filled');
+
 watch(props, () => {
-    styles.imageAlignment =
-        props.style_settings && props.style_settings[0]
-            ? props.style_settings[0].value
-            : "left";
-    styles.buttonType =
-        props.style_settings && props.style_settings[1]
-            ? props.style_settings[1].value
-            : "ghost";
-    styles.titleFontSize =
-        props.style_settings && props.style_settings[2].options["title"]
-            ? props.style_settings[2].options["title"].value + "px"
-            : 40 + "px";
-    styles.descriptionFontSize =
-        props.style_settings && props.style_settings[2].options["description"]
-            ? props.style_settings[2].options["description"].value + "px"
-            : 18 + "px";
-},{deep:true});
+    styles.imageAlignment = getPropValue('style', 0) || 'left';
+    styles.buttonType = getPropValue('style', 1) || 'ghost';
+    styles.titleFontSize = (getPropValue('style', 2, 'title') || 40) + 'px';
+    styles.descriptionFontSize = (getPropValue('style', 2, 'description') || 18) + 'px';
+    styles.animation = getPropValue('style', 3) || 'none';
+    styles.animationSpeed = getPropValue('style', 4) || 'slow';
+    styles.animationDelay = getPropValue('style', 5) || 'none';
+    styles.imageAnimation = getPropValue('style', 6) || 'none';
+}, { deep: true });
 </script>
 <template>
     <component :is="'style'">
         #userBlockLayout-{{ index }} .about-section{ --titleFontSize:{{
             styles.titleFontSize
         }}; --descriptionFontSize:{{ styles.descriptionFontSize }}; }
-        {{ props.style_settings[3] ? props.style_settings[3].value : "" }}
+        {{ customStyle }}
     </component>
     <div
         class="m-[var(--section-spacing)] relative about-section"
         :alignment="styles.imageAlignment"
     >
         <div
-            class="container-1320 mx-auto flex items-center gap-10 md:gap-24 about-alignment"
+            class="container-1320 mx-auto flex items-center gap-10 lg:gap-24 about-alignment"
         >
-            <figure class="md:basis-[572px] thumbnail-wrapper">
+            <figure class="md:max-w-[572px] flex-1 thumbnail-wrapper"
+                :class="[styles.imageAnimation !== 'none' ? `${styles.imageAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                :style="styles.imageAnimation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
+                } : {}"
+            >
                 <img
                     class="md:max-h-[672px] w-full h-full object-cover rounded-3xl primary"
-                    :src="props.layout_settings[0].options['image'].value.path"
-                    :alt="
-                        props.layout_settings[0].options['image'].value.alt_text
-                    "
-                    v-if="
-                        props.layout_settings &&
-                        props.layout_settings[0] &&
-                        props.layout_settings[0].options['image'] &&
-                        props.layout_settings[0].options['image'].value
-                    "
+                    :src="primaryImage?.path"
+                    :alt="primaryImage?.alt_text"
+                    v-if="primaryImage"
                 />
                 <img v-else
-                            src="/images/blocks/about/about-0.jpg"
-                            alt="about fallback image"
-                            class="rounded-3xl fallback-img"
-                        />
+                    src="/images/blocks/about/about-0.jpg"
+                    alt="about fallback image"
+                    class="rounded-3xl fallback-img"
+                />
             </figure>
             <div class="flex-1">
-                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title" v-if="props.layout_settings &&
-                        props.layout_settings[3] &&
-                        props.layout_settings[3].value">
-                    {{props.layout_settings[3].value}}
+                <h2 class="text-5xl md:[font-size:var(--titleFontSize,40px)] about-title" 
+                    :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                    :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
+                    } : {}"
+                    v-if="title"
+                >
+                    {{ title }}
                 </h2>
                 <div
-                    class="space-y-6 mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description "
+                    class="space-y-6 mt-6 text-base md:[font-size:var(--descriptionFontSize,18px)] about-description"
                 >
-                    <p
-                        v-if="
-                            props.layout_settings &&
-                            props.layout_settings[4] &&
-                            props.layout_settings[4].value
-                        "
+                    <p v-if="description"
+                    :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                    :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*1}ms`
+                    } : {}"
                     >
-                        {{ props.layout_settings[4].value }}
+                        {{ description }}
                     </p>
                 </div>
                 <a
-                    :href="
-                        props.layout_settings &&
-                        props.layout_settings[6] &&
-                        props.layout_settings[6].value
-                            ? props.layout_settings[6].value
-                            :'javascript:void(0);'
-                    "
-                    v-if="props.layout_settings &&
-                        props.layout_settings[5] &&
-                        props.layout_settings[5].value"
+                    :href="buttonUrl"
+                    v-if="buttonUrl !== 'javascript:void(0);'"
                     class="inline-block text-tc_sm group rounded mt-10 py-3.5 px-6 section-btn"
-                    :class="
-                        props.style_settings &&
-                        props.style_settings[1] &&
-                        props.style_settings[1].value &&
-                        props.style_settings[1].value == 'filled'
+                    :class="[
+                        isFilledButton
                             ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
-                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
-                    "
-                    >
-                    {{props.layout_settings[5].value}}
+                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]',
+                        styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '',
+                    ]"
+                    :style="styles.animation !== 'none' ? {
+                        '--animation-delay': `${parseFloat(styles.animationDelay)*2}ms`
+                    } : {}"
+                >
+                    {{ buttonText }}
                 </a>
-
             </div>
         </div>
     </div>

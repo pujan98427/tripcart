@@ -417,7 +417,7 @@
                                         <img
                                             class="max-w-[150px] mx-auto"
                                             src="{{ $email_header_footer_setting['header_image'] }}"
-                                            alt="Tripcart logo"
+                                            alt="{{ $email_header_footer_setting['header_text'] }}"
                                         />
                                     @elseif(isset($email_header_footer_setting['header_text']) && ($email_header_footer_setting['header_text'] != null))
                                         <span
@@ -428,7 +428,7 @@
                                     @else
                                         <img
                                             class="max-w-[150px] mx-auto"
-                                            src="{{ asset('images/tripCartLogoPng.png') }}"
+                                            src="https://tripcart.com/wp-content/uploads/2024/08/final-logo.png"
                                             alt="Tripcart logo"
                                         />
                                     @endif

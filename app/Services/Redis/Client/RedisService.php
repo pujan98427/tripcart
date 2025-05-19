@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Services\Redis\Client;
+
 use App\Services\Redis\RedisService as ClientRedisService;
 use Illuminate\Support\Str;
 use Psr\Container\ContainerExceptionInterface;
@@ -16,23 +17,22 @@ class RedisService extends ClientRedisService
      * @param int|null $ttl Optional expiration time in seconds.
      * @return bool True if the operation was successful, false otherwise.
      */
-
     public function set(string $key, $value, ?int $ttl = null): bool
     {
-        return parent::set($this->serviceKey($key), $value, $ttl);
+        return parent::set($this->formatKey($key), $value, $ttl);
     }
 
     /**
      * Retrieve a value from Redis for Client by its key.
      *
-     * @param  string  $key  The key to retrieve the value for.
+     * @param string $key The key to retrieve the value for.
      * @return mixed|null The value stored in Redis, or null if the key does not exist.
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */
     public function get(string $key): mixed
     {
-        return parent::get($this->serviceKey($key));
+        return parent::get($this->formatKey($key));
     }
 
     /**
@@ -43,7 +43,7 @@ class RedisService extends ClientRedisService
      */
     public function delete(string $key): int
     {
-        return parent::delete($this->serviceKey($key));
+        return parent::delete($this->formatKey($key));
     }
 
     /**
@@ -54,7 +54,7 @@ class RedisService extends ClientRedisService
      */
     public function ttl(string $key): ?int
     {
-        return parent::ttl($this->serviceKey($key));
+        return parent::ttl($this->formatKey($key));
     }
 
     /**
@@ -65,8 +65,9 @@ class RedisService extends ClientRedisService
      */
     public function getInfo(string $key): ?array
     {
-        return parent::getInfo($this->serviceKey($key));
+        return parent::getInfo($this->formatKey($key));
     }
+
     /**
      * Delete all keys matching a specific pattern.
      *
@@ -75,18 +76,28 @@ class RedisService extends ClientRedisService
      */
     public function deleteMatching(string $pattern): int
     {
-        $key= Str::snake(str_replace('-', '_', clientDomainKey())).'*'.$pattern;
+        $key = $this->getDomainKeyPrefix() . '*' . $pattern;
         return parent::deleteMatching($key);
     }
+
+    /**
+     * Format the key with the client domain prefix.
+     *
+     * @param string $key The key to format.
+     * @return string The formatted key.
+     */
+    private function formatKey(string $key): string
+    {
+        return $this->getDomainKeyPrefix() . Str::snake(str_replace('-', '_', $key));
+    }
+
     /**
      * Get the client-specific domain key prefix.
      *
-     * @param string $key The key to prepend the prefix to.
-     * @return string The key with the client domain prefix.
+     * @return string The client domain key prefix.
      */
-    public function serviceKey(string $key): string
+    private function getDomainKeyPrefix(): string
     {
-        $key = clientDomainKey() .'_'. $key;
-        return Str::snake(str_replace('-', '_', $key));
+        return Str::snake(str_replace('-', '_', clientDomainKey())) . '_';
     }
 }

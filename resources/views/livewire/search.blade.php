@@ -115,13 +115,13 @@
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                x-show="activeDuration" x-cloak x-transition:enter="ease-out duration-300"
-                                x-transition:enter-start="opacity-0 scale-y-75"
-                                x-transition:enter-end="opacity-100 scale-y-100"
-                                x-transition:leave="ease-in duration-200"
-                                x-transition:leave-start="opacity-100 scale-y-100"
-                                x-transition:leave-end="opacity-0 scale-y-75">
+                            <div class="transition-all filter-content "
+                                x-show="activeDuration" x-cloak x-transition:enter="transition-all duration-300 ease-out"
+        x-transition:enter-start="opacity-0 max-h-0"
+        x-transition:enter-end="opacity-100 max-h-[10000px]"
+        x-transition:leave="transition-all duration-150 ease-in"
+        x-transition:leave-start="opacity-100 max-h-[10000px]"
+        x-transition:leave-end="opacity-0 max-h-0">
                                 <ul class="mt-4 date-list-wrapper space-y-6">
                                     <div class="mt-4">
                                         <div class="duration-section">
@@ -164,12 +164,12 @@
                                 </span>
                             </div>
                             <div class="overflow-hidden transition-all text-tc_sm filter-content  ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                x-show="activeDate" x-cloak x-transition:enter="ease-out duration-300"
-                                x-transition:enter-start="opacity-0 scale-y-75"
-                                x-transition:enter-end="opacity-100 scale-y-100"
-                                x-transition:leave="ease-in duration-200"
-                                x-transition:leave-start="opacity-100 scale-y-100"
-                                x-transition:leave-end="opacity-0 scale-y-75">
+                                x-show="activeDate" x-cloak x-transition:enter="transition-all duration-300 ease-out"
+        x-transition:enter-start="opacity-0 max-h-0"
+        x-transition:enter-end="opacity-100 max-h-[10000px]"
+        x-transition:leave="transition-all duration-150 ease-in"
+        x-transition:leave-start="opacity-100 max-h-[10000px]"
+        x-transition:leave-end="opacity-0 max-h-0">
                                 <ul class="mt-4 date-list-wrapper space-y-6">
                                     @foreach ($monthLists as $key => $month)
                                         <li class="flex gap-3 items-center justify-between">
@@ -213,13 +213,13 @@
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="transition-all duration-300 ease-[cubic-bezier(0.5,0,0,1.25)] filter-content"
-                                x-show="activePrice" x-cloak x-transition:enter="ease-out duration-300"
-                                x-transition:enter-start="opacity-0 scale-y-75"
-                                x-transition:enter-end="opacity-100 scale-y-100"
-                                x-transition:leave="ease-in duration-200"
-                                x-transition:leave-start="opacity-100 scale-y-100"
-                                x-transition:leave-end="opacity-0 scale-y-75">
+                            <div class="transition-all  filter-content"
+                                x-show="activePrice" x-cloak x-transition:enter="transition-all duration-300 ease-out"
+        x-transition:enter-start="opacity-0 max-h-0"
+        x-transition:enter-end="opacity-100 max-h-[10000px]"
+        x-transition:leave="transition-all duration-150 ease-in"
+        x-transition:leave-start="opacity-100 max-h-[10000px]"
+        x-transition:leave-end="opacity-0 max-h-0">
                                 <ul class="mt-4 date-list-wrapper space-y-6">
                                     <div class="price-section mt-4">
                                         <div class="pr-[18px] pl-[7px]">
@@ -265,13 +265,13 @@
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="overflow-hidden filter-content transition-all duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                x-show="activeDestination" x-cloak x-transition:enter="ease-out duration-300"
-                                x-transition:enter-start="opacity-0 scale-y-75"
-                                x-transition:enter-end="opacity-100 scale-y-100"
-                                x-transition:leave="ease-in duration-200"
-                                x-transition:leave-start="opacity-100 scale-y-100"
-                                x-transition:leave-end="opacity-0 scale-y-75">
+                            <div class="overflow-hidden filter-content transition-all "
+                                x-show="activeDestination" x-cloak x-transition:enter="transition-all duration-300 ease-out"
+        x-transition:enter-start="opacity-0 max-h-0"
+        x-transition:enter-end="opacity-100 max-h-[10000px]"
+        x-transition:leave="transition-all duration-150 ease-in"
+        x-transition:leave-start="opacity-100 max-h-[10000px]"
+        x-transition:leave-end="opacity-0 max-h-0">
                                 <div class="mt-4 space-y-6 destination-list">
                                     @if (count($destinations))
                                         @foreach ($destinations as $destination)
@@ -345,13 +345,13 @@
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="overflow-hidden transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                x-show="activeActivities" x-cloak x-transition:enter="ease-out duration-300"
-                                x-transition:enter-start="opacity-0 scale-y-75"
-                                x-transition:enter-end="opacity-100 scale-y-100"
-                                x-transition:leave="ease-in duration-200"
-                                x-transition:leave-start="opacity-100 scale-y-100"
-                                x-transition:leave-end="opacity-0 scale-y-75">
+                            <div class="overflow-hidden  filter-content "
+                                x-show="activeActivities" x-cloak x-transition:enter="transition-all duration-300 ease-out"
+                                x-transition:enter-start="opacity-0 max-h-0"
+                                x-transition:enter-end="opacity-100 max-h-[10000px]"
+                                x-transition:leave="transition-all duration-150 ease-in"
+                                x-transition:leave-start="opacity-100 max-h-[10000px]"
+                                x-transition:leave-end="opacity-0 max-h-0">
                                 <div class="mt-4 space-y-6 activity-list">
                                     @php
                                         $activityLimit = 0;
@@ -438,13 +438,13 @@
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="overflow-hidden transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                x-show="activeDifficulty" x-cloak x-transition:enter="ease-out duration-300"
-                                x-transition:enter-start="opacity-0 scale-y-75"
-                                x-transition:enter-end="opacity-100 scale-y-100"
-                                x-transition:leave="ease-in duration-200"
-                                x-transition:leave-start="opacity-100 scale-y-100"
-                                x-transition:leave-end="opacity-0 scale-y-75">
+                            <div class="overflow-hidden  filter-content "
+                                x-show="activeDifficulty" x-cloak x-transition:enter="transition-all duration-300 ease-out"
+                                x-transition:enter-start="opacity-0 max-h-0"
+                                x-transition:enter-end="opacity-100 max-h-[10000px]"
+                                x-transition:leave="transition-all duration-150 ease-in"
+                                x-transition:leave-start="opacity-100 max-h-[10000px]"
+                                x-transition:leave-end="opacity-0 max-h-0">
                                 <div class="mt-4 space-y-6 difficulty-list">
                                     @foreach ($difficultyLevels as $difficultyLevel)
                                         <div class="flex items-center justify-between">
@@ -471,6 +471,60 @@
                                 </div>
                             </div>
                         </div>
+
+                        @foreach($tourCustomFilters as $customFilter)
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+                        @php
+                            $isCustomFilterAvailable = 'false';
+                        @endphp
+                        <div class="filter-item" x-data="{ activeCustomFilter: {{ $isCustomFilterAvailable }} }" x-cloak>
+                            <div class="flex items-center justify-between filter-toggle cursor-pointer"
+                                x-on:click="activeCustomFilter = !activeCustomFilter">
+                                <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
+                                    {{ $customFilter['title'] }}
+                                </strong>
+                                <span
+                                    class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
+                                    :class="activeCustomFilter ? 'rotate-0' : 'rotate-180'">
+                                    <x-svgs.ChevronDownSvg />
+                                </span>
+                            </div>
+                            <div class="overflow-hidden  filter-content "
+                                x-show="activeCustomFilter" x-cloak x-transition:enter="transition-all duration-300 ease-out"
+                                x-transition:enter-start="opacity-0 max-h-0"
+                                x-transition:enter-end="opacity-100 max-h-[10000px]"
+                                x-transition:leave="transition-all duration-150 ease-in"
+                                x-transition:leave-start="opacity-100 max-h-[10000px]"
+                                x-transition:leave-end="opacity-0 max-h-0">
+                                <div class="mt-4 space-y-6 difficulty-list">
+                                    @foreach ($customFilter['subCategories'] as $subCategory)
+                                        <div class="flex items-center justify-between">
+                                            <div class="inline-flex items-center">
+                                                <span class="inline-flex items-center">
+                                                    <input wire:model.live="customTourCategoryFilters"
+                                                        :key="{{ $subCategory['id'] }}"
+                                                        name="custom-tour-categories"
+                                                        value="{{ $subCategory['id'] }}"
+                                                        class="hidden simple-checkbox" type="checkbox"
+                                                        {{ $subCategory['id'] == ($params[$customFilter['slug']] ?? null) ? 'checked' : '' }}"
+                                                        id="{{ $subCategory['id'] }}" />
+                                                    <label for="{{ $subCategory['id'] }}"
+                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                </span>
+                                                <label for="{{ $subCategory['id'] }}"
+                                                    class="ml-3 text-tc_sm cursor-pointer">
+                                                    {{ $subCategory['title'] }}
+                                                </label>
+                                            </div>
+                                            <span class="text-tc_sm text-[rgb(var(--base-color-50))]">
+                                                {{ $subCategory['trips_count'] }}
+                                            </span>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                        @endforeach
                     </div>
                 </div>
 
@@ -491,8 +545,8 @@
                             </div>
                                 <select wire:change="setSorting($event.target.value)" aria-label="trip sorting"
                                     class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded hidden min-[1201px]:block max-w-[260px]">
-                                    <option value="created_at,desc"
-                                        {{ $sorting === 'created_at,desc' ? 'selected' : '' }}>
+                                    <option value="published_on,desc"
+                                        {{ $sorting === 'published_on,desc' ? 'selected' : '' }}>
                                         {{ $translations['Latest'] }}
                                     </option>
                                     <option value="name,asc" {{ $sorting === 'name,asc' ? 'selected' : '' }}>
@@ -528,7 +582,7 @@
                                     <span class="hidden sm:block">{{ $translations['Sort & Filter'] }}</span>
                                 </button>
                                 <div
-                                    class="pointer-events-none fixed mobile-filter-content inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full">
+                                    class="pointer-events-none fixed mobile-filter-content  right-0 top-0 min-h-screen h-full flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full">
                                     <div class="max-w-md w-screen pointer-events-auto">
                                         <div
                                             class="bg-[rgb(var(--white-color))] pb-9 px-5 shadow-xl h-full small-scroll overflow-y-auto">
@@ -574,14 +628,15 @@
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
-                                                <div class="overflow-hidden filter-content transition-all duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                                <div class="overflow-hidden filter-content"
                                                     x-show="activeDuration" x-cloak
-                                                    x-transition:enter="ease-out duration-300"
-                                                    x-transition:enter-start="opacity-0 scale-y-75"
-                                                    x-transition:enter-end="opacity-100 scale-y-100"
-                                                    x-transition:leave="ease-in duration-200"
-                                                    x-transition:leave-start="opacity-100 scale-y-100"
-                                                    x-transition:leave-end="opacity-0 scale-y-75">
+                                                    x-transition:enter="transition-all duration-300 ease-out"
+                                                    x-transition:enter-start="opacity-0 max-h-0"
+                                                    x-transition:enter-end="opacity-100 max-h-[10000px]"
+                                                    x-transition:leave="transition-all duration-150 ease-in"
+                                                    x-transition:leave-start="opacity-100 max-h-[10000px]"
+                                                    x-transition:leave-end="opacity-0 max-h-0"
+                                                    >
                                                     <div class="mt-4">
                                                         <div class="duration-section">
                                                             <div class="pr-[18px] pl-[7px]">
@@ -627,12 +682,8 @@
                                                 </div>
                                                 <div class="overflow-hidden transition-all duration-300 filter-content ease-[cubic-bezier (0.5,0,0,1.25)]"
                                                     x-show="activePrice" x-cloak
-                                                    x-transition:enter="ease-out duration-300"
-                                                    x-transition:enter-start="opacity-0 scale-y-75"
-                                                    x-transition:enter-end="opacity-100 scale-y-100"
-                                                    x-transition:leave="ease-in duration-200"
-                                                    x-transition:leave-start="opacity-100 scale-y-100"
-                                                    x-transition:leave-end="opacity-0 scale-y-75">
+                                                   
+                                                    >
                                                     <div class="price-section mt-4">
                                                         <div class="pr-[18px] pl-[7px]">
                                                             <div class="priceSlider"  wire:ignore></div>
@@ -681,12 +732,8 @@
                                                 </div>
                                                 <div class="overflow-hidden transition-all duration-300 filter-content ease-[cubic-bezier(0.5,0,0,1.25)]"
                                                     x-show="activeDestination" x-cloak
-                                                    x-transition:enter="ease-out duration-300"
-                                                    x-transition:enter-start="opacity-0 scale-y-75"
-                                                    x-transition:enter-end="opacity-100 scale-y-100"
-                                                    x-transition:leave="ease-in duration-200"
-                                                    x-transition:leave-start="opacity-100 scale-y-100"
-                                                    x-transition:leave-end="opacity-0 scale-y-75">
+                                                   
+                                                    >
                                                     <div class="mt-4 space-y-6 destination-list">
                                                         @if (count($destinations))
                                                             @foreach ($destinations as $destination)
@@ -774,14 +821,10 @@
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
-                                                <div class="overflow-hidden transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                                <div class="overflow-hidden transition-all filter-content "
                                                     x-show="activeActivities" x-cloak
-                                                    x-transition:enter="ease-out duration-300"
-                                                    x-transition:enter-start="opacity-0 scale-y-75"
-                                                    x-transition:enter-end="opacity-100 scale-y-100"
-                                                    x-transition:leave="ease-in duration-200"
-                                                    x-transition:leave-start="opacity-100 scale-y-100"
-                                                    x-transition:leave-end="opacity-0 scale-y-75">
+                                                   
+                                                    >
                                                     <div class="mt-4 space-y-6 activities-list">
                                                         @foreach ($activities as $activity)
                                                             <div class="flex items-center justify-between">
@@ -834,14 +877,10 @@
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
-                                                <div class="overflow-hidden transition-all text-tc_sm filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                                <div class="overflow-hidden transition-all text-tc_sm filter-content "
                                                     x-show="activeDate" x-cloak
-                                                    x-transition:enter="ease-out duration-300"
-                                                    x-transition:enter-start="opacity-0 scale-y-75"
-                                                    x-transition:enter-end="opacity-100 scale-y-100"
-                                                    x-transition:leave="ease-in duration-200"
-                                                    x-transition:leave-start="opacity-100 scale-y-100"
-                                                    x-transition:leave-end="opacity-0 scale-y-75">
+                                                   
+                                                    >
                                                     <ul class="mt-4 space-y-6 date-list">
                                                         @foreach ($monthLists as $key => $month)
                                                             <li class="flex gap-3 items-center">
@@ -882,14 +921,10 @@
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
-                                                <div class="overflow-hidden transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                                <div class="overflow-hidden transition-all filter-content "
                                                     x-show="activeDifficulty" x-cloak
-                                                    x-transition:enter="ease-out duration-300"
-                                                    x-transition:enter-start="opacity-0 scale-y-75"
-                                                    x-transition:enter-end="opacity-100 scale-y-100"
-                                                    x-transition:leave="ease-in duration-200"
-                                                    x-transition:leave-start="opacity-100 scale-y-100"
-                                                    x-transition:leave-end="opacity-0 scale-y-75">
+                                                   
+                                                    >
                                                     <div class="mt-4 space-y-6 difficulty-list">
                                                         @foreach ($difficultyLevels as $difficultyLevel)
                                                             <div class="flex items-center justify-between">
@@ -918,6 +953,59 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            @foreach($tourCustomFilters as $customFilter)
+                                            <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+                                            @php
+                                                $isCustomFilterAvailable = 'false';
+                                            @endphp
+                                            <div class="filter-item" x-data="{ activeCustomFilter: {{ $isCustomFilterAvailable }} }" x-cloak>
+                                                <div class="flex items-center justify-between filter-toggle cursor-pointer"
+                                                    x-on:click="activeCustomFilter = !activeCustomFilter">
+                                                    <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
+                                                        {{ $customFilter['title'] }}
+                                                    </strong>
+                                                    <span
+                                                        class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
+                                                        :class="activeCustomFilter ? 'rotate-0' : 'rotate-180'">
+                                                        <x-svgs.ChevronDownSvg />
+                                                    </span>
+                                                </div>
+                                                <div class="overflow-hidden transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                                    x-show="activeCustomFilter" x-cloak x-transition:enter="ease-out duration-300"
+                                                    x-transition:enter-start="opacity-0 scale-y-75"
+                                                    x-transition:enter-end="opacity-100 scale-y-100"
+                                                    x-transition:leave="ease-in duration-200"
+                                                    x-transition:leave-start="opacity-100 scale-y-100"
+                                                    x-transition:leave-end="opacity-0 scale-y-75">
+                                                    <div class="mt-4 space-y-6 difficulty-list">
+                                                        @foreach ($customFilter['subCategories'] as $subCategory)
+                                                            <div class="flex items-center justify-between">
+                                                                <div class="inline-flex items-center">
+                                                                    <span class="inline-flex items-center">
+                                                                        <input wire:model.live="customTourCategoryFilters"
+                                                                            :key="{{ $subCategory['id'] }}"
+                                                                            name="custom-tour-categories"
+                                                                            value="{{ $subCategory['id'] }}"
+                                                                            class="hidden simple-checkbox" type="checkbox"
+                                                                            {{ $subCategory['id'] == ($params[$customFilter['slug']] ?? null) ? 'checked' : '' }}"
+                                                                            id="{{ $subCategory['id'] }}" />
+                                                                        <label for="{{ $subCategory['id'] }}"
+                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                    </span>
+                                                                    <label for="{{ $subCategory['id'] }}"
+                                                                        class="ml-3 text-tc_sm cursor-pointer">
+                                                                        {{ $subCategory['title'] }}
+                                                                    </label>
+                                                                </div>
+                                                                <span class="text-tc_sm text-[rgb(var(--base-color-50))]">
+                                                                    {{ $subCategory['trips_count'] }}
+                                                                </span>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            @endforeach
                                         </div>
                                     </div>
                                 </div>
@@ -926,8 +1014,8 @@
                             @if ($trips->total() > 0)
                                 <select wire:change="setSorting($event.target.value)" aria-label="trip sorting"
                                     class="sass-ui trip-filter text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl block lg:hidden max-w-[260px]">
-                                    <option value="created_at,desc"
-                                        {{ $sorting === 'created_at,desc' ? 'selected' : '' }}>
+                                    <option value="published_on,desc"
+                                        {{ $sorting === 'published_on,desc' ? 'selected' : '' }}>
                                         {{ $translations['Latest'] }}
                                     </option>
                                     <option value="name,asc" {{ $sorting === 'name,asc' ? 'selected' : '' }}>
@@ -972,10 +1060,10 @@
                             <div
                                 class="mt-4 space-y-6 shadow-2 tour-list-wrapper bg-[rgb(var(--white-color))] py-6 rounded-3xl">
                                 @foreach ($trips as $index => $trip)
-                                    <div class="bg-[rgb(var(--white-color))] tour-list-item">
+                                    <div class="bg-[rgb(var(--white-color))] tour-list-item ">
                                         <div class="px-6">
-                                            <div class="flex md:flex-row flex-col gap-6">
-                                                <div class="relative md:max-w-[321px] w-full">
+                                            <div class="flex tablet-md:flex-row flex-col gap-6">
+                                                <div class="relative tablet-md:max-w-[321px] w-full">
                                                     @if ($trip->tour_label)
                                                         <div class="absolute top-2 right-2 bg-[#FF754C] px-2.5 py-[5px] rounded-full tour-label z-10 max-w-[calc(100%-120px)]">
                                                             <div
@@ -1001,7 +1089,7 @@
                                                                             data-te-target="#carouselExampleCaptions{{ $trip->id }}"
                                                                             data-te-slide-to="{{ $loop->index }}"
                                                                             data-te-carousel-active
-                                                                            class="mx-[3px] box-content rounded-full h-3 w-3 flex-initial cursor-pointer bg-[#ffffff] hover:opacity-100 opacity-60 bg-clip-padding p-0 -indent-[999px] transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none"
+                                                                            class="m-[3px] box-content rounded-full h-3 w-3 flex-initial cursor-pointer bg-[#ffffff] hover:opacity-100 opacity-60 bg-clip-padding p-0 -indent-[999px] transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none"
                                                                             aria-current="{{ $loop->index < 1 ? 'true' : 'false' }}"
                                                                             aria-label="Slide {{ $loop->index + 1 }}"></button>
                                                                     @endforeach
@@ -1010,7 +1098,7 @@
 
                                                             <!--Carousel items-->
                                                             <div
-                                                                class="relative w-full  after:clear-both after:block after:content-['']">
+                                                                class="relative w-full overflow-hidden after:clear-both after:block after:content-['']">
                                                                 @foreach ($trip->galleries as $image)
                                                                     <div class="relative rounded-2xl float-left -mr-[100%] w-full !transform-none {{ $loop->index > 0 ? 'opacity-0' : '' }} transition-opacity duration-[600ms] ease-in-out motion-reduce:transition-none"
                                                                         {{ $loop->index < 1 ? 'data-te-carousel-active' : '' }}
@@ -1040,7 +1128,7 @@
                                                             @if ($trip->galleries->count() > 1)
                                                                 <!--Carousel controls - prev item-->
                                                                 <button
-                                                                    class="absolute outline-none bottom-0 btn-prev opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 left-0 top-0 z-[1] flex w-[15%] text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:outline-none focus:no-underline focus:outline-none motion-reduce:transition-none"
+                                                                    class="absolute outline-none bottom-0 btn-prev invisible group-hover:visible opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 left-0 top-0 z-[1] flex w-[15%] text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:outline-none focus:no-underline focus:outline-none motion-reduce:transition-none"
                                                                     type="button"
                                                                     data-te-target="#carouselExampleCaptions{{ $trip->id }}"
                                                                     data-te-slide="prev">
@@ -1055,7 +1143,7 @@
                                                                 </button>
                                                                 <!--Carousel controls - next item-->
                                                                 <button
-                                                                    class="absolute outline-none bottom-0 btn-next opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 right-0 text-[rgb(var(--base-color-100)] hover:text-[rgb(var(--primary-color-100))] top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center !bg-transparent transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:opacity-90 hover:outline-none focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+                                                                    class="absolute outline-none bottom-0 btn-next invisible group-hover:visible opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 right-0 text-[rgb(var(--base-color-100)] hover:text-[rgb(var(--primary-color-100))] top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center !bg-transparent transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:opacity-90 hover:outline-none focus:no-underline  focus:outline-none motion-reduce:transition-none"
                                                                     type="button"
                                                                     data-te-target="#carouselExampleCaptions{{ $trip->id }}"
                                                                     data-te-slide="next">
@@ -1103,7 +1191,7 @@
                                                     @endif
                                                 </div>
 
-                                                <div class="md:max-w-[330px] flex-1">
+                                                <div class=" flex-1">
                                                     <h2 class="text-tc_2xl tour-title">
                                                         <a href="{{ "/$seoTripSlug/$trip->slug/" }}"
                                                             aria-label="{{ $trip->name }}"
@@ -1134,7 +1222,7 @@
 
                                                         @if ($trip->difficultyLevel && $show_difficulty_level)
                                                             <div
-                                                                class="flex max-[767px]:justify-between difficulty-wrapper">
+                                                                class="flex max-[991px]:justify-between difficulty-wrapper">
                                                                 <strong
                                                                     class="font-semibold flex-[0_0_110px] title text-tc_xs">
                                                                     {{ $translations['Difficulty'] }}:
@@ -1163,7 +1251,7 @@
 
                                                         @if ($trip->age_range && $show_age_range_info)
                                                             <div
-                                                                class="flex max-[767px]:justify-between age-range-wrapper text-tc_xs">
+                                                                class="flex max-[991px]:justify-between age-range-wrapper text-tc_xs">
                                                                 <strong class="font-semibold title flex-[0_0_110px]">
                                                                     {{ $translations['Age Range'] }}:
                                                                 </strong>
@@ -1173,9 +1261,14 @@
                                                                 </span>
                                                             </div>
                                                         @endif
+
+                                                        @if ($trip->customCategory->count() > 0)
+                                                            
+                                                            <x-custom-tour-category :categories="$trip->customCategory"  :tripId="$trip->id"  />
+                                                        @endif
                                                     </div>
                                                 </div>
-                                                <div class="md:max-w-[225px] w-full">
+                                                <div class="tablet-md:max-w-[225px] ">
                                                     @if ($trip->defaultPrice && ($trip->duration_value_day || $trip->hours || $trip->minutes))
                                                         <div class="flex justify-between gap-2 tour-price">
                                                             <div class="flex-1">
@@ -1187,7 +1280,7 @@
                                                                     <strong
                                                                         class="text-tc_sm actual-price text-[rgb(var(--base-color-100))] mb-2">
                                                                         @if ($trip->defaultPrice !== null && $trip->duration_value_day)
-                                                                        @php $pricePerDay = ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) @endphp
+                                                                        @php $pricePerDay = ($trip->defaultPrice->selling_price / $trip->duration_value_day) @endphp
                                                                         {{ formatCurrency($pricePerDay) }}
                                                                             {{-- {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }} --}}
                                                                         @endif
@@ -1217,7 +1310,7 @@
                                                             </div>
 
                                                             <div
-                                                                class="md:max-w-[120px] price-info md:w-full md:text-right">
+                                                                class="tablet-md:max-w-[120px] price-info  tablet-md:text-right">
                                                                 @if ($trip->defaultPrice->crossed_price)
                                                                     <p
                                                                         class="text-tc_xs cross-price text-[rgb(var(--base-color-100))]">
@@ -1253,7 +1346,7 @@
                                                     @endif
 
                                                     <x-button
-                                                        class="mt-4 block view-detail py-2.5 tour-btn text-center"
+                                                        class="mt-4 block view-detail px-6 py-2.5 tour-btn text-center"
                                                         link="true" href='{{ "/$seoTripSlug/$trip->slug/" }}'>
                                                         {{ $translations['View Details'] }}
                                                     </x-button>
@@ -1330,7 +1423,7 @@
         window.calculateSavingPercentage = function(firstPrice, SecondPrice) {
             if (firstPrice && SecondPrice) {
                 if (roundOffDiscount === 1) {
-                    return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
+                    return Math.round(((firstPrice - SecondPrice) / firstPrice) * 100);
                 }
                 return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
             }
@@ -1401,11 +1494,13 @@
                     const mobileFilterContent = mobileFilterToggle.nextElementSibling;
                     mobileFilterContent.classList.remove('translate-x-full');
                     mobileFilterContent.classList.add('translate-x-0');
+                    document.body.style.overflow = 'hidden';
                 },
                 removeMobileFilter: function(removemMobileFilter) {
                     const mobileFilterContent = removemMobileFilter.parentElement.closest('.mobile-filter-content');
                     mobileFilterContent.classList.remove('translate-x-0');
                     mobileFilterContent.classList.add('translate-x-full');
+                    document.body.style.overflow = '';
                 }
             };
 

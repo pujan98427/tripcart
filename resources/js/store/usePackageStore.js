@@ -1,7 +1,8 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
-import { fetchPackages, fetchPackageType, getCurrency, getDepositAmount } from "@/services/trip";
+import { fetchPackages, fetchTripPriceOtherInfo, getDepositAmount } from "@/services/trip";
 import { getFeature } from "@/services/features";
+import { useTripStore } from "@/store/useTripStore.js";
 
 export const usePackageStore = defineStore("package", () => {
     // State
@@ -35,15 +36,14 @@ export const usePackageStore = defineStore("package", () => {
     };
 
     const initializePackageType = async (tripSlug) => {
-        if (packageType.value) {
-            return;
-        }
-        const response = await fetchPackageType(tripSlug);
-        // Check if trip has multiple packages
-        if (response.data.data.type === "multiple") {
-            packageType.value = "multiple";
-        } else {
-            packageType.value = "single";
+        // if (packageType.value) {
+        //     return;
+        // }
+        const response = await fetchTripPriceOtherInfo(tripSlug);
+        if (response.status === 200){
+            packageType.value = response.data.data.type;
+            const tripStore = useTripStore();
+            tripStore.setPrimaryPriceCategorySlug(response.data.data.primary_trip_price_category_slug);
         }
     };
 

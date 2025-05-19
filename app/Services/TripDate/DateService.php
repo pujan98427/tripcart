@@ -12,6 +12,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 
 class DateService extends RepeatDateService
@@ -36,8 +37,8 @@ class DateService extends RepeatDateService
             ->where('id', $id)
             ->first();
 
-        //for multiple packages, get the default package id
-        $tripDefaultPackageId = $trip->packages->where('is_default', 1)->first()?->id ?? null;
+        //for multiple packages, get the default package id or the first package id
+        $tripDefaultPackageId = $trip->packages->where('is_default', 1)->first()?->id ?? $trip->packages->first()?->id;
 
         static::$tripDefaultPrice = TripPrice::with("groupDiscounts")
             ->where('trip_id', $id)
@@ -45,20 +46,31 @@ class DateService extends RepeatDateService
             ->where('trip_package_id', $tripDefaultPackageId)
             ->first();
 
+        $prefix = Config::get('database.connections.' . \config('database.default') . '.prefix');
+
         $dates = TripDate::query()
             ->with([
-                'prices.groupDiscounts',
                 'timeSlot',
-                'prices.priceCategory',
-                'prices.tripPackage:id,slug',
+                'prices' => function ($query) use ($trip, $prefix) {
+                    $query->join('trip_price_categories', 'trip_date_prices.trip_price_category_id', '=', 'trip_price_categories.id')
+                        ->select('trip_date_prices.*')
+                        ->orderByRaw("CASE WHEN ${prefix}trip_date_prices.trip_price_category_id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
+                        ->orderByDesc('trip_price_categories.created_at')
+                        ->with('groupDiscounts', 'priceCategory', 'tripPackage:id,slug');
+                },
                 'trip:id,slug,type,package_type',
                 'trip.defaultCategoryPrice',
-                'defaultCategoryPrice:id,selling_price,crossed_price,group_discount_type,trip_date_id',
-                'defaultCategoryPrice.groupDiscounts:id,price,group_name',
             ])
             ->where('trip_id', $id)
             ->where('starting_at', '<=', now()->addMonths(config('travel-saas-agent.trip_date_allowed_months')))
             ->get();
+
+        $primaryCategoryId = $trip->primary_trip_price_category_id;
+
+//        assign default price for each date based on price category
+        $dates->each(function ($tripDate) use ($primaryCategoryId) {
+            $tripDate->defaultCategoryPrice = $tripDate->prices->firstWhere('trip_price_category_id', $primaryCategoryId);
+        });
 
 //        static::$dates = $dates;
 
@@ -165,14 +177,14 @@ class DateService extends RepeatDateService
 
 
         // Process each date
-        $dates->each(function ($date) use (&$expandedDates, &$hasGroupDiscount, $bufferDate, $dates) {
+        $dates->each(function ($date) use (&$expandedDates, &$hasGroupDiscount, $bufferDate, $dates, $trip) {
             // Check for group discounts
             if (!$hasGroupDiscount) {
                 $hasGroupDiscount = $date->prices->contains(function ($price) {
                     return $price->groupDiscounts->isNotEmpty();
                 });
             }
-            $dateProcessor = static::provisionDatePrice($date);
+            $dateProcessor = static::provisionDatePrice($trip, $date);
 //            static::$dateAvailableBookingCount = DB::table('trip_booking_status')
 //                ->where([
 //                    'trip_id' => $date->trip_id,

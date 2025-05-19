@@ -12,6 +12,9 @@ use App\Http\Resources\Trip\TripResource;
 use App\Http\Resources\Trip\TripRoomSettingResource;
 use App\Http\Resources\Trip\TripSingleResource;
 use App\Models\CustomTourTab;
+use App\Models\AgencyNavigation;
+use App\Models\AgencyNavigationMenu;
+use App\Models\CustomTourSubCategory;
 use App\Models\DifficultyLevel;
 use App\Models\ExtraService;
 use App\Models\Gallery;
@@ -50,7 +53,7 @@ class TripController extends Controller
         $tripCount = Trip::where('agency_id', userAgency('id'))->where('initial_factory', 0)->count();
 
         if ($tripCount >= 1 && $tripCount < 2 && !userAgency()->setup_widget_complete) {
-            $brevo = new BrevoService(config('travel-sass.trip_cart_user_list_id'));
+            $brevo = new BrevoService(intval(config('travel-sass.trip_cart_user_list_id')));
             $agency = userAgency();
             $res = $brevo->updateTourStatus($agency->user->email);
         }
@@ -109,6 +112,13 @@ class TripController extends Controller
             $seo = userAgency()->seo;
 
             BulkImportRedirectionService::addNewRediretcion($trip->slug, $validatedData['slug'], $seo->trip);
+            //check in menu table if the menu is using the old slug and update it
+            $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
+            $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug','like' ,"%$trip->slug%")->get();
+            foreach ($navigationMenu as $menu) {
+                $menu->initial_slug = "/tour".'/'.$validatedData['slug'];
+                $menu->save();
+            }
         }
         try {
             //            if ($request->filled('slug')) {
@@ -121,6 +131,9 @@ class TripController extends Controller
             //            }
             $validatedData['slug']         = $request->slug;
             $validatedData['is_published'] = booleanValToNum($request->is_published);
+            if ($validatedData['is_published'] == 1 && $trip->published_on == null) {
+                $validatedData['published_on'] = now();
+            }
             if ($request->has('destinations')) {
                 $destinations = json_decode($request->destinations, true, 512, JSON_THROW_ON_ERROR);
                 if (count($destinations)) {
@@ -211,6 +224,7 @@ class TripController extends Controller
                     $validatedData['difficulty_level_id'] = $difficulty->id;
                 }
             }
+            $validatedData['is_sticky']       = $request->has('is_sticky') ? $request->is_sticky : false;
             $validatedData['initial_factory'] = false;
             $validatedData['age_range']       = json_decode(
                 $request->age_range,
@@ -219,6 +233,13 @@ class TripController extends Controller
                 JSON_THROW_ON_ERROR
             );
             $trip->update($validatedData);
+            if ($request->has('custom_category')) {
+                $categoryIds = json_decode($request->custom_category, true);
+                $validCategoryIds = CustomTourSubCategory::whereHas('customTourCategory', function ($query) {
+                    $query->where('agency_id', userAgency('id'));
+                })->whereIn('id', $categoryIds)->pluck('id')->toArray();
+                $trip->customCategory()->sync($validCategoryIds);
+            }
             $this->redisService->flushAll('homepage-activities-list');
             $this->redisService->flushAll('homepage-post-list');
             $this->redisService->flushAll('homepage-destination-list');

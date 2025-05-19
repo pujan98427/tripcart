@@ -22,6 +22,7 @@ defineEmits(['update:modelValue']);
         :placeholder="props.placeholder"
         v-bind="$attrs"
         :value="props.modelValue"
+        autocomplete="off"
         @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
     />
 </template>

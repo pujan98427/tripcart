@@ -66,6 +66,8 @@ class TripSummary extends Component
     public $fullPaymentDiscountValue = 0;
     public $fullPaymentDiscountPercent = 0;
     public $fullPaymentDiscountApplied = false;
+    public $trip_package_id = null;
+    public $paymentGateway = null;
 
     public function mount(
         Trip $trip,
@@ -105,10 +107,22 @@ class TripSummary extends Component
         $this->currency        = $currency;
         $this->bookingFee      = $bookingFee;
         $this->generateInitialPrice();
+
+
         if ($oldData && $oldData['category']) {
-            foreach ($oldData['category'] as $category) {
-                for ($i = 0; $i < $category['quantity']; $i++) {
-                    $this->updateTravelerCount($category['category']);
+            foreach ($oldData['category'] as $index => $category) {
+                if ($index == 0) {
+                    if ($category['quantity'] > 1) {
+                        for ($i = 1; $i < $category['quantity']; $i++) {
+                            $this->updateTravelerCount($category['category']);
+                        }
+                    } else {
+                        $this->updateTravelerCount($categories[0]['id'], 'update');
+                    }
+                } else {
+                    for ($i = 0; $i < $category['quantity']; $i++) {
+                        $this->updateTravelerCount($category['category']);
+                    }
                 }
             }
         } else {
@@ -134,18 +148,36 @@ class TripSummary extends Component
             $this->applyDiscountCoupon();
         }
 
+        if (!$this->paymentGateway) {
+            $this->updateDefaultPaymentGatewayConsent();
+        }
+    }
+
+    public function updateDefaultPaymentGatewayConsent()
+    {
         $defaultPaymentGateway = GatewayMethodConset::with('paymentGateway')->where('agency_id', agency('id'))->where('is_default', 1)->first();
         if ($defaultPaymentGateway) {
             $defaultPaymentGatewayType = $defaultPaymentGateway->paymentGateway->type;
+            $this->paymentGateway = $defaultPaymentGatewayType->name;
             if ($defaultPaymentGatewayType->name !== 'BOOK_NOW_AND_PAY_LATER') {
                 $this->dispatch('update-full-payment-discount', 'full');
             }
         }
     }
 
+    #[On('update-payment-gateway')]
+    public function updatePaymentGateway($type)
+    {
+        $this->paymentGateway = $type;
+    }
+
     #[On('update-traveller-count')] public function updateTravelerCount(int $id, string $type = 'add'): void
     {
+        if (!$this->paymentGateway) {
+            $this->updateDefaultPaymentGatewayConsent();
+        }
         $this->dispatch('update-deposit-amount');
+        $this->dispatch('update-full-payment-discount', 'full', $this->paymentGateway ?? null, true);
 
         if ($type === 'update') {
             if (isset($this->params["group_size"])) {
@@ -200,6 +232,8 @@ class TripSummary extends Component
             }
         }
         $this->dispatch('update-deposit-amount');
+        $this->dispatch('update-full-payment-discount', 'full', $this->paymentGateway ?? null, true);
+        $this->applyDiscountCoupon();
     }
 
     #[On('update-total-rooms')] public function updateTripRoomPrice(array $trip_rooms): void
@@ -218,6 +252,8 @@ class TripSummary extends Component
             }
         }
         $this->dispatch('update-deposit-amount');
+        $this->dispatch('update-full-payment-discount', 'full', null, true);
+        $this->applyDiscountCoupon();
     }
 
     #[Computed] public function totalTraveller(): int
@@ -267,6 +303,7 @@ class TripSummary extends Component
     #[Computed]
     public function travellerBookingFee(): int
     {
+        $this->bookingFeePrice = 0;
         if (!$this->bookingFee || ($this->bookingFee && $this->bookingFee->show_booking_fee == false)) {
             return 0;
         }
@@ -275,8 +312,16 @@ class TripSummary extends Component
 
     #[Computed] public function travellerTotalGrandPrice(): int
     {
-        $total = $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->travellerBookingFee + $this->tripRoomPriceTotal;
-        $this->dispatch('totalPriceCalculated', $total);
+        if ($this->partialPayment) {
+            $this->fullPaymentDiscountValue = 0;
+        }
+        $total = $this->actualSubTotal() - $this->fullPaymentDiscountValue - $this->couponDiscount + $this->travellerBookingFee();
+
+        if ($this->partialPayment) {
+            $this->dispatch('payingAmount', $this->depositAmount());
+        } else {
+            $this->dispatch('payingAmount', $total);
+        }
         return $total;
     }
 
@@ -289,6 +334,9 @@ class TripSummary extends Component
             $tripPackage = $this->trip->packages->where('slug', $this->params['pkg'])->first();
             if ($tripPackage) {
                 $datePrices = $datePrices->where('trip_package_id', $tripPackage->id);
+                $this->dateWithPrice->prices = $datePrices;
+                $this->trip->prices = $this->trip->prices->where('trip_package_id', $tripPackage->id);
+                $this->trip_package_id = $tripPackage->id;
                 $this->tripPackageName = $tripPackage->name;
             }
         }
@@ -393,38 +441,45 @@ class TripSummary extends Component
     }
 
     #[On('update-full-payment-discount')]
-    public function updateFullPaymentDiscount($paymentOption = 'full', $paymentMethod = null)
+    public function updateFullPaymentDiscount($paymentOption = 'full', $paymentMethod = null, $nextUpdate = false)
     {
-
         $agency = agency();
+        $agencyUsages = agencyUsages($agency->id);
+        $depositPayment = data_get($agencyUsages, 'deposit_payment');
         $discountOnFullValue = $agency->discount_on_full_payment_value;
-        $discount = ceil($this->travellerTotalPrice * ($discountOnFullValue / 100));
-
-        if (!$agency->discount_on_full_payment) {
+        // get the discount on subtotal price
+        $discount = ceil($this->actualSubTotal() * ($discountOnFullValue / 100));
+        if (!$agency->discount_on_full_payment || !$depositPayment) {
             return;
         }
 
-        if ($paymentMethod === 'book_now_and_pay_later') {
+        // checking all the possible values for book now and pay later
+        if (in_array($paymentMethod, ['book_now_and_pay_later', 'BOOK_NOW_AND_PAY_LATER']) || in_array($this->paymentGateway, ['book_now_and_pay_later', 'BOOK_NOW_AND_PAY_LATER'])) {
             if ($this->fullPaymentDiscountApplied) {
-                $this->travellerDiscount = $this->travellerDiscount - $this->fullPaymentDiscountValue;
                 $this->fullPaymentDiscountApplied = false;
+                $this->fullPaymentDiscountValue = 0;
+                $this->fullPaymentDiscountPercent = 0;
             }
             return;
         }
 
         if ($paymentOption === 'partial') {
             if ($this->fullPaymentDiscountApplied) {
-                $this->travellerDiscount = $this->travellerDiscount - $this->fullPaymentDiscountValue;
                 $this->fullPaymentDiscountApplied = false;
             }
         }
-        if ($paymentOption === 'full') {
+        if ($paymentOption === 'full' && !$this->partialPayment) {
             if ($this->fullPaymentDiscountApplied) {
+                if($this->fullPaymentDiscountValue !== $discount && $nextUpdate){
+                    $this->fullPaymentDiscountValue = $discount;
+                    $this->fullPaymentDiscountPercent = $discountOnFullValue;
+                    $this->fullPaymentDiscountApplied = true;
+                    $this->dispatch('update-discount-on-full-payment', $this->fullPaymentDiscountValue);
+                }
                 return;
             }
             $this->fullPaymentDiscountValue = $discount;
             $this->fullPaymentDiscountPercent = $discountOnFullValue;
-            $this->travellerDiscount = $this->travellerDiscount + $discount;
             $this->fullPaymentDiscountApplied = true;
             $this->dispatch('update-discount-on-full-payment', $this->fullPaymentDiscountValue);
         }
@@ -493,24 +548,24 @@ class TripSummary extends Component
             } else {
                 if ($value) {
                     $this->selectedCoupon = json_encode(new CouponResource($coupon));
+                    $totalPrice = $this->actualSubTotal();
 
                     if ($coupon->value_type === 'percentage') {
-                        $discount = $this->travellerTotalPrice * ($value / 100);
+                        $discount = $totalPrice * ($value / 100);
                     } elseif ($coupon->value_type === 'fixed') {
                         $discount = $value;
                     } else {
                         $discount = 0;
                     }
 
-                    /**
-                     * Add coupon discount to travellerDiscount
-                     */
+                    // Just setting the coupon discount
                     $this->couponDiscount = ceil($discount);
-                    $this->travellerDiscount = $this->travellerDiscount + $this->couponDiscount;
                     $this->couponAlertMessage = null;
 
-                    // Dispatch event to fill input on checkout page
-                    $this->dispatch('coupon-applied', ['coupon_code' => $this->couponCode, 'coupon_discount' => $this->couponDiscount]);
+                    $this->dispatch('coupon-applied', [
+                        'coupon_code' => $this->couponCode, 
+                        'coupon_discount' => $this->couponDiscount
+                    ]);
                 } else {
                     $this->couponAlertMessage = 'The coupon code is invalid.';
                 }
@@ -522,24 +577,24 @@ class TripSummary extends Component
 
     public function removeCoupon()
     {
-        // Ensure the travellerDiscount is reduced by the couponDiscount value
-        $this->travellerDiscount -= $this->couponDiscount;
-
-        // Reset coupon-related variables
         $this->selectedCoupon = null;
         $this->couponDiscount = 0;
         $this->couponCode = '';
 
-        // Recalculate total values to ensure no discrepancy
         $this->generateSubtotalAndDiscount();
     }
 
-    // public function calculateFullPaymentDiscount()
-    // {
-    //     $agency = agency();
-    //     $fullPaymentDiscount = $agency->discount_on_full_payment_value;
-    //     if ($agency->discount_on_full_payment) {
-    //         $this->fullPaymentDiscountValue = $this->travellerTotalPrice * ($fullPaymentDiscount / 100);
-    //     }
-    // }
+    /**
+     * Actual subtotal: get the total price of traveller, extra service, trip room and booking fee
+     */
+    #[Computed]
+    public function actualSubTotal($showInFrontend = false)
+    {
+        $subTotal = 0;
+        $subTotal = $this->travellerSubtotal + $this->extraServiceSubtotal + $this->tripRoomPriceTotal - $this->travellerDiscount;
+        if($showInFrontend){
+            return $subTotal + $this->travellerBookingFee();
+        }
+        return $subTotal;
+    }
 }

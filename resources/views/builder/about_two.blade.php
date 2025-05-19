@@ -23,12 +23,17 @@
     }
 </style>
 
-@if ($style_settings && $style_settings[3] && $style_settings[3]->value)
+@if ($style_settings && $style_settings[7] && $style_settings[7]->value)
     <style>
-        {{ $style_settings[3]->value }}
+        {{ $style_settings[7]->value }}
     </style>
 @endif
-
+@php
+    $animation = $style_settings && $style_settings[3] && $style_settings[3]->value ? $style_settings[3]->value : "none";
+    $animationSpeed = $style_settings && $style_settings[4] && $style_settings[4]->value ? $style_settings[4]->value : "slow";
+    $animationDelay = $style_settings && $style_settings[5] && $style_settings[5]->value ? floatval($style_settings[5]->value) : 0;
+    $imageAnimation = $style_settings && $style_settings[6] && $style_settings[6]->value ? $style_settings[6]->value : "none";
+@endphp
 <div
     id="userBlockLayout-{{ $componentIndex }}"
     class="m-[var(--section-spacing)] relative about-section"
@@ -36,12 +41,13 @@
 >
     <div class="bg-primary-10 mx-5 rounded-[32px] py-6 md:py-14">
         <div
-            class="container-1320 mx-auto flex items-center about-section-alignment flex-col md:flex-row gap-10 md:gap-24"
+            class="container-1320 mx-auto flex items-center about-section-alignment flex-col md:flex-row gap-10 lg:gap-24"
         >
             <div class="flex-1">
                 @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
                     <h2
-                        class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title"
+                        class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                        @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*0 }}ms;" @endif
                     >
                         {{ $layout_settings[3]->value }}
                     </h2>
@@ -49,23 +55,29 @@
 
              
                     @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-                        <p class="mt-6 about-description textarea-content">
+                        <p class="mt-6 text-tc_sm md:[font-size:var(--descriptionFontSize,18px)] about-description textarea-content {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                        @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*1 }}ms;" @endif
+                        >
                             {!! nl2br(e($layout_settings[4]->value)) !!}
                         </p>
                     @endif
                 
                 @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
-                    <x-button
-                        link="true"
-                        href="{{$layout_settings && $layout_settings[6] && $layout_settings[6]->value ? $layout_settings[6]->value :'javascript:void(0);'}}"
-                        outline="{{$style_settings && $style_settings[1] && $style_settings[1]->value && $style_settings[1]->value == 'ghost'}}"
-                        class="inline-block mt-10 py-3.5 px-6 section-btn"
-                    >
-                        {{ $layout_settings[5]->value }}
-                    </x-button>
+                    @if ($animation != 'none') <div class="{{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}" @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*2 }}ms;" @endif> @endif
+                        <x-button
+                            link="true"
+                            href="{{$layout_settings && $layout_settings[6] && $layout_settings[6]->value ? $layout_settings[6]->value :'javascript:void(0);'}}"
+                            outline="{{$style_settings && $style_settings[1] && $style_settings[1]->value && $style_settings[1]->value == 'ghost'}}"
+                            class="inline-block mt-10 py-3.5 px-6 section-btn"
+                        >
+                            {{ $layout_settings[5]->value }}
+                        </x-button>
+                    @if ($animation != 'none') </div> @endif
                 @endif
             </div>
-            <figure class="md:basis-[561px] thumbnail">
+            <figure class="md:max-w-[572px] flex-1 thumbnail-wrapper {{ $imageAnimation == 'none' ? '' : $imageAnimation . '-animation' }} {{ $imageAnimation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+            @if ($imageAnimation != 'none') style="--animation-delay: {{ $animationDelay }}ms;" @endif
+            >
                 @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
                     <img
                         loading="lazy"

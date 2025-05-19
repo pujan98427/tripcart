@@ -13,7 +13,8 @@ import { useCurrencyStore } from "@/store/currency.store";
 import { createToaster } from "@/toast";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { AgencyCurrency } from "@/services/currency/type";
-
+import { ExchangeRate } from "@/services/currency/type";
+import Subdued from "@/components/Subdued.vue";
 const props = defineProps<{ agencyCurrency: AgencyCurrency }>();
 const agencyCurrency = ref<AgencyCurrency>(props.agencyCurrency);
 const oldProviderId = ref(null);
@@ -56,12 +57,18 @@ const setAgencyCurrency = async () => {
     agencyCurrency.value = responseData.agency_currency;
 };
 
+const arrangeExchangeRates = (newRates: ExchangeRate[]) => {
+    agencyCurrency.value.exchange_rate = newRates;
+};
+
+
 const updateRates = async () => {
     try {
         updatingRatesLoading.value = true;
         const response = await currencyStore.dispatchUpdateRates();
         const responseData = await currencyStore.dispatchGetCurrency();
         agencyCurrency.value = responseData.agency_currency;
+        agencyCurrency.value.exchange_rate_base_currency_id = agencyCurrency.value.currency_id;
         toast.success(response.message);
     } catch (error) {
         toast.error(error.response.data.message);
@@ -365,37 +372,45 @@ onMounted(() => {
             </div>
             <div class="border-t border-base-20 mt-7 mb-8"></div>
             <div class="space-y-5 max-w-[1139px] mx-auto px-8">
+                <AlertBox v-if="(agencyCurrency.exchange_rate_base_currency_id != null) && (agencyCurrency.exchange_rate_base_currency_id != agencyCurrency.currency_id)">Since you have updated the default currency, please click on the "Update Rates" button to refresh the currency conversion values.</AlertBox>
+
                 <div class="flex items-center justify-between flex-wrap gap-4">
                     <h3 class="text-base-100 font-semibold">
                         Manage Currencies
                     </h3>
-                    <div
-                        class="flex items-center gap-[60px] rounded-lg border border-primary-100 py-1 pl-4 pr-1"
-                    >
-                        <span class="text-sm text-base-100 leading-6"
-                            ><b>Last Updated:</b>
-                            {{ agencyCurrency.last_updated_at }}</span
+                    <div>
+                        <div
+                            class="flex items-center justify-between gap-[60px] rounded-lg border border-primary-100 py-1 pl-4 pr-1"
                         >
-                        <Button
-                            class="flex items-center gap-2 leading-4"
-                            @click="updateRates"
-                        >
-                            <SpinnerSvg1
-                                class="w-4 h-4"
-                                v-if="updatingRatesLoading"
-                            />
-                            <RefreshSvg class="w-4 h-4" v-else />
-                            Update Rates
-                        </Button>
+                            <span class="text-sm text-base-100 leading-6"
+                                ><b>Last Updated:</b>
+                                {{ agencyCurrency.last_updated_at }}</span
+                            >
+                            <Button
+                                class="flex items-center gap-2 leading-4"
+                                @click="updateRates"
+                            >
+                                <SpinnerSvg1
+                                    class="w-4 h-4"
+                                    v-if="updatingRatesLoading"
+                                />
+                                <RefreshSvg class="w-4 h-4" v-else />
+                                Update Rates
+                            </Button>
+                        </div>
+                        <Subdued>
+                            To view the latest currencies and their rates, just hit the 'Update Rates' button!
+                        </Subdued>
                     </div>
                 </div>
                 <CurrenciesTable
                     :exchangeRate="agencyCurrency.exchange_rate"
                     @currency-reset="setAgencyCurrency"
+                    @update:exchange-rate="arrangeExchangeRates"
                 />
             </div>
             <div
-                class="mt-7 sticky bottom-0 left-0 z-[9998] bg-white shadow-[0px_-18px_54px_-30px_#0000001A]"
+                class="mt-7 sticky bottom-0 left-0 z-10 bg-white shadow-[0px_-18px_54px_-30px_#0000001A]"
             >
                 <div class="max-w-[1139px] mx-auto px-8 pt-4 pb-4">
                     <Button

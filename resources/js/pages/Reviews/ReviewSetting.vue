@@ -136,23 +136,25 @@ const fetchReviewData = async () => {
             </div>
         </div>
         <template v-if="review.show_tripadvisor_review">
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[248px] inline-flex items-center gap-1.5">
-                    <label class="text-sm font-semibold text-base-100">
-                        Tripadvisor Business URL</label
-                    >
-                </div>
-                <div class="flex-1">
-                    <Input
-                        v-model="review.tripadvisor_business_url"
-                        class="w-full"
-                        placeholder="Tripadvisor Business URL"
-                        type="text"
-                    />
-                    <p class="text-xs mt-2">
-                        Configure Tripadvisor review integration <a class="text-primary-100" href="https://rapidapi.com/apidojo/api/travel-advisor/playground/apiendpoint_7999f2e7-a2ad-4414-b257-add960a4a7ed" target="_blank" rel="noopener noreferrer nofollow">here</a>.
-                    </p>
-                    <ValidationError :errors="validationErrors.tripadvisor_business_url" />
+            <div class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg">
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                        <label class="text-sm font-semibold text-base-100">
+                            Tripadvisor Business URL</label
+                        >
+                    </div>
+                    <div class="flex-1">
+                        <Input
+                            v-model="review.tripadvisor_business_url"
+                            class="w-full"
+                            placeholder="Tripadvisor Business URL"
+                            type="text"
+                        />
+                        <p class="text-xs mt-2">
+                            Configure Tripadvisor review integration <a class="text-primary-100" href="https://rapidapi.com/apidojo/api/travel-advisor/playground/apiendpoint_7999f2e7-a2ad-4414-b257-add960a4a7ed" target="_blank" rel="noopener noreferrer nofollow">here</a>.
+                        </p>
+                        <ValidationError :errors="validationErrors.tripadvisor_business_url" />
+                    </div>
                 </div>
             </div>
         </template>
@@ -168,23 +170,25 @@ const fetchReviewData = async () => {
             </div>
         </div>
         <template v-if="review.show_google_review">
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[248px] inline-flex items-center gap-1.5">
-                    <label class="text-sm font-semibold text-base-100">
-                        Google Place ID</label
-                    >
-                </div>
-                <div class="flex-1">
-                    <Input
-                        v-model="review.google_place_id"
-                        class="w-full"
-                        placeholder="Google Palce ID"
-                        type="text"
-                    />
-                    <p class="text-xs mt-2">
-                        Configure Google review integration <a class="text-primary-100" href="https://rapidapi.com/alexanderxbx/api/maps-data/playground/apiendpoint_2f487f1c-3516-49b6-87e4-b45a5d05e2e4" target="_blank" rel="noopener noreferrer nofollow">here</a> and get Place ID from <a class="text-primary-100" href="https://developers.google.com/maps/documentation/places/web-service/place-id#find-id" target="_blank" rel="noopener noreferrer">here</a>.
-                    </p>
-                    <ValidationError :errors="validationErrors.google_place_id" />
+            <div class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg">
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                        <label class="text-sm font-semibold text-base-100">
+                            Google Place ID</label
+                        >
+                    </div>
+                    <div class="flex-1">
+                        <Input
+                            v-model="review.google_place_id"
+                            class="w-full"
+                            placeholder="Google Place ID"
+                            type="text"
+                        />
+                        <p class="text-xs mt-2">
+                            Configure Google review integration <a class="text-primary-100" href="https://rapidapi.com/alexanderxbx/api/maps-data/playground/apiendpoint_2f487f1c-3516-49b6-87e4-b45a5d05e2e4" target="_blank" rel="noopener noreferrer nofollow">here</a> and get Place ID from <a class="text-primary-100" href="https://developers.google.com/maps/documentation/places/web-service/place-id#find-id" target="_blank" rel="noopener noreferrer">here</a>.
+                        </p>
+                        <ValidationError :errors="validationErrors.google_place_id" />
+                    </div>
                 </div>
             </div>
         </template>
@@ -200,23 +204,25 @@ const fetchReviewData = async () => {
             </div>
         </div>
         <template v-if="review.show_trustpilot_review">
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[248px] inline-flex items-center gap-1.5">
-                    <label class="text-sm font-semibold text-base-100">
-                        Trustpilot Business URL</label
-                    >
-                </div>
-                <div class="flex-1">
-                    <Input
-                        v-model="review.trustpilot_business_url"
-                        class="w-full"
-                        placeholder="Trustpilot Business URL"
-                        type="text"
-                    />
-                    <p class="text-xs mt-2">
-                        Configure Trustpilot review integration <a class="text-primary-100" href="https://rapidapi.com/letscrape-6bRBa3QguO5/api/trustpilot-company-and-reviews-data/playground/apiendpoint_1d7284de-3d6f-400a-a94e-2c08b8fce60f" target="_blank" rel="noopener noreferrer nofollow">here</a>.
-                    </p>
-                    <ValidationError :errors="validationErrors.trustpilot_business_url" />
+            <div class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg">
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                        <label class="text-sm font-semibold text-base-100">
+                            Trustpilot Business URL</label
+                        >
+                    </div>
+                    <div class="flex-1">
+                        <Input
+                            v-model="review.trustpilot_business_url"
+                            class="w-full"
+                            placeholder="Trustpilot Business URL"
+                            type="text"
+                        />
+                        <p class="text-xs mt-2">
+                            Configure Trustpilot review integration <a class="text-primary-100" href="https://rapidapi.com/letscrape-6bRBa3QguO5/api/trustpilot-company-and-reviews-data/playground/apiendpoint_1d7284de-3d6f-400a-a94e-2c08b8fce60f" target="_blank" rel="noopener noreferrer nofollow">here</a>.
+                        </p>
+                        <ValidationError :errors="validationErrors.trustpilot_business_url" />
+                    </div>
                 </div>
             </div>
         </template>

@@ -12,6 +12,8 @@ use App\Models\User;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Mail\Mailer;
+use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 
 class TestEmailFormatService
 {
@@ -122,11 +124,9 @@ class TestEmailFormatService
         $headerText = null;
         $redirectionLink = 'https://tripcart.com';
         $user_name = $user?->first_name . ' ' . $user?->last_name;
-        if ($headerImage===null) {
-            $agency = Agency::where('user_id', $user->id)->first();
-            $headerText = $agency->title;
-            $redirectionLink = domainToFullURL($agency->custom_domain ?? $agency->sub_domain);
-        }
+        $agency = Agency::where('user_id', $user->id)->first();
+        $headerText = $agency->title;
+        $redirectionLink = domainToFullURL($agency->custom_domain ?? $agency->sub_domain);
         $sender_information = [
             'user_name' => $user_name,
             'to_email' => $user?->email,
@@ -143,28 +143,43 @@ class TestEmailFormatService
         if ($userIntegration && $userIntegration->integration_type == 'other') {
             $smtpConfig = $user->smtp;
             $sender_information['sender_address'] = $userIntegration->sender_email;
-            config()->set('mail.mailers.smtp', [
-                'transport' => 'smtp',
-                'host' => $smtpConfig->host,
-                'port' => $smtpConfig->port,
-                'encryption' => $smtpConfig->encryption,
-                'username' => $smtpConfig->username,
-                'password' => $smtpConfig->password,
-            ]);
+            
+            $encryption = strtolower($smtpConfig->encryption ?? '');
+            $isSsl = $encryption === 'ssl';
+            $port = isset($smtpConfig->port) ? intval($smtpConfig->port) : ($isSsl ? 465 : 587);
+            $smtpTransport = new EsmtpTransport(
+                $smtpConfig->host,
+                $port,
+                $isSsl
+            );
+            $smtpTransport->setUsername($smtpConfig->username);
+            $smtpTransport->setPassword($smtpConfig->password);
         }else{
+            // throw new \Exception("Other smtp integration not found");
             $mail_config = config('travel-sass.secondary_smtp_config');
             $sender_information['sender_address'] = $mail_config['from_address'];
-            config()->set('mail.mailers.smtp', [
-                'transport' => $mail_config['transport'],
-                'host' => $mail_config['host'],
-                'port' => $mail_config['port'],
-                'encryption'=>$mail_config['encryption'],
-                'username' => $mail_config['username'],
-                'password' => $mail_config['password'],
-            ]);
+            $encryption = strtolower($mail_config['encryption'] ?? '');
+            $isSsl = $encryption === 'ssl';
+            $port = isset($mail_config['port']) ? intval($mail_config['port']) : ($isSsl ? 465 : 587);
+            $smtpTransport = new EsmtpTransport(
+                $mail_config['host'],
+                $port,
+                $isSsl
+            );
+            $smtpTransport->setUsername($mail_config['username']);
+            $smtpTransport->setPassword($mail_config['password']);
         }
-
-        Mail::to($testEmail ?? $sender_information['to_email'])
-            ->send(new TestSequenceEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
+        if ($userIntegration && $userIntegration->integration_type == 'other') {
+            $mailer = new Mailer(
+                'dynamic_smtp',
+                app('view'),
+                $smtpTransport,
+                app('events')
+            );
+            $mailer->to($testEmail ?? $sender_information['to_email'])
+                ->send(new TestSequenceEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
+        }else{
+            throw new \Exception("Other smtp integration not found");
+        }
     }
 }

@@ -71,7 +71,7 @@ class ShowService
     public function slugify(int $userId): ShowService
     {
 
-        $seo = Seo::where('user_id', $userId)
+        $seo = Seo::where('agency_id', auth()->check() ? userAgency('id') : agency('id'))
             ->first();
 
         foreach ($this->grouped as $type => $group) {

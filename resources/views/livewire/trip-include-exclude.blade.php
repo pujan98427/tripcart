@@ -8,7 +8,7 @@
         padding:0 0 0 34px;
      }
     :is(.trip-exclude, .trip-includes) :is(ol,ul) li:not(:last-child){
-        margin-bottom: 16px;
+        margin-bottom: 12px;
      }
      .trip-includes :is(ol,ul) li::before{
         background-color: #58C27D;

@@ -426,14 +426,12 @@
                                         height="auto"
                                         class=""
                                         src="{{ $email_header_footer_setting['header_image'] }}"
-                                        alt="Tripcart logo"
+                                        alt="{{ $email_header_footer_setting['header_text'] }}"
                                     />
                                 @else
                                     <img
-                                        width="auto"
-                                        height="auto"
-                                        class=""
-                                        src="{{ asset('images/tripCartLogoPng.png') }}"
+                                        class="max-w-[150px] mx-auto"
+                                        src="https://tripcart.com/wp-content/uploads/2024/08/final-logo.png"
                                         alt="Tripcart logo"
                                     />
                                 @endif

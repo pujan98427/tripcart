@@ -3,6 +3,10 @@
 namespace App\Models;
 
 use App\CacheService\TripCacheService;
+use App\Enums\PaymentStatusType;
+use App\Models\Tour\TourAltitudeChart;
+use App\Models\Tour\GlobalExcludes;
+use App\Models\Tour\GlobalIncludes;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -16,13 +20,16 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Routing\Pipeline;
 use App\Services\Redis\Client\RedisService;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+
 class Trip extends Model
 {
     use HasFactory, SoftDeletes, Cacheable;
 
     protected $casts = [
         'age_range' => 'array',
-        'focus_keywords' => 'array'
+        'focus_keywords' => 'array',
+        'is_sticky' => 'boolean',
     ];
 
     protected $fillable = [
@@ -52,6 +59,7 @@ class Trip extends Model
         'accept_deposit_payment',
         'show_review',
         'deposit_type',
+        'is_deposit_amount_enabled',
         'deposit_value',
         'trip_id',
         'enabled',
@@ -62,6 +70,11 @@ class Trip extends Model
         'package_type',
         'tour_label',
         'published_on',
+        'is_sticky',
+        'inclusion_type',
+        'exclude_type',
+        'altitude_chart_desc',
+        'primary_trip_price_category_id'
     ];
 
     protected $hidden = [
@@ -79,7 +92,7 @@ class Trip extends Model
             ->getAllTrips()
             ->where('agency_id', userAgency('id'))
             ->whereInitialFactory(false)
-            ->select(['id', 'name', 'slug', 'type', 'duration_type', 'duration_value_day', 'hours', 'minutes', 'starting_date_time', 'age_range', 'is_active','is_published', 'description', 'created_at'])
+            ->select(['id', 'name', 'slug', 'type', 'duration_type', 'duration_value_day', 'hours', 'minutes', 'starting_date_time', 'age_range', 'is_active','is_published', 'description', 'created_at', 'is_sticky', 'package_type'])
             ->latest();
 
         return app(Pipeline::class)
@@ -98,7 +111,11 @@ class Trip extends Model
     {
         return Trip::with([
             'defaultImage.image', 'galleries', 'itineraries.galleries', 'include_excludes','map','map.galleries', 'prices' => fn($query) => $query->with('groupDiscounts')
-        ]);
+        ])->with(['bookings' => function($query){
+            $query->whereHas('payments', function ($q){
+                $q->where('status', PaymentStatusType::COMPLETED);
+            });
+        }]);
     }
 
     public function user(): BelongsTo
@@ -128,6 +145,10 @@ class Trip extends Model
     public function faqs(): HasMany
     {
         return $this->hasMany(TripFaq::class)->orderBy('order');
+    }
+    public function faqable(): MorphTo
+    {
+        return $this->morphTo();
     }
     public function customBookingLink(): HasOne
     {
@@ -174,6 +195,9 @@ class Trip extends Model
         return $this->hasOne(TripPrice::class)
             ->whereHas('TripPriceCategory', function($query) {
                 $query->where('is_default', true);
+            })
+            ->orWhereHas('TripPriceCategory', function ($query) {
+                $query->orderBy('id');
             });
     }
 
@@ -280,5 +304,29 @@ class Trip extends Model
     public function customTourTabs() : HasMany
     {
         return $this->hasMany(CustomTourTab::class, 'trip_id', 'id');
+    }
+
+    public function altitudeCharts(): HasMany
+    {
+        return $this->hasMany(TourAltitudeChart::class, 'trip_id', 'id');
+    }
+    public function customCategory(): BelongsToMany
+    {
+        return $this->belongsToMany(CustomTourSubCategory::class, 'category_tours', 'trip_id', 'custom_tour_sub_category_id');
+    }
+
+    public function predefinedIncludes(): BelongsToMany
+    {
+        return $this->belongsToMany(GlobalIncludes::class, 'predefined_tour_includes', 'trip_id', 'global_include_id');
+    }
+
+    public function predefinedExcludes(): BelongsToMany
+    {
+        return $this->belongsToMany(GlobalExcludes::class, 'predefined_tour_excludes', 'trip_id', 'global_exclude_id');
+    }
+
+    public function primaryTripPriceCategory()
+    {
+        return $this->belongsTo(TripPriceCategory::class, 'primary_trip_price_category_id');
     }
 }

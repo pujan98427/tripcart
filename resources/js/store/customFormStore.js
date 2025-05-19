@@ -21,7 +21,7 @@ export const customFormStore = defineStore("customFormStore", () => {
     const formDeleteSlug = ref("");
     const fieldDeleteSlug = ref("");
     const fieldIndex = ref("");
-    const fromAddress = ref("notification@ontripcart.com");
+    const fromAddress = ref("notifications@ontripcart.com");
     const fromAddresses = ref([]);
 
     const formFieldTypes = ref([
@@ -143,7 +143,9 @@ export const customFormStore = defineStore("customFormStore", () => {
 
     watch(() => formField.value.type?.id, (newValue) => {
         if (["select", "checkbox", "radio"].includes(newValue)) {
-            formField.value.options = [{ label: "" }, { label: "" }];
+            if(!formField.value.options?.length){
+                formField.value.options = [{ label: "" }, { label: "" }];
+            }
         } else {
             formField.value.options = [];
         }

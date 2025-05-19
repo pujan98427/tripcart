@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\PageType;
 use App\Enums\PaymentGatewayType;
 use App\Enums\UserType;
+use App\Models\AgencyCurrencySetting;
 use App\Models\BlockLayout;
 use App\Models\BlogPage;
 use App\Models\CustomForm as ModelsCustomForm;
@@ -42,6 +43,7 @@ class InitialResourceCreatorService
         static::createItineraryInfo($agency);
         static::createPriceCategory($user, $agency);
         static::createTourTab($agency);
+        static::createAgencyCurrencySetting($agency);
     }
 
     /*
@@ -753,6 +755,17 @@ class InitialResourceCreatorService
                     'is_default' => $tab['is_default'],
                 ]
             );
+        }
+    }
+
+    public static function createAgencyCurrencySetting($agency){
+        $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
+        if (!$agencyCurrency) {
+            $agencyCurrency = new AgencyCurrencySetting();
+            $agencyCurrency->agency_id = $agency->id;
+            $agencyCurrency->currency_id = 149; // USD
+            $agencyCurrency->display_format = '{currency_code} {currency_symbol}{amount}';
+            $agencyCurrency->save();
         }
     }
 }
