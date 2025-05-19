@@ -387,8 +387,10 @@ async function saveDate(payload: any): void {
         isCatchError = true;
         if (error.response?.status === 422) {
             datesError.value = error.response.data.errors;
+            toast.error(error.response.data.message);
+        }else{
+            toast.error("Unable to save trip date");
         }
-        toast.error("Unable to save trip date");
     } finally {
         useTrip.$resetLoading();
         if (showToast && !isCatchError) {
@@ -724,6 +726,31 @@ function calculatePriceDiscount(discountIndex: string | number): void {
                 selectedPriceIndex.value
             ].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
         }
+    }
+    validateGroupDiscount(selectedDateIndex.value, selectedPriceIndex.value, discountIndex);
+}
+
+function validateGroupDiscount(
+    selectedDateIndex: string | number,
+    pricingIndex: number | string,
+    discountIndex: string | number,
+): void {
+    const priceElement = { ...dates.value[selectedDateIndex].pricing[pricingIndex] };
+    const discountElement = priceElement.discounts[discountIndex];
+    const sellingPrice = parseFloat(priceElement.sellingPrice);
+    if (
+        (discountElement.max == "" || discountElement.max == null) &&
+        (discountElement.amount == "" || discountElement.amount == null)
+    ) {
+        dates.value[selectedDateIndex].pricing[pricingIndex].discounts.splice(discountIndex, 1);
+        return;
+    }
+    if (parseFloat(discountElement.amount) > sellingPrice) {
+        dates.value[selectedDateIndex].pricing[pricingIndex].discounts[discountIndex].amount =
+            sellingPrice;
+    }
+    if (discountElement.max && discountElement.max <= discountElement.min) {
+        discountElement.max = discountElement.min + 1;
     }
 }
 
