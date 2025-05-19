@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('features', function (Blueprint $table) {
-            $table->boolean('custom_checkout')->default(false);
+            $table->boolean('custom_checkout')->default(true);
         });
     }
 
