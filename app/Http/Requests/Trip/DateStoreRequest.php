@@ -37,7 +37,7 @@ class DateStoreRequest extends FormRequest
             'dates.*.pricing.*.isSellingPriceChanged' => ['required', 'boolean'],
             'dates.*.pricing.*.groupDiscountType'     => ['required_if:dates.*.pricing.*.isSellingPriceChanged,true', 'required_if:dates.*.pricing.*.isSellingPriceChanged,true', 'string', Rule::in(GroupDiscountType::toArray())],
             'dates.*.pricing.*.discounts.*.min'       => ['required_if:dates.*.pricing.*.groupDiscountType,'.GroupDiscountType::GROUP_RANGE_DISCOUNT->value, 'integer', 'min:1'],
-            'dates.*.pricing.*.discounts.*.max'       => ['nullable', 'integer', 'min:2'],
+            'dates.*.pricing.*.discounts.*.max'       => ['nullable', 'integer', 'min:1'],
             'dates.*.pricing.*.discounts.*.amount'    => ['nullable', 'numeric', 'min:0'],
 //            'dates.*.pricing.*.groupSizeDiscounts.*.group_name' => ['required_if:dates.*.pricing.*.groupDiscountType,'.GroupDiscountType::GROUP_SIZE_DISCOUNT->value, 'string'],
 //            'dates.*.pricing.*.groupSizeDiscounts.*.group_size' => ['required_if:dates.*.pricing.*.groupDiscountType,'.GroupDiscountType::GROUP_SIZE_DISCOUNT->value, 'integer', 'min:1'],
