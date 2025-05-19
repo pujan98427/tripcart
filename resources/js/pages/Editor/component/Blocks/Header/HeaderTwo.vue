@@ -127,7 +127,7 @@ watch( props, () => {
                 || (props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && (props.layout_settings[10].fields[0].value||props.layout_settings[10].fields[1].value))
                 || (props.layout_settings && props.layout_settings[11] && props.layout_settings[11].value.length)"
             >
-            <div class="container-1320 mx-auto">
+            <div class="container-1320 mx-auto hidden md:block">
                 <div
                     class="flex items-center justify-between flex-wrap gap-4 py-5"
                 >
@@ -154,20 +154,35 @@ watch( props, () => {
         </div>
         <div class="bg-[rgb(var(--mainHeaderBackgroundColor))]">
             <div class="container-1320 mx-auto">
-                <div class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8"
+                <div class="flex items-center justify-between py-4 md:py-0 lg:gap-x-8"
                 :class="(props.layout_settings && props.layout_settings[12] && props.layout_settings[12].fields && props.layout_settings[12].fields[0] && props.layout_settings[12].fields[0].value)? '':'py-3'"
                 >
-                    <Navigation
-                        :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
-                    />
-                    <HeaderButton :button_text="(props.layout_settings && props.layout_settings[12] && props.layout_settings[12].fields)?props.layout_settings[12].fields[0].value:'Departure Calendar'" :button_link="(props.layout_settings && props.layout_settings[12] && props.layout_settings[12].fields)?props.layout_settings[12].fields[1].value:'#'"/>
+                    <div class="md:hidden">
+                        <SiteTitle
+                            :centered="false"
+                            :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
+                            :site_logo_width="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:null"
+                            :site_title="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:null"
+                            :site_tagline="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value?props.layout_settings[3].value:null"
+                            :show_title="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:false"
+                            :show_tagline="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:false"
+                        />
+                    </div>
+                    <div class="py-3">
+                        <Navigation
+                            :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
+                        />
+                    </div>
+                    <div class="hidden md:block flex-shrink-0">
+                        <HeaderButton :button_text="(props.layout_settings && props.layout_settings[12] && props.layout_settings[12].fields)?props.layout_settings[12].fields[0].value:'Departure Calendar'" :button_link="(props.layout_settings && props.layout_settings[12] && props.layout_settings[12].fields)?props.layout_settings[12].fields[1].value:'#'"/>
+                    </div>
 
                 </div>
             </div>
         </div>
     </header>
     <StickyHeader v-if="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].value && props.layout_settings[8].value ==true " >
-        <div class="flex lg:flex-1" v-if=" (props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value) || (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value)|| (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value)">
+        <div class="flex" v-if=" (props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value) || (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value)|| (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value)">
             <SiteTitle
                 :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
                 :site_logo_width="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:null"
@@ -178,10 +193,12 @@ watch( props, () => {
                  :stickyMenu="true"
             />
         </div>
-        <Navigation
-            :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
-             :stickyMenu="true"
-        />
+        <div class="flex-1 max-w-fit">
+            <Navigation
+                :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
+                 :stickyMenu="true"
+            />
+        </div>
     </StickyHeader>
 </template>
 

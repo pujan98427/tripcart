@@ -752,6 +752,15 @@ function validateGroupDiscount(
     if (discountElement.max && discountElement.max <= discountElement.min) {
         discountElement.max = discountElement.min + 1;
     }
+    if (discountElement.max == '' || discountElement.max == null) {
+        //check if there is a next discount
+        if (Number(discountIndex) < dates.value[selectedDateIndex].pricing[pricingIndex].discounts.length - 1) {
+            discountElement.max = dates.value[selectedDateIndex].pricing[pricingIndex].discounts[Number(discountIndex) + 1].min - 1;
+            if (discountElement.max < discountElement.min) {
+                discountElement.max = discountElement.min + 1;
+            }
+        }
+    }
 }
 
 function priceChange(
