@@ -120,10 +120,14 @@
                             {{ $translations['Add Traveller Details'] }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
-
-                        <livewire:traveller-detail :primary_category="$priceCategories->first()->label" :_nationalities="$_nationalities" :errors="$errors->any() ? $errors->all() : null"
-                            :oldData="old()" />
-                            <div class="border-t my-6 border-red-500">
+                        @if($travellerFormElements['custom_checkout_enabled'])
+                                <x-alpine-traveller-form  />
+                            @else
+                            <livewire:traveller-detail :primary_category="$priceCategories->first()->label" :_nationalities="$_nationalities" :errors="$errors->any() ? $errors->all() : null"
+                                :oldData="old()" />
+                            @endif
+                            
+                            {{-- <div class="border-t my-6 border-red-500">
                                 <p>php form data</p>
                             <livewire:custom-traveller-form :formData="[
                                 'lead_travelers' => [
@@ -264,9 +268,8 @@
                                     ['id' => 20, 'name' => 'Barbados']
                                 ]
                             ]" />
-                            <div class="border-t my-6 border-red-500">
-                            <p>alpine form data</p>
-                            <x-alpine-traveller-form />
+                            <div class="border-t my-6 border-red-500"> --}}
+                            
                     </div>
                     <div
                         class="block lg:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
