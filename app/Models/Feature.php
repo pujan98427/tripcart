@@ -36,6 +36,7 @@ class Feature extends Model
         'is_white_label_enabled',
         'is_social_sharing_enabled',
         'is_jquery_enabled',
+        'custom_checkout',
     ];
     protected $casts = [
         'is_redirection_enabled' => 'boolean',
