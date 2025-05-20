@@ -24,6 +24,16 @@ class ReusableBlockController extends Controller
         return ReusableBlockResource::collection(ReusableBlock::filteredReusableBlockList());
     }
 
+    public function getReusableBlocks()
+    {
+        $reusableBlocks = ReusableBlock::query()
+            ->where('agency_id', userAgency('id'))
+            ->where('published', true)
+            ->get();
+
+        return ApiResponse::successObject($reusableBlocks);
+    }
+
     public function store(ReusableBlockRequest $request): JsonResponse
     {
         $validatedData                 = $request->validated();

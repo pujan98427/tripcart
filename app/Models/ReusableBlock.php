@@ -22,13 +22,13 @@ class ReusableBlock extends Model
 
     public static function filteredReusableBlockList()
     {
-        $pages = ReusableBlock::query()
+        $blocks = ReusableBlock::query()
             ->select(['id', 'title', 'slug', 'published', 'created_at'])
             ->where('agency_id', userAgency('id'))
             ->latest();
 
         return app(Pipeline::class)
-            ->send($pages)
+            ->send($blocks)
             ->through([
                 SearchReusableBlock::class,
                 SearchStatus::class,

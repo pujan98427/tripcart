@@ -12,6 +12,7 @@ import Marker from "@editorjs/marker";
 import { Image } from "@/services/gallery/types.ts";
 import GalleryImage from "../editorjs/GalleryImage";
 import CustomForm from "../editorjs/CustomForm";
+import ReusableBlock from "../editorjs/ReusableBlock";
 import CustomerReview from "../editorjs/CustomerReview";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import Modal from "@/components/Modal.vue";
@@ -42,6 +43,7 @@ const customFormModal = ref(false);
 const showReusableBlockModal = ref(false);
 const customerReviewModal = ref(false);
 const customForms = ref([]);
+const reusableBlocks = ref([]);
 const customerReviews = ref([]);
 const selectedCustomForm = ref(null);
 const selectedCustomerReview = ref<string[]>([]);
@@ -151,6 +153,15 @@ if (props.customForm) {
         class: CustomForm,
         config: {
             showCustomFormModal: (data) => addForm(data),
+        },
+    };
+}
+
+if (props.customForm) {
+    tools.reusableBlock = {
+        class: ReusableBlock,
+        config: {
+            showReusableBlock: (data) => addReusableBlock(data),
         },
     };
 }
@@ -269,6 +280,7 @@ const addCustomerReview = (args = null) => {
 function closeModal() {
     customFormModal.value = false;
     customerReviewModal.value = false;
+    showReusableBlockModal.value = false;
 }
 
 const selectCustomForm = async (form) => {
@@ -303,7 +315,7 @@ const selectReusableBlock = async (block) => {
     let reusableBlockHtml = [],
         reusableBlockId = null;
     await Api()
-        .post("blog-page/get-custom-form", { slug: block })
+        .post("blog-page/get-reusable-block", { slug: block })
         .then((response: AxiosResponse) => {
             reusableBlockHtml = response.data.data.reusableBlockHtml;
             reusableBlockId = response.data.data.reusableBlockId;
@@ -358,6 +370,18 @@ onMounted(() => {
             .get("custom-forms")
             .then((response: AxiosResponse) => {
                 customForms.value = response.data.data;
+            })
+            .catch((error: AxiosError) => {
+                // @ts-expect-error
+                toast.error(error.response.data.message);
+            });
+    }
+
+    if (props.customForm) {
+        Api()
+            .get("reusable-blocks/tools")
+            .then((response: AxiosResponse) => {
+                reusableBlocks.value = response.data.data;
             })
             .catch((error: AxiosError) => {
                 // @ts-expect-error
@@ -422,6 +446,42 @@ onMounted(() => {
                 </div>
             </div>
         </Modal>
+<!--       Reusable block modal-->
+        <Modal
+            v-if="showReusableBlockModal"
+            :maxHeight="'min-h-[300px]'"
+            title="Select Reusable Block"
+            @close-modal="closeModal"
+        >
+            <div class="border-b border-base-30 my-6"></div>
+            <div class="">
+                <div class="space-y-6 pb-20">
+                    <div
+                        class="flex items-center gap-2"
+                        v-for="(reusableBlock, index) in reusableBlocks"
+                    >
+                        <RadioToggle
+                            name="customForm"
+                            :label="reusableBlock.title"
+                            :value="reusableBlock.slug"
+                            @click="selectedReusableBlock = reusableBlock.slug"
+                        ></RadioToggle>
+                    </div>
+                </div>
+
+                <div
+                    class="absolute bg-white text-right p-4 left-0 bottom-3 right-0"
+                >
+                    <Button
+                        type="button"
+                        class=""
+                        @click="selectReusableBlock(selectedReusableBlock)"
+                    >Select
+                    </Button>
+                </div>
+            </div>
+        </Modal>
+<!--        End Reusable Block modal-->
         <Modal
             v-if="customerReviewModal"
             :maxHeight="'min-h-[300px]'"

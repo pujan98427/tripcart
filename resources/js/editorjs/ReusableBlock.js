@@ -1,4 +1,4 @@
-export default class ContactFrom {
+export default class ReusableBlock {
     static get toolbox() {
         return {
             title: "Reusable Block",
@@ -12,7 +12,7 @@ export default class ContactFrom {
         this.api = api;
         this.block = block;
         this.readOnly = config.readOnly;
-        this.addForm = config.showCustomFormModal;
+        this.addReusableBlock = config.showReusableBlock;
         this.data = {
             html: data.html || "",
             customFormId: data.customFormId || ""
@@ -24,11 +24,11 @@ export default class ContactFrom {
         this.wrapper.classList.add("custom-form-wrapper");
         this.wrapper.id = "custom-form-wrapper";
         if (this.data && this.data.customFormId) {
-            this._addForm(this.data.html, this.data.customFormId);
+            this._addReusableBlock(this.data.html, this.data.customFormId);
         } else {
-            if (typeof this.addForm === "function") {
-                this.addForm({
-                    addCustomForm: this._addForm.bind(this)
+            if (typeof this.addReusableBlock === "function") {
+                this.addReusableBlock({
+                    addReusableBlock: this._addReusableBlock.bind(this)
                 });
             }
         }
@@ -44,7 +44,7 @@ export default class ContactFrom {
         return true;
     }
 
-    _addForm(html, customFormId) {
+    _addReusableBlock(html, customFormId) {
         this.wrapper.innerHTML = html;
         this.data.customFormId = customFormId;
     }

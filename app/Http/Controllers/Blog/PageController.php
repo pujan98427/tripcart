@@ -12,6 +12,7 @@ use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
+use App\Services\ReusableBlockService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -192,14 +193,14 @@ class PageController extends Controller
         ], 'Fetched successfully');
     }
 
-    public function getReusableBlock(Request $request, CustomFormService $customFormService)
+    public function getReusableBlock(Request $request, ReusableBlockService $reusableBlockService)
     {
-        $customFormFields  = $customFormService->customFormFields("slug", $request->slug);
+        $customFormFields  = $reusableBlockService->customFormFields("slug", $request->slug);
         $renderForFrontend = false;
         $view              = view("fields", compact('customFormFields', 'renderForFrontend'))->render();
         return ApiResponse::success([
-            'customFormHtml' => $view,
-            'customFormId'   => $customFormFields->first()->custom_form_id,
+            'reusableBlockHtml' => $view,
+            'reusableBlockId'   => $customFormFields->first()->custom_form_id,
         ], 'Fetched successfully');
     }
 
