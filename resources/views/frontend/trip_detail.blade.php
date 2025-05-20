@@ -608,7 +608,7 @@
                                                 <input class="hidden simple-checkbox peer" type="radio"
                                                     value="{{ $package->id }}" name="package"
                                                     id="package-{{ $package->id }}"
-                                                    x-on:change="$store.packageStore.setSelectedPackage(@js($package))"
+                                                    x-on:change="categories = @js($packageWisePriceCategories[$package->slug]); counterEvent = mapCounterEvent(categories); $store.packageStore.setSelectedPackage(@js($package), counterEvent); "
                                                     :checked="$store.packageStore.selectedPackage?.id === {{ $package->id }}" />
                                                 <label for="package-{{ $package->id }}"
                                                     class="rounded border inline-block bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5">
@@ -1085,8 +1085,10 @@
                 selectedPackage: @js($packages->where('is_default')->first() ?? $packages->first()),
                 selectedPackageForDetail: null,
                 formatCurrency: @json(formatCurrency(10000, true)),
-                setSelectedPackage(package) {
+                counterEvent: null,
+                setSelectedPackage(package, counterEvent) {
                     this.selectedPackage = package;
+                    this.counterEvent = counterEvent;
                 },
                 getPriceWithCurrency(price) {
                     // Parse the formatting information

@@ -247,7 +247,13 @@ class TripFrontController extends Controller
                         $customTourTabs = CustomTourTab::where('trip_id', $trip['id'])->get();
                         $customTabsData = [];
                         foreach ($customTourTabs as $key => $value) {
-                            $customTabsData[$value->tourTab->target_id] = $value->description;
+                            //check for description is not null and not empty
+                            if($value->description && $value->description != '' ){
+                                $desc = json_decode($value->description, true);
+                                if (isset($desc['blocks']) && $desc['blocks'] != null) {
+                                    $customTabsData[$value->tourTab->target_id] = $value->description;
+                                }
+                            }
                         }
                         $this->redisService->set("$slug-custom-tour-tab", $customTabsData);
                         $customTabsData = $this->redisService->get("$slug-custom-tour-tab");
