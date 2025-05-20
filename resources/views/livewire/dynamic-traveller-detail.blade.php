@@ -75,7 +75,7 @@
                                                     value="{{ $oldData['person'][$loop->index][$field['name']] ?? '' }}"
                                                     @if ($field['required']) required @endif
                                                     @if ($field['disable']) disabled @endif
-                                                    class="rounded shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4"
+                                                    class="rounded shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4 {{ $field['class'] ?? '' }}"
                                                 />
                                             @elseif ($field['type'] == 'select' || $field['type'] == 'country')
                                                 <select
@@ -84,7 +84,7 @@
                                                     name="person[{{ $loop->index }}][{{ $field['name'] }}]"
                                                     @if ($field['required']) required @endif
                                                     @if ($field['disable']) disabled @endif
-                                                    class="sass-ui text-[16px] border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded"
+                                                    class="sass-ui text-[16px] border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded {{ $field['class'] ?? '' }}"
                                                 >
                                                     <option value="">{{ $field['placeholder'] }}</option>
                                                     @foreach ($field['type'] == 'select' ? $field['options'] : $nationalities as $option)
@@ -102,7 +102,7 @@
                                                     value="{{ $oldData['person'][$loop->index][$field['name']] ?? '' }}"
                                                     @if ($field['required']) required @endif
                                                     @if ($field['disable']) disabled @endif
-                                                    class="rounded shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm px-4"
+                                                    class="rounded shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm px-4 {{ $field['class'] ?? '' }}"
                                                 />
                                             @endif
                                         </div>
