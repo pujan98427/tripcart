@@ -667,12 +667,12 @@ function copyToClipboard() {
                                                 class="text-base-90 text-sm font-medium"
                                             >Price Per Traveller</label
                                             >
-                                            <div class="flex">
+                                            <div class="flex mt-1.5">
                                                 <div
                                                     class="flex items-center gap-1.5  pl-1 rounded border border-base-30"
                                                 >
                                                     <span
-                                                        class="flex items-center text-base-100 whitespace-nowrap py-[13px] px-3  rounded-sm bg-base-20 text-[13px] font-medium"
+                                                        class="flex items-center text-base-100 whitespace-nowrap py-[9px] px-3  rounded-sm bg-base-20 text-[13px] font-medium"
                                                         >{{ currency }}</span
                                                     >
                                                     <Input
@@ -680,7 +680,7 @@ function copyToClipboard() {
                                                             booking.travelers.price_per_traveller
                                                         "
                                                         placeholder="$100"
-                                                        class="w-full min-h-[54px] border-transparent"
+                                                        class="w-full max-h-[42px] border-transparent"
                                                         type="number"
                                                         min="1"
                                                         :readonly="!editable"
@@ -1195,17 +1195,15 @@ function copyToClipboard() {
 
                                             </div>
                                         </div>
-
+                                        <AlertBox v-if="booking.travelers.price_per_traveller && booking.date.booked" class="mt-4">
+                                            This booking was manually added on <span class="font-semibold">{{ booking.date.booked}}</span>.
+                                        </AlertBox>
                                         <AlertBox v-else-if="booking.manually_completed" class="mt-4">
                                             This booking was marked as <strong class="font-semibold">complete</strong> by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>.
                                         </AlertBox>
                                          
-                                        <AlertBox v-else-if="booking.is_status_updated && booking.status_updated_at && booking.status_updated_by_user" class="mt-4">
+                                        <AlertBox v-if="booking.is_status_updated && booking.status_updated_at && booking.status_updated_by_user" class="mt-4">
                                             This booking was marked as <strong class="lowercase">{{ booking.status }}</strong> by <span class="font-semibold">{{ booking.status_updated_by_user}}</span> on <span class="font-semibold">{{ booking.status_updated_at}}</span>.
-                                        </AlertBox>
-
-                                        <AlertBox v-if="booking.travelers.price_per_traveller && booking.date.booked" class="mt-4">
-                                            This booking was manually added on <span class="font-semibold">{{ booking.date.booked}}</span>.
                                         </AlertBox>
 
                                         <div class="space-y-4 mt-12" v-if="booking.customer_note">
@@ -1532,9 +1530,9 @@ function copyToClipboard() {
                                     <div class="mt-6 px-4">
                                         <div
                                             v-if="!paymentComplete && booking.status == 'Partial Paid' && payment_link"
-                                            class="text-base-100 font-semibold mt-2"
+                                            class="text-base-100 mt-2"
                                         >
-                                            <label for="status" class="text-sm font-semibold my-4 block">Remaining Payment Link:</label>
+                                            <label for="status" class=" font-semibold my-4 block">Remaining Payment Link:</label>
                                             <div class="relative">
                                                 <input
                                                     id="payment_link"
@@ -1583,12 +1581,12 @@ function copyToClipboard() {
                                             Payment Complete
                                         </button> -->
                                         <div
-                                            class="text-base-100 font-semibold mt-2"
+                                            class="text-base-100 mt-2"
                                         >
-                                            <label for="status" class="text-sm font-semibold my-4 block">Status:</label>
+                                            <label for="status" class=" font-semibold my-4 block">Booking Status:</label>
                                             <v-select
                                                 v-model="booking.status"
-                                                class="  w-full payment-status"
+                                                class="w-full payment-status text-sm"
                                                 :options="statusOptions"
                                                 clearable
                                                 label="status"
