@@ -1530,9 +1530,9 @@ function copyToClipboard() {
                                     <div class="mt-6 px-4">
                                         <div
                                             v-if="!paymentComplete && booking.status == 'Partial Paid' && payment_link"
-                                            class="text-base-100 font-semibold mt-2"
+                                            class="text-base-100 mt-2"
                                         >
-                                            <label for="status" class="text-sm font-semibold my-4 block">Remaining Payment Link:</label>
+                                            <label for="status" class=" font-semibold my-4 block">Remaining Payment Link:</label>
                                             <div class="relative">
                                                 <input
                                                     id="payment_link"
@@ -1581,12 +1581,12 @@ function copyToClipboard() {
                                             Payment Complete
                                         </button> -->
                                         <div
-                                            class="text-base-100 font-semibold mt-2"
+                                            class="text-base-100 mt-2"
                                         >
-                                            <label for="status" class="text-sm font-semibold my-4 block">Booking Status:</label>
+                                            <label for="status" class=" font-semibold my-4 block">Booking Status:</label>
                                             <v-select
                                                 v-model="booking.status"
-                                                class="  w-full payment-status"
+                                                class="w-full payment-status text-sm"
                                                 :options="statusOptions"
                                                 clearable
                                                 label="status"
