@@ -20,6 +20,7 @@ class TourTabResource extends JsonResource
             'slug' => $this->slug,
             'order' => $this->order,
             'status' => (bool) $this->status,
+            'is_default' => (bool) $this->is_default,
         ];
     }
 }

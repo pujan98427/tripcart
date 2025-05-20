@@ -387,8 +387,10 @@ async function saveDate(payload: any): void {
         isCatchError = true;
         if (error.response?.status === 422) {
             datesError.value = error.response.data.errors;
+            toast.error(error.response.data.message);
+        }else{
+            toast.error("Unable to save trip date");
         }
-        toast.error("Unable to save trip date");
     } finally {
         useTrip.$resetLoading();
         if (showToast && !isCatchError) {
@@ -726,6 +728,7 @@ function calculatePriceDiscount(discountIndex: string | number): void {
         }
     }
 }
+
 
 function priceChange(
     dateIndex: string | number,

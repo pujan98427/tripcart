@@ -121,7 +121,7 @@
                                 'reviews' =>
                                     $tripadvisor_reviews || $google_reviews || $trustpilot_reviews ? true : false,
                                 'packages' => $packages && count($packages) && $tripType != 'single day' ? true : false,
-                            ]" :tourTabs="$tourTabs"/>
+                            ]" :tourTabs="$tourTabs" :customTourTabs="$customTourTabs"/>
                         </div>
                         @foreach ($tourTabs as $tourTab)
                             @if ($tourTab['id']=='overview')
@@ -185,8 +185,14 @@
                                     <x-overview :content="$other_info" title="" page="other_info" />
                                 </section>
                                 @endif
+                            @elseif($customTourTabs && array_key_exists($tourTab['id'], $customTourTabs))
+                                @if ($customTourTabs[$tourTab['id']] != null)
+                                    <section id="{{ $tourTab['id'] }}" class="lg:mb-16 mb-8 scroll-mt-16">
+                                        <x-overview :content="$customTourTabs[$tourTab['id']]" title="" page="custom_tour_tab_{{$tourTab['id']}}" />
+                                    </section>
+                                @endif
                             @endif
-                        @endforeach
+                        @endforeach 
                         {{-- <livewire:social-media :trip="$trip" /> --}}
                     </div>
                 </div>
@@ -599,7 +605,7 @@
                                                 <input class="hidden simple-checkbox peer" type="radio"
                                                     value="{{ $package->id }}" name="package"
                                                     id="package-{{ $package->id }}"
-                                                    x-on:change="$store.packageStore.setSelectedPackage(@js($package))"
+                                                    x-on:change="categories = @js($packageWisePriceCategories[$package->slug]); counterEvent = mapCounterEvent(categories); $store.packageStore.setSelectedPackage(@js($package), counterEvent); "
                                                     :checked="$store.packageStore.selectedPackage?.id === {{ $package->id }}" />
                                                 <label for="package-{{ $package->id }}"
                                                     class="rounded border inline-block bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5">
@@ -1076,8 +1082,10 @@
                 selectedPackage: @js($packages->where('is_default')->first() ?? $packages->first()),
                 selectedPackageForDetail: null,
                 formatCurrency: @json(formatCurrency(10000, true)),
-                setSelectedPackage(package) {
+                counterEvent: null,
+                setSelectedPackage(package, counterEvent) {
                     this.selectedPackage = package;
+                    this.counterEvent = counterEvent;
                 },
                 getPriceWithCurrency(price) {
                     // Parse the formatting information

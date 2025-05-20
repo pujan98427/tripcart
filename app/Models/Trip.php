@@ -300,6 +300,12 @@ class Trip extends Model
         return $this->belongsToMany(RatingReview::class, 'rating_review_trips')
             ->withTimestamps();
     }
+
+    public function customTourTabs() : HasMany
+    {
+        return $this->hasMany(CustomTourTab::class, 'trip_id', 'id');
+    }
+
     public function altitudeCharts(): HasMany
     {
         return $this->hasMany(TourAltitudeChart::class, 'trip_id', 'id');

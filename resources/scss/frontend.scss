@@ -237,6 +237,7 @@ input {
 
 .tc-table {
     font-size: inherit !important;
+    border-left: 1px solid var(--color-border);
 }
 .tc-wrap {
     height: auto !important;

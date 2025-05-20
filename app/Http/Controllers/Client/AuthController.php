@@ -23,10 +23,12 @@ class AuthController extends Controller
             }
             if (Hash::check($credentials['password'], $user->password)) {
                 Auth::guard('client')->login($user);
+                // Get the intended URL from the session
+                $intendedUrl = session()->pull('url.intended', route('client.dashboard'));
                 return response()->json([
                     'message' => 'You have successfully logged in.',
                     'name' => $user->name,
-                    'url' => route('client.dashboard'),
+                    'url' => $intendedUrl,
                 ]);
             }
         }

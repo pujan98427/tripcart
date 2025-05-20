@@ -192,7 +192,7 @@
                                                                         ></span>
                                                                         -
                                                                         <span
-                                                                            x-text="discount.max_person ?? 'Unlimited'"
+                                                                            x-text="discount.max_person ? discount.max_person : '∞'"
                                                                         ></span>
                                                                         {{ $translations["Pax"] }}
                                                                     </span>
@@ -200,7 +200,7 @@
                                                                         class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"
                                                                     ></span>
                                                                     <span
-                                                                        x-text="currency + discount.price"
+                                                                        x-text="getPriceWithCurrency(discount.price)"
                                                                     ></span>
                                                                 </div>
                                                             </template>

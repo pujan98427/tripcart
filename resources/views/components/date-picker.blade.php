@@ -1,7 +1,7 @@
 <div
     x-data="app(@js($dates), @js($currency), counterEvent)"
     x-init="[initDate(), getNoOfDays()]"
-    x-effect="handlePackageChange($store.packageStore.selectedPackage)"
+    x-effect="handlePackageChange($store.packageStore.selectedPackage, $store.packageStore.counterEvent)"
     @counter-event-updated.window="validateAvailability($event.detail)"
     x-cloak
 >
@@ -179,7 +179,6 @@
             prices: {},
             datePricesFlatMap: [],
             tripPriceGroupDiscounts: @json($groupDiscounts),
-            packageWisePriceCategories:@json($packageWisePriceCategories),
             getFormattedPrice(year, month, day) {
                 const formattedMonth = ('0' + month).slice(-2);
                 const formattedDay = ('0' + day).slice(-2);
@@ -207,7 +206,7 @@
                 });
 
                 this.prices = Object.assign({}, ...datePrices);
-                this.handlePackageChange(this.$store.packageStore.selectedPackage);
+                this.handlePackageChange(this.$store.packageStore.selectedPackage, this.$store.packageStore.counterEvent);
 
                 const [day, month, year] = this.datepickerValue.split('-');
                 this.price = this.getFormattedPrice(year, month, day) ?? '';
@@ -296,7 +295,7 @@
                 this.price = '';
                 let priceDispatch=''
                 if (matchedDate) {
-                    this.price = Object.entries(counterEvent).reduce((acc, [category, count]) => {
+                    this.price = Object.entries(this.counterEvent).reduce((acc, [category, count]) => {
                         let sellingPrice = parseFloat(matchedDate.priceCategories?.[category]?.selling_price || 1);
 
                         acc += sellingPrice * count;
@@ -352,7 +351,6 @@
                 this.getNoOfDays();
             },
             validateAvailability(counterEvent) {
-
                 // Step 1: Calculate total travelers
                 const totalTravelers = Math.max(Object.values(counterEvent).reduce((sum, count) => sum + count, 0), 1);
 
@@ -382,8 +380,11 @@
             // package related data
             selectedTripPackageSlug: null,
             // Method to handle package change
-            handlePackageChange(package) {
+            handlePackageChange(package, counterEvent) {
                 if (package) {
+                    if (counterEvent){
+                        this.counterEvent = counterEvent;
+                    }
                     this.selectedTripPackageSlug = package.slug;
                     // Update datePricesFlatMap with the new package pricing
                     this.datePricesFlatMap = dates.flatMap((date) => date).map(item => ({
@@ -412,10 +413,6 @@
 
                     // Re-dispatch date data to ensure UI updates
                     this.dispatchData();
-
-                    this.$dispatch('package-changed', {
-                        categories: this.packageWisePriceCategories[package.slug]
-                    });
                 }
             },
         };

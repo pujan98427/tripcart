@@ -7,6 +7,7 @@ use App\Models\TourTabs;
 use App\Response\ApiResponse;
 use App\Http\Resources\Tour\TourTabResource;
 use App\Http\Requests\Tour\TourTabRequest;
+use App\Http\Resources\Tour\CustomTourSettingResource;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -41,6 +42,7 @@ class GlobalTourTabController extends Controller
                     'name' => $tab['name'],
                     'order' => $index + 1,
                     'status' => $tab['status'] ?? true,
+                    'target_id' => $tab['target_id'] ?? $slug . '-' . rand(0, 99999),
                 ]
             );
         }
@@ -63,5 +65,11 @@ class GlobalTourTabController extends Controller
 
         $tourTab->delete();
         return ApiResponse::created('Tour tab deleted successfully', Response::HTTP_OK);
+    }
+
+    public function getTourExtraTabs()
+    {
+        $tourTabs = TourTabs::where('agency_id', userAgency('id'))->where(['status'=> true,'is_default'=> false])->orderBy('order')->get();
+        return ApiResponse::successObject(CustomTourSettingResource::collection($tourTabs), 'Tour tabs loaded successfully');
     }
 }

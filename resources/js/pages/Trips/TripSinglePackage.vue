@@ -302,6 +302,9 @@ function updateDiscounts(
             // If max equals next min, decrease next min
             pricing.value[pricingIndex].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
         }
+        if (pricing.value[pricingIndex].discounts.length > 1 && (pricing.value[pricingIndex].discounts[discountIndex].max == null || pricing.value[pricingIndex].discounts[discountIndex].max == '')) {
+            pricing.value[pricingIndex].discounts[discountIndex].max = pricing.value[pricingIndex].discounts[discountIndex].min;
+        }
         return;
     }
 
@@ -342,6 +345,15 @@ function validateGroupDiscount(
     }
     if (discountElement.max && discountElement.max <= discountElement.min) {
         discountElement.max = discountElement.min + 1;
+    }
+    if (discountElement.max == '' || discountElement.max == null) {
+        //check if there is a next discount
+        if (Number(discountIndex) < pricing.value[pricingIndex].discounts.length - 1) {
+            discountElement.max = pricing.value[pricingIndex].discounts[Number(discountIndex) + 1].min - 1;
+            if (discountElement.max < discountElement.min) {
+                discountElement.max = discountElement.min + 1;
+            }
+        }
     }
 }
 

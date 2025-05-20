@@ -11,6 +11,7 @@ use App\Http\Resources\Trip\TripPageBuilderResource;
 use App\Http\Resources\Trip\TripResource;
 use App\Http\Resources\Trip\TripRoomSettingResource;
 use App\Http\Resources\Trip\TripSingleResource;
+use App\Models\CustomTourTab;
 use App\Models\AgencyNavigation;
 use App\Models\AgencyNavigationMenu;
 use App\Models\CustomTourSubCategory;
@@ -18,6 +19,7 @@ use App\Models\DifficultyLevel;
 use App\Models\ExtraService;
 use App\Models\Gallery;
 use App\Models\Galleryable;
+use App\Models\TourTabs;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
@@ -636,5 +638,37 @@ class TripController extends Controller
         return ApiResponse::success([
             'destinations' => $destinations
         ]);
+    }
+
+    public function getCustomTourSetting($tourTabId, $tripId)
+    {
+        $trip = Trip::find($tripId);
+        $custom_tab = TourTabs::where('agency_id', userAgency('id'))->whereTargetId($tourTabId)->first();
+        if (!$trip || !$custom_tab) {
+            return ApiResponse::error([], 'Trip or custom tab not found');
+        }
+        $customTourTab = CustomTourTab::where('trip_id', $trip->id)->where('tour_tab_id', $custom_tab->id)->first();
+        return ApiResponse::success([
+            'customTourTab' => $customTourTab
+        ]);
+    }
+
+    public function updateCustomTourSetting($tourTabId, $tripId, Request $request)
+    {
+        $trip = Trip::find($tripId);
+        $custom_tab = TourTabs::where('agency_id', userAgency('id'))->whereTargetId($tourTabId)->first();
+        if (!$trip || !$custom_tab) {
+            return ApiResponse::error([], 'Trip or custom tab not found');
+        }
+
+        $trip->customTourTabs()->updateOrCreate([
+            'tour_tab_id' => $custom_tab->id,
+            'trip_id' => $trip->id
+        ], [
+            'description' => $request->custom_tour_setting
+        ]);
+        $this->redisService->flushAll("$trip->slug");
+        $this->redisService->flushAll("$trip->slug-custom-tour-tab");
+        return ApiResponse::success([], 'Custom tour setting updated successfully');
     }
 }

@@ -74,7 +74,19 @@ class PriceStoreRequest extends FormRequest
             'pricing.*.discounts.*.max'      => [
                 'nullable',
                 'integer',
-                'min:1'
+                'min:1',
+                function ($attribute, $value, $fail) {
+                    if ($value !== null) {
+                        $parts = explode('.', $attribute);
+                        $index = $parts[1];
+                        $discountIndex = $parts[3];
+                        $minValue = $this->input("pricing.{$index}.discounts.{$discountIndex}.min");
+                        
+                        if ($value < $minValue) {
+                            $fail('The maximum number of person must be greater than or equal to the minimum number of person.');
+                        }
+                    }
+                }
             ],
             'pricing.*.discounts.*.amount'   => [
                 function ($attribute, $value, $fail) {
@@ -200,7 +212,7 @@ class PriceStoreRequest extends FormRequest
         return [
             'pricing.*.minPax.min'                                  => 'The min pax must be at least 1.',
             'pricing.*.discounts.*.min.min'                         => 'The minimum number of person must be at least 1.',
-            'pricing.*.discounts.*.max.min'                         => 'The maximum number of person must be at least 2.',
+            'pricing.*.discounts.*.max.min'                         => 'The maximum number of person must be at least 1.',
             'pricing.*.discounts.*.amount.min'                      => 'The amount must be at least 0.',
             'pricing.*.groupSizeDiscounts.*.group_size.min'         => 'The group size must be at least 1.',
             'pricing.*.groupSizeDiscounts.*.amount.min'             => 'The amount must be at least 0.',
