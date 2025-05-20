@@ -7,7 +7,6 @@ use Livewire\Attributes\On;
 
 class DynamicTravellerDetail extends Component
 {
-    public $_nationalities;
     public $primary_category;
     public $group_travellers = [];
     public $errors;
@@ -16,11 +15,10 @@ class DynamicTravellerDetail extends Component
     public $formData=[];
     public array $travellers = [];
     public $nationalities = [];
-    public function mount($formData, $nationalities, $primary_category, $_nationalities, $errors, $oldData)
+    public function mount($formData, $nationalities, $primary_category, $errors, $oldData)
     {
         $this->formData = $formData;
         $this->nationalities = $nationalities;
-        $this->_nationalities = $_nationalities;
         $this->primary_category = $primary_category;
         $this->errors = $errors;
         $this->oldData = $oldData;
