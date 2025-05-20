@@ -24,6 +24,8 @@ import Button from "@/components/Button.vue";
 import Alert from "editorjs-alert";
 import Iframe from "@hammaadhrasheedh/editorjs-iframe";
 import EditorJsCustomList from "../editorjs/CustomEditorList";
+import VSelect from "vue-select";
+import "vue-select/dist/vue-select.css";
 
 interface PropsInterface {
     note?: object;
@@ -449,28 +451,25 @@ onMounted(() => {
 <!--       Reusable block modal-->
         <Modal
             v-if="showReusableBlockModal"
-            :maxHeight="'min-h-[300px]'"
             title="Select Reusable Block"
+            :maxWidth="'max-w-[550px]'"
+            :overflowTrue="'true'"
             @close-modal="closeModal"
         >
             <div class="border-b border-base-30 my-6"></div>
             <div class="">
-                <div class="space-y-6 pb-20">
-                    <div
-                        class="flex items-center gap-2"
-                        v-for="(reusableBlock, index) in reusableBlocks"
-                    >
-                        <RadioToggle
-                            name="customForm"
-                            :label="reusableBlock.title"
-                            :value="reusableBlock.slug"
-                            @click="selectedReusableBlock = reusableBlock.slug"
-                        ></RadioToggle>
-                    </div>
-                </div>
-
+                <v-select
+                    v-model="selectedReusableBlock"
+                    :options="reusableBlocks"
+                    class="w-full"
+                    clearable
+                    placeholder="Select Reusable Block"
+                    selectOnTab
+                    label="title"
+                >
+                </v-select>
                 <div
-                    class="absolute bg-white text-right p-4 left-0 bottom-3 right-0"
+                    class="absolute bottom-8 left-8"
                 >
                     <Button
                         type="button"
