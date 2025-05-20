@@ -316,9 +316,9 @@ class TripFrontController extends Controller
                         "whatsapp_info"       => $whatsapp_info,
                         "is_itinerary_info_enabled" => $isItineraryInfoEnabled,
                         "tourTabs"            => $tourTabs,
-                        "customTourTabs"      => $customTabsData
+                        "customTourTabs"      => $customTabsData,
                         'packageWisePriceCategories' => $packageWisePriceCategories,
-                        "customCategory"      => $trip['customCategory'] ?? []
+                        "customCategory"      => $trip['customCategory'] ?? [],
                     ]);
                 }
             }
