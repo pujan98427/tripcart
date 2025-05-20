@@ -62,6 +62,22 @@ watch(
         <div class="space-y-5">
             <fieldset>
                 <label class="block text-sm font-medium text-base-100"
+                    >Field Name</label
+                >
+                <div class="relative">
+                    <Input
+                        v-model="localField.name"
+                        placeholder="Enter field name"
+                        type="text"
+                        class="mt-1.5"
+                    />
+                    <span class="text-xs text-gray-500 mt-1 block">
+                        The name of the field in the form. This will be used to identify the field in the form.
+                    </span>
+                </div>
+            </fieldset>
+            <fieldset>
+                <label class="block text-sm font-medium text-base-100"
                     >Field Label</label
                 >
                 <Input
@@ -71,7 +87,7 @@ watch(
                     class="mt-1.5"
                 />
             </fieldset>
-
+            
             <fieldset v-if="!['checkbox', 'radio','date'].includes(localField.type)">
                 <label class="block text-sm font-medium text-base-100"
                     >Field Placeholder</label
