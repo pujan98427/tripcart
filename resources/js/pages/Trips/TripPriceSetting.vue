@@ -254,9 +254,9 @@ onBeforeUnmount(() => {
                         class="!z-[99999]"
                         :centerMode="true"
                         :bottomMode="true"
-                        >Choose between a single or multiple package type for
-                        your trip.</ToolTip
-                    >
+                        >Use Single package when the tour has one fixed package with a single price and set of inclusions.
+                        Use Multiple when the tour has multiple package options (e.g., Standard, Deluxe, 3-star, 5-star) with different prices and inclusions.
+                    </ToolTip>
                 </span>
             </div>
             <div class="basis-[399px]">
@@ -316,7 +316,8 @@ onBeforeUnmount(() => {
                         class="!z-[99999]"
                         :centerMode="true"
                         :bottomMode="true"
-                    >This is the default pricing category displayed across all listings and websites.</ToolTip
+                    >You can define how the tour is priced — per person, per car, per boat, etc. Select the option that best reflects your main pricing method for this tour.
+To create price categories, go to Dashboard → Tour Settings → Price Category.</ToolTip
                     >
                 </span>
             </div>
