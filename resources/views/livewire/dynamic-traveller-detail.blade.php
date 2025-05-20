@@ -98,8 +98,8 @@
                                                     class="sass-ui text-[16px] border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded"
                                                 >
                                                     <option value="">{{ $field['placeholder'] }}</option>
-                                                    @foreach ($field['options'] as $option)
-                                                        <option value="{{ $option['value'] }}" @if($oldData['person'][$loop->index][$field['name']] ?? '' == $option['value']) selected @endif>{{ $option['label'] }}</option>
+                                                    @foreach ($nationalities as $nationality)
+                                                        <option value="{{ $nationality['id'] }}" @if($oldData['person'][$loop->index][$field['name']] ?? '' == $nationality['id']) selected @endif>{{ $nationality['name'] }}</option>
                                                     @endforeach
                                                 </select>
                                             @endif

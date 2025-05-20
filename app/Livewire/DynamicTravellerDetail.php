@@ -15,10 +15,11 @@ class DynamicTravellerDetail extends Component
     public $currentyear;
     public $formData=[];
     public array $travellers = [];
-
-    public function mount($formData, $primary_category, $_nationalities, $errors, $oldData)
+    public $nationalities = [];
+    public function mount($formData, $nationalities, $primary_category, $_nationalities, $errors, $oldData)
     {
         $this->formData = $formData;
+        $this->nationalities = $nationalities;
         $this->_nationalities = $_nationalities;
         $this->primary_category = $primary_category;
         $this->errors = $errors;
