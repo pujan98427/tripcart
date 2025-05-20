@@ -43,6 +43,16 @@
                         @if($section['groupLabel'])
                             <label class="font-semibold text-tc_sm block mb-2">
                                 <span>{{ $section['groupLabel'] }}</span>
+                                @php
+                                    $hasRequiredField = collect($section['columns'])->contains(function ($column) {
+                                        return collect($column['fields'])->contains(function ($field) {
+                                            return isset($field['required']) && $field['required'] === true;
+                                        });
+                                    });
+                                @endphp
+                                @if ($hasRequiredField)
+                                <span class="text-red-500">*</span>
+                                @endif
                             </label>
                         @endif
                         <div class="grid grid-cols-1 md:grid-cols-{{ count($section['columns']) }} gap-4">
