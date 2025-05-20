@@ -106,6 +106,21 @@
                                                 />
                                             @endif
                                         </div>
+                                        @if ($errors)
+                                            @foreach ($errors as $error)
+                                                @if (str_contains($error, "person.{$traveller_index}.{$field['name']}"))
+                                                    <span class="text-alert-red error-element text-tc_xs flex items-start my-2">
+                                                        <span class="inline-block mr-2 align-middle">
+                                                            <x-svgs.ErrorSvg />
+                                                        </span>
+                                                        <span class="error-message-label">
+                                                            {{ ucfirst(str_replace("person.{$traveller_index}.{$field['name']}", $field['name'], $error)) }}
+                                                        </span>
+                                                    </span>
+                                                @endif
+                                            @endforeach
+                                        @endif
+                                        <x-validationError :props="$field['name'] . '-' . $traveller_index" />
                                     @endforeach
                                 </div>
                             @endforeach

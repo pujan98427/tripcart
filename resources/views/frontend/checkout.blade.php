@@ -609,7 +609,7 @@
 
         function formatLabelFromId(id) {
             // Split the ID into parts using '-' as a delimiter
-            const parts = id.split('-');
+            const parts = id.replace('_', '-').split('-');
             // Filter out parts that are purely numeric
             const filteredParts = parts.filter((part) => isNaN(part));
             // Capitalize the first letter of each part and join them with a space
