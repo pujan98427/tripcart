@@ -11,6 +11,7 @@
         }
     </style>
     <form class="mt-6 space-y-4 md:space-y-6">
+        <input type="hidden" name="traveller-category" form="checkout-form" value="{{ sha1('dynamic-traveller') }}">
         @if ($errors)
             @foreach ($errors as $error)
                 @if (
@@ -88,7 +89,7 @@
                                                 >
                                                     <option value="">{{ $field['placeholder'] }}</option>
                                                     @foreach ($field['type'] == 'select' ? $field['options'] : $nationalities as $option)
-                                                        <option value="{{ $field['type'] == 'select' ? $option['value'] : $option['id'] }}" @if(($oldData['person'][$loop->index][$field['name']] ?? '') == ($field['type'] == 'select' ? $option['value'] : $option['id'])) selected @endif>
+                                                        <option value="{{ $field['type'] == 'select' ? $option['label'] : $option['name'] }}" @if(($oldData['person'][$loop->index][$field['name']] ?? '') == ($field['type'] == 'select' ? $option['label'] : $option['name'])) selected @endif>
                                                             {{ $field['type'] == 'select' ? $option['label'] : $option['name'] }}
                                                         </option>
                                                     @endforeach

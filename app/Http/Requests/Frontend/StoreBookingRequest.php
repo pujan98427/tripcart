@@ -24,6 +24,12 @@ class StoreBookingRequest extends FormRequest
      */
     public function rules(): array
     {
+        $rules = [];
+        if (request()->has('traveller-category') && request()->input('traveller-category') == sha1('dynamic-traveller')) {
+            $rules = $this->dynamicTravellerValidation();
+        } else {
+            $rules = $this->defaultTravellerValidation();
+        }
         return [
             'amount'                            => ['required', 'numeric', 'min:0'],
             'discount'                          => ['required', 'numeric', 'min:0'],
@@ -36,6 +42,18 @@ class StoreBookingRequest extends FormRequest
             'extra.*.extra'                     => ['required', 'string', 'min:1'],
             'extra.*.price'                     => ['required', 'numeric', 'min:0'],
             'extra.*.quantity'                  => ['required', 'integer', 'min:1'],
+            'consent'                           => ['sometimes', 'required', function ($attribute, $value, $fail) {
+                if ($value != 1) {
+                    $fail('You must agree to the terms and conditions.');
+                }
+            }],
+            'customerNote'                => ['nullable', 'string', 'min:1'],
+        ] + $rules;
+    }
+
+    public function defaultTravellerValidation(): array
+    {
+        return [
             'person'                            => ['required', 'array', 'min:1'],
             'person.*.honorific'                => ['required', 'string', 'min:2'],
             'person.*.firstName'                => ['required', 'string', 'min:2'],
@@ -64,14 +82,20 @@ class StoreBookingRequest extends FormRequest
                     if (!strtotime($dob) || now()->lt($dob)) {
                         $fail("The person.$index.dob_date must be a valid date of birth.");
                     }
-                }],
-            'person.*.nationality'              => ['required'],
-            'consent'                           => ['sometimes', 'required', function ($attribute, $value, $fail) {
-                if ($value != 1) {
-                    $fail('You must agree to the terms and conditions.');
                 }
-            }],
-            'customerNote'                => ['nullable', 'string', 'min:1'],
+            ],
+            'person.*.nationality'              => ['required'],
+        ];
+    }
+
+    public function dynamicTravellerValidation(): array
+    {
+        return [
+            'person'                            => ['required', 'array', 'min:1'],
+            'person.*.honorific'                => ['required', 'string', 'min:2'],
+            'person.*.firstName'                => ['required', 'string', 'min:2'],
+            'person.*.lastName'                 => ['required', 'string', 'min:2'],
+            'person.*.email'                    => ['nullable', 'email'],
         ];
     }
 
