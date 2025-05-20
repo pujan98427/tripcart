@@ -314,19 +314,19 @@ const selectReusableBlock = async (block) => {
     }
     selectedReusableBlock.value = block;
     showReusableBlockModal.value = false;
-    let reusableBlockHtml = [],
-        reusableBlockId = null;
-    await Api()
-        .post("blog-page/get-reusable-block", { slug: block })
-        .then((response: AxiosResponse) => {
-            reusableBlockHtml = response.data.data.reusableBlockHtml;
-            reusableBlockId = response.data.data.reusableBlockId;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
-    _addReusableBlock.value.addReusableBlock(reusableBlockHtml, reusableBlockId);
+    // let reusableBlockHtml = [],
+    //     reusableBlockId = null;
+    // await Api()
+    //     .post("blog-page/get-reusable-block", { slug: block })
+    //     .then((response: AxiosResponse) => {
+    //         reusableBlockHtml = response.data.data.reusableBlockHtml;
+    //         reusableBlockId = response.data.data.reusableBlockId;
+    //     })
+    //     .catch((error: AxiosError) => {
+    //         // @ts-expect-error
+    //         toast.error(error.response.data.message);
+    //     });
+    _addReusableBlock.value.addReusableBlock(block);
 };
 
 
@@ -475,7 +475,7 @@ onMounted(() => {
                         type="button"
                         class=""
                         @click="selectReusableBlock(selectedReusableBlock)"
-                    >Select
+                    >Insert
                     </Button>
                 </div>
             </div>
