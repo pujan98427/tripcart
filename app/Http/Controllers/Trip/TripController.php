@@ -667,6 +667,8 @@ class TripController extends Controller
         ], [
             'description' => $request->custom_tour_setting
         ]);
+        $this->redisService->flushAll("$trip->slug");
+        $this->redisService->flushAll("$trip->slug-custom-tour-tab");
         return ApiResponse::success([], 'Custom tour setting updated successfully');
     }
 }
