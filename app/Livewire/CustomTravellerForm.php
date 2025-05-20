@@ -3,64 +3,53 @@
 namespace App\Livewire;
 
 use Livewire\Component;
+use Livewire\Attributes\On;
 
 class CustomTravellerForm extends Component
 {
+    public $travellerCount = 0;
     public $formData;
-    public $formValues = [];
-    public $countries = [];
+    public array $travellers = [];
 
     public function mount($formData = null)
     {
-        $this->formData = $formData ?? [
-            'lead_travelers' => [
-                'type' => 'lead_traveller',
-                'form_fields' => []
-            ],
-            'additional_travelers' => null
-        ];
-
-        $this->countries = [
-            ['id' => 1, 'name' => 'Afghanistan'],
-            ['id' => 2, 'name' => 'Aland Islands'],
-            ['id' => 3, 'name' => 'Albania'],
-            ['id' => 4, 'name' => 'Algeria'],
-            ['id' => 5, 'name' => 'American Samoa'],
-            ['id' => 6, 'name' => 'Andorra'],
-            ['id' => 7, 'name' => 'Angola'],
-            ['id' => 8, 'name' => 'Anguilla'],
-            ['id' => 9, 'name' => 'Antarctica'],
-            ['id' => 10, 'name' => 'Antigua And Barbuda'],
-            ['id' => 11, 'name' => 'Argentina'],
-            ['id' => 12, 'name' => 'Armenia'],
-            ['id' => 13, 'name' => 'Aruba'],
-            ['id' => 14, 'name' => 'Australia'],
-            ['id' => 15, 'name' => 'Austria'],
-            ['id' => 16, 'name' => 'Azerbaijan'],
-            ['id' => 17, 'name' => 'Bahamas The'],
-            ['id' => 18, 'name' => 'Bahrain'],
-            ['id' => 19, 'name' => 'Bangladesh'],
-            ['id' => 20, 'name' => 'Barbados']
-        ];
-
-        $this->initializeFormValues();
+        $this->formData = $formData;
+        // Initialize with the traveller count from formData
+        $this->travellerCount = $formData['traveller_count'] ?? 0;
     }
 
-    protected function initializeFormValues()
+    #[On('update-total-traveller')]
+    public function updateTravellerCount($count)
     {
-        if (isset($this->formData['lead_travelers']['form_fields'])) {
-            foreach ($this->formData['lead_travelers']['form_fields'] as $row) {
-                foreach ($row['columns'] as $column) {
-                    foreach ($column['fields'] as $field) {
-                        $this->formValues[$field['id']] = '';
-                    }
-                }
+        $this->travellerCount = $count;
+        $this->dispatch('traveller-count-updated', count: $this->travellerCount);
+    }
+
+    #[On('update-traveller-specified-count')]
+    public function updateTravellerSpecifiedCount($category, string $action = 'add'): void
+    {
+        if ($action === 'add') {
+            array_push($this->travellers, $category);
+        }
+
+        if ($action === 'sub') {
+            if (in_array($category, $this->travellers)) {
+                $categoryFirstIndex = array_search($category, $this->travellers);
+                unset($this->travellers[$categoryFirstIndex]);
+                $this->travellers = array_values($this->travellers);
             }
         }
+
+        asort($this->travellers);
+        $this->travellerCount = count($this->travellers);
+        $this->dispatch('traveller-count-updated', count: $this->travellerCount);
     }
 
     public function render()
     {
-        return view('livewire.custom-traveller-form');
+        return view('livewire.custom-traveller-form', [
+            'travellerCount' => $this->travellerCount,
+            'formData' => $this->formData
+        ]);
     }
 }
