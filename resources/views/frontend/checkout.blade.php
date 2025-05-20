@@ -41,7 +41,8 @@
 @section('content')
     @php
         $path = public_path('js/nationalities.json');
-        $_nationalities = json_decode(\File::get($path), true);
+        $nationalities = \File::get($path);
+        $_nationalities = json_decode($nationalities, true);
         $order = 1;
 
         $agency = agency();
@@ -121,17 +122,12 @@
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         @if($travellerFormElements['custom_checkout_enabled'])
-                                <x-alpine-traveller-form :formData="$travellerFormElements" />
-                            @else
+                            <livewire:dynamic-traveller-detail :formData="$travellerFormElements" :primary_category="$priceCategories->first()->label" :_nationalities="$_nationalities" :errors="$errors->any() ? $errors->all() : null"
+                                :oldData="old()" />
+                        @else
                             <livewire:traveller-detail :primary_category="$priceCategories->first()->label" :_nationalities="$_nationalities" :errors="$errors->any() ? $errors->all() : null"
                                 :oldData="old()" />
-                            @endif
-                            
-                            <div class="border-t my-6 border-red-500">
-                                <p>php form data</p>
-                            <livewire:custom-traveller-form :formData="$travellerFormElements" />
-                            <div class="border-t my-6 border-red-500"> 
-                            
+                        @endif
                     </div>
                     <div
                         class="block lg:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">

@@ -34,7 +34,6 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Session;
-use App\Services\TravelerFormData;
 
 class CheckoutController extends Controller
 {
@@ -243,9 +242,9 @@ class CheckoutController extends Controller
                 $isDepositBooking = true;
             }
         }
-        $nationalities = Country::select('id', 'name')->get();
-         $travellerFormElements = $this->checkoutTravellerFormElements();
 
+        $nationalities = Country::select('id', 'name')->get();
+        $travellerFormElements = $this->checkoutTravellerFormElements();
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'razor_pay_keys', 'currencySymbol', 'nationalities', 'travellerFormElements'));
     }
 
@@ -464,11 +463,5 @@ class CheckoutController extends Controller
         }
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
-    }
-
-    public function getTravelerFormData()
-    {
-        $travelerFormData = new TravelerFormData();
-        return response()->json($travelerFormData->getFormData());
     }
 }
