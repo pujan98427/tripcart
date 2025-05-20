@@ -27,7 +27,7 @@ class TripDetailNav extends Component
                 array_push($this->finalMenu, $menu);
             }
             //check if menu id is in custom tour tabs
-            if (array_key_exists($menu['id'], $customTourTabs)) {
+            if ($customTourTabs && array_key_exists($menu['id'], $customTourTabs)) {
                 array_push($this->finalMenu, $menu);
             }
         }

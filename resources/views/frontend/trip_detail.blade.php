@@ -187,13 +187,15 @@
                                 @endif
                             @endif
                         @endforeach 
-                        @foreach ($customTourTabs as $index => $customTourTab)
-                            @if ($customTourTab != null)
-                                <section id="{{ $index }}" class="lg:mb-16 mb-8 scroll-mt-16">
-                                    <x-overview :content="$customTourTab" title="" page="custom_tour_tab_{{$index}}" />
-                                </section>
-                            @endif
-                        @endforeach
+                        @if ($customTourTabs)
+                            @foreach ($customTourTabs as $index => $customTourTab)
+                                @if ($customTourTab != null)
+                                    <section id="{{ $index }}" class="lg:mb-16 mb-8 scroll-mt-16">
+                                        <x-overview :content="$customTourTab" title="" page="custom_tour_tab_{{$index}}" />
+                                    </section>
+                                @endif
+                            @endforeach
+                        @endif
                         {{-- <livewire:social-media :trip="$trip" /> --}}
                     </div>
                 </div>
