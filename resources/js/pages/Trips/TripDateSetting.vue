@@ -727,41 +727,8 @@ function calculatePriceDiscount(discountIndex: string | number): void {
             ].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
         }
     }
-    validateGroupDiscount(selectedDateIndex.value, selectedPriceIndex.value, discountIndex);
 }
 
-function validateGroupDiscount(
-    selectedDateIndex: string | number,
-    pricingIndex: number | string,
-    discountIndex: string | number,
-): void {
-    const priceElement = { ...dates.value[selectedDateIndex].pricing[pricingIndex] };
-    const discountElement = priceElement.discounts[discountIndex];
-    const sellingPrice = parseFloat(priceElement.sellingPrice);
-    if (
-        (discountElement.max == "" || discountElement.max == null) &&
-        (discountElement.amount == "" || discountElement.amount == null)
-    ) {
-        dates.value[selectedDateIndex].pricing[pricingIndex].discounts.splice(discountIndex, 1);
-        return;
-    }
-    if (parseFloat(discountElement.amount) > sellingPrice) {
-        dates.value[selectedDateIndex].pricing[pricingIndex].discounts[discountIndex].amount =
-            sellingPrice;
-    }
-    if (discountElement.max && discountElement.max <= discountElement.min) {
-        discountElement.max = discountElement.min + 1;
-    }
-    if (discountElement.max == '' || discountElement.max == null) {
-        //check if there is a next discount
-        if (Number(discountIndex) < dates.value[selectedDateIndex].pricing[pricingIndex].discounts.length - 1) {
-            discountElement.max = dates.value[selectedDateIndex].pricing[pricingIndex].discounts[Number(discountIndex) + 1].min - 1;
-            if (discountElement.max < discountElement.min) {
-                discountElement.max = discountElement.min + 1;
-            }
-        }
-    }
-}
 
 function priceChange(
     dateIndex: string | number,
