@@ -41,7 +41,7 @@
                 <input id="category-{{ $traveller_index }}" type="hidden" name="person[{{ $loop->index }}][category]" form="checkout-form" value="{{ $traveller }}"/>
                 @foreach ($travellerFormFields as $sectionIndex => $section)
                     <div class="mb-6">
-                        @if($section['groupLabel'])
+                        @if(isset($section['groupLabel']) && $section['groupLabel'])
                             <label class="font-semibold text-tc_sm block mb-2">
                                 <span>{{ $section['groupLabel'] }}</span>
                                 @php
@@ -57,7 +57,7 @@
                                 <div>
                                     @foreach ($column['fields'] as $field)
                                         <div class="form-group">
-                                            @if ($field['label'])
+                                            @if (isset($field['label']) && $field['label'])
                                                 <label for="{{ $field['name'] }}-{{ $traveller_index }}" class="font-semibold text-tc_sm block mb-1">
                                                     {{ $field['label'] }}
                                                     @if ($field['required'])
@@ -74,8 +74,8 @@
                                                     name="person[{{ $loop->index }}][{{ $field['name'] }}]"
                                                     placeholder="{{ $field['placeholder'] }}"
                                                     value="{{ $oldData['person'][$loop->index][$field['name']] ?? '' }}"
-                                                    @if ($field['required']) required @endif
-                                                    @if ($field['disable']) disabled @endif
+                                                    @if (isset($field['required']) && $field['required']) required @endif
+                                                    @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                     class="rounded shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4 {{ $field['class'] ?? '' }}"
                                                 />
                                             @elseif ($field['type'] == 'select' || $field['type'] == 'country')
@@ -83,8 +83,8 @@
                                                     form="checkout-form"
                                                     id="{{ $field['name'] }}-{{ $traveller_index }}"
                                                     name="person[{{ $loop->index }}][{{ $field['name'] }}]"
-                                                    @if ($field['required']) required @endif
-                                                    @if ($field['disable']) disabled @endif
+                                                    @if (isset($field['required']) && $field['required']) required @endif
+                                                    @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                     class="sass-ui text-[16px] border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded {{ $field['class'] ?? '' }}"
                                                 >
                                                     <option value="">{{ $field['placeholder'] }}</option>
@@ -101,8 +101,8 @@
                                                     id="{{ $field['name'] }}-{{ $traveller_index }}"
                                                     name="person[{{ $loop->index }}][{{ $field['name'] }}]"
                                                     value="{{ $oldData['person'][$loop->index][$field['name']] ?? '' }}"
-                                                    @if ($field['required']) required @endif
-                                                    @if ($field['disable']) disabled @endif
+                                                    @if (isset($field['required']) && $field['required']) required @endif
+                                                    @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                     class="rounded shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm px-4 {{ $field['class'] ?? '' }}"
                                                 />
                                             @endif
