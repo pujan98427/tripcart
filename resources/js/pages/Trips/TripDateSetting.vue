@@ -755,7 +755,6 @@ function validateGroupDiscount(
     if (discountElement.max == '' || discountElement.max == null) {
         if (Number(discountIndex) < dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts.length - 1) {
             dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[discountIndex].max = dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[Number(discountIndex) + 1].min - 1;
-            console.log(dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[discountIndex].max?dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[discountIndex].max:'aalu');
             if (discountElement.max < discountElement.min) {
                 dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[discountIndex].max = discountElement.min + 1;
             }
