@@ -132,7 +132,6 @@ class StoreBookingRequest extends FormRequest
                 }
             }
         }
-        dd($rules);
         return $rules;
     }
 

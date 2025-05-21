@@ -270,7 +270,6 @@ class CheckoutController extends Controller
 
     public function store(StoreBookingRequest $request)
     {
-        return $formFields = CheckoutFormTraveler::agency()->first();
         $agency = agency();
         $navigations = agency()->navigationMenuProvider();
 
