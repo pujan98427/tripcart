@@ -274,7 +274,7 @@ class CheckoutController extends Controller
         $navigations = agency()->navigationMenuProvider();
 
         $request->person = array_map(function ($item) {
-            $item['name'] = $item['firstName'] . ' ' . $item['lastName'];
+            $item['name'] = trim((isset($item['firstName']) ? $item['firstName'] : '') . ' ' . (isset($item['lastName']) ? $item['lastName'] : ''));
             return $item;
         }, $request->person);
 

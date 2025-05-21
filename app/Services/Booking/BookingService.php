@@ -188,20 +188,37 @@ class BookingService extends SetterService
      */
     private static function travellers(Booking $booking): void
     {
+        $isDynamicTraveller = request()->has('traveller-category') && request()->input('traveller-category') == sha1('dynamic-traveller');
         foreach (static::$travellers as $traveller) {
             $tripPriceCategory = TripPriceCategory::select('id')->where(['label' => $traveller['category'], 'agency_id' => $booking->agency_id])->first();
-            BookingTraveller::create([
-                'booking_id'  => $booking->id,
-                'honorific'   => $traveller['honorific'],
-                'full_name'   => $traveller['name'],
-                'email'       => array_key_exists('email', $traveller) ? $traveller['email'] : null,
-                'phone'       => array_key_exists('phone', $traveller) ? $traveller['phone'] : null,
-                'dob'         => $traveller['dob_year'] . '-' . $traveller['dob_month'] . '-' . $traveller['dob_day'],
-                'nationality' => $traveller['nationality'],
-                'trip_price_category_id' => $tripPriceCategory->id ?? null
-            ]);
-        }
+            if ($isDynamicTraveller) {
+                BookingTraveller::create([
+                    'booking_id'  => $booking->id,
+                    'honorific'   => isset($traveller['honorific']) ? $traveller['honorific'] : null,
+                    'full_name'   => isset($traveller['name']) ? $traveller['name'] : null,
+                    'email'       => isset($traveller['email']) ? $traveller['email'] : null,
+                    'phone'       => isset($traveller['phone']) ? $traveller['phone'] : null,
+                    'dob' => isset($traveller['dob']) ? $traveller['dob'] : null,
+                    'nationality' => isset($traveller['nationality']) ? $traveller['nationality'] : null,
+                    'trip_price_category_id' => $tripPriceCategory->id ?? null,
+                    'is_dynamic_traveller' => true,
+                    'other_info' => $traveller
+                ]);
+            } else {
+                BookingTraveller::create([
+                    'booking_id'  => $booking->id,
+                    'honorific'   => $traveller['honorific'],
+                    'full_name'   => $traveller['name'],
+                    'email'       => array_key_exists('email', $traveller) ? $traveller['email'] : null,
+                    'phone'       => array_key_exists('phone', $traveller) ? $traveller['phone'] : null,
+                    'dob'         => $traveller['dob_year'] . '-' . $traveller['dob_month'] . '-' . $traveller['dob_day'],
+                    'nationality' => $traveller['nationality'],
+                    'trip_price_category_id' => $tripPriceCategory->id ?? null
+                ]);
+            }
+        }        
     }
+
     private static function duePaymentReminder(Booking $booking): void
     {
         if (!$booking->is_payment_settled && $booking->deposit_amount > 0) {
