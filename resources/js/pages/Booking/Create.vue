@@ -428,7 +428,7 @@ const saveBooking = async () => {
                                             >Booked Date</label
                                             >
                                             <vue-date-picker
-                                                placeholder="select booking dates"
+                                                placeholder="Select booking dates"
                                                 :enable-time-picker="false"
                                                 class="w-full mt-1.5 "
                                                 format="yyyy-MM-dd"
@@ -453,7 +453,7 @@ const saveBooking = async () => {
                                             >Start Date</label
                                             >
                                             <vue-date-picker
-                                                placeholder="select start dates"
+                                                placeholder="Select start dates"
                                                 :enable-time-picker="false"
                                                 class="w-full mt-1.5"
                                                 v-model="bookingForm.date.start"
@@ -478,7 +478,7 @@ const saveBooking = async () => {
                                             >End Date</label
                                             >
                                             <vue-date-picker
-                                                placeholder="select end dates"
+                                                placeholder="Select end dates"
                                                 :enable-time-picker="false"
                                                 class="w-full mt-1.5"
                                                 v-model="bookingForm.date.end"
@@ -1302,11 +1302,10 @@ const saveBooking = async () => {
                                                 <p v-for="(room, index) in rooms" :key="index"
                                                 class="flex justify-between  text-base-100">
                                                     <span class="block mt-1 flex-1 text-sm text-[rgb(var(--base-color-70))]">
-                                                    {{ room.quantity }}
-                                                    {{ room.title }} x
+                                                    {{ room.title }} : {{ room.quantity }} x
                                                     {{ currency }}{{ room.cost }}
                                                     </span>
-                                                    <strong class="font-semibold text-base-100">
+                                                    <strong class="font-semibold text-base-100 text-sm">
                                                         {{ currency }}{{ room.cost * room.quantity }}
                                                     </strong>
                                                 </p>
@@ -1386,10 +1385,10 @@ const saveBooking = async () => {
                                         class="text-base-100 font-semibold mt-2"
                                     >
                                     <!-- Make completed as default value -->
-                                        <label for="status" class="text-sm font-semibold my-4 block">Status:</label>
+                                        <label for="status" class="font-semibold my-4 block">Booking Status:</label>
                                         <v-select
                                             v-model="bookingForm.status"
-                                            class="  w-full payment-status"
+                                            class="  w-full payment-status text-sm"
                                             :options="statusOptions"
                                             clearable
                                             label="status"
