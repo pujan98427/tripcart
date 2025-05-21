@@ -256,11 +256,7 @@ function updateDiscounts(
     const maxInput = document.querySelector(`input[data-discount-max="${pricingIndex}-${discountIndex}"]`) as HTMLInputElement;
     if (maxInput) {
         // Set min constraint - allow max to be equal to min
-        if (discountIndex === 0) {
-            maxInput.min = "1"; // First discount min is 1, so max can be 1
-        } else {
-            maxInput.min = String(currentMinValue);
-        }
+        maxInput.min = discountIndex === 0 ? "1" : String(currentMinValue);
 
         // Set max constraint only if there's a limit
         if (priceMaxPax !== 0) {
@@ -279,48 +275,55 @@ function updateDiscounts(
             (Number(discountIndex) > 0 ? Number(pricing.value[pricingIndex].discounts[Number(discountIndex) - 1].max) +1 : 1);
     }
 
-    if (priceMaxPax !== 0) {
-        if (priceMaxPax <= currentMaxValue) {
-            pricing.value[pricingIndex].discounts[discountIndex].max =
-                priceMaxPax;
-
-            pricing.value[pricingIndex].discounts.length =
-                Number(discountIndex) + 1;
-            return;
-        }
+    // Handle max pax limit
+    if (priceMaxPax !== 0 && priceMaxPax <= currentMaxValue) {
+        pricing.value[pricingIndex].discounts[discountIndex].max = priceMaxPax;
+        pricing.value[pricingIndex].discounts.length = Number(discountIndex) + 1;
+        return;
     }
 
-    if (discountIndex === 0) {
-        pricing.value[pricingIndex].discounts[discountIndex].min = 1;
-        if (pricing.value[pricingIndex].discounts.length === 1) {
-            pricing.value[pricingIndex].discounts.push({
-                min: currentMaxValue+1,
-                max: pricing.value[pricingIndex].maxPax ?? null,
-                amount: pricing.value[pricingIndex].sellingPrice,
-            });
-        } else {
-            // If max equals next min, decrease next min
+    // Helper function to add new discount
+    const addNewDiscount = () => {
+        pricing.value[pricingIndex].discounts.push({
+            min: currentMaxValue + 1,
+            max: pricing.value[pricingIndex].maxPax ?? null,
+            amount: pricing.value[pricingIndex].sellingPrice,
+        });
+    };
+
+    // Helper function to update next discount's min value
+    const updateNextDiscountMin = () => {
+        if (Number(discountIndex) < pricing.value[pricingIndex].discounts.length - 1) {
             pricing.value[pricingIndex].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
         }
-        if (pricing.value[pricingIndex].discounts.length > 1 && (pricing.value[pricingIndex].discounts[discountIndex].max == null || pricing.value[pricingIndex].discounts[discountIndex].max == '')) {
-            pricing.value[pricingIndex].discounts[discountIndex].max = pricing.value[pricingIndex].discounts[discountIndex].min;
+    };
+
+    // Handle first discount case
+    if (discountIndex === 0) {
+        pricing.value[pricingIndex].discounts[discountIndex].min = 1;
+        
+        if (pricing.value[pricingIndex].discounts.length === 1) {
+            addNewDiscount();
+        } else {
+            updateNextDiscountMin();
+        }
+
+        // Handle empty max value case
+        if (pricing.value[pricingIndex].discounts.length > 1 && 
+            (pricing.value[pricingIndex].discounts[discountIndex].max == null || 
+             pricing.value[pricingIndex].discounts[discountIndex].max == '')) {
+            pricing.value[pricingIndex].discounts[discountIndex].max = 
+                pricing.value[pricingIndex].discounts[discountIndex].min;
         }
         return;
     }
 
+    // Handle other discount cases
     if (currentMaxValue >= currentMinValue) {
-        if (
-            pricing.value[pricingIndex].discounts.length - 1 ===
-            discountIndex
-        ) {
-            pricing.value[pricingIndex].discounts.push({
-                min: currentMaxValue+1,
-                max: pricing.value[pricingIndex].maxPax ?? null,
-                amount: pricing.value[pricingIndex].sellingPrice,
-            });
+        if (pricing.value[pricingIndex].discounts.length - 1 === discountIndex) {
+            addNewDiscount();
         } else {
-            // If max equals next min, decrease next min
-            pricing.value[pricingIndex].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
+            updateNextDiscountMin();
         }
     }
     validateGroupDiscount(pricingIndex, discountIndex);
@@ -344,7 +347,7 @@ function validateGroupDiscount(
             sellingPrice;
     }
     if (discountElement.max && discountElement.max <= discountElement.min) {
-        discountElement.max = discountElement.min + 1;
+        discountElement.max = discountElement.min;
     }
     if (discountElement.max == '' || discountElement.max == null) {
         //check if there is a next discount
