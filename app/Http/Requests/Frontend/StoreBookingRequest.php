@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Frontend;
 
+use App\Models\Builder\CheckoutFormTraveler;
 use App\Models\TripRoomSetting;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
@@ -90,13 +91,49 @@ class StoreBookingRequest extends FormRequest
 
     public function dynamicTravellerValidation(): array
     {
-        return [
-            'person'                            => ['required', 'array', 'min:1'],
-            'person.*.honorific'                => ['required', 'string', 'min:2'],
-            'person.*.firstName'                => ['required', 'string', 'min:2'],
-            'person.*.lastName'                 => ['required', 'string', 'min:2'],
-            'person.*.email'                    => ['nullable', 'email'],
+        $rules = [
+            'person' => ['required', 'array', 'min:1'],
         ];
+        $formFields = CheckoutFormTraveler::agency()->first();
+
+        if ($formFields && !empty($formFields->form_fields)) {
+            $formFieldsArray = is_string($formFields->form_fields)
+                ? json_decode($formFields->form_fields, true)
+                : $formFields->form_fields;
+
+            foreach ($formFieldsArray as $group) {
+                foreach ($group['columns'] as $column) {
+                    foreach ($column['fields'] as $field) {
+                        $fieldName = $field['name'] ?? null;
+                        $fieldType = $field['type'] ?? null;
+                        $isRequired = $field['required'] ?? false;
+
+                        if (!$fieldName || !$fieldType) continue;
+
+                        $rule = $isRequired ? ['required'] : ['nullable'];
+                        switch ($fieldType) {
+                            case 'text':
+                            case 'select':
+                            case 'telephone':
+                                $rule[] = 'string';
+                                break;
+                            case 'email':
+                                $rule[] = 'email';
+                                break;
+                            case 'date':
+                                $rule[] = 'date';
+                                break;
+                        }
+                        if (in_array($fieldType, ['text', 'email'])) {
+                            $rule[] = 'max:255';
+                        }
+                        $rules["person.*.$fieldName"] = $rule;
+                    }
+                }
+            }
+        }
+        dd($rules);
+        return $rules;
     }
 
     /**
