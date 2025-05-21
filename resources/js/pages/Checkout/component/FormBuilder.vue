@@ -392,6 +392,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                         </span>
                                     </span>
                                     <span
+                                        v-if="!store.isImmutableRow(row)"
                                         class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                         @click="store.deleteRow(row.id)"
                                     >
@@ -448,7 +449,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                         handleColumnClick(row.id, column.id)
                                     "
                                 >
-                                    <span
+                                    <span v-if="!store.isImmutableColumn(column)"
                                         :key="`delete-${column.id}`"
                                         class="inline-block group absolute top-0 right-0 p-1 z-10 invisible bg-base-20 rounded-tr transition-all rounded-bl-2xl duration-300 group-hover:visible text-alert-red hover:text-alert-red/90 cursor-pointer"
                                         @click="

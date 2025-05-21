@@ -64,7 +64,7 @@ watch(
                 <label class="block text-sm font-medium text-base-100"
                     >Field Name</label
                 >
-                <div class="relative">
+                <div class="relative" :style="{ pointerEvents: localField.isImmutable ? 'none' : 'auto' }">
                     <Input
                         v-model="localField.name"
                         placeholder="Enter field name"
@@ -165,7 +165,7 @@ watch(
                 >
                 <SwitchToggle v-model="localField.required" />
             </fieldset>
-            <fieldset class="flex items-center justify-between gap-4">
+            <fieldset class="flex items-center justify-between gap-4" v-if="!localField.isImmutable">
                 <label class="text-sm font-medium text-base-100"
                     >Delete Field</label
                 >

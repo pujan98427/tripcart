@@ -52,6 +52,24 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         formRows.value = formRows.value.filter(r => r.id !== rowId);
     }
 
+    function isImmutableRow(row) {
+        if (row?.isImmutable) {
+            return row.isImmutable;
+        }    
+        return row.columns.some(column => 
+            column.fields.some(field => field.isImmutable)
+        );
+    }
+
+    function isImmutableColumn(column) {
+        return column.fields.some(field => field.isImmutable);
+    }
+
+    function isImmutableField(field) {
+        return field?.isImmutable??false;
+    }
+    
+
     function cloneRow(rowId) {
         const row = formRows.value.find(r => r.id === rowId);
         if (row) {
@@ -175,6 +193,9 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         formRows,
         selectedField,
         addRow,
+        isImmutableRow,
+        isImmutableColumn,
+        isImmutableField,
         deleteRow,
         cloneRow,
         addColumn,
