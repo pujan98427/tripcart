@@ -27,7 +27,6 @@ const statusList = [
     { name: "All Status", value: "all_status" },
     { name: "Completed", value: "completed" },
     { name: "Pending", value: "pending" },
-    { name: "Started", value: "started" },
 ];
 const checkedBookings = ref([]);
 const showDeleteModal = ref(false);
