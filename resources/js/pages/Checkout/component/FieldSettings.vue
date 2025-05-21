@@ -30,6 +30,19 @@ if (
     }));
 }
 
+// Watch for changes in label to update field name
+watch(
+    () => localField.value.label,
+    (newLabel) => {
+        if (newLabel) {
+            localField.value.name = newLabel.toLowerCase().replace(/\s+/g, '_');
+        } else {
+            localField.value.name = localField.value.type + '_' + localField.value.id;
+        }
+    },
+    { immediate: true }
+);
+
 const removeOption = (index: number) => {
     localField.value.options.splice(index, 1);
     localField.value.options.forEach((option, i) => {
@@ -60,22 +73,6 @@ watch(
 <template>
     <div>
         <div class="space-y-5">
-            <fieldset>
-                <label class="block text-sm font-medium text-base-100"
-                    >Field Name</label
-                >
-                <div class="relative" :style="{ pointerEvents: localField.isImmutable ? 'none' : 'auto' }">
-                    <Input
-                        v-model="localField.name"
-                        placeholder="Enter field name"
-                        type="text"
-                        class="mt-1.5"
-                    />
-                    <span class="text-xs text-gray-500 mt-1 block">
-                        The name of the field in the form. This will be used to identify the field in the form.
-                    </span>
-                </div>
-            </fieldset>
             <fieldset>
                 <label class="block text-sm font-medium text-base-100"
                     >Field Label</label

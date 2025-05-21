@@ -80,90 +80,90 @@ const handleFieldClick = (event, field, rowId, columnId) => {
     eventKey.value++;
 };
 
-const handleFieldDragStart = () => {
-    highlightedColumn.value = { rowId: null, columnId: null };
-};
+// const handleFieldDragStart = () => {
+//     highlightedColumn.value = { rowId: null, columnId: null };
+// };
 
-const handleFieldDragEnd = (evt) => {
-    highlightedColumn.value = { rowId: null, columnId: null };
+// const handleFieldDragEnd = (evt) => {
+//     highlightedColumn.value = { rowId: null, columnId: null };
 
-    try {
-        // Get the dragged field and its new position
-        const draggedField = evt.item;
-        const newColumn = evt.to?.closest(".field-draggable");
+//     try {
+//         // Get the dragged field and its new position
+//         const draggedField = evt.item;
+//         const newColumn = evt.to?.closest(".field-draggable");
 
-        if (newColumn && draggedField) {
-            // Find the row and column IDs
-            const rowId = parseInt(newColumn.dataset?.rowId);
-            const columnId = parseInt(newColumn.dataset?.columnId);
+//         if (newColumn && draggedField) {
+//             // Find the row and column IDs
+//             const rowId = parseInt(newColumn.dataset?.rowId);
+//             const columnId = parseInt(newColumn.dataset?.columnId);
 
-            if (!isNaN(rowId) && !isNaN(columnId)) {
-                // Update the field's position in the store
-                const targetRow = store.formRows.find((r) => r.id === rowId);
-                if (targetRow) {
-                    const targetColumn = targetRow.columns.find(
-                        (col) => col.id === columnId,
-                    );
-                    if (targetColumn) {
-                        // Remove from old position if it's a move (not a clone)
-                        if (evt.from) {
-                            const sourceRow = store.formRows.find(
-                                (r) =>
-                                    r.id ===
-                                    parseInt(
-                                        evt.from?.closest(".field-draggable")
-                                            ?.dataset?.rowId,
-                                    ),
-                            );
-                            if (sourceRow) {
-                                const sourceColumn = sourceRow.columns.find(
-                                    (col) =>
-                                        col.id ===
-                                        parseInt(
-                                            evt.from?.closest(
-                                                ".field-draggable",
-                                            )?.dataset?.columnId,
-                                        ),
-                                );
-                                if (sourceColumn) {
-                                    const fieldIndex =
-                                        sourceColumn.fields.findIndex(
-                                            (f) =>
-                                                f.id ===
-                                                parseInt(
-                                                    draggedField.dataset
-                                                        ?.fieldId,
-                                                ),
-                                        );
-                                    if (fieldIndex !== -1) {
-                                        sourceColumn.fields.splice(
-                                            fieldIndex,
-                                            1,
-                                        );
-                                    }
-                                }
-                            }
-                        }
+//             if (!isNaN(rowId) && !isNaN(columnId)) {
+//                 // Update the field's position in the store
+//                 const targetRow = store.formRows.find((r) => r.id === rowId);
+//                 if (targetRow) {
+//                     const targetColumn = targetRow.columns.find(
+//                         (col) => col.id === columnId,
+//                     );
+//                     if (targetColumn) {
+//                         // Remove from old position if it's a move (not a clone)
+//                         if (evt.from) {
+//                             const sourceRow = store.formRows.find(
+//                                 (r) =>
+//                                     r.id ===
+//                                     parseInt(
+//                                         evt.from?.closest(".field-draggable")
+//                                             ?.dataset?.rowId,
+//                                     ),
+//                             );
+//                             if (sourceRow) {
+//                                 const sourceColumn = sourceRow.columns.find(
+//                                     (col) =>
+//                                         col.id ===
+//                                         parseInt(
+//                                             evt.from?.closest(
+//                                                 ".field-draggable",
+//                                             )?.dataset?.columnId,
+//                                         ),
+//                                 );
+//                                 if (sourceColumn) {
+//                                     const fieldIndex =
+//                                         sourceColumn.fields.findIndex(
+//                                             (f) =>
+//                                                 f.id ===
+//                                                 parseInt(
+//                                                     draggedField.dataset
+//                                                         ?.fieldId,
+//                                                 ),
+//                                         );
+//                                     if (fieldIndex !== -1) {
+//                                         sourceColumn.fields.splice(
+//                                             fieldIndex,
+//                                             1,
+//                                         );
+//                                     }
+//                                 }
+//                             }
+//                         }
 
-                        // Add to new position only if the field doesn't already exist
-                        const fieldData = draggedField.dataset?.field;
-                        if (fieldData) {
-                            const newField = JSON.parse(fieldData);
-                            const fieldExists = targetColumn.fields.some(
-                                (f) => f.id === newField.id,
-                            );
-                            if (!fieldExists) {
-                                targetColumn.fields.push(newField);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    } catch (error) {
-        console.error("Error handling field drag end:", error);
-    }
-};
+//                         // Add to new position only if the field doesn't already exist
+//                         const fieldData = draggedField.dataset?.field;
+//                         if (fieldData) {
+//                             const newField = JSON.parse(fieldData);
+//                             const fieldExists = targetColumn.fields.some(
+//                                 (f) => f.id === newField.id,
+//                             );
+//                             if (!fieldExists) {
+//                                 targetColumn.fields.push(newField);
+//                             }
+//                         }
+//                     }
+//                 }
+//             }
+//         }
+//     } catch (error) {
+//         console.error("Error handling field drag end:", error);
+//     }
+// };
 
 const handleDragStart = (event, element) => {
     const dragData = {
@@ -277,9 +277,11 @@ const handleFieldMove = (evt) => {
 };
 
 const handleGroupLabelBackspace = (event, row) => {
-    if (row.groupLabel === '') {
-        row.isEditingGroupLabel = false;
-        row.groupLabel = '';
+    if (event.key === "Backspace") {
+        if (row.groupLabel === "" || event.target.value === "") {
+            row.isEditingGroupLabel = false;
+            row.groupLabel = "";
+        }
     }
 };
 </script>
@@ -309,6 +311,7 @@ const handleGroupLabelBackspace = (event, row) => {
                             name="slide-up"
                             appear
                         >
+                        <div class="" :key="`row-${rowIndex}`">
                             <span
                                 class="text-base-50 handle hover:text-primary-100 absolute left-0 top-2/4 -translate-x-2/4 -translate-y-2/4 bg-white cursor-pointer"
                                 handle=".handle"
@@ -321,9 +324,17 @@ const handleGroupLabelBackspace = (event, row) => {
                                         <span class="text-sm text-gray-500">Row</span>
                                         <button 
                                             @click="row.isEditingGroupLabel = true"
-                                            class="text-primary-100 inline-flex hover:text-primary-100/90 cursor-pointer"
+                                            class="text-primary-100 inline-flex relative group hover:text-primary-100/90 cursor-pointer"
                                         >
-                                            <EditSvg class="w-[18px] h-[18px]" />
+                                            <EditSvg class="w-[17px] h-[17px]" />
+                                            <span
+                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                        >
+                                            <span
+                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                            ></span>
+                                            Add Group Label
+                                        </span>
                                         </button>
                                     </template>
                                     <template v-else>
@@ -503,7 +514,8 @@ const handleGroupLabelBackspace = (event, row) => {
                                                             )
                                                         "
                                                         :key="`label-${field.id}`"
-                                                        class="flex items-center gap-2 text-sm font-medium text-base-100"
+                                                        class="flex items-center gap-2 text-sm font-medium "
+                                                        :class="field.label ? 'text-base-100' : 'text-base-50'"
                                                     >
                                                         <span
                                                             v-if="
@@ -641,6 +653,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                                                 :label="
                                                                     option.label
                                                                 "
+                                                                cssClass="font-normal  text-base-80"
                                                                 :value="
                                                                     option.value
                                                                 "
@@ -666,6 +679,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                                                 :label="
                                                                     option.label
                                                                 "
+                                                                cssClass="!font-normal  !text-base-80"
                                                                 :value="
                                                                     option.value
                                                                 "
@@ -686,7 +700,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                                         "
                                                         v-model="field.label"
                                                         placeholder="Enter Description"
-                                                        class="block mt-1.5 w-full text-sm font-medium openInput text-base-100 resize-none [content-sizing:content]"
+                                                        class="block  w-full text-sm font-normal openInput text-base-50 resize-none [content-sizing:content]"
                                                         :class="{
                                                             'opacity-50 !bg-base-20':
                                                                 field.disable,
@@ -740,6 +754,8 @@ const handleGroupLabelBackspace = (event, row) => {
                                     </div>
                                 </div>
                             </div>
+                            
+                        </div>
                         </transition-group>
                     </template>
                 </draggable>
