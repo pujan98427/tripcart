@@ -542,3 +542,8 @@ onMounted(() => {
     background: #000;
 }
 </style>
+<style>
+.reusable-block-wrapper  .codex-editor .codex-editor__redactor{
+    padding-bottom: 0 !important;
+}
+</style>

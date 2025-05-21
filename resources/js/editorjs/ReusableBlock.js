@@ -1,3 +1,7 @@
+import EditorJS from '@editorjs/editorjs';
+import {getAllTools} from "@/editorjs/editorTools.ts";
+
+
 export default class ReusableBlock {
     static get toolbox() {
         return {
@@ -10,21 +14,27 @@ export default class ReusableBlock {
 
     constructor({ data, api, block, config }) {
         this.api = api;
+        this.config = config || {};
+        this.holderId = `reusable-editor-${Math.random().toString(36).substring(2, 9)}`;
         this.block = block;
         this.readOnly = config.readOnly;
         this.addReusableBlock = config.showReusableBlock;
-        this.data = {
-            html: data.html || "",
-            customFormId: data.customFormId || ""
-        };
+        this.data = data || { content: null, synced: false };
+        this.isSynced = data?.isSynced || false;
+        this.syncKey = data?.syncKey || null;
+
         this.wrapper = document.createElement("div");
     }
 
     render() {
-        this.wrapper.classList.add("custom-form-wrapper");
-        this.wrapper.id = "custom-form-wrapper";
-        if (this.data && this.data.customFormId) {
-            this._addReusableBlock(this.data.html, this.data.customFormId);
+        this.wrapper.classList.add("reusable-block-wrapper");
+        this.wrapper.id = "reusable-block-wrapper";
+
+        // Holder for nested editor
+
+
+        if (this.data && this.data.reusableBlockId) {
+            this._addReusableBlock(this.data.html, this.data.reusableBlockId);
         } else {
             if (typeof this.addReusableBlock === "function") {
                 this.addReusableBlock({
@@ -45,30 +55,42 @@ export default class ReusableBlock {
     }
 
     _addReusableBlock(block) {
-        // this.wrapper.innerHTML = html;
-        // this.data.customFormId = customFormId;
-        const currentIndex = this.api.blocks.getCurrentBlockIndex();
-        const blocks = JSON.parse(block.content).blocks;
+        // this.wrapper.innerHTML = '<div class="codex-editor__redactor" style="padding-bottom: 100px;"><div class="ce-block" data-cy="block-wrapper" data-id="cg-3s9PMEq"><div class="ce-block__content"><div class="ce-paragraph cdx-block" contenteditable="true" data-placeholder-active="Type text or paste a link" data-empty="false">Hi there</div></div></div><div class="ce-block" data-cy="block-wrapper" data-id="wyHpE2yXQ8"><div class="ce-block__content"><div class="cdx-alert cdx-alert-primary cdx-alert-align-left"><div class="cdx-alert__message" contenteditable="true" data-placeholder="Enter something" data-empty="false">Alert</div></div></div></div><div class="ce-block" data-cy="block-wrapper" data-id="Lq_chYciC8"><div class="ce-block__content"><blockquote class="cdx-block cdx-quote"><div class="cdx-input cdx-quote__text" contenteditable="true" data-placeholder="Enter a quote" data-empty="false">Quote</div><div class="cdx-input cdx-quote__caption" contenteditable="true" data-placeholder="Quote\'s author" data-empty="true"></div></blockquote></div></div></div>';
+        this.data.reusableBlockId = block.id;
+        this.data.content = block.content;
+        this.isSynced = block.sync_content;
+        // const currentIndex = this.api.blocks.getCurrentBlockIndex();
+        // const blocks = JSON.parse(block.content).blocks;
+        //
+        // blocks.forEach((block, i) => {
+        //     this.api.blocks.insert(
+        //         block.type,
+        //         block.data,
+        //         null,
+        //         currentIndex + i + 1, // +1 to insert *after* current block
+        //         true
+        //     );
+        // });
 
-        blocks.forEach((block, i) => {
-            this.api.blocks.insert(
-                block.type,
-                block.data,
-                null,
-                currentIndex + i + 1, // +1 to insert *after* current block
-                true
-            );
+        const nestedHolder = document.createElement("div");
+        nestedHolder.id = `nested-editor-${Date.now()}`;
+        this.wrapper.appendChild(nestedHolder);
+
+        // Init nested Editor.js
+        new EditorJS({
+            holder: nestedHolder.id,
+            data: JSON.parse(block.content) || { blocks: [] },
+            tools: getAllTools(),
+            readOnly:block.sync_content,
         });
-        console.log(this.api.blocks.getBlocksCount());
     }
 
-    save(blockContent) {
+    async save(blockContent) {
+        // const nestedData = await this.nestedEditor.save();
         return {
-            customFormId: this.data.customFormId,
+            reusableBlockId: this.data.reusableBlockId,
+            content: this.data.content,
+            synced: this.isSynced,
         };
-    }
-
-    getBlockIndex() {
-        return this.api.blocks.getCurrentBlockIndex();
     }
 }
