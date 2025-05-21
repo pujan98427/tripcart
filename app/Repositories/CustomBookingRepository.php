@@ -263,7 +263,7 @@ class CustomBookingRepository
     {
         $customPayment = CustomPayment::filterByUserAgency()->with(['paymentGateway' => function ($q) {
             $q->select('id', 'name');
-        }, 'bookingTravelers', 'invoiceTravelers'])->select('id', 'payment_gateway_id', 'payment_code', 'payment_flag', 'title', 'currency', 'amount', 'status', 'created_at as booked_at')
+        }, 'bookingTravelers', 'invoiceTravelers', 'booking'])->select('id', 'payment_gateway_id', 'payment_code', 'payment_flag', 'title', 'currency', 'amount', 'status', 'created_at as booked_at')
             ->where('payment_code', $code)
             ->first();
 
@@ -279,7 +279,13 @@ class CustomBookingRepository
             
             // Finally delete the payment itself
             $customPayment->delete();
-            
+
+            // Delete the booking
+            if($customPayment->booking){
+                $customPayment->booking->current_travelers -= 1;
+                $customPayment->booking->save();
+            }
+
             DB::commit();
             return true;
         } catch (\Exception $e) {
