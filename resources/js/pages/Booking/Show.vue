@@ -1426,8 +1426,7 @@ function copyToClipboard() {
                                                 <p v-for="(room, index) in rooms" :key="index"
                                                 class="flex justify-between  text-base-100">
                                                     <span class="block mt-1 flex-1 text-sm text-[rgb(var(--base-color-70))]">
-                                                    {{ room.quantity }}
-                                                    {{ room.title }} x
+                                                    {{ room.title }} : {{ room.quantity }} x
                                                     {{ currency }}{{ room.base_price }}
                                                     </span>
                                                     <strong class="font-semibold text-base-100">
