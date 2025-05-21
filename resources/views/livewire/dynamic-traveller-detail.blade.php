@@ -14,13 +14,7 @@
         <input type="hidden" name="traveller-category" form="checkout-form" value="{{ sha1('dynamic-traveller') }}">
         @if ($errors)
             @foreach ($errors as $error)
-                @if (
-                    !str_contains($error, 'person.') &&
-                        !str_contains($error, 'category') &&
-                        !str_contains($error, 'accommodation') &&
-                        !str_contains($error, 'terms'))
-                    <span class="text-red-500 error-element block">{{ $error }}</span>
-                @endif
+                <span class="text-red-500 error-element block">{{ $error }}</span>
             @endforeach
         @endif
         @foreach ($travellers as $traveller_index => $traveller)
