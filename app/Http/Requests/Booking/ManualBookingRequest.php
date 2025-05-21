@@ -50,13 +50,13 @@ class ManualBookingRequest extends FormRequest
 
             'add_ons'                              => 'nullable|array',
             'add_ons.*.title'                      => 'nullable|string|max:255',
-            'add_ons.*.quantity'                   => 'nullable|integer|min:0',
-            'add_ons.*.cost'                       => 'nullable|numeric|min:0',
+            'add_ons.*.quantity'                   => 'nullable|integer|min:1',
+            'add_ons.*.cost'                       => 'nullable|numeric|min:1',
 
             'rooms'                                => 'nullable|array',
             'rooms.*.title'                        => 'nullable|string|max:255',
-            'rooms.*.quantity'                     => 'nullable|integer|min:0',
-            'rooms.*.cost'                         => 'nullable|numeric|min:0',
+            'rooms.*.quantity'                     => 'nullable|integer|min:1',
+            'rooms.*.cost'                         => 'nullable|numeric|min:1',
         ];
     }
 
@@ -86,22 +86,22 @@ class ManualBookingRequest extends FormRequest
             'booking.date.booked.date'    => 'Booking date must be a valid date.',
 
             // Travelers
-            'booking.travelers.total.required' => 'Total number of travelers is required.',
-            'booking.travelers.total.integer'  => 'Total travelers must be an integer.',
-            'booking.travelers.total.min'      => 'At least one traveler is required.',
+            'booking.travelers.total.required' => 'Total number of travellers is required.',
+            'booking.travelers.total.integer'  => 'Total travellers must be an integer.',
+            'booking.travelers.total.min'      => 'At least one traveller is required.',
 
-            'booking.travelers.price_per_traveller.required' => 'Price per traveler is required.',
-            'booking.travelers.price_per_traveller.numeric'  => 'Price per traveler must be a number.',
-            'booking.travelers.price_per_traveller.min'      => 'Price per traveler must be greater than 0.',
-            'booking.travelers.list.required'   => 'Traveler details are required.',
-            'booking.travelers.list.array'      => 'Travelers list must be an array.',
+            'booking.travelers.price_per_traveller.required' => 'Price per traveller is required.',
+            'booking.travelers.price_per_traveller.numeric'  => 'Price per traveller must be a number.',
+            'booking.travelers.price_per_traveller.min'      => 'Price per traveller must be greater than 0.',
+            'booking.travelers.list.required'   => 'Traveller details are required.',
+            'booking.travelers.list.array'      => 'Travellers list must be an array.',
 
-            'booking.travelers.list.*.honorific.required' => 'Traveler honorific is required.',
-            'booking.travelers.list.*.first_name.required' => 'Traveler first name is required.',
-            'booking.travelers.list.*.last_name.required'  => 'Traveler last name is required.',
-            'booking.travelers.list.*.email.email'         => 'Traveler email must be valid.',
-            'booking.travelers.list.*.email.required_if'    => 'Traveler email is required.',
-            'booking.travelers.list.*.phone.required_if'    => 'Traveler phone is required.',
+            'booking.travelers.list.*.honorific.required' => 'Traveller honorific is required.',
+            'booking.travelers.list.*.first_name.required' => 'Traveller first name is required.',
+            'booking.travelers.list.*.last_name.required'  => 'Traveller last name is required.',
+            'booking.travelers.list.*.email.email'         => 'Traveller email must be valid.',
+            'booking.travelers.list.*.email.required_if'    => 'Traveller email is required.',
+            'booking.travelers.list.*.phone.required_if'    => 'Traveller phone is required.',
             'booking.travelers.list.*.dob.day.required'    => 'Day of birth is required.',
             'booking.travelers.list.*.dob.day.between'     => 'Day of birth must be between 1 and 31.',
             'booking.travelers.list.*.dob.month.required'  => 'Month of birth is required.',
@@ -109,7 +109,7 @@ class ManualBookingRequest extends FormRequest
             'booking.travelers.list.*.dob.year.required'   => 'Year of birth is required.',
             'booking.travelers.list.*.dob.year.min'        => 'Year of birth must be at least 1900.',
             'booking.travelers.list.*.dob.year.max'        => 'Year of birth cannot be in the future.',
-            'booking.travelers.list.*.country.required'    => 'Traveler nationality is required.',
+            'booking.travelers.list.*.country.required'    => 'Traveller nationality is required.',
 
             // Payment
             'booking.payment.total.required'    => 'Payment total is required.',
@@ -121,12 +121,16 @@ class ManualBookingRequest extends FormRequest
             // Add-ons
             'add_ons.array'                  => 'Add-ons must be an array.',
             'add_ons.*.quantity.integer'     => 'Add-on quantity must be an integer.',
+            'add_ons.*.quantity.min'         => 'Add-on quantity must be greater than 0.',
             'add_ons.*.cost.numeric'         => 'Add-on cost must be a number.',
+            'add_ons.*.cost.min'            => 'Add-on cost must be greater than 0.',
 
             // Rooms
             'rooms.array'                    => 'Rooms must be an array.',
             'rooms.*.quantity.integer'       => 'Room quantity must be an integer.',
+            'rooms.*.quantity.min'          => 'Room quantity must be greater than 0.',
             'rooms.*.cost.numeric'           => 'Room cost must be a number.',
+            'rooms.*.cost.min'              => 'Room cost must be greater than 0.',
         ];
     }
 }

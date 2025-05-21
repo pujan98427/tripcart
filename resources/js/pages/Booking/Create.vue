@@ -19,12 +19,14 @@ import "vue-select/dist/vue-select.css";
 import ValidationError from "@/components/ValidationError.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
+import { useAccountStore } from "@/store/account.store.ts";
 import { useSeoStore } from "@/store/seo.store.ts";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import { fetchBasicTours } from "@/services/trip";
 import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 
+const accountStore = useAccountStore();
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
 
@@ -32,7 +34,7 @@ const router = useRouter();
 const toast = createToaster();
 const nationalities = ref([]);
 const booking_fee = ref<BookingFee>([]);
-const currency = authStore.user.agency.currency;
+const currency = accountStore.companyProfile.currency ?? authStore.user.currency;
 const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
 const trips = ref([]);
 const paymentGateways = ref([]);
@@ -120,6 +122,16 @@ interface BookingValidationErrors {
     payment?: {
         vendor?: string[];
         total?: string[];
+    };
+    add_ons?: {
+        title?: string[];
+        quantity?: string[];
+        cost?: string[];
+    };
+    rooms?: {
+        title?: string[];
+        quantity?: string[];
+        cost?: string[];
     };
 }
 
@@ -588,7 +600,7 @@ const saveBooking = async () => {
                                                 <div
                                                     class="flex gap-4 md:flex-row flex-col md:items-center mt-3"
                                                 >
-                                                    <div>
+                                                    <div class="self-start">
                                                         <v-select
                                                             v-model="
                                                                 traveller.honorific
@@ -842,6 +854,7 @@ const saveBooking = async () => {
                                                 v-for="(
                                                         add_on, index
                                                     ) in add_ons"
+                                                :key="index"
                                             >
                                                 <tr
                                                     class="even:bg-base-10  odd:rounded-lg rounded-2xl border-b border-base-20 last:border-b-0"
@@ -853,7 +866,7 @@ const saveBooking = async () => {
                                                     </td>
 
                                                     <td
-                                                        class="px-4 py-4  min-w-[200px] w-full text-base-100"
+                                                        class="px-4 py-4  min-w-[200px] w-full text-base-100 align-top"
                                                     >
                                                         <Input
                                                             placeholder="Title"
@@ -864,14 +877,14 @@ const saveBooking = async () => {
                                                         <ValidationError
                                                             :errors="
                                                                 bookingFormValidationError[
-                                                                    `booking.add_ons.list.${index}.title`
+                                                                    `add_ons.${index}.title`
                                                                 ]
                                                             "
                                                         />
                                                     </td>
 
                                                     <td
-                                                        class="px-4 py-4  min-w-[115px] text-base-100"
+                                                        class="px-4 py-4  min-w-[115px] text-base-100  align-top"
                                                     >
                                                         <Input
                                                             placeholder="Qty"
@@ -884,14 +897,14 @@ const saveBooking = async () => {
                                                         <ValidationError
                                                             :errors="
                                                                 bookingFormValidationError[
-                                                                    `booking.add_ons.list.${index}.quantity`
+                                                                    `add_ons.${index}.quantity`
                                                                 ]
                                                             "
                                                         />
                                                     </td>
 
                                                     <td
-                                                        class="px-4 py-4  text-center min-w-[115px] text-base-70"
+                                                        class="px-4 py-4  text-center min-w-[115px] text-base-70 align-top"
                                                     >
                                                         <Input
                                                             placeholder="Cost"
@@ -904,7 +917,7 @@ const saveBooking = async () => {
                                                         <ValidationError
                                                             :errors="
                                                                 bookingFormValidationError[
-                                                                    `booking.add_ons.list.${index}.cost`
+                                                                    `add_ons.${index}.cost`
                                                                 ]
                                                             "
                                                         />
@@ -966,6 +979,7 @@ const saveBooking = async () => {
                                             <tbody class="w-full">
                                             <template
                                                 v-for="(room, index) in rooms"
+                                                :key="index"
                                             >
                                                 <tr
                                                     class="even:bg-base-10  odd:rounded-lg rounded-2xl border-b border-base-20 last:border-b-0"
@@ -977,7 +991,7 @@ const saveBooking = async () => {
                                                     </td>
 
                                                     <td
-                                                        class="px-4 py-4  min-w-[200px] w-full text-base-100"
+                                                        class="align-top px-4 py-4  min-w-[200px] w-full text-base-100"
                                                     >
                                                         <Input
                                                             placeholder="Title"
@@ -988,14 +1002,14 @@ const saveBooking = async () => {
                                                         <ValidationError
                                                             :errors="
                                                                 bookingFormValidationError[
-                                                                    `booking.rooms.list.${index}.title`
+                                                                    `rooms.${index}.title`
                                                                 ]
                                                             "
                                                         />
                                                     </td>
 
                                                     <td
-                                                        class="px-4 py-4  min-w-[115px] text-base-100"
+                                                        class="px-4 py-4  min-w-[115px] text-base-100 align-top"
                                                     >
                                                         <Input
                                                             placeholder="Qty"
@@ -1008,14 +1022,14 @@ const saveBooking = async () => {
                                                         <ValidationError
                                                             :errors="
                                                                 bookingFormValidationError[
-                                                                    `booking.rooms.list.${index}.quantity`
+                                                                    `rooms.${index}.quantity`
                                                                 ]
                                                             "
                                                         />
                                                     </td>
 
                                                     <td
-                                                        class="px-4 py-4 text-center min-w-[115px] text-base-70"
+                                                        class="px-4 py-4 text-center min-w-[115px] text-base-70 align-top"
                                                     >
                                                         <Input
                                                             placeholder="Cost"
@@ -1028,7 +1042,7 @@ const saveBooking = async () => {
                                                         <ValidationError
                                                             :errors="
                                                                 bookingFormValidationError[
-                                                                    `booking.rooms.list.${index}.cost`
+                                                                    `rooms.${index}.cost`
                                                                 ]
                                                             "
                                                         />
@@ -1316,7 +1330,7 @@ const saveBooking = async () => {
                                                 <div v-if="add_ons.length">
                                                     <p class="text-base-100">
                                                         <label class="text-sm block font-semibold">
-                                                            Add-ons
+                                                            Add-ons:
                                                         </label>
                                                         <div v-for="(add_on, index) in add_ons" :key="index"
                                                             class="flex justify-between items-center gap-4">
