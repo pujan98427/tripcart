@@ -15,6 +15,8 @@ class DynamicTravellerDetail extends Component
     public $formData=[];
     public array $travellers = [];
     public $nationalities = [];
+    public $isLoading = true;
+
     public function mount($formData, $nationalities, $primary_category, $errors, $oldData)
     {
         $this->formData = $formData;
@@ -23,17 +25,16 @@ class DynamicTravellerDetail extends Component
         $this->errors = $errors;
         $this->oldData = $oldData;
         $this->currentyear = date('Y');
-//        if authClientUser() is not null set the details of lead traveller
+        $this->isLoading = true;
+
         if (authClientUser()) {
             $clientUser = authClientUser();
             $this->setLeadEmail($clientUser->email);
-//            set the old data first index to the lead traveller details
             [$this->oldData['person'][0]['firstName'], $this->oldData['person'][0]['lastName']]  = $this->splitName($clientUser->name);
             $this->oldData['person'][0]['email'] = $clientUser->email;
             $this->oldData['person'][0]['phone'] = $clientUser->phone;
             [$this->oldData['person'][0]['dob_day'], $this->oldData['person'][0]['dob_month'], $this->oldData['person'][0]['dob_year']] = $this->splitDOB($clientUser->bookingTraveller->dob->format('Y-m-d'));
             $this->oldData['person'][0]['nationality'] = $clientUser->bookingTraveller->nationality;
-//            set the old data first index to the lead traveller details
             $this->oldData['person'][0]['honorific'] = $clientUser->bookingTraveller->honorific;
         }
     }
@@ -87,13 +88,13 @@ class DynamicTravellerDetail extends Component
         if ($action === 'sub') {
             if (in_array($category, $this->travellers)) {
                 $categoryFirstIndex = array_search($category, $this->travellers);
-
                 unset($this->travellers[$categoryFirstIndex]);
                 $this->travellers = array_values($this->travellers);
             }
         }
 
         asort($this->travellers);
+        $this->isLoading = false;
     }
 
     public function setLeadEmail($email)
