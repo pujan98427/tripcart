@@ -366,14 +366,16 @@ class TripController extends Controller
 
     public function getTripExtraService(string $slug)
     {
-        $trip           = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
-        $extraServiceId = DB::table('trip_extra_services')->where('trip_id', $trip->id)->pluck('extra_service_id');
+        $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
+        
         return ApiResponse::success([
             'extraServices' => ExtraService::query()
-                ->select(['title', 'slug'])
-                ->where('agency_id', userAgency('id'))
-                ->where('status', 1)
-                ->whereIn('id', $extraServiceId)
+                ->select(['extra_services.title', 'extra_services.slug'])
+                ->join('trip_extra_services', 'extra_services.id', '=', 'trip_extra_services.extra_service_id')
+                ->where('extra_services.agency_id', userAgency('id'))
+                ->where('extra_services.status', 1)
+                ->where('trip_extra_services.trip_id', $trip->id)
+                ->orderBy('trip_extra_services.order')
                 ->get()
         ], 'Fetched successfully');
     }
@@ -381,19 +383,34 @@ class TripController extends Controller
     public function arrangeTripExtraService()
     {
         try {
-            if (request()->has('services')) {
-                $services = request()->services;
-
-                $trip_slug = request()->trip;
-                if ($trip = Trip::where(['slug' => $trip_slug, 'agency_id' => userAgency('id')])->first()) {
-                    foreach ($services as $index => $service) {
-                        if ($extraService = ExtraService::where(['slug' => $service, 'agency_id' => userAgency('id')])->first()) {
-                            TripExtraService::updateOrCreate(['trip_id' => $trip->id, 'extra_service_id' => $extraService->id], ['order' => $index]);
-                        }
-                    }
-                }
-                return ApiResponse::success([], 'Services arranged successfully');
+            if (!request()->has('services') || !request()->has('trip')) {
+                return ApiResponse::error([], 'Missing required parameters', Response::HTTP_BAD_REQUEST);
             }
+
+            $services = request()->services;
+            $trip_slug = request()->trip;
+            
+            $trip = Trip::where(['slug' => $trip_slug, 'agency_id' => userAgency('id')])->first();
+            if (!$trip) {
+                return ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
+            }
+
+            // Delete existing order entries for this trip
+            TripExtraService::where('trip_id', $trip->id)->delete();
+
+            // Create new order entries
+            foreach ($services as $index => $service) {
+                $extraService = ExtraService::where(['slug' => $service, 'agency_id' => userAgency('id')])->first();
+                if ($extraService) {
+                    TripExtraService::create([
+                        'trip_id' => $trip->id,
+                        'extra_service_id' => $extraService->id,
+                        'order' => $index
+                    ]);
+                }
+            }
+
+            return ApiResponse::success([], 'Services arranged successfully');
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }

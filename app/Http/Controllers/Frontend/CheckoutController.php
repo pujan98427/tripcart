@@ -119,7 +119,7 @@ class CheckoutController extends Controller
                 ->whereIn('extra_services.id', collect($trip->tripExtraServices)->pluck('extra_service_id')->toArray())
                 ->get();
             $tripExtraServicesMap = $trip->tripExtraServices->pluck('order', 'extra_service_id');
-            $extraServices = $extraServices->sort(function ($extraService) use ($tripExtraServicesMap) {
+            $extraServices = $extraServices->sortBy(function ($extraService) use ($tripExtraServicesMap) {
                 return $tripExtraServicesMap->get($extraService->id, PHP_INT_MAX);
             })->values();
         }
