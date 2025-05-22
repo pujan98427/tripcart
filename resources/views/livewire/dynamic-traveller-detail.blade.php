@@ -20,7 +20,7 @@
     @if($isLoading)
     <div class="space-y-4" >
         @for ($j = 0; $j < 3; $j++)
-            <div class="grid grid-cols-1 md:grid-cols-{{3 - $j}} gap-4 animate-pulse">
+            <div class="grid grid-cols-1 md:grid-cols-{{3 - $j}} gap-x-4 gap-y-8 animate-pulse">
                 @for ($i = 0; $i < (3 - $j); $i++)
                 <div class="flex flex-col gap-2">
                     <div class="h-2 bg-gray-200 w-1/2"></div>
