@@ -530,8 +530,8 @@ class BookingController extends Controller
                 'booked_date'         => $dateData['booked'],
                 'note'                => $bookingData['note'] ?? null,
                 'customer_note'       => $bookingData['customer_note'] ?? null,
-                'booking_fee'         => 0,
-                'is_payment_settled'      => $isPartialPayment ? 0 : 1,
+                'booking_fee'         => (float) $bookingData['booking_fee'],
+                'is_payment_settled'  => $isPartialPayment ? 0 : 1,
             ]);
 
             // Add Travellers
