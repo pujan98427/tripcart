@@ -342,6 +342,10 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     max-width: 100%;
 }
 
+.ce-toolbar.ce-toolbar--opened {
+    z-index: 1;
+}
+
 .ce-toolbar__actions.ce-toolbar__actions--opened {
     right: 100%;
 }

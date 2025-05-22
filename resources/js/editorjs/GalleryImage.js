@@ -9,6 +9,9 @@ export default class GalleryImage {
     constructor({ data, api, block, config}) {
         this.api = api;
         this.block = block;
+        if (config.readOnly === undefined){
+            config.readOnly = true;
+        }
         this.readOnly = config.readOnly;
         this.onToggleImageModal = config.onToggleImageModal;
         this.data = {

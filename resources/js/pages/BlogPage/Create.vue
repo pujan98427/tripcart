@@ -421,7 +421,7 @@ const removeSeoSelectedImage = (socialType) => {
                 <section class="">
                     <div class="max-w-[1127px] px-8 bg-white mx-auto">
                         <div class="mt-14">
-                            
+
                             <textarea  class="text-48 openInput resize-none pageTitle font-semibold placeholder:text-base-50 text-base-100 [field-sizing:content] w-full"
                             v-model="formData.title"
                             cols="50"
@@ -489,12 +489,13 @@ const removeSeoSelectedImage = (socialType) => {
                                     :note="formData.description"
                                     :customForm="true"
                                     :customerReview="true"
+                                    :reusableBlock="true"
                                     @save-note="saveNote"
                                 />
                             </div>
                         </div>
                     </div>
-                    
+
                     <div
                         class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6 z-[99999]"
                         v-if="showTempPreviewLink"
@@ -520,8 +521,8 @@ const removeSeoSelectedImage = (socialType) => {
                     page-type="page"
                     :url="`${authStore.user.agency_domain}/${formData.slug}/`"
                     :title="formData.title"
-                    :content="formData?.description"                    
-                    :focus-keywords="formData?.focus_keywords??[]" 
+                    :content="formData?.description"
+                    :focus-keywords="formData?.focus_keywords??[]"
                     @handleSeoModal="handleSeoModal"
                     @closeSeoAnalyzer="closeSeoAnalyzer"
                 />
