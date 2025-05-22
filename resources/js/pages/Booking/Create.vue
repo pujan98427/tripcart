@@ -811,7 +811,7 @@ const saveBooking = async () => {
                                 </div>
 
                                 <!-- Add-ons Details -->
-                                <div class="mt-8" v-if="add_ons.length > 0">
+                                <div class="mt-8">
                                     <h3 class="text-xl">Add-ons Details</h3>
                                    
                                     <div
@@ -849,7 +849,7 @@ const saveBooking = async () => {
                                                 </th>
                                             </tr>
                                             </thead>
-                                            <tbody class="w-full">
+                                            <tbody class="w-full" v-if="add_ons.length > 0">
                                             <template
                                                 v-for="(
                                                         add_on, index
@@ -938,7 +938,7 @@ const saveBooking = async () => {
                                 </div>
 
                                 <!-- Room Details -->
-                                <div class="mt-8" v-if="rooms.length > 0">
+                                <div class="mt-8">
                                     <h3 class="text-xl">Rooms Details</h3>
 
                                     <div
@@ -976,7 +976,7 @@ const saveBooking = async () => {
                                                 </th>
                                             </tr>
                                             </thead>
-                                            <tbody class="w-full">
+                                            <tbody class="w-full" v-if="rooms.length > 0">
                                             <template
                                                 v-for="(room, index) in rooms"
                                                 :key="index"
