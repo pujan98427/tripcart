@@ -582,7 +582,7 @@
                                     <span class="hidden sm:block">{{ $translations['Sort & Filter'] }}</span>
                                 </button>
                                 <div
-                                    class="pointer-events-none fixed mobile-filter-content  right-0 top-0 min-h-screen h-full flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full">
+                                    class="pointer-events-none fixed mobile-filter-content  right-0 top-0  h-full flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full">
                                     <div class="max-w-md w-screen pointer-events-auto">
                                         <div
                                             class="bg-[rgb(var(--white-color))] pb-9 px-5 shadow-xl h-full small-scroll overflow-y-auto">
