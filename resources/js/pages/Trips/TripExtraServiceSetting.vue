@@ -62,11 +62,12 @@ const showCreateExtraServiceModal = ref(false);
 const formData = ref<extraServiceItemInterface>([]);
 const editExtraServiceValidationErrors = ref([]);
 const currency = ref("");
+const isUpdatingFromDrag = ref(false);
 
 watch(
     () => selectExtraServices.value,
     debounce((newValue) => {
-        if (newValue && newValue.length > 0) {
+        if (newValue && newValue.length > 0 && !isUpdatingFromDrag.value) {
             fetchExtraServiceWithItems(
                 newValue.map((data) => data.slug)
             );
@@ -245,6 +246,26 @@ const fetchExtraServiceWithItems = async (services) => {
         showData.value = false;
     }
 };
+
+// Add watch to sync selectExtraServices order with extraServiceWithItems
+watch(
+    () => extraServiceWithItems.value?.extraServices,
+    (newServices) => {
+        if (newServices && !isUpdatingFromDrag.value) {
+            isUpdatingFromDrag.value = true;
+            // Update selectExtraServices to match the new order
+            selectExtraServices.value = newServices.map(service => ({
+                label: service.title,
+                slug: service.slug
+            }));
+            // Reset the flag after a short delay to allow other updates
+            setTimeout(() => {
+                isUpdatingFromDrag.value = false;
+            }, 100);
+        }
+    },
+    { deep: true }
+);
 
 function closeModal() {
     document.body.classList.remove("overflow-hidden");
