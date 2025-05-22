@@ -860,9 +860,9 @@ const saveBooking = async () => {
                                                     class="even:bg-base-10  odd:rounded-lg rounded-2xl border-b border-base-20 last:border-b-0"
                                                 >
                                                     <td
-                                                        class="px-4 py-4 font-medium whitespace-nowrap text-sm text-center text-base-90 w-40px]"
+                                                        class="px-4 py-4 font-medium whitespace-nowrap text-sm text-center text-base-90 w-40px] align-top"
                                                     >
-                                                        {{ index + 1 }}.
+                                                        <span class="block mt-[18px]">{{ index + 1 }}.</span>
                                                     </td>
 
                                                     <td
@@ -904,7 +904,7 @@ const saveBooking = async () => {
                                                     </td>
 
                                                     <td
-                                                        class="px-4 py-4  text-center min-w-[115px] text-base-70 align-top"
+                                                        class="px-4 py-4 text-left min-w-[115px] text-base-70 align-top"
                                                     >
                                                         <Input
                                                             placeholder="Cost"
@@ -923,8 +923,8 @@ const saveBooking = async () => {
                                                         />
                                                     </td>
                                                     
-                                                    <td class="text-center px-4 py-4 min-w-[75px]">
-                                                        <span class="inline-flex cursor-pointer text-alert-red"  @click="deleteRow('add_on', index)"><DeleteSvg /></span>
+                                                    <td class="text-center px-4 py-4 min-w-[75px] align-top">
+                                                        <span class="inline-flex cursor-pointer text-alert-red mt-[18px]"  @click="deleteRow('add_on', index)"><DeleteSvg /></span>
                                                     </td>
                                                 </tr>
                                             
@@ -985,9 +985,9 @@ const saveBooking = async () => {
                                                     class="even:bg-base-10  odd:rounded-lg rounded-2xl border-b border-base-20 last:border-b-0"
                                                 >
                                                     <td
-                                                        class="px-4 py-4 font-medium whitespace-nowrap text-center text-sm text-base-90 w-[40px]"
+                                                        class="px-4 py-4 font-medium whitespace-nowrap text-center text-sm text-base-90 w-[40px] align-top"
                                                     >
-                                                        {{ index + 1 }}.
+                                                        <span class="block mt-[18px]">{{ index + 1 }}.</span>
                                                     </td>
 
                                                     <td
@@ -1009,7 +1009,7 @@ const saveBooking = async () => {
                                                     </td>
 
                                                     <td
-                                                        class="px-4 py-4  min-w-[115px] text-base-100 align-top"
+                                                        class="px-4 py-4 min-w-[115px] text-base-100 align-top"
                                                     >
                                                         <Input
                                                             placeholder="Qty"
@@ -1029,7 +1029,7 @@ const saveBooking = async () => {
                                                     </td>
 
                                                     <td
-                                                        class="px-4 py-4 text-center min-w-[115px] text-base-70 align-top"
+                                                        class="px-4 py-4 text-left min-w-[115px] text-base-70 align-top"
                                                     >
                                                         <Input
                                                             placeholder="Cost"
@@ -1047,8 +1047,8 @@ const saveBooking = async () => {
                                                             "
                                                         />
                                                     </td>
-                                                    <td class="text-center px-4 py-4 min-w-[75px]">
-                                                        <span class="inline-flex cursor-pointer text-alert-red" @click="deleteRow('room', index)"><DeleteSvg /></span>
+                                                    <td class="text-center px-4 py-4 min-w-[75px] align-top">
+                                                        <span class="inline-flex cursor-pointer text-alert-red mt-[18px]" @click="deleteRow('room', index)"><DeleteSvg /></span>
                                                     </td>
                                                 </tr>
                                             </template>
