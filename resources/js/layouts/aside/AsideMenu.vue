@@ -492,14 +492,18 @@ const setActiveSubmenus = () => {
 };
 
 const initializeMenuItems = async () => {
-    await getFeaturesStatus();
+    try {
+        await getFeaturesStatus();
+    }catch (error) {
+    //     add here
+    }
 
     menuItems.value = allMenuItems.filter((item) => {
         if (item.type !== "DIVIDER" && item.permission) {
             return proxy.can(item.permission.toString());
         }
         if (item.label === "Reusable Blocks"){
-            return enabledFeatures.value.reusable_blocks == 1;
+            return enabledFeatures.value?.reusable_blocks == 1;
         }
         return true;
     });
@@ -913,7 +917,7 @@ async function getFeaturesStatus() {
 .layout-submenu.open {
     padding-top: 8px;
     padding-bottom: 8px;
-  
+
 }
 
 </style>
