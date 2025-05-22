@@ -23,8 +23,13 @@
             <div class="grid grid-cols-1 md:grid-cols-{{3 - $j}} gap-x-4 gap-y-8 animate-pulse">
                 @for ($i = 0; $i < (3 - $j); $i++)
                 <div class="flex flex-col gap-2">
-                    <div class="h-2 bg-gray-200 w-1/2"></div>
-                    <div class="h-6 bg-gray-200  "></div>
+                    {{-- Label skeleton --}}
+                    <div class="flex items-center gap-1">
+                        <div class="h-4 bg-base-20 rounded w-24"></div>
+                        <div class="h-4 bg-base-20 rounded w-2"></div>
+                    </div>
+                    {{-- Input skeleton --}}
+                    <div class="h-14 bg-base-20 rounded border-2 border-base-20"></div>
                 </div>
                 @endfor
             </div>
