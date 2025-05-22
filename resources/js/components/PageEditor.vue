@@ -31,6 +31,7 @@ interface PropsInterface {
     placeholder?: string;
     customForm?: boolean;
     customerReview?: boolean;
+    reusableBlock?:Boolean;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -121,6 +122,7 @@ const tools = {
         class: GalleryImage,
         config: {
             onToggleImageModal: (data) => toggleImageModal(data),
+            readOnly: false
         },
         inlineToolbar: true,
     },
@@ -247,7 +249,7 @@ class ReusableBlock {
     }
 }
 
-if (props.customForm) {
+if (props.reusableBlock) {
     tools.reusableBlock = {
         class: ReusableBlock,
         config: {
@@ -360,6 +362,7 @@ const addForm = (args = null) => {
 
 const addReusableBlock = (args = null) => {
     showReusableBlockModal.value = true;
+    selectedReusableBlock.value = ref("");
     _addReusableBlock.value = args;
 };
 
