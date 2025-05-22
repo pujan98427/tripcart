@@ -1,6 +1,19 @@
 import EditorJS from '@editorjs/editorjs';
+import CustomForm from "../editorjs/CustomForm";
 import {getAllTools} from "@/editorjs/editorTools.ts";
+import GalleryImage from "@/editorjs/GalleryImage.js";
+import CustomerReview from "@/editorjs/CustomerReview.js";
 
+const blockTools = getAllTools();
+blockTools.customForm = {
+    class: CustomForm,
+};
+blockTools.image = {
+    class: GalleryImage,
+};
+blockTools.customerReview={
+    class: CustomerReview,
+};
 
 export default class ReusableBlock {
     static get toolbox() {
@@ -33,8 +46,8 @@ export default class ReusableBlock {
         // Holder for nested editor
 
 
-        if (this.data && this.data.reusableBlockId) {
-            this._addReusableBlock(this.data.html, this.data.reusableBlockId);
+        if (this.data && this.data.id) {
+            this._addReusableBlock(this.data);
         } else {
             if (typeof this.addReusableBlock === "function") {
                 this.addReusableBlock({
@@ -56,9 +69,7 @@ export default class ReusableBlock {
 
     _addReusableBlock(block) {
         // this.wrapper.innerHTML = '<div class="codex-editor__redactor" style="padding-bottom: 100px;"><div class="ce-block" data-cy="block-wrapper" data-id="cg-3s9PMEq"><div class="ce-block__content"><div class="ce-paragraph cdx-block" contenteditable="true" data-placeholder-active="Type text or paste a link" data-empty="false">Hi there</div></div></div><div class="ce-block" data-cy="block-wrapper" data-id="wyHpE2yXQ8"><div class="ce-block__content"><div class="cdx-alert cdx-alert-primary cdx-alert-align-left"><div class="cdx-alert__message" contenteditable="true" data-placeholder="Enter something" data-empty="false">Alert</div></div></div></div><div class="ce-block" data-cy="block-wrapper" data-id="Lq_chYciC8"><div class="ce-block__content"><blockquote class="cdx-block cdx-quote"><div class="cdx-input cdx-quote__text" contenteditable="true" data-placeholder="Enter a quote" data-empty="false">Quote</div><div class="cdx-input cdx-quote__caption" contenteditable="true" data-placeholder="Quote\'s author" data-empty="true"></div></blockquote></div></div></div>';
-        this.data.reusableBlockId = block.id;
-        this.data.content = block.content;
-        this.isSynced = block.sync_content;
+
         // const currentIndex = this.api.blocks.getCurrentBlockIndex();
         // const blocks = JSON.parse(block.content).blocks;
         //
@@ -72,6 +83,11 @@ export default class ReusableBlock {
         //     );
         // });
 
+        this.data.id = block.id;
+        this.data.content = block.content;
+        this.isSynced = block.sync_content;
+        console.log(JSON.parse(block.content));
+
         const nestedHolder = document.createElement("div");
         nestedHolder.id = `nested-editor-${Date.now()}`;
         this.wrapper.appendChild(nestedHolder);
@@ -81,16 +97,16 @@ export default class ReusableBlock {
             holder: nestedHolder.id,
             data: JSON.parse(block.content) || { blocks: [] },
             tools: getAllTools(),
-            readOnly:block.sync_content,
+            readOnly: true,
         });
     }
 
     async save(blockContent) {
         // const nestedData = await this.nestedEditor.save();
         return {
-            reusableBlockId: this.data.reusableBlockId,
+            id: this.data.id,
             content: this.data.content,
-            synced: this.isSynced,
+            sync_content: this.isSynced,
         };
     }
 }
