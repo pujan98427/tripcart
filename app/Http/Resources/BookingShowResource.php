@@ -25,6 +25,7 @@ class BookingShowResource extends JsonResource
                 'time' => $this->bookingDate->time ? Carbon::parse($this->bookingDate->time)->format('h:i A') : null,
             ];
         }
+        $bookingPayment = $this->status == 'Pending' ? $this->incompletedPayment : $this->completedPayment;
         return [
             'trip'                       => [
                 'name'            => $this->trip->name,
@@ -58,6 +59,7 @@ class BookingShowResource extends JsonResource
             'travelers'                  => [
                 'leader' => $this->provisionTripLeader($this->leadTraveller),
                 'total'  => $this->travellers->count(),
+                'price_per_traveller' => $this->price_per_traveller,
                 'list'   => $this->travellers->map(function (BookingTraveller $traveller) {
                     return [
                         'leader'     => $this->leadTraveller->id == $traveller->id,
@@ -83,7 +85,7 @@ class BookingShowResource extends JsonResource
             'package_name'               => $this->package_name,
             'note'                       => $this->note,
             'customer_note'              => $this->customer_note,
-            'status'                     => $this->completedPayment ? ucfirst($this->completedPayment->status->value) : ($this->incompletedPayment ? ucfirst($this->incompletedPayment->status->value) : null),
+            'status'                     => $this->status,
             'payment'                    => $this->provisionPayment($this->completedPayment),
             'incompletepayment'          => $this->provisionPayment($this->incompletedPayment),
             'deposit_amount'             => $this->deposit_amount,
@@ -95,6 +97,9 @@ class BookingShowResource extends JsonResource
             'manually_completed_at'      => $this->manually_completed_at ? $this->manually_completed_at->format('F d, Y') : null,
             'coupon_discount'            => $this->coupon_discount,
             'discount_on_full_payment'   => $this->discount_on_full_payment,
+            'is_status_updated'          => $bookingPayment->is_status_updated,
+            'status_updated_at'          => $bookingPayment->status_updated_at ? Carbon::parse($bookingPayment->status_updated_at)->format('d M, Y') : null,
+            'status_updated_by_user'     => $this->user ? $this->user->full_name : null,
         ];
     }
 

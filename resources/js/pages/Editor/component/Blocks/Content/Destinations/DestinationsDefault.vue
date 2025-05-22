@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import axios from "axios";
-import { ref, reactive, watch, onMounted } from "vue";
+import { ref, reactive, watch, onMounted, computed } from "vue";
 import { getActivity } from "@/services/editor";
 import { getDestination } from "@/services/editor";
 
@@ -13,6 +13,10 @@ interface PropsInterface {
 }
 interface Style {
     buttonType: string;
+    animation: string;
+    animationSpeed: string;
+    animationDelay: string;
+    cardAnimation: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -23,14 +27,25 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     style_settings: null,
 });
 
+// Helper function to safely get values from props
+const getPropValue = (type: 'layout' | 'style', index: number, option?: string) => {
+    const settings = type === 'layout' ? props.layout_settings : props.style_settings;
+    if (!settings || !settings[index]) return null;
+    
+    if (option && settings[index].options) {
+        return settings[index].options[option]?.value;
+    }
+    return settings[index].value;
+};
+
 const styles = reactive<Style>({
-    buttonType:
-        props.style_settings &&
-        props.style_settings[0] &&
-        props.style_settings[0].options
-            ? props.style_settings[0].value
-            : "filled",
+    buttonType: getPropValue('style', 0) || 'filled',
+    animation: getPropValue('style', 1) || 'none',
+    animationSpeed: getPropValue('style', 2) || 'slow',
+    animationDelay: getPropValue('style', 3) || 'none',
+    cardAnimation: getPropValue('style', 4) || 'none',
 });
+
 const destinationsData = ref([]);
 const showDummyData = ref(true);
 const defaultLayoutSettings =ref(
@@ -107,6 +122,94 @@ const defaultStyleSettings = ref(
             "classes":'border-b my-4',
         },
         {
+            type: "select",
+            name: "animation",
+            text: "Animation",
+            value: "none",
+            options: ["none",
+                "slide_up_fade_in",
+                "slide_down_fade_in",
+                "slide_left_fade_in",
+                "slide_right_fade_in",
+                "clip_in",
+                "zoom_in",
+                "zoom_out",
+                "zoom_in_up",
+                "zoom_in_down",
+                "zoom_in_left",
+                "zoom_in_right",
+                "zoom_out_up",
+                "zoom_out_down",
+                "zoom_out_left",
+                "zoom_out_right",
+                "flip_left",
+                "flip_right",
+                "flip_up",
+                "flip_down"],
+            classes: "mt-4"
+        },
+        {
+            type: "selection_option",
+            name: "animation_speed",
+            text: "Animation Speed",
+            value: "slow",
+            options: {
+                slow : {
+                    text: "Slow",
+                    value: "slow"
+                },
+                medium : {
+                    text: "Medium",
+                    value: "medium"
+                },
+                fast : {
+                    text: "Fast",
+                    value: "fast"
+                },
+            },
+            classes: "mt-4"
+        },
+        {
+            type: "select",
+            name: "animation_delay",
+            text: "Animation Delay",
+            value: "none",
+            options: ["none",
+                "100ms",
+                "200ms",
+                "300ms",
+                "400ms",
+                "500ms",],
+            classes: "mt-4"
+        },
+        {
+            type: "select",
+            name: "card_animation",
+            text: "Card Animation",
+            value: "none",
+            options: ["none",
+                "slide_up_fade_in",
+                "slide_down_fade_in",
+                "slide_left_fade_in",
+                "slide_right_fade_in",
+                "clip_in",
+                "zoom_in",
+                "zoom_out",
+                "zoom_in_up",
+                "zoom_in_down",
+                "zoom_in_left",
+                "zoom_in_right",
+                "zoom_out_up",
+                "zoom_out_down",
+                "zoom_out_left",
+                "zoom_out_right",
+                "flip_left",
+                "flip_right",
+                "flip_up",
+                "flip_down"],
+            classes: "mt-4"
+        },
+        {
             "name": "custom_css",
             "type": "custom_css",
             "text": "Custom CSS",
@@ -114,14 +217,22 @@ const defaultStyleSettings = ref(
             "classes": "",
         },
     ]);
+
+// Computed properties for layout values
+const title = computed(() => props.layout_settings?.[1]?.value);
+const description = computed(() => props.layout_settings?.[2]?.value);
+const buttonLabel = computed(() => props.layout_settings?.[4]?.value);
+const buttonUrl = computed(() => props.layout_settings?.[5]?.value);
+const customStyle = computed(() => props.style_settings?.[5]?.value || '');
+const isFilledButton = computed(() => props.style_settings?.[0]?.value === 'filled');
+
 watch( props, () => {
     showDummyData.value = false;
-    styles.buttonType =
-        props.style_settings &&
-        props.style_settings[0] &&
-        props.style_settings[0].value
-            ? props.style_settings[0].value
-            : "filled";
+    styles.buttonType = getPropValue('style', 0) || 'filled';
+    styles.animation = getPropValue('style', 1) || 'none';
+    styles.animationSpeed = getPropValue('style', 2) || 'slow';
+    styles.animationDelay = getPropValue('style', 3) || 'none';
+    styles.cardAnimation = getPropValue('style', 4) || 'none';
     getDestinationsData();
 }, { deep: true });
 onMounted(() => {
@@ -152,11 +263,15 @@ const getDestinationsData = async () => {
 </script>
 <template>
     <component :is="'style'">
-        {{ props.style_settings[1] ? props.style_settings[1].value : "" }}
+        {{ props.style_settings[5] ? props.style_settings[5].value : "" }}
     </component>
     <div class="m-[var(--section-spacing)] relative destination-section">
         <h2
             class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
+            :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+            :style="styles.animation !== 'none' ? {
+                '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
+            } : {}"
             v-if="
                 props.layout_settings &&
                 props.layout_settings[1] &&
@@ -167,6 +282,10 @@ const getDestinationsData = async () => {
         </h2>
         <p
             class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+            :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+            :style="styles.animation !== 'none' ? {
+                '--animation-delay': `${parseFloat(styles.animationDelay)*1}ms`
+            } : {}"
             v-if="
                 props.layout_settings &&
                 props.layout_settings[2] &&
@@ -179,7 +298,12 @@ const getDestinationsData = async () => {
             class="container-1320 mx-auto flex flex-wrap justify-center gap-5 auto-rows-auto content-start grid-row md:gap-[22px] mt-8 md:mt-14"
         >
             <template v-if="showDummyData">
-                <div v-for="(item,index) in 3" class="relative group overflow-hidden sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]">
+                <div v-for="(item,index) in 3" class="relative group overflow-hidden sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
+                :class="[styles.cardAnimation !== 'none' ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                :style="styles.cardAnimation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)*(item+2)}ms`
+                } : {}"
+                >
                     <figure class="rounded-lg aspect-[5/6] flex items-center justify-center dest-thumbnail">
                         <img
                             :src="`/images/blocks/destination/destination-0.jpg`"
@@ -231,6 +355,10 @@ const getDestinationsData = async () => {
                     v-for="(destination, index) in destinationsData"
                     :key="index"
                     class="relative group overflow-hidden sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
+                    :class="[styles.cardAnimation !== 'none' ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
+                    :style="styles.cardAnimation !== 'none' ? {
+                        '--animation-delay': `${parseFloat(styles.animationDelay)*(index+2)}ms`
+                    } : {}"
                 >
                     <figure
                         class="rounded-lg  overflow-hidden flex items-center justify-center dest-thumbnail"
@@ -309,14 +437,18 @@ const getDestinationsData = async () => {
                 "
                 class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
                 :class="
-                    props.style_settings &&
-                    props.style_settings[0] &&
-                    props.style_settings[0].value &&
-                    props.style_settings[0].value == 'filled'
-                        ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
-                        : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
-                "
-                 :target="
+                        [ props.style_settings &&
+                        props.style_settings[0] &&
+                        props.style_settings[0].value &&
+                        props.style_settings[0].value == 'filled'
+                            ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]',
+                        styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '',
+                    ]"
+                    :style="styles.animation !== 'none' ? {
+                    '--animation-delay': `${parseFloat(styles.animationDelay)}ms`
+                    } : {}"
+                :target="
                     props.layout_settings &&
                     props.layout_settings[6] &&
                     props.layout_settings[6].value

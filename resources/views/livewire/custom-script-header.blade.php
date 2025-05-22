@@ -1,4 +1,32 @@
 <div>
+    @if(isJqueryEnabled())
+    <script>
+        // Function to load jQuery
+        function loadJQuery() {
+            if (window.jQuery) return; // Already loaded
+
+            const script = document.createElement('script');
+            script.setAttribute('fetchpriority', 'high');
+            script.src = "{{ isDevEnv() ? asset('js/jquery.min.js') :  secure_asset('js/jquery.min.js') }}";
+            script.onload = () => {
+            };
+            document.head.appendChild(script);
+        }
+
+        // Only trigger once
+        function setupLazyJQueryLoad() {
+            const events = ['click', 'scroll', 'mousemove', 'keydown', 'touchstart'];
+            const onFirstInteraction = () => {
+            loadJQuery();
+            events.forEach(event => window.removeEventListener(event, onFirstInteraction));
+            };
+            events.forEach(event => window.addEventListener(event, onFirstInteraction, { once: true }));
+        }
+
+        setupLazyJQueryLoad();
+    </script>
+
+    @endif
     @if($customScriptHeader)
         <script>
             (function() {
@@ -13,7 +41,7 @@
                 // Add only non-script elements immediately
                 Array.from(tempDiv.children).forEach(element => {
                     if (element.tagName !== 'SCRIPT') {
-                        document.body.appendChild(element.cloneNode(true));
+                        document.head.appendChild(element.cloneNode(true));
                     }
                 });
 
@@ -54,7 +82,7 @@
                             window.loadedScripts.delete(scriptKey);
                         };
 
-                        document.body.appendChild(newScript);
+                        document.head.appendChild(newScript);
                     });
                 }
 

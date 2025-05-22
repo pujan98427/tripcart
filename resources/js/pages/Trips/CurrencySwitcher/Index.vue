@@ -72,7 +72,7 @@ onMounted(async () => {
                                         currentTab === item.current
                                             ? 'border-primary-100 text-primary-100'
                                             : ' border-base-30 hover:border-primary-100 hover:text-primary-100 text-base-50',
-                                        'inline-flex items-center border-b text-sm px-1 pb-2.5 text-This is whatsm font-medium',
+                                        'inline-flex items-center border-b text-sm px-1 pb-2.5 font-medium',
                                     ]"
                                     @click.prevent="toggleHandler(item.current)"
                                 >

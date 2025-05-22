@@ -25,7 +25,7 @@ class PriceCategoryController extends Controller
         $category = TripPriceCategory::query()
             ->where('agency_id', userAgency('id'))
             ->where('status', 1)
-            ->orderBy('is_default', 'DESC')
+            ->orderBy('created_at')
             ->get(['label', 'localized', 'slug']);
 
         return SwiftPriceCategoryResource::collection($category);
@@ -118,7 +118,11 @@ class PriceCategoryController extends Controller
             return ApiResponse::error(message: 'Price category not found');
         }
 
-        $category->delete();
+        try {
+            $category->delete();
+        }catch (\Exception $exception){
+            return ApiResponse::error(message: "Can't delete this category. It is currently set as the primary price category for one or more tours in your listing.", statusCode: 400);
+        }
         return ApiResponse::noContent();
     }
 }

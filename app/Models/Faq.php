@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Faq extends Model
 {
-    use HasFactory;
+    use HasFactory, Cacheable;
 
     protected $table = 'faqs';
 
@@ -17,6 +18,17 @@ class Faq extends Model
         'faq_group_id',
         'title',
         'description',
-        'type'
+        'type',
+        'order'
     ];
+
+    public function scopeUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
+    }
+
+    public function scopeGlobalFaq($query)
+    {
+        return $query->where('type', 'global-faq');
+    }
 }

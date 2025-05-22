@@ -146,6 +146,7 @@ class FeatureController extends Controller
             'white_label' => 'is_white_label_enabled',
             'social_sharing' => 'is_social_sharing_enabled',
             'reusable_blocks' => 'is_reusable_blocks_enabled',
+            'jquery' => 'is_jquery_enabled',
         ];
 
         $dbField = $sections[$request->section] ?? null;

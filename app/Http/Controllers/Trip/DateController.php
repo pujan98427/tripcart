@@ -13,6 +13,7 @@ use App\Models\TripGroupDiscount;
 use App\Models\TripPriceCategory;
 use App\Models\TripTimeSlot;
 use App\Response\ApiResponse;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -23,20 +24,29 @@ class DateController extends Controller
      */
     public function index(string $slug)
     {
-        $trip = Trip::with([
-            'dates.prices.groupDiscounts',
-            'dates.prices.tripPackage:id,slug',
-            'dates.timeSlot',
-            'dates.prices.priceCategory'
-        ])
-            ->where('slug', $slug)
+        $trip = Trip::where('slug', $slug)
+            ->select('id', 'primary_trip_price_category_id')
             ->where('agency_id', userAgency('id'))
             ->where('initial_factory', 0)
-            ->first('id');
+            ->first();
 
         if (!$trip) {
             return ApiResponse::error(message: 'Tour not found');
         }
+
+        $prefix = Config::get('database.connections.' . \config('database.default') . '.prefix');
+        $trip->load([
+            'dates.prices' => function ($query) use ($trip, $prefix) {
+                $query->join('trip_price_categories', 'trip_date_prices.trip_price_category_id', '=', 'trip_price_categories.id')
+                    ->select("trip_date_prices.*")
+                    ->orderByRaw("CASE WHEN ${prefix}trip_date_prices.trip_price_category_id = ? THEN 1 ELSE 0 END DESC", [$trip['primary_trip_price_category_id'] ?? 0])
+                    ->orderBy('trip_price_categories.created_at');
+            },
+            'dates.prices.groupDiscounts',
+            'dates.prices.tripPackage:id,slug',
+            'dates.timeSlot',
+            'dates.prices.priceCategory'
+        ]);
 
         return DateResource::collection($trip->dates);
     }

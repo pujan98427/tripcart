@@ -1,6 +1,6 @@
 <div>
     @if ($isDepositAmountEnabled && $depositValue and $paymentMethod !== 'book_now_and_pay_later')
-            <div class="mt-8 flex items-center flex-wrap gap-3 @if(!$isDepositBooking) hidden @endif">
+            <div class="mt-8 flex items-center flex-wrap gap-3 @if(!$isDepositBooking && $paymentMethod !== 'book_now_and_pay_later') hidden @endif">
                 <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
                     {{ $translations['Choose Payment Option'] }}
                 </label>

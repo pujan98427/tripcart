@@ -199,7 +199,7 @@ function calculatePriceDiscount(discountIndex: number): void {
                                             price
                                             <span
                                                 class="text-primary-100 transition-all underline underline-offset-4 hover:underline-offset-[6px] cursor-pointer"
-                                                @click="openGroupDiscountModal(datePrice.for, priceIndex, datePrice)"
+                                                @click="openGroupDiscountModal(datePrice.name, priceIndex, datePrice)"
                                             >from here.</span
                                             >
                                         </p>

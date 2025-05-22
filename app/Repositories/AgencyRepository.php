@@ -10,6 +10,6 @@ class AgencyRepository
 {
     public function findByDomain(): Agency
     {
-        return agency();
+        return auth()->check() ? userAgency() : agency();
     }
 }

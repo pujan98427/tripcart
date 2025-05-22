@@ -136,7 +136,19 @@ watch(props, () => {
                 "
             >
                 <!-- column 1 -->
-                <div class="space-y-6">
+                
+                <div class="space-y-6" v-if="props.layout_settings &&
+                            props.layout_settings[9] &&
+                            props.layout_settings[9].fields &&
+                            props.layout_settings[9].fields[0] &&
+                            props.layout_settings[9].fields[0].value == true ||  props.layout_settings &&
+                            props.layout_settings[0] &&
+                            props.layout_settings[0].value == true || props.layout_settings &&
+                            props.layout_settings[4] &&
+                            props.layout_settings[4].features &&
+                            props.layout_settings[4].features.length > 0
+                        "
+                      >
                     <div
                         class=""
                         v-if="

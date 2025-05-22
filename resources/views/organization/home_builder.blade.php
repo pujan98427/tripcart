@@ -3,6 +3,7 @@
     @include('frontend.partials.meta-headers', ['section_title' => $agencyTitle])
 @endsection
 @push("styles")
+    @vite('resources/scss/animation.scss')
     <style>
         :root {
             --section-spacing: 40px 0 0 0;
@@ -45,6 +46,7 @@
             transition: transform 0.3s ease;
             /* Smooth transition duration and easing */
         }
+
     </style>
 @endpush
 
@@ -80,5 +82,38 @@
         });
       }
     });
-  </script>
+
+    const animationClasses = ['[class*="animation"]'];
+    
+    function scrollTrigger(selector, options = {}) {
+        // Since we only have one selector, we can use it directly
+        const elements = document.querySelectorAll(selector[0]);
+        
+        if (!elements.length) return;
+        
+        // Create a single observer for all elements
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting && !entry.target.classList.contains("animate-visible")) {
+                    entry.target.classList.add("animate-visible");
+                    // Unobserve after animation is triggered
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            ...options,
+            // Add a small delay to batch process entries
+            rootMargin: '0px 0px -10% 0px',
+            threshold: 0
+        });
+
+        // Observe all elements at once
+        elements.forEach(el => observer.observe(el));
+    }
+
+    // Add a small delay before initializing to ensure DOM is ready
+    requestAnimationFrame(() => {
+        scrollTrigger(animationClasses);
+    });
+</script>
 @endpush

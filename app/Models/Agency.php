@@ -336,4 +336,9 @@ class Agency extends Model
     {
         return $this->hasOne(AgencyCurrencySetting::class);
     }
+
+    public function defaultPriceCategory()
+    {
+        return $this->hasOne(TripPriceCategory::class);
+    }
 }

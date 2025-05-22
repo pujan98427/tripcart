@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Post;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Post\PostRequest;
 use App\Http\Resources\Post\PostResource;
+use App\Models\AgencyNavigation;
+use App\Models\AgencyNavigationMenu;
 use App\Models\Galleryable;
 use App\Models\Post;
 use App\Models\PostCategory;
@@ -95,6 +97,13 @@ class PostController extends Controller
         // Create redirection if the slug is changed
         if ($post && $post->slug != $validatedData['slug']) {
             BulkImportRedirectionService::addNewRediretcion($post->slug, $validatedData['slug']);
+            //check in menu table if the menu is using the old slug and update it
+            $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
+            $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug','like' ,"%$post->slug%")->get();
+            foreach ($navigationMenu as $menu) {
+                $menu->initial_slug = "/blog".'/'.$validatedData['slug'];
+                $menu->save();
+            }
         }
         if ($request->has("post_category_id")) {
             $post->postCategories()->sync($request["post_category_id"]);
