@@ -231,6 +231,7 @@ const allMenuItems = [
             "booking-report",
             "custom-booking-show",
             "upcoming-tours",
+            "booking-create",
         ],
         submenu: [
             {
@@ -240,7 +241,7 @@ const allMenuItems = [
                 title: "All Bookings",
                 description: "View all bookings",
                 onboarding: false,
-                activeRoutes: ["booking-report", "single-booking-report"],
+                activeRoutes: ["booking-report", "single-booking-report", "booking-create"],
             },
             {
                 label: "Custom Booking",
