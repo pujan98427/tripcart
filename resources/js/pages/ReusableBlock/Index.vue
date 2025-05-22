@@ -1,0 +1,519 @@
+<script lang="ts" setup>
+import layout from "@/layouts/Layout.vue";
+import Heading from "@/components/Header.vue";
+import asideMenu from "@/layouts/aside/AsideMenu.vue";
+import TableLoader from "@/components/TableLoader.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
+import CopySvg from "@/svgs/CopySvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import SearchField from "@/components/SearchField.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import { onMounted, ref, watch } from "vue";
+import Pagination from "@/components/Pagination.vue";
+import { useDebounceFn } from "@vueuse/core";
+import MultiDelete from "@/components/MultiDelete.vue";
+import DeleteModal from "@/components/DeleteModal.vue";
+import SelectField from "@/components/SelectField.vue";
+import { createToaster } from "@/toast";
+import { computed } from "@vue/reactivity";
+import { useRouter } from "vue-router";
+import EmptyCase from "@/components/EmptyCase.vue";
+import {
+    getReusableBlocks,
+    deleteReusableBlock,
+    deleteSelectedReusableBlock,
+    cloneReusableBlock,
+} from "@/services/reusable-blocks";
+
+const showDeleteModal = ref(false);
+const deleteSlug = ref("");
+const loading = ref(true);
+const reusableBlocks = ref<Array<any>>([]);
+const toast = createToaster();
+const router = useRouter();
+const emptyMessage = ref({
+    title: "No Blocks available",
+});
+const seoData = ref<Array<any>>([]);
+
+onMounted(() => {
+    fetchReusableBlocks();
+});
+const debounceFn = useDebounceFn(() => {
+    loading.value = true;
+    fetchReusableBlocks();
+}, 500);
+
+async function destroyReusableBlock(slug: string) {
+    try {
+        const response = await deleteReusableBlock(slug);
+        toast.success("Deleted successfully");
+        await fetchReusableBlocks();
+    } catch (e) {
+        toast.error(e.response.data.message);
+    }
+}
+
+const toggleDeleteModal = (slug: string): void => {
+    showDeleteModal.value = !showDeleteModal.value;
+    deleteSlug.value = slug;
+};
+
+const confirmDelete = (): void => {
+    showDeleteModal.value = false;
+    if (checkedReusableBlock.value.length > 0) {
+        deleteSelected();
+        checkedReusableBlock.value = [];
+    } else {
+        destroyReusableBlock(deleteSlug.value);
+    }
+};
+async function deleteSelected() {
+    try {
+        const response = await deleteSelectedReusableBlock(checkedReusableBlock.value);
+        toast.success("Deleted successfully");
+        await fetchReusableBlocks();
+    } catch (e) {
+        toast.error("Unable to delete");
+    }
+}
+
+const cancelDelete = (): void => {
+    showDeleteModal.value = false;
+};
+
+async function duplicate(slug: string) {
+    try {
+        await cloneReusableBlock(slug);
+        await fetchReusableBlocks();
+        toast.success("Cloned successfully");
+    } catch (e) {
+        toast.error("Can not clone contact system admin");
+    }
+}
+
+const cancelDeleteSelected = () => {
+    checkedReusableBlock.value = [];
+    isAllSelected.value = false;
+};
+
+const isAllSelected = ref(false);
+
+const checkedReusableBlock = ref([]);
+
+const checkAllBlogPages = () => {
+    isAllSelected.value = !isAllSelected.value;
+
+    if (isAllSelected.value == true) {
+        checkedReusableBlock.value = reusableBlocks.value.data.map((page) => page.slug);
+    } else {
+        checkedReusableBlock.value = [];
+    }
+};
+
+const isAllChecked = computed(() => {
+    return checkedReusableBlock.value.length === reusableBlocks.value.data?.length;
+});
+
+function addReusableBlock() {
+    router.push({
+        name: "reusable-block-create",
+    });
+}
+
+const filters = ref({
+    perPage: 10,
+    search_status: null,
+    page: 1,
+    search_reusable_block: "",
+});
+watch(
+    filters,
+    () => {
+        debounceFn();
+    },
+    {
+        deep: true,
+    },
+);
+
+const statusOptions = [
+    {
+        value: null,
+        label: "All",
+    },
+    {
+        value: "published",
+        label: "Published",
+    },
+    {
+        value: "draft",
+        label: "Draft",
+    },
+];
+
+function paginationData(pagination_param, page_no) {
+    switch (pagination_param) {
+        case "prev":
+            filters.value.page = filters.value.page - 1;
+            break;
+        case "page":
+            filters.value.page = page_no;
+            break;
+        case "next":
+            filters.value.page = filters.value.page + 1;
+            break;
+        default:
+            break;
+    }
+}
+
+async function fetchReusableBlocks() {
+    try {
+        const response = await getReusableBlocks(filters.value);
+        reusableBlocks.value = response.data;
+        if (
+            filters.value.page != 1 &&
+            response.data.data.length < 1 &&
+            filters.value.search_reusable_block.length > 0
+        ) {
+            loading.value = true;
+            filters.value.page = 1;
+        } else {
+            filters.value.page = response.data.meta.current_page;
+            loading.value = false;
+        }
+    } catch (e) {
+        toast.error(e.response.data.message);
+    } finally {
+        loading.value = false;
+        if (
+            reusableBlocks.value.data.length < 1 &&
+            filters.value.search_reusable_block.length > 0
+        ) {
+            emptyMessage.value.title = `${filters.value.search_reusable_block} doesn't exist`;
+        }
+    }
+}
+</script>
+<template>
+    <layout>
+        <Heading />
+
+        <aside-menu />
+        <main class="pl-[282px] bg-white min-h-full">
+            <section class="max-w-[1139px] p-8 bg-white mx-auto">
+                <div class="">
+                    <div class="flex items-center justify-between">
+                        <h2
+                            class="inline-flex text-3xl text-base-90 items-center gap-2"
+                        >
+                            Reusable Block
+                            <span
+                                class="text-[12px] inline-block text-white bg-alert-green font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
+                            >
+                                {{ reusableBlocks.meta?.total }}
+                            </span>
+                        </h2>
+
+                        <div class="flex justify-center items-center gap-3">
+                            <SearchField
+                                class="max-w-[320px]"
+                                v-model="filters.search_reusable_block"
+                            />
+
+                            <router-link
+                                :to="{ name: 'reusable-block-create' }"
+                                class="group relative overflow-hidden rounded border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm"
+                            >
+                                <span class="inline-flex" @click="addReusableBlock">
+                                    <AddSvg />
+                                </span>
+                                Add Reusable Blocks
+                            </router-link>
+                        </div>
+                    </div>
+                    <div class="border-t border-base-30 my-6"></div>
+                    <div
+                        class="flex items-center rounded border border-base-30 overflow-hidden w-fit"
+                    >
+                        <label
+                            v-for="(option, index) in statusOptions"
+                            :key="option.value"
+                            class="flex-1 cursor-pointer border-r border-base-30 last:border-r-0"
+                        >
+                            <input
+                                type="radio"
+                                :value="option.value"
+                                name="upcoming-tours-filter"
+                                :checked="index === 0"
+                                class="sr-only peer"
+                                v-model="filters.search_status"
+                            />
+                            <span
+                                class="flex items-center text-center min-h-11 py-2.5 px-4 text-sm font-semibold whitespace-nowrap text-base-70 bg-white peer-checked:bg-base-20 peer-checked:text-base-100 peer-hover:bg-base-20 peer-hover:text-base-100 peer-focus:ring-2 peer-focus-visible:ring-primary-100 transition-colors"
+                            >
+                                {{ option.label }}
+                            </span>
+                        </label>
+                    </div>
+                    <div class="-mt-6" v-if="loading">
+                        <TableLoader />
+                    </div>
+                    <div
+                        v-else
+                        class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden mt-4"
+                    >
+                        <EmptyCase
+                            v-if="reusableBlocks.data?.length < 1 && !loading"
+                            :title="emptyMessage.title"
+                        >
+                        </EmptyCase>
+                        <table class="w-full rounded-lg" v-else>
+                            <thead class="w-full">
+                                <tr class="rounded-t-2xl bg-base-10">
+                                    <th
+                                        class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                    >
+                                        <span class="inline-flex items-center">
+                                            <input
+                                                class="hidden select-all-checkbox"
+                                                type="checkbox"
+                                                id="checkAllBlogPages"
+                                                :checked="isAllChecked"
+                                                @click="checkAllBlogPages"
+                                                v-model="isAllSelected"
+                                            />
+                                            <label
+                                                for="checkAllBlogPages"
+                                                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                            ></label>
+                                        </span>
+
+                                        <span class=" ">Title </span>
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
+                                    >
+                                        Status
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                    >
+                                        Date Added
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
+                                    >
+                                        Actions
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="w-full">
+                                <template
+                                    v-for="(reusableBlock, index) in reusableBlocks.data"
+                                    :key="index"
+                                >
+                                    <tr
+                                        class="odd:bg-base-150 rounded-2xl border-b even:bg-base-10 border-base-20 last:border-b-0"
+                                    >
+                                        <td
+                                            class="px-6 py-4 tablet-md:min-w-[600px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                        >
+                                            <span
+                                                class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
+                                            >
+                                                <span
+                                                    class="inline-flex items-center"
+                                                >
+                                                    <input
+                                                        class="hidden simple-checkbox"
+                                                        type="checkbox"
+                                                        :id="reusableBlock.slug"
+                                                        :value="reusableBlock.slug"
+                                                        v-model="
+                                                            checkedReusableBlock
+                                                        "
+                                                    />
+                                                    <label
+                                                        :for="reusableBlock.slug"
+                                                        class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                    ></label>
+                                                </span>
+                                            </span>
+
+                                            <span class="inline-block pl-8">
+                                                <router-link
+                                                    :to="{
+                                                        name: 'update-reusable-block',
+                                                        params: {
+                                                            slug: reusableBlock.slug,
+                                                        },
+                                                    }"
+                                                    class="hover:text-primary-100 cursor-pointer"
+                                                >
+                                                    {{ reusableBlock.title }}
+                                                </router-link>
+                                            </span>
+                                        </td>
+
+                                        <td class="px-6 py-4 text-center">
+                                            <span
+                                                v-if="reusableBlock.published"
+                                                class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
+                                                >Published</span
+                                            >
+                                            <span
+                                                v-else
+                                                class="inline-block text-xs text-[#F79009] font-medium px-3 py-0.5 rounded-2xl capitalize bg-[#FFF6EB]"
+                                                >Draft</span
+                                            >
+                                        </td>
+                                        <td class="px-6 py-4 text-sm text-base-70">
+                                            <span class="whitespace-nowrap">
+                                                {{ reusableBlock.created_at }}
+                                            </span>
+                                        </td>
+
+                                        <td
+                                            class="px-6 py-4 whitespace-nowrap"
+                                        >
+                                            <span class="space-x-4">
+<!--                                                <PreviewLink-->
+<!--                                                    :url="`${authStore.user.agency_domain}/${reusableBlock.published ? '' : 'preview/'}${reusableBlock.parent_slug ? `${reusableBlock.parent_slug}/` : ''}${reusableBlock.slug}/`"-->
+<!--                                                />-->
+
+                                                <router-link
+                                                    :to="{
+                                                        name: 'update-reusable-block',
+                                                        params: {
+                                                            slug: reusableBlock.slug,
+                                                        },
+                                                    }"
+                                                    class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
+                                                >
+                                                    <EditSvg />
+                                                    <span
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                    >
+                                                        <span
+                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                        ></span>
+                                                        Edit
+                                                    </span>
+                                                </router-link>
+                                                <span
+                                                    class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
+                                                    @click="
+                                                        duplicate(reusableBlock.slug)
+                                                    "
+                                                >
+                                                    <CopySvg />
+                                                    <span
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                    >
+                                                        <span
+                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                        ></span>
+                                                        Duplicate
+                                                    </span>
+                                                </span>
+
+                                                <span
+                                                    class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                                    @click="
+                                                        toggleDeleteModal(
+                                                            reusableBlock.slug,
+                                                        )
+                                                    "
+                                                >
+                                                    <DeleteSvg />
+                                                    <span
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                    >
+                                                        <span
+                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                        ></span>
+                                                        Delete
+                                                    </span>
+                                                </span>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                            <DeleteModal
+                                v-if="showDeleteModal"
+                                @confirmDelete="confirmDelete"
+                                @cancelDelete="cancelDelete"
+                            />
+
+                            <MultiDelete
+                                v-if="checkedReusableBlock.length > 0"
+                                :imageIds="checkedReusableBlock"
+                                @deleteClicked="toggleDeleteModal"
+                                @deleteCancelled="cancelDeleteSelected"
+                            ></MultiDelete>
+                        </table>
+                    </div>
+                    <div class="flex items-center justify-between flex-wrap">
+                        <fieldset
+                            class="flex items-center gap-2 pt-5 flex-shrink-0"
+                            v-if="reusableBlocks.data?.length >= 1 && !loading"
+                        >
+                            <label
+                                class="text-sm block text-base-100 font-medium"
+                                >Rows per page</label
+                            >
+                            <SelectField
+                                :lists="[
+                                    {
+                                        value: 10,
+                                        label: '10',
+                                    },
+                                    {
+                                        value: 20,
+                                        label: '20',
+                                    },
+                                    {
+                                        value: 50,
+                                        label: '50',
+                                    },
+                                    {
+                                        value: 100,
+                                        label: '100',
+                                    },
+                                ]"
+                                :top="true"
+                                v-model="filters.perPage"
+                                valueKey="value"
+                                nameKey="label"
+                                class="min-w-[88px]"
+                                buttonClass="flex items-center h-[40px] bg-white border border-dark text-base-100 sm:text-sm pl-4 pr-10"
+                            />
+                            <span
+                                class="text-base-100 text-sm font-medium ml-2"
+                            >
+                                <span class="font-bold">
+                                    {{ reusableBlocks.meta?.from }} -
+                                    {{ reusableBlocks.meta?.to }}
+                                </span>
+                                of {{ reusableBlocks.meta?.total }}
+                            </span>
+                        </fieldset>
+                        <Pagination
+                            v-if="
+                                reusableBlocks.meta && reusableBlocks.meta.total > filters.perPage
+                            "
+                            :meta="reusableBlocks.meta"
+                            :class="'pb-0'"
+                            :links="reusableBlocks.links"
+                            @buttonClicked="paginationData"
+                        ></Pagination>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </layout>
+</template>
+<style lang="scss" scoped></style>

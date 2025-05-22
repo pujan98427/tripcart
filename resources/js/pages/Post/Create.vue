@@ -442,7 +442,7 @@ const removeSeoSelectedImage = (socialType) => {
                 <section>
                     <div class="max-w-[1127px] px-8 bg-white mx-auto">
                         <div class="mt-14">
-                            
+
                             <textarea  class="text-48 openInput resize-none postTitle font-semibold placeholder:text-base-50 text-base-100 [field-sizing:content] w-full"
                             v-model="formData.title"
                             cols="50"
@@ -511,6 +511,7 @@ const removeSeoSelectedImage = (socialType) => {
                                     :note="formData.description"
                                     :customForm="true"
                                     :customerReview="true"
+                                    :reusableBlock="true"
                                     @save-note="saveNote"
                                 />
                             </div>

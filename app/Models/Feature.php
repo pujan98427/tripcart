@@ -35,6 +35,7 @@ class Feature extends Model
         'reCaptcha_secret_key',
         'is_white_label_enabled',
         'is_social_sharing_enabled',
+        'is_reusable_blocks_enabled',
         'is_jquery_enabled',
     ];
     protected $casts = [
@@ -42,7 +43,7 @@ class Feature extends Model
         'is_custom_script_enabled' => 'boolean',
         'is_custom_css_enabled' => 'boolean',
         'is_reCaptcha_enabled' => 'boolean',
-        
+
     ];
 
     public function user(): BelongsTo

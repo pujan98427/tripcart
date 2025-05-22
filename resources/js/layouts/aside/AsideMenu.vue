@@ -35,6 +35,9 @@ import useAuthHelper from "@/composables/useAuthHelper";
 import FileSvg from "@/svgs/FileSvg.vue";
 import PieChartSvg from "@/svgs/PieChartSvg.vue";
 import CouponSvg from "@/svgs/CouponSvg.vue";
+import ReusableBlockSvg from "@/svgs/ReusableBlockSvg.vue";
+import { getFeature } from "@/services/features/index.ts";
+import { useEventBus } from "@/eventBus.js";
 const { proxy } = getCurrentInstance();
 
 const menuItems = shallowRef([]);
@@ -312,6 +315,12 @@ const allMenuItems = [
     },
     {
         type: "LEVEL_1",
+        label: "Reusable Blocks",
+        icon: ReusableBlockSvg,
+        to: { name: "reusable-block" },
+    },
+    {
+        type: "LEVEL_1",
         label: "Media",
         icon: MediaSvg,
         to: { name: "media" },
@@ -483,9 +492,14 @@ const setActiveSubmenus = () => {
 };
 
 const initializeMenuItems = async () => {
+    await getFeaturesStatus();
+
     menuItems.value = allMenuItems.filter((item) => {
         if (item.type !== "DIVIDER" && item.permission) {
             return proxy.can(item.permission.toString());
+        }
+        if (item.label === "Reusable Blocks"){
+            return enabledFeatures.value.reusable_blocks == 1;
         }
         return true;
     });
@@ -566,9 +580,18 @@ const addNewAgency = async () => {
     redirectIfAuthenticated();
     add_agency_submitting.value = false;
 };
+const enabledFeatures = ref({
+    reusable_blocks: false,
+});
+const { onEvent } = useEventBus();
+
 onMounted(() => {
+    onEvent("feature-updated", () => {
+        initializeMenuItems();
+    });
     window.addEventListener("click", emitAfterClickOutside, false);
 });
+
 onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
@@ -578,6 +601,13 @@ onBeforeMount(() => {
     setActiveSubmenus();
     setAgencies();
 });
+async function getFeaturesStatus() {
+    try {
+        const response = await getFeature();
+        enabledFeatures.value = response.data.is_feature_enabled;
+    } finally {
+    }
+}
 </script>
 
 <template>
