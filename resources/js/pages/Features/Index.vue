@@ -27,6 +27,8 @@ import NoticeSvg from "@/svgs/NoticeSvg.vue";
 import WhiteLabelSvg from "@/svgs/WhiteLabelSvg.vue";
 import ShareSvg from "@/svgs/ShareSvg.vue";
 import GoogleTranslateSvg from "@/svgs/GoogleTranslateSvg.vue";
+import { useEventBus } from "@/eventBus";
+
 const authStore = useAuthStore();
 const toast = createToaster();
 const isLoading = ref(true);
@@ -45,6 +47,8 @@ const enabledFeatures = ref({
     google_translate: false,
     reusable_blocks: false,
 });
+const { emitEvent } = useEventBus();
+
 
 onMounted(() => {
     getFeaturesStatus();
@@ -66,6 +70,7 @@ async function changeStatus(section, value) {
         const response = await updateStatus({ section: section, value: value });
         if (response) {
             toast.success(response.data.message);
+            emitEvent("feature-updated");
         }
     } catch (error) {
         toast.error("Error while updating status");
