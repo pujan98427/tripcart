@@ -86,7 +86,6 @@ export default class ReusableBlock {
         this.data.id = block.id;
         this.data.content = block.content;
         this.isSynced = block.sync_content;
-        console.log(JSON.parse(block.content));
 
         const nestedHolder = document.createElement("div");
         nestedHolder.id = `nested-editor-${Date.now()}`;
