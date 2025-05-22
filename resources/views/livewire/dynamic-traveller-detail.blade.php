@@ -16,21 +16,15 @@
             }
         }
     </style>
-     <div class="p-6 space-y-6 rounded-3xl w-full my-6"  >
-        @for ($i = 0; $i < 2; $i++)
-            <div class="flex md:flex-row flex-col gap-6 animate-pulse">
-                <div class="md:max-w-[321px] rounded-2xl w-full bg-gray-200 h-32"></div>
-                <div class="flex-1">
-                    <div class="px-6 py-4">
-                        <div class="h-6 bg-gray-200 mb-2 w-1/3"></div>
-                        <div class="h-4 bg-gray-200 mb-4 w-2/3"></div>
-                        <div class="space-y-2">
-                            <div class="h-2 bg-gray-200 w-2/4"></div>
-                            <div class="h-2 bg-gray-200 w-1/4"></div>
-                            <div class="h-2 bg-gray-200 w-2/4"></div>
-                        </div>
-                    </div>
+     <div class="space-y-4"  >
+        @for ($j = 0; $j < 3; $j++)
+            <div class="grid grid-cols-1 md:grid-cols-{{3 - $j}} gap-4 animate-pulse">
+                @for ($i = 0; $i < (3 - $j); $i++)
+                <div class="flex flex-col gap-2">
+                    <div class="h-2 bg-gray-200 w-1/2"></div>
+                    <div class="h-6 bg-gray-200  "></div>
                 </div>
+                @endfor
             </div>
         @endfor
     </div>
