@@ -16,7 +16,25 @@
             }
         }
     </style>
-    <form class="mt-6 space-y-4 md:space-y-6">
+     <div class="p-6 space-y-6 rounded-3xl w-full my-6"  >
+        @for ($i = 0; $i < 2; $i++)
+            <div class="flex md:flex-row flex-col gap-6 animate-pulse">
+                <div class="md:max-w-[321px] rounded-2xl w-full bg-gray-200 h-32"></div>
+                <div class="flex-1">
+                    <div class="px-6 py-4">
+                        <div class="h-6 bg-gray-200 mb-2 w-1/3"></div>
+                        <div class="h-4 bg-gray-200 mb-4 w-2/3"></div>
+                        <div class="space-y-2">
+                            <div class="h-2 bg-gray-200 w-2/4"></div>
+                            <div class="h-2 bg-gray-200 w-1/4"></div>
+                            <div class="h-2 bg-gray-200 w-2/4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endfor
+    </div>
+    <form class="mt-6 space-y-4 form-builder md:space-y-6">
         <input
             type="hidden"
             name="traveller-category"
@@ -38,7 +56,7 @@
             @endphp
 
             <div class="space-y-4 md:space-y-6">
-                <h4 class="text-tc_lg inline-flex items-center gap-2">
+                <h4 class="text-tc_lg traveller-title  inline-flex items-center gap-2">
                     {{ $translations["Traveller"] }} {{ $loop->iteration }}
                     <span>
                         @if ($loop->index === 0)
@@ -62,18 +80,18 @@
                          <label
                              class="font-semibold group-label text-tc_sm block mb-2"
                          >
-                             <span>{{ $section["groupLabel"] }}</span>
+                             <span class="group-label-text">{{ $section["groupLabel"] }}</span>
                              @php
                                  $hasRequiredField = collect($section["columns"])->contains(fn ($column) => collect($column["fields"])->contains(fn ($field) => $field["required"] ?? false));
                              @endphp
  
                              @if ($hasRequiredField)
-                                 <span class="text-red-500">*</span>
+                                 <span class="text-red-500 required-field">*</span>
                              @endif
                          </label>
                      @endif
                      <div
-                         class="grid grid-cols-1 md:grid-cols-{{ count($section["columns"]) }} gap-4"
+                         class="grid-layout grid  grid-cols-1 md:grid-cols-{{ count($section["columns"]) }} gap-4"
                      >
                          {{-- column start --}}
                          @foreach ($section["columns"] as $column)
@@ -85,12 +103,12 @@
                                      @if (isset($field["label"]) && $field["label"] && $field["type"] !== "paragraph")
                                          <label
                                              for="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
-                                             class="font-semibold input-label text-tc_sm block mb-1"
+                                             class="font-semibold form-label input-label text-tc_sm block mb-1"
                                          >
                                              {{ $field["label"] }}
                                              @if ($field["required"])
                                                  <span
-                                                     class="text-red-500"
+                                                     class="text-red-500 required-field"
                                                  >
                                                      *
                                                  </span>
@@ -109,7 +127,7 @@
                                              value="{{ $oldData["person"][$loop->index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "" }}"
                                              @if (isset($field['required']) && $field['required']) required @endif
                                              @if (isset($field['disable']) && $field['disable']) disabled @endif
-                                             class="rounded shadow-1 input-field h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4 {{ $field["class"] ?? "" }}"
+                                             class="rounded shadow-1 input-field-{{ $field["type"] }} h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4 {{ $field["class"] ?? "" }}"
                                          />
                                          {{-- select || country --}}
                                      @elseif ($field["type"] == "select" || $field["type"] == "country")
@@ -119,7 +137,7 @@
                                              name="person[{{ $loop->index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
                                              @if (isset($field['required']) && $field['required']) required @endif
                                              @if (isset($field['disable']) && $field['disable']) disabled @endif
-                                             class="sass-ui select-field text-[16px] border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded {{ $field["class"] ?? "" }}"
+                                             class="sass-ui select-field-{{$field["type"]}} text-[16px] border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded {{ $field["class"] ?? "" }}"
                                          >
                                              <option value="">
                                                  {{ $field["placeholder"] }}
@@ -144,7 +162,7 @@
                                              value="{{ $oldData["person"][$loop->index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "" }}"
                                              @if (isset($field['required']) && $field['required']) required @endif
                                              @if (isset($field['disable']) && $field['disable']) disabled @endif
-                                             class="rounded input-date shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm px-4 {{ $field["class"] ?? "" }}"
+                                             class="rounded  input-field-{{ $field["type"] }} shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm px-4 {{ $field["class"] ?? "" }}"
                                          />
  
                                          {{-- textarea --}}
@@ -156,12 +174,12 @@
                                              placeholder="{{ $field["placeholder"] }}"
                                              @if (isset($field['required']) && $field['required']) required @endif
                                              @if (isset($field['disable']) && $field['disable']) disabled @endif
-                                             class="rounded text-area shadow-1 text-left block min-h-[100px] [field-sizing:content] border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm py-2.5 px-4"4 {{ $field["class"] ?? "" }}"
+                                             class="rounded input-field-{{ $field["type"] }} shadow-1 text-left block min-h-[100px] [field-sizing:content] border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm py-2.5 px-4"4 {{ $field["class"] ?? "" }}"
                                          >{{ $oldData["person"][$loop->index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "" }}</textarea>
  
                                          {{-- radio --}}
                                      @elseif ($field["type"] === "radio")
-                                         <ul class="list-none">
+                                         <ul class="list-none radio-list">
                                              @foreach ($field["options"] as $option)
                                                  <li>
                                                      <span
@@ -182,7 +200,7 @@
                                                              ></span>
                                                          </label>
                                                          <label
-                                                             class="text-[rgb(var(--base-color-80))] text-tc_sm cursor-pointer"
+                                                             class="text-[rgb(var(--base-color-80))] radio-label text-tc_sm cursor-pointer"
                                                              for="person[{{ $loop->index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
                                                          >
                                                              {{ $option["label"] }}
@@ -193,7 +211,7 @@
                                          </ul>
                                          {{-- checkbox --}}
                                      @elseif ($field["type"] === "checkbox")
-                                         <ul class="list-none">
+                                         <ul class="list-none checkbox-list">
                                              @foreach ($field["options"] as $option)
                                                  <li>
                                                      <span
@@ -216,7 +234,7 @@
                                                              ></label>
                                                          </span>
                                                          <label
-                                                             class="text-[rgb(var(--base-color-80))] text-tc_sm cursor-pointer"
+                                                             class="text-[rgb(var(--base-color-80))] checkbox-label text-tc_sm cursor-pointer"
                                                              for="{{ $field['name'] }}-{{ $traveller_index }}-{{str_replace(' ', '_', $option['label'])}}"
                                                          >
                                                              {{ $option['label'] }}

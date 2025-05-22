@@ -6,7 +6,7 @@ import TextIndentationSvg from "@/svgs/TextIndentationSvg.vue";
 import TextSvg from "@/svgs/TextSvg.vue";
 import TextInputSvg from "@/svgs/TextInputSvg.vue";
 import { defineStore } from "pinia";
-import { ref, computed } from "vue";
+import { ref, computed, shallowRef } from "vue";
 import PhoneSvg from "@/svgs/PhoneSvg.vue";
 import EmailSvg from "@/svgs/EmailSvg.vue";
 import { createToaster } from "@/toast";
@@ -16,7 +16,7 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
     const toast = createToaster();
     const checkoutFormResponse = ref(null);
     const selectedCategory = ref(null);
-    const formElements = ref([
+    const formElements = shallowRef([
         { type: "paragraph", label: "Paragraph", icon: TextIndentationSvg },
         { type: "select", label: "Select", icon: CursorBoxSvg },
         { type: "textarea", label: "Textarea", icon: TextInputSvg },
@@ -152,7 +152,6 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
 
     async function getForm() {
         const response = await getCheckoutFormTravelers();
-        console.log(response.data.data);
         if(response.data.status == 'success') {
             checkoutFormResponse.value = response.data.data;
         }

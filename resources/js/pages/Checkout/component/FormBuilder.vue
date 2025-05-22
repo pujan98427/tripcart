@@ -305,13 +305,12 @@ const handleGroupLabelBackspace = (event, row) => {
                 >
                     <template #item="{ element: row, index: rowIndex }">
                         <transition-group
-                            :key="`row-${rowIndex}`"
                             tag="div"
-                            class="bg-gray-50 relative border border-dashed border-base-100/20 p-4 rounded-lg"
+                            class=""
                             name="slide-up"
                             appear
                         >
-                        <div class="" :key="`row-${rowIndex}`">
+                        <div class="bg-gray-50 relative border border-dashed border-base-100/20 p-4 rounded-lg">
                             <span
                                 class="text-base-50 handle hover:text-primary-100 absolute left-0 top-2/4 -translate-x-2/4 -translate-y-2/4 bg-white cursor-pointer"
                                 handle=".handle"
