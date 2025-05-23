@@ -208,7 +208,7 @@ async function fetchReusableBlocks() {
                         <h2
                             class="inline-flex text-3xl text-base-90 items-center gap-2"
                         >
-                            Reusable Block
+                            Reusable Blocks
                             <span
                                 class="text-[12px] inline-block text-white bg-alert-green font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
                             >
@@ -229,7 +229,7 @@ async function fetchReusableBlocks() {
                                 <span class="inline-flex" @click="addReusableBlock">
                                     <AddSvg />
                                 </span>
-                                Add Reusable Blocks
+                                Add Reusable Block
                             </router-link>
                         </div>
                     </div>
