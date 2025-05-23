@@ -32,7 +32,7 @@ const reusableBlocks = ref<Array<any>>([]);
 const toast = createToaster();
 const router = useRouter();
 const emptyMessage = ref({
-    title: "No Blocks available",
+    title: "No Blocks Available",
 });
 const seoData = ref<Array<any>>([]);
 

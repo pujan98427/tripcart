@@ -15,6 +15,8 @@ import { Image } from "@/services/gallery/types.ts";
 import "@vuepic/vue-datepicker/dist/main.css";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import SyncSvg from "@/svgs/SyncSvg.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
 const { emitEvent } = useEventBus();
 const toast = createToaster();
 const router = useRouter();
@@ -152,7 +154,18 @@ onUnmounted(() => {
                                     for=""
                                 >
                                     <SyncSvg class="text-base-50" />
-                                    Sync content
+                                    Sync Content
+                                    <span
+                                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                    >
+                                    <HelpToolSvg />
+                                    <ToolTip
+                                        class="!z-[99999]"
+                                        :centerMode="true"
+                                        :bottomMode="true"
+                                    >When turned on, any changes you make here will update everywhere this block is used.</ToolTip
+                                    >
+                                </span>
                                 </label>
                                 <SwitchToggle
                                     v-model="formData.sync_content"
