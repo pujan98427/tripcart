@@ -294,7 +294,9 @@ function updateDiscounts(
     // Helper function to update next discount's min value
     const updateNextDiscountMin = () => {
         if (Number(discountIndex) < pricing.value[pricingIndex].discounts.length - 1) {
-            pricing.value[pricingIndex].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
+            if (currentMaxValue !== 0) {
+                pricing.value[pricingIndex].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
+            }
         }
     };
 

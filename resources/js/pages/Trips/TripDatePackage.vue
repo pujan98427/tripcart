@@ -121,7 +121,9 @@ function calculatePriceDiscount(discountIndex: number): void {
     };
     const updateNextDiscountMin = () => {
         if(Number(discountIndex) < currentPrice.discounts.length - 1) {
-            currentPrice.discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
+            if (currentMaxValue !== 0) {
+                currentPrice.discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
+            }
         }
     };
 

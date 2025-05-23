@@ -697,9 +697,11 @@ function calculatePriceDiscount(discountIndex: string | number): void {
     };
     const updateNextDiscountMin = () => {
         if(Number(discountIndex) < dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts.length - 1) {
-            dates.value[selectedDateIndex.value].pricing[
-                selectedPriceIndex.value
-            ].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
+            if (currentMaxValue !== 0) {
+                dates.value[selectedDateIndex.value].pricing[
+                    selectedPriceIndex.value
+                ].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
+            }
         }
     };
 
