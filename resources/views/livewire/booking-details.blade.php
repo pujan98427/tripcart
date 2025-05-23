@@ -57,7 +57,7 @@
                     <div class="max-w-[156px]">
                     <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Start Date:</span>
 
-                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-100))] font-semibold block">Kathmandu, Nepal 13 Apr, 2024</strong>
+                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-100))] font-semibold block">Kathmandu, Nepal13 Apr, 2024</strong>
 
                     </div>
                     <div class="">
