@@ -43,6 +43,7 @@ class HimalayanBank extends Payment
             return $response_obj->response->Data->paymentPage->paymentPageURL;
         } catch (\Exception $e) {
             \Log::info($e->getMessage());
+            return $redirectUrls['fail_url'];
         }
         
     }
