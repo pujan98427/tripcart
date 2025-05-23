@@ -14,6 +14,19 @@ blockTools.image = {
 blockTools.customerReview={
     class: CustomerReview,
 };
+// Remove nestedList and add list from reusable block
+delete blockTools.nestedList;
+import EditorJsCustomList from "../editorjs/CustomEditorList";
+blockTools.list = {
+    class: EditorJsCustomList,
+    inlineToolbar: true,
+    config: {
+        defaultStyle: "unordered",
+    },
+};
+
+// remove nestedlist and add list from reusable block
+
 
 export default class ReusableBlock {
     static get toolbox() {

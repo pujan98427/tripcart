@@ -27,7 +27,7 @@ class ReusableBlockService
         if ($reusableBlock && $reusableBlock->sync_content){
             $block->data->content = $reusableBlock->content;
         }
-        $block->data->sync_content = $reusableBlock->sync_content;
+        $block->data->sync_content = $reusableBlock->sync_content ?? 0;
 
         return $block;
     }
