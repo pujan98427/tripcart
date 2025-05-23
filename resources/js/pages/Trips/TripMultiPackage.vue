@@ -384,7 +384,17 @@ function validateGroupDiscount(packageIndex: number, categoryIndex: number, disc
     }
 
     if (discountElement.max_person && discountElement.max_person <= discountElement.min_person) {
-        discountElement.max_person = discountElement.min_person + 1;
+        discountElement.max_person = discountElement.min_person;
+    }
+
+    if (discountElement.max_person == '' || discountElement.max_person == null) {
+        //check if there is a next discount
+        if (Number(discountIndex) < priceCategory.group_discounts.length - 1) {
+            discountElement.max_person = priceCategory.group_discounts[Number(discountIndex) + 1].min_person - 1;
+            if (discountElement.max_person < discountElement.min_person) {
+                discountElement.max_person = discountElement.min_person + 1;
+            }
+        }
     }
 }
 

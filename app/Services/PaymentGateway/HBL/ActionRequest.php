@@ -180,8 +180,10 @@ abstract class ActionRequest
      */
     protected function GetPrivateKey(string $key, ?string $password = null, array $additional_values = []): JWK
     {
-        $privateKey = "-----BEGIN RSA PRIVATE KEY-----\n" . $key . "\n-----END RSA PRIVATE KEY-----";
-        return JWKFactory::createFromKey($privateKey, $password, $additional_values);
+        if (!str_contains($key, '-----BEGIN')) {
+            $key = "-----BEGIN RSA PRIVATE KEY-----\n" . trim(chunk_split($key, 64, "\n")) . "-----END RSA PRIVATE KEY-----";
+        }
+        return JWKFactory::createFromKey($key, $password, $additional_values);
     }
 
     /**
@@ -194,8 +196,10 @@ abstract class ActionRequest
      */
     protected function GetPublicKey(string $key, ?string $password = null, array $additional_values = []): JWK
     {
-        $publicKey = "-----BEGIN PUBLIC KEY-----\n" . $key . "\n-----END PUBLIC KEY-----";
-        return JWKFactory::createFromKey($publicKey, $password, $additional_values);
+        if (!str_contains($key, '-----BEGIN')) {
+            $key = "-----BEGIN PUBLIC KEY-----\n" . trim(chunk_split($key, 64, "\n")) . "\n-----END PUBLIC KEY-----";
+        }
+        return JWKFactory::createFromKey($key, $password, $additional_values);
     }
 
     /**

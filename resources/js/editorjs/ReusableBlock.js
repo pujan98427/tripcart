@@ -108,7 +108,7 @@ export default class ReusableBlock {
         new EditorJS({
             holder: nestedHolder.id,
             data: JSON.parse(block.content) || { blocks: [] },
-            tools: getAllTools(),
+            tools: blockTools,
             readOnly: true,
         });
     }
