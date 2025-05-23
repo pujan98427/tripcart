@@ -237,7 +237,7 @@ class ReusableBlock {
             holder: nestedHolder.id,
             data: JSON.parse(block.content) || { blocks: [] },
             tools: tools,
-            readOnly:false,
+            readOnly:block.sync_content,
         });
     }
 
