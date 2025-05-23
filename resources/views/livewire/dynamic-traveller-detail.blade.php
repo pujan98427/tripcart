@@ -101,6 +101,7 @@
                                  <div class="">
                                      {{-- field start --}}
                                      @foreach ($column["fields"] as $field)
+                                        
                                          <div class="form-group {{array_key_exists("class", $field) ? $field["class"] : ''}}" >
                                              {{-- label --}}
                                              @if (isset($field["label"]) && $field["label"] && $field["type"] !== "paragraph")
@@ -120,7 +121,7 @@
                                              @endif
       
                                              {{-- text , email, number, telephone --}}
-                                             @if (in_array($field["type"], ["text", "email", "number", "telephone"]))
+                                             @if (in_array($field["type"], ["text", "email", "number", "telephone"]) )
                                                  <input
                                                      form="checkout-form"
                                                      type="{{ $field["type"] }}"
@@ -196,6 +197,7 @@
                                                                          id="person[{{ $loop->index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
                                                                          name="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
                                                                          value="{{str_replace(' ', '_', $option["label"])}}"
+                                                                         @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                                          class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
                                                                      />
                                                                      <span
@@ -229,6 +231,7 @@
                                                                          id="{{ $field['name'] }}-{{ $traveller_index }}-{{str_replace(' ', '_', $option['label'])}}"
                                                                          name="{{ $field['name'] }}-{{ $traveller_index }}-{{str_replace(' ', '_', $option['label'])}}"
                                                                          value="{{str_replace(' ', '_', $option['label'])}}"
+                                                                         @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                                          class="hidden simple-checkbox"
                                                                      />
                                                                      <label
@@ -272,11 +275,11 @@
                                                      </span>
                                                  @endif
                                              @endforeach
-                                         @endif
-      
-                                         <x-validationError
-                                             :props="array_key_exists("name", $field) ? $field["name"] : 'text' . '-' . $traveller_index"
-                                         />
+                                            @endif
+        
+                                            <x-validationError
+                                                :props="array_key_exists("name", $field) ? $field["name"] : 'text' . '-' . $traveller_index"
+                                            />
                                          </div>
                                          
                                      @endforeach
