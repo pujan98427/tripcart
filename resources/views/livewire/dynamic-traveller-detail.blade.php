@@ -16,11 +16,10 @@
             }
         }
     </style>
-     
-    @if($isLoading)
-    <div class="space-y-4" >
+
+    <div class="space-y-4 animate-pulse w-full" wire:loading >
         @for ($j = 0; $j < 3; $j++)
-            <div class="grid grid-cols-1 md:grid-cols-{{3 - $j}} gap-x-4 gap-y-8 animate-pulse">
+            <div class="grid grid-cols-1 md:grid-cols-{{3 - $j}} gap-x-4 gap-y-8 ">
                 @for ($i = 0; $i < (3 - $j); $i++)
                 <div class="flex flex-col gap-2">
                     {{-- Label skeleton --}}
@@ -35,8 +34,8 @@
             </div>
         @endfor
     </div>
-    @else
-        <form class="mt-6 space-y-4 form-builder md:space-y-6" >
+
+        <form class="mt-6 space-y-4 form-builder md:space-y-6" wire:loading.remove>
             <input
                 type="hidden"
                 name="traveller-category"
@@ -252,7 +251,13 @@
       
                                                  {{-- form description --}}
                                              @elseif ($field["type"] === "paragraph" && $field["disable"] === false)
-                                                 <p class="text-tc_xxs text-[rgb(var(--base-color-50))] mt-1">
+                                             <style>
+                                                .description-field {
+                                                    --fontSize: {{ isset($field["fontSize"]) ? $field["fontSize"] : '12' }}px;
+                                                    --textColor: {{ isset($field["textColor"]) ? $field["textColor"] : '#7d89af' }};
+                                                }
+                                            </style>
+                                                 <p class="text-[var(--textColor)] [font-size:var(--fontSize)] mt-1 description-field" >
                                                      {{ $field["label"] }}
                                                  </p>
                                              @endif
@@ -297,7 +302,7 @@
                     @endif
                 @endforeach
             </form>
-        @endif
+        
 </div>
 
 <script>

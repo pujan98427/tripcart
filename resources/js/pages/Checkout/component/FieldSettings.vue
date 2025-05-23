@@ -4,8 +4,13 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import { ref, watch } from "vue";
+import Slider from "@vueform/slider";
+import "@vueform/slider/themes/default.css";
+import { ColorPicker } from "vue-color-kit";
+import "vue-color-kit/dist/vue-color-kit.css";
+import { onMounted, onUnmounted, ref, watch } from "vue";
 
+const showColorPicker = ref(false);
 const props = defineProps({
     field: {
         type: Object,
@@ -15,7 +20,11 @@ const props = defineProps({
 
 const emit = defineEmits(["update:field", "delete:field"]);
 
-const localField = ref({ ...props.field });
+const localField = ref({
+    ...props.field,
+    fontSize: props.field.fontSize || 12,
+    textColor: props.field.textColor || "#7d89af",
+});
 
 // Initialize options array if it's a radio, checkbox, select, or country field
 if (
@@ -35,12 +44,13 @@ watch(
     () => localField.value.label,
     (newLabel) => {
         if (newLabel) {
-            localField.value.name = newLabel.toLowerCase().replace(/\s+/g, '_');
+            localField.value.name = newLabel.toLowerCase().replace(/\s+/g, "_");
         } else {
-            localField.value.name = localField.value.type + '_' + localField.value.id;
+            localField.value.name =
+                localField.value.type + "_" + localField.value.id;
         }
     },
-    { immediate: true }
+    { immediate: true },
 );
 
 const removeOption = (index: number) => {
@@ -60,6 +70,45 @@ const addOption = () => {
         value: newValue,
     });
 };
+const defaultColors = [
+    "#96c7fd",
+    "#f3a8b3",
+    "#e0a3ec",
+    "#8ee2e7",
+    "#8be0b4",
+    "#cfde82",
+    "#eee28e",
+    "#f6c780",
+    "#ffa381",
+    "#dbb898",
+    "#de8282",
+    "#a97af4",
+    "#a68656",
+    "#4cb469",
+    "#c98496",
+    "#c7c7c7",
+];
+const changeColor = (colorVal) => {
+    localField.value.textColor = colorVal.hex;
+};
+
+const emitAfterClickOutside = (event) => {
+    if (
+        !event.target.closest(".selected-color") &&
+        !event.target.closest(".color-picker--wrapper")
+    ) {
+        showColorPicker.value = false;
+    }
+};
+
+onMounted(async () => {
+    window.addEventListener("click", emitAfterClickOutside, false);
+    
+});
+
+onUnmounted(() => {
+    window.removeEventListener("click", emitAfterClickOutside, false);
+});
 
 watch(
     localField,
@@ -73,7 +122,7 @@ watch(
 <template>
     <div>
         <div class="space-y-5">
-            <fieldset>
+            <fieldset v-if="!['paragraph'].includes(localField.type)">
                 <label class="block text-sm font-medium text-base-100"
                     >Field Label</label
                 >
@@ -84,8 +133,14 @@ watch(
                     class="mt-1.5"
                 />
             </fieldset>
-            
-            <fieldset v-if="!['checkbox', 'radio','date'].includes(localField.type)">
+
+            <fieldset
+                v-if="
+                    !['checkbox', 'paragraph', 'radio', 'date'].includes(
+                        localField.type,
+                    )
+                "
+            >
                 <label class="block text-sm font-medium text-base-100"
                     >Field Placeholder</label
                 >
@@ -94,15 +149,11 @@ watch(
                     placeholder="Enter placeholder text"
                     type="text"
                     class="mt-1.5"
-                />
+                />parag
             </fieldset>
 
             <fieldset
-                v-if="
-                    ['radio', 'checkbox', 'select'].includes(
-                        localField.type,
-                    )
-                "
+                v-if="['radio', 'checkbox', 'select'].includes(localField.type)"
             >
                 <label class="block text-sm font-medium text-base-100"
                     >Options</label
@@ -129,6 +180,7 @@ watch(
                     class="mt-4 flex items-center gap-1.5 hover:gap-2 text-primary-100 font-medium text-sm"
                     @click="addOption"
                 >
+                    const showColorPicker = ref(false);
                     <AddSvg />
                     Add new option
                 </button>
@@ -145,28 +197,101 @@ watch(
                         class="mt-1.5"
                     />
                     <span class="text-xs text-gray-500 mt-1 block">
-                        Add unique custom CSS classes to style this column. Classes will be applied to the column container.
+                        Add unique custom CSS classes to style this column.
+                        Classes will be applied to the column container.
                     </span>
                 </div>
             </fieldset>
+            <fieldset
+                v-if="['paragraph'].includes(localField.type)"
+                class="flex items-center gap-4"
+            >
+                <label class="block text-sm w-[100px] font-medium text-base-100"
+                    >Font Size</label
+                >
 
-            <fieldset class="flex items-center justify-between gap-4">
+                <div class="flex-1 flex gap-4 items-center">
+                    <Slider
+                        v-model="localField.fontSize"
+                        :tooltips="false"
+                        :name="localField.name"
+                        :min="10"
+                        :max="100"
+                        :step="1"
+                    ></Slider>
+
+                    <div class="relative">
+                        <Input
+                            v-inputResize
+                            type="number"
+                            class="inline-block text-center !appearance-none min-w-[52px] !py-2 !h-auto !px-1 text-xs sliderInput"
+                            v-model="localField.fontSize"
+                            :max="100"
+                        />
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset
+                v-if="['paragraph'].includes(localField.type)"
+                class="flex items-center justify-between gap-4"
+            >
+                <label class="block text-sm w-[100px] font-medium text-base-100"
+                    >Text Color</label
+                >
+
+                <div class="relative">
+                    <span
+                        :style="`background-color: ${localField.textColor}`"
+                        class="w-[26px] h-[26px] rounded-full inline-flex selected-color cursor-pointer border border-base-30"
+                        @click="showColorPicker = !showColorPicker"
+                    >
+                    </span>
+                    <div
+                        v-if="showColorPicker"
+                        class="color-picker--wrapper right-auto left-auto top-[calc(100%_+_10px)]"
+                    >
+                        <ColorPicker
+                            :color="localField.textColor"
+                            :colors-default="defaultColors"
+                            :sucker-area="[]"
+                            :sucker-canvas="null"
+                            :sucker-hide="showColorPicker == true"
+                            theme="light"
+                            @open-sucker="showColorPicker = true"
+                            @change-color="changeColor"
+                        />
+                        <button @click="showColorPicker = !showColorPicker">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset
+                class="flex items-center justify-between gap-4"
+                v-if="!['paragraph'].includes(localField.type)"
+            >
                 <label class="text-sm font-medium text-base-100"
                     >Enable/Disable Field</label
                 >
                 <SwitchToggle v-model="localField.disable" />
             </fieldset>
-            <fieldset class="flex items-center justify-between gap-4">
+            <fieldset
+                class="flex items-center justify-between gap-4"
+                v-if="!['paragraph'].includes(localField.type)"
+            >
                 <label class="text-sm font-medium text-base-100"
                     >Is Required</label
                 >
                 <SwitchToggle v-model="localField.required" />
             </fieldset>
-            <fieldset class="flex items-center justify-between gap-4" v-if="!localField.isImmutable">
+            <fieldset
+                class="flex items-center justify-between gap-4"
+                v-if="!localField.isImmutable"
+            >
                 <label class="text-sm font-medium text-base-100"
                     >Delete Field</label
                 >
-                <button 
+                <button
                     class="text-alert-red hover:text-alert-red-dark"
                     @click="emit('delete:field', localField.id)"
                 >

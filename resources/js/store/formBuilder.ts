@@ -62,7 +62,7 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
     }
 
     function isImmutableColumn(column) {
-        return column.fields.some(field => field.isImmutable);
+        return column.fields.some(field => field.isImmutable) || column.fields.length == 0;
     }
 
     function isImmutableField(field) {
@@ -98,6 +98,15 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         const row = formRows.value.find(r => r.id === rowId);
         if (row && row.columns.length > 1) {
             row.columns = row.columns.filter(col => col.id !== columnId);
+        }
+        else if(row && row.columns.length == 1) {
+            // If the last column has fields, remove it and create a new empty column
+            if (row.columns[0].fields.length > 0) {
+                row.columns = [{
+                    id: Date.now(),
+                    fields: []
+                }];
+            }
         }
     }
 

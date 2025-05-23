@@ -70,10 +70,10 @@ const eventKey = ref(0);
 
 const handleFieldClick = (event, field, rowId, columnId) => {
     event.stopPropagation();
-    if (field.type === "paragraph") {
-        resetSelection();
-        return;
-    }
+    // if (field.type === "paragraph") {
+    //     resetSelection();
+    //     return;
+    // }
     store.setSelectedField(field);
     currentIntegration.value = FieldElementsAttributes[1];
     selectedColumn.value = { rowId, columnId };
@@ -190,10 +190,10 @@ const handleDrop = (event, rowId, columnId) => {
 
         store.addField(rowId, columnId, parsedData.type);
 
-        if (parsedData.type === "paragraph") {
-            resetSelection();
-            return;
-        }
+        // if (parsedData.type === "paragraph") {
+        //     resetSelection();
+        //     return;
+        // }
 
         const row = store.formRows.find((r) => r.id === rowId);
         if (row) {
@@ -700,6 +700,10 @@ const handleGroupLabelBackspace = (event, row) => {
                                                         v-model="field.label"
                                                         placeholder="Enter Description"
                                                         class="block  w-full text-sm font-normal openInput text-base-50 resize-none [content-sizing:content]"
+                                                        :style="{
+                                                            color: field.textColor,
+                                                            fontSize: field.fontSize + 'px',
+                                                        }"
                                                         :class="{
                                                             'opacity-50 !bg-base-20':
                                                                 field.disable,
@@ -790,7 +794,9 @@ const handleGroupLabelBackspace = (event, row) => {
                         :class="[
                             currentIntegration.key === item.key
                                 ? 'bg-primary-100 text-white'
-                                : 'hover:bg-primary-100 bg-white text-base-80 hover:text-white',
+                                : currentIntegration.key === 'options'
+                                ? 'hover:bg-primary-100 bg-white text-base-80 hover:text-white'
+                                : '',
                             'items-center flex-1 text-center shadow-1 first:rounded-l-md last:rounded-r-md px-3 py-3.5 text-sm font-medium transition-all duration-300 ease-in-out',
                             item.key === 'options' ? ' cursor-default' : '',
                         ]"
