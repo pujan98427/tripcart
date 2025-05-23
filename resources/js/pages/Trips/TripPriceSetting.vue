@@ -19,6 +19,7 @@ import TripDepositAmout from "./TripDepositAmout.vue";
 import { useAccountStore } from "@/store/account.store";
 import { useAuthStore } from "@/store/useAuthStore";
 import moment from "moment";
+import VSelect from "vue-select";
 const router = useRouter();
 const toast = createToaster();
 const packageStore = usePackageStore();
@@ -46,6 +47,7 @@ const checkIfTripExists = async (slug = "") => {
 
 // Add ref to multiPackage component
 const multiPackageRef = ref();
+const singlePackageRef = ref();
 
 // Function to initialize package type
 async function initializePackageType() {
@@ -72,6 +74,9 @@ async function saveSinglePackage(payload: any = { is_toster: false }) {
         await useTrip.savePricing();
         if (!is_updated) {
             await checkIfTripExists(generalTrip.value.slug);
+        }
+        if (singlePackageRef.value) {
+            await singlePackageRef.value?.fetchPriceCategoryAndCheckIfItIsEditPage();
         }
         if (showToast && !isCatchError) {
             emitEvent("tripSavedEventHandler");
@@ -130,7 +135,8 @@ async function saveMultiPackage(payload: any = {}) {
             deposit_type: useTrip.depositType,
             deposit_value: useTrip.depositValue,
             published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
-            is_deposit_amount_enabled: generalTrip.value.is_deposit_amount_enabled
+            is_deposit_amount_enabled: generalTrip.value.is_deposit_amount_enabled,
+            primary_price_category_slug: useTrip.primaryPriceCategorySlug
         });
 
         await multiPackageRef.value?.fetchPackages();
@@ -210,7 +216,6 @@ const priceError = ref<PriceError>({});
 onMounted(async () => {
     await store.dispatchGetAgencyProfile();
     await initializePackageType();
-    console.log(useAuth.user.currency);
     await packageStore.fetchCurrency(useAuth.user.currency);
     await packageStore.fetchFeatures();
     onEvent("tripChangeEventHandler", (data) => {
@@ -249,9 +254,9 @@ onBeforeUnmount(() => {
                         class="!z-[99999]"
                         :centerMode="true"
                         :bottomMode="true"
-                        >Choose between a single or multiple package type for
-                        your trip.</ToolTip
-                    >
+                        >Use Single package when the tour has one fixed package with a single price and set of inclusions.
+                        Use Multiple when the tour has multiple package options (e.g., Standard, Deluxe, 3-star, 5-star) with different prices and inclusions.
+                    </ToolTip>
                 </span>
             </div>
             <div class="basis-[399px]">
@@ -294,8 +299,48 @@ onBeforeUnmount(() => {
             </div>
         </div>
 
+        <div
+            class="flex md:items-center flex-col mt-4 tablet-md:flex-row gap:4 md:gap-8"
+        >
+            <div class="basis-[280px] inline-flex items-center gap-1.5">
+                <label
+                    class="text-sm font-medium text-base-100"
+                    for="package_type"
+                >Select Primary Price Category</label
+                >
+                <span
+                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                >
+                    <HelpToolSvg />
+                    <ToolTip
+                        class="!z-[99999]"
+                        :centerMode="true"
+                        :bottomMode="true"
+                    >You can define how the tour is priced — per person, per car, per boat, etc. Select the option that best reflects your main pricing method for this tour.
+To create price categories, go to Dashboard → Tour Settings → Price Category.</ToolTip
+                    >
+                </span>
+            </div>
+            <div class="basis-[399px]">
+                <v-select
+                    v-model="useTrip.primaryPriceCategorySlug"
+                    :options="useTrip.priceCategories"
+                    class="w-full  text-sm"
+                    placeholder="Select  category"
+                    label="name"
+                    :reduce="(category) => category.slug"
+                >
+                    <template #no-options>
+                        <span></span>
+                    </template>
+                </v-select>
+            </div>
+        </div>
+
+
         <TripSinglePackage
             v-show="packageStore.packageType === 'single'"
+            ref="singlePackageRef"
             :priceError="priceError"
         />
         <TripMultiPackage

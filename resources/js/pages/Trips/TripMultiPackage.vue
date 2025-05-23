@@ -8,7 +8,7 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import draggable from "vuedraggable";
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref, onMounted, onUnmounted, watch } from "vue";
 import Editor from "@/components/Editor.vue";
 import { usePackageStore } from "@/store/usePackageStore.js";
 import { useTripStore } from "@/store/useTripStore.js";
@@ -111,6 +111,29 @@ function handleDefaultPackageChange() {
         });
     }
 }
+
+// Add watch for reordering navigation
+watch(
+    () => useTrip.primaryPriceCategorySlug,
+    (newValue, oldValue) => {
+        // Reorder navigation to show the selected category first
+        const reorderedCategories = useTrip.priceCategories
+            .map((category) => ({
+                label: category.name,
+                key: category.slug,
+            }))
+            .filter((category) => category.key !== newValue);
+
+        navigation.value = [
+            { label: "General", key: "general" },
+            ...[{ label: useTrip.priceCategories.find((category) => category.slug === newValue)?.name, key: newValue }],
+            ...reorderedCategories,
+            { label: "Details", key: "details" },
+        ];
+    },
+    { immediate: true }
+);
+
 
 onMounted(async () => {
     await fetchPackages();
@@ -267,6 +290,33 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
     let priceMaxPax = Number(priceCategory.max_pax);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
 
+    // Add dynamic min/max constraints for max input
+    const maxInput = document.querySelector(`input[data-discount-max="${packageIndex}-${categoryIndex}-${discountIndex}"]`) as HTMLInputElement;
+    if (maxInput) {
+        // Set min constraint - allow max to be equal to min
+        if (discountIndex === 0) {
+            maxInput.min = "1"; // First discount min is 1, so max can be 1
+        } else {
+            maxInput.min = String(currentMinValue);
+        }
+
+        // Set max constraint only if there's a limit
+        if (priceMaxPax !== 0) {
+            maxInput.max = String(priceMaxPax);
+        } else if (discountIndex < priceCategory.group_discounts.length - 1) {
+            const nextMin = Number(priceCategory.group_discounts[discountIndex + 1].min_person);
+            maxInput.max = String(nextMin);
+        } else {
+            maxInput.removeAttribute('max'); // Remove max constraint if no limit
+        }
+    }
+
+    // Auto-set min field when max is added
+    if (currentMaxValue && !currentMinValue) {
+        priceCategory.group_discounts[discountIndex].min_person = discountIndex === 0 ? 1 : 
+            (discountIndex > 0 ? Number(priceCategory.group_discounts[discountIndex - 1].max_person) + 1 : 1);
+    }
+
     if (priceMaxPax !== 0) {
         if (priceMaxPax <= currentMaxValue) {
             priceCategory.group_discounts[discountIndex].max_person = priceMaxPax;
@@ -277,23 +327,27 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
 
     if (discountIndex === 0) {
         priceCategory.group_discounts[discountIndex].min_person = 1;
-        if (currentMaxValue < 2) {
-            priceCategory.group_discounts[discountIndex].max_person = 2;
+        if (priceCategory.group_discounts.length === 1) {
+            priceCategory.group_discounts.push({
+                min_person: currentMaxValue + 1,
+                max_person: priceCategory.max_pax ?? null,
+                price: priceCategory.selling_price,
+            });
         } else {
-            if (priceCategory.group_discounts.length === 1) {
-                priceCategory.group_discounts.push({
-                    min_person: currentMaxValue + 1,
-                    max_person: priceCategory.max_pax ?? null,
-                    price: priceCategory.selling_price,
-                });
+            // If max equals next min, decrease next min
+            if (currentMaxValue === Number(priceCategory.group_discounts[discountIndex + 1].min_person)) {
+                priceCategory.group_discounts[discountIndex + 1].min_person = currentMaxValue + 1;
             } else {
                 priceCategory.group_discounts[discountIndex + 1].min_person = currentMaxValue + 1;
             }
         }
+        if (priceCategory.group_discounts.length > 1 && (priceCategory.group_discounts[discountIndex].max_person == null || priceCategory.group_discounts[discountIndex].max_person == '')) {
+            priceCategory.group_discounts[discountIndex].max_person = priceCategory.group_discounts[discountIndex].min_person;
+        }
         return;
     }
 
-    if (currentMaxValue > currentMinValue) {
+    if (currentMaxValue >= currentMinValue) {
         if (priceCategory.group_discounts.length - 1 === discountIndex) {
             priceCategory.group_discounts.push({
                 min_person: currentMaxValue + 1,
@@ -301,7 +355,12 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
                 price: priceCategory.selling_price,
             });
         } else {
-            priceCategory.group_discounts[discountIndex + 1].min_person = currentMaxValue + 1;
+            // If max equals next min, decrease next min
+            if (currentMaxValue === Number(priceCategory.group_discounts[discountIndex + 1].min_person)) {
+                priceCategory.group_discounts[discountIndex + 1].min_person = currentMaxValue + 1;
+            } else {
+                priceCategory.group_discounts[discountIndex + 1].min_person = currentMaxValue + 1;
+            }
         }
     }
     validateGroupDiscount(packageIndex, categoryIndex, discountIndex);
@@ -325,7 +384,17 @@ function validateGroupDiscount(packageIndex: number, categoryIndex: number, disc
     }
 
     if (discountElement.max_person && discountElement.max_person <= discountElement.min_person) {
-        discountElement.max_person = discountElement.min_person + 1;
+        discountElement.max_person = discountElement.min_person;
+    }
+
+    if (discountElement.max_person == '' || discountElement.max_person == null) {
+        //check if there is a next discount
+        if (Number(discountIndex) < priceCategory.group_discounts.length - 1) {
+            discountElement.max_person = priceCategory.group_discounts[Number(discountIndex) + 1].min_person - 1;
+            if (discountElement.max_person < discountElement.min_person) {
+                discountElement.max_person = discountElement.min_person + 1;
+            }
+        }
     }
 }
 
@@ -333,7 +402,7 @@ function populateDiscountField(packageIndex: number, categoryIndex: number): voi
     const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
     if (priceCategory.group_discounts.length == 0) {
         priceCategory.group_discounts.push({
-            min_person: priceCategory.min_pax,
+            min_person: priceCategory.min_pax?? 1,
             max_person: priceCategory.max_pax,
             price: priceCategory.selling_price,
         });
@@ -675,6 +744,7 @@ defineExpose({
                                                     v-model="priceCategory.min_pax"
                                                     type="number"
                                                     placeholder="0"
+                                                    min="0"
                                                     class="max-w-[152px] mt-1.5"
                                                 />
                                                 <ValidationError
@@ -774,6 +844,7 @@ defineExpose({
                                                             type="number"
                                                             min="0"
                                                             placeholder="∞"
+                                                            :data-discount-max="`${packageIndex}-${categoryIndex}-${discountIndex}`"
                                                             @update:model-value="updateDiscounts(packageIndex, categoryIndex, discountIndex)"
                                                             v-numericOnly
                                                         />

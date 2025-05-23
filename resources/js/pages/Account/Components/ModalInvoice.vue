@@ -96,17 +96,9 @@ async function getInvoice() {
                             </div>
                         </div>
                         <div class="text-right space-y-1">
-                            <figure class="">
-                                <img
-                                    class="ml-auto"
-                                    src="/images/fav-icon.svg"
-                                    alt=""
-                                />
-                            </figure>
-                            <h2 class="text-xl text-base-100 mt-8">Tripcart</h2>
-                            <p class="text-base-70">789 Oak Avenue, Suite 5A</p>
-                            <p class="text-base-70">San Francisco, CA 94103</p>
-                            <p class="text-base-70">United States</p>
+                            <p class="text-base-70">Digital Thrive Labs Inc.</p>
+                            <p class="text-base-70">25945 Windsor Gate Cir</p>
+                            <p class="text-base-70">Aldie, VA 20105</p>
                         </div>
                     </div>
                     <div
@@ -179,12 +171,6 @@ async function getInvoice() {
                         >
                             <span class="text-base-200">Total Discount</span>
                             <span>-{{ invoice.plan.discount }}</span>
-                        </div>
-                        <div
-                            class="flex items-center gap-4 justify-between text-base-70 mt-1"
-                        >
-                            <span class="">Total Tax</span>
-                            <span>{{ invoice.plan.tax }}</span>
                         </div>
                         <div class="separator my-4 border-t border-base-20"></div>
                         <div

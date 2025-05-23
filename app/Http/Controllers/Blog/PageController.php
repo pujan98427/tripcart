@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Blog;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Blog\PageRequest;
 use App\Http\Resources\Blog\PageResource;
+use App\Models\AgencyNavigation;
+use App\Models\AgencyNavigationMenu;
 use App\Models\BlogPage;
 use App\Models\Galleryable;
 use App\Response\ApiResponse;
@@ -86,6 +88,13 @@ class PageController extends Controller
         // Create redirection if the slug is changed
         if ($blogPage && $blogPage->slug != $validatedData['slug']) {
             BulkImportRedirectionService::addNewRediretcion($blogPage->slug, $validatedData['slug']);
+            //check in menu table if the menu is using the old slug and update it
+            $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
+            $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug', '/'.$blogPage->slug)->get();
+            foreach ($navigationMenu as $menu) {
+                $menu->initial_slug = '/'.$validatedData['slug'];
+                $menu->save();
+            }
         }
         $blogPage->update($validatedData);
 

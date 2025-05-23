@@ -32,3 +32,9 @@ export async function getBookingBySlug(payment_code) {
 export async function updateCustomBookingDetails(bookingCode, payload) {
     return await Api().post(`/custom-bookings/update-traveller/${bookingCode}`, payload);
 }
+export async function deleteCustomBookingBySlug(bookingCode) {
+    return await Api().delete(`/custom-bookings/${bookingCode}`);
+}
+export async function multiDeleteCustomBooking(payload) {
+    return await Api().post("/custom-bookings/multi-delete", payload);
+}

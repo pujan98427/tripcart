@@ -114,6 +114,37 @@ class StripeCheckoutController extends Controller
                 \Log::error('Stripe proration error: ' . $e->getMessage());
             }
         }
+        // Check if user has an active subscription
+        if ($subscribed && $subscribed->subscription_id) {
+            try {
+                $stripeSub = \Stripe\Subscription::retrieve($subscribed->subscription_id);
+                if ($stripeSub->status === 'active' && $stripeSub->items->data[0]->price->id == $priceKey) {
+                    $subscribed->update(['expires_at' => date('Y-m-d H:i:s', $stripeSub->current_period_end)]);
+                    return redirect(route('stripe-checkout-success') . '?subscription_id=' . $stripeSub->id);
+                }
+                // Check if the subscription is active and the price is different
+                if ($stripeSub->status === 'active' && $stripeSub->items->data[0]->price->id !== $priceKey) {
+                    // Update the subscription with the new price and proration behavior
+                    $updatedStripeSub = \Stripe\Subscription::update($stripeSub->id, [
+                        'items' => [[
+                            'id' => $stripeSub->items->data[0]->id,
+                            'price' => $priceKey, // New price for Accelerate plan
+                        ]],
+                        'proration_behavior' => 'create_prorations',  // Enable proration
+                        'billing_cycle_anchor' => 'now',  // Restart the billing cycle immediately
+                        'cancel_at_period_end' => false,  // Don't cancel at the end of the current period
+                    ]);
+
+                    // Update the subscription expiration date with the new period end
+                    $subscribed->update(['expires_at' => date('Y-m-d H:i:s', $updatedStripeSub->current_period_end)]);
+
+                    // Redirect to the success route
+                    return redirect(route('stripe-checkout-success') . '?subscription_id=' . $updatedStripeSub->id);
+                }
+            } catch (\Exception $e) {
+                \Log::error('Stripe proration error: ' . $e->getMessage());
+            }
+        }
 
         // If no active subscription, create a new subscription session
         $encodedPlan = base64_encode(json_encode([
@@ -166,7 +197,7 @@ class StripeCheckoutController extends Controller
             $subscription = Subscription::retrieve($checkoutSession->subscription);
             $expires_at = Carbon::createFromTimestamp($subscription->current_period_end);
         }
-        
+
         // Store the subscription data in your database
         $subscriptionData = [
             'user_id' => auth()->user()->id,

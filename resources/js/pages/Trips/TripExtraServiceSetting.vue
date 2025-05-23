@@ -62,14 +62,18 @@ const showCreateExtraServiceModal = ref(false);
 const formData = ref<extraServiceItemInterface>([]);
 const editExtraServiceValidationErrors = ref([]);
 const currency = ref("");
+const isUpdatingFromDrag = ref(false);
 
 watch(
     () => selectExtraServices.value,
-    debounce(() => {
-        fetchExtraServiceWithItems(
-            selectExtraServices.value.map((data) => data.slug),
-        );
+    debounce((newValue) => {
+        if (newValue && newValue.length > 0 && !isUpdatingFromDrag.value) {
+            fetchExtraServiceWithItems(
+                newValue.map((data) => data.slug)
+            );
+        }
     }, 600),
+    { deep: true }
 );
 
 /*
@@ -166,13 +170,12 @@ const checkIfTripExists = async (slug = "") => {
 const getCurrencies = async () => {
     try {
         const response = await getCurrency();
-        let currencies = response.data;
+        let currencies = response.data.currencies || [];
 
-        if (useAuth.user.currency != null) {
-            currencies.map((data) => {
+        if (useAuth.user?.currency != null) {
+            currencies.forEach((data) => {
                 if (data.symbol === useAuth.user.currency) {
-                    currency.value =
-                        data.code.toUpperCase() + " " + data.symbol;
+                    currency.value = data.code.toUpperCase() + " " + data.symbol;
                 }
             });
         }
@@ -218,7 +221,22 @@ const fetchExtraServiceWithItems = async (services) => {
             generalTrip.value.slug,
             services,
         );
-        extraServiceWithItems.value = response.data.data;
+        
+        // Create a map of services by slug for quick lookup
+        const serviceMap = new Map(
+            response.data.data.extraServices.map(service => [service.slug, service])
+        );
+        
+        // Reorder services based on selectExtraServices order
+        const orderedServices = services
+            .map(slug => serviceMap.get(slug))
+            .filter(Boolean);
+            
+        extraServiceWithItems.value = {
+            ...response.data.data,
+            extraServices: orderedServices
+        };
+
         if (extraServiceWithItems.value.extraServices.length > 0) {
             showData.value = true;
         } else {
@@ -228,6 +246,26 @@ const fetchExtraServiceWithItems = async (services) => {
         showData.value = false;
     }
 };
+
+// Add watch to sync selectExtraServices order with extraServiceWithItems
+watch(
+    () => extraServiceWithItems.value?.extraServices,
+    (newServices) => {
+        if (newServices && !isUpdatingFromDrag.value) {
+            isUpdatingFromDrag.value = true;
+            // Update selectExtraServices to match the new order
+            selectExtraServices.value = newServices.map(service => ({
+                label: service.title,
+                slug: service.slug
+            }));
+            // Reset the flag after a short delay to allow other updates
+            setTimeout(() => {
+                isUpdatingFromDrag.value = false;
+            }, 100);
+        }
+    },
+    { deep: true }
+);
 
 function closeModal() {
     document.body.classList.remove("overflow-hidden");
@@ -592,6 +630,7 @@ const arrangeItemServices = async (event: any): void => {
                                 appear
                             >
                                 <td
+                                    :key="`title-${service.id}`"
                                     class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle xl:w-[50%] whitespace-nowrap"
                                 >
                                     <span
@@ -605,21 +644,19 @@ const arrangeItemServices = async (event: any): void => {
                                     <p class="mt-3 space-y-3 ml-3">
                                         <span
                                             class="block text-base-70"
-                                            v-for="(
-                                                item, index
-                                            ) in service.extra_service_items"
-                                            :key="index"
+                                            v-for="(item, itemIndex) in service.extra_service_items"
+                                            :key="`item-${service.id}-${itemIndex}`"
                                         >
                                             ↳ {{ item.title }} ―
                                             <span class="font-normal">
-                                                {{ useAuth.user.currency
-                                                }}{{ item.price }}</span
+                                                {{ useAuth.user.currency }}{{ item.price }}</span
                                             ></span
                                         >
                                     </p>
                                 </td>
 
                                 <td
+                                    :key="`actions-${service.id}`"
                                     class="px-6 py-4 whitespace-nowrap text-right"
                                 >
                                     <span class="space-x-6">

@@ -9,6 +9,11 @@ interface IconProp {
     showText?: boolean;
 }
 
+interface IconOption {
+    label: string;
+    value: string;
+}
+
 const props = withDefaults(defineProps<IconProp>(), {
     icon: '',
     showText: true,
@@ -35,8 +40,8 @@ defineEmits(['update:icon']);
                 <span v-if="props.showText">{{option.label}}</span>
             </div>
         </template>
-        <template #option="option" >
-            <i :class="`fas fa-${option.label}`"></i>
+        <template #option="option: IconOption" >
+            <i :class="`fas fa-${option.label}`" :title="option.label"></i>
         </template>
     </v-select>
 </template>

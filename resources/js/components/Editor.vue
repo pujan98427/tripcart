@@ -36,6 +36,7 @@ onMounted(() => {
             class: GalleryImage,
             config: {
                 onToggleImageModal: (data) => toggleImageModal(data),
+                readOnly: false,
             },
             inlineToolbar: true,
         };

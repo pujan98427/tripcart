@@ -89,38 +89,86 @@ function calculatePriceDiscount(discountIndex: number): void {
     const currentMinValue = Number(currentPrice.discounts[discountIndex].min);
     const currentMaxValue = Number(currentPrice.discounts[discountIndex].max);
 
-    if (currentMaxValue <= 0) {
-        currentPrice.discounts.length = discountIndex ? discountIndex : 1;
+    let priceMaxPax = Number(props.datePricing[selectedPriceIndex.value].max);
+    priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
+    const maxInput = document.querySelector(`input[data-discount-max="${selectedPriceIndex.value}-${discountIndex}"]`) as HTMLInputElement;
+    if (maxInput) {
+        maxInput.min = discountIndex === 0 ? "1" : String(currentMinValue);
+        if (priceMaxPax !== 0) {
+            maxInput.max = String(priceMaxPax);
+        } else if (Number(discountIndex) < currentPrice.discounts.length - 1) {
+            const nextMin = Number(currentPrice.discounts[Number(discountIndex) + 1].min);
+            maxInput.max = String(nextMin);
+        }else{
+            maxInput.removeAttribute('max');
+        }
+    }
+    if(currentMaxValue && !currentMinValue){
+        currentPrice.discounts[discountIndex].min = discountIndex === 0 ? 1 : 
+        (Number(discountIndex) > 0 ? Number(currentPrice.discounts[Number(discountIndex) - 1].max) + 1 : 1);
+    }
+    if(priceMaxPax !== 0 && priceMaxPax <= currentMaxValue){
+        currentPrice.discounts[discountIndex].max = priceMaxPax;
+        currentPrice.discounts.length = Number(discountIndex) + 1;
         return;
     }
+    const addNewDiscount = () => {
+        currentPrice.discounts.push({
+            min: currentMaxValue + 1,
+            max: null,
+            amount: currentPrice.sellingPrice ?? null,
+        });
+    };
+    const updateNextDiscountMin = () => {
+        if(Number(discountIndex) < currentPrice.discounts.length - 1) {
+            currentPrice.discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
+        }
+    };
 
-    if (discountIndex === 0) {
-        currentPrice.discounts[0].min = 1;
-        if (currentMaxValue < 2) {
-            currentPrice.discounts[0].max = 2;
-        } else {
-            if (currentPrice.discounts.length === 1) {
-                currentPrice.discounts.push({
-                    min: currentMaxValue + 1,
-                    max: null,
-                    amount: currentPrice.sellingPrice ?? null,
-                });
-            } else {
-                currentPrice.discounts[discountIndex + 1].min = currentMaxValue + 1;
-            }
+    if(discountIndex === 0){
+       currentPrice.discounts[0].min = 1;
+        if(currentPrice.discounts.length === 1){
+            addNewDiscount();
+        }else{
+            updateNextDiscountMin();
+        }
+        if(currentPrice.discounts.length > 1 && (currentPrice.discounts[discountIndex].max == null || currentPrice.discounts[discountIndex].max == '')){
+            currentPrice.discounts[discountIndex].max = currentPrice.discounts[discountIndex].min;
         }
         return;
     }
 
-    if (currentMinValue < currentMaxValue) {
-        if (currentPrice.discounts.length - 1 === discountIndex) {
-            currentPrice.discounts.push({
-                min: currentMaxValue + 1,
-                max: null,
-                amount: currentPrice.sellingPrice,
-            });
-        } else {
-            currentPrice.discounts[discountIndex + 1].min = currentMaxValue + 1;
+    if(currentMaxValue >= currentMinValue){
+        if(currentPrice.discounts.length - 1 === discountIndex){
+            addNewDiscount();
+        }else{
+            updateNextDiscountMin();
+        }
+    }
+    validateGroupDiscount(discountIndex);
+}
+
+function validateGroupDiscount(discountIndex: number): void {
+    const currentPrice = props.datePricing[selectedPriceIndex.value];
+    const discountElement = currentPrice.discounts[discountIndex];
+    const sellingPrice = parseFloat(currentPrice.sellingPrice);
+
+    if(discountElement.max == "" || discountElement.max == null && (discountElement.amount == "" || discountElement.amount == null)){
+        currentPrice.discounts.splice(discountIndex, 1);
+        return;
+    }
+    if(parseFloat(discountElement.amount) > sellingPrice){
+        currentPrice.discounts[discountIndex].amount = sellingPrice;
+    }
+    if(discountElement.max && discountElement.max <= discountElement.min){
+        discountElement.max = discountElement.min;
+    }
+    if(discountElement.max == '' || discountElement.max == null){
+        if(Number(discountIndex) < currentPrice.discounts.length - 1){
+            currentPrice.discounts[discountIndex].max = currentPrice.discounts[Number(discountIndex) + 1].min - 1;
+            if(discountElement.max < discountElement.min){
+                currentPrice.discounts[discountIndex].max = discountElement.min + 1;
+            }
         }
     }
 }
@@ -199,7 +247,7 @@ function calculatePriceDiscount(discountIndex: number): void {
                                             price
                                             <span
                                                 class="text-primary-100 transition-all underline underline-offset-4 hover:underline-offset-[6px] cursor-pointer"
-                                                @click="openGroupDiscountModal(datePrice.for, priceIndex, datePrice)"
+                                                @click="openGroupDiscountModal(datePrice.name, priceIndex, datePrice)"
                                             >from here.</span
                                             >
                                         </p>
@@ -245,9 +293,10 @@ function calculatePriceDiscount(discountIndex: number): void {
                                 v-model="discount.max"
                                 type="number"
                                 min="0"
-                                placeholder="Unlimited"
+                                placeholder="∞"
+                                :data-discount-max="`${selectedPriceIndex}-${discountIndex}`"
                                 @update:model-value="calculatePriceDiscount(discountIndex)"
-                                autofocus
+                                v-numericOnly
                             />
                         </div>
                     </div>

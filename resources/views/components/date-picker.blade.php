@@ -1,7 +1,7 @@
 <div
     x-data="app(@js($dates), @js($currency), counterEvent)"
     x-init="[initDate(), getNoOfDays()]"
-    x-effect="handlePackageChange($store.packageStore.selectedPackage)"
+    x-effect="handlePackageChange($store.packageStore.selectedPackage, $store.packageStore.counterEvent)"
     @counter-event-updated.window="validateAvailability($event.detail)"
     x-cloak
 >
@@ -206,7 +206,7 @@
                 });
 
                 this.prices = Object.assign({}, ...datePrices);
-                this.handlePackageChange(this.$store.packageStore.selectedPackage);
+                this.handlePackageChange(this.$store.packageStore.selectedPackage, this.$store.packageStore.counterEvent);
 
                 const [day, month, year] = this.datepickerValue.split('-');
                 this.price = this.getFormattedPrice(year, month, day) ?? '';
@@ -238,19 +238,7 @@
                 const d = new Date(this.year, this.month, date);
                 return today.toDateString() === d.toDateString() ? true : false;
             },
-            getDateValue(date) {
-                let selectedDate = new Date(this.year, this.month, date);
-                this.datepickerValue = this.formatDateForDisplay(selectedDate);
-                this.showDatepicker = false;
-                const [day, month, year] = this.datepickerValue.split('-');
-                this.price = this.getFormattedPrice(year, month, day) ?? '';
-                this.dispatchData();
-            },
-            dispatchData() {
-                const [day, month, year] = this.datepickerValue.split('-');
-                let generatedDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
-                const totalTravelers = Math.max(Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0), 1);
-
+            updateSellingPrice(){
                 // Update selling prices for all dates in datePricesFlatMap
                 this.datePricesFlatMap.forEach(date => {
                     Object.entries(this.counterEvent).forEach(([category, count]) => {
@@ -282,6 +270,19 @@
                         }
                     });
                 });
+            },
+            getDateValue(date) {
+                let selectedDate = new Date(this.year, this.month, date);
+                this.datepickerValue = this.formatDateForDisplay(selectedDate);
+                this.showDatepicker = false;
+                const [day, month, year] = this.datepickerValue.split('-');
+                this.price = this.getFormattedPrice(year, month, day) ?? '';
+                this.dispatchData();
+            },
+            dispatchData() {
+                const [day, month, year] = this.datepickerValue.split('-');
+                let generatedDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+                const totalTravelers = Math.max(Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0), 1);
 
                 let matchedDate = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers).find((item) => {
                     let startDate = item.start.start_at.split(' ')[0];
@@ -294,7 +295,7 @@
                 this.price = '';
                 let priceDispatch=''
                 if (matchedDate) {
-                    this.price = Object.entries(counterEvent).reduce((acc, [category, count]) => {
+                    this.price = Object.entries(this.counterEvent).reduce((acc, [category, count]) => {
                         let sellingPrice = parseFloat(matchedDate.priceCategories?.[category]?.selling_price || 1);
 
                         acc += sellingPrice * count;
@@ -353,10 +354,13 @@
                 // Step 1: Calculate total travelers
                 const totalTravelers = Math.max(Object.values(counterEvent).reduce((sum, count) => sum + count, 0), 1);
 
-                // Step 2: Filter datePricesFlatMap based on availability
+                // Step 2: Update selling prices based on counterEvent
+                this.updateSellingPrice();
+
+                // Step 3: Filter datePricesFlatMap based on availability
                 const filteredDates = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers);
 
-                // Step 3: Calculate prices for each date based on priceCategories
+                // Step 4: Calculate prices for each date based on priceCategories
                 const datePricesByTravelers = filteredDates.map(date => {
                     const totalPrice = Object.entries(counterEvent).reduce((acc, [category, count]) => {
                         let sellingPrice = parseFloat(date.priceCategories?.[category]?.selling_price || 1);
@@ -369,16 +373,18 @@
                         [date.start.start_at.split(' ')[0]]: `${totalPrice}`, // Format the calculated price
                     };
                 });
-
-                // Step 4: Merge the results into a single object
+                // Step 5: Merge the results into a single object
                 this.prices = Object.assign({}, ...datePricesByTravelers);
                 this.dispatchData();
             },
             // package related data
             selectedTripPackageSlug: null,
             // Method to handle package change
-            handlePackageChange(package) {
+            handlePackageChange(package, counterEvent) {
                 if (package) {
+                    if (counterEvent){
+                        this.counterEvent = counterEvent;
+                    }
                     this.selectedTripPackageSlug = package.slug;
                     // Update datePricesFlatMap with the new package pricing
                     this.datePricesFlatMap = dates.flatMap((date) => date).map(item => ({
@@ -386,7 +392,8 @@
                         price: item.price[package.slug] ? item.price[package.slug] : {},
                         priceCategories: item.priceCategories[package.slug] ? item.priceCategories[package.slug] : {},
                     }));
-
+                    //Update selling prices based on counterEvent and group discounts
+                    this.updateSellingPrice();
                     // Calculate prices based on current counter values
                     const totalTravelers = Math.max(Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0), 1);
                     const filteredDates = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers);
