@@ -652,7 +652,9 @@ function calculatePriceDiscount(discountIndex: string | number): void {
         dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value]
             .discounts[discountIndex].max,
     );
-
+    if (currentMaxValue === 0) {
+        return;
+    }
     let priceMaxPax = Number(dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].maxPax);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
 

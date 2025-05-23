@@ -248,6 +248,9 @@ function updateDiscounts(
     const currentMaxValue = Number(
         pricing.value[pricingIndex].discounts[discountIndex].max,
     );
+    if (currentMaxValue === 0) {
+        return;
+    }
 
     let priceMaxPax = Number(pricing.value[pricingIndex].maxPax);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;

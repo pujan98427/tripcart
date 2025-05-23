@@ -286,7 +286,9 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
     const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
     const currentMinValue = Number(priceCategory.group_discounts[discountIndex].min_person);
     const currentMaxValue = Number(priceCategory.group_discounts[discountIndex].max_person);
-
+    if (currentMaxValue === 0) {
+        return;
+    }
     let priceMaxPax = Number(priceCategory.max_pax);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
 

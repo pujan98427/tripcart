@@ -88,7 +88,9 @@ function calculatePriceDiscount(discountIndex: number): void {
     const currentPrice = props.datePricing[selectedPriceIndex.value];
     const currentMinValue = Number(currentPrice.discounts[discountIndex].min);
     const currentMaxValue = Number(currentPrice.discounts[discountIndex].max);
-
+    if (currentMaxValue === 0) {
+        return;
+    }
     let priceMaxPax = Number(props.datePricing[selectedPriceIndex.value].max);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
     const maxInput = document.querySelector(`input[data-discount-max="${selectedPriceIndex.value}-${discountIndex}"]`) as HTMLInputElement;
