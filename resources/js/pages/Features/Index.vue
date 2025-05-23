@@ -28,6 +28,7 @@ import WhiteLabelSvg from "@/svgs/WhiteLabelSvg.vue";
 import ShareSvg from "@/svgs/ShareSvg.vue";
 import GoogleTranslateSvg from "@/svgs/GoogleTranslateSvg.vue";
 import { useEventBus } from "@/eventBus";
+import ReusableBlockSvg from "@/svgs/ReusableBlockSvg.vue";
 
 const authStore = useAuthStore();
 const toast = createToaster();
@@ -292,7 +293,7 @@ const updateFeatureStatus = (section, value) => {
                             <!-- Reusable Blocks -->
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
-                                    <UserCircleSvg class="text-primary-100"/>
+                                    <ReusableBlockSvg class="text-primary-100"/>
                                     <h3 class="mt-2">Reusable Blocks</h3>
                                     <p class="mt-2 text-sm text-base-70">This feature allows to create reusable content blocks once and use them across tours, posts, and pages.</p>
                                 </div>

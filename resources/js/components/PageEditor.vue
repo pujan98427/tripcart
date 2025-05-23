@@ -226,6 +226,7 @@ class ReusableBlock {
         this.data.id = block.id;
         this.data.content = block.content;
         this.isSynced = block.sync_content;
+        this.wrapper.classList.add(block.sync_content ? "synced" : "unsynced");
 
         const nestedHolder = document.createElement("div");
         nestedHolder.id = `nested-editor-${Date.now()}`;
@@ -236,7 +237,7 @@ class ReusableBlock {
             holder: nestedHolder.id,
             data: JSON.parse(block.content) || { blocks: [] },
             tools: tools,
-            readOnly:block.sync_content,
+            readOnly:false,
         });
     }
 
@@ -275,6 +276,7 @@ const editor = new EditorJS({
     minHeight: 100,
     tools: tools,
     onChange: () => {
+        console.log('llll');
         autoSave();
     },
     data: notes.value,
@@ -328,6 +330,12 @@ function autoSave(): void {
                     return false;
                 }
                 if (
+                    block.type === "reusableBlock" &&
+                    block.data.id === ""
+                ) {
+                    return false;
+                }
+                if (
                     block.type === "customerReview" &&
                     (!block.data.customerReviewIds ||
                         block.data.customerReviewIds.length === 0)
@@ -362,7 +370,7 @@ const addForm = (args = null) => {
 
 const addReusableBlock = (args = null) => {
     showReusableBlockModal.value = true;
-    selectedReusableBlock.value = ref("");
+    selectedReusableBlock.value = null;
     _addReusableBlock.value = args;
 };
 

@@ -223,11 +223,16 @@ const submitForm = (publishedVal) => {
                             <ValidationError :errors="validationErrors.title" />
 
                             <div class="py-14 text-lg">
+<!--                                <PageEditor-->
+<!--                                    v-if="loaded"-->
+<!--                                    :note="formData.content"-->
+<!--                                    :customForm="true"-->
+<!--                                    :customerReview="true"-->
+<!--                                    @save-note="saveNote"-->
+<!--                                />-->
                                 <PageEditor
                                     v-if="loaded"
                                     :note="formData.content"
-                                    :customForm="true"
-                                    :customerReview="true"
                                     @save-note="saveNote"
                                 />
                                 <ValidationError :errors="validationErrors.content" />
