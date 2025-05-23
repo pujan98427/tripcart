@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Agency;
 use App\Models\Builder\CheckoutFormTraveler;
+use App\Models\Feature;
 use Illuminate\Database\Seeder;
 
 class CheckoutTravelerFormSeeder extends Seeder
@@ -13,15 +14,15 @@ class CheckoutTravelerFormSeeder extends Seeder
      */
     public function run(): void
     {
-        $agencies = Agency::whereDoesntHave('checkoutTravelerForm')->pluck('id');
-
+        $agencies = Agency::whereDoesntHave('checkoutTravelerForm')->select('id','user_id')->get();
         $formFields = [
             'lead_traveller' => $this->getLeadTravelerFormFields(),
             'additional_traveller' => $this->getAdditionalTravelerFormFields()
         ];
-        foreach ($agencies as $agencyId) {
+        foreach ($agencies as $agency) {
+            $this->createFeature($agency->id, $agency->user_id);
             foreach ($formFields as $type => $fields) {
-                $this->createOrUpdateForm($agencyId, $type, $fields);
+                $this->createOrUpdateForm($agency->id, $type, $fields);
             }
         }
     }
@@ -98,7 +99,7 @@ class CheckoutTravelerFormSeeder extends Seeder
                                 "label" => "Email Address",
                                 "placeholder" => "Email Address",
                                 "required" => true,
-                                "class" => "initial-row-base-column",
+                                "class" => "",
                                 "name" => "email",
                                 "isImmutable" => true
                             ]
@@ -113,7 +114,7 @@ class CheckoutTravelerFormSeeder extends Seeder
                                 "label" => "Phone Number",
                                 "placeholder" => "1234567890",
                                 "required" => true,
-                                "class" => "initial-row-base-column",
+                                "class" => "",
                                 "name" => "phone"
                             ]
                         ]
@@ -132,7 +133,7 @@ class CheckoutTravelerFormSeeder extends Seeder
                                 "label" => "Date of Birth",
                                 "required" => true,
                                 "name" => "dob",
-                                "class" => "initial-row-base-column"
+                                "class" => ""
                             ]
                         ]
                     ],
@@ -146,7 +147,7 @@ class CheckoutTravelerFormSeeder extends Seeder
                                 "placeholder" => "Select Nationality",
                                 "required" => true,
                                 "options" => [],
-                                "class" => "initial-row-base-column",
+                                "class" => "",
                                 "name" => "nationality"
                             ]
                         ]
@@ -224,7 +225,7 @@ class CheckoutTravelerFormSeeder extends Seeder
                                 "label" => "Date of Birth",
                                 "required" => true,
                                 "name" => "dob",
-                                "class" => "initial-row-base-column"
+                                "class" => ""
                             ]
                         ]
                     ],
@@ -238,7 +239,7 @@ class CheckoutTravelerFormSeeder extends Seeder
                                 "placeholder" => "Select Nationality",
                                 "required" => true,
                                 "options" => [],
-                                "class" => "initial-row-base-column",
+                                "class" => "",
                                 "name" => "nationality"
                             ]
                         ]
@@ -246,6 +247,17 @@ class CheckoutTravelerFormSeeder extends Seeder
                 ]
             ]
         ];
+    }
+
+    private function createFeature(int $agencyId, int $userId): void
+    {
+        if (!Feature::where('agency_id', $agencyId)->exists()) {
+            Feature::create([
+                'agency_id' => $agencyId,
+                'user_id' => $userId,
+                'custom_checkout' => true
+            ]);
+        }
     }
 
     private function createOrUpdateForm(int $agencyId, string $type, array $formFields): void
