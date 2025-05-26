@@ -1315,23 +1315,23 @@ if (!function_exists('mapCustomTravellerInfo')) {
         if (!$travellerFields) return null;
 
         return collect($travellerFields->form_fields)->map(function ($group) use ($traveller) {
-            return [
-                'groupLabel' => $group['groupLabel'],
-                'columns' => collect($group['columns'])->map(function ($column) use ($traveller) {
-                    $fields = collect($column['fields'])->map(function ($field) use ($traveller) {
+            $columns = collect($group['columns'])->map(function ($column) use ($traveller) {
+                $fields = collect($column['fields'])->map(function ($field) use ($traveller) {
+                    if (isset($traveller[$field['name']])) {
                         return array_filter([
                             'label' => $field['label'] ?? null,
-                            'value' => $traveller[$field['name']] ?? '',
+                            'value' => $traveller[$field['name']],
                             'fontSize' => $field['fontSize'] ?? 12,
                             'textColor' => $field['textColor'] ?? '#7d89af',
                         ], fn($val) => $val !== null);
-                    })->toArray();
+                    }
+                    return null;
+                })->filter()->toArray();
 
-                    return array_filter([
-                        'fields' => $fields,
-                    ], fn($val) => $val !== null);
-                })->toArray(),
-            ];
-        })->toArray();
+                return !empty($fields) ? ['fields' => $fields] : null;
+            })->filter()->toArray();
+
+            return !empty($columns) ? ['groupLabel' => $group['groupLabel'], 'columns' => $columns] : null;
+        })->filter()->toArray();
     }
 }
