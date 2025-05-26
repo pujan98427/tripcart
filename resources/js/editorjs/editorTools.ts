@@ -22,6 +22,13 @@ export const editorTools = {
             defaultStyle: "unordered",
         },
     },
+    list: {
+        class: EditorJsCustomList,
+        inlineToolbar: true,
+        config: {
+            defaultStyle: "unordered",
+        },
+    },
     RawTool: {
         class: RawTool,
         inlineToolbar: true
@@ -68,9 +75,13 @@ export const editorTools = {
     iframe: Iframe,
 };
 
-export const getAllTools = () => {
-    return editorTools;
-};
+export const getAllTools = (filterArr = ["list"]) => {
+    const filteredTools = { ...editorTools };
+    filterArr.forEach((key: keyof typeof editorTools) => {
+        delete filteredTools[key];
+    });
+    return filteredTools;
+}
 
 export const getSelectedTools = (tools: (keyof typeof editorTools)[]) => {
     return tools.reduce((selectedTools, tool) => {

@@ -13,6 +13,8 @@ import PageEditor from "@/components/PageEditor.vue";
 import { AxiosError, AxiosResponse } from "axios";
 import { useEventBus } from "@/eventBus";
 import PreviewLink from "@/components/PreviewLink.vue";
+import Editor from "@/components/Editor.vue";
+import { getAllTools } from "@/editorjs/editorTools.ts";
 
 const { onEvent, offEvent } = useEventBus();
 
@@ -29,6 +31,7 @@ const authStore = useAuthStore();
 const selectedImage = ref(null);
 const showTempPreviewMessage = ref(false);
 const tempPreviewMessage = ref("");
+const selectedEditorTools = getAllTools(["nestedList"]);
 
 interface FormDataInterface {
     id: number;
@@ -226,13 +229,14 @@ const submitForm = (publishedVal) => {
 <!--                                <PageEditor-->
 <!--                                    v-if="loaded"-->
 <!--                                    :note="formData.content"-->
-<!--                                    :customForm="true"-->
-<!--                                    :customerReview="true"-->
 <!--                                    @save-note="saveNote"-->
 <!--                                />-->
-                                <PageEditor
+                                <Editor
                                     v-if="loaded"
                                     :note="formData.content"
+                                    :tools="selectedEditorTools"
+                                    :galleryImageTool="true"
+                                    :reusableBlock="true"
                                     @save-note="saveNote"
                                 />
                                 <ValidationError :errors="validationErrors.content" />
