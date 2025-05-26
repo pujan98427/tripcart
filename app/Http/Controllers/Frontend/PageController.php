@@ -174,7 +174,7 @@ class PageController extends Controller
             $this->translationService->setCache($agency);
             $translations = $this->redisService->get('translations');
         }
-        if ($page && get_class($page) == BlogPage::class) {
+        if ($page && gettype($page) == 'object' && get_class($page) == BlogPage::class) {
             if ((bool) $page['published'] == !$isPreview) {
                 if ($page->parent) {
                     if ($parentSlug !== $page->parent->slug) {
