@@ -91,7 +91,7 @@ watch(
     },
     { deep: true },
 );
-const selectedEditorTools = getAllTools();
+const selectedEditorTools = getAllTools(["nestedList"]);
 </script>
 <template>
     <div>

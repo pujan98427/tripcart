@@ -24,6 +24,11 @@ class ReusableBlockService
             ->where('id', $block->data->id)
             ->first();
 
+        if (is_null($reusableBlock) && ($block->data->sync_content)){
+            $block->data->deleted =  true;
+            return $block;
+        }
+
         if ($reusableBlock && $reusableBlock->sync_content){
             $block->data->content = $reusableBlock->content;
         }

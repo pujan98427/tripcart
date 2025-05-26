@@ -30,6 +30,7 @@ use App\Repositories\TripRepository;
 use App\Response\ApiResponse;
 use App\Services\BrevoService;
 use App\Services\Feature\BulkImportRedirectionService;
+use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
@@ -252,9 +253,10 @@ class TripController extends Controller
         }
     }
 
-    public function show(string $slug): JsonResponse
+    public function show(string $slug, CustomFormService $customFormService): JsonResponse
     {
         $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
+        $trip->description = $customFormService->decodeDescription(data_get($trip, 'description'));
 
         $difficultyLevel = DifficultyLevel::where('agency_id', userAgency('id'))->where(
             'id',
@@ -367,7 +369,7 @@ class TripController extends Controller
     public function getTripExtraService(string $slug)
     {
         $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
-        
+
         return ApiResponse::success([
             'extraServices' => ExtraService::query()
                 ->select(['extra_services.title', 'extra_services.slug'])
@@ -389,7 +391,7 @@ class TripController extends Controller
 
             $services = request()->services;
             $trip_slug = request()->trip;
-            
+
             $trip = Trip::where(['slug' => $trip_slug, 'agency_id' => userAgency('id')])->first();
             if (!$trip) {
                 return ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);

@@ -253,6 +253,12 @@ class CustomFormService
             }
             return $block;
         });
+
+//        filter out deleted reusable blocks
+        $blocks = $blocks->filter(function($block){
+            return !($block->type === "reusableBlock" && ($block->data->deleted ?? false));
+        })->values();
+
         $description->blocks = $blocks;
 
         return $description;

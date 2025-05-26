@@ -675,7 +675,7 @@ function updateAgeRange(count: string, index: number): void {
     }
 }
 
-const selectedEditorTools = getAllTools();
+const selectedEditorTools = getAllTools(["nestedList"]);
 
 
 </script>
