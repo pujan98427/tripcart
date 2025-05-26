@@ -85,7 +85,8 @@
                         <template
                             x-if="
                                 (date.available == null || date.available >= 0) &&
-                                    matchesSelectedGroupSize(date)
+                                    matchesSelectedGroupSize(date) &&
+                                    date.start.start_at >= new Date().toISOString().split('T')[0]
                             "
                         >
                             <div
