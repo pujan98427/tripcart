@@ -149,7 +149,7 @@ watch(
                     placeholder="Enter placeholder text"
                     type="text"
                     class="mt-1.5"
-                />parag
+                />
             </fieldset>
 
             <fieldset
