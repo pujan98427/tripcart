@@ -172,7 +172,7 @@
                                              @elseif ($field["type"] === "textarea")
                                                  <textarea
                                                      form="checkout-form"
-                                                     id="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
+                                                     id="{{ array_key_exists("name", $field) ? $field["name"] : 'textarea' }}-{{ $traveller_index }}"
                                                      name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
                                                      placeholder="{{ $field["placeholder"] }}"
                                                      @if (isset($field['required']) && $field['required']) required @endif
