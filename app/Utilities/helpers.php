@@ -19,6 +19,7 @@ use App\Models\Translation;
 use App\Models\TripPrice;
 use App\Models\User;
 use App\Models\AgencyCurrencySetting;
+use App\Models\Builder\CheckoutFormTraveler;
 use App\Models\UserAgency;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -1296,5 +1297,41 @@ if (!function_exists('getSetting')) {
         }
         
         return $settings[$index]->value ?? $default;
+    }
+}
+
+if (!function_exists('mapCustomTravellerInfo')) {
+    function mapCustomTravellerInfo($travellerInfo) {
+        $travellerType = $travellerInfo['traveller_type'] ?? null;
+        $traveller = array_diff_key($travellerInfo, array_flip(['traveller_type', 'category']));
+        if (empty($traveller)) return null;
+
+        $travellerFields = match ($travellerType) {
+            'lead_traveller' => CheckoutFormTraveler::agency()->leadTraveller()->first(),
+            'additional_traveller' => CheckoutFormTraveler::agency()->additionalTraveller()->first(),
+            default => null,
+        };
+
+        if (!$travellerFields) return null;
+
+        return collect($travellerFields->form_fields)->map(function ($group) use ($traveller) {
+            return [
+                'groupLabel' => $group['groupLabel'],
+                'columns' => collect($group['columns'])->map(function ($column) use ($traveller) {
+                    $fields = collect($column['fields'])->map(function ($field) use ($traveller) {
+                        return array_filter([
+                            'label' => $field['label'] ?? null,
+                            'value' => $traveller[$field['name']] ?? '',
+                            'fontSize' => $field['fontSize'] ?? 12,
+                            'textColor' => $field['textColor'] ?? '#7d89af',
+                        ], fn($val) => $val !== null);
+                    })->toArray();
+
+                    return array_filter([
+                        'fields' => $fields,
+                    ], fn($val) => $val !== null);
+                })->toArray(),
+            ];
+        })->toArray();
     }
 }

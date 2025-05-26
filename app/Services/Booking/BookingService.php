@@ -189,20 +189,25 @@ class BookingService extends SetterService
     private static function travellers(Booking $booking): void
     {
         $isDynamicTraveller = request()->has('traveller-category') && request()->input('traveller-category') == sha1('dynamic-traveller');
-        foreach (static::$travellers as $traveller) {
+        foreach (static::$travellers as $key => $traveller) {
             $tripPriceCategory = TripPriceCategory::select('id')->where(['label' => $traveller['category'], 'agency_id' => $booking->agency_id])->first();
             if ($isDynamicTraveller) {
                 BookingTraveller::create([
-                    'booking_id'  => $booking->id,
-                    'honorific'   => isset($traveller['honorific']) ? $traveller['honorific'] : null,
-                    'full_name'   => isset($traveller['name']) ? $traveller['name'] : null,
-                    'email'       => isset($traveller['email']) ? $traveller['email'] : null,
-                    'phone'       => isset($traveller['phone']) ? $traveller['phone'] : null,
-                    'dob' => isset($traveller['dob']) ? $traveller['dob'] : null,
-                    'nationality' => isset($traveller['nationality']) ? $traveller['nationality'] : null,
+                    'booking_id' => $booking->id,
+                    'honorific' => $traveller['honorific'] ?? null,
+                    'full_name' => $traveller['name'] ?? null,
+                    'email' => $traveller['email'] ?? null,
+                    'phone' => $traveller['phone'] ?? null,
+                    'dob' => $traveller['dob'] ?? null,
+                    'nationality' => $traveller['nationality'] ?? null,
                     'trip_price_category_id' => $tripPriceCategory->id ?? null,
                     'is_dynamic_traveller' => true,
-                    'other_info' => $traveller
+                    'other_info' => array_merge(
+                        array_filter(array_diff_key($traveller, array_flip(['honorific', 'name', 'firstName', 'lastName', 'email', 'phone', 'dob', 'nationality'])), function($value) {
+                            return !is_null($value) && $value !== '';
+                        }),
+                        ['traveller_type' => $key === 0 ? 'lead_traveller' : 'additional_traveller']
+                    )
                 ]);
             } else {
                 BookingTraveller::create([

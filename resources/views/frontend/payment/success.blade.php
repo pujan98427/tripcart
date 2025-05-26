@@ -524,6 +524,34 @@
                                     </div>
                                 @endif
                             </div>
+                            @if (isset($isCustomTraveller) && $isCustomTraveller)
+                                @php
+                                    $otherInfo = mapCustomTravellerInfo($traveller->other_info) ?? [];
+                                @endphp
+                                @foreach ($otherInfo as $group)
+                                    <div>
+                                        @if (isset($group['groupLabel']) && !empty($group['groupLabel']))
+                                        <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                            {{ $group['groupLabel'] }}
+                                        </span>
+                                        @endif
+                                        @foreach ($group['columns'] as $column)
+                                            @foreach ($column['fields'] as $field)
+                                                <div>
+                                                    @if (isset($field['label']))
+                                                        <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                                            {{ $field['label'] }}:
+                                                        </span>
+                                                    @endif
+                                                    <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                                        {{ $field['value'] }}
+                                                    </strong>
+                                                </div>
+                                            @endforeach
+                                        @endforeach
+                                    </div>
+                                @endforeach
+                            @endif
                         </div>
                     </div>
                 @endforeach
