@@ -598,7 +598,7 @@ async function loadNoUiSlider() {
             open: false,
             durationLable: "{{ $translations['Duration'] }}",
             startDuration: 0,
-            endDuration: 15,
+            endDuration: "{{ $endDuration }}",
             scriptLoaded: false,
             async toggle() {
             try {
