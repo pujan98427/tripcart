@@ -465,18 +465,18 @@
                             @endif
                         </h2>
                         <div class="border-b border-[rgb(var(--base-color-30))]"></div>
-                        <div class="flex justify-between mt-6">
-                            <div class="space-y-6">
+                        <div class="mt-6">
+                            <div class="grid grid-cols-2 gap-6">
                                 @if (isset($traveller->honorific) || (isset($traveller->full_name) && !empty($traveller->full_name)))
-                                <div>
-                                    <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                        {{ $translations['Full Name'] }}:
-                                    </span>
-                                    <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                        {{ isset($traveller->honorific) ? $translations[$traveller->honorific] : '' }}
-                                        {{ isset($traveller->full_name) ? $traveller->full_name : '' }}
-                                    </strong>
-                                </div>
+                                    <div>
+                                        <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                            {{ $translations['Full Name'] }}:
+                                        </span>
+                                        <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                            {{ isset($traveller->honorific) ? $translations[$traveller->honorific] : '' }}
+                                            {{ isset($traveller->full_name) ? $traveller->full_name : '' }}
+                                        </strong>
+                                    </div>
                                 @endif
                                 @if (isset($traveller->phone) && $traveller->phone)
                                     <div>
@@ -500,9 +500,6 @@
                                     </strong>
                                 </div>
                                 @endif
-                            </div>
-
-                            <div class="space-y-6">
                                 @if (isset($traveller->email) && $traveller->email)
                                     <div>
                                         <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
@@ -520,38 +517,66 @@
                                     </span>
                                     <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] block">
                                         {{ $traveller->nationality }}
-                                        </strong>
-                                    </div>
+                                    </strong>
+                                </div>
+                                @endif
+
+                                @if (isset($isCustomTraveller) && $isCustomTraveller)
+                                    @php
+                                        $otherInfo = mapCustomTravellerInfo($traveller->other_info) ?? [];
+                                    @endphp
+                                    @foreach ($otherInfo as $group)
+                                        <div>
+                                            @if (!isset($group['groupLabel']) || empty($group['groupLabel']))
+                                            @foreach ($group['columns'] as $column)
+                                                @foreach ($column['fields'] as $field)
+                                                    <div>
+                                                        @if (isset($field['label']))
+                                                            <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                                                {{ $field['label'] }}:
+                                                            </span>
+                                                        @endif
+                                                        <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                                            {{ $field['value'] }}
+                                                        </strong>
+                                                    </div>
+                                                @endforeach
+                                            @endforeach
+                                            @endif
+                                        </div>
+                                    @endforeach
                                 @endif
                             </div>
-                            @if (isset($isCustomTraveller) && $isCustomTraveller)
-                                @php
-                                    $otherInfo = mapCustomTravellerInfo($traveller->other_info) ?? [];
-                                @endphp
-                                @foreach ($otherInfo as $group)
-                                    <div>
+                            <div class="mt-6">
+                                @if (isset($isCustomTraveller) && $isCustomTraveller)
+                                    @php
+                                        $otherInfo = mapCustomTravellerInfo($traveller->other_info) ?? [];
+                                    @endphp
+                                    @foreach ($otherInfo as $group)
                                         @if (isset($group['groupLabel']) && !empty($group['groupLabel']))
-                                        <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                            {{ $group['groupLabel'] }}
-                                        </span>
+                                            <span class="text-tc_sm text-[rgb(var(--base-color-100))] font-semibold">
+                                                {{ $group['groupLabel'] }}
+                                            </span>
+                                            <div class="grid grid-cols-2 gap-6 mt-2">
+                                                @foreach ($group['columns'] as $column)
+                                                    @foreach ($column['fields'] as $field)
+                                                        <div>
+                                                            @if (isset($field['label']))
+                                                                <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                                                    {{ $field['label'] }}:
+                                                                </span>
+                                                            @endif
+                                                            <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                                                {{ $field['value'] }}
+                                                            </strong>
+                                                        </div>
+                                                    @endforeach
+                                                @endforeach
+                                            </div>
                                         @endif
-                                        @foreach ($group['columns'] as $column)
-                                            @foreach ($column['fields'] as $field)
-                                                <div>
-                                                    @if (isset($field['label']))
-                                                        <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                                            {{ $field['label'] }}:
-                                                        </span>
-                                                    @endif
-                                                    <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                                        {{ $field['value'] }}
-                                                    </strong>
-                                                </div>
-                                            @endforeach
-                                        @endforeach
-                                    </div>
-                                @endforeach
-                            @endif
+                                    @endforeach
+                                @endif
+                            </div>
                         </div>
                     </div>
                 @endforeach
