@@ -467,16 +467,18 @@
                         <div class="border-b border-[rgb(var(--base-color-30))]"></div>
                         <div class="flex justify-between mt-6">
                             <div class="space-y-6">
+                                @if (isset($traveller->honorific) || (isset($traveller->full_name) && !empty($traveller->full_name)))
                                 <div>
                                     <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
                                         {{ $translations['Full Name'] }}:
                                     </span>
                                     <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                        {{ $translations[$traveller->honorific] }}
-                                        {{ $traveller->full_name }}
+                                        {{ isset($traveller->honorific) ? $translations[$traveller->honorific] : '' }}
+                                        {{ isset($traveller->full_name) ? $traveller->full_name : '' }}
                                     </strong>
                                 </div>
-                                @if ($traveller->phone)
+                                @endif
+                                @if (isset($traveller->phone) && $traveller->phone)
                                     <div>
                                         <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
                                             {{ $translations['Phone'] }}:
@@ -486,7 +488,7 @@
                                         </strong>
                                     </div>
                                 @endif
-
+                                @if (isset($traveller->dob) && $traveller->dob)
                                 <div>
                                     <span class="mt-6 text-tc_sm text-[rgb(var(--base-color-70))]">
                                         {{ $translations['Date of Birth'] }}:
@@ -497,10 +499,11 @@
                                         {{ $traveller->dob->format('Y') }}
                                     </strong>
                                 </div>
+                                @endif
                             </div>
 
                             <div class="space-y-6">
-                                @if ($traveller->email)
+                                @if (isset($traveller->email) && $traveller->email)
                                     <div>
                                         <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
                                             {{ $translations['Email Address'] }}:
@@ -510,15 +513,16 @@
                                         </strong>
                                     </div>
                                 @endif
-
+                                @if (isset($traveller->nationality) && $traveller->nationality)
                                 <div>
                                     <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
                                         {{ $translations['Nationality'] }}:
                                     </span>
                                     <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] block">
                                         {{ $traveller->nationality }}
-                                    </strong>
-                                </div>
+                                        </strong>
+                                    </div>
+                                @endif
                             </div>
                         </div>
                     </div>

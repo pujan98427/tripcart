@@ -242,14 +242,16 @@
         <div class="border-b border-base-30 mt-4 mb-6"></div>
         <div class="flex">
             <div class="w-2/4">
+                @if (isset($traveller->honorific) || (isset($traveller->full_name) && !empty($traveller->full_name)))
                 <div>
                     <span class="text-base-70">Full Name:</span>
                     <strong class="font-semibold block mt-2">
-                        {{ $traveller->honorific }}
-                        {{ $traveller->full_name }}
+                        {{ isset($traveller->honorific) ? $traveller->honorific : '' }}
+                        {{ isset($traveller->full_name) ? $traveller->full_name : '' }}
                     </strong>
                 </div>
-                @if ($traveller->phone)
+                @endif
+                @if (isset($traveller->phone) && $traveller->phone)
                     <div class="mt-6">
                         <span class="text-base-70">Phone:</span>
                         <strong class="block mt-2">
@@ -257,15 +259,18 @@
                         </strong>
                     </div>
                 @endif
+                @if (isset($traveller->dob) && $traveller->dob)
                 <div class="mt-6">
                     <span class="text-base-70 mt-6">Date of Birth:</span>
                     <strong class="block mt-2">
                         {{ $traveller->dob->format('j M, Y') }}
                     </strong>
                 </div>
+                @endif
             </div>
+            @if (isset($traveller->email) || isset($traveller->nationality))
             <div class="w-2/4">
-                @if ($traveller->email)
+                @if (isset($traveller->email) && $traveller->email)
                     <div>
                         <span class="text-base-70">Email Address:</span>
                         <strong class="block mt-2">
@@ -273,13 +278,16 @@
                         </strong>
                     </div>
                 @endif
-                <div class="mt-6">
-                    <span class="text-base-70">Nationality:</span>
-                    <strong class="block mt-2">
+                @if (isset($traveller->nationality) && $traveller->nationality)
+                    <div class="mt-6">
+                        <span class="text-base-70">Nationality:</span>
+                        <strong class="block mt-2">
                         {{ $traveller->nationality }}
-                    </strong>
-                </div>
+                        </strong>
+                    </div>
+                @endif
             </div>
+            @endif
         </div>
         <div class="border-b border-base-30 my-6"></div>
     @endforeach
