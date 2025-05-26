@@ -260,7 +260,9 @@ const calculateTotal = () => {
     
     // booking fee
     if(total_cost > 0) {
-        bookingForm.value.booking_fee = ((booking_fee.value.booking_fee_percentage * total_cost) / 100);
+        if(booking_fee.value.show_booking_fee && booking_fee.value.booking_fee_percentage > 0) {
+            bookingForm.value.booking_fee = ((booking_fee.value.booking_fee_percentage * total_cost) / 100);
+        }
         bookingForm.value.payment.total = total_cost + bookingForm.value.booking_fee;
     }
 }
@@ -1373,7 +1375,7 @@ const fetchBookingFee = async (): void => {
                                                 </div>
 
                                                 <!-- Booking Fee Section -->
-                                                <div v-if="bookingForm.booking_fee&& booking_fee && booking_fee.show_booking_fee && booking_fee.booking_fee_percentage > 0" class="flex items-center justify-between">
+                                                <div v-if="bookingForm.booking_fee && booking_fee && booking_fee.show_booking_fee && booking_fee.booking_fee_percentage > 0" class="flex items-center justify-between">
                                                     <span class="inline-flex gap-2 text-sm text-[rgb(var(--base-color-70))]">
                                                     {{ booking_fee.booking_fee_label }}
                                                         <span

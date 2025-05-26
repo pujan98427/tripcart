@@ -64,15 +64,18 @@ const editExtraServiceValidationErrors = ref([]);
 const currency = ref("");
 const isUpdatingFromDrag = ref(false);
 
+const debouncedFetch = debounce((slugs) => {
+    fetchExtraServiceWithItems(slugs)
+}, 500)
+
 watch(
     () => selectExtraServices.value,
-    debounce((newValue) => {
-        if (newValue && newValue.length > 0 && !isUpdatingFromDrag.value) {
-            fetchExtraServiceWithItems(
-                newValue.map((data) => data.slug)
-            );
+    (newValue) => {
+
+        if (newValue && !isUpdatingFromDrag.value) {
+            debouncedFetch(newValue.map((data) => data.slug))
         }
-    }, 600),
+    },
     { deep: true }
 );
 
