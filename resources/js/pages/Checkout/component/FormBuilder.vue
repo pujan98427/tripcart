@@ -557,6 +557,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                                                 field.type,
                                                             )
                                                         "
+                                                        :name="field.name ?? 'no-name'"
                                                         :type="field.type"
                                                         :placeholder="
                                                             field.placeholder
@@ -575,7 +576,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                                             )
                                                         "
                                                         class="sass-ui mt-1.5 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
-                                                        :name="field.label"
+                                                        :name="field.name ?? 'no-name'"
                                                         :class="{
                                                             'opacity-50 !bg-base-20':
                                                                 field.disable,
@@ -614,7 +615,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                                             'opacity-50 !bg-base-20':
                                                                 field.disable,
                                                         }"
-                                                        :name="field.label"
+                                                        :name="field.name ?? 'no-name'"
                                                     >
                                                         <option
                                                             value=""
@@ -649,6 +650,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                                             :key="option.value"
                                                         >
                                                             <CheckBox
+                                                                :name="field.name ?? 'no-name'"
                                                                 :label="
                                                                     option.label
                                                                 "
@@ -683,7 +685,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                                                     option.value
                                                                 "
                                                                 :name="
-                                                                    field.label
+                                                                    field.name ?? 'no-name'
                                                                 "
                                                                 :class="{
                                                                     'opacity-50 ':
@@ -697,6 +699,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                                             field.type ===
                                                             'paragraph'
                                                         "
+                                                        :name="field.name ?? 'no-name'"
                                                         v-model="field.label"
                                                         placeholder="Enter Description"
                                                         class="block  w-full text-sm font-normal openInput text-base-50 resize-none [content-sizing:content]"
@@ -714,6 +717,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                                             field.type ===
                                                             'textarea'
                                                         "
+                                                        :name="field.name ?? 'no-name'"
                                                         :placeholder="
                                                             field.placeholder
                                                         "
