@@ -61,7 +61,7 @@
                     <h4 class="text-tc_lg traveller-title inline-flex items-center gap-2">
                         {{ $translations["Traveller"] }} {{ $loop->iteration }}
                         <span>
-                            @if ($loop->index === 0)
+                            @if ($traveller_index === 0)
                                 ({{ $translations["Lead Traveller"] }})
                             @else
                                 ({{ $traveller == "Adult" ? $translations["Adult"] : ($traveller == "Child" ? $translations["Child"] : $traveller) }})
@@ -71,7 +71,7 @@
                     <input
                         id="category-{{ $traveller_index }}"
                         type="hidden"
-                        name="person[{{ $loop->index }}][category]"
+                        name="person[{{ $traveller_index }}][category]"
                         form="checkout-form"
                         value="{{ $traveller }}"
                     />
@@ -125,9 +125,9 @@
                                                      form="checkout-form"
                                                      type="{{ $field["type"] }}"
                                                      id="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
-                                                     name="person[{{ $loop->index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
+                                                     name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
                                                      placeholder="{{ $field["placeholder"] }}"
-                                                     value="{{ $oldData["person"][$loop->index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "" }}"
+                                                     value="{{ $oldData["person"][$traveller_index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "" }}"
                                                      @if (isset($field['required']) && $field['required']) required @endif
                                                      @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                      class="rounded shadow-1 input-field-{{ $field["type"] }} h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4 {{ $field["class"] ?? "" }}"
@@ -137,7 +137,7 @@
                                                  <select
                                                      form="checkout-form"
                                                      id="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
-                                                     name="person[{{ $loop->index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
+                                                     name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
                                                      @if (isset($field['required']) && $field['required']) required @endif
                                                      @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                      class="sass-ui select-field-{{$field["type"]}} text-[16px] border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded {{ $field["class"] ?? "" }}"
@@ -148,7 +148,7 @@
                                                      @foreach ($field["type"] == "select" ? $field["options"] : $nationalities as $option)
                                                          <option
                                                              value="{{ $field["type"] == "select" ? $option["label"] : $option["name"] }}"
-                                                             @if(($oldData['person'][$loop->index][$field['name']] ?? '') == ($field['type'] == 'select' ? $option['label'] : $option['name'])) selected @endif
+                                                             @if(($oldData['person'][$traveller_index][$field['name']] ?? '') == ($field['type'] == 'select' ? $option['label'] : $option['name'])) selected @endif
                                                          >
                                                              {{ $field["type"] == "select" ? $option["label"] : $option["name"] }}
                                                          </option>
@@ -161,8 +161,8 @@
                                                      form="checkout-form"
                                                      type="date"
                                                      id="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
-                                                     name="person[{{ $loop->index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
-                                                     value="{{ $oldData["person"][$loop->index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "" }}"
+                                                     name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
+                                                     value="{{ $oldData["person"][$traveller_index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "" }}"
                                                      @if (isset($field['required']) && $field['required']) required @endif
                                                      @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                      class="rounded  input-field-{{ $field["type"] }} shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm px-4 {{ $field["class"] ?? "" }}"
@@ -173,12 +173,12 @@
                                                  <textarea
                                                      form="checkout-form"
                                                      id="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
-                                                     name="person[{{ $loop->index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
+                                                     name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
                                                      placeholder="{{ $field["placeholder"] }}"
                                                      @if (isset($field['required']) && $field['required']) required @endif
                                                      @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                      class="rounded input-field-{{ $field["type"] }} shadow-1 text-left block min-h-[100px] [field-sizing:content] border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm py-2.5 px-4"4 {{ $field["class"] ?? "" }}"
-                                                 >{{ $oldData["person"][$loop->index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "" }}</textarea>
+                                                 >{{ $oldData["person"][$traveller_index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "" }}</textarea>
       
                                                  {{-- radio --}}
                                              @elseif ($field["type"] === "radio")
@@ -193,7 +193,7 @@
                                                                  >
                                                                      <input
                                                                          type="radio"
-                                                                         id="person[{{ $loop->index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
+                                                                         id="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
                                                                          name="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
                                                                          value="{{str_replace(' ', '_', $option["label"])}}"
                                                                          @if (isset($field['disable']) && $field['disable']) disabled @endif
@@ -205,7 +205,7 @@
                                                                  </label>
                                                                  <label
                                                                      class="text-[rgb(var(--base-color-80))] radio-label text-tc_sm cursor-pointer"
-                                                                         for="person[{{ $loop->index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
+                                                                         for="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
                                                                      >
                                                                      {{ $option["label"] }}
                                                                  </label>
