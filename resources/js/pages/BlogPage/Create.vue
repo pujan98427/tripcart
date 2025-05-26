@@ -24,6 +24,8 @@ import { Image } from "@/services/gallery/types.ts";
 import PreviewLink from "@/components/PreviewLink.vue";
 import SeoAnalyzer from "../PageSeoSetting/SeoAnalyzer.vue";
 import moment from "moment";
+import Editor from "@/components/Editor.vue";
+import { getAllTools } from "@/editorjs/editorTools.ts";
 const { onEvent, offEvent } = useEventBus();
 
 const editTitle = ref(false);
@@ -47,6 +49,8 @@ const originalImageId = ref(null);
 const selectedImage = ref(null);
 const showTempPreviewLink = ref(false);
 const tempPreviewMessage = ref("");
+const selectedEditorTools = getAllTools(["nestedList"]);
+
 
 let seoSelectedImage = ref({
     facebook: null,
@@ -484,14 +488,24 @@ const removeSeoSelectedImage = (socialType) => {
                                 <strong>{{ formData.published_on }}.</strong>
                             </p>
                             <div class="py-14 text-lg">
-                                <PageEditor
+<!--                                <PageEditor-->
+<!--                                    v-if="loaded"-->
+<!--                                    :note="formData.description"-->
+<!--                                    :customForm="true"-->
+<!--                                    :customerReview="true"-->
+<!--                                    :reusableBlock="true"-->
+<!--                                    @save-note="saveNote"-->
+<!--                                />-->
+                                <Editor
                                     v-if="loaded"
                                     :note="formData.description"
+                                    :tools="selectedEditorTools"
+                                    :galleryImageTool="true"
                                     :customForm="true"
                                     :customerReview="true"
                                     :reusableBlock="true"
                                     @save-note="saveNote"
-                                />
+                                    />
                             </div>
                         </div>
                     </div>

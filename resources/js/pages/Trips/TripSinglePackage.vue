@@ -248,6 +248,9 @@ function updateDiscounts(
     const currentMaxValue = Number(
         pricing.value[pricingIndex].discounts[discountIndex].max,
     );
+    if (currentMaxValue === 0) {
+        return;
+    }
 
     let priceMaxPax = Number(pricing.value[pricingIndex].maxPax);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
@@ -294,7 +297,9 @@ function updateDiscounts(
     // Helper function to update next discount's min value
     const updateNextDiscountMin = () => {
         if (Number(discountIndex) < pricing.value[pricingIndex].discounts.length - 1) {
-            pricing.value[pricingIndex].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
+            if (currentMaxValue !== 0) {
+                pricing.value[pricingIndex].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
+            }
         }
     };
 

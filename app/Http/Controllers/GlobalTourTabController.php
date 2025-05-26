@@ -55,16 +55,25 @@ class GlobalTourTabController extends Controller
      */
     public function destroy(string $slug)
     {
-        $tourTab = TourTabs::where('slug', $slug)
-            ->where('agency_id', userAgency('id'))
-            ->first();
+        try {
+            $tourTab = TourTabs::where('slug', $slug)
+                ->where('agency_id', userAgency('id'))
+                ->first();
 
-        if (!$tourTab) {
-            return ApiResponse::error([], 'Tour tab not found', Response::HTTP_NOT_FOUND);
+            if (!$tourTab) {
+                return ApiResponse::error([], 'Tour tab not found', Response::HTTP_NOT_FOUND);
+            }
+
+            $tourTab->delete();
+            return ApiResponse::created('Tour tab deleted successfully', Response::HTTP_OK);
+        } catch (\Illuminate\Database\QueryException $e) {
+            if ($e->getCode() === '23000') { // SQLSTATE code for foreign key constraint violation
+                return ApiResponse::error([], 'This tour tab cannot be deleted because it is associated with other records.', Response::HTTP_CONFLICT);
+            }
+            return ApiResponse::error([], 'An error occurred while deleting the tour tab', Response::HTTP_INTERNAL_SERVER_ERROR);
+        } catch (\Exception $e) {
+            return ApiResponse::error([], 'An error occurred while deleting the tour tab', Response::HTTP_INTERNAL_SERVER_ERROR);
         }
-
-        $tourTab->delete();
-        return ApiResponse::created('Tour tab deleted successfully', Response::HTTP_OK);
     }
 
     public function getTourExtraTabs()

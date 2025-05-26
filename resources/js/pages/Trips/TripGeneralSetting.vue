@@ -1262,7 +1262,7 @@ const selectedEditorTools = getAllTools();
                                         class="vs__search !bg-white"
                                     />
                                 </template>
-                               
+
                             </v-select>
                             <ValidationError
                                 :errors="validationErrors.custom_category"
@@ -1396,6 +1396,7 @@ const selectedEditorTools = getAllTools();
                 @save-note="saveNote"
                 :tools="selectedEditorTools"
                 :galleryImageTool="true"
+                :reusableBlock="true"
             />
         </div>
         <ValidationError :errors="validationErrors.description" />
