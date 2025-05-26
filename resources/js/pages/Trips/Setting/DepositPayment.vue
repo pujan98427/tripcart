@@ -348,9 +348,7 @@ interface validationErrorsType {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Set how many days after
-                                                    booking the remaining
-                                                    payment must be completed.
+                                                Set how many days before the tour start date the remaining payment must be completed.
                                                 </ToolTip>
                                             </span>
                                         </label>
