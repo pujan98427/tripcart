@@ -261,7 +261,7 @@ watch(
             // Reset the flag after a short delay to allow other updates
             setTimeout(() => {
                 isUpdatingFromDrag.value = false;
-            }, 100);
+            }, 10);
         }
     },
     { deep: true }
