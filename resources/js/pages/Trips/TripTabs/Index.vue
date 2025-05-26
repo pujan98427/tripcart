@@ -101,10 +101,14 @@ const deleteTab = async (tab: TourTabInterface, index: number): Promise<void> =>
 const confirmDelete = async (): Promise<void> => {
     show_delete_modal.value = false;
     if (deletableTab.value) {
-        await deleteTourTab(deletableTab.value.slug);
-        tourTabs.value.splice(deletableTabIndex.value, 1);
-        deletableTab.value = null;
-        toast.success("Tour tab deleted successfully");
+        try {
+            await deleteTourTab(deletableTab.value.slug);
+            tourTabs.value.splice(deletableTabIndex.value, 1);
+            deletableTab.value = null;
+            toast.success("Tour tab deleted successfully");
+        } catch (error) {
+            toast.error(error?.response?.data?.message || "An error occurred while deleting the tour tab.");
+        }
     }
 };
 </script>
