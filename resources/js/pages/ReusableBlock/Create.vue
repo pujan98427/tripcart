@@ -236,7 +236,6 @@ const submitForm = (publishedVal) => {
                                     :note="formData.content"
                                     :tools="selectedEditorTools"
                                     :galleryImageTool="true"
-                                    :reusableBlock="true"
                                     @save-note="saveNote"
                                 />
                                 <ValidationError :errors="validationErrors.content" />
