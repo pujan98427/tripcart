@@ -14,9 +14,17 @@ onMounted(() => {
 
     if (!iframe) return;
 
-        setTimeout(() => {
+    // Handle both load and DOMContentLoaded events for better cross-browser compatibility
+    if (iframe.contentDocument?.readyState === 'complete') {
+        insertHeadContent(iframe);
+    } else {
+        iframe.addEventListener('load', () => {
             insertHeadContent(iframe);
-        }, 0);
+        });
+        iframe.contentDocument?.addEventListener('DOMContentLoaded', () => {
+            insertHeadContent(iframe);
+        });
+    }
 });
 
 const insertHeadContent = (iframe: HTMLIFrameElement) => {

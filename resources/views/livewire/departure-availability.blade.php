@@ -85,7 +85,8 @@
                         <template
                             x-if="
                                 (date.available == null || date.available >= 0) &&
-                                    matchesSelectedGroupSize(date)
+                                    matchesSelectedGroupSize(date) &&
+                                    date.start.start_at >= new Date().toISOString().split('T')[0]
                             "
                         >
                             <div
@@ -192,7 +193,7 @@
                                                                         ></span>
                                                                         -
                                                                         <span
-                                                                            x-text="discount.max_person ?? 'Unlimited'"
+                                                                            x-text="discount.max_person ? discount.max_person : '∞'"
                                                                         ></span>
                                                                         {{ $translations["Pax"] }}
                                                                     </span>
@@ -200,7 +201,7 @@
                                                                         class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"
                                                                     ></span>
                                                                     <span
-                                                                        x-text="currency + discount.price"
+                                                                        x-text="getPriceWithCurrency(discount.price)"
                                                                     ></span>
                                                                 </div>
                                                             </template>
@@ -494,7 +495,7 @@
             },
             getTripPriceGroupDiscounts(){
                 if (@json($isTripMultiPackage)) {
-                    return this.tripPriceGroupDiscounts[this.selectedTripPackageSlug][this.tripDefaultPrice.categoryLabel];
+                    return this.tripPriceGroupDiscounts.length ? this.tripPriceGroupDiscounts[this.selectedTripPackageSlug][this.tripDefaultPrice.categoryLabel]: null;
                 }
                 return this.tripPriceGroupDiscounts[this.tripDefaultPrice.categoryLabel];
             },

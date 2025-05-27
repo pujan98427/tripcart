@@ -35,6 +35,9 @@ import useAuthHelper from "@/composables/useAuthHelper";
 import FileSvg from "@/svgs/FileSvg.vue";
 import PieChartSvg from "@/svgs/PieChartSvg.vue";
 import CouponSvg from "@/svgs/CouponSvg.vue";
+import ReusableBlockSvg from "@/svgs/ReusableBlockSvg.vue";
+import { getFeature } from "@/services/features/index.ts";
+import { useEventBus } from "@/eventBus.js";
 const { proxy } = getCurrentInstance();
 
 const menuItems = shallowRef([]);
@@ -211,11 +214,11 @@ const allMenuItems = [
                 onboarding: false,
             },
             {
-                label: "Custom Category",
+                label: "Custom Filters",
                 icon: false,
                 to: { name: "custom-category" },
-                title: "Custom Category",
-                description: "Custom category settings",
+                title: "Custom Filters",
+                description: "Custom Filters settings",
                 onboarding: false,
             },
         ],
@@ -231,6 +234,7 @@ const allMenuItems = [
             "booking-report",
             "custom-booking-show",
             "upcoming-tours",
+            "booking-create",
         ],
         submenu: [
             {
@@ -240,7 +244,7 @@ const allMenuItems = [
                 title: "All Bookings",
                 description: "View all bookings",
                 onboarding: false,
-                activeRoutes: ["booking-report", "single-booking-report"],
+                activeRoutes: ["booking-report", "single-booking-report", "booking-create"],
             },
             {
                 label: "Custom Booking",
@@ -308,6 +312,12 @@ const allMenuItems = [
         icon: FileCheckSvg,
         to: { name: "blog-page" },
         permission: "manage_pages | travel_admin",
+    },
+    {
+        type: "LEVEL_1",
+        label: "Reusable Blocks",
+        icon: ReusableBlockSvg,
+        to: { name: "reusable-block" },
     },
     {
         type: "LEVEL_1",
@@ -482,9 +492,18 @@ const setActiveSubmenus = () => {
 };
 
 const initializeMenuItems = async () => {
+    try {
+        await getFeaturesStatus();
+    }catch (error) {
+    //     add here
+    }
+
     menuItems.value = allMenuItems.filter((item) => {
         if (item.type !== "DIVIDER" && item.permission) {
             return proxy.can(item.permission.toString());
+        }
+        if (item.label === "Reusable Blocks"){
+            return enabledFeatures.value?.reusable_blocks == 1;
         }
         return true;
     });
@@ -565,9 +584,18 @@ const addNewAgency = async () => {
     redirectIfAuthenticated();
     add_agency_submitting.value = false;
 };
+const enabledFeatures = ref({
+    reusable_blocks: false,
+});
+const { onEvent } = useEventBus();
+
 onMounted(() => {
+    onEvent("feature-updated", () => {
+        initializeMenuItems();
+    });
     window.addEventListener("click", emitAfterClickOutside, false);
 });
+
 onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
@@ -577,6 +605,13 @@ onBeforeMount(() => {
     setActiveSubmenus();
     setAgencies();
 });
+async function getFeaturesStatus() {
+    try {
+        const response = await getFeature();
+        enabledFeatures.value = response.data.is_feature_enabled;
+    } finally {
+    }
+}
 </script>
 
 <template>
@@ -683,16 +718,27 @@ onBeforeMount(() => {
                             </span>
                         </a>
                         <ul
-                            :class="{
-                                open:
-                                    activeSubmenus[item.label] ||
-                                    item.submenu.some(
-                                        (submenu) =>
-                                            submenu.onboarding &&
-                                            submenu === currentOnboardingItem,
-                                    ),
-                            }"
                             class="layout-submenu space-y-[2px]"
+                            :class="{ 'open': activeSubmenus[item.label] ||
+                                item.submenu.some(
+                                    (submenu) =>
+                                        submenu.onboarding &&
+                                        submenu === currentOnboardingItem,
+                                )}"
+                            v-if="
+                                activeSubmenus[item.label] ||
+                                item.submenu.some(
+                                    (submenu) =>
+                                        submenu.onboarding &&
+                                        submenu === currentOnboardingItem,
+                                )
+                            "
+                            transition:enter="transition-all duration-300 ease-out"
+                            transition:enter-start="opacity-0 max-h-0 transform -translate-y-2"
+                            transition:enter-end="opacity-100 max-h-[10000px] transform translate-y-0"
+                            transition:leave="transition-all duration-200 ease-in"
+                            transition:leave-start="opacity-100 max-h-[10000px] transform translate-y-0"
+                            transition:leave-end="opacity-0 max-h-0 transform -translate-y-2"
                         >
                             <template
                                 v-for="(submenu, ind) in item.submenu"
@@ -738,7 +784,7 @@ onBeforeMount(() => {
                         </ul>
                     </li>
                 </template>
-                <li class="group relative ">
+                <li class="group relative">
                     <div
                         @click="agenciesToggler = !agenciesToggler"
                         class="fixed agency-toggle-button bottom-0 w-[240px] z-[9999999] bg-[#EEF4F9] border-t border-base-30 cursor-pointer font-semibold text-base-70 hyphen"
@@ -813,7 +859,7 @@ onBeforeMount(() => {
     </aside>
 </template>
 
-<style lang="scss">
+<style lang="scss" scoped>
 // .d-menu-list-content:hover .icon {
 //     animation: pulse 1s infinite;
 // }
@@ -836,8 +882,9 @@ onBeforeMount(() => {
 .d-menu-list .layout-submenu {
     @apply px-4 ml-6 relative;
 
+
     &:before {
-        @apply absolute content-[''] top-2 -left-1 bottom-8 w-0.5 bg-[#DBE9F4] rounded;
+        @apply absolute content-[''] top-2 -left-1 bottom-7 w-0.5 bg-[#DBE9F4] rounded;
     }
 
     li {
@@ -848,6 +895,8 @@ onBeforeMount(() => {
             position: absolute;
             height: 14px;
             width: 14px;
+            will-change: width;
+            transition: width 0.9s ease-in-out;
             top: calc(50% - 2px);
             transform: translateY(-50%);
             left: -21px;
@@ -860,72 +909,15 @@ onBeforeMount(() => {
 .d-menu-list .layout-submenu :has(.router-link-exact-active) {
     display: block !important;
 }
-
 .layout-submenu {
-    max-height: 0 !important;
     padding-top: 0px;
     padding-bottom: 0px;
-    opacity: 0;
-    visibility: hidden;
-    //animation: heightFullToZero 300ms ease-in-out forwards;
-    transition:
-        max-height 300ms ease-in-out,
-        opacity 300ms,
-        visibility 0s linear 300ms;
 }
 
 .layout-submenu.open {
-    max-height: 1500px !important;
     padding-top: 8px;
     padding-bottom: 8px;
-    opacity: 1;
-    visibility: visible;
-    animation: heightZeroToFull 300ms ease-in-out forwards;
-    transition:
-        max-height 300ms ease-in-out,
-        opacity 300ms,
-        visibility 0s;
-}
-@keyframes heightFullToZero {
-    from {
-        max-height: 1500px; /* Adjust this value as needed */
-        padding-top: 8px;
-        padding-bottom: 8px;
-    }
-    to {
-        max-height: 0;
-        padding-top: 0px;
-        padding-bottom: 0px;
-    }
+
 }
 
-@keyframes heightZeroToFull {
-    from {
-        max-height: 0;
-        padding-top: 0px;
-        padding-bottom: 0px;
-    }
-    to {
-        max-height: 1500px; /* Adjust this value as needed */
-        padding-top: 8px;
-        padding-bottom: 8px;
-    }
-}
-
-@keyframes pulse {
-    from {
-        -webkit-transform: scale3d(1, 1, 1);
-        transform: scale3d(1, 1, 1);
-    }
-
-    50% {
-        -webkit-transform: scale3d(1.05, 1.05, 1.05);
-        transform: scale3d(1.05, 1.05, 1.05);
-    }
-
-    to {
-        -webkit-transform: scale3d(1, 1, 1);
-        transform: scale3d(1, 1, 1);
-    }
-}
 </style>

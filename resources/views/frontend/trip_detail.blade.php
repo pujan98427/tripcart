@@ -84,9 +84,8 @@
                     <h1 class="text-tc_5xl trip-title">{{ $tripTitle }}</h1>
 
                     {{-- Trip Info Section --}}
-
                     <div class="mb-10">
-                        <livewire:trip-info :tripInfos="$tripInfos" :tripType="$tripType" :hours="$hours" :minutes="$minutes" />
+                        <livewire:trip-info :tripInfos="$tripInfos" :tripType="$tripType" :hours="$hours" :minutes="$minutes" :customCategory="$customCategory" />
                         <div class="lg:hidden mt-6">
                             <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
                                 :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
@@ -122,7 +121,7 @@
                                 'reviews' =>
                                     $tripadvisor_reviews || $google_reviews || $trustpilot_reviews ? true : false,
                                 'packages' => $packages && count($packages) && $tripType != 'single day' ? true : false,
-                            ]" :tourTabs="$tourTabs"/>
+                            ]" :tourTabs="$tourTabs" :customTourTabs="$customTourTabs"/>
                         </div>
                         @foreach ($tourTabs as $tourTab)
                             @if ($tourTab['id']=='overview')
@@ -185,6 +184,12 @@
                                 <section id="other_infos" class="lg:mb-16 mb-8 scroll-mt-16">
                                     <x-overview :content="$other_info" title="" page="other_info" />
                                 </section>
+                                @endif
+                            @elseif($customTourTabs && array_key_exists($tourTab['id'], $customTourTabs))
+                                @if ($customTourTabs[$tourTab['id']] != null)
+                                    <section id="{{ $tourTab['id'] }}" class="lg:mb-16 mb-8 scroll-mt-16">
+                                        <x-overview :content="$customTourTabs[$tourTab['id']]" title="" page="custom_tour_tab_{{$tourTab['id']}}" />
+                                    </section>
                                 @endif
                             @endif
                         @endforeach
@@ -572,6 +577,7 @@
             <div class="max-w-[485px] w-screen pointer-events-auto">
                 <div x-data="initializeData({{ json_encode($priceCategories) }})" @counter-event-changed.window="validateAvailability($event.detail)"
                     @date-selected.window="(e) => { selectedDate = e.detail.date; pCategories = e.detail.priceCategories; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; bookingTime='Time'; }"
+                     @package-changed.window="(e) => {categories = e.detail.categories; counterEvent= mapCounterEvent(e.detail.categories)}"
                     class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto">
                     <div
                         class="flex items-center px-8 py-4 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]">
@@ -599,7 +605,7 @@
                                                 <input class="hidden simple-checkbox peer" type="radio"
                                                     value="{{ $package->id }}" name="package"
                                                     id="package-{{ $package->id }}"
-                                                    x-on:change="$store.packageStore.setSelectedPackage(@js($package))"
+                                                    x-on:change="categories = @js($packageWisePriceCategories[$package->slug]); counterEvent = mapCounterEvent(categories); $store.packageStore.setSelectedPackage(@js($package), counterEvent); "
                                                     :checked="$store.packageStore.selectedPackage?.id === {{ $package->id }}" />
                                                 <label for="package-{{ $package->id }}"
                                                     class="rounded border inline-block bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5">
@@ -783,6 +789,7 @@
                                 :dates="isset($dates['dates']) ? $dates['dates'] : []"
                                 :currency="$currency"
                                 :groupDiscounts="$groupDiscounts"
+                                :packageWisePriceCategories="$packageWisePriceCategories"
                                 x-bind:counter-event="counterEvent" />
                         </div>
                     </div>
@@ -1075,8 +1082,10 @@
                 selectedPackage: @js($packages->where('is_default')->first() ?? $packages->first()),
                 selectedPackageForDetail: null,
                 formatCurrency: @json(formatCurrency(10000, true)),
-                setSelectedPackage(package) {
+                counterEvent: null,
+                setSelectedPackage(package, counterEvent) {
                     this.selectedPackage = package;
+                    this.counterEvent = counterEvent;
                 },
                 getPriceWithCurrency(price) {
                     // Parse the formatting information

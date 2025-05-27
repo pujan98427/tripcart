@@ -48,15 +48,13 @@ class IncludeExcludeController extends Controller
             $trip->predefinedExcludes()->sync($request->predefined_excludes);
             $this->tripCacheService->resetCache($trip);
         }
-        if($request->inclusion_type == 'custom' || $request->exclude_type == 'custom'){
-            TripIncludeExclude::updateOrCreate(['trip_id' => $trip->id], [
-                'trip_id' => $trip->id,
-                'includes_title' => $request->includes_title,
-                'includes_list' => json_encode($request->includes_list, JSON_THROW_ON_ERROR),
-                'excludes_title' => $request->excludes_title,
-                'excludes_list' => json_encode($request->excludes_list, JSON_THROW_ON_ERROR)
-            ]);
-        }
+        TripIncludeExclude::updateOrCreate(['trip_id' => $trip->id], [
+            'trip_id' => $trip->id,
+            'includes_title' => $request->includes_title,
+            'includes_list' => json_encode($request->includes_list, JSON_THROW_ON_ERROR),
+            'excludes_title' => $request->excludes_title,
+            'excludes_list' => json_encode($request->excludes_list, JSON_THROW_ON_ERROR)
+        ]);
         $trip->update(['is_published' => booleanValToNum($request->is_published), 'inclusion_type' => $request->inclusion_type??'custom', 'exclude_type' => $request->exclude_type??'custom']);
         return ApiResponse::created('Created successfully');
     }

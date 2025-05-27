@@ -27,6 +27,9 @@ import NoticeSvg from "@/svgs/NoticeSvg.vue";
 import WhiteLabelSvg from "@/svgs/WhiteLabelSvg.vue";
 import ShareSvg from "@/svgs/ShareSvg.vue";
 import GoogleTranslateSvg from "@/svgs/GoogleTranslateSvg.vue";
+import { useEventBus } from "@/eventBus";
+import ReusableBlockSvg from "@/svgs/ReusableBlockSvg.vue";
+
 const authStore = useAuthStore();
 const toast = createToaster();
 const isLoading = ref(true);
@@ -43,7 +46,10 @@ const enabledFeatures = ref({
     white_label: false,
     social_sharing: true,
     google_translate: false,
+    reusable_blocks: false,
 });
+const { emitEvent } = useEventBus();
+
 
 onMounted(() => {
     getFeaturesStatus();
@@ -65,6 +71,7 @@ async function changeStatus(section, value) {
         const response = await updateStatus({ section: section, value: value });
         if (response) {
             toast.success(response.data.message);
+            emitEvent("feature-updated");
         }
     } catch (error) {
         toast.error("Error while updating status");
@@ -174,7 +181,7 @@ const updateFeatureStatus = (section, value) => {
 <!--                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>-->
                                 </div>
                             </div>
-                            
+
                             <!-- Cookie Consent -->
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
@@ -200,7 +207,7 @@ const updateFeatureStatus = (section, value) => {
                                 <div class="border-t border-base-30 "></div>
 
                                 <div class="flex items-center justify-between p-4">
-                                    
+
                                     <SwitchToggle v-model="enabledFeatures.notice_bar" @update:model-value="updateFeatureStatus('notice_bar', enabledFeatures.notice_bar)" />
                                     <router-link v-if="enabledFeatures.notice_bar" :to="{ name: 'notice-bar' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
                                     <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
@@ -223,7 +230,7 @@ const updateFeatureStatus = (section, value) => {
                                 </div>
                             </div>
 
-                            
+
 
                             <!-- Itinerary Info -->
                             <div class="border border-base-30  rounded-lg">
@@ -280,6 +287,20 @@ const updateFeatureStatus = (section, value) => {
                                     <SwitchToggle v-model="enabledFeatures.social_sharing" @update:model-value="updateFeatureStatus('social_sharing', enabledFeatures.social_sharing)" />
                                     <router-link v-if="enabledFeatures.social_sharing" :to="{ name: 'social-sharing' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
                                     <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
+                                </div>
+                            </div>
+
+                            <!-- Reusable Blocks -->
+                            <div class="border border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <ReusableBlockSvg class="text-primary-100"/>
+                                    <h3 class="mt-2">Reusable Blocks</h3>
+                                    <p class="mt-2 text-sm text-base-70">This feature allows to create reusable content blocks once and use them across tours, posts, and pages.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle v-model="enabledFeatures.reusable_blocks" @update:model-value="updateFeatureStatus('reusable_blocks', enabledFeatures.reusable_blocks)" />
                                 </div>
                             </div>
                         </div>

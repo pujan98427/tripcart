@@ -22,9 +22,10 @@
             <div class="container-1320 mx-auto">
                     <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16 {{ $shouldApplyGridClass ? 'md:grid-cols-[400px,repeat(auto-fit,_minmax(180px,_1fr))]':'' }}">
                         <!-- column 1 -->
+                        @if($showLogo || $layout_settings && $layout_settings[3] && $layout_settings[3]->value || $layout_settings && $layout_settings[4] && $layout_settings[4]->features && count($layout_settings[4]->features) >0 || $layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[0] && $layout_settings[9]->fields[0]->value==true)
                         <div class="space-y-6 widget">
-                            @if ($showLogo)
-                                <div class="">
+                            <div class="space-y-2">
+                                    @if ($showLogo)
                                     <figure class="site-logo">
                                         <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " aria-label="link" href="/">
                                             @if ($siteLogo)
@@ -39,11 +40,11 @@
                                             @endif
                                         </a>
                                     </figure>
+                                    @endif
                                     @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
-                                        <p class="mt-2 textarea-content logo-description">{!! nl2br(e($layout_settings[3]->value)) !!}</p>
+                                        <p class=" textarea-content logo-description">{!! nl2br(e($layout_settings[3]->value)) !!}</p>
                                     @endif
                                 </div>
-                            @endif
                             @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->features && count($layout_settings[4]->features) >0)
                                 <div class="space-y-5">
                                     @foreach ($layout_settings[4]->features as $field)
@@ -69,6 +70,7 @@
                                 />
                             @endif
                         </div>
+                        @endif
                         <!-- column 2 -->
                         @if ($navigations_2)
                             <livewire:footer.navigation

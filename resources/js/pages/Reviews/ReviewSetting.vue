@@ -181,7 +181,7 @@ const fetchReviewData = async () => {
                         <Input
                             v-model="review.google_place_id"
                             class="w-full"
-                            placeholder="Google Palce ID"
+                            placeholder="Google Place ID"
                             type="text"
                         />
                         <p class="text-xs mt-2">

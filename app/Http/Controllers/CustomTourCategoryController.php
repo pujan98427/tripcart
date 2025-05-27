@@ -17,7 +17,7 @@ class CustomTourCategoryController extends Controller
     public function index()
     {
         try {
-            $categories = CustomTourCategory::userAgency()->orderBy('order')->select('id', 'title', 'slug')->get();
+            $categories = CustomTourCategory::userAgency()->orderBy('order')->select('id', 'title', 'icon', 'slug')->get();
             return ApiResponse::success($categories);
         } catch (\Exception $e) {
             Log::error($e->getMessage());
@@ -54,6 +54,7 @@ class CustomTourCategoryController extends Controller
             $category = CustomTourCategory::create([
                 'title' => $request->title,
                 'slug' => Str::slug($request->title),
+                'icon' => $request->icon,
                 'agency_id' => userAgency('id'),
                 'order' => CustomTourCategory::max('order') + 1
             ]);
@@ -93,6 +94,7 @@ class CustomTourCategoryController extends Controller
             $category->update([
                 'title' => $request->title,
                 'slug' => Str::slug($request->title),
+                'icon' => $request->icon,
             ]);
             foreach ($request->subCategories as $index => $subCategory) {
                 CustomTourSubCategory::updateOrCreate([

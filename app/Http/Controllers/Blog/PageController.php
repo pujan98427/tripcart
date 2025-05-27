@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Blog;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Blog\PageRequest;
 use App\Http\Resources\Blog\PageResource;
+use App\Models\AgencyNavigation;
+use App\Models\AgencyNavigationMenu;
 use App\Models\BlogPage;
 use App\Models\Galleryable;
 use App\Response\ApiResponse;
@@ -12,6 +14,7 @@ use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
+use App\Services\ReusableBlockService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -85,6 +88,13 @@ class PageController extends Controller
         // Create redirection if the slug is changed
         if ($blogPage && $blogPage->slug != $validatedData['slug']) {
             BulkImportRedirectionService::addNewRediretcion($blogPage->slug, $validatedData['slug']);
+            //check in menu table if the menu is using the old slug and update it
+            $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
+            $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug', '/'.$blogPage->slug)->get();
+            foreach ($navigationMenu as $menu) {
+                $menu->initial_slug = '/'.$validatedData['slug'];
+                $menu->save();
+            }
         }
         $blogPage->update($validatedData);
 
@@ -191,6 +201,18 @@ class PageController extends Controller
             'customFormId'   => $customFormFields->first()->custom_form_id,
         ], 'Fetched successfully');
     }
+
+    public function getReusableBlock(Request $request, ReusableBlockService $reusableBlockService)
+    {
+        $customFormFields  = $reusableBlockService->customFormFields("slug", $request->slug);
+        $renderForFrontend = false;
+        $view              = view("fields", compact('customFormFields', 'renderForFrontend'))->render();
+        return ApiResponse::success([
+            'reusableBlockHtml' => $view,
+            'reusableBlockId'   => $customFormFields->first()->custom_form_id,
+        ], 'Fetched successfully');
+    }
+
 
     public function getCustomerReview(Request $request, CustomFormService $customFormService)
     {

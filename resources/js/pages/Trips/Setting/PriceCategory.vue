@@ -21,6 +21,7 @@ import {
     savePriceCategory,
     updatePriceCategory,
 } from "@/services/trip";
+import { useTripStore } from "@/store/useTripStore";
 
 const toast = createToaster();
 const isLoading = ref(true);
@@ -40,6 +41,7 @@ interface CategoryInterface {
 }
 
 const categories = ref<Array<CategoryInterface>>([]);
+const useTrip = useTripStore();
 
 /**
  * Sorting
@@ -80,6 +82,7 @@ async function fetchPriceCategories(): void {
         const response = await getPriceCategory();
         sortCategories(response.data.data);
         isLoading.value = false;
+        useTrip.fetchCategories(true);
     } catch (error) {
         toast.warning("Unable to fetch price categories");
     }

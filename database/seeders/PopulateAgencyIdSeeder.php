@@ -43,7 +43,7 @@ class PopulateAgencyIdSeeder extends Seeder
             'user_payment_gateway_credentials',
         ];
 
-        $prefix = Config::get('database.connections.' . env('DB_CONNECTION') . '.prefix');
+        $prefix = Config::get('database.connections.' . \config('database.default') . '.prefix');
         foreach ($tables as $table) {
             DB::table($table)
                 ->join('users', "$table.user_id", '=', 'users.id')

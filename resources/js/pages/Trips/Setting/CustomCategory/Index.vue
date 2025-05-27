@@ -85,23 +85,35 @@ const confirmDelete = async (): Promise<void> => {
         <main class="bg-white min-h-full">
             <section class="pl-[282px] pb-8">
                 <div class="max-w-[1139px] pt-8 px-8 bg-white mx-auto" >
-                    <div
-                        class="flex items-center justify-between gap-4"
-                    >
-                        <h2 class="text-3xl">Custom Category</h2>
-
+                   
+                    <div class="flex items-center justify-between gap-8">
+                        
+                        <h2 class="text-3xl">Custom Filters</h2>
                         <Button
                             classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                             @click="addNewCategory"
                         >
                             <span class="inline-flex"><AddSvg /></span>
-                            Add New Category
+                            Add New Filter
                         </Button>
-                    </div>
+                    </div> 
+                    <div class="border-t border-base-30 my-5"></div>
+                      
+                        <p class="text-base-70 font-normal text-sm leading-[2] mt-2">
+                            <span class="block">Create flexible filter categories with custom options — like “Food Type,” “Difficulty,” or “Experience Style.”</span>
+                            <span class="block py-1">
+                                Assign these filters to your tours so customers can easily sort and find tours based on what matters to them — such as “Vegan Friendly,” “Easy Trek,” or “Best for Families.”
+
+                            </span>
+
+                            <span class="block">Improve tour discovery and help travelers navigate your offerings effortlessly.</span>
+                        </p>
+                    
                 </div>
 
-                <div class="border-t border-base-30 my-6"></div>
+                
                 <div class="max-w-[1139px] mx-auto px-8">
+                    <div class="border-t border-base-30 my-6"></div>
                     <div class="" v-if="loading">
                         <TableLoader />
                     </div>

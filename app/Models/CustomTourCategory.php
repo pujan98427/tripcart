@@ -2,14 +2,15 @@
 
 namespace App\Models;
 
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class CustomTourCategory extends Model
 {
-    use HasFactory;
+    use HasFactory, Cacheable;
 
-    protected $fillable = ['title', 'slug', 'order', 'agency_id'];
+    protected $fillable = ['title', 'slug', 'order', 'agency_id', 'icon'];
 
     public function agency()
     {

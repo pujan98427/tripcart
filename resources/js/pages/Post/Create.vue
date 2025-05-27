@@ -33,6 +33,8 @@ import { useAccountStore } from "@/store/account.store.ts";
 import PageEditor from "@/components/PageEditor.vue";
 import PreviewLink from "@/components/PreviewLink.vue";
 import SeoAnalyzer from "../PageSeoSetting/SeoAnalyzer.vue";
+import { getAllTools } from "@/editorjs/editorTools.ts";
+import Editor from "@/components/Editor.vue";
 
 const router = useRouter();
 const editTitle = ref(false);
@@ -66,6 +68,7 @@ const postCategoryFormData = ref({
     title: "",
     parent_id: "",
 });
+const selectedEditorTools = getAllTools(["nestedList"]);
 
 function toggleCategoryModal() {
     newPostCategoryModal.value = !newPostCategoryModal.value;
@@ -442,7 +445,7 @@ const removeSeoSelectedImage = (socialType) => {
                 <section>
                     <div class="max-w-[1127px] px-8 bg-white mx-auto">
                         <div class="mt-14">
-                            
+
                             <textarea  class="text-48 openInput resize-none postTitle font-semibold placeholder:text-base-50 text-base-100 [field-sizing:content] w-full"
                             v-model="formData.title"
                             cols="50"
@@ -506,11 +509,22 @@ const removeSeoSelectedImage = (socialType) => {
                                 <strong>{{ formData?.published_on }}.</strong>
                             </p>
                             <div class="py-14 text-lg">
-                                <PageEditor
+<!--                                <PageEditor-->
+<!--                                    v-if="loaded"-->
+<!--                                    :note="formData.description"-->
+<!--                                    :customForm="true"-->
+<!--                                    :customerReview="true"-->
+<!--                                    :reusableBlock="true"-->
+<!--                                    @save-note="saveNote"-->
+<!--                                />-->
+                                <Editor
                                     v-if="loaded"
                                     :note="formData.description"
+                                    :tools="selectedEditorTools"
+                                    :galleryImageTool="true"
                                     :customForm="true"
                                     :customerReview="true"
+                                    :reusableBlock="true"
                                     @save-note="saveNote"
                                 />
                             </div>

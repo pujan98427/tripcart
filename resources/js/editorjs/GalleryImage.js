@@ -9,6 +9,9 @@ export default class GalleryImage {
     constructor({ data, api, block, config}) {
         this.api = api;
         this.block = block;
+        if (config.readOnly === undefined){
+            config.readOnly = true;
+        }
         this.readOnly = config.readOnly;
         this.onToggleImageModal = config.onToggleImageModal;
         this.data = {
@@ -69,6 +72,8 @@ export default class GalleryImage {
     _createImage(imageData){
         const image = document.createElement("img");
         const caption = document.createElement("div");
+        caption.contentEditable = true;
+
         if (this.readOnly){
             caption.contentEditable = false;
             image.loading = "lazy";
@@ -86,7 +91,6 @@ export default class GalleryImage {
             console.error("Error loading image:", imageData.path);
             image.alt = "Image not found";
         };
-        caption.contentEditable = true;
         caption.classList.add("image-caption");
         caption.innerHTML = imageData.caption || "";
         //add data placeholder

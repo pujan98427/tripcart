@@ -5,6 +5,7 @@ declare(strict_types = 1);
 namespace App\ComponentBuilder;
 
 use App\Models\Seo;
+use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\TripPrice;
@@ -60,9 +61,18 @@ class Hero extends ComponentBuilder
             $prices = $redisService->get('trip-prices');
         }
         $maxPrice = $prices->maxPrice * getExchangeRate();
+        $endDuration = $redisService->get('end-duration');
+        if (!$endDuration) {
+            $endDuration = Trip::whereAgencyId($agency->id)->where('is_published', true)->where('type', 'multi day')->max('duration_value_day');
+            $redisService->set('end-duration', $endDuration);
+            $endDuration = intval($redisService->get('end-duration'));
+            if ($endDuration == null) {
+                $endDuration = 15;
+            }
+        }
         return Blade::render(
             'builder.' . $pageToRender,
-            compact('layout_settings', 'style_settings','componentIndex', 'userDestinations', 'userActivities', 'userSeo','dateLists', 'thumbnail', 'maxPrice')
+            compact('layout_settings', 'style_settings','componentIndex', 'userDestinations', 'userActivities', 'userSeo','dateLists', 'thumbnail', 'maxPrice', 'endDuration')
         );
     }
 }

@@ -43,4 +43,13 @@ class CustomBookingController extends Controller
     {
         return $this->customBookingService->updateCustomBooking($bookingCode, $request);
     }
+
+    public function deleteBookingBySlug($bookingCode)
+    {
+        return $this->customBookingService->deleteCustomBooking($bookingCode);
+    }
+    public function multiDeleteCustomBooking(Request $request)
+    {
+        return $this->customBookingService->deleteMultipleCustomBooking($request->bookingId);
+    }
 }
