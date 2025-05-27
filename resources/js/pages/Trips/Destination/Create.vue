@@ -261,7 +261,7 @@ const saveNote = (note) => {
                                 </div>
                             </div>
                             <div class="border-b border-base-20 xl:hidden my-4"></div>
-                            <div class="xl:pt-6">
+                            <div class="pt-2 xl:pt-6">
                                         <Button class="flex" type="submit" @click="isDestinationDraft = false">
                                             <spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"/>Add
                                         </Button>
