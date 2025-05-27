@@ -70,6 +70,18 @@ watch(
 const eventKey = ref(0);
 
 const handleFieldClick = (event, field, rowId, columnId) => {
+    // For select elements, we want to handle the click in capture phase
+    if (field.type === "select" || field.type === "country") {
+        // Let the native select behavior happen after our handling
+        store.setSelectedField(field);
+        currentIntegration.value = FieldElementsAttributes[1];
+        selectedColumn.value = { rowId, columnId };
+        eventKey.value++;
+        return;
+    }
+
+    // For other elements, prevent default to avoid any native behaviors
+    event.preventDefault();
     event.stopPropagation();
   
     store.setSelectedField(field);
@@ -509,6 +521,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                                             'opacity-50 !bg-base-20':
                                                                 field.disable,
                                                         }"
+                                                        @mousedown.capture="handleFieldClick($event, field, row.id, column.id)"
                                                     >
                                                         <option
                                                             value=""
@@ -544,6 +557,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                                                 field.disable,
                                                         }"
                                                         :name="field.name ?? 'no-name'"
+                                                        @mousedown.capture="handleFieldClick($event, field, row.id, column.id)"
                                                     >
                                                         <option
                                                             value=""
