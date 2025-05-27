@@ -46,8 +46,24 @@ watch(
         if (newLabel) {
             localField.value.name = newLabel.toLowerCase().replace(/\s+/g, "_");
         } else {
-            localField.value.name =
-                localField.value.type + "_" + localField.value.id;
+            // Handle different field types
+            let fieldType = localField.value.type;
+            
+            // Set default type based on field type
+            switch(fieldType) {
+                case 'textarea':
+                    fieldType = 'textarea';
+                    break;
+                case 'select':
+                    fieldType = 'select';
+                    break;
+                default:
+                    fieldType = fieldType || 'text';
+            }
+            
+            // Use existing id or generate new one
+            const fieldId = localField.value.id || Date.now();
+            localField.value.name = `${fieldType}_${fieldId}`;
         }
     },
     { immediate: true },
@@ -180,7 +196,6 @@ watch(
                     class="mt-4 flex items-center gap-1.5 hover:gap-2 text-primary-100 font-medium text-sm"
                     @click="addOption"
                 >
-                    const showColorPicker = ref(false);
                     <AddSvg />
                     Add new option
                 </button>

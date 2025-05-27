@@ -70,100 +70,13 @@ const eventKey = ref(0);
 
 const handleFieldClick = (event, field, rowId, columnId) => {
     event.stopPropagation();
-    // if (field.type === "paragraph") {
-    //     resetSelection();
-    //     return;
-    // }
+  
     store.setSelectedField(field);
     currentIntegration.value = FieldElementsAttributes[1];
     selectedColumn.value = { rowId, columnId };
     eventKey.value++;
 };
 
-// const handleFieldDragStart = () => {
-//     highlightedColumn.value = { rowId: null, columnId: null };
-// };
-
-// const handleFieldDragEnd = (evt) => {
-//     highlightedColumn.value = { rowId: null, columnId: null };
-
-//     try {
-//         // Get the dragged field and its new position
-//         const draggedField = evt.item;
-//         const newColumn = evt.to?.closest(".field-draggable");
-
-//         if (newColumn && draggedField) {
-//             // Find the row and column IDs
-//             const rowId = parseInt(newColumn.dataset?.rowId);
-//             const columnId = parseInt(newColumn.dataset?.columnId);
-
-//             if (!isNaN(rowId) && !isNaN(columnId)) {
-//                 // Update the field's position in the store
-//                 const targetRow = store.formRows.find((r) => r.id === rowId);
-//                 if (targetRow) {
-//                     const targetColumn = targetRow.columns.find(
-//                         (col) => col.id === columnId,
-//                     );
-//                     if (targetColumn) {
-//                         // Remove from old position if it's a move (not a clone)
-//                         if (evt.from) {
-//                             const sourceRow = store.formRows.find(
-//                                 (r) =>
-//                                     r.id ===
-//                                     parseInt(
-//                                         evt.from?.closest(".field-draggable")
-//                                             ?.dataset?.rowId,
-//                                     ),
-//                             );
-//                             if (sourceRow) {
-//                                 const sourceColumn = sourceRow.columns.find(
-//                                     (col) =>
-//                                         col.id ===
-//                                         parseInt(
-//                                             evt.from?.closest(
-//                                                 ".field-draggable",
-//                                             )?.dataset?.columnId,
-//                                         ),
-//                                 );
-//                                 if (sourceColumn) {
-//                                     const fieldIndex =
-//                                         sourceColumn.fields.findIndex(
-//                                             (f) =>
-//                                                 f.id ===
-//                                                 parseInt(
-//                                                     draggedField.dataset
-//                                                         ?.fieldId,
-//                                                 ),
-//                                         );
-//                                     if (fieldIndex !== -1) {
-//                                         sourceColumn.fields.splice(
-//                                             fieldIndex,
-//                                             1,
-//                                         );
-//                                     }
-//                                 }
-//                             }
-//                         }
-
-//                         // Add to new position only if the field doesn't already exist
-//                         const fieldData = draggedField.dataset?.field;
-//                         if (fieldData) {
-//                             const newField = JSON.parse(fieldData);
-//                             const fieldExists = targetColumn.fields.some(
-//                                 (f) => f.id === newField.id,
-//                             );
-//                             if (!fieldExists) {
-//                                 targetColumn.fields.push(newField);
-//                             }
-//                         }
-//                     }
-//                 }
-//             }
-//         }
-//     } catch (error) {
-//         console.error("Error handling field drag end:", error);
-//     }
-// };
 
 const handleDragStart = (event, element) => {
     const dragData = {
