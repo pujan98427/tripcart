@@ -137,7 +137,7 @@ async function addCustomScripts() {
                                 <textarea
                                     v-model="custom_script.google_scripts"
                                     class="mt-1.5 w-full h-32 border border-base-30 rounded p-4 min-h-[164px]"
-                                    placeholder="Custom Scripts/Tags in head tag">
+                                    placeholder="Google Search Console HTML Tag">
                                 
                                 </textarea>
                                 <span class="text-sm block mt-1">Example code: <code class="bg-base-20 ml-2 text-base-100 px-2 py-2
