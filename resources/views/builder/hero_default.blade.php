@@ -281,7 +281,7 @@
                         @foreach ($value as $destination)
                             @if ($destination["parent_id"])
                                 <?php $destinations[
-                                    '<span class="pl-3 child-element">' . $destination["name"] . "</span>"
+                                    '<span class="inline-block pl-3 child-element">' . $destination["name"] . "</span>"
                                 ] = $destination["slug"]; ?>
                             @else
                                 <?php $destinations[$destination["name"]] = $destination["slug"]; ?>
