@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { ref, watch, nextTick } from "vue";
 import CheckBox from "@/components/CheckBox.vue";
 import Input from "@/components/Input.vue";
 import RadioToggle from "@/components/RadioToggle.vue";
@@ -17,6 +17,7 @@ import EditSvg from "@/svgs/EditSvg.vue";
 const store = useFormBuilderStore();
 const highlightedColumn = ref({ rowId: null, columnId: null });
 const selectedColumn = ref({ rowId: null, columnId: null });
+const inputRefs = ref({});
 
 const props = defineProps({
     travellerCategory: {
@@ -189,6 +190,19 @@ const handleFieldMove = (evt) => {
     return true;
 };
 
+const groupLabelToggle = (row) => {
+    row.isEditingGroupLabel = !row.isEditingGroupLabel;
+    if (row.isEditingGroupLabel) {
+        // Use nextTick to ensure the input is rendered before focusing
+        nextTick(() => {
+            const input = inputRefs.value[`input-${row.id}`];
+            if (input) {
+                input.focus();
+            }
+        });
+    }
+};
+
 const handleGroupLabelBackspace = (event, row) => {
     if (event.key === "Backspace") {
         if (row.groupLabel === "" || event.target.value === "") {
@@ -235,7 +249,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                     <template v-if="!row.isEditingGroupLabel">
                                         <span class="text-sm text-gray-500">Row</span>
                                         <button 
-                                            @click="row.isEditingGroupLabel = true"
+                                            @click="groupLabelToggle(row)"
                                             class="text-primary-100 inline-flex relative group hover:text-primary-100/90 cursor-pointer"
                                         >
                                             <EditSvg class="w-[17px] h-[17px]" />
@@ -251,6 +265,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                     </template>
                                     <template v-else>
                                         <input
+                                            :ref="el => { if (el) inputRefs[`input-${row.id}`] = el }"
                                             v-model="row.groupLabel"
                                             placeholder="Enter group label"
                                             type="text"
@@ -374,7 +389,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                 >
                                     <span v-if="!store.isImmutableColumn(column)"
                                         :key="`delete-${column.id}`"
-                                        class="inline-block group absolute top-0 right-0 p-1 z-10 invisible bg-base-20 rounded-tr transition-all rounded-bl-2xl duration-300 group-hover:visible text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                        class="inline-block group absolute top-0 right-0 p-1 z-10 invisible bg-base-20 rounded-tr transition-all rounded-bl duration-300 group-hover:visible text-alert-red hover:text-alert-red/90 cursor-pointer"
                                         @click="
                                             store.removeColumn(
                                                 row.id,
