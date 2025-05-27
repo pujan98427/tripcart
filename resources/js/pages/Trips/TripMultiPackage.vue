@@ -286,7 +286,9 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
     const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
     const currentMinValue = Number(priceCategory.group_discounts[discountIndex].min_person);
     const currentMaxValue = Number(priceCategory.group_discounts[discountIndex].max_person);
-
+    if (currentMaxValue === 0) {
+        return;
+    }
     let priceMaxPax = Number(priceCategory.max_pax);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
 
@@ -384,7 +386,17 @@ function validateGroupDiscount(packageIndex: number, categoryIndex: number, disc
     }
 
     if (discountElement.max_person && discountElement.max_person <= discountElement.min_person) {
-        discountElement.max_person = discountElement.min_person + 1;
+        discountElement.max_person = discountElement.min_person;
+    }
+
+    if (discountElement.max_person == '' || discountElement.max_person == null) {
+        //check if there is a next discount
+        if (Number(discountIndex) < priceCategory.group_discounts.length - 1) {
+            discountElement.max_person = priceCategory.group_discounts[Number(discountIndex) + 1].min_person - 1;
+            if (discountElement.max_person < discountElement.min_person) {
+                discountElement.max_person = discountElement.min_person + 1;
+            }
+        }
     }
 }
 

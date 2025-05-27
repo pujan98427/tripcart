@@ -167,6 +167,8 @@ class BookingController extends Controller
             ->get();
         $requestStatus = data_get($request, 'booking.status');
 
+        $isStatusChanged = $booking->status !== $request['booking']['status'];
+
         try {
             DB::beginTransaction();
             // manual booking updates and remaining as previous data
@@ -194,7 +196,9 @@ class BookingController extends Controller
 
             $booking->subtotal   = $bookkeepings->sum("subtotal");
             $booking->discount   = $bookkeepings->sum("discount");
-            $booking->amount     = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
+            if(!$isStatusChanged){
+                $booking->amount     = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
+            }
             $booking->starts_at  = Carbon::parse($request["booking"]["date"]["start"]);
             $booking->ends_at    = Carbon::parse($request["booking"]["date"]["end"]);
             $booking->note       = $request["booking"]["note"] ?? "";
@@ -530,8 +534,8 @@ class BookingController extends Controller
                 'booked_date'         => $dateData['booked'],
                 'note'                => $bookingData['note'] ?? null,
                 'customer_note'       => $bookingData['customer_note'] ?? null,
-                'booking_fee'         => 0,
-                'is_payment_settled'      => $isPartialPayment ? 0 : 1,
+                'booking_fee'         => (float) $bookingData['booking_fee'],
+                'is_payment_settled'  => $isPartialPayment ? 0 : 1,
             ]);
 
             // Add Travellers

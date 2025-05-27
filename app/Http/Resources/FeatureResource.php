@@ -38,6 +38,7 @@ class FeatureResource extends JsonResource
                 'google_translate' => $this->is_google_translate_enabled ?? false,
                 'white_label' => $this->is_white_label_enabled ?? false,
                 'social_sharing' => $this->is_social_sharing_enabled ?? true,
+                'reusable_blocks' => $this->is_reusable_blocks_enabled ?? false,
                 'jquery' => $this->is_jquery_enabled ?? false,
                 'custom_checkout' => $this->custom_checkout ?? false,
             ],

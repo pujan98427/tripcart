@@ -192,7 +192,7 @@
                                     </section>
                                 @endif
                             @endif
-                        @endforeach 
+                        @endforeach
                         {{-- <livewire:social-media :trip="$trip" /> --}}
                     </div>
                 </div>

@@ -598,7 +598,7 @@ async function loadNoUiSlider() {
             open: false,
             durationLable: "{{ $translations['Duration'] }}",
             startDuration: 0,
-            endDuration: 15,
+            endDuration: "{{ $endDuration }}",
             scriptLoaded: false,
             async toggle() {
             try {
@@ -625,12 +625,12 @@ async function loadNoUiSlider() {
                     this.$refs.panel1.querySelector('.durationSlider');
                 if (!durationSlider.noUiSlider) {
                     noUiSlider.create(durationSlider, {
-                        start: [0, 15],
+                        start: [0, parseInt("{{ $endDuration }}")],
                         step: 1,
                         connect: true,
                         range: {
                             min: 0,
-                            max: 15,
+                            max: parseInt("{{ $endDuration }}"),
                         },
                         format: {
                             to: function (value) {

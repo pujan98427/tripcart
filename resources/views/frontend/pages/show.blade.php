@@ -210,27 +210,6 @@
     }
 </script>
     <script>
-        // Add recaptcha script loader
-        function loadRecaptcha() {
-            if (typeof grecaptcha === 'undefined') {
-                const script = document.createElement('script');
-                script.src = 'https://www.google.com/recaptcha/api.js';
-                script.async = true;
-                script.defer = true;
-                script.onerror = function() {
-                    console.error('reCAPTCHA failed to load. Retrying...');
-                    setTimeout(loadRecaptcha, 1000); // Retry after 1 second
-                };
-                document.head.appendChild(script);
-            }
-        }
-
-        // Initialize recaptcha and other scripts
-        document.addEventListener('DOMContentLoaded', () => {
-            loadRecaptcha();
-            reInitializeEditor();
-        });
-
         @foreach($customFormIds as $customFormId)
             function onSubmitCustomForm{{ $customFormId }}(token) {
                 document.getElementById("CustomForm{{ $customFormId }}").submit();

@@ -11,16 +11,16 @@
         --paddingLeft: {{ getSetting($style_settings, 3, 'left', "0") }}px;
     }
 </style>
-@if ($style_settings && $style_settings[9] && $style_settings[9]->value)
+@if (isset($style_settings[9]) && $style_settings[9] && $style_settings[9]->value)
     <style>
         {{ $style_settings[9]->value }}
     </style>
 @endif
 @php
-    $animation = $style_settings && $style_settings[5] && $style_settings[5]->value ? $style_settings[5]->value : "none";
-    $animationSpeed = $style_settings && $style_settings[6] && $style_settings[6]->value ? $style_settings[6]->value : "slow";
-    $animationDelay = $style_settings && $style_settings[7] && $style_settings[7]->value ? floatval($style_settings[7]->value) : 0;
-    $cardAnimation = $style_settings && $style_settings[8] && $style_settings[8]->value ? $style_settings[8]->value : "none";
+    $animation = isset($style_settings[5]) && $style_settings[5] && $style_settings[5]->value ? $style_settings[5]->value : "none";
+    $animationSpeed = isset($style_settings[6]) && $style_settings[6] && $style_settings[6]->value ? $style_settings[6]->value : "slow";
+    $animationDelay = isset($style_settings[7]) && $style_settings[7] && $style_settings[7]->value ? floatval($style_settings[7]->value) : 0;
+    $cardAnimation = isset($style_settings[8]) && $style_settings[8] && $style_settings[8]->value ? $style_settings[8]->value : "none";
 @endphp
 <div id="userBlockLayout-{{ $componentIndex }}" class="max-md:m-[var(--section-spacing)] md:mt-[var(--marginTop)] md:mb-[var(--marginBottom)] relative customer-reviews-section">
     <div class="bg-[var(--sectionBackgroundColor)] py-6 md:pt-[var(--paddingTop)] md:pb-[var(--paddingBottom)] md:pr-[var(--paddingRight)] md:pl-[var(--paddingLeft)] relative">

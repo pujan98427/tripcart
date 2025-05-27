@@ -35,6 +35,9 @@ import useAuthHelper from "@/composables/useAuthHelper";
 import FileSvg from "@/svgs/FileSvg.vue";
 import PieChartSvg from "@/svgs/PieChartSvg.vue";
 import CouponSvg from "@/svgs/CouponSvg.vue";
+import ReusableBlockSvg from "@/svgs/ReusableBlockSvg.vue";
+import { getFeature } from "@/services/features/index.ts";
+import { useEventBus } from "@/eventBus.js";
 const { proxy } = getCurrentInstance();
 
 const menuItems = shallowRef([]);
@@ -231,6 +234,7 @@ const allMenuItems = [
             "booking-report",
             "custom-booking-show",
             "upcoming-tours",
+            "booking-create",
         ],
         submenu: [
             {
@@ -240,7 +244,7 @@ const allMenuItems = [
                 title: "All Bookings",
                 description: "View all bookings",
                 onboarding: false,
-                activeRoutes: ["booking-report", "single-booking-report"],
+                activeRoutes: ["booking-report", "single-booking-report", "booking-create"],
             },
             {
                 label: "Custom Booking",
@@ -308,6 +312,12 @@ const allMenuItems = [
         icon: FileCheckSvg,
         to: { name: "blog-page" },
         permission: "manage_pages | travel_admin",
+    },
+    {
+        type: "LEVEL_1",
+        label: "Reusable Blocks",
+        icon: ReusableBlockSvg,
+        to: { name: "reusable-block" },
     },
     {
         type: "LEVEL_1",
@@ -490,9 +500,18 @@ const setActiveSubmenus = () => {
 };
 
 const initializeMenuItems = async () => {
+    try {
+        await getFeaturesStatus();
+    }catch (error) {
+    //     add here
+    }
+
     menuItems.value = allMenuItems.filter((item) => {
         if (item.type !== "DIVIDER" && item.permission) {
             return proxy.can(item.permission.toString());
+        }
+        if (item.label === "Reusable Blocks"){
+            return enabledFeatures.value?.reusable_blocks == 1;
         }
         return true;
     });
@@ -573,9 +592,18 @@ const addNewAgency = async () => {
     redirectIfAuthenticated();
     add_agency_submitting.value = false;
 };
+const enabledFeatures = ref({
+    reusable_blocks: false,
+});
+const { onEvent } = useEventBus();
+
 onMounted(() => {
+    onEvent("feature-updated", () => {
+        initializeMenuItems();
+    });
     window.addEventListener("click", emitAfterClickOutside, false);
 });
+
 onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
@@ -585,6 +613,13 @@ onBeforeMount(() => {
     setActiveSubmenus();
     setAgencies();
 });
+async function getFeaturesStatus() {
+    try {
+        const response = await getFeature();
+        enabledFeatures.value = response.data.is_feature_enabled;
+    } finally {
+    }
+}
 </script>
 
 <template>
@@ -890,7 +925,7 @@ onBeforeMount(() => {
 .layout-submenu.open {
     padding-top: 8px;
     padding-bottom: 8px;
-  
+
 }
 
 </style>

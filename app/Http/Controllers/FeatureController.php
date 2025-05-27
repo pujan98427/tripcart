@@ -145,6 +145,7 @@ class FeatureController extends Controller
             'google_translate' => 'is_google_translate_enabled',
             'white_label' => 'is_white_label_enabled',
             'social_sharing' => 'is_social_sharing_enabled',
+            'reusable_blocks' => 'is_reusable_blocks_enabled',
             'jquery' => 'is_jquery_enabled',
             'custom_checkout' => 'custom_checkout',
         ];
@@ -180,14 +181,14 @@ class FeatureController extends Controller
         $file = $request->file('file');
         // Get the csv file data in required format
         $csvData = BulkImportRedirectionService::parseCsv($file);
-        
+
         if(empty($csvData)){
             return response()->json(['error' => 'Invalid CSV file format.'], 422);
         }
-        
+
         // Validate the redirections in the csv file
         $validatedRedirections = BulkImportRedirectionService::validateAllRedirections($csvData);
-        
+
         // Valid redirections
         $redirections = $validatedRedirections['redirections'];
 

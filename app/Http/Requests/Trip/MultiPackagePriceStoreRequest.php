@@ -199,7 +199,7 @@ class MultiPackagePriceStoreRequest extends FormRequest
             'packages.*.priceCategories.*.max_pax.min'       => 'The maximum pax must be at least 1.',
             'deposit_value.min'                              => 'The deposit amount must be at least 0.',
             'packages.*.priceCategories.*.group_discounts.*.max_person.required_with' => 'The max person count must be set.',
-            'packages.*.priceCategories.*.group_discounts.*.max_person.min' => 'The min person count must be at least 1.',
+            'packages.*.priceCategories.*.group_discounts.*.max_person.min' => 'The maximum number of person must be at least 1',
         ];
     }
 }

@@ -33,6 +33,7 @@ class Search extends Component
     public $activitySlug;
 
     public $title = "Search";
+    public $searchPageTitle = null;
     public $description = null;
     public $destinations = [];
     public $activities = [];
@@ -351,6 +352,7 @@ class Search extends Component
     {
         $defaultTitle = Str::title(Str::replace('-', ' ', $this->seoTripSlug));
         $this->title = issetVal($this->seoMataHeaders["title"] ?? $defaultTitle);
+        $this->searchPageTitle = $defaultTitle;
     }
 
     // #[Layout('layouts.app')]

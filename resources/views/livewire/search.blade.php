@@ -559,7 +559,7 @@
 
                         </div>
                         <h1 class="text-tc_4xl mt-4 page-title">
-                            {{ $title }}
+                            {{ $searchPageTitle }}
                         </h1>
                         <div class="mt-4 description">
                             {{--                            <x-single-editor-description :content="$description" /> --}}
@@ -582,7 +582,7 @@
                                     <span class="hidden sm:block">{{ $translations['Sort & Filter'] }}</span>
                                 </button>
                                 <div
-                                    class="pointer-events-none fixed mobile-filter-content  right-0 top-0 min-h-screen h-full flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full">
+                                    class="pointer-events-none fixed mobile-filter-content  right-0 top-0  h-full flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full">
                                     <div class="max-w-md w-screen pointer-events-auto">
                                         <div
                                             class="bg-[rgb(var(--white-color))] pb-9 px-5 shadow-xl h-full small-scroll overflow-y-auto">
@@ -1236,7 +1236,7 @@
                                                                             class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
                                                                             <x-svgs.TooltipSvg />
                                                                             <span
-                                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] max-md:right-[-20px] md:left-1/2 md:-translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] bottom-[calc(100%_+_20px)] rounded-lg block custom-transition">
+                                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] max-md:right-[-20px] md:left-1/2 md:-translate-x-1/2 w-max max-w-[280px] sm:max-w-[490px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] bottom-[calc(100%_+_20px)] rounded-lg block custom-transition">
                                                                                 <span
                                                                                     class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute max-md:right-[8%] md:left-1/2 md:-translate-x-1/2 border-transparent border-t-base-90"></span>
                                                                                 <span>

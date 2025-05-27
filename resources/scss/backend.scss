@@ -342,6 +342,10 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     max-width: 100%;
 }
 
+.ce-toolbar.ce-toolbar--opened {
+    z-index: 1;
+}
+
 .ce-toolbar__actions.ce-toolbar__actions--opened {
     right: 100%;
 }
@@ -603,3 +607,8 @@ input.radioUIBlack {
 .crisp-client #crisp-chatbox.cc-1brb6 .cc-1yy0g .cc-1m2mf {
     bottom: 70px !important;
 }
+
+.codex-editor__redactor .ce-block__content > .reusable-block-wrapper.synced > *{
+    pointer-events: none;
+}
+

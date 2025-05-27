@@ -45,6 +45,7 @@ const blocksUsed = {
     },
     customForm: () => import("./editorjs/CustomForm"),
     customerReview: () => import("./editorjs/CustomerReview"),
+    reusableBlock: () => import("./editorjs/ReusableBlock"),
     marker: () => import("@editorjs/marker"),
     alert: () => import("editorjs-alert"),
     iframe: () => import("@hammaadhrasheedh/editorjs-iframe"),

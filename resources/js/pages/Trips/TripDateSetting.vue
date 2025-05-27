@@ -652,17 +652,16 @@ function calculatePriceDiscount(discountIndex: string | number): void {
         dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value]
             .discounts[discountIndex].max,
     );
-
+    if (currentMaxValue === 0) {
+        return;
+    }
     let priceMaxPax = Number(dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].maxPax);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
 
     const maxInput = document.querySelector(`input[data-discount-max="${selectedDateIndex.value}-${selectedPriceIndex.value}-${discountIndex}"]`) as HTMLInputElement;
     if (maxInput) {
-        if (discountIndex === 0) {
-            maxInput.min = "1";
-        } else {
-            maxInput.min = String(currentMinValue);
-        }
+        maxInput.min = discountIndex === 0 ? "1" : String(currentMinValue);
+        
         if (priceMaxPax !== 0) {
             maxInput.max = String(priceMaxPax);
         } else if (Number(discountIndex) < dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts.length - 1) {
@@ -680,55 +679,92 @@ function calculatePriceDiscount(discountIndex: string | number): void {
             (Number(discountIndex) > 0 ? Number(dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[Number(discountIndex) - 1].max) +1 : 1);
     }
 
-    if(priceMaxPax !== 0) {
-        if (priceMaxPax <= currentMaxValue) {
-            dates.value[selectedDateIndex.value].pricing[
-                selectedPriceIndex.value
-            ].discounts[discountIndex].max = priceMaxPax;
-            dates.value[selectedDateIndex.value].pricing[
-                selectedPriceIndex.value
-            ].discounts.length = Number(discountIndex) + 1;
-            return;
-        }
+    if(priceMaxPax !==0 && priceMaxPax <= currentMaxValue) {
+        dates.value[selectedDateIndex.value].pricing[
+            selectedPriceIndex.value
+        ].discounts[discountIndex].max = priceMaxPax;
+        dates.value[selectedDateIndex.value].pricing[
+            selectedPriceIndex.value
+        ].discounts.length = Number(discountIndex) + 1;
+        return;
     }
+    const addNewDiscount = () => {
+        dates.value[selectedDateIndex.value].pricing[
+            selectedPriceIndex.value
+        ].discounts.push({
+            min: currentMaxValue + 1,
+            max: dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].maxPax ?? null,
+            amount: dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].sellingPrice ?? null,
+        });
+    };
+    const updateNextDiscountMin = () => {
+        if(Number(discountIndex) < dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts.length - 1) {
+            if (currentMaxValue !== 0) {
+                dates.value[selectedDateIndex.value].pricing[
+                    selectedPriceIndex.value
+                ].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
+            }
+        }
+    };
 
     if (discountIndex === 0) {
         dates.value[selectedDateIndex.value].pricing[
             selectedPriceIndex.value
         ].discounts[0].min = 1;
         if (dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts.length === 1) {
-            dates.value[selectedDateIndex.value].pricing[
-                selectedPriceIndex.value
-            ].discounts.push({
-                min: currentMaxValue + 1,
-                max: dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].maxPax ?? null,
-                amount: dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].sellingPrice ?? null,
-            });
+            addNewDiscount();
         } else {
+            updateNextDiscountMin();
+        }
+
+        if(dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts.length > 1 && (dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[discountIndex].max == null || dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[discountIndex].max == '')) {
             dates.value[selectedDateIndex.value].pricing[
                 selectedPriceIndex.value
-            ].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
+            ].discounts[discountIndex].max = dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[discountIndex].min;
         }
         return;
     }
 
     if (currentMaxValue >= currentMinValue) {
         if (dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts.length - 1 === discountIndex) {
-            dates.value[selectedDateIndex.value].pricing[
-                selectedPriceIndex.value
-            ].discounts.push({
-                min: currentMaxValue + 1,
-                max: dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].maxPax ?? null,
-                amount: dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].sellingPrice ?? null,
-            });
+            addNewDiscount();
         } else {
-            dates.value[selectedDateIndex.value].pricing[
-                selectedPriceIndex.value
-            ].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
+            updateNextDiscountMin();
+        }
+    }
+    validateGroupDiscount(discountIndex);
+}
+
+function validateGroupDiscount(
+    discountIndex: string | number,
+): void {
+    const priceElement = { ...dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value] };
+    const discountElement = priceElement.discounts[discountIndex];
+    const sellingPrice = parseFloat(priceElement.sellingPrice);
+    
+    if (
+        (discountElement.max == "" || discountElement.max == null) &&
+        (discountElement.amount == "" || discountElement.amount == null)
+    ) {
+        dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts.splice(discountIndex, 1);
+        return;
+    }
+    if (parseFloat(discountElement.amount) > sellingPrice) {
+        dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[discountIndex].amount =
+            sellingPrice;
+    }
+    if (discountElement.max && discountElement.max <= discountElement.min) {
+        discountElement.max = discountElement.min;
+    }
+    if (discountElement.max == '' || discountElement.max == null) {
+        if (Number(discountIndex) < dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts.length - 1) {
+            dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[discountIndex].max = dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[Number(discountIndex) + 1].min - 1;
+            if (discountElement.max < discountElement.min) {
+                dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[discountIndex].max = discountElement.min + 1;
+            }
         }
     }
 }
-
 
 function priceChange(
     dateIndex: string | number,
@@ -2044,7 +2080,7 @@ const dayNight = ref([
                                     @update:model-value="
                                         calculatePriceDiscount(discountIndex)
                                     "
-                                    autofocus
+                                    v-numericOnly
                                 />
                             </div>
                         </div>
@@ -2069,6 +2105,12 @@ const dayNight = ref([
                                     v-model="discount.amount"
                                     type="number"
                                     min="0"
+                                    @update:model-value="
+                                        validateGroupDiscount(
+                                            discountIndex
+                                        )
+                                    "
+                                    v-numericOnly
                                 />
                             </div>
                         </div>

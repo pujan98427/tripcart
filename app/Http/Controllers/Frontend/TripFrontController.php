@@ -106,6 +106,8 @@ class TripFrontController extends Controller
                 }
             }
             if ($trip) {
+                $trip['description'] = json_encode(app(CustomFormService::class)->decodeDescription($trip['description'], \agency("id"), true));
+                $trip['other_info'] = json_encode(app(CustomFormService::class)->decodeDescription($trip['other_info'], \agency("id"), true));
                 if ((bool) $trip['is_published'] == !$isPreview) {
                     $pagable = $this->redisService->get("$slug-pagable");
                     $seoMetaHeaders = $this->redisService->get("$slug-seo-meta-header");
@@ -129,7 +131,7 @@ class TripFrontController extends Controller
                         ],
                         [
                             'url'   => "$home_page_url/$seo->trip/" ?? 'trip',
-                            'label' => $translations['tour'] ?? 'Tour'
+                            'label' => $seo->trip ?: 'Tour'
                         ],
                         [
                             'url'   => null,
@@ -258,6 +260,13 @@ class TripFrontController extends Controller
                         $this->redisService->set("$slug-custom-tour-tab", $customTabsData);
                         $customTabsData = $this->redisService->get("$slug-custom-tour-tab");
                     }
+
+                    if (!is_null($customTabsData)) {
+                        foreach ($customTabsData as $key => &$value) {
+                            $value = json_encode(app(CustomFormService::class)->decodeDescription($value, \agency("id"), true));
+                        }
+                    }
+
 
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,

@@ -8,6 +8,7 @@ import { onMounted, ref, watch } from "vue";
 import {
     getUserPaymentGateways,
 } from "@/services/payment";
+import { bookingFeeData } from "@/services/payment";
 import { saveManualBooking, getNationalities } from "@/services/booking";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
@@ -19,23 +20,32 @@ import "vue-select/dist/vue-select.css";
 import ValidationError from "@/components/ValidationError.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
+import { useAccountStore } from "@/store/account.store.ts";
 import { useSeoStore } from "@/store/seo.store.ts";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import { fetchBasicTours } from "@/services/trip";
 import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 
+const accountStore = useAccountStore();
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
 
 const router = useRouter();
 const toast = createToaster();
 const nationalities = ref([]);
-const booking_fee = ref<BookingFee>([]);
-const currency = authStore.user.agency.currency;
+const booking_fee = ref<BookingFee>({});
+const currency = accountStore.companyProfile.currency ?? authStore.user.currency;
 const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
 const trips = ref([]);
 const paymentGateways = ref([]);
+
+interface BookingFee {
+    booking_fee_percentage: number;
+    booking_fee_label: string;
+    show_booking_fee: boolean;
+    booking_fee_tooltip: string;
+}
 
 interface Booking {
     trip: {
@@ -44,6 +54,7 @@ interface Booking {
         duration: number;
     };
     note: string;
+    booking_fee: number;
     customer_note: string,
     status: string;
     date: {
@@ -121,6 +132,16 @@ interface BookingValidationErrors {
         vendor?: string[];
         total?: string[];
     };
+    add_ons?: {
+        title?: string[];
+        quantity?: string[];
+        cost?: string[];
+    };
+    rooms?: {
+        title?: string[];
+        quantity?: string[];
+        cost?: string[];
+    };
 }
 
 const statusOptions = ref(["Completed", "Pending", "Partial Paid"]);
@@ -131,6 +152,7 @@ const bookingForm = ref<Booking>({
         slug: "",
         duration: null,
     },
+    booking_fee: 0,
     note: "",
     customer_note: "",
     status: "Completed",
@@ -234,7 +256,15 @@ const calculateTotal = () => {
         });
     }
 
-    bookingForm.value.payment.total = travellers_total + add_ons_total + rooms_total;
+    let total_cost = travellers_total + add_ons_total + rooms_total;
+    
+    // booking fee
+    if(total_cost > 0) {
+        if(booking_fee.value.show_booking_fee && booking_fee.value.booking_fee_percentage > 0) {
+            bookingForm.value.booking_fee = ((booking_fee.value.booking_fee_percentage * total_cost) / 100);
+        }
+        bookingForm.value.payment.total = total_cost + bookingForm.value.booking_fee;
+    }
 }
 
 const fetchTours = async () => {
@@ -301,6 +331,7 @@ onMounted(() => {
     fetchTours();
     fetchPaymentGateways();
     fetchNationalities();
+    fetchBookingFee();
     seoStore.dispatchGetSeoData();
 });
 
@@ -356,6 +387,16 @@ const saveBooking = async () => {
         toast.error("Unable to save booking");
     }
 }
+
+const fetchBookingFee = async (): void => {
+    try {
+        const bookingFeeResponse = await bookingFeeData();
+        booking_fee.value = bookingFeeResponse?.data?.data;
+        calculateTotal();
+    } catch (error) {
+    }
+};
+
 
 </script>
 
@@ -428,7 +469,7 @@ const saveBooking = async () => {
                                             >Booked Date</label
                                             >
                                             <vue-date-picker
-                                                placeholder="select booking dates"
+                                                placeholder="Select booking dates"
                                                 :enable-time-picker="false"
                                                 class="w-full mt-1.5 "
                                                 format="yyyy-MM-dd"
@@ -453,7 +494,7 @@ const saveBooking = async () => {
                                             >Start Date</label
                                             >
                                             <vue-date-picker
-                                                placeholder="select start dates"
+                                                placeholder="Select start dates"
                                                 :enable-time-picker="false"
                                                 class="w-full mt-1.5"
                                                 v-model="bookingForm.date.start"
@@ -478,7 +519,7 @@ const saveBooking = async () => {
                                             >End Date</label
                                             >
                                             <vue-date-picker
-                                                placeholder="select end dates"
+                                                placeholder="Select end dates"
                                                 :enable-time-picker="false"
                                                 class="w-full mt-1.5"
                                                 v-model="bookingForm.date.end"
@@ -588,7 +629,7 @@ const saveBooking = async () => {
                                                 <div
                                                     class="flex gap-4 md:flex-row flex-col md:items-center mt-3"
                                                 >
-                                                    <div>
+                                                    <div class="self-start">
                                                         <v-select
                                                             v-model="
                                                                 traveller.honorific
@@ -799,7 +840,7 @@ const saveBooking = async () => {
                                 </div>
 
                                 <!-- Add-ons Details -->
-                                <div class="mt-8" v-if="add_ons.length > 0">
+                                <div class="mt-8">
                                     <h3 class="text-xl">Add-ons Details</h3>
                                    
                                     <div
@@ -837,23 +878,24 @@ const saveBooking = async () => {
                                                 </th>
                                             </tr>
                                             </thead>
-                                            <tbody class="w-full">
+                                            <tbody class="w-full" v-if="add_ons.length > 0">
                                             <template
                                                 v-for="(
                                                         add_on, index
                                                     ) in add_ons"
+                                                :key="index"
                                             >
                                                 <tr
                                                     class="even:bg-base-10  odd:rounded-lg rounded-2xl border-b border-base-20 last:border-b-0"
                                                 >
                                                     <td
-                                                        class="px-4 py-4 font-medium whitespace-nowrap text-sm text-center text-base-90 w-40px]"
+                                                        class="px-4 py-4 font-medium whitespace-nowrap text-sm text-center text-base-90 w-40px] align-top"
                                                     >
-                                                        {{ index + 1 }}.
+                                                        <span class="block mt-[18px]">{{ index + 1 }}.</span>
                                                     </td>
 
                                                     <td
-                                                        class="px-4 py-4  min-w-[200px] w-full text-base-100"
+                                                        class="px-4 py-4  min-w-[200px] w-full text-base-100 align-top"
                                                     >
                                                         <Input
                                                             placeholder="Title"
@@ -864,14 +906,14 @@ const saveBooking = async () => {
                                                         <ValidationError
                                                             :errors="
                                                                 bookingFormValidationError[
-                                                                    `booking.add_ons.list.${index}.title`
+                                                                    `add_ons.${index}.title`
                                                                 ]
                                                             "
                                                         />
                                                     </td>
 
                                                     <td
-                                                        class="px-4 py-4  min-w-[115px] text-base-100"
+                                                        class="px-4 py-4  min-w-[115px] text-base-100  align-top"
                                                     >
                                                         <Input
                                                             placeholder="Qty"
@@ -884,14 +926,14 @@ const saveBooking = async () => {
                                                         <ValidationError
                                                             :errors="
                                                                 bookingFormValidationError[
-                                                                    `booking.add_ons.list.${index}.quantity`
+                                                                    `add_ons.${index}.quantity`
                                                                 ]
                                                             "
                                                         />
                                                     </td>
 
                                                     <td
-                                                        class="px-4 py-4  text-center min-w-[115px] text-base-70"
+                                                        class="px-4 py-4 text-left min-w-[115px] text-base-70 align-top"
                                                     >
                                                         <Input
                                                             placeholder="Cost"
@@ -904,14 +946,14 @@ const saveBooking = async () => {
                                                         <ValidationError
                                                             :errors="
                                                                 bookingFormValidationError[
-                                                                    `booking.add_ons.list.${index}.cost`
+                                                                    `add_ons.${index}.cost`
                                                                 ]
                                                             "
                                                         />
                                                     </td>
                                                     
-                                                    <td class="text-center px-4 py-4 min-w-[75px]">
-                                                        <span class="inline-flex cursor-pointer text-alert-red"  @click="deleteRow('add_on', index)"><DeleteSvg /></span>
+                                                    <td class="text-center px-4 py-4 min-w-[75px] align-top">
+                                                        <span class="inline-flex cursor-pointer text-alert-red mt-[18px]"  @click="deleteRow('add_on', index)"><DeleteSvg /></span>
                                                     </td>
                                                 </tr>
                                             
@@ -925,7 +967,7 @@ const saveBooking = async () => {
                                 </div>
 
                                 <!-- Room Details -->
-                                <div class="mt-8" v-if="rooms.length > 0">
+                                <div class="mt-8">
                                     <h3 class="text-xl">Rooms Details</h3>
 
                                     <div
@@ -963,21 +1005,22 @@ const saveBooking = async () => {
                                                 </th>
                                             </tr>
                                             </thead>
-                                            <tbody class="w-full">
+                                            <tbody class="w-full" v-if="rooms.length > 0">
                                             <template
                                                 v-for="(room, index) in rooms"
+                                                :key="index"
                                             >
                                                 <tr
                                                     class="even:bg-base-10  odd:rounded-lg rounded-2xl border-b border-base-20 last:border-b-0"
                                                 >
                                                     <td
-                                                        class="px-4 py-4 font-medium whitespace-nowrap text-center text-sm text-base-90 w-[40px]"
+                                                        class="px-4 py-4 font-medium whitespace-nowrap text-center text-sm text-base-90 w-[40px] align-top"
                                                     >
-                                                        {{ index + 1 }}.
+                                                        <span class="block mt-[18px]">{{ index + 1 }}.</span>
                                                     </td>
 
                                                     <td
-                                                        class="px-4 py-4  min-w-[200px] w-full text-base-100"
+                                                        class="align-top px-4 py-4  min-w-[200px] w-full text-base-100"
                                                     >
                                                         <Input
                                                             placeholder="Title"
@@ -988,14 +1031,14 @@ const saveBooking = async () => {
                                                         <ValidationError
                                                             :errors="
                                                                 bookingFormValidationError[
-                                                                    `booking.rooms.list.${index}.title`
+                                                                    `rooms.${index}.title`
                                                                 ]
                                                             "
                                                         />
                                                     </td>
 
                                                     <td
-                                                        class="px-4 py-4  min-w-[115px] text-base-100"
+                                                        class="px-4 py-4 min-w-[115px] text-base-100 align-top"
                                                     >
                                                         <Input
                                                             placeholder="Qty"
@@ -1008,14 +1051,14 @@ const saveBooking = async () => {
                                                         <ValidationError
                                                             :errors="
                                                                 bookingFormValidationError[
-                                                                    `booking.rooms.list.${index}.quantity`
+                                                                    `rooms.${index}.quantity`
                                                                 ]
                                                             "
                                                         />
                                                     </td>
 
                                                     <td
-                                                        class="px-4 py-4 text-center min-w-[115px] text-base-70"
+                                                        class="px-4 py-4 text-left min-w-[115px] text-base-70 align-top"
                                                     >
                                                         <Input
                                                             placeholder="Cost"
@@ -1028,13 +1071,13 @@ const saveBooking = async () => {
                                                         <ValidationError
                                                             :errors="
                                                                 bookingFormValidationError[
-                                                                    `booking.rooms.list.${index}.cost`
+                                                                    `rooms.${index}.cost`
                                                                 ]
                                                             "
                                                         />
                                                     </td>
-                                                    <td class="text-center px-4 py-4 min-w-[75px]">
-                                                        <span class="inline-flex cursor-pointer text-alert-red" @click="deleteRow('room', index)"><DeleteSvg /></span>
+                                                    <td class="text-center px-4 py-4 min-w-[75px] align-top">
+                                                        <span class="inline-flex cursor-pointer text-alert-red mt-[18px]" @click="deleteRow('room', index)"><DeleteSvg /></span>
                                                     </td>
                                                 </tr>
                                             </template>
@@ -1302,11 +1345,10 @@ const saveBooking = async () => {
                                                 <p v-for="(room, index) in rooms" :key="index"
                                                 class="flex justify-between  text-base-100">
                                                     <span class="block mt-1 flex-1 text-sm text-[rgb(var(--base-color-70))]">
-                                                    {{ room.quantity }}
-                                                    {{ room.title }} x
+                                                    {{ room.title }}: {{ room.quantity }} x
                                                     {{ currency }}{{ room.cost }}
                                                     </span>
-                                                    <strong class="font-semibold text-base-100">
+                                                    <strong class="font-semibold text-base-100 text-sm">
                                                         {{ currency }}{{ room.cost * room.quantity }}
                                                     </strong>
                                                 </p>
@@ -1317,7 +1359,7 @@ const saveBooking = async () => {
                                                 <div v-if="add_ons.length">
                                                     <p class="text-base-100">
                                                         <label class="text-sm block font-semibold">
-                                                            Add-ons
+                                                            Add-ons:
                                                         </label>
                                                         <div v-for="(add_on, index) in add_ons" :key="index"
                                                             class="flex justify-between items-center gap-4">
@@ -1333,11 +1375,11 @@ const saveBooking = async () => {
                                                 </div>
 
                                                 <!-- Booking Fee Section -->
-                                                <div v-if="booking_fee && booking_fee.show_booking_fee" class="flex items-center justify-between">
+                                                <div v-if="bookingForm.booking_fee && booking_fee && booking_fee.show_booking_fee && booking_fee.booking_fee_percentage > 0" class="flex items-center justify-between">
                                                     <span class="inline-flex gap-2 text-sm text-[rgb(var(--base-color-70))]">
-                                                    {{ booking_fee.label }}
+                                                    {{ booking_fee.booking_fee_label }}
                                                         <span
-                                                        v-if="booking_fee.tooltip"
+                                                        v-if="booking_fee.booking_fee_tooltip"
                                                         class="cursor-pointer text-[rgb(var(--base-color-50))] group relative"
                                                         >
                                                         <HelpToolSvg />
@@ -1346,13 +1388,13 @@ const saveBooking = async () => {
                                                             >
                                                             <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-base-90"></span>
                                                                 <span>
-                                                                {{ booking_fee.tooltip }}
+                                                                {{ booking_fee.booking_fee_tooltip }}
                                                             </span>
                                                             </span>
                                                         </span>
                                                     </span>
                                                     <strong class="font-semibold text-base-100 text-sm">
-                                                        {{ currency }}{{ booking_fee.amount }}
+                                                        {{ currency }}{{ bookingForm.booking_fee }}
                                                     </strong>
                                                 </div>
 
@@ -1386,10 +1428,10 @@ const saveBooking = async () => {
                                         class="text-base-100 font-semibold mt-2"
                                     >
                                     <!-- Make completed as default value -->
-                                        <label for="status" class="text-sm font-semibold my-4 block">Status:</label>
+                                        <label for="status" class="font-semibold my-4 block">Booking Status:</label>
                                         <v-select
                                             v-model="bookingForm.status"
-                                            class="  w-full payment-status"
+                                            class="  w-full payment-status text-sm"
                                             :options="statusOptions"
                                             clearable
                                             label="status"

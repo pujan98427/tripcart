@@ -89,7 +89,7 @@ const updateCustomTourSetting = async (payload:any) => {
         tripStore.markTripAsSaved();
         if(!is_updated){
             checkIfTripExists(generalTrip.value.slug);
-        }        
+        }
     } catch (error) {
         isCatchError=true
         toast.error("Unable to save custom tour setting");
@@ -111,7 +111,7 @@ watch(
     generalTrip,
     () => {
         emitEvent("trip-detail-event-handler",{
-            type: "custom-tour-setting", 
+            type: "custom-tour-setting",
             blocks: generalTrip.value?.custom_tour_setting?.[currentSection.value]?.blocks,
             sectionTitle: currentSection.value
         });
@@ -127,7 +127,7 @@ watch(
     },
     { deep: true }
 );
-const selectedEditorTools = getAllTools();
+const selectedEditorTools = getAllTools(["nestedList"]);
 </script>
 <template>
     <div v-if="!loading">
@@ -137,6 +137,7 @@ const selectedEditorTools = getAllTools();
           @save-note="saveNote"
           :tools="selectedEditorTools"
           :galleryImageTool="true"
+          :reusableBlock="true"
         />
 
     </div>
