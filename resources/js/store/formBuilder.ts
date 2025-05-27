@@ -62,12 +62,16 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
     }
 
     function isImmutableColumn(column) {
-        return column.fields.some(field => field.isImmutable) || column.fields.length == 0;
+        // Find the row containing this column
+        const row = formRows.value.find(r => r.columns.some(col => col.id === column.id));
+        // Check if column has immutable fields
+        const hasImmutableFields = column.fields.some(field => field.isImmutable);
+        // Check if this is the only column in the row and it's empty
+        const isOnlyEmptyColumn = row && row.columns.length === 1 && column.fields.length === 0;
+        
+        return hasImmutableFields || isOnlyEmptyColumn;
     }
 
-    function isImmutableField(field) {
-        return field?.isImmutable??false;
-    }
     
 
     function cloneRow(rowId) {
@@ -204,7 +208,6 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         addRow,
         isImmutableRow,
         isImmutableColumn,
-        isImmutableField,
         deleteRow,
         cloneRow,
         addColumn,
