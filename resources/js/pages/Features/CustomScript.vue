@@ -24,6 +24,7 @@ const custom_script = ref({
     header: "",
     body: "",
     footer: "",
+    google_scripts: "",
 });
 
 const enabledFeatures = ref({
@@ -128,6 +129,21 @@ async function addCustomScripts() {
                                 <SwitchToggle v-model="enabledFeatures.jquery" />
                             </div>
                         </div>
+                            <div class="">
+                                <label
+                                    class="text-sm font-semibold text-base-100"
+                                    >Google Search Console HTML Tag</label
+                                >
+                                <textarea
+                                    v-model="custom_script.google_scripts"
+                                    class="mt-1.5 w-full h-32 border border-base-30 rounded p-4 min-h-[164px]"
+                                    placeholder="Custom Scripts/Tags in head tag">
+                                
+                                </textarea>
+                                <span class="text-sm block mt-1">Example code: <code class="bg-base-20 ml-2 text-base-100 px-2 py-2
+                                    text-sm font-mono"
+                                    >&lt;meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" /&gt;</code></span>
+                            </div>
                             <div class="">
                                 <label
                                     class="text-sm font-semibold text-base-100"
