@@ -123,7 +123,6 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Duration', 'English' => 'Duration', 'Spanish' => 'Duración', 'German' => 'Dauer', 'French' => 'Durée', 'Japanese' => '期間'),
                 array('string' => 'Starts on', 'English' => 'Starts on', 'Spanish' => 'Comienza el', 'German' => 'Beginnt am', 'French' => 'Commence le ', 'Japanese' => '開始日'),
                 array('string' => 'Ends on', 'English' => 'Ends on', 'Spanish' => 'Termina el', 'German' => 'Endet am', 'French' => 'Finit le ', 'Japanese' => '終了日'),
-                array('string' => 'No. of Travellers', 'English' => 'No. of Travellers', 'Spanish' => 'Nº de Viajeros', 'German' => 'Anzahl der Reisenden', 'French' => 'Nombre de voyageurs', 'Japanese' => '旅行者数'),
                 array('string' => 'Price Details', 'English' => 'Price Details', 'Spanish' => 'Detalles de precio', 'German' => 'Preisdetails', 'French' => 'Détails du prix', 'Japanese' => '価格詳細'),
                 array('string' => 'Traveller(s)', 'English' => 'Traveller(s)', 'Spanish' => 'Viajero(s)', 'German' => 'Reisender(in)', 'French' => 'Voyageur(s)', 'Japanese' => '旅行者(s)'),
                 array('string' => 'Total', 'English' => 'Total', 'Spanish' => 'Total', 'German' => 'Gesamtbetrag', 'French' => 'Total', 'Japanese' => '合計'),
@@ -284,6 +283,7 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Adult', 'English' => 'Adult', 'Spanish' => 'Adulto', 'German' => 'Erwachsene', 'French' => 'Adulte', 'Japanese' => '大人'),
                 array('string' => 'Child', 'English' => 'Child', 'Spanish' => 'Niño', 'German' => 'Kind', 'French' => 'Enfant', 'Japanese' => '子供'),
                 array('string' => 'Please select at least 1 traveller.', 'English' => 'Please select at least 1 traveller.', 'Spanish' => 'Por favor, seleccione al menos 1 viajero.', 'German' => 'Bitte wählen Sie mindestens 1 Reisende aus.', 'French' => 'Veuillez sélectionner au moins 1 voyageur.', 'Japanese' => '少なくとも1人の旅行者を選択してください。'),
+                array('string' => 'No. of', 'English' => 'No. of', 'Spanish' => 'Nº de', 'German' => 'Anzahl', 'French' => 'Nombre de', 'Japanese' => '数'),
             );
         foreach ($translations as $translation) {
             // check if the translation already exists on character by character basis
