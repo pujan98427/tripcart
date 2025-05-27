@@ -9,7 +9,7 @@
 
     <div class="my-10 md:my-20">
         <div class="max-w-[547px] w-full px-4 rounded-lg mx-auto">
-            <h2 class="text-tc_2xl ">Log into Your Account</h2>
+            <h1 class="text-tc_2xl">Log into Your Account</h1>
             <div class="border-t border-[rgb(var(--base-color-20))] mt-4 mb-6"></div>
             <form class="" id="loginForm" method="POST">
                 @csrf
