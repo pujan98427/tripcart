@@ -91,6 +91,7 @@ class FeatureController extends Controller
                 'custom_scripts_header' => json_encode($request->custom_script['header']),
                 'custom_scripts_body' => json_encode($request->custom_script['body']),
                 'custom_scripts_footer' => json_encode($request->custom_script['footer']),
+                'google_scripts' => json_encode($request->custom_script['google_scripts']),
             ]);
         }
 
