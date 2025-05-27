@@ -1303,12 +1303,14 @@ if (!function_exists('getSetting')) {
 if (!function_exists('mapCustomTravellerInfo')) {
     function mapCustomTravellerInfo($travellerInfo) {
         $travellerType = $travellerInfo['traveller_type'] ?? null;
+        $agencyID = $travellerInfo['agency_id'] ?? null;
+        if(!$agencyID) return null;
         $traveller = array_diff_key($travellerInfo, array_flip(['traveller_type', 'category']));
         if (empty($traveller)) return null;
 
         $travellerFields = match ($travellerType) {
-            'lead_traveller' => CheckoutFormTraveler::agency()->leadTraveller()->first(),
-            'additional_traveller' => CheckoutFormTraveler::agency()->additionalTraveller()->first(),
+            'lead_traveller' => CheckoutFormTraveler::where(['agency_id' => $agencyID])->leadTraveller()->first(),
+            'additional_traveller' => CheckoutFormTraveler::where(['agency_id' => $agencyID])->additionalTraveller()->first(),
             default => null,
         };
 

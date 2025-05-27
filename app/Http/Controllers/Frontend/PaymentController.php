@@ -220,10 +220,8 @@ class PaymentController extends Controller
                     }
                 }
                 $this->makeClientUser($booking);
-                $isCustomTraveller = $this->isCustomTraveller($booking);
                 return view('frontend.payment.success', [
                     'payment'          => $paymentDetail,
-                    'isCustomTraveller' => $isCustomTraveller,
                     'booking'          => $booking,
                     'paymentProcessor' => $paymentLabel,
                     'endsOn'           => $endsOn,
@@ -246,11 +244,6 @@ class PaymentController extends Controller
             Log::error("Error in success page", ['error' => $e->getMessage()]);
             return redirect()->to(route('payments.fail', ['booking' => $booking]));
         }
-    }
-
-    private function isCustomTraveller(Booking $booking): bool
-    {
-        return $booking->travellers->isNotEmpty() && $booking->travellers->first()->is_dynamic_traveller;
     }
 
     private function makeClientUser($booking = [])

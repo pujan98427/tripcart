@@ -288,6 +288,58 @@
                 @endif
             </div>
             @endif
+            @if (isset($traveller->is_dynamic_traveller) && $traveller->is_dynamic_traveller)
+                @php
+                    $otherInfo = mapCustomTravellerInfo($traveller->other_info) ?? [];
+                @endphp
+                @foreach ($otherInfo as $group)
+                    <div>
+                        @if (!isset($group['groupLabel']) || empty($group['groupLabel']))
+                        @foreach ($group['columns'] as $column)
+                            @foreach ($column['fields'] as $field)
+                                <div>
+                                    @if (isset($field['label']))
+                                        <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                            {{ $field['label'] }}:
+                                        </span>
+                                    @endif
+                                    <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                        {{ $field['value'] }}
+                                    </strong>
+                                </div>
+                            @endforeach
+                        @endforeach
+                        @endif
+                    </div>
+                @endforeach
+            @endif
+        </div>
+        <div class="mt-6">
+            @if (isset($traveller->is_dynamic_traveller) && $traveller->is_dynamic_traveller)
+                @foreach ($otherInfo as $group)
+                    @if (isset($group['groupLabel']) && !empty($group['groupLabel']))
+                        <span class="text-tc_sm text-[rgb(var(--base-color-100))] font-semibold">
+                            {{ $group['groupLabel'] }}
+                        </span>
+                        <div class="grid grid-cols-2 gap-6 mt-2">
+                            @foreach ($group['columns'] as $column)
+                                @foreach ($column['fields'] as $field)
+                                    <div>
+                                        @if (isset($field['label']))
+                                            <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                                {{ $field['label'] }}:
+                                            </span>
+                                        @endif
+                                        <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                            {{ $field['value'] }}
+                                        </strong>
+                                    </div>
+                                @endforeach
+                            @endforeach
+                        </div>
+                    @endif
+                @endforeach
+            @endif
         </div>
         <div class="border-b border-base-30 my-6"></div>
     @endforeach

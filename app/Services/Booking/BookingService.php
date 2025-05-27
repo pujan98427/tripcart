@@ -206,7 +206,7 @@ class BookingService extends SetterService
                         array_filter(array_diff_key($traveller, array_flip(['honorific', 'name', 'firstName', 'lastName', 'email', 'phone', 'dob', 'nationality'])), function($value) {
                             return !is_null($value) && $value !== '';
                         }),
-                        ['traveller_type' => $key === 0 ? 'lead_traveller' : 'additional_traveller']
+                        ['traveller_type' => $key === 0 ? 'lead_traveller' : 'additional_traveller','agency_id' => $booking->agency_id]
                     )
                 ]);
             } else {

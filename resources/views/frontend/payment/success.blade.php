@@ -521,7 +521,7 @@
                                 </div>
                                 @endif
 
-                                @if (isset($isCustomTraveller) && $isCustomTraveller)
+                                @if (isset($traveller->is_dynamic_traveller) && $traveller->is_dynamic_traveller)
                                     @php
                                         $otherInfo = mapCustomTravellerInfo($traveller->other_info) ?? [];
                                     @endphp
@@ -548,10 +548,7 @@
                                 @endif
                             </div>
                             <div class="mt-6">
-                                @if (isset($isCustomTraveller) && $isCustomTraveller)
-                                    @php
-                                        $otherInfo = mapCustomTravellerInfo($traveller->other_info) ?? [];
-                                    @endphp
+                                @if (isset($traveller->is_dynamic_traveller) && $traveller->is_dynamic_traveller)
                                     @foreach ($otherInfo as $group)
                                         @if (isset($group['groupLabel']) && !empty($group['groupLabel']))
                                             <span class="text-tc_sm text-[rgb(var(--base-color-100))] font-semibold">
