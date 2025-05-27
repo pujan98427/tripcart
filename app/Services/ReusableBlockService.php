@@ -16,7 +16,7 @@ class ReusableBlockService
         if (empty($block)) {
             return $block;
         }
-        if (!is_object($block) || empty((array)$block)) {
+        if (!is_object($block) || empty((array)$block) || !isset($block->data?->id)) {
             return $block;
         }
 

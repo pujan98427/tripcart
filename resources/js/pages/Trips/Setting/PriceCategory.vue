@@ -82,7 +82,7 @@ async function fetchPriceCategories(): void {
         const response = await getPriceCategory();
         sortCategories(response.data.data);
         isLoading.value = false;
-        useTrip.fetchCategories();
+        useTrip.fetchCategories(true);
     } catch (error) {
         toast.warning("Unable to fetch price categories");
     }
