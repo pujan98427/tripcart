@@ -675,7 +675,7 @@ function updateAgeRange(count: string, index: number): void {
     }
 }
 
-const selectedEditorTools = getAllTools();
+const selectedEditorTools = getAllTools(["nestedList"]);
 
 
 </script>
@@ -1248,7 +1248,7 @@ const selectedEditorTools = getAllTools();
                                 class="w-full text-[12px] font-medium"
                                 clearable
                                 multiple
-                                placeholder="Select Custom Category"
+                                placeholder="Select Custom Filter"
                                 selectOnTab
                             >
                                 <template v-slot:no-options>
@@ -1258,11 +1258,11 @@ const selectedEditorTools = getAllTools();
                                     <input
                                         v-bind="attributes"
                                         v-on="events"
-                                        placeholder="Tour Category"
+                                        placeholder="Tour Custom Filter"
                                         class="vs__search !bg-white"
                                     />
                                 </template>
-                               
+
                             </v-select>
                             <ValidationError
                                 :errors="validationErrors.custom_category"
@@ -1396,6 +1396,7 @@ const selectedEditorTools = getAllTools();
                 @save-note="saveNote"
                 :tools="selectedEditorTools"
                 :galleryImageTool="true"
+                :reusableBlock="true"
             />
         </div>
         <ValidationError :errors="validationErrors.description" />

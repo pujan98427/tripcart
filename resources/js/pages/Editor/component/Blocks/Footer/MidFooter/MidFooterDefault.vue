@@ -59,141 +59,550 @@ const shouldApplyGridClass = computed(() => {
 });
 
 const styles = reactive<Styles>({
-    backgroundColor: props.style_settings && props.style_settings[0] && props.style_settings[0].value ? hexToRgb(props.style_settings[0].value) : "rgb(16,31,55)",
-    textColor: props.style_settings && props.style_settings[1] && props.style_settings[1].value ? hexToRgb(props.style_settings[1].value) : "rgb(255,255,255)",
-    footerMenuFontSize: props.style_settings && props.style_settings[2] && props.style_settings[2].options?props.style_settings[2].options['menu'].value+'px':'16px',
-
+    backgroundColor:
+        props.style_settings &&
+        props.style_settings[0] &&
+        props.style_settings[0].value
+            ? hexToRgb(props.style_settings[0].value)
+            : "rgb(16,31,55)",
+    textColor:
+        props.style_settings &&
+        props.style_settings[1] &&
+        props.style_settings[1].value
+            ? hexToRgb(props.style_settings[1].value)
+            : "rgb(255,255,255)",
+    footerMenuFontSize:
+        props.style_settings &&
+        props.style_settings[2] &&
+        props.style_settings[2].options
+            ? props.style_settings[2].options["menu"].value + "px"
+            : "16px",
 });
 
-watch( props, () => {
-    styles.footerMenuFontSize = props.style_settings && props.style_settings[2] && props.style_settings[2].options?props.style_settings[2].options['menu'].value+'px':'16px';
-    styles.backgroundColor = props.style_settings && props.style_settings[0] && props.style_settings[0].value ? hexToRgb(props.style_settings[0].value) : "rgb(16,31,55)";
-    styles.textColor = props.style_settings && props.style_settings[1] && props.style_settings[1].value ? hexToRgb(props.style_settings[1].value) : "rgb(255,255,255)";
-}, { deep: true });
+watch(
+    props,
+    () => {
+        styles.footerMenuFontSize =
+            props.style_settings &&
+            props.style_settings[2] &&
+            props.style_settings[2].options
+                ? props.style_settings[2].options["menu"].value + "px"
+                : "16px";
+        styles.backgroundColor =
+            props.style_settings &&
+            props.style_settings[0] &&
+            props.style_settings[0].value
+                ? hexToRgb(props.style_settings[0].value)
+                : "rgb(16,31,55)";
+        styles.textColor =
+            props.style_settings &&
+            props.style_settings[1] &&
+            props.style_settings[1].value
+                ? hexToRgb(props.style_settings[1].value)
+                : "rgb(255,255,255)";
+    },
+    { deep: true },
+);
 </script>
 <template>
     <component :is="'style'">
-        {{ props.style_settings[3]?props.style_settings[3].value:'' }}
-        .mid-footer{
-            --footerTextColor: {{ styles.textColor }};
-            --footerBgColor: {{ styles.backgroundColor }};
-            --logoMaxWidth: {{ props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:'120' }}px;
-            --footerMenuFontSize: {{ styles.footerMenuFontSize }}
+        {{ props.style_settings[3] ? props.style_settings[3].value : "" }}
+        .mid-footer{ --footerTextColor: {{ styles.textColor }}; --footerBgColor:
+        {{ styles.backgroundColor }}; --logoMaxWidth:
+        {{
+            props.layout_settings &&
+            props.layout_settings[2] &&
+            props.layout_settings[2].value
+                ? props.layout_settings[2].value
+                : "120"
+        }}px; --footerMenuFontSize: {{ styles.footerMenuFontSize }}
         }
     </component>
 
-    <div class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer relative" 
-            v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image) || 
-            (props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value) || 
-            props.layout_settings && props.layout_settings[4] && props.layout_settings[4].features && props.layout_settings[4].features.length >0 ||
-            props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id ||
-            props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id ||
-            props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id ||
-            props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id ||
-            (props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0] && props.layout_settings[11].fields[0].value) || (props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1] && props.layout_settings[11].fields[1].features.length)
-            ||(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0] && props.layout_settings[10].fields[0].value) || (props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1] && $props.layout_settings[10].fields[1].features.length)
-            || (props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1] && props.layout_settings[9].fields[1].value && props.layout_settings[9].fields[0].value==true) || (builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].value.length)">
+    <div
+        class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer relative"
+        v-if="
+            (props.layout_settings &&
+                props.layout_settings[0] &&
+                props.layout_settings[0].value == true &&
+                props.layout_settings[1] &&
+                props.layout_settings[1].options &&
+                props.layout_settings[1].options.image) ||
+            (props.layout_settings &&
+                props.layout_settings[3] &&
+                props.layout_settings[3].value) ||
+            (props.layout_settings &&
+                props.layout_settings[4] &&
+                props.layout_settings[4].features ) ||
+            (props.layout_settings &&
+                props.layout_settings[5] &&
+                props.layout_settings[5].menu_id) ||
+            (props.layout_settings &&
+                props.layout_settings[6] &&
+                props.layout_settings[6].menu_id) ||
+            (props.layout_settings &&
+                props.layout_settings[7] &&
+                props.layout_settings[7].menu_id) ||
+            (props.layout_settings &&
+                props.layout_settings[8] &&
+                props.layout_settings[8].menu_id) ||
+            (props.layout_settings &&
+                props.layout_settings[11] &&
+                props.layout_settings[11].fields &&
+                props.layout_settings[11].fields[0] &&
+                props.layout_settings[11].fields[0].value) ||
+            (props.layout_settings &&
+                props.layout_settings[11] &&
+                props.layout_settings[11].fields &&
+                props.layout_settings[11].fields[1] &&
+                props.layout_settings[11].fields[1].features ) ||
+            (props.layout_settings &&
+                props.layout_settings[10] &&
+                props.layout_settings[10].fields &&
+                props.layout_settings[10].fields[0] &&
+                props.layout_settings[10].fields[0].value) ||
+            (props.layout_settings &&
+                props.layout_settings[10] &&
+                props.layout_settings[10].fields &&
+                props.layout_settings[10].fields[1] &&
+                props.layout_settings[10].fields[1].features ) ||
+            (props.layout_settings &&
+                props.layout_settings[9] &&
+                props.layout_settings[9].fields &&
+                props.layout_settings[9].fields[1] &&
+                props.layout_settings[9].fields[1].value &&
+                props.layout_settings[9].fields[0].value == true) ||
+            (builderStore.userBlockLayouts[0].layout_settings &&
+                builderStore.userBlockLayouts[0].layout_settings[10] &&
+                builderStore.userBlockLayouts[0].layout_settings[10].value)
+        "
+    >
         <div class="container-1320 mx-auto">
-            <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))]    py-16"
-            :class="shouldApplyGridClass ? 'md:grid-cols-[400px,repeat(auto-fit,_minmax(180px,_1fr))]':''">
+            <div
+                class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16"
+                :class="
+                    shouldApplyGridClass
+                        ? 'md:grid-cols-[400px,repeat(auto-fit,_minmax(180px,_1fr))]'
+                        : ''
+                "
+                v-if="
+                            props.layout_settings &&
+                            props.layout_settings[0] &&
+                            props.layout_settings[0].value == true || props.layout_settings &&
+                                props.layout_settings[3] &&
+                                props.layout_settings[3].value ||  props.layout_settings &&
+                            props.layout_settings[4] &&
+                            props.layout_settings[4].features &&
+                            props.layout_settings[4].features.length > 0 ||  props.layout_settings &&
+                        props.layout_settings[5] &&
+                        props.layout_settings[5].menu_id || props.layout_settings &&
+                        props.layout_settings[6] &&
+                        props.layout_settings[6].menu_id ||  props.layout_settings &&
+                        props.layout_settings[7] &&
+                        props.layout_settings[7].menu_id ||  props.layout_settings &&
+                        props.layout_settings[8] &&
+                        props.layout_settings[8].menu_id
+                        "
+             
+            >
                 <!-- column 1 -->
-                <div class="space-y-6 widget ">
-                    <div class="" v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)">
+                <div class="space-y-6 widget"  v-if="
+                            props.layout_settings &&
+                            props.layout_settings[0] &&
+                            props.layout_settings[0].value == true || props.layout_settings &&
+                                props.layout_settings[3] &&
+                                props.layout_settings[3].value ||  props.layout_settings &&
+                            props.layout_settings[4] &&
+                            props.layout_settings[4].features &&
+                            props.layout_settings[4].features.length > 0
+                        " >
+                    <div
+                        class="space-y-2"
+                        v-if="
+                            props.layout_settings &&
+                            props.layout_settings[0] &&
+                            props.layout_settings[0].value == true || props.layout_settings &&
+                                props.layout_settings[3] &&
+                                props.layout_settings[3].value 
+                        "
+                    >
                         <figure class="site-logo">
-                            <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="javascript:void(0);" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value" >
+                            <a
+                                class="inline-block no-underline max-w-[var(--logoMaxWidth)]"
+                                href="javascript:void(0);"
+                                v-if="
+                                    props.layout_settings &&
+                                    props.layout_settings[1] &&
+                                    props.layout_settings[1].options &&
+                                    props.layout_settings[1].options.image &&
+                                    props.layout_settings[1].options.image.value
+                                "
+                            >
                                 <img
                                     alt=" Logo"
-                                    class="mx-auto "
-                                    :src="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value ?props.layout_settings[1].options.image.value.path:null"
+                                    class="mx-auto"
+                                    :src="
+                                        props.layout_settings &&
+                                        props.layout_settings[1] &&
+                                        props.layout_settings[1].options &&
+                                        props.layout_settings[1].options
+                                            .image &&
+                                        props.layout_settings[1].options.image
+                                            .value
+                                            ? props.layout_settings[1].options
+                                                  .image.value.path
+                                            : null
+                                    "
                                 />
                             </a>
                             <template v-else>
-                                <a href="javascript:void(0);" class="inline-block no-underline max-w-[var(--logoMaxWidth)]" v-if="builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[0] && builderStore.userBlockLayouts[0].layout_settings[0].options && builderStore.userBlockLayouts[0].layout_settings[0].options.image && builderStore.userBlockLayouts[0].layout_settings[0].options.image.value">
+                                <a
+                                    href="javascript:void(0);"
+                                    class="inline-block no-underline max-w-[var(--logoMaxWidth)]"
+                                    v-if="
+                                        builderStore.userBlockLayouts[0]
+                                            .layout_settings &&
+                                        builderStore.userBlockLayouts[0]
+                                            .layout_settings[0] &&
+                                        builderStore.userBlockLayouts[0]
+                                            .layout_settings[0].options &&
+                                        builderStore.userBlockLayouts[0]
+                                            .layout_settings[0].options.image &&
+                                        builderStore.userBlockLayouts[0]
+                                            .layout_settings[0].options.image
+                                            .value
+                                    "
+                                >
                                     <img
                                         alt=" Logo"
-                                        class="mx-auto "
-                                        :src="builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[0] && builderStore.userBlockLayouts[0].layout_settings[0].options && builderStore.userBlockLayouts[0].layout_settings[0].options.image && builderStore.userBlockLayouts[0].layout_settings[0].options.image.value ?builderStore.userBlockLayouts[0].layout_settings[0].options.image.value.path:null"
+                                        class="mx-auto"
+                                        :src="
+                                            builderStore.userBlockLayouts[0]
+                                                .layout_settings &&
+                                            builderStore.userBlockLayouts[0]
+                                                .layout_settings[0] &&
+                                            builderStore.userBlockLayouts[0]
+                                                .layout_settings[0].options &&
+                                            builderStore.userBlockLayouts[0]
+                                                .layout_settings[0].options
+                                                .image &&
+                                            builderStore.userBlockLayouts[0]
+                                                .layout_settings[0].options
+                                                .image.value
+                                                ? builderStore
+                                                      .userBlockLayouts[0]
+                                                      .layout_settings[0]
+                                                      .options.image.value.path
+                                                : null
+                                        "
                                     />
                                 </a>
                             </template>
                         </figure>
-                        <p class="mt-2 logo-description" v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value">{{ props.layout_settings[3].value }}</p>
-
+                        <p
+                            class=" logo-description"
+                            v-if="
+                                props.layout_settings &&
+                                props.layout_settings[3] &&
+                                props.layout_settings[3].value
+                            "
+                        >
+                            {{ props.layout_settings[3].value }}
+                        </p>
                     </div>
 
-                    <div class="space-y-5" v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].features && props.layout_settings[4].features.length >0">
+                    <div
+                        class="space-y-5"
+                        v-if="
+                            props.layout_settings &&
+                            props.layout_settings[4] &&
+                            props.layout_settings[4].features &&
+                            props.layout_settings[4].features.length > 0
+                        "
+                    >
                         <div
-                            class="flex items-baseline gap-2 text-tc_sm  text-[rgb(var(--footerTextColor))]"
-                            v-for="(field, contactindex) in props.layout_settings[4].features" :key="contactindex"
+                            class="flex items-baseline gap-2 text-tc_sm text-[rgb(var(--footerTextColor))]"
+                            v-for="(field, contactindex) in props
+                                .layout_settings[4].features"
+                            :key="contactindex"
                         >
                             <span
                                 class="inline-block align-middle text-[rgb(var(--footerTextColor))]"
                             >
                                 <i
-                                    :class="`fas fa-${field && field[0].value ?field[0].value:'phone-volume'}`"
+                                    :class="`fas fa-${field && field[0].value ? field[0].value : 'phone-volume'}`"
                                 ></i>
                             </span>
-                            <a  :target="field && field[2].value ? '_blank' : '_self'" :href="field && field[2].value? field[2].value:'javascript:void(0);'" class="field-title">{{ field && field[1].value ?field[1].value:'' }}</a>
+                            <a
+                                :target="
+                                    field && field[2].value ? '_blank' : '_self'
+                                "
+                                :href="
+                                    field && field[2].value
+                                        ? field[2].value
+                                        : 'javascript:void(0);'
+                                "
+                                class="field-title"
+                                >{{
+                                    field && field[1].value
+                                        ? field[1].value
+                                        : ""
+                                }}</a
+                            >
                         </div>
                     </div>
                 </div>
                 <!-- column 2 -->
-                 <Navigation v-if="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id" 
-                    :navigation_id="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id?props.layout_settings[5].menu_id.slug:'default'"
-                    :navigation_name="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id?props.layout_settings[5].menu_id.name:'Default'"
-                 />
-                 <Navigation v-if="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id" 
-                    :navigation_id="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id?props.layout_settings[6].menu_id.slug:'default'"
-                    :navigation_name="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id?props.layout_settings[6].menu_id.name:'Default'"
-                 />
-                 <Navigation v-if="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id" 
-                    :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
-                    :navigation_name="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.name:'Default'"
-                 />
-                 <Navigation v-if="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id" 
-                    :navigation_id="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id?props.layout_settings[8].menu_id.slug:'default'"
-                    :navigation_name="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id?props.layout_settings[8].menu_id.name:'Default'"
-                 />
+                <Navigation
+                    v-if="
+                        props.layout_settings &&
+                        props.layout_settings[5] &&
+                        props.layout_settings[5].menu_id
+                    "
+                    :navigation_id="
+                        props.layout_settings &&
+                        props.layout_settings[5] &&
+                        props.layout_settings[5].menu_id
+                            ? props.layout_settings[5].menu_id.slug
+                            : 'default'
+                    "
+                    :navigation_name="
+                        props.layout_settings &&
+                        props.layout_settings[5] &&
+                        props.layout_settings[5].menu_id
+                            ? props.layout_settings[5].menu_id.name
+                            : 'Default'
+                    "
+                />
+                <Navigation
+                    v-if="
+                        props.layout_settings &&
+                        props.layout_settings[6] &&
+                        props.layout_settings[6].menu_id
+                    "
+                    :navigation_id="
+                        props.layout_settings &&
+                        props.layout_settings[6] &&
+                        props.layout_settings[6].menu_id
+                            ? props.layout_settings[6].menu_id.slug
+                            : 'default'
+                    "
+                    :navigation_name="
+                        props.layout_settings &&
+                        props.layout_settings[6] &&
+                        props.layout_settings[6].menu_id
+                            ? props.layout_settings[6].menu_id.name
+                            : 'Default'
+                    "
+                />
+                <Navigation
+                    v-if="
+                        props.layout_settings &&
+                        props.layout_settings[7] &&
+                        props.layout_settings[7].menu_id
+                    "
+                    :navigation_id="
+                        props.layout_settings &&
+                        props.layout_settings[7] &&
+                        props.layout_settings[7].menu_id
+                            ? props.layout_settings[7].menu_id.slug
+                            : 'default'
+                    "
+                    :navigation_name="
+                        props.layout_settings &&
+                        props.layout_settings[7] &&
+                        props.layout_settings[7].menu_id
+                            ? props.layout_settings[7].menu_id.name
+                            : 'Default'
+                    "
+                />
+                <Navigation
+                    v-if="
+                        props.layout_settings &&
+                        props.layout_settings[8] &&
+                        props.layout_settings[8].menu_id
+                    "
+                    :navigation_id="
+                        props.layout_settings &&
+                        props.layout_settings[8] &&
+                        props.layout_settings[8].menu_id
+                            ? props.layout_settings[8].menu_id.slug
+                            : 'default'
+                    "
+                    :navigation_name="
+                        props.layout_settings &&
+                        props.layout_settings[8] &&
+                        props.layout_settings[8].menu_id
+                            ? props.layout_settings[8].menu_id.name
+                            : 'Default'
+                    "
+                />
             </div>
         </div>
-        <div class="py-10 border-t  border-white/[0.08] footer-client-section" 
-            v-if="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0] && props.layout_settings[11].fields[0].value) || (props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1] && props.layout_settings[11].fields[1].features.length)
-            ||(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0] && props.layout_settings[10].fields[0].value) || (props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1] && $props.layout_settings[10].fields[1].features.length)
-            || (props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1] && props.layout_settings[9].fields[1].value && props.layout_settings[9].fields[0].value==true) || (builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].value.length)
-            " 
+        <div
+            class="py-10 border-t border-white/[0.08] footer-client-section"
+            v-if="
+                (props.layout_settings &&
+                    props.layout_settings[11] &&
+                    props.layout_settings[11].fields &&
+                    props.layout_settings[11].fields[0] &&
+                    props.layout_settings[11].fields[0].value) ||
+                (props.layout_settings &&
+                    props.layout_settings[11] &&
+                    props.layout_settings[11].fields &&
+                    props.layout_settings[11].fields[1] ) ||
+                (props.layout_settings &&
+                    props.layout_settings[10] &&
+                    props.layout_settings[10].fields &&
+                    props.layout_settings[10].fields[0] &&
+                    props.layout_settings[10].fields[0].value) ||
+                (props.layout_settings &&
+                    props.layout_settings[10] &&
+                    props.layout_settings[10].fields &&
+                    props.layout_settings[10].fields[1] ) ||
+                (props.layout_settings &&
+                    props.layout_settings[9] &&
+                    props.layout_settings[9].fields &&
+                    props.layout_settings[9].fields[1] &&
+                    props.layout_settings[9].fields[1].value &&
+                    props.layout_settings[9].fields[0].value == true) ||
+                (builderStore.userBlockLayouts[0].layout_settings &&
+                    builderStore.userBlockLayouts[0].layout_settings[10])
+            "
         >
-            <div class=" container-1320 mx-auto ">
-                <div class="flex gap-7 item-center justify-between flex-wrap tablet-md:flex-nowrap">
+            <div class="container-1320 mx-auto">
+                <div
+                    class="flex gap-7 item-center justify-between flex-wrap tablet-md:flex-nowrap"
+                >
                     <!-- //recommended -->
-                    <div class="space-y-6 md:flex-1">
-                        <label for="" class="text-tc_xl font-semibold" v-if="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]">{{ props.layout_settings[11].fields[0].value?props.layout_settings[11].fields[0].value+':':null }}</label>
-                        <Recommendations 
-                            :recommendation_label="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null"
-                            :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
+                    <div class="space-y-6 md:flex-1" v-if=" props.layout_settings[11].fields[0].value !==null || props.layout_settings &&
+                                    props.layout_settings[11] &&
+                                    props.layout_settings[11].fields &&
+                                    props.layout_settings[11].fields[1] !== null">
+                        <label
+                            for=""
+                            class="text-tc_xl font-semibold"
+                            v-if="
+                                props.layout_settings[11].fields[0].value
+                            "
+                            >{{
+                                props.layout_settings[11].fields[0].value
+                                    ? props.layout_settings[11].fields[0]
+                                          .value + ":"
+                                    : null
+                            }}</label
+                        >
+                        <Recommendations
+                            
+                            :recommendation_label="
+                                props.layout_settings &&
+                                props.layout_settings[11] &&
+                                props.layout_settings[11].fields &&
+                                props.layout_settings[11].fields[0]
+                                    ? props.layout_settings[11].fields[0].value
+                                    : null
+                            "
+                            :recommendations="
+                                    props.layout_settings &&
+                                    props.layout_settings[11] &&
+                                    props.layout_settings[11].fields &&
+                                    props.layout_settings[11].fields[1]
+                                    ? props.layout_settings[11].fields[1]
+                                          .features
+                                    : null
+                            "
                             :imageSize="'max-w-[110px]'"
                         />
                     </div>
-                     <!-- Affiliated With: -->
-                     <div class="space-y-6 md:flex-1">
-                        <label for="" class="text-tc_xl font-semibold" v-if="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]">{{ props.layout_settings[10].fields[0].value?props.layout_settings[10].fields[0].value+':':null }}</label>
-                        <Affiliations 
-                            
-                            :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
+                    <!-- Affiliated With: -->
+                    <div class="space-y-6 md:flex-1" v-if="props.layout_settings[10].fields[0].value !==null && props.layout_settings &&
+                                props.layout_settings[10] &&
+                                props.layout_settings[10].fields &&
+                                props.layout_settings[10].fields[1] !==null">
+                        <label
+                            for=""
+                            class="text-tc_xl font-semibold"
+                            v-if="
+                                props.layout_settings &&
+                                props.layout_settings[10] &&
+                                props.layout_settings[10].fields &&
+                                props.layout_settings[10].fields[0]
+                            "
+                            >{{
+                                props.layout_settings[10].fields[0].value
+                                    ? props.layout_settings[10].fields[0]
+                                          .value + ":"
+                                    : null
+                            }}</label
+                        >
+                        <Affiliations
+                            v-if="props.layout_settings[10].fields[1] !==null"
+                            :affiliations="
+                                props.layout_settings &&
+                                props.layout_settings[10] &&
+                                props.layout_settings[10].fields &&
+                                props.layout_settings[10].fields[1]
+                                    ? props.layout_settings[10].fields[1]
+                                          .features
+                                    : null
+                            "
                             :imageSize="''"
                         />
                     </div>
                     <!-- Follow Us: -->
-                    <div class="space-y-6 " v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true">
-                        <label for="" class="text-tc_xl font-semibold" v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]">{{ props.layout_settings[9].fields[1].value?props.layout_settings[9].fields[1].value+':':null }}</label>
-                        <FollowUs 
-                        :social_icons="(builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].value)?builderStore.userBlockLayouts[0].layout_settings[10].value:null" 
-                        :urls="(builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].url)?builderStore.userBlockLayouts[0].layout_settings[10].url:null"
-                    />
+                    <div
+                        class="space-y-6"
+                        v-if="
+                            props.layout_settings &&
+                            props.layout_settings[9] &&
+                            props.layout_settings[9].fields &&
+                            props.layout_settings[9].fields[0] &&
+                            props.layout_settings[9].fields[0].value == true
+                        "
+                    >
+                        <label
+                            for=""
+                            class="text-tc_xl font-semibold"
+                            v-if="
+                                props.layout_settings &&
+                                props.layout_settings[9] &&
+                                props.layout_settings[9].fields &&
+                                props.layout_settings[9].fields[1]
+                            "
+                            >{{
+                                props.layout_settings[9].fields[1].value
+                                    ? props.layout_settings[9].fields[1].value +
+                                      ":"
+                                    : null
+                            }}</label
+                        >
+                        <FollowUs
+                            :social_icons="
+                                builderStore.userBlockLayouts[0]
+                                    .layout_settings &&
+                                builderStore.userBlockLayouts[0]
+                                    .layout_settings[10] &&
+                                builderStore.userBlockLayouts[0]
+                                    .layout_settings[10].value
+                                    ? builderStore.userBlockLayouts[0]
+                                          .layout_settings[10].value
+                                    : null
+                            "
+                            :urls="
+                                builderStore.userBlockLayouts[0]
+                                    .layout_settings &&
+                                builderStore.userBlockLayouts[0]
+                                    .layout_settings[10] &&
+                                builderStore.userBlockLayouts[0]
+                                    .layout_settings[10].url
+                                    ? builderStore.userBlockLayouts[0]
+                                          .layout_settings[10].url
+                                    : null
+                            "
+                        />
                     </div>
-                
                 </div>
             </div>
-
         </div>
     </div>
 </template>

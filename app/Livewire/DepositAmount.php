@@ -92,6 +92,7 @@ class DepositAmount extends Component
             $this->paymentOption = 'full';
             $this->dispatch('update-deposit-amount', 'full');
         }
+        $this->dispatch('update-payment-gateway', $this->paymentMethod);
         $this->dispatch('update-full-payment-discount', $this->paymentOption ?? 'full', $this->paymentMethod);
     }
 

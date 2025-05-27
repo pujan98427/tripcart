@@ -11,11 +11,15 @@ use App\Http\Resources\Trip\TripPageBuilderResource;
 use App\Http\Resources\Trip\TripResource;
 use App\Http\Resources\Trip\TripRoomSettingResource;
 use App\Http\Resources\Trip\TripSingleResource;
+use App\Models\CustomTourTab;
+use App\Models\AgencyNavigation;
+use App\Models\AgencyNavigationMenu;
 use App\Models\CustomTourSubCategory;
 use App\Models\DifficultyLevel;
 use App\Models\ExtraService;
 use App\Models\Gallery;
 use App\Models\Galleryable;
+use App\Models\TourTabs;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
@@ -26,6 +30,7 @@ use App\Repositories\TripRepository;
 use App\Response\ApiResponse;
 use App\Services\BrevoService;
 use App\Services\Feature\BulkImportRedirectionService;
+use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
@@ -108,6 +113,13 @@ class TripController extends Controller
             $seo = userAgency()->seo;
 
             BulkImportRedirectionService::addNewRediretcion($trip->slug, $validatedData['slug'], $seo->trip);
+            //check in menu table if the menu is using the old slug and update it
+            $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
+            $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug','like' ,"%$trip->slug%")->get();
+            foreach ($navigationMenu as $menu) {
+                $menu->initial_slug = "/tour".'/'.$validatedData['slug'];
+                $menu->save();
+            }
         }
         try {
             //            if ($request->filled('slug')) {
@@ -120,6 +132,9 @@ class TripController extends Controller
             //            }
             $validatedData['slug']         = $request->slug;
             $validatedData['is_published'] = booleanValToNum($request->is_published);
+            if ($validatedData['is_published'] == 1 && $trip->published_on == null) {
+                $validatedData['published_on'] = now();
+            }
             if ($request->has('destinations')) {
                 $destinations = json_decode($request->destinations, true, 512, JSON_THROW_ON_ERROR);
                 if (count($destinations)) {
@@ -238,9 +253,10 @@ class TripController extends Controller
         }
     }
 
-    public function show(string $slug): JsonResponse
+    public function show(string $slug, CustomFormService $customFormService): JsonResponse
     {
         $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
+        $trip->description = $customFormService->decodeDescription(data_get($trip, 'description'));
 
         $difficultyLevel = DifficultyLevel::where('agency_id', userAgency('id'))->where(
             'id',
@@ -352,14 +368,16 @@ class TripController extends Controller
 
     public function getTripExtraService(string $slug)
     {
-        $trip           = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
-        $extraServiceId = DB::table('trip_extra_services')->where('trip_id', $trip->id)->pluck('extra_service_id');
+        $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
+
         return ApiResponse::success([
             'extraServices' => ExtraService::query()
-                ->select(['title', 'slug'])
-                ->where('agency_id', userAgency('id'))
-                ->where('status', 1)
-                ->whereIn('id', $extraServiceId)
+                ->select(['extra_services.title', 'extra_services.slug'])
+                ->join('trip_extra_services', 'extra_services.id', '=', 'trip_extra_services.extra_service_id')
+                ->where('extra_services.agency_id', userAgency('id'))
+                ->where('extra_services.status', 1)
+                ->where('trip_extra_services.trip_id', $trip->id)
+                ->orderBy('trip_extra_services.order')
                 ->get()
         ], 'Fetched successfully');
     }
@@ -367,19 +385,34 @@ class TripController extends Controller
     public function arrangeTripExtraService()
     {
         try {
-            if (request()->has('services')) {
-                $services = request()->services;
-
-                $trip_slug = request()->trip;
-                if ($trip = Trip::where(['slug' => $trip_slug, 'agency_id' => userAgency('id')])->first()) {
-                    foreach ($services as $index => $service) {
-                        if ($extraService = ExtraService::where(['slug' => $service, 'agency_id' => userAgency('id')])->first()) {
-                            TripExtraService::updateOrCreate(['trip_id' => $trip->id, 'extra_service_id' => $extraService->id], ['order' => $index]);
-                        }
-                    }
-                }
-                return ApiResponse::success([], 'Services arranged successfully');
+            if (!request()->has('services') || !request()->has('trip')) {
+                return ApiResponse::error([], 'Missing required parameters', Response::HTTP_BAD_REQUEST);
             }
+
+            $services = request()->services;
+            $trip_slug = request()->trip;
+
+            $trip = Trip::where(['slug' => $trip_slug, 'agency_id' => userAgency('id')])->first();
+            if (!$trip) {
+                return ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
+            }
+
+            // Delete existing order entries for this trip
+            TripExtraService::where('trip_id', $trip->id)->delete();
+
+            // Create new order entries
+            foreach ($services as $index => $service) {
+                $extraService = ExtraService::where(['slug' => $service, 'agency_id' => userAgency('id')])->first();
+                if ($extraService) {
+                    TripExtraService::create([
+                        'trip_id' => $trip->id,
+                        'extra_service_id' => $extraService->id,
+                        'order' => $index
+                    ]);
+                }
+            }
+
+            return ApiResponse::success([], 'Services arranged successfully');
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
@@ -624,5 +657,37 @@ class TripController extends Controller
         return ApiResponse::success([
             'destinations' => $destinations
         ]);
+    }
+
+    public function getCustomTourSetting($tourTabId, $tripId)
+    {
+        $trip = Trip::find($tripId);
+        $custom_tab = TourTabs::where('agency_id', userAgency('id'))->whereTargetId($tourTabId)->first();
+        if (!$trip || !$custom_tab) {
+            return ApiResponse::error([], 'Trip or custom tab not found');
+        }
+        $customTourTab = CustomTourTab::where('trip_id', $trip->id)->where('tour_tab_id', $custom_tab->id)->first();
+        return ApiResponse::success([
+            'customTourTab' => $customTourTab
+        ]);
+    }
+
+    public function updateCustomTourSetting($tourTabId, $tripId, Request $request)
+    {
+        $trip = Trip::find($tripId);
+        $custom_tab = TourTabs::where('agency_id', userAgency('id'))->whereTargetId($tourTabId)->first();
+        if (!$trip || !$custom_tab) {
+            return ApiResponse::error([], 'Trip or custom tab not found');
+        }
+
+        $trip->customTourTabs()->updateOrCreate([
+            'tour_tab_id' => $custom_tab->id,
+            'trip_id' => $trip->id
+        ], [
+            'description' => $request->custom_tour_setting
+        ]);
+        $this->redisService->flushAll("$trip->slug");
+        $this->redisService->flushAll("$trip->slug-custom-tour-tab");
+        return ApiResponse::success([], 'Custom tour setting updated successfully');
     }
 }

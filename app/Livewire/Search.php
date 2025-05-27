@@ -33,6 +33,7 @@ class Search extends Component
     public $activitySlug;
 
     public $title = "Search";
+    public $searchPageTitle = null;
     public $description = null;
     public $destinations = [];
     public $activities = [];
@@ -351,6 +352,7 @@ class Search extends Component
     {
         $defaultTitle = Str::title(Str::replace('-', ' ', $this->seoTripSlug));
         $this->title = issetVal($this->seoMataHeaders["title"] ?? $defaultTitle);
+        $this->searchPageTitle = $defaultTitle;
     }
 
     // #[Layout('layouts.app')]
@@ -435,7 +437,7 @@ class Search extends Component
                     $q->whereIn('custom_tour_sub_category_id', $this->customTourCategoryFilters);
                 });
             })
-            ->orderByRaw('CASE WHEN is_sticky = 1 THEN 0 ELSE 1 END, ' . $this->sortField . ' ' . $this->sortDirection)
+            ->orderByRaw('CASE WHEN is_sticky = 1 THEN 0 ELSE 1 END, ' . $this->sortField . ' ' . $this->sortDirection . ', created_at ' . $this->sortDirection)
             ->paginate(config('travel-sass.search_per_page'));
             $this->handleScrollToTop();
             return $query;

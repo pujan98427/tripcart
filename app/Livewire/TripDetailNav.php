@@ -11,8 +11,8 @@ class TripDetailNav extends Component
     public $trip;
     public $tripDetailMenu = [];
     public $finalMenu = [];
-
-    public function mount($trip, $tourTabs = []): void
+    public $customTourTabs = [];
+    public function mount($trip, $tourTabs = [], $customTourTabs = []): void
     {
         $this->trip = $trip;
         $this->tripDetailMenu = $tourTabs;
@@ -23,7 +23,11 @@ class TripDetailNav extends Component
             }
 
             // Only add menu items that are enabled in the trip
-            if ($trip[$menu['id']] == true) {
+            if (array_key_exists($menu['id'], $trip) && $trip[$menu['id']] == true) {
+                array_push($this->finalMenu, $menu);
+            }
+            //check if menu id is in custom tour tabs
+            if ($customTourTabs && array_key_exists($menu['id'], $customTourTabs)) {
                 array_push($this->finalMenu, $menu);
             }
         }

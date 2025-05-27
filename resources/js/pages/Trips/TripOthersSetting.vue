@@ -73,13 +73,13 @@ const updateOtherInfo = async (payload:any) => {
         tripStore.markTripAsSaved();
         if(!is_updated){
             checkIfTripExists(generalTrip.value.slug);
-        }        
+        }
     } catch (error) {
         isCatchError=true
         toast.error("Unable to save other info");
     } finally {
         tripStore.$resetLoading()
-        if (showToast && !isCatchError) {            
+        if (showToast && !isCatchError) {
             emitEvent('tripSavedEventHandler');
         }
     }
@@ -91,7 +91,7 @@ watch(
     },
     { deep: true },
 );
-const selectedEditorTools = getAllTools();
+const selectedEditorTools = getAllTools(["nestedList"]);
 </script>
 <template>
     <div>
@@ -101,6 +101,7 @@ const selectedEditorTools = getAllTools();
           @save-note="saveNote"
           :tools="selectedEditorTools"
           :galleryImageTool="true"
+          :reusableBlock="true"
         />
 
         <!-- <Button classes="py-[7px] px-6 px-6 mt-8" @click="updateOtherInfo">

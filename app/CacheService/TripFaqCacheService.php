@@ -31,7 +31,7 @@ class TripFaqCacheService extends BaseCacheService
     {
         $tripFaq = $tripFaq->load('trip');
         if ($tripFaq->trip) {
-            $this->tripCacheService->updateCache($tripFaq->trip);
+            $this->tripCacheService->resetCache($tripFaq->trip);
         }
     }
 

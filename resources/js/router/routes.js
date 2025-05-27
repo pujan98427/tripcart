@@ -101,7 +101,7 @@ let routes = [
             auth: true,
         },
     },
-    
+
     {
         path: "/app/tools/redirection",
         name: "redirection",
@@ -247,6 +247,14 @@ let routes = [
         },
     },
     {
+        path: "/bookings/create",
+        name: "booking-create",
+        component: importPageFromDir("Booking", "Create"),
+        meta: {
+            title: "Add Booking",
+        },
+    },
+    {
 
         path: "/customers",
         name: "customers",
@@ -371,6 +379,36 @@ let routes = [
         component: importPageFromDir("BlogPage", "Create"),
         meta: {
             title: "Update Blog Page",
+            middleware: [checkPermission],
+            permissions: ["manage_pages"],
+        },
+    },
+    {
+        path: "/reusable-blocks/all",
+        name: "reusable-block",
+        component: importPageFromDir("ReusableBlock", "Index"),
+        meta: {
+            title: "Reusable Blocks",
+            middleware: [checkPermission],
+            permissions: ["manage_pages"],
+        },
+    },
+    {
+        path: "/reusable-blocks/create",
+        name: "reusable-block-create",
+        component: importPageFromDir("ReusableBlock", "Create"),
+        meta: {
+            title: "Reusable Blocks",
+            middleware: [checkPermission],
+            permissions: ["manage_pages"],
+        },
+    },
+    {
+        path: "/reusable-blocks/edit/:slug",
+        name: "update-reusable-block",
+        component: importPageFromDir("ReusableBlock", "Create"),
+        meta: {
+            title: "Update Reusable Block",
             middleware: [checkPermission],
             permissions: ["manage_pages"],
         },

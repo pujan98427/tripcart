@@ -85,7 +85,8 @@
                         <template
                             x-if="
                                 (date.available == null || date.available >= 0) &&
-                                    matchesSelectedGroupSize(date)
+                                    matchesSelectedGroupSize(date) &&
+                                    date.start.start_at >= new Date().toISOString().split('T')[0]
                             "
                         >
                             <div
@@ -494,7 +495,7 @@
             },
             getTripPriceGroupDiscounts(){
                 if (@json($isTripMultiPackage)) {
-                    return this.tripPriceGroupDiscounts[this.selectedTripPackageSlug][this.tripDefaultPrice.categoryLabel];
+                    return this.tripPriceGroupDiscounts.length ? this.tripPriceGroupDiscounts[this.selectedTripPackageSlug][this.tripDefaultPrice.categoryLabel]: null;
                 }
                 return this.tripPriceGroupDiscounts[this.tripDefaultPrice.categoryLabel];
             },

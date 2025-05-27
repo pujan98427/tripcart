@@ -178,7 +178,7 @@ class AgencyNavigationLinksService
         $posts->each(function ($d) use (&$links, $post) {
             $links[] = [
                 'label' => $d->title,
-                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $post . URL_SEPARATOR . $d->slug),
+                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $d->slug),
                 'gid' => ':id/post/' . $d->id,
                 'hasParent' => (bool)$d->parent_id,
             ];

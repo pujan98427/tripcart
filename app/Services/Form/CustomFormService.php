@@ -12,6 +12,7 @@ use App\Models\Feature;
 use App\Models\EmailIntegration;
 use App\Models\RatingReview;
 use App\Response\ApiResponse;
+use App\Services\ReusableBlockService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
@@ -200,13 +201,13 @@ class CustomFormService
         if (empty($description)) {
             return $description;
         }
-
+        $reusableBlockService = new ReusableBlockService();
         $description = json_decode($description);
         if (!is_object($description) || empty((array)$description)) {
             return $description;
         }
 
-        $blocks              = collect(data_get($description, 'blocks'))->each(function ($block) use ($agencyId, $renderForFrontend) {
+        $blocks              = collect(data_get($description, 'blocks'))->each(function ($block) use ($agencyId, $renderForFrontend, $reusableBlockService) {
             if ($block->type === "customForm") {
                 $customFormId = $block->data?->customFormId;
                 $customFormFields = $this->customFormFields("id", $customFormId, $agencyId);
@@ -247,8 +248,17 @@ class CustomFormService
                 }
                 $block->data->html = $this->getCustomerReview($reviewTypes);
             }
+            if ($block->type == "reusableBlock") {
+                $reusableBlockService->decodeDescription($block);
+            }
             return $block;
         });
+
+//        filter out deleted reusable blocks
+        $blocks = $blocks->filter(function($block){
+            return !($block->type === "reusableBlock" && ($block->data->deleted ?? false));
+        })->values();
+
         $description->blocks = $blocks;
 
         return $description;
@@ -269,7 +279,7 @@ class CustomFormService
         $hasMorePages = $reviews->hasMorePages();
         $averageRating = ceil(RatingReview::average('rating') * 10) / 10;
         $totalReviews = RatingReview::where(['agency_id' => agency('id'), 'type' => $selectedReview])->count();
-        
+
         $reviews= [
             'selectedReview' => $selectedReview,
             'data' => RatingReviewResource::collection($reviews)??[],
@@ -294,7 +304,7 @@ class CustomFormService
 
         $nextPage = $reviews->currentPage() + 1;
         $hasMorePages = $reviews->hasMorePages();
-        
+
         return [
             'data' => RatingReviewResource::collection($reviews)??[],
             'next_page' => $hasMorePages ? $nextPage : null,

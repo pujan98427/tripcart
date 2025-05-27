@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TourTabs extends Model
 {
@@ -22,5 +23,10 @@ class TourTabs extends Model
     public function scopeActive($query)
     {
         return $query->where('status', true);
+    }
+
+    public function customTourTabs() : HasMany
+    {
+        return $this->hasMany(CustomTourTab::class);
     }
 }

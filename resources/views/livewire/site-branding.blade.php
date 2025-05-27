@@ -14,11 +14,11 @@
             @if ($site_logo)
                 <a
                     aria-label="brand-logo"
-                    class="inline-block {{ $sticky_menu ? "" : "max-w-[var(--logoMaxWidth)]" }}"
+                    class="inline-block flex-shrink-0 {{ $sticky_menu ? "" : "max-w-[var(--logoMaxWidth)]" }}"
                     href="{{ $location }}"
                 >
                     <img
-                        class="mx-auto transition-all duration-300 ease-in-out {{ $sticky_menu ? "max-w-[var(--siteNavigationStickyLogoWidth)]" : "" }}"
+                        class="md:mx-auto transition-all duration-300 ease-in-out {{ $sticky_menu ? "max-w-[var(--siteNavigationStickyLogoWidth)]" : "" }}"
                         loading="lazy"
                         src="{{ $site_logo }}"
                         alt="Site Logo"
@@ -27,27 +27,28 @@
                     />
                 </a>
             @endif
-
-            <div class="">
-                <p class="leading-none">
-                    @if ($show_site_title && $site_title)
-                        <a
-                            class="{{ $sticky_menu ? "text-base-100" : "text-[rgb(var(--siteTitleColor))]" }} leading-none font-semibold  text-tc_3xl md:[font-size:var(--siteTitleFontSize)]"
-                            aria-label="link"
-                            href="{{ trailSlash($location) }}"
-                        >
-                            {{ $site_title }}
-                        </a>
-                    @endif
-                </p>
-                @if ($show_site_tagline && $site_tagline)
-                    <p
-                        class="mt-1.5 {{ $sticky_menu ? "text-base-800" : "text-[rgb(var(--siteTaglineColor))]" }} text-tc_xs md:[font-size:var(--siteTaglineFontSize)]"
-                    >
-                        {{ $site_tagline }}
+            @if ($show_site_title || $show_site_tagline)
+                <div>
+                    <p class="leading-none">
+                        @if ($show_site_title && $site_title)
+                            <a
+                                class="{{ $sticky_menu ? "text-base-100" : "text-[rgb(var(--siteTitleColor))]" }} leading-none font-semibold  text-tc_3xl md:[font-size:var(--siteTitleFontSize)]"
+                                aria-label="link"
+                                href="{{ trailSlash($location) }}"
+                            >
+                                {{ $site_title }}
+                            </a>
+                        @endif
                     </p>
-                @endif
-            </div>
+                    @if ($show_site_tagline && $site_tagline)
+                        <p
+                            class="mt-1.5 {{ $sticky_menu ? "text-base-800" : "text-[rgb(var(--siteTaglineColor))]" }} text-tc_xs md:[font-size:var(--siteTaglineFontSize)]"
+                        >
+                            {{ $site_tagline }}
+                        </p>
+                    @endif
+                </div>
+            @endif
         </div>
     @endif
 </div>

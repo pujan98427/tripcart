@@ -6,7 +6,7 @@ import { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { createToaster } from "@/toast";
-import { getBookingBySlug } from "@/services/booking";
+import { getBookingBySlug, deleteBooking } from "@/services/booking";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import Input from "@/components/Input.vue";
@@ -25,12 +25,16 @@ import { useSeoStore } from "@/store/seo.store.ts";
 import Modal from "@/components/Modal.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import AlertBox from "@/components/AlertBox.vue";
+import DeleteModal from "@/components/DeleteModal.vue";
+import { CheckIcon } from "@heroicons/vue/20/solid";
+import CopySvg from "@/svgs/CopySvg.vue";
 
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
 const location = useRoute();
 const router = useRouter();
 const toast = createToaster();
+const showDeleteModal = ref(false);
 
 const editable = ref(false);
 const paymentComplete = ref(true);
@@ -44,6 +48,9 @@ const currency = ref(null);
 const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
 const price_details = ref<PriceDetails[]>([]);
 const price_categories = ref<PriceCategories[]>([]);
+const isDeleting = ref(false);
+const payment_link = ref("");
+const isCopied = ref(false);
 
 const booking = ref<Booking>({
     booking_id: 0,
@@ -57,6 +64,9 @@ const booking = ref<Booking>({
     note: "",
     customer_note: "",
     status: "",
+    is_status_updated: false,
+    status_updated_at: "",
+    status_updated_by_user: "",
     mark_complete: false,
     date: {
         start: "",
@@ -72,6 +82,7 @@ const booking = ref<Booking>({
             updated: ""
         },
         total: 0,
+        price_per_traveller: 0,
         list: [
             {
                 leader: false,
@@ -113,6 +124,9 @@ const booking = ref<Booking>({
     },
     coupon_discount: null,
     discount_on_full_payment: null,
+    manually_completed: false,
+    manually_completed_by_user: "",
+    manually_completed_at: ""
 });
 const payment = ref({});
 const loading = ref(false);
@@ -123,6 +137,9 @@ const validationErrors = ref<ValidationErrorsInterface>({
     "booking.date.booked": [],
     "booking.travelers.total": []
 });
+
+const statusOptions = ref(["Completed", "Pending", "Partial Paid"]);
+
 
 interface PriceDetails {
     slug: string;
@@ -157,6 +174,9 @@ interface Booking {
     note: string;
     customer_note: string,
     status: string;
+    is_status_updated: boolean;
+    status_updated_at: string;
+    status_updated_by_user: string;
     mark_complete: boolean;
     date: {
         start: string;
@@ -172,6 +192,7 @@ interface Booking {
             updated: string;
         };
         total: number;
+        price_per_traveller: number;
         list?: [
             {
                 leader?: boolean;
@@ -213,6 +234,9 @@ interface Booking {
     };
     coupon_discount: null;
     discount_on_full_payment: null;
+    manually_completed: boolean;
+    manually_completed_by_user: string;
+    manually_completed_at: string;
 }
 
 // watch booking.value.travelers.list.length and update total travellers
@@ -237,6 +261,7 @@ async function fetchBooking(): void {
         paymentComplete.value = response.data.data.booking.is_payment_settled;
         roundOffDiscount.value = response.data.data.round_off_discount;
         payment.value = (response.data.data.booking.payment?.id) ? response.data.data.booking.payment : response.data.data.booking.incompletepayment;
+        payment_link.value = response.data.data.payment_link;
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -406,6 +431,48 @@ const markAsComplete = (): void => {
             loading.value = false;
         });
 };
+
+const toggleDeleteModal = () => {
+    showDeleteModal.value = !showDeleteModal.value;
+}
+
+const deleteCurrentBooking = async () => {
+    isDeleting.value = true;
+    try {
+        await deleteBooking(location.params.slug as string);
+            showDeleteModal.value = false;
+            toast.success("Booking deleted successfully");
+            router.push({ name: "booking-report" });
+    } catch (error) {
+        toast.error("Error deleting booking");
+    } finally {
+        isDeleting.value = false;
+    }
+}
+
+
+function copyToClipboard() {
+    const inputText = document.getElementById("payment_link");
+    if (inputText) {
+        inputText.select();
+        inputText.setSelectionRange(0, inputText.value.length);
+        try {
+            const successful = document.execCommand("copy");
+            if (!successful) {
+                console.error("Failed to copy text");
+            }
+        } catch (err) {
+            console.error("Error copying text to clipboard:", err);
+        }
+        isCopied.value = true;
+        setTimeout(() => {
+            isCopied.value = false;
+        }, 3000);
+    } else {
+        console.error('Element with ID "payment_full_link" not found.');
+    }
+}
+
 </script>
 
 <template>
@@ -429,8 +496,10 @@ const markAsComplete = (): void => {
                                     {{ booking.travelers.leader.name }}
                                 </h2>
                                 <span
-                                    v-if="booking.status == 'Pending'"
-                                    class="inline-block text-sm font-medium ml-4 px-3 py-0.5 rounded-2xl capitalize text-[#F79009] bg-[#FFF6EB]"
+                                    class="inline-block text-sm font-medium ml-4 px-3 py-0.5 rounded-2xl capitalize "
+                                    :class="booking.status ==='Completed'
+                                                ? 'text-alert-green bg-[#E6F5EE]'
+                                                : (booking.status === 'Pending' ? 'text-alert-red bg-alert-red/10' : 'text-alert-yellow bg-[#FEEFEE]')"
                                 >
                                     {{ booking.status }}
                                 </span>
@@ -452,6 +521,14 @@ const markAsComplete = (): void => {
                                         class="mr-1 mt-0.5"
                                     />
                                     Save
+                                </Button
+                                >
+                                <Button
+                                    :outline="false"
+                                    @click="toggleDeleteModal"
+                                    danger="true"
+                                >
+                                    Delete
                                 </Button
                                 >
                             </div>
@@ -584,6 +661,33 @@ const markAsComplete = (): void => {
                                                 /></span>
                                             </div>
                                         </div>
+                                        <div class="" v-if="booking.travelers.price_per_traveller">
+                                            <label
+                                                for="name"
+                                                class="text-base-90 text-sm font-medium"
+                                            >Price Per Traveller</label
+                                            >
+                                            <div class="flex mt-1.5">
+                                                <div
+                                                    class="flex items-center gap-1.5  pl-1 rounded border border-base-30"
+                                                >
+                                                    <span
+                                                        class="flex items-center text-base-100 whitespace-nowrap py-[9px] px-3  rounded-sm bg-base-20 text-[13px] font-medium"
+                                                        >{{ currency }}</span
+                                                    >
+                                                    <Input
+                                                        v-model="
+                                                            booking.travelers.price_per_traveller
+                                                        "
+                                                        placeholder="$100"
+                                                        class="w-full max-h-[42px] border-transparent"
+                                                        type="number"
+                                                        min="1"
+                                                        :readonly="!editable"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </form>
                                 <!-- Traveller(s) Details -->
@@ -602,7 +706,7 @@ const markAsComplete = (): void => {
                                                 Traveller {{ index + 1 }}
                                                 <template
                                                     v-if="!traveller.is_newly_added"
-                                                >({{ index == 0 ? "Lead Traveller" : traveller.category }})</template>
+                                                >{{ index == 0 ? "(Lead Traveller)" : (traveller.category ? `(${traveller.category})` : '') }}</template>
                                             </h4>
                                             <div class="">
                                                 <label class="font-semibold">
@@ -845,6 +949,7 @@ const markAsComplete = (): void => {
 
                                 <!-- Add-ons Details -->
                                 <div class="mt-12" v-if="add_ons.length > 0">
+
                                     <h3 class="text-xl">Add-ons Details</h3>
 
                                     <div
@@ -1090,9 +1195,15 @@ const markAsComplete = (): void => {
 
                                             </div>
                                         </div>
-
-                                        <AlertBox v-if="booking.manually_completed" class="mt-4">
-                                            This booking was marked as complete by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>.
+                                        <AlertBox v-if="booking.travelers.price_per_traveller && booking.date.booked" class="mt-4">
+                                            This booking was manually added on <span class="font-semibold">{{ booking.date.booked}}</span>.
+                                        </AlertBox>
+                                        <AlertBox v-else-if="booking.manually_completed" class="mt-4">
+                                            This booking was marked as <strong class="font-semibold">complete</strong> by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>.
+                                        </AlertBox>
+                                         
+                                        <AlertBox v-if="booking.is_status_updated && booking.status_updated_at && booking.status_updated_by_user" class="mt-4">
+                                            This booking was marked as <strong class="lowercase">{{ booking.status }}</strong> by <span class="font-semibold">{{ booking.status_updated_by_user}}</span> on <span class="font-semibold">{{ booking.status_updated_at}}</span>.
                                         </AlertBox>
 
                                         <div class="space-y-4 mt-12" v-if="booking.customer_note">
@@ -1130,7 +1241,7 @@ const markAsComplete = (): void => {
                                 </div>
                             </div>
                             <div class=" max-w-[352px] w-full ">
-                                <div class="sticky top-[180px]">
+                                <div class="sticky top-[180px] transition-all duration-300 ease-in-out">
                                     <div
                                         class="   bg-primary-10  rounded-lg p-6 "
                                     >
@@ -1149,7 +1260,7 @@ const markAsComplete = (): void => {
                                                 <label class="basis-[135px] text-base-70 "
                                                 >Package:</label
                                                 >
-                                                <strong class="flex-1">
+                                                <strong class="flex-1 text-right">
                                                     {{
                                                         booking.package_name
                                                     }}
@@ -1163,7 +1274,7 @@ const markAsComplete = (): void => {
                                                     <label class="basis-[135px] text-base-70 "
                                                     >Duration:</label
                                                     >
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{
                                                             booking.trip.hours
                                                                 ? `${booking.trip.hours} hrs`
@@ -1182,7 +1293,7 @@ const markAsComplete = (): void => {
                                                     <label class="basis-[135px] text-base-70">
                                                         Date:
                                                     </label>
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{
                                                             booking?.bookingDate?.date ??
                                                             booking.date.start
@@ -1195,7 +1306,7 @@ const markAsComplete = (): void => {
                                                     <label class="basis-[135px] text-base-70">
                                                         Time:
                                                     </label>
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{ booking.bookingDate.time }}
                                                     </strong>
                                                 </div>
@@ -1205,7 +1316,7 @@ const markAsComplete = (): void => {
                                                     <label class="basis-[135px] text-base-70">
                                                         No. of Travellers:
                                                     </label>
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{
                                                             booking.travelers.total
                                                         }}</strong
@@ -1219,7 +1330,7 @@ const markAsComplete = (): void => {
                                                     <label class="basis-[135px] text-base-70 "
                                                     >Duration: </label
                                                     >
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{ booking.trip.duration }}</strong
                                                     >
                                                 </div>
@@ -1229,7 +1340,7 @@ const markAsComplete = (): void => {
                                                     <label class="basis-[135px] text-base-70"
                                                     >Starts on:</label
                                                     >
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{ booking.date.start }}
                                                     </strong>
                                                 </div>
@@ -1239,7 +1350,7 @@ const markAsComplete = (): void => {
                                                     <label class="basis-[135px] text-base-70"
                                                     >Ends on:</label
                                                     >
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{ booking.date.end }}
                                                     </strong>
                                                 </div>
@@ -1249,7 +1360,7 @@ const markAsComplete = (): void => {
                                                     <label class="basis-[135px] text-base-70"
                                                     >No. of Travellers:</label
                                                     >
-                                                    <strong class="flex-1">
+                                                    <strong class="flex-1 text-right">
                                                         {{
                                                             booking.travelers.total
                                                         }}</strong
@@ -1270,7 +1381,19 @@ const markAsComplete = (): void => {
                                                     <label class="text-sm block font-semibold">
                                                         Traveller(s):
                                                     </label>
-                                                    <div v-for="(price_detail, index) in price_details" :key="index"
+                                                    <div
+                                                        v-if="booking.travelers.price_per_traveller"
+                                                        class="flex justify-between items-center gap-4">
+                                                        <span class="block mt-1 flex-1 text-sm text-[rgb(var(--base-color-70))]">
+                                                        {{ booking.travelers.total }} x
+                                                        {{ currency }}
+                                                        {{ booking.travelers?.price_per_traveller}}
+                                                        </span>
+                                                        <strong class="font-semibold text-base-100 text-sm">
+                                                            {{ currency }}{{  booking.travelers.total * booking.travelers.price_per_traveller }}
+                                                        </strong>
+                                                    </div>
+                                                    <div v-else v-for="(price_detail, index) in price_details" :key="index"
                                                         class="flex justify-between items-center gap-4">
                                                         <span class="block mt-1 flex-1 text-sm text-[rgb(var(--base-color-70))]">
                                                         {{ price_detail.label }}: {{ price_detail.quantity }} x
@@ -1303,8 +1426,7 @@ const markAsComplete = (): void => {
                                                 <p v-for="(room, index) in rooms" :key="index"
                                                 class="flex justify-between  text-base-100">
                                                     <span class="block mt-1 flex-1 text-sm text-[rgb(var(--base-color-70))]">
-                                                    {{ room.quantity }}
-                                                    {{ room.title }} x
+                                                    {{ room.title }}: {{ room.quantity }} x
                                                     {{ currency }}{{ room.base_price }}
                                                     </span>
                                                     <strong class="font-semibold text-base-100">
@@ -1404,8 +1526,39 @@ const markAsComplete = (): void => {
                                             </div>
                                         </div>
                                     </div>
-                                    <div v-if="!paymentComplete" class="mt-6 px-4">
-                                        <button @click="showMarkAsCompleteModal = !showMarkAsCompleteModal"
+                                    <div class="mt-6 px-4">
+                                        <div
+                                            v-if="!paymentComplete && booking.status == 'Partial Paid' && payment_link"
+                                            class="text-base-100 mt-2"
+                                        >
+                                            <label for="status" class=" font-semibold my-4 block">Remaining Payment Link:</label>
+                                            <div class="relative">
+                                                <input
+                                                    id="payment_link"
+                                                    class="rounded shadow-1 h-11 border border-base-30 w-full text-base-100 placeholder-base-50 text-sm py-2.5 pl-4 pr-12 overflow-hidden text-ellipsis "
+                                                    type="text"
+                                                    readonly
+                                                    :value="
+                                                        payment_link
+                                                    "
+                                                />
+                                               <button
+                                                    type="button"
+                                                    class="absolute top-1/2 right-2 -translate-y-1/2 text-sm font-medium text-base-70 hover:text-primary-100 p-2"
+                                                    @click="copyToClipboard"
+                                                >
+                                                    <CheckIcon
+                                                        class="w-5 h-5 inline-block"
+                                                        v-if="isCopied"
+                                                    />
+                                                    <CopySvg 
+                                                        v-else
+                                                        class="w-5 h-5 inline-block"
+                                                    />
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <!-- <button @click="showMarkAsCompleteModal = !showMarkAsCompleteModal"
                                                 class="bg-secondary-100 inline-flex gap-3 hover:opacity-90 items-center text-white pl-2 pr-6 py-2 text-lg rounded-full"
                                         >
                                             <span
@@ -1424,8 +1577,25 @@ const markAsComplete = (): void => {
                                                     />
                                                 </svg>
                                             </span>
-                                            Mark Payment Complete
-                                        </button>
+                                            Payment Complete
+                                        </button> -->
+                                        <div
+                                            class="text-base-100 mt-2"
+                                        >
+                                            <label for="status" class=" font-semibold my-4 block">Booking Status:</label>
+                                            <v-select
+                                                v-model="booking.status"
+                                                class="w-full payment-status text-sm"
+                                                :options="statusOptions"
+                                                clearable
+                                                label="status"
+                                                selectOnTab
+                                                placeholder="Choose Status"
+                                                :value="'Completed'"
+                                                :disabled="!editable"
+                                            >
+                                            </v-select>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1476,11 +1646,22 @@ const markAsComplete = (): void => {
                     </div>
                 </div>
             </Modal>
+            <DeleteModal
+                v-if="showDeleteModal"
+                :submitting="isDeleting"
+                @confirm-delete="deleteCurrentBooking"
+                @cancel-delete="
+                    showDeleteModal = false;
+                "
+            />
         </main>
     </Layout>
 </template>
 <style lang="scss">
 .nationality.vs--searchable .vs__dropdown-toggle {
     @apply min-h-[56px];
+}
+.payment-status .vs__dropdown-menu {
+    @apply relative transition-all duration-300 ease-in-out;
 }
 </style>
