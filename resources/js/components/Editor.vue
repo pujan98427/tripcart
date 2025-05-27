@@ -174,7 +174,6 @@ class ReusableBlock {
         }
     }
     async save(blockContent) {
-        console.log(blockContent);
         return {
             id: this.data.id,
             content: this.data.content,
