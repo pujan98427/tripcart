@@ -174,6 +174,7 @@ class ReusableBlock {
         }
     }
     async save(blockContent) {
+        console.log(blockContent);
         return {
             id: this.data.id,
             content: this.data.content,
@@ -327,10 +328,10 @@ function autoSave(): void {
                 return block;
             })
             .filter(function(block) {
-                if (block.type === "customForm" && block.data.customFormId === "") {
+                if (block.type === "customForm" && ((block.data.customFormId === "") || (block.data.customFormId === undefined))) {
                     return false;
                 }
-                if (block.type === "reusableBlock" && block.data.id === "") {
+                if (block.type === "reusableBlock" && ((block.data.id === "") || (block.data.id === undefined))) {
                     return false;
                 }
                 if (block.type === "customerReview" && (!block.data.customerReviewIds || block.data.customerReviewIds.length === 0)) {
