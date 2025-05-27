@@ -26,7 +26,7 @@ const blocksUsed = {
     checklist: () => import("@editorjs/checklist"),
     image: () => import("./editorjs/GalleryImage"),
     nestedList: () => import("@editorjs/nested-list"),
-    list: () => import("@editorjs/nested-list"),
+    list: () => import("./editorjs/CustomEditorList.js"),
     embed: async () => {
         const Embed = await import("@editorjs/embed");
         return {
