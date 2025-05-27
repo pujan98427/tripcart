@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('features', function (Blueprint $table) {
-            $table->text('google_scripts')->nullable()->after('custom_scripts_footer');
+            $table->longText('google_scripts')->nullable()->after('custom_scripts_footer');
         });
     }
 
