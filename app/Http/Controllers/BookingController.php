@@ -139,7 +139,7 @@ class BookingController extends Controller
             ];
         }
         $partialPaymentLink = $booking->status == 'Partial Paid' ? url(userDomain() . "/" . data_get($agency->seo, 'client_account') . "/dashboard/?booking=" . $booking->slug) : null;
-
+        
         return ApiResponse::success(data: [
             "booking"          => new BookingShowResource($booking),
             "currency"         => $currency,
@@ -152,6 +152,7 @@ class BookingController extends Controller
             "trip_prices"      => $trip_prices,
             "booking_fee"      => $booking_fee,
             "payment_link"     => $partialPaymentLink,
+            'is_dynamic_traveller' => (bool) ($booking->travellers->isNotEmpty() && $booking->travellers->first()->is_dynamic_traveller)
         ]);
     }
 
