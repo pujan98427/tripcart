@@ -17,6 +17,7 @@ const blocksUsed = {
     alert: () => import("editorjs-alert"),
     iframe: () => import("@hammaadhrasheedh/editorjs-iframe"),
     marker: () => import("@editorjs/marker"),
+    reusableBlock: () => import("./editorjs/ReusableBlock"),
 };
 
 // Getting tools in formatted way

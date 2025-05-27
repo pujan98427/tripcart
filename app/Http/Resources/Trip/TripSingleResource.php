@@ -46,12 +46,7 @@ class TripSingleResource extends JsonResource
                 ];
             }),
             'video_url' => $this->video_url ?? null,
-            'description' => $this->description ? json_decode(
-                $this->description,
-                false,
-                512,
-                JSON_THROW_ON_ERROR
-            ) : null,
+            'description' => is_string($this->description) ? json_decode($this->description): $this->description,
             'excerpt' => $this->excerpt,
             'tour_label' => $this->tour_label,
             'itinerary_title' => $this->itinerary_title ?? 'Itinerary',
