@@ -361,13 +361,7 @@ const saveNote = (note) => {
                                   </div>
                                 </div>
 
-                                <div class="border-b border-base-20"></div>
-
-                                <div class="pt-2">
-                                    <Button class="flex" type="submit" @click="formData.is_active = true">
-                                        <spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"/>{{ btnText }}
-                                    </Button>
-                                </div>
+                                <div class="border-b border-base-20 xl:block hidden"></div>
                             </div>
 
                             <div class="max-w-[352px] w-full">
@@ -417,7 +411,7 @@ const saveNote = (note) => {
                             </div>
                         </div>
                         <div class="border-b border-base-20 xl:hidden my-4"></div>
-                        <div class="xl:pt-6">
+                        <div class="pt-2 xl:pt-6">
                                     <Button class="flex" type="submit" @click="formData.is_active = true">
                                         <spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"/>{{ btnText }}
                                     </Button>
