@@ -1344,22 +1344,27 @@ if (!function_exists('mapCustomTravellerInfo')) {
                     }
 
                     $fieldValue = null;
-                    if (in_array($field['name'], ['firstName', 'lastName', 'honorific', 'phone', 'dob', 'email', 'nationality'])) {
-                        if ($field['name'] == 'firstName') {
-                            $fieldValue = !empty($travellerInfo['full_name']) ? explode(' ', $travellerInfo['full_name'])[0] : '';
-                        } else if ($field['name'] == 'lastName') {
-                            $fieldValue = !empty($travellerInfo['full_name']) && count(explode(' ', $travellerInfo['full_name'])) > 1 ? explode(' ', $travellerInfo['full_name'])[1] : '';
+                    $fieldName = $field['name'];
+
+                    if (in_array($fieldName, ['firstName', 'phone', 'dob', 'email', 'nationality'])) {
+                        if ($fieldName === 'firstName') {
+                            $honorific = $travellerInfo['honorific'] ?? '';
+                            $fullName = $travellerInfo['full_name'] ?? '';
+                            $fieldValue = trim($honorific . ' ' . $fullName);
+                            $field['label'] = $fieldName?'Full Name':'';
                         } else {
-                            $fieldValue = $travellerInfo[$field['name']] ?? null;
+                            $fieldValue = $travellerInfo[$fieldName] ?? null;
                         }
                     }
 
                     if (isset($traveller[$field['name']]) || $fieldValue) {
+                        $fieldValue = $fieldValue ?? $traveller[$field['name']];
+                        if($field['type'] == 'date'){
+                            $fieldValue = $fieldValue ? Carbon::parse($fieldValue)->format('j M, Y') : null;
+                        }
                         return array_filter([
                             'label' => $field['label'] ?? null,
-                            'value' => $fieldValue ?? $traveller[$field['name']],
-                            'fontSize' => $field['fontSize'] ?? 12,
-                            'textColor' => $field['textColor'] ?? '#7d89af',
+                            'value' => $fieldValue,
                         ], fn($val) => $val !== null);
                     }
                     return null;
