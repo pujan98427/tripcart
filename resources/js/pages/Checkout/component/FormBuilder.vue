@@ -635,7 +635,8 @@ const handleGroupLabelBackspace = (event, row) => {
                                                                 field.disable,
                                                         }"
                                                     >
-                                                        {{ field.description }}
+                                                        {{ field.description  ||
+                                                            "Untitled Field" }}
                                                     </label>
                                                     <textarea
                                                         v-else-if="
