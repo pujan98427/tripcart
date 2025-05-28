@@ -115,7 +115,7 @@ class StoreBookingRequest extends FormRequest
                         switch ($fieldType) {
                             case 'text':
                             case 'textarea':
-                            case 'telephone':
+                            case 'tel':
                                 $rule[] = 'string';
                                 break;
                             case 'number':
@@ -155,7 +155,7 @@ class StoreBookingRequest extends FormRequest
                         switch ($fieldType) {
                             case 'text':
                             case 'textarea':
-                            case 'telephone':
+                            case 'tel':
                                 $rule[] = 'string';
                                 break;
                             case 'number':

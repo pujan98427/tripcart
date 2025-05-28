@@ -472,7 +472,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                                         v-if="
                                                             [
                                                                 'text',
-                                                                'telephone',
+                                                                'tel',
                                                                 'number',
                                                                 'email',
                                                                 'date',
