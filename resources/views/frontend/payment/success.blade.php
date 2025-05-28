@@ -529,22 +529,49 @@
                                 @endphp
                                 <div class="grid grid-cols-2 gap-6">
                                     @foreach ($otherInfo as $group)
-                                        @foreach ($group['columns'] as $column)
-                                            @foreach ($column['fields'] as $field)
-                                                <div>
-                                                    @if (isset($field['label']))
-                                                        <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                                            {{ $field['label'] }}:
-                                                        </span>
-                                                    @endif
-                                                    <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                                        {{ $field['value'] }}
-                                                    </strong>
-                                                </div>
+                                        @if (!isset($group['groupLabel']) || empty($group['groupLabel']))
+                                            @foreach ($group['columns'] as $column)
+                                                @foreach ($column['fields'] as $field)
+                                                    <div>
+                                                        @if (isset($field['label']))
+                                                            <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                                                {{ $field['label'] }}:
+                                                            </span>
+                                                        @endif
+                                                        <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                                            {{ $field['value'] }}
+                                                        </strong>
+                                                    </div>
+                                                @endforeach
                                             @endforeach
-                                        @endforeach
+                                        @endif
                                     @endforeach
                                 </div>
+                                @foreach ($otherInfo as $group)
+                                    @if (isset($group['groupLabel']) && !empty($group['groupLabel']))
+                                        <div class="mt-2 pt-2 border-t border-[rgb(var(--base-color-20))]">
+                                            <span class="text-tc_sm text-[rgb(var(--base-color-70))] font-semibold">
+                                                {{ $group['groupLabel'] }}
+                                            </span>
+                                            <div class="grid grid-cols-2 gap-6 mt-2">
+                                                @foreach ($group['columns'] as $column)
+                                                    @foreach ($column['fields'] as $field)
+                                                        <div>
+                                                            @if (isset($field['label']))
+                                                                <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                                                    {{ $field['label'] }}:
+                                                                </span>
+                                                            @endif
+                                                            <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                                                {{ $field['value'] }}
+                                                            </strong>
+                                                        </div>
+                                                    @endforeach
+                                                @endforeach
+                                            </div>
+                                        </div>
+                                    @endif
+                                @endforeach
                             @endif
                         </div>
                     </div>
