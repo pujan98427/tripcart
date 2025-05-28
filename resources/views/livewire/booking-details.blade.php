@@ -36,9 +36,9 @@
                 </span>
                 <span class="text-[rgb(var(--base-color-100))]">
                     {{ $translations["Due"] }}
-                    <strong class="font-semibold" x-text="selectedBooking.due">$10,000</strong>
+                    <strong class="font-semibold" x-text="selectedBooking.due"></strong>
                     {{ $translations["needs to be paid by"] }}
-                    <strong class="font-semibold" x-text="selectedBooking.departure_date">15th December, 2024</strong>
+                    <strong class="font-semibold" x-text="selectedBooking.departure_date"></strong>
                     .
                 </span>
             </div>
@@ -52,38 +52,6 @@
     <div class="mt-8 flex flex-col-reverse lg:flex-row gap-10 lg:gap-12">
         <div class="flex-1">
             <div class="px-4">
-                {{--
-                    <div class="flex items-center justify-between mt-6">
-                    <div class="max-w-[156px]">
-                    <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Start Date:</span>
-
-                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-100))] font-semibold block">Kathmandu, Nepal13 Apr, 2024</strong>
-
-                    </div>
-                    <div class="">
-                    <span class="inline-block text-[rgb(var(--primary-color-100))]">
-                    <x-svgs.ArrowCircleRightSvg />
-                    </span>
-                    </div>
-                    <div class="max-w-[156px]">
-                    <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Duration:</span>
-                    <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] mt-2 block">
-                    17 Dec, 2024 (Tue)
-                    </strong>
-                    </div>
-
-                    <div class="">
-                    <span class="inline-block text-[rgb(var(--primary-color-100))]">
-                    <x-svgs.ArrowCircleRightSvg />
-                    </span>
-                    </div>
-                    <div class="max-w-[156px]">
-                    <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Time:</span>
-                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-100))] font-semibold block"> 17 Dec, 2024 (Tue)</strong>
-                    </div>
-                    </div>
-                --}}
-
                 <div class="flex items-center justify-between  max-w-[450px]">
                     <div class="max-w-[156px]">
                         <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
@@ -91,9 +59,7 @@
                         </span>
                         <strong
                             class="mt-2 text-tc_sm text-[rgb(var(--base-color-100))] font-semibold block"
-                            x-text="selectedBooking.departure_date">
-                            17 Dec, 2024 (Tue)
-                        </strong>
+                            x-text="selectedBooking.departure_date"></strong>
                     </div>
                     <div class="">
                         <span class="inline-block text-[rgb(var(--primary-color-100))]">
@@ -106,9 +72,7 @@
                         </span>
                         <strong
                             class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] mt-2 block"
-                            x-text="selectedBooking.end_date">
-                            17 Dec, 2024 (Tue)
-                        </strong>
+                            x-text="selectedBooking.end_date"></strong>
                     </div>
                 </div>
             </div>
@@ -126,9 +90,7 @@
                                 </span>
                                 <strong
                                     class="font-semibold block text-tc_sm text-[rgb(var(--base-color-100))]"
-                                    x-text="traveller.honorific + ' ' + traveller.full_name">
-                                    Mr. Dominic Reynolds
-                                </strong>
+                                    x-text="traveller.honorific + ' ' + traveller.full_name"></strong>
                             </div>
 
                             <template x-if="traveller.email">
@@ -138,9 +100,7 @@
                                     </span>
                                     <strong
                                         class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] block"
-                                        x-text="traveller.phone">
-                                        1234-567-890
-                                    </strong>
+                                        x-text="traveller.phone"></strong>
                                 </div>
                             </template>
 
@@ -152,9 +112,7 @@
                                 </span>
                                 <strong
                                     class="font-semibold block text-tc_sm text-[rgb(var(--base-color-100))]"
-                                    x-text="traveller.date_of_birth">
-                                    17 Dec, 2024 (Tue)
-                                </strong>
+                                    x-text="traveller.date_of_birth"></strong>
                             </div>
                         </div>
 
@@ -166,9 +124,7 @@
                                     </span>
                                     <strong
                                         class="font-semibold block text-tc_sm text-[rgb(var(--base-color-100))]"
-                                        x-text="traveller.email">
-                                        reydominic@gmail.com
-                                    </strong>
+                                        x-text="traveller.email"></strong>
                                 </div>
                             </template>
 
@@ -178,9 +134,7 @@
                                 </span>
                                 <strong
                                     class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] block"
-                                    x-text="traveller.nationality">
-                                    United States
-                                </strong>
+                                    x-text="traveller.nationality"></strong>
                             </div>
                         </div>
                     </div>
@@ -192,9 +146,7 @@
                     <h3 class="text-tc_base leading-7 text-[rgb(var(--base-color-100))]">
                         {{ $translations["Special Requests/Comments"] }}:
                     </h3>
-                    <p class="text-tc_sm text-[rgb(var(--base-color-80))]" x-text="selectedBooking.customer_note">
-                        Please confirm if vegetarian meals are available and if early hotel check-in can be arranged. It would also be helpful to have details about airport pickup and nearby medical facilities at the destination.
-                    </p>
+                    <p class="text-tc_sm text-[rgb(var(--base-color-80))]" x-text="selectedBooking.customer_note"></p>
                 </div>
             </template>
 
@@ -204,9 +156,7 @@
                     <div class="text-[rgb(var(--base-color-100))]">
                         <h3 class="w-full text-tc_base leading-7 inline-flex items-center justify-between gap-4">
                             {{ $translations["Amount Due"] }}:
-                            <span x-text="selectedBooking.due">
-                            $10,000
-                        </span>
+                            <span x-text="selectedBooking.due"></span>
                         </h3>
                     </div>
                     <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
@@ -380,9 +330,7 @@
         </div>
         <div class="lg:max-w-[536px] w-full">
             <div class="  bg-[rgb(var(--base-color-10))] rounded-lg px-8 py-6">
-                <h4 class="text-tc_2xl text-[rgb(var(--base-color-100))]" x-text="selectedBooking.trip.name">
-                    Everest Base Camp Trek: See the Majestic Mt. Everest
-                </h4>
+                <h4 class="text-tc_2xl text-[rgb(var(--base-color-100))]" x-text="selectedBooking.trip.name"></h4>
                 <a class="mt-4 text-sm text-primary-100 font-medium transition-all duration-300 ease-in-out underline underline-offset-2 hover:underline-offset-4" target="_blank"  x-bind:href="selectedBooking.tripUrl">{{ $translations["View Details"] }}</a>
 
                 <div class=" border-[rgb(var(--base-color-30))] border-b my-5"></div>
@@ -493,9 +441,7 @@
                 <div
                     class="flex items-center text-[rgb(var(--base-color-100))] font-semibold justify-between mt-2">
                     <p class="text-tc_sm">Total:</p>
-                    <p class="text-tc-lg" x-text="selectedBooking.total">
-                        $ 11,986
-                    </p>
+                    <p class="text-tc-lg" x-text="selectedBooking.total"></p>
                 </div>
 
                 <div>
@@ -503,16 +449,12 @@
                     <div
                         class="flex items-center text-[rgb(var(--base-color-100))] justify-between mt-2">
                         <p class="text-tc_xs text-[rgb(var(--base-color-70))]">{{ $translations["Deposit Today"] }}</p>
-                        <p class=" font-semibold text-tc_sm" x-text="selectedBooking.deposit">
-                            - $2,500
-                        </p>
+                        <p class=" font-semibold text-tc_sm" x-text="selectedBooking.deposit"></p>
                     </div>
                     <div
                         class="flex items-center text-[rgb(var(--base-color-100))] justify-between mt-1">
                         <p class="text-tc_xs text-[rgb(var(--base-color-70))]">{{ $translations["Amount Due"] }}</p>
-                        <p class=" text-tc_sm font-semibold" x-text="selectedBooking.due">
-                            $9,486
-                        </p>
+                        <p class=" text-tc_sm font-semibold" x-text="selectedBooking.due"></p>
                     </div>
                     <div class="flex mt-3 items-center gap-2 mx-[-16px] justify-between bg-white py-0.5 px-4 rounded-[30px]">
                         <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
@@ -520,9 +462,7 @@
                         </label>
                         <span class="text-tc_sm font-semibold"
                             :class="{'text-alert-yellow': selectedBooking.status === 'Partial Paid', 'text-success': selectedBooking.status === 'Completed', 'text-alert-red': !['Partial Paid', 'Completed'].includes(selectedBooking.status)}"
-                            x-text="getTranslatedStatus(selectedBooking.status)">
-                            Completed
-                        </span>
+                            x-text="getTranslatedStatus(selectedBooking.status)"></span>
                     </div>
 
                     <div class="my-5 border-[rgb(var(--base-color-30))] border-b"></div>
@@ -536,9 +476,7 @@
                                     </span>
                                     {{ $translations["Date of Booking"] }}:
                                 </p>
-                                <p class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]" x-text="selectedBooking.date_of_booking">
-                                    16 Dec, 2024
-                                </p>
+                                <p class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]" x-text="selectedBooking.date_of_booking"></p>
                             </div>
                             <div class="flex justify-between">
                                 <p class="inline-flex text-tc_sm items-center gap-3 text-[rgb(var(--base-color-70))]">
@@ -547,9 +485,7 @@
                                     </span>
                                     {{ $translations["Total"] }}:
                                 </p>
-                                <p class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]" x-text="selectedBooking.total">
-                                    $1800.00
-                                </p>
+                                <p class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]" x-text="selectedBooking.total"></p>
                             </div>
                             <div class="flex justify-between">
                                 <p class="inline-flex text-tc_sm items-center gap-3 text-[rgb(var(--base-color-70))]">
