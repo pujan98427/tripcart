@@ -47,6 +47,7 @@ class FeatureResource extends JsonResource
                 'header' => json_decode($this->custom_scripts_header) ?? null,
                 'body' => json_decode($this->custom_scripts_body) ?? null,
                 'footer' => json_decode($this->custom_scripts_footer) ?? null,
+                'google_scripts' => json_decode($this->google_scripts) ?? null,
             ],
             'custom_css' => [
                 'css' => json_decode($this->custom_css) ?? null,

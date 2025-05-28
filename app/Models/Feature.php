@@ -38,6 +38,7 @@ class Feature extends Model
         'is_reusable_blocks_enabled',
         'is_jquery_enabled',
         'custom_checkout',
+        'google_scripts',
     ];
     protected $casts = [
         'is_redirection_enabled' => 'boolean',

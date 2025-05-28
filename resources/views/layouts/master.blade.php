@@ -18,6 +18,9 @@
         @if($customHeaders && $customHeaders->custom_scripts_header)
             @livewire('custom-script-header', ['customScriptHeader' => json_decode($customHeaders->custom_scripts_header)])
         @endif
+        @if($customHeaders && $customHeaders->google_scripts)
+            {!! json_decode($customHeaders->google_scripts) !!}
+        @endif
     </head>
     <body class="antialiased {{$class??""}}" >
 
