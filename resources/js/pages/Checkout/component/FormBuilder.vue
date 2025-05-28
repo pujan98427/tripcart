@@ -624,7 +624,6 @@ const handleGroupLabelBackspace = (event, row) => {
                                                             field.type ===
                                                             'paragraph'
                                                         "
-                                                      
                                                         :name="field.name ?? 'no-name'"
                                                         class="block  w-full text-xxs font-normal  text-base-50 "
                                                         :style="{
