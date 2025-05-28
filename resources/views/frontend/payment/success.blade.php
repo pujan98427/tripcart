@@ -466,114 +466,86 @@
                         </h2>
                         <div class="border-b border-[rgb(var(--base-color-30))]"></div>
                         <div class="mt-6">
-                            <div class="grid grid-cols-2 gap-6">
-                                @if (isset($traveller->honorific) || (isset($traveller->full_name) && !empty($traveller->full_name)))
-                                    <div>
-                                        <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                            {{ $translations['Full Name'] }}:
-                                        </span>
-                                        <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                            {{ isset($traveller->honorific) ? $translations[$traveller->honorific] : '' }}
-                                            {{ isset($traveller->full_name) ? $traveller->full_name : '' }}
-                                        </strong>
-                                    </div>
-                                @endif
-                                @if (isset($traveller->phone) && $traveller->phone)
-                                    <div>
-                                        <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                            {{ $translations['Phone'] }}:
-                                        </span>
-                                        <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] block">
-                                            {{ $traveller->phone }}
-                                        </strong>
-                                    </div>
-                                @endif
-                                @if (isset($traveller->dob) && $traveller->dob)
-                                <div>
-                                    <span class="mt-6 text-tc_sm text-[rgb(var(--base-color-70))]">
-                                        {{ $translations['Date of Birth'] }}:
-                                    </span>
-                                    <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                        {{ $traveller->dob->format('j') }}
-                                        {{ $translations[$traveller->dob->format('M')] }},
-                                        {{ $traveller->dob->format('Y') }}
-                                    </strong>
-                                </div>
-                                @endif
-                                @if (isset($traveller->email) && $traveller->email)
-                                    <div>
-                                        <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                            {{ $translations['Email Address'] }}:
-                                        </span>
-                                        <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                            {{ $traveller->email }}
-                                        </strong>
-                                    </div>
-                                @endif
-                                @if (isset($traveller->nationality) && $traveller->nationality)
-                                <div>
-                                    <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                        {{ $translations['Nationality'] }}:
-                                    </span>
-                                    <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] block">
-                                        {{ $traveller->nationality }}
-                                    </strong>
-                                </div>
-                                @endif
-
-                                @if (isset($traveller->is_dynamic_traveller) && $traveller->is_dynamic_traveller)
-                                    @php
-                                        $otherInfo = mapCustomTravellerInfo($traveller->other_info) ?? [];
-                                    @endphp
-                                    @foreach ($otherInfo as $group)
+                            @if (!isset($traveller->is_dynamic_traveller) || !$traveller->is_dynamic_traveller)
+                                <div class="grid grid-cols-2 gap-6">
+                                    @if (isset($traveller->honorific) || (isset($traveller->full_name) && !empty($traveller->full_name)))
                                         <div>
-                                            @if (!isset($group['groupLabel']) || empty($group['groupLabel']))
-                                            @foreach ($group['columns'] as $column)
-                                                @foreach ($column['fields'] as $field)
-                                                    <div>
-                                                        @if (isset($field['label']))
-                                                            <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                                                {{ $field['label'] }}:
-                                                            </span>
-                                                        @endif
-                                                        <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                                            {{ $field['value'] }}
-                                                        </strong>
-                                                    </div>
-                                                @endforeach
-                                            @endforeach
-                                            @endif
-                                        </div>
-                                    @endforeach
-                                @endif
-                            </div>
-                            <div class="mt-6">
-                                @if (isset($traveller->is_dynamic_traveller) && $traveller->is_dynamic_traveller)
-                                    @foreach ($otherInfo as $group)
-                                        @if (isset($group['groupLabel']) && !empty($group['groupLabel']))
-                                            <span class="text-tc_sm text-[rgb(var(--base-color-100))] font-semibold">
-                                                {{ $group['groupLabel'] }}
+                                            <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                                {{ $translations['Full Name'] }}:
                                             </span>
-                                            <div class="grid grid-cols-2 gap-6 mt-2">
-                                                @foreach ($group['columns'] as $column)
-                                                    @foreach ($column['fields'] as $field)
-                                                        <div>
-                                                            @if (isset($field['label']))
-                                                                <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                                                    {{ $field['label'] }}:
-                                                                </span>
-                                                            @endif
-                                                            <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                                                {{ $field['value'] }}
-                                                            </strong>
-                                                        </div>
-                                                    @endforeach
-                                                @endforeach
-                                            </div>
-                                        @endif
+                                            <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                                {{ isset($traveller->honorific) ? $translations[$traveller->honorific] : '' }}
+                                                {{ isset($traveller->full_name) ? $traveller->full_name : '' }}
+                                            </strong>
+                                        </div>
+                                    @endif
+                                    @if (isset($traveller->email) && $traveller->email)
+                                        <div>
+                                            <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                                {{ $translations['Email Address'] }}:
+                                            </span>
+                                            <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                                {{ $traveller->email }}
+                                            </strong>
+                                        </div>
+                                    @endif
+                                    @if (isset($traveller->phone) && $traveller->phone)
+                                        <div>
+                                            <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                                {{ $translations['Phone'] }}:
+                                            </span>
+                                            <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] block">
+                                                {{ $traveller->phone }}
+                                            </strong>
+                                        </div>
+                                    @endif
+                                    @if (isset($traveller->nationality) && $traveller->nationality)
+                                        <div>
+                                            <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                                {{ $translations['Nationality'] }}:
+                                            </span>
+                                            <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] block">
+                                                {{ $traveller->nationality }}
+                                            </strong>
+                                        </div>
+                                    @endif
+                                    @if (isset($traveller->dob) && $traveller->dob)
+                                        <div>
+                                            <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                                {{ $translations['Date of Birth'] }}:
+                                            </span>
+                                            <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                                {{ $traveller->dob->format('j') }}
+                                                {{ $translations[$traveller->dob->format('M')] }},
+                                                {{ $traveller->dob->format('Y') }}
+                                            </strong>
+                                        </div>
+                                    @endif
+                                </div>
+                            @endif
+                            @if (isset($traveller->is_dynamic_traveller) && $traveller->is_dynamic_traveller)
+                                @php
+                                    $otherInfo = mapCustomTravellerInfo($traveller) ?? [];
+                                @endphp
+                                <div class="grid grid-cols-2 gap-6">
+                                    @foreach ($otherInfo as $group)
+                                        @foreach ($group['columns'] as $column)
+                                            @foreach ($column['fields'] as $field)
+                                                <div>
+                                                    @if (isset($field['label']))
+                                                        <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                                            {{ $field['label'] }}:
+                                                        </span>
+                                                    @endif
+                                                    <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                                        {{ $field['value'] }}
+                                                    </strong>
+                                                </div>
+                                            @endforeach
+                                        @endforeach
                                     @endforeach
-                                @endif
-                            </div>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 @endforeach

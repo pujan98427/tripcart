@@ -1302,11 +1302,21 @@ if (!function_exists('getSetting')) {
 
 if (!function_exists('mapCustomTravellerInfo')) {
     function mapCustomTravellerInfo($travellerInfo) {
-        $travellerType = $travellerInfo['traveller_type'] ?? null;
-        $agencyID = $travellerInfo['agency_id'] ?? null;
-        if(!$agencyID) return null;
-        $traveller = array_diff_key($travellerInfo, array_flip(['traveller_type', 'category']));
-        if (empty($traveller)) return null;
+        if (empty($travellerInfo['other_info'])) {
+            return null;
+        }
+
+        $travellerType = $travellerInfo['other_info']['traveller_type'] ?? null;
+        $agencyID = $travellerInfo['other_info']['agency_id'] ?? null;
+        
+        if (!$agencyID) {
+            return null;
+        }
+
+        $traveller = array_diff_key($travellerInfo['other_info'], array_flip(['traveller_type', 'category']));
+        if (empty($traveller)) {
+            return null;
+        }
 
         $travellerFields = match ($travellerType) {
             'lead_traveller' => CheckoutFormTraveler::where(['agency_id' => $agencyID])->leadTraveller()->first(),
@@ -1314,26 +1324,54 @@ if (!function_exists('mapCustomTravellerInfo')) {
             default => null,
         };
 
-        if (!$travellerFields) return null;
+        if (!$travellerFields || !$travellerFields->form_fields) {
+            return null;
+        }
 
-        return collect($travellerFields->form_fields)->map(function ($group) use ($traveller) {
-            $columns = collect($group['columns'])->map(function ($column) use ($traveller) {
-                $fields = collect($column['fields'])->map(function ($field) use ($traveller) {
-                    if (isset($traveller[$field['name']])) {
+        return collect($travellerFields->form_fields)->map(function ($group) use ($traveller, $travellerInfo) {
+            if (empty($group['columns'])) {
+                return null;
+            }
+
+            $columns = collect($group['columns'])->map(function ($column) use ($traveller, $travellerInfo) {
+                if (empty($column['fields'])) {
+                    return null;
+                }
+
+                $fields = collect($column['fields'])->map(function ($field) use ($traveller, $travellerInfo) {
+                    if (empty($field['name'])) {
+                        return null;
+                    }
+
+                    $fieldValue = null;
+                    if (in_array($field['name'], ['firstName', 'lastName', 'honorific', 'phone', 'dob', 'email', 'nationality'])) {
+                        if ($field['name'] == 'firstName') {
+                            $fieldValue = !empty($travellerInfo['full_name']) ? explode(' ', $travellerInfo['full_name'])[0] : '';
+                        } else if ($field['name'] == 'lastName') {
+                            $fieldValue = !empty($travellerInfo['full_name']) && count(explode(' ', $travellerInfo['full_name'])) > 1 ? explode(' ', $travellerInfo['full_name'])[1] : '';
+                        } else {
+                            $fieldValue = $travellerInfo[$field['name']] ?? null;
+                        }
+                    }
+
+                    if (isset($traveller[$field['name']]) || $fieldValue) {
                         return array_filter([
                             'label' => $field['label'] ?? null,
-                            'value' => $traveller[$field['name']],
+                            'value' => $fieldValue ?? $traveller[$field['name']],
                             'fontSize' => $field['fontSize'] ?? 12,
                             'textColor' => $field['textColor'] ?? '#7d89af',
                         ], fn($val) => $val !== null);
                     }
                     return null;
-                })->filter()->toArray();
+                })->filter()->values()->toArray();
 
                 return !empty($fields) ? ['fields' => $fields] : null;
-            })->filter()->toArray();
+            })->filter()->values()->toArray();
 
-            return !empty($columns) ? ['groupLabel' => $group['groupLabel'], 'columns' => $columns] : null;
-        })->filter()->toArray();
+            return !empty($columns) ? [
+                'groupLabel' => $group['groupLabel'] ?? null,
+                'columns' => $columns
+            ] : null;
+        })->filter()->values()->toArray();
     }
 }
