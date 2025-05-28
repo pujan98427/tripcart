@@ -75,19 +75,23 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
     
 
     function cloneRow(rowId) {
-        const row = formRows.value.find(r => r.id === rowId);
-        if (row) {
+        const rowIndex = formRows.value.findIndex(r => r.id === rowId);
+        if (rowIndex !== -1) {
+            const row = formRows.value[rowIndex];
             const newRow = {
                 id: Date.now(),
+                isImmutable: false,
                 columns: row.columns.map(column => ({
                     id: Date.now() + Math.random(),
                     fields: column.fields.map(field => ({
                         ...field,
-                        id: Date.now() + Math.random()
+                        id: Date.now() + Math.random(),
+                        isImmutable: false
                     }))
                 }))
             };
-            formRows.value.push(newRow);
+            // Insert the new row right after the original row
+            formRows.value.splice(rowIndex + 1, 0, newRow);
         }
     }
 
