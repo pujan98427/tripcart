@@ -105,7 +105,12 @@ const defaultColors = [
     "#c7c7c7",
 ];
 const changeColor = (colorVal) => {
-    localField.value.textColor = colorVal.hex;
+    const updatedField = {
+        ...localField.value,
+        textColor: colorVal.hex
+    };
+    localField.value = updatedField;
+    emit("update:field", updatedField);
 };
 
 const emitAfterClickOutside = (event) => {
@@ -126,12 +131,22 @@ onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
 
+// Watch for changes in the field prop
+watch(() => props.field, (newField) => {
+    localField.value = {
+        ...newField,
+        fontSize: newField.fontSize || 12,
+        textColor: newField.textColor || "#7d89af",
+    };
+}, { deep: true });
+
+// Watch for changes in localField
 watch(
     localField,
     (newValue) => {
-        emit("update:field", newValue);
+        emit("update:field", { ...newValue });
     },
-    { deep: true },
+    { deep: true }
 );
 </script>
 
@@ -263,7 +278,7 @@ watch(
                     </span>
                     <div
                         v-if="showColorPicker"
-                        class="color-picker--wrapper right-auto left-auto top-[calc(100%_+_10px)]"
+                        class="color-picker--wrapper right-full left-auto top-[calc(100%_+_10px)]"
                     >
                         <ColorPicker
                             :color="localField.textColor"
