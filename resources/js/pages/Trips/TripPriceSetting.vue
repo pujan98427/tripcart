@@ -215,7 +215,7 @@ const priceError = ref<PriceError>({});
 
 onMounted(async () => {
     await store.dispatchGetAgencyProfile();
-    await initializePackageType();
+    // await initializePackageType();
     await packageStore.fetchCurrency(useAuth.user.currency);
     await packageStore.fetchFeatures();
     onEvent("tripChangeEventHandler", (data) => {
