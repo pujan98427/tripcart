@@ -63,6 +63,7 @@ class BookingShowResource extends JsonResource
                 'list'   => $this->travellers->map(function (BookingTraveller $traveller) {
                     $first_name = !empty($traveller->full_name) ? explode(' ', $traveller->full_name)[0] : '';
                     $last_name  = !empty($traveller->full_name) && count(explode(' ', $traveller->full_name)) > 1 ? explode(' ', $traveller->full_name)[1] : '';
+                    $nationality = !empty($traveller->nationality) ? $traveller->nationality : '';
                     return [
                         'leader'     => isset($this->leadTraveller->id) && $this->leadTraveller->id == $traveller->id,
                         'honorific'  => !empty($traveller->honorific) ? $traveller->honorific : '',
@@ -80,7 +81,8 @@ class BookingShowResource extends JsonResource
                         ],
                         'child'      => isset($traveller->dob) && $traveller->dob->age < 18,
                         'adult'      => isset($traveller->dob) && $traveller->dob->age >= 18,
-                        'country'    => !empty($traveller->nationality) ? $traveller->nationality : '',
+                        'country'    => $nationality,
+                        'nationality'    => $nationality,
                         'category'   => !empty($traveller->category?->label) ? $traveller->category->label : '',
                     ];
                 }),

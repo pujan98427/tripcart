@@ -120,7 +120,7 @@
                                              @endif
       
                                              {{-- text , email, number, telephone --}}
-                                             @if (in_array($field["type"], ["text", "email", "number", "telephone"]) )
+                                             @if (in_array($field["type"], ["text", "email", "number", "tel"]) )
                                                  <input
                                                      form="checkout-form"
                                                      type="{{ $field["type"] }}"

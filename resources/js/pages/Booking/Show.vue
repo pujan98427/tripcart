@@ -775,7 +775,40 @@ function copyToClipboard() {
            
                                                                        <!-- Date Field -->
                                                                        <template v-else-if="field.type === 'date'">
-                                                                           <vue-date-picker
+                                                                            <div v-if="field.name === 'dob'"
+                                                                                class="flex gap-4 items-center mt-3"
+                                                                            >
+                                                                                <Input
+                                                                                    placeholder="DD"
+                                                                                    type="number"
+                                                                                    class="min-h-[56px]"
+                                                                                    v-model="
+                                                                                        traveller.dob.day
+                                                                                    "
+                                                                                    :readonly="!editable"
+                                                                                />
+
+                                                                                <Input
+                                                                                    placeholder="MM"
+                                                                                    type="number"
+                                                                                    class="min-h-[56px]"
+                                                                                    v-model="
+                                                                                        traveller.dob.month
+                                                                                    "
+                                                                                    :readonly="!editable"
+                                                                                />
+
+                                                                                <Input
+                                                                                    placeholder="YYYY"
+                                                                                    type="number"
+                                                                                    class="min-h-[56px]"
+                                                                                    v-model="
+                                                                                        traveller.dob.year
+                                                                                    "
+                                                                                    :readonly="!editable"
+                                                                                />
+                                                                            </div>
+                                                                           <vue-date-picker v-else
                                                                                :placeholder="field.label"
                                                                                :enable-time-picker="false"
                                                                                class="w-full dynamic-date-picker"
