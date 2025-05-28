@@ -258,7 +258,7 @@
                                                 }
                                             </style>
                                                  <p class="text-[var(--textColor)] [font-size:var(--fontSize)] mt-1 description-field" >
-                                                     {{ $field["label"] }}
+                                                     {{ $field["description"] }}
                                                  </p>
                                              @endif
                                              @if ($errors)
