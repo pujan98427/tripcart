@@ -61,12 +61,16 @@ class BookingShowResource extends JsonResource
                 'total'  => $this->travellers->count(),
                 'price_per_traveller' => $this->price_per_traveller,
                 'list'   => $this->travellers->map(function (BookingTraveller $traveller) {
+                    $first_name = !empty($traveller->full_name) ? explode(' ', $traveller->full_name)[0] : '';
+                    $last_name  = !empty($traveller->full_name) && count(explode(' ', $traveller->full_name)) > 1 ? explode(' ', $traveller->full_name)[1] : '';
                     return [
                         'leader'     => isset($this->leadTraveller->id) && $this->leadTraveller->id == $traveller->id,
                         'honorific'  => !empty($traveller->honorific) ? $traveller->honorific : '',
                         'name'       => !empty($traveller->full_name) ? $traveller->full_name : '',
-                        'first_name' => !empty($traveller->full_name) ? explode(' ', $traveller->full_name)[0] : '',
-                        'last_name'  => !empty($traveller->full_name) && count(explode(' ', $traveller->full_name)) > 1 ? explode(' ', $traveller->full_name)[1] : '',
+                        'first_name' => $first_name,
+                        'firstName'  => $first_name,
+                        'last_name'  => $last_name,
+                        'lastName'   => $last_name,
                         'email'      => !empty($traveller->email) ? $traveller->email : '',
                         'phone'      => !empty($traveller->phone) ? $traveller->phone : '',
                         'dob'        => [
