@@ -51,7 +51,7 @@ const price_categories = ref<PriceCategories[]>([]);
 const isDeleting = ref(false);
 const payment_link = ref("");
 const isCopied = ref(false);
-
+const isDynamicTraveller = ref(false);
 const booking = ref<Booking>({
     booking_id: 0,
     package_name: "",
@@ -262,6 +262,7 @@ async function fetchBooking(): void {
         roundOffDiscount.value = response.data.data.round_off_discount;
         payment.value = (response.data.data.booking.payment?.id) ? response.data.data.booking.payment : response.data.data.booking.incompletepayment;
         payment_link.value = response.data.data.payment_link;
+        isDynamicTraveller.value = response?.data?.data?.is_dynamic_traveller??false;
     } catch (error) {
         toast.error(error.response.data.message);
     }
