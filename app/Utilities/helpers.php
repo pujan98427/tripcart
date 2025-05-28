@@ -1070,7 +1070,7 @@ if (!function_exists('formatCurrency')) {
             if ($currencySetting->decimal_separator && $currencySetting->thousand_separator) {
                 $decimalSeparator = $decimalSeparator ?? $currencySetting->decimal_separator;
                 $thousandSeparator = $thousandSeparator ?? $currencySetting->thousand_separator;
-                $decimal = $currencySetting->decimal ?? 2;
+                $decimal = $currencySetting->display_currency_switcher && $currencySetting->decimal ? $currencySetting->decimal : null;
 
                 // Format the number with specified separators and decimals
                 $formattedAmount = number_format(
@@ -1096,7 +1096,8 @@ if (!function_exists('formatCurrency')) {
                 );
                 return ['format' => $formatted, 'formattedAmount' => $formattedAmount, 'exchangeRate' => $exchangeRate ?? 1,
                         'decimalSeparator' => $decimalSeparator ?? '.', 'thousandSeparator' => $thousandSeparator ?? ',',
-                        'decimal' => $currencySetting->decimal ?? 2, 'decimalRound' => $currencySetting->decimal_round ?? false,
+                        'decimal' => $currencySetting->display_currency_switcher && $currencySetting->decimal ? $currencySetting->decimal : null,
+                        'decimalRound' => $currencySetting->decimal_round ?? false,
                 ];
             } else {
                 $formatted = str_replace(
@@ -1147,7 +1148,7 @@ if (!function_exists('formatUserCurrency')) {
                 if ($currencySetting->decimal_separator && $currencySetting->thousand_separator) {
                     $decimalSeparator = $currencySetting->decimal_separator;
                     $thousandSeparator = $currencySetting->thousand_separator;
-                    $decimal = $currencySetting->decimal ?? 2;
+                    $decimal = $currencySetting->display_currency_switcher && $currencySetting->decimal ? $currencySetting->decimal : null;
 
                     // Format the number with specified separators and decimals
                     $formattedAmount = number_format(
