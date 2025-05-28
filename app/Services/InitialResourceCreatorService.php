@@ -22,6 +22,8 @@ use App\Models\TripPriceCategory;
 use App\Models\Widget\AltitudeChartConfig;
 use App\Repositories\PageLayoutRepository;
 use Carbon\Carbon;
+use Database\Seeders\CheckoutTravelerFormSeeder;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
 
 class InitialResourceCreatorService
@@ -44,6 +46,7 @@ class InitialResourceCreatorService
         static::createPriceCategory($user, $agency);
         static::createTourTab($agency);
         static::createAgencyCurrencySetting($agency);
+        Artisan::call('db:seed', ['class' => CheckoutTravelerFormSeeder::class]);
     }
 
     /*
