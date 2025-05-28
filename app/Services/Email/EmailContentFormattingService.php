@@ -102,6 +102,24 @@ class EmailContentFormattingService
         return $inquiryContent;
     }
 
+    public static function getEmailHeaderFooterSetting($agency){
+        $globalEmailSequence = null;
+
+        if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $agency->id)->with('galleries')->first()) {
+            $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
+            $globalEmailSequence = $globalEmailSequence->resolve();
+        }
+        $headerImage = $globalEmailSequence ? $globalEmailSequence['image'] : null;
+        $footerNote  = $globalEmailSequence ? $globalEmailSequence['footer_note'] : $agency->title;
+
+        return $email_header_footer_setting = [
+            'header_image'     => $headerImage,
+            'header_text'      => $agency->title,
+            'footer_note'      => $footerNote,
+            'redirection_link' => domainToFullURL($agency->custom_domain ?? $agency->sub_domain),
+        ];
+    }
+
     /**
      * Determines whether a given field should be excluded from the inquiry content.
      *

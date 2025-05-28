@@ -51,9 +51,13 @@ class CustomFormAdmin extends Mailable
      */
     public function content(): Content
     {
+        $email_header_footer_setting = EmailContentFormattingService::getEmailHeaderFooterSetting($this->agency);
         return new Content(
             markdown: 'mail.custom_form_admin',
             with: [
+                'image'            => $email_header_footer_setting['header_image'],
+                'headerText'       => $email_header_footer_setting['header_text'],
+                'redirectionLink'  => $email_header_footer_setting['redirection_link'],
                 'mailSetting'      => $this->mailSetting,
                 'mailData'         => $this->mailData,
                 'agency'           => $this->agency,

@@ -57,9 +57,9 @@
             <table class="content" style="padding: 8px" width="100%" cellpadding="0" cellspacing="0" role="presentation">
                 <header class="mt-10 mb-6 max-w-[526px] mx-auto overflow-hidden">
                     <h1 class="text-center">
-                        <a href="{{ config('app.url', "") }}" target="_blank" rel="noopener noreferrer nofollow" aria-label="brand-logo" class="inline-block">
+                        <a href="{{ isset($redirectionLink) && $redirectionLink ? $redirectionLink : config('app.url', "") }}" target="_blank" rel="noopener noreferrer nofollow" aria-label="brand-logo" class="inline-block">
                             @if(isset($image) && $image)
-                                <img class="" src="{{ $image }}" alt="Site logo" />
+                                <img class="" src="{{ $image }}" alt="{{ isset($headerText) && $headerText ? $headerText : 'Site logo' }}" />
                             @elseif(isset($headerText) && $headerText)
                             <span class="text-tc_xl text-[rgb(var(--base-color-80))] font-medium" style="font-size: 1.25em">{{ $headerText }}</span>
                             @else
