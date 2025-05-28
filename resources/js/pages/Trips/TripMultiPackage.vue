@@ -160,7 +160,7 @@ onMounted(async () => {
                     key: category.slug,
                     selling_price: null,
                     crossed_price: null,
-                    min_pax: null,
+                    min_pax: useTrip.primaryPriceCategorySlug === category.slug ? 1 : null,
                     max_pax: null,
                     is_group_discount_enabled:false,
                     group_discounts: [],
@@ -315,7 +315,7 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
 
     // Auto-set min field when max is added
     if (currentMaxValue && !currentMinValue) {
-        priceCategory.group_discounts[discountIndex].min_person = discountIndex === 0 ? 1 : 
+        priceCategory.group_discounts[discountIndex].min_person = discountIndex === 0 ? 1 :
             (discountIndex > 0 ? Number(priceCategory.group_discounts[discountIndex - 1].max_person) + 1 : 1);
     }
 
@@ -731,7 +731,7 @@ defineExpose({
                                             class="!z-[99999]"
                                             :center-mode="true"
                                             :bottom-mode="true"
-                                        >Number of persons required for the package.</ToolTip
+                                        >Set the minimum and maximum number of participants required to book this tour. If there’s no minimum needed, just leave the fields blank or enter 0.</ToolTip
                                         >
                                     </span>
                                         </div>

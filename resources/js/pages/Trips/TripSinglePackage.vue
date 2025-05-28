@@ -171,9 +171,11 @@ async function fetchPriceCategory(): void {
         // To add empty fields in of the active categories which may have been added or made active after creating specific tour pricing.value
 
         let pricingSlugs = [];
+        let pricingLength = pricing.value.length; //is price already populated?
         pricing.value.forEach((price) => {
             pricingSlugs.push(price.for);
         });
+
         useTrip.priceCategories.map((category) => {
             if (!pricingSlugs.includes(category.slug)) {
                 pricing.value.push({
@@ -182,7 +184,7 @@ async function fetchPriceCategory(): void {
                     sellingPrice: null,
                     sellingType: "per_person",
                     crossedPrice: null,
-                    minPax: null,
+                    minPax: (pricingLength === 0 && category.slug === useTrip.primaryPriceCategorySlug) ? 1 : null,
                     maxPax: null,
                     groupDiscountType: "group_range_discount",
                     groupDiscountEnabled: false,
@@ -191,6 +193,7 @@ async function fetchPriceCategory(): void {
                 });
             }
         });
+
         if (pricing.value.length < 1) {
             populatePriceAndDiscount();
         }
@@ -223,6 +226,7 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
 // }
 
 onMounted(async () => {
+    await packageStore.initializePackageType(generalTrip.value.slug);
     fetchPriceCategoryAndCheckIfItIsEditPage();
 });
 
@@ -274,7 +278,7 @@ function updateDiscounts(
 
     // Auto-set min field when max is added
     if (currentMaxValue && !currentMinValue) {
-        pricing.value[pricingIndex].discounts[discountIndex].min = discountIndex === 0 ? 1 : 
+        pricing.value[pricingIndex].discounts[discountIndex].min = discountIndex === 0 ? 1 :
             (Number(discountIndex) > 0 ? Number(pricing.value[pricingIndex].discounts[Number(discountIndex) - 1].max) +1 : 1);
     }
 
@@ -306,7 +310,7 @@ function updateDiscounts(
     // Handle first discount case
     if (discountIndex === 0) {
         pricing.value[pricingIndex].discounts[discountIndex].min = 1;
-        
+
         if (pricing.value[pricingIndex].discounts.length === 1) {
             addNewDiscount();
         } else {
@@ -314,10 +318,10 @@ function updateDiscounts(
         }
 
         // Handle empty max value case
-        if (pricing.value[pricingIndex].discounts.length > 1 && 
-            (pricing.value[pricingIndex].discounts[discountIndex].max == null || 
+        if (pricing.value[pricingIndex].discounts.length > 1 &&
+            (pricing.value[pricingIndex].discounts[discountIndex].max == null ||
              pricing.value[pricingIndex].discounts[discountIndex].max == '')) {
-            pricing.value[pricingIndex].discounts[discountIndex].max = 
+            pricing.value[pricingIndex].discounts[discountIndex].max =
                 pricing.value[pricingIndex].discounts[discountIndex].min;
         }
         return;
@@ -591,6 +595,17 @@ defineExpose({
                                             class="text-sm font-semibold text-base-100"
                                         >
                                             Number of Pax.
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class=" "
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >Set the minimum and maximum number of participants required to book this tour. If there’s no minimum needed, just leave the fields blank or enter 0.</ToolTip
+                                                >
+                                            </span>
                                         </label>
                                     </div>
 
