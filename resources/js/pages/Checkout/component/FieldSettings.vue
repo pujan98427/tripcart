@@ -43,30 +43,27 @@ if (
 watch(
     () => localField.value.label,
     (newLabel) => {
+        const { isImmutable, type, id } = localField.value;
         if (newLabel) {
-            localField.value.name = newLabel.toLowerCase().replace(/\s+/g, "_");
-        } else {
-            // Handle different field types
-            let fieldType = localField.value.type;
-            
-            // Set default type based on field type
-            switch(fieldType) {
-                case 'textarea':
-                    fieldType = 'textarea';
-                    break;
-                case 'select':
-                    fieldType = 'select';
-                    break;
-                default:
-                    fieldType = fieldType || 'text';
+            if (!isImmutable) {
+                localField.value.name = newLabel
+                    .toLowerCase()
+                    .replace(/\s+/g, "_")
+                    .replace(/[^\w_]/g, "");
             }
-            
-            // Use existing id or generate new one
-            const fieldId = localField.value.id || Date.now();
-            localField.value.name = `${fieldType}_${fieldId}`;
+        } else {
+            // Determine field type for name fallback
+            let fieldType = type || "text";
+            if (fieldType !== "textarea" && fieldType !== "select") {
+                fieldType = "text";
+            }
+            const fieldId = id || Date.now();
+            if (!isImmutable) {
+                localField.value.name = `${fieldType}_${fieldId}`;
+            }
         }
     },
-    { immediate: true },
+    { immediate: true }
 );
 
 const removeOption = (index: number) => {
