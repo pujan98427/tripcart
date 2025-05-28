@@ -70,18 +70,6 @@ watch(
 const eventKey = ref(0);
 
 const handleFieldClick = (event, field, rowId, columnId) => {
-    // For select elements, we want to handle the click in capture phase
-    // if (field.type === "select" || field.type === "country") {
-    //     // Let the native select behavior happen after our handling
-    //     store.setSelectedField(field);
-    //     currentIntegration.value = FieldElementsAttributes[1];
-    //     selectedColumn.value = { rowId, columnId };
-    //     eventKey.value++;
-    //     return;
-    // }
-
-    // For other elements, prevent default to avoid any native behaviors
-    // event.preventDefault();
     event.stopPropagation();
   
     store.setSelectedField(field);
@@ -115,11 +103,6 @@ const handleDrop = (event, rowId, columnId) => {
         }
 
         store.addField(rowId, columnId, parsedData.type);
-
-        // if (parsedData.type === "paragraph") {
-        //     resetSelection();
-        //     return;
-        // }
 
         const row = store.formRows.find((r) => r.id === rowId);
         if (row) {
