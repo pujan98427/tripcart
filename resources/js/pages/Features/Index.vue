@@ -293,14 +293,15 @@ const updateFeatureStatus = (section, value) => {
                              <div class="border relative border-base-30  rounded-lg">
                                 <div class="p-4">
                                     <CreditCardSvg class="text-primary-100"/>
-                                    <h3 class="mt-2">Custom Checkout</h3>
+                                    <h3 class="mt-2">Checkout Form Editor</h3>
                                     <p class="mt-2 text-sm text-base-70">This feature allows you to customize the checkout process for your tours.</p>
                                 </div>
                                 <div class="border-t border-base-30 "></div>
 
                                 <div class="flex items-center justify-between p-4">
                                     <SwitchToggle v-model="enabledFeatures.custom_checkout" @update:model-value="updateFeatureStatus('custom_checkout', enabledFeatures.custom_checkout)" />
-                                   
+                                    <router-link v-if="enabledFeatures.custom_checkout" :to="{ name: 'checkout-create' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
                             <!-- Reusable Blocks -->

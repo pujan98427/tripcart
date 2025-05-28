@@ -42,9 +42,9 @@ watch(travellerCategory, (newCategory) => {
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <div class="flex items-center justify-between">
                     <div class="">
-                        <h2 class="text-3xl text-base-90">Build Your Checkout Form</h2>
+                        <h2 class="text-3xl text-base-90">Checkout Form Editor</h2>
                         <Subdued>
-                            Manage tour guides, update profiles, track availability—all in one place.
+                            Manage checkout form, update profiles, track availability—all in one place.
                         </Subdued>
 
                     </div>

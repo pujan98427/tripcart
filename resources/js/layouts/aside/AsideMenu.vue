@@ -377,7 +377,7 @@ const allMenuItems = [
                 onboarding: false,
             },
             {
-                label: "Checkout",
+                label: "Checkout Form Editor",
                 icon: false,
                 to: { name: "checkout-create" },
                 title: "Checkout",
