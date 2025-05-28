@@ -22,11 +22,11 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         { type: "textarea", label: "Textarea", icon: TextInputSvg },
         { type: "radio", label: "Radio", icon: RadioButtonSvg },
         { type: "checkbox", label: "Checkbox", icon: CheckboxSvg },
-        { type: "text", label: "Text Input", icon: TextSvg },
-        { type: "email", label: "Email Input", icon: EmailSvg },
-        { type: "number", label: "Number Input", icon: NumberSvg },
-        { type: "tel", label: "Telephone Input", icon: PhoneSvg },
-        { type: "date", label: "Date Input", icon: CalendarCheckSvg },
+        { type: "text", label: "Text ", icon: TextSvg },
+        { type: "email", label: "Email ", icon: EmailSvg },
+        { type: "number", label: "Number ", icon: NumberSvg },
+        { type: "tel", label: "Telephone ", icon: PhoneSvg },
+        { type: "date", label: "Date ", icon: CalendarCheckSvg },
         { type: "country", label: "Country DropDown", icon: CalendarCheckSvg },
     ]);
 

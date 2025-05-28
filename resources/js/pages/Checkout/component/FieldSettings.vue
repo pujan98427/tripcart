@@ -164,6 +164,17 @@ watch(
                     class="mt-1.5"
                 />
             </fieldset>
+            <fieldset v-if="['paragraph'].includes(localField.type)">
+                <label class="block text-sm font-medium text-base-100"
+                    >Description</label
+                >
+                <textarea
+                    v-model="localField.description"
+                    placeholder="Enter field description"
+                    type="text"
+                    class="mt-1.5 block py-2.5 w-full px-4 rounded text-sm  shadow-1 border border-base-30 [content-sizing:content]"
+                ></textarea>
+            </fieldset>
 
             <fieldset
                 v-if="
