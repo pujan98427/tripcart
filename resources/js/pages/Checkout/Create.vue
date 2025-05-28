@@ -12,8 +12,8 @@ import FileSvg from "@/svgs/FileSvg.vue";
 
 const store = useFormBuilderStore();
 const travellerCategories = [
-    { title: "Lead Traveller", slug: "lead_traveller" },
-    { title: "Additional Traveller", slug: "additional_traveller" },
+    { title: "Lead Traveler", slug: "lead_traveller" },
+    { title: "Additional Traveler", slug: "additional_traveller" },
 ];
 
 const travellerCategory = ref(travellerCategories[0]);
