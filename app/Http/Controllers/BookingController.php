@@ -141,7 +141,6 @@ class BookingController extends Controller
         }
         $partialPaymentLink = $booking->status == 'Partial Paid' ? url(userDomain() . "/" . data_get($agency->seo, 'client_account') . "/dashboard/?booking=" . $booking->slug) : null;
         $isDynamicTraveller = (bool) ($booking->travellers->isNotEmpty() && $booking->travellers->first()->is_dynamic_traveller);
-        $formFields = $isDynamicTraveller?$this->getFormFields($agency->id):[];
         return ApiResponse::success(data: [
             "booking"          => new BookingShowResource($booking),
             "currency"         => $currency,
@@ -154,19 +153,8 @@ class BookingController extends Controller
             "trip_prices"      => $trip_prices,
             "booking_fee"      => $booking_fee,
             "payment_link"     => $partialPaymentLink,
-            'is_dynamic_traveller' => $isDynamicTraveller,
-            'form_fields' => $formFields,
+            'is_dynamic_traveller' => $isDynamicTraveller
         ]);
-    }
-
-    public function getFormFields($agencyID)
-    {
-        $leadTraveler = CheckoutFormTraveler::where(['agency_id' => $agencyID])->leadTraveller()->first();
-        $additionalTraveler = CheckoutFormTraveler::where(['agency_id' => $agencyID])->additionalTraveller()->first();
-        return [
-            'lead_traveler' => $leadTraveler?->form_fields,
-            'additional_traveler' => $additionalTraveler?->form_fields,
-        ];
     }
 
     public function update(BookingUpdateRequest $request, $slug)

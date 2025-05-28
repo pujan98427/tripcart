@@ -52,7 +52,6 @@ const isDeleting = ref(false);
 const payment_link = ref("");
 const isCopied = ref(false);
 const isDynamicTraveller = ref(false);
-const formFields = ref({});
 const booking = ref<Booking>({
     booking_id: 0,
     package_name: "",
@@ -264,7 +263,6 @@ async function fetchBooking(): void {
         payment.value = (response.data.data.booking.payment?.id) ? response.data.data.booking.payment : response.data.data.booking.incompletepayment;
         payment_link.value = response.data.data.payment_link;
         isDynamicTraveller.value = response?.data?.data?.is_dynamic_traveller??false;
-        formFields.value = response?.data?.data?.form_fields??{};
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -698,7 +696,7 @@ function copyToClipboard() {
                                 <div class="mt-12" v-if="isDynamicTraveller">
                                     <h3 class="text-xl">Traveller(s) Details</h3>
                                     <div class="border-b border-base-30 mt-4 mb-6"></div>
-                                    <div class="space-y-6" v-if="formFields">
+                                    <div class="space-y-6">
                                        
                                         <template v-for="(traveller, index) in booking.travelers.list" :key="`traveller-section-${index}`">
                                             
@@ -710,7 +708,7 @@ function copyToClipboard() {
                                                     </template>
                                                 </h4>
                                                 <div class="space-y-6">
-                                                    <template v-for="(row, rowIndex) in (index === 0 ? formFields.lead_traveler : formFields.additional_traveler)" :key="`traveller-row-${index}-${rowIndex}`">
+                                                    <template v-for="(row, rowIndex) in traveller.additional_info" :key="`traveller-row-${index}-${rowIndex}`">
                                                        <div class="">
                                                            <div v-if="row.groupLabel" >
                                                                <label class="font-semibold">
@@ -747,6 +745,7 @@ function copyToClipboard() {
                                                                                type="text"
                                                                                class="min-h-[56px]"
                                                                                v-model="traveller[field.name]"
+                                                                               :value="field.value"
                                                                                :readonly="!editable"
                                                                            />
                                                                        </template>
@@ -758,6 +757,7 @@ function copyToClipboard() {
                                                                                type="email"
                                                                                class="min-h-[56px]"
                                                                                v-model="traveller[field.name]"
+                                                                               :value="field.value"
                                                                                :readonly="!editable"
                                                                            />
                                                                        </template>
@@ -769,52 +769,21 @@ function copyToClipboard() {
                                                                                type="tel"
                                                                                class="min-h-[56px]"
                                                                                v-model="traveller[field.name]"
+                                                                               :value="field.value"
                                                                                :readonly="!editable"
                                                                            />
                                                                        </template>
            
                                                                        <!-- Date Field -->
                                                                        <template v-else-if="field.type === 'date'">
-                                                                            <div v-if="field.name === 'dob'"
-                                                                                class="flex gap-4 items-center mt-3"
-                                                                            >
-                                                                                <Input
-                                                                                    placeholder="DD"
-                                                                                    type="number"
-                                                                                    class="min-h-[56px]"
-                                                                                    v-model="
-                                                                                        traveller.dob.day
-                                                                                    "
-                                                                                    :readonly="!editable"
-                                                                                />
-
-                                                                                <Input
-                                                                                    placeholder="MM"
-                                                                                    type="number"
-                                                                                    class="min-h-[56px]"
-                                                                                    v-model="
-                                                                                        traveller.dob.month
-                                                                                    "
-                                                                                    :readonly="!editable"
-                                                                                />
-
-                                                                                <Input
-                                                                                    placeholder="YYYY"
-                                                                                    type="number"
-                                                                                    class="min-h-[56px]"
-                                                                                    v-model="
-                                                                                        traveller.dob.year
-                                                                                    "
-                                                                                    :readonly="!editable"
-                                                                                />
-                                                                            </div>
-                                                                           <vue-date-picker v-else
+                                                                           <vue-date-picker
                                                                                :placeholder="field.label"
                                                                                :enable-time-picker="false"
                                                                                class="w-full dynamic-date-picker"
                                                                                format="yyyy-MM-dd"
                                                                                :readonly="!editable"
                                                                                v-model="traveller[field.name]"
+                                                                               :value="field.value"
                                                                            />
                                                                        </template>
            

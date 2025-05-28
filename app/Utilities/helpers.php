@@ -1375,3 +1375,86 @@ if (!function_exists('mapCustomTravellerInfo')) {
         })->filter()->values()->toArray();
     }
 }
+
+
+if (!function_exists('mapTravellerFieldInfo')) {
+    function mapTravellerFieldInfo($travellerInfo) {
+        // Ensure other_info exists and is an array
+        if (empty($travellerInfo['other_info']) || !is_array($travellerInfo['other_info'])) {
+            return null;
+        }
+
+        $otherInfo = $travellerInfo['other_info'];
+        $travellerType = $otherInfo['traveller_type'] ?? null;
+        $agencyID = $otherInfo['agency_id'] ?? null;
+
+        if (!$agencyID) {
+            return null;
+        }
+
+        // Remove keys that are not actual traveller fields
+        $traveller = array_diff_key($otherInfo, array_flip(['traveller_type', 'category']));
+        if (empty($traveller)) {
+            return null;
+        }
+
+        // Fetch the correct form fields based on traveller type
+        $travellerFields = match ($travellerType) {
+            'lead_traveller' => CheckoutFormTraveler::where(['agency_id' => $agencyID])->leadTraveller()->first(),
+            'additional_traveller' => CheckoutFormTraveler::where(['agency_id' => $agencyID])->additionalTraveller()->first(),
+            default => null,
+        };
+
+        if (!$travellerFields || empty($travellerFields->form_fields)) {
+            return null;
+        }
+
+        return collect($travellerFields->form_fields)->map(function ($group) use ($traveller, $travellerInfo) {
+            if (empty($group['columns']) || !is_array($group['columns'])) {
+                return null;
+            }
+
+            $columns = collect($group['columns'])->map(function ($column) use ($traveller, $travellerInfo) {
+                if (empty($column['fields']) || !is_array($column['fields'])) {
+                    return null;
+                }
+
+                $fields = collect($column['fields'])->map(function ($field) use ($traveller, $travellerInfo) {
+                    if (empty($field['name'])) {
+                        return null;
+                    }
+
+                    $fieldName = $field['name'];
+                    $fieldValue = null;
+
+                    // Special handling for common fields
+                    if (in_array($fieldName, ['firstName', 'lastName', 'honorific', 'phone', 'dob', 'email', 'nationality'])) {
+                        if ($fieldName === 'firstName') {
+                            $fieldValue = !empty($travellerInfo['full_name']) ? explode(' ', $travellerInfo['full_name'])[0] : '';
+                        } elseif ($fieldName === 'lastName') {
+                            $parts = !empty($travellerInfo['full_name']) ? explode(' ', $travellerInfo['full_name']) : [];
+                            $fieldValue = count($parts) > 1 ? implode(' ', array_slice($parts, 1)) : '';
+                        } else {
+                            $fieldValue = $travellerInfo[$fieldName] ?? null;
+                        }
+                    }
+                    if (isset($field['id'])) {
+                        unset($field['id']);
+                    }
+                    if (isset($field['isImmutable'])) {
+                        unset($field['isImmutable']);
+                    }
+                    $field['value'] = $fieldValue ?? ($traveller[$fieldName] ?? null);
+                    return $field;
+                })->filter()->values()->toArray();
+
+                return !empty($fields) ? ['fields' => $fields] : null;
+            })->filter()->values()->toArray();
+
+            return !empty($columns) ? [
+                'groupLabel' => $group['groupLabel'] ?? null,
+                'columns' => $columns
+            ] : null;
+        })->filter()->values()->toArray();
+    }
+}

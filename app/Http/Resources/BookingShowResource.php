@@ -61,29 +61,29 @@ class BookingShowResource extends JsonResource
                 'total'  => $this->travellers->count(),
                 'price_per_traveller' => $this->price_per_traveller,
                 'list'   => $this->travellers->map(function (BookingTraveller $traveller) {
-                    $first_name = !empty($traveller->full_name) ? explode(' ', $traveller->full_name)[0] : '';
-                    $last_name  = !empty($traveller->full_name) && count(explode(' ', $traveller->full_name)) > 1 ? explode(' ', $traveller->full_name)[1] : '';
-                    $nationality = !empty($traveller->nationality) ? $traveller->nationality : '';
-                    return [
+                    $travelerData=[];
+                    if(!$traveller->is_dynamic_traveller){
+                        $travelerData=[
+                            'honorific'  => !empty($traveller->honorific) ? $traveller->honorific : '',
+                            'name'       => !empty($traveller->full_name) ? $traveller->full_name : '',
+                            'first_name' => !empty($traveller->full_name) ? explode(' ', $traveller->full_name)[0] : '',
+                            'last_name'  => !empty($traveller->full_name) && count(explode(' ', $traveller->full_name)) > 1 ? explode(' ', $traveller->full_name)[1] : '',
+                            'email'      => !empty($traveller->email) ? $traveller->email : '',
+                            'phone'      => !empty($traveller->phone) ? $traveller->phone : '',
+                            'dob'        => [
+                                'day'   => isset($traveller->dob) ? $traveller->dob->format('d') : '',
+                                'month' => isset($traveller->dob) ? $traveller->dob->format('m') : '',
+                                'year'  => isset($traveller->dob) ? $traveller->dob->format('Y') : '',
+                            ],
+                            'child'      => isset($traveller->dob) && $traveller->dob->age < 18,
+                            'adult'      => isset($traveller->dob) && $traveller->dob->age >= 18,
+                            'country'    => !empty($traveller->nationality) ? $traveller->nationality : '',
+                            'category'   => !empty($traveller->category?->label) ? $traveller->category->label : ''
+                        ];
+                    }
+                    return $travelerData + [
                         'leader'     => isset($this->leadTraveller->id) && $this->leadTraveller->id == $traveller->id,
-                        'honorific'  => !empty($traveller->honorific) ? $traveller->honorific : '',
-                        'name'       => !empty($traveller->full_name) ? $traveller->full_name : '',
-                        'first_name' => $first_name,
-                        'firstName'  => $first_name,
-                        'last_name'  => $last_name,
-                        'lastName'   => $last_name,
-                        'email'      => !empty($traveller->email) ? $traveller->email : '',
-                        'phone'      => !empty($traveller->phone) ? $traveller->phone : '',
-                        'dob'        => [
-                            'day'   => isset($traveller->dob) ? $traveller->dob->format('d') : '',
-                            'month' => isset($traveller->dob) ? $traveller->dob->format('m') : '',
-                            'year'  => isset($traveller->dob) ? $traveller->dob->format('Y') : '',
-                        ],
-                        'child'      => isset($traveller->dob) && $traveller->dob->age < 18,
-                        'adult'      => isset($traveller->dob) && $traveller->dob->age >= 18,
-                        'country'    => $nationality,
-                        'nationality'    => $nationality,
-                        'category'   => !empty($traveller->category?->label) ? $traveller->category->label : '',
+                        'additional_info' => $traveller->is_dynamic_traveller ? mapTravellerFieldInfo($traveller) : null,
                     ];
                 }),
             ],
