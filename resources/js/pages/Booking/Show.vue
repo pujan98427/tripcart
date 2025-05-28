@@ -52,6 +52,7 @@ const isDeleting = ref(false);
 const payment_link = ref("");
 const isCopied = ref(false);
 const isDynamicTraveller = ref(false);
+const formFields = ref({});
 const booking = ref<Booking>({
     booking_id: 0,
     package_name: "",
@@ -263,6 +264,7 @@ async function fetchBooking(): void {
         payment.value = (response.data.data.booking.payment?.id) ? response.data.data.booking.payment : response.data.data.booking.incompletepayment;
         payment_link.value = response.data.data.payment_link;
         isDynamicTraveller.value = response?.data?.data?.is_dynamic_traveller??false;
+        formFields.value = response?.data?.data?.form_fields??{};
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -693,7 +695,71 @@ function copyToClipboard() {
                                 </form>
                                 <!-- Traveller(s) Details -->
 
-                                <div class="mt-12">
+                                <div class="mt-12" v-if="isDynamicTraveller">
+                                    <h3 class="text-xl">Traveller(s) Details</h3>
+                                    <div class="border-b border-base-30 mt-4 mb-6"></div>
+                                    <div class="space-y-6" v-if="formFields">
+                                        <template v-for="(traveller, index) in booking.travelers.list" :key="`traveller-section-${index}`">
+                                            <h4 class="mt-6 text-lg">
+                                                Traveller {{ index + 1 }}
+                                                <template v-if="!traveller.is_newly_added">
+                                                    {{ index === 0 ? "(Lead Traveller)" : (traveller.category ? `(${traveller.category})` : '') }}
+                                                </template>
+                                            </h4>
+                                            <template v-for="(section, sectionIndex) in (index === 0 ? formFields.lead_traveler : formFields.additional_traveler)" :key="`traveller-section-${index}-${sectionIndex}`">
+                                                <div>
+                                                    <label class="font-semibold" v-if="section.groupLabel">
+                                                        {{ section.groupLabel }} <span class="text-alert-red">*</span>
+                                                    </label>
+                                                    <div class="flex gap-4 items-center mt-3">
+                                                        <div>
+                                                            <v-select
+                                                                v-model="traveller.honorific"
+                                                                :options="honorifics"
+                                                                class="min-w-[147px] nationality"
+                                                                label="title"
+                                                                :reduce="honorific => honorific.title"
+                                                                :disabled="!editable"
+                                                            >
+                                                                <template #no-options>
+                                                                    <span>Select Title</span>
+                                                                </template>
+                                                            </v-select>
+                                                            <ValidationError
+                                                                :errors="validationErrors[`booking.travelers.list.${index}.honorific`]"
+                                                            />
+                                                        </div>
+                                                        <div class="flex-1">
+                                                            <Input
+                                                                placeholder="First Name"
+                                                                type="text"
+                                                                class="min-h-[56px]"
+                                                                v-model="traveller.first_name"
+                                                                :readonly="!editable"
+                                                            />
+                                                            <ValidationError
+                                                                :errors="validationErrors[`booking.travelers.list.${index}.first_name`]"
+                                                            />
+                                                        </div>
+                                                        <div class="flex-1">
+                                                            <Input
+                                                                placeholder="Last Name"
+                                                                type="text"
+                                                                class="min-h-[56px]"
+                                                                v-model="traveller.last_name"
+                                                                :readonly="!editable"
+                                                            />
+                                                            <ValidationError
+                                                                :errors="validationErrors[`booking.travelers.list.${index}.last_name`]"
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="mt-12" v-else>
                                     <h3 class="text-xl">Traveller(s) Details</h3>
                                     <div
                                         class="border-b border-base-30 mt-4 mb-6"
