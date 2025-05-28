@@ -24,7 +24,7 @@
                                                 </label>
                                             </template>
                                          
-                                            <template x-if="field.type === 'email' || field.type === 'text' || field.type === 'number' || field.type === 'telephone'">
+                                            <template x-if="field.type === 'email' || field.type === 'text' || field.type === 'number' || field.type === 'tel'">
                                                 <input
                                                     :type="field.type"
                                                     :id="`${type}-field-${field.id}`"

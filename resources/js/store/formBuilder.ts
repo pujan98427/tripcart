@@ -25,7 +25,7 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         { type: "text", label: "Text Input", icon: TextSvg },
         { type: "email", label: "Email Input", icon: EmailSvg },
         { type: "number", label: "Number Input", icon: NumberSvg },
-        { type: "telephone", label: "Telephone Input", icon: PhoneSvg },
+        { type: "tel", label: "Telephone Input", icon: PhoneSvg },
         { type: "date", label: "Date Input", icon: CalendarCheckSvg },
         { type: "country", label: "Country DropDown", icon: CalendarCheckSvg },
     ]);

@@ -763,7 +763,7 @@ function copyToClipboard() {
                                                                        </template>
            
                                                                        <!-- Telephone Field -->
-                                                                       <template v-else-if="field.type === 'telephone'">
+                                                                       <template v-else-if="field.type === 'tel'">
                                                                            <Input
                                                                                :placeholder="field.placeholder"
                                                                                type="tel"
