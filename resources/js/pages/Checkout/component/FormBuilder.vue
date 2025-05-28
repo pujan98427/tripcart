@@ -624,13 +624,17 @@ const handleGroupLabelBackspace = (event, row) => {
                                                             field.type ===
                                                             'paragraph'
                                                         "
+                                                        :value="field.label"
+                                                        @input="(e) => {
+                                                            field.label = e.target.value;
+                                                            store.updateFieldSettings(field.id, field);
+                                                        }"
                                                         :name="field.name ?? 'no-name'"
-                                                        v-model="field.label"
                                                         placeholder="Enter Description"
-                                                        class="block  w-full text-sm font-normal openInput text-base-50 resize-none [content-sizing:content]"
+                                                        class="block  w-full text-xxs font-normal openInput text-base-50 resize-none [content-sizing:content]"
                                                         :style="{
-                                                            color: field.textColor,
-                                                            fontSize: field.fontSize + 'px',
+                                                            color: field.textColor || '#7D89AF',
+                                                            fontSize: (field.fontSize || 12) + 'px',
                                                         }"
                                                         :class="{
                                                             'opacity-50 !bg-base-20':
