@@ -268,86 +268,10 @@ async function fetchBooking(): void {
     }
 }
 
-const addTraveller = (): void => {
-    booking.value.travelers.list.push({
-        leader: false,
-        honorific: "",
-        name: "",
-        first_name: "",
-        last_name: "",
-        email: "",
-        phone: "",
-        child: false,
-        adult: true,
-        dob: {
-            day: 0,
-            month: 0,
-            year: 0
-        },
-        country: "",
-        is_newly_added: true
-    });
-
-    //update total costs and no of traveller
-    booking.value.payment.total = add_ons.value
-        .map((add_on) => add_on.cost)
-        .reduce((acc, cost) => acc + cost, 0);
-
-    price_categories.value.forEach((category) => {
-        const group_discounts = booking.value.trip.group_discounts[category.id];
-        Object.entries(price_details.value).forEach((entry) => {
-            const [key, detail] = entry;
-            if (category.slug == "adult" && key == "adult") {
-                price_details.value[category.slug].quantity =
-                    booking.value.travelers.list.filter(
-                        (traveller) => traveller[key]
-                    ).length;
-
-                // adjust group discounts if available
-                if (
-                    group_discounts != undefined &&
-                    price_details.value[category.slug] != undefined
-                ) {
-                    group_discounts.forEach((discount) => {
-                        if (
-                            price_details.value[category.slug].quantity >=
-                            discount.min
-                        ) {
-                            detail.price = discount.price;
-                        }
-                    });
-                }
-
-                detail.cost = detail.quantity * detail.price;
-                booking.value.payment.total += detail.quantity * detail.price;
-            }
-            if (category.slug == "child" && key == "child") {
-                price_details.value[category.slug].quantity =
-                    booking.value.travelers.list.filter(
-                        (traveller) => traveller[key]
-                    ).length;
-
-                // adjust group discounts if available
-                if (
-                    group_discounts != undefined &&
-                    price_details.value[category.slug] != undefined
-                ) {
-                    group_discounts.forEach((discount) => {
-                        if (
-                            price_details.value[category.slug].quantity >=
-                            discount.min
-                        ) {
-                            detail.price = discount.price;
-                        }
-                    });
-                }
-
-                detail.cost = detail.quantity * detail.price;
-                booking.value.payment.total += detail.quantity * detail.price;
-            }
-        });
-    });
-};
+function initializeTravelerValue(index, field) {
+    booking.value.travelers.list[index][field.name] = field.value;
+    return  Math.random().toString(36).substr(2, 9);
+}
 
 onMounted(() => {
     fetchBooking();
@@ -717,7 +641,7 @@ function copyToClipboard() {
                                                            </div>
                                                            <div class="flex gap-4 items-center ">
                                                                <template v-for="(column, columnIndex) in row.columns" :key="`traveller-column-${index}-${rowIndex}-${columnIndex}`">
-                                                                   <div v-for="(field, fieldIndex) in column.fields" :key="`traveller-field-${index}-${rowIndex}-${columnIndex}-${fieldIndex}`" :class="field.class || 'flex-1'">
+                                                                   <div v-for="(field, fieldIndex) in column.fields" :key="initializeTravelerValue(index, field)" :class="field.class || 'flex-1'">
                                                                        <label class="font-semibold block mb-3" v-if="field.label">
                                                                            {{ field.label }} <span  v-if="field.required" class="text-alert-red">*</span>
                                                                        </label>
@@ -1070,17 +994,6 @@ function copyToClipboard() {
                                                 </div>
                                             </div>
                                         </template>
-                                        <!--                  <div class="" v-if="editable">-->
-                                        <!--                    <button-->
-                                        <!--                      @click="addTraveller"-->
-                                        <!--                      class="inline-flex items-center gap-1 border-b border-primary-100 text-sm font-normal text-primary-100 hover:text-primary-100/90 hover:pb-0.5"
-                                                        >-->
-                                        <!--                                            <span class="">-->
-                                        <!--                                                <AddSvg />-->
-                                        <!--                                            </span>-->
-                                        <!--                      Add New Traveller-->
-                                        <!--                    </button>-->
-                                        <!--                  </div>-->
                                     </div>
                                 </div>
 
