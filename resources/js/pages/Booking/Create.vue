@@ -260,7 +260,7 @@ const calculateTotal = () => {
     
     // booking fee
     if(total_cost > 0) {
-        if(booking_fee.value.show_booking_fee && booking_fee.value.booking_fee_percentage > 0) {
+        if(booking_fee.value && booking_fee.value.show_booking_fee && booking_fee.value.booking_fee_percentage > 0) {
             bookingForm.value.booking_fee = ((booking_fee.value.booking_fee_percentage * total_cost) / 100);
         }
         bookingForm.value.payment.total = total_cost + bookingForm.value.booking_fee;
@@ -390,9 +390,11 @@ const saveBooking = async () => {
 
 const fetchBookingFee = async (): void => {
     try {
-        const bookingFeeResponse = await bookingFeeData();
-        booking_fee.value = bookingFeeResponse?.data?.data;
-        calculateTotal();
+        if(authStore.user.plansAndUsages.booking_fee) {
+            const bookingFeeResponse = await bookingFeeData();
+            booking_fee.value = bookingFeeResponse?.data?.data;
+            calculateTotal();
+        }
     } catch (error) {
     }
 };
