@@ -15,7 +15,9 @@
                 <a
                     aria-label="brand-logo"
                     class="inline-block flex-shrink-0 {{ $sticky_menu ? "" : "max-w-[var(--logoMaxWidth)]" }}"
-                    href="{{ $location }}"
+                    href="{{ $show_link_logo ? $link_logo_url : $location }}"
+                    target="{{ $show_link_logo ? '_blank' : '_self' }}"
+                    {{ $show_link_logo ? 'rel="noopener noreferrer nofollow"' : '' }}
                 >
                     <img
                         class="md:mx-auto transition-all duration-300 ease-in-out {{ $sticky_menu ? "max-w-[var(--siteNavigationStickyLogoWidth)]" : "" }}"
