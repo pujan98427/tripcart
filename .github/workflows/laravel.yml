@@ -39,6 +39,9 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-progress --prefer-dist
 
+      - name: Force doctrine/dbal to ^3.6
+        run: composer require doctrine/dbal:^3.6 --no-interaction --no-update
+
       - name: Copy .env
         run: |
           cp .env.example .env
