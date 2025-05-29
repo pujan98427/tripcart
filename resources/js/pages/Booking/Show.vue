@@ -268,11 +268,6 @@ async function fetchBooking(): void {
     }
 }
 
-function initializeTravelerValue(index, field) {
-    booking.value.travelers.list[index][field.name] = field.value;
-    return  Math.random().toString(36).substr(2, 9);
-}
-
 onMounted(() => {
     fetchBooking();
     seoStore.dispatchGetSeoData();
@@ -641,7 +636,7 @@ function copyToClipboard() {
                                                            </div>
                                                            <div class="flex gap-4 items-center ">
                                                                <template v-for="(column, columnIndex) in row.columns" :key="`traveller-column-${index}-${rowIndex}-${columnIndex}`">
-                                                                   <div v-for="(field, fieldIndex) in column.fields" :key="initializeTravelerValue(index, field)" :class="field.class || 'flex-1'">
+                                                                   <div v-for="(field, fieldIndex) in column.fields" :key="fieldIndex" :class="field.class || 'flex-1'">
                                                                        <label class="font-semibold block mb-3" v-if="field.label">
                                                                            {{ field.label }} <span  v-if="field.required" class="text-alert-red">*</span>
                                                                        </label>
@@ -669,7 +664,6 @@ function copyToClipboard() {
                                                                                type="text"
                                                                                class="min-h-[56px]"
                                                                                v-model="traveller[field.name]"
-                                                                               :value="field.value"
                                                                                :readonly="!editable"
                                                                            />
                                                                        </template>
@@ -681,7 +675,6 @@ function copyToClipboard() {
                                                                                type="email"
                                                                                class="min-h-[56px]"
                                                                                v-model="traveller[field.name]"
-                                                                               :value="field.value"
                                                                                :readonly="!editable"
                                                                            />
                                                                        </template>
@@ -693,7 +686,6 @@ function copyToClipboard() {
                                                                                type="tel"
                                                                                class="min-h-[56px]"
                                                                                v-model="traveller[field.name]"
-                                                                               :value="field.value"
                                                                                :readonly="!editable"
                                                                            />
                                                                        </template>
@@ -707,7 +699,6 @@ function copyToClipboard() {
                                                                                format="yyyy-MM-dd"
                                                                                :readonly="!editable"
                                                                                v-model="traveller[field.name]"
-                                                                               :value="field.value"
                                                                            />
                                                                        </template>
            
