@@ -111,41 +111,49 @@ function handleDefaultPackageChange() {
         });
     }
 }
-
-// Add watch for reordering navigation
-watch(
-    () => useTrip.primaryPriceCategorySlug,
-    (newValue, oldValue) => {
+const reOrderNavigation = (priceCategorySlug) =>{
+    if (priceCategorySlug){
         // Reorder navigation to show the selected category first
         const reorderedCategories = useTrip.priceCategories
             .map((category) => ({
                 label: category.name,
                 key: category.slug,
             }))
-            .filter((category) => category.key !== newValue);
+            .filter((category) => category.key !== priceCategorySlug);
 
         navigation.value = [
             { label: "General", key: "general" },
-            ...[{ label: useTrip.priceCategories.find((category) => category.slug === newValue)?.name, key: newValue }],
+            ...[{ label: useTrip.priceCategories.find((category) => category.slug === priceCategorySlug)?.name, key: priceCategorySlug }],
             ...reorderedCategories,
             { label: "Details", key: "details" },
         ];
+    }
+}
+
+
+// Add watch for reordering navigation
+watch(
+    () => useTrip.primaryPriceCategorySlug,
+    (newValue, oldValue) => {
+        reOrderNavigation(newValue);
     },
     { immediate: true }
 );
 
 
+
 onMounted(async () => {
     await fetchPackages();
     //     mutate navigation(adult and child categories) with priceCategories
-    navigation.value = [
-        { label: "General", key: "general" },
-        ...useTrip.priceCategories.map((category) => ({
-            label: category.name,
-            key: category.slug,
-        })),
-        { label: "Details", key: "details" },
-    ];
+    // navigation.value = [
+    //     { label: "General", key: "general" },
+    //     ...useTrip.priceCategories.map((category) => ({
+    //         label: category.name,
+    //         key: category.slug,
+    //     })),
+    //     { label: "Details", key: "details" },
+    // ];
+    reOrderNavigation(useTrip.primaryPriceCategorySlug);
     if (tourPackages.value.length == 0) {
         tourPackages.value = [
             {
