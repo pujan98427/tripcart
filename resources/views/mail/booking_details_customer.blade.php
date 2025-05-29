@@ -66,7 +66,7 @@
             @endforeach
         </div>
     @endif
-    @if ($showBookingFee)
+    @if ($showBookingFee && $bookingFeeAmount > 0)
         <div class="flex justify-between">
             <p class=" text-sm w-2/4">
                 {{ $bookingFeeLabel }}

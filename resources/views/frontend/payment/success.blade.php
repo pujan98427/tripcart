@@ -170,7 +170,7 @@
                                 </div>
                             @endif
 
-                            @if ($showBookingFee)
+                            @if ($showBookingFee && $bookingFeeAmount > 0)
                                 <div class="flex items-center justify-between">
                                     <span class="inline-flex gap-2 text-tc_xs text-[rgb(var(--base-color-70))]">
                                         {{ $bookingFeeLabel }}
