@@ -260,7 +260,7 @@ const calculateTotal = () => {
     
     // booking fee
     if(total_cost > 0) {
-        if(booking_fee.value.show_booking_fee && booking_fee.value.booking_fee_percentage > 0) {
+        if(booking_fee.value && booking_fee.value.show_booking_fee && booking_fee.value.booking_fee_percentage > 0) {
             bookingForm.value.booking_fee = ((booking_fee.value.booking_fee_percentage * total_cost) / 100);
         }
         bookingForm.value.payment.total = total_cost + bookingForm.value.booking_fee;
@@ -390,9 +390,11 @@ const saveBooking = async () => {
 
 const fetchBookingFee = async (): void => {
     try {
-        const bookingFeeResponse = await bookingFeeData();
-        booking_fee.value = bookingFeeResponse?.data?.data;
-        calculateTotal();
+        if(authStore.user.plansAndUsages.booking_fee) {
+            const bookingFeeResponse = await bookingFeeData();
+            booking_fee.value = bookingFeeResponse?.data?.data;
+            calculateTotal();
+        }
     } catch (error) {
     }
 };
@@ -1338,7 +1340,7 @@ const fetchBookingFee = async (): void => {
 
                                             <!-- Accommodation(s) Section -->
                                              
-                                            <div  v-if="rooms.length">
+                                            <div  v-if="rooms.length && rooms.some(room => room.title || room.quantity || room.cost)">
                                                 <label class="text-sm block font-semibold">
                                                     Accommodation(s):
                                                 </label>
@@ -1356,7 +1358,7 @@ const fetchBookingFee = async (): void => {
 
                                             <!-- Add-ons Section -->
                                             <div class=" space-y-1">
-                                                <div v-if="add_ons.length">
+                                                <div v-if="add_ons.length && add_ons.some(add_on => add_on.title || add_on.quantity || add_on.cost)">
                                                     <p class="text-base-100">
                                                         <label class="text-sm block font-semibold">
                                                             Add-ons:
