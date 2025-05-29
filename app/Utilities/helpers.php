@@ -1384,6 +1384,7 @@ if (!function_exists('mapCustomTravellerInfo')) {
 
 if (!function_exists('mapTravellerFieldInfo')) {
     function mapTravellerFieldInfo($travellerInfo) {
+        $nameWithValues = [];
         // Ensure other_info exists and is an array
         if (empty($travellerInfo['other_info']) || !is_array($travellerInfo['other_info'])) {
             return null;
@@ -1414,17 +1415,21 @@ if (!function_exists('mapTravellerFieldInfo')) {
             return null;
         }
 
-        return collect($travellerFields->form_fields)->map(function ($group) use ($traveller, $travellerInfo) {
+        // The issue: $nameWithValues is defined in the parent function, but inside the closure (map), 
+        // assigning to $nameWithValues[$fieldName] = ... only affects a local variable, not the parent scope.
+        // To fix this, we need to use the 'use' keyword with '&$nameWithValues' to pass by reference.
+
+        $mappedFields = collect($travellerFields->form_fields)->map(function ($group) use ($traveller, $travellerInfo, &$nameWithValues) {
             if (empty($group['columns']) || !is_array($group['columns'])) {
                 return null;
             }
 
-            $columns = collect($group['columns'])->map(function ($column) use ($traveller, $travellerInfo) {
+            $columns = collect($group['columns'])->map(function ($column) use ($traveller, $travellerInfo, &$nameWithValues) {
                 if (empty($column['fields']) || !is_array($column['fields'])) {
                     return null;
                 }
 
-                $fields = collect($column['fields'])->map(function ($field) use ($traveller, $travellerInfo) {
+                $fields = collect($column['fields'])->map(function ($field) use ($traveller, $travellerInfo, &$nameWithValues) {
                     if (empty($field['name'])) {
                         return null;
                     }
@@ -1450,6 +1455,8 @@ if (!function_exists('mapTravellerFieldInfo')) {
                         unset($field['isImmutable']);
                     }
                     $field['value'] = $fieldValue ?? ($traveller[$fieldName] ?? null);
+                    // This now works because $nameWithValues is passed by reference
+                    $nameWithValues[$fieldName] = $field['value'];
                     return $field;
                 })->filter()->values()->toArray();
 
@@ -1461,5 +1468,9 @@ if (!function_exists('mapTravellerFieldInfo')) {
                 'columns' => $columns
             ] : null;
         })->filter()->values()->toArray();
+        return [
+            'nameWithValues' => $nameWithValues,
+            'mappedFields' => $mappedFields
+        ];
     }
 }

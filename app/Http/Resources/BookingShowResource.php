@@ -81,9 +81,16 @@ class BookingShowResource extends JsonResource
                             'category'   => !empty($traveller->category?->label) ? $traveller->category->label : ''
                         ];
                     }
-                    return $travelerData + [
+                    $additionalInfo = null;
+                    $nameWithValues = [];
+                    if($traveller->is_dynamic_traveller){
+                        $travellerFieldInfo = mapTravellerFieldInfo($traveller);
+                        $additionalInfo = $travellerFieldInfo['mappedFields'];
+                        $nameWithValues = $travellerFieldInfo['nameWithValues'];
+                    }
+                    return $travelerData + $nameWithValues + [
                         'leader'     => isset($this->leadTraveller->id) && $this->leadTraveller->id == $traveller->id,
-                        'additional_info' => $traveller->is_dynamic_traveller ? mapTravellerFieldInfo($traveller) : null,
+                        'additional_info' => $additionalInfo,
                     ];
                 }),
             ],
