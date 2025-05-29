@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from "vue";
+import { onMounted, onUnmounted, ref, watchEffect } from "vue";
 import Input from "@/components/Input.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
@@ -29,42 +29,74 @@ const router = useRouter();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 // Watch for primary price category changes
-watch(() => useTrip.primaryPriceCategorySlug, (newValue, oldValue) => {
-  if (pricing.value && pricing.value.length > 0) {
-    // Update groupDiscountType
-    if (oldValue && (newValue !== oldValue)) {
-      pricing.value.forEach(price => {
-        // Disable the group discount for the previously selected primary category if it was using a group size discount
-        if (oldValue && (price.for === oldValue) && (price.groupDiscountType === 'group_size_discount')){
-            price.groupDiscountEnabled = false;
-        }
-        if (price.groupDiscountType && price.groupDiscountType !== 'group_range_discount') {
-            price.groupDiscountType = 'group_range_discount';
-        }
-      });
-    }
+// watch(() => useTrip.primaryPriceCategorySlug, (newValue, oldValue) => {
+//   if (pricing.value && pricing.value.length > 0) {
+//     // Update groupDiscountType
+//     if (oldValue && (newValue !== oldValue)) {
+//       pricing.value.forEach(price => {
+//         // Disable the group discount for the previously selected primary category if it was using a group size discount
+//         if (oldValue && (price.for === oldValue) && (price.groupDiscountType === 'group_size_discount')){
+//             price.groupDiscountEnabled = false;
+//         }
+//         if (price.groupDiscountType && price.groupDiscountType !== 'group_range_discount') {
+//             price.groupDiscountType = 'group_range_discount';
+//         }
+//       });
+//     }
+//
+//     // Reorder pricing array
+//     if (newValue) {
+//     // Create a map from slug to index for quick lookup
+//     const orderMap = Object.fromEntries(useTrip.priceCategories.map((item, index) => [item.slug, index]));
+//
+//       // Find the primary category and the other categories
+//       const primaryCategory = pricing.value.find(price => price.for === newValue);
+//       const otherCategories = pricing.value.filter(price => price.for !== newValue);
+//
+//       // Sort other categories according to original order
+//       otherCategories.sort((a, b) =>{
+//         return orderMap[a.for] - orderMap[b.for];
+//       });
+//
+//       // Create new array with primary category first, followed by others in original order
+//       if (primaryCategory) {
+//         pricing.value = [primaryCategory, ...otherCategories];
+//       }
+//     }
+//   }
+// }, { immediate: true });
 
-    // Reorder pricing array
-    if (newValue) {
-    // Create a map from slug to index for quick lookup
+watchEffect(() => {
+    const newValue = useTrip.primaryPriceCategorySlug;
     const orderMap = Object.fromEntries(useTrip.priceCategories.map((item, index) => [item.slug, index]));
 
-      // Find the primary category and the other categories
-      const primaryCategory = pricing.value.find(price => price.for === newValue);
-      const otherCategories = pricing.value.filter(price => price.for !== newValue);
+    if (pricing.value && pricing.value.length > 0 && newValue) {
+        const oldPrimaryIndex = pricing.value.findIndex(price => price.for === newValue);
 
-      // Sort other categories according to original order
-      otherCategories.sort((a, b) =>{
-        return orderMap[a.for] - orderMap[b.for];
-      });
+        // Mutate pricing entries based on groupDiscountType rules
+        pricing.value.forEach((price, index) => {
+            if (price.for !== newValue && price.groupDiscountType === 'group_size_discount') {
+                price.groupDiscountEnabled = false;
+            }
+            if (price.groupDiscountType && price.groupDiscountType !== 'group_range_discount') {
+                price.groupDiscountType = 'group_range_discount';
+            }
+        });
 
-      // Create new array with primary category first, followed by others in original order
-      if (primaryCategory) {
-        pricing.value = [primaryCategory, ...otherCategories];
-      }
+        // Reorder pricing array
+        const primaryCategory = pricing.value.find(price => price.for === newValue);
+        const otherCategories = pricing.value.filter(price => price.for !== newValue);
+
+        otherCategories.sort((a, b) => {
+            return orderMap[a.for] - orderMap[b.for];
+        });
+
+        if (primaryCategory) {
+            pricing.value = [primaryCategory, ...otherCategories];
+        }
     }
-  }
-}, { immediate: true });
+});
+
 
 /**
  * Pricing
@@ -226,7 +258,10 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
 // }
 
 onMounted(async () => {
+    console.log(useTrip.primaryPriceCategorySlug);
     await packageStore.initializePackageType(generalTrip.value.slug);
+    console.log(useTrip.primaryPriceCategorySlug);
+
     fetchPriceCategoryAndCheckIfItIsEditPage();
 });
 
@@ -488,8 +523,7 @@ defineExpose({
                                             >
                                                 <span
                                                     v-if="
-                                                        packageStore.currency
-                                                            .length > 0
+                                                        packageStore.currency?.length > 0
                                                     "
                                                     class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
                                                     >{{
@@ -554,8 +588,7 @@ defineExpose({
                                         >
                                             <span
                                                 v-if="
-                                                    packageStore.currency
-                                                        .length > 0
+                                                    packageStore.currency?.length > 0
                                                 "
                                                 class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
                                                 >{{
