@@ -209,21 +209,40 @@ class BookingController extends Controller
             $booking->travellers()->delete();
 
             $booking->travellers()->createMany(collect($request["booking"]["travelers"]["list"])->map(function (
-                $traveller
-            ) {
-                $dob = $traveller["dob"];
+                $traveller, $key
+            ) use ($request, $booking) {
 
-                return [
-                    "honorific"   => $traveller["honorific"],
-                    "full_name"   => $traveller["first_name"] . " " . $traveller["last_name"],
-                    "email"       => $traveller["email"],
-                    "phone"       => $traveller["phone"],
-                    "dob"         => Carbon::createFromFormat(
-                        "Y-m-d",
-                        $dob["year"] . "-" . $dob["month"] . "-" . $dob["day"]
-                    )->toDateTimeString(),
-                    "nationality" => $traveller["country"],
-                ];
+                if($request->has('is_dynamic_traveller') && $request->input('is_dynamic_traveller') == true){
+                    return [
+                        'honorific' => $traveller['honorific'] ?? null,
+                        'full_name' => (isset($traveller["firstName"]) ? $traveller["firstName"] : '') . " " . (isset($traveller["lastName"]) ? $traveller["lastName"] : ''),
+                        'email' => $traveller['email'] ?? null,
+                        'phone' => $traveller['phone'] ?? null,
+                        'dob' => $traveller['dob'] ?? null,
+                        'nationality' => $traveller['nationality'] ?? null,
+                        'is_dynamic_traveller' => true,
+                        'other_info' => array_merge(
+                            array_filter(array_diff_key($traveller, array_flip(['honorific', 'name', 'firstName', 'lastName', 'email', 'phone', 'dob', 'nationality'])), function($value) {
+                                return !is_null($value) && $value !== '';
+                            }),
+                            ['traveller_type' => $key === 0 ? 'lead_traveller' : 'additional_traveller', 'agency_id' => $booking->agency_id]
+                        )
+                        ];
+                }else{
+                    $dob = $traveller["dob"];
+                    
+                    return [
+                        "honorific"   => $traveller["honorific"],
+                        "full_name"   => $traveller["first_name"] . " " . $traveller["last_name"],
+                        "email"       => $traveller["email"],
+                        "phone"       => $traveller["phone"],
+                        "dob"         => Carbon::createFromFormat(
+                            "Y-m-d",
+                            $dob["year"] . "-" . $dob["month"] . "-" . $dob["day"]
+                        )->toDateTimeString(),
+                        "nationality" => $traveller["country"],
+                    ];
+                }
             })->toArray());
 
             // Handle payment status updates based on booking status changes

@@ -90,6 +90,7 @@ class BookingShowResource extends JsonResource
                     }
                     return $travelerData + $nameWithValues + [
                         'leader'     => isset($this->leadTraveller->id) && $this->leadTraveller->id == $traveller->id,
+                        'trip_price_category_id' => $traveller->trip_price_category_id,
                         'additional_info' => $additionalInfo,
                     ];
                 }),
