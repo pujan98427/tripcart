@@ -276,6 +276,7 @@ onMounted(() => {
 const updateBooking = (): void => {
     loading.value = true;
     let payload = {
+        is_dynamic_traveller: isDynamicTraveller.value,
         booking: booking.value,
         price_details: price_details.value
     };
