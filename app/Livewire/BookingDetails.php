@@ -33,10 +33,12 @@ class BookingDetails extends Component
     public $paymentGateways;
     public $show_authorize_button = false;
     public $authorize_net_keys = [];
+    public $isDynamicTraveller = false;
     #[On('updateBookingDetails')]
     public function updateBookingDetails($booking)
     {
-        $booking              = \App\Models\Booking::find($booking['id']);
+        $booking              = \App\Models\Booking::with('travellers')->find($booking['id']);
+        $this->isDynamicTraveller = (bool) ($booking->travellers->isNotEmpty() && $booking->travellers->first()->is_dynamic_traveller);
         $this->booking        = $booking;
         $this->currency       = $booking->agency->currency;
         $this->bookingDetails = $booking->load('bookkeepings.accountable');
