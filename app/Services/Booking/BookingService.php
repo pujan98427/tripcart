@@ -200,7 +200,7 @@ class BookingService extends SetterService
                     'phone' => $traveller['phone'] ?? null,
                     'dob' => $traveller['dob'] ?? null,
                     'nationality' => $traveller['nationality'] ?? null,
-                    'trip_price_category_id' => $traveller['trip_price_category_id'] ?? null,
+                    'trip_price_category_id' => $tripPriceCategory->id ?? null,
                     'is_dynamic_traveller' => true,
                     'other_info' => array_merge(
                         array_filter(array_diff_key($traveller, array_flip(['honorific', 'name', 'firstName', 'lastName', 'email', 'phone', 'dob', 'nationality'])), function($value) {
