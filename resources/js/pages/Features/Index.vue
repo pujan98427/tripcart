@@ -290,7 +290,7 @@ const updateFeatureStatus = (section, value) => {
                                 </div>
                             </div>
                              <!--custom checkout  -->
-                             <div class="border relative border-base-30  rounded-lg">
+                             <div class="border relative border-base-30  rounded-lg flex flex-col justify-between">
                                 <div class="p-4">
                                     <CreditCardSvg class="text-primary-100"/>
                                     <h3 class="mt-2">Checkout Form Editor</h3>
