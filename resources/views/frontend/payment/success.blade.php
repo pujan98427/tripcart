@@ -742,20 +742,21 @@
 
                                 <div class="grid grid-cols-2 gap-6 mt-2">
                                     @foreach ($flattenedFields as $index => $field)
-                                        <div>
+                                        <div class="self-end">
                                             @if ($field["groupLabel"] && ($index === 0 || $flattenedFields[$index - 1]["groupLabel"] !== $field["groupLabel"]))
                                                 <span
-                                                    class="text-tc_sm text-[rgb(var(--base-color-70))] font-semibold"
+                                                    class="text-tc_sm text-[rgb(var(--base-color-70))] font-semibold block"
                                                 >
                                                     {{ $field["groupLabel"] }}
                                                 </span>
                                             @endif
-
+                                            @if ($field["label"])
                                             <span
                                                 class="text-tc_sm text-[rgb(var(--base-color-70))]"
                                             >
-                                                {{ $field["label"] }}:
-                                            </span>
+                                                    {{ $field["label"] }}:
+                                                </span>
+                                            @endif
                                             <strong
                                                 class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]"
                                             >

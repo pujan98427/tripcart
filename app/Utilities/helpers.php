@@ -1352,7 +1352,7 @@ if (!function_exists('mapCustomTravellerInfo')) {
                             $honorific = $travellerInfo['honorific'] ?? '';
                             $fullName = $travellerInfo['full_name'] ?? '';
                             $fieldValue = trim($honorific . ' ' . $fullName);
-                            $field['label'] = 'Full Name';
+                            $field['label'] = !$groupLabel ? 'Full Name' : '';
                         } else {
                             $fieldValue = $travellerInfo[$fieldName] ?? null;
                         }
