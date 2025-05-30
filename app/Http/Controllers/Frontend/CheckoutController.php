@@ -244,7 +244,7 @@ class CheckoutController extends Controller
         }
 
         $nationalities = Country::select('id', 'name')->get();
-          $travellerFormElements = $this->checkoutTravellerFormElements();
+        $travellerFormElements = $this->checkoutTravellerFormElements();
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'razor_pay_keys', 'currencySymbol', 'nationalities', 'travellerFormElements'));
     }
 
@@ -254,17 +254,19 @@ class CheckoutController extends Controller
         $leadTraveller = null;
         $additionalTraveller = null;
         if ($feature?->custom_checkout) {
-            $leadTraveller = CheckoutFormTraveler::agency()->leadTraveller()->select('form_fields')->first();
-            $additionalTraveller = CheckoutFormTraveler::agency()->additionalTraveller()->select('form_fields')->first();
+            $leadTraveller = CheckoutFormTraveler::agency()->leadTraveller()->select('status','form_fields')->first();
+            $additionalTraveller = CheckoutFormTraveler::agency()->additionalTraveller()->select('status','form_fields')->first();
         }
         $customCheckoutEnabled = $feature->custom_checkout 
             && $leadTraveller?->form_fields 
             && $additionalTraveller?->form_fields;
 
         return [
+            'custom_checkout_enabled' => (bool)$customCheckoutEnabled,
+            'lead_traveler_enabled' => (bool)$leadTraveller->status ?? false,
+            'additional_traveler_enabled' => (bool)$additionalTraveller->status ?? false,
             'lead_travelers' => $leadTraveller->form_fields ?? null,
             'additional_travelers' => $additionalTraveller->form_fields ?? null,
-            'custom_checkout_enabled' => (bool)$customCheckoutEnabled,
         ];
     }
 
