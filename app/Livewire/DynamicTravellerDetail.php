@@ -30,12 +30,21 @@ class DynamicTravellerDetail extends Component
         if (authClientUser()) {
             $clientUser = authClientUser();
             $this->setLeadEmail($clientUser->email);
-            [$this->oldData['person'][0]['firstName'], $this->oldData['person'][0]['lastName']]  = $this->splitName($clientUser->name);
+            [$this->oldData['person'][0]['firstName'], $this->oldData['person'][0]['lastName']] = $this->splitName($clientUser->name);
             $this->oldData['person'][0]['email'] = $clientUser->email;
             $this->oldData['person'][0]['phone'] = $clientUser->phone;
-            [$this->oldData['person'][0]['dob_day'], $this->oldData['person'][0]['dob_month'], $this->oldData['person'][0]['dob_year']] = $this->splitDOB($clientUser->bookingTraveller->dob->format('Y-m-d'));
-            $this->oldData['person'][0]['nationality'] = $clientUser->bookingTraveller->nationality;
-            $this->oldData['person'][0]['honorific'] = $clientUser->bookingTraveller->honorific;
+            
+            if (isset($clientUser->bookingTraveller) && isset($clientUser->bookingTraveller->dob)) {
+                [$this->oldData['person'][0]['dob_day'], $this->oldData['person'][0]['dob_month'], $this->oldData['person'][0]['dob_year']] = $this->splitDOB($clientUser->bookingTraveller->dob->format('Y-m-d'));
+            }
+            
+            if (isset($clientUser->bookingTraveller) && isset($clientUser->bookingTraveller->nationality)) {
+                $this->oldData['person'][0]['nationality'] = $clientUser->bookingTraveller->nationality;
+            }
+            
+            if (isset($clientUser->bookingTraveller) && isset($clientUser->bookingTraveller->honorific)) {
+                $this->oldData['person'][0]['honorific'] = $clientUser->bookingTraveller->honorific;
+            }
         }
     }
 
