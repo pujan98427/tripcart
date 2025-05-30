@@ -463,7 +463,7 @@ class BookingController extends Controller
 
                 // if the booking is completed and there is a payment, then decrease the booking count
                 if ($bookingStatus && $bookingStatus->booking_count > 0 && $booking->completedPayment) {
-                    $bookingStatus->booking_count = $bookingStatus->booking_count - 1;
+                    $bookingStatus->booking_count = $bookingStatus->booking_count - $booking->traveler_size;
                     $bookingStatus->save();
                     // if the booking count for a specific date and time is 0, then delete the booking status data
                     if ($bookingStatus->booking_count == 0) {
