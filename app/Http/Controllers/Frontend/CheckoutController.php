@@ -449,7 +449,8 @@ class CheckoutController extends Controller
             $request->applied_coupon_value ?? null,
             $request->query('group_size_title') ?? null,
             $package->name ?? null,
-            $fullPaymentDiscount
+            $fullPaymentDiscount,
+            $request->travelerSize ?? null
         );
 
         if ($request->razorpay_payment_id) {

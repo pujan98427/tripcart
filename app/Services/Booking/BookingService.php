@@ -70,7 +70,7 @@ class BookingService extends SetterService
      * @return Booking
      */
 
-    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId, $customerNote, $coupon_discount, $group_size = null, $package_name = null, $fullPaymentDiscount = 0): Booking
+    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId, $customerNote, $coupon_discount, $group_size = null, $package_name = null, $fullPaymentDiscount = 0, $travelerSize = null): Booking
     {
         $booking = Booking::create([
             'user_id'            => static::$userId,
@@ -92,7 +92,8 @@ class BookingService extends SetterService
             'customer_note'      => $customerNote,
             'group_size'         => $group_size,
             'package_name'       => $package_name,
-            'discount_on_full_payment' => $fullPaymentDiscount
+            'discount_on_full_payment' => $fullPaymentDiscount,
+            'traveler_size' => $travelerSize
         ]);
         static::bookingDate($booking, $dateId);
         static::bookkeeping($booking);
@@ -143,7 +144,7 @@ class BookingService extends SetterService
                 ])
                 ->where('starts_at', $startsAt)
                 ->update([
-                    'booking_count' => (int)$bookingStatus->booking_count + $booking->travellers->count(),
+                    'booking_count' => (int)$bookingStatus->booking_count + $booking->traveler_size??0,
                     'last_transaction' => sha1($booking->slug), // Update the last transaction hash to avoid duplicate booking count
                 ]);
         } else {
@@ -151,7 +152,7 @@ class BookingService extends SetterService
             DB::table('trip_booking_status')->insert([
                 'trip_id' => $booking->trip_id,
                 'trip_date_id' => $bookingDate->trip_date_id,
-                'booking_count' => $booking->travellers->count(),
+                'booking_count' => $booking->traveler_size??0,
                 'starts_at' => $startsAt,
                 'last_transaction' => sha1($booking->slug),
             ]);

@@ -42,6 +42,12 @@
                 form="checkout-form"
                 value="{{ sha1("dynamic-traveller") }}"
             />
+            <input
+                type="hidden"
+                name="travelerSize"
+                form="checkout-form"
+                value="{{ count($travellers) }}"
+            />
         
             @if ($errors)
                 @foreach ($errors as $error)
