@@ -42,7 +42,8 @@ class Booking extends Model
         'discount_on_full_payment',
         'is_manual_booking',
         'price_per_traveller',
-        'booked_date'
+        'booked_date',
+        'traveler_size'
     ];
 
     protected $casts = [
