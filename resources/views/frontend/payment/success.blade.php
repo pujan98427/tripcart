@@ -737,28 +737,10 @@
                                 </div>
                             @else
                                 @php
-                                    $otherInfo = mapCustomTravellerInfo($traveller) ?? [];
+                                    $flattenedFields = mapCustomTravellerInfo($traveller) ?? [];
                                 @endphp
 
                                 <div class="grid grid-cols-2 gap-6 mt-2">
-                                    @php
-                                        $flattenedFields = [];
-                                        foreach ($otherInfo as $group) {
-                                            $groupLabel = isset($group["groupLabel"]) && ! empty($group["groupLabel"]) ? $group["groupLabel"] : null;
-                                            foreach ($group["columns"] as $column) {
-                                                foreach ($column["fields"] as $field) {
-                                                    if (isset($field["label"])) {
-                                                        $flattenedFields[] = [
-                                                            "groupLabel" => $groupLabel,
-                                                            "label" => $field["label"],
-                                                            "value" => $field["value"],
-                                                        ];
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    @endphp
-
                                     @foreach ($flattenedFields as $index => $field)
                                         <div>
                                             @if ($field["groupLabel"] && ($index === 0 || $flattenedFields[$index - 1]["groupLabel"] !== $field["groupLabel"]))

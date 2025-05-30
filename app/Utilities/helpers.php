@@ -1303,19 +1303,19 @@ if (!function_exists('getSetting')) {
 if (!function_exists('mapCustomTravellerInfo')) {
     function mapCustomTravellerInfo($travellerInfo) {
         if (empty($travellerInfo['other_info'])) {
-            return null;
+            return [];
         }
 
         $travellerType = $travellerInfo['other_info']['traveller_type'] ?? null;
         $agencyID = $travellerInfo['other_info']['agency_id'] ?? null;
-        
+
         if (!$agencyID) {
-            return null;
+            return [];
         }
 
         $traveller = array_diff_key($travellerInfo['other_info'], array_flip(['traveller_type', 'category']));
         if (empty($traveller)) {
-            return null;
+            return [];
         }
 
         $travellerFields = match ($travellerType) {
@@ -1325,22 +1325,23 @@ if (!function_exists('mapCustomTravellerInfo')) {
         };
 
         if (!$travellerFields || !$travellerFields->form_fields) {
-            return null;
+            return [];
         }
 
-        return collect($travellerFields->form_fields)->map(function ($group) use ($traveller, $travellerInfo) {
+        $flattenedFields = [];
+
+        foreach ($travellerFields->form_fields as $group) {
+            $groupLabel = isset($group['groupLabel']) && !empty($group['groupLabel']) ? $group['groupLabel'] : null;
             if (empty($group['columns'])) {
-                return null;
+                continue;
             }
-
-            $columns = collect($group['columns'])->map(function ($column) use ($traveller, $travellerInfo) {
+            foreach ($group['columns'] as $column) {
                 if (empty($column['fields'])) {
-                    return null;
+                    continue;
                 }
-
-                $fields = collect($column['fields'])->map(function ($field) use ($traveller, $travellerInfo) {
+                foreach ($column['fields'] as $field) {
                     if (empty($field['name'])) {
-                        return null;
+                        continue;
                     }
 
                     $fieldValue = null;
@@ -1351,33 +1352,30 @@ if (!function_exists('mapCustomTravellerInfo')) {
                             $honorific = $travellerInfo['honorific'] ?? '';
                             $fullName = $travellerInfo['full_name'] ?? '';
                             $fieldValue = trim($honorific . ' ' . $fullName);
-                            $field['label'] = $fieldName?'Full Name':'';
+                            $field['label'] = 'Full Name';
                         } else {
                             $fieldValue = $travellerInfo[$fieldName] ?? null;
                         }
                     }
 
-                    if (isset($traveller[$field['name']]) || $fieldValue) {
-                        $fieldValue = $fieldValue ?? $traveller[$field['name']];
-                        if($field['type'] == 'date'){
+                    if (isset($traveller[$fieldName]) || $fieldValue) {
+                        $fieldValue = $fieldValue ?? $traveller[$fieldName];
+                        if (isset($field['type']) && $field['type'] == 'date') {
                             $fieldValue = $fieldValue ? Carbon::parse($fieldValue)->format('j M, Y') : null;
                         }
-                        return array_filter([
-                            'label' => $field['label'] ?? null,
-                            'value' => $fieldValue,
-                        ], fn($val) => $val !== null);
+                        if (isset($field['label']) && $field['label'] !== null) {
+                            $flattenedFields[] = [
+                                'groupLabel' => $groupLabel,
+                                'label' => $field['label'],
+                                'value' => $fieldValue,
+                            ];
+                        }
                     }
-                    return null;
-                })->filter()->values()->toArray();
+                }
+            }
+        }
 
-                return !empty($fields) ? ['fields' => $fields] : null;
-            })->filter()->values()->toArray();
-
-            return !empty($columns) ? [
-                'groupLabel' => $group['groupLabel'] ?? null,
-                'columns' => $columns
-            ] : null;
-        })->filter()->values()->toArray();
+        return $flattenedFields;
     }
 }
 
