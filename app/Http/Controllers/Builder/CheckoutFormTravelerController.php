@@ -46,6 +46,18 @@ class CheckoutFormTravelerController extends Controller
         }
     }
 
+    public function updateSettings(Request $request)
+    {
+        try {
+            CheckoutFormTraveler::userAgency()->leadTraveller()->update(['status' => (bool)$request->is_lead_traveler_enabled??false]);
+            CheckoutFormTraveler::userAgency()->additionalTraveller()->update(['status' => (bool)$request->is_additional_traveler_enabled??false]);
+            return ApiResponse::successObject([], 'Settings updated successfully.', Response::HTTP_CREATED);
+        } catch (\Exception $e) {
+            Log::error('Failed to update traveler form settings: ' . $e->getMessage());
+            return ApiResponse::error([], 'Failed to update traveler form settings.');
+        }
+    }
+
     private function getTravelerData($travelerType)
     {
         return CheckoutFormTraveler::select('type', 'form_fields', 'status')

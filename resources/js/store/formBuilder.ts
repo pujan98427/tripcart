@@ -11,7 +11,7 @@ import PhoneSvg from "@/svgs/PhoneSvg.vue";
 import EmailSvg from "@/svgs/EmailSvg.vue";
 import { createToaster } from "@/toast";
 import CalendarCheckSvg from "@/svgs/CalendarCheckSvg.vue";
-import { getCheckoutFormTravelers, saveCheckoutFormTraveler } from "@/services/checkout-builder";
+import { getCheckoutFormTravelers, saveCheckoutFormTraveler, saveFormSettings } from "@/services/checkout-builder";
 export const useFormBuilderStore = defineStore("formBuilder", () => {
     const toast = createToaster();
     const checkoutFormResponse = ref(null);
@@ -208,6 +208,17 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
             toast.error(error.response.data.message || "Failed to save form");
         }
     }
+    
+    async function updateFormSettings() {
+        try {
+            const response = await saveFormSettings(settings.value);
+            if(response.data.status == "success") {
+                toast.success(response.data.message || "Form settings updated successfully.");
+            }
+        } catch (error) {
+            toast.error(error.response.data.message || "Failed to save form settings.");
+        }
+    }
 
     async function setSelectedCategory(category = null) {
         selectedCategory.value = category ?? selectedCategory.value;
@@ -227,6 +238,7 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
     return {
         getForm,
         saveForm,
+        updateFormSettings,
         formElements,
         formRows,
         selectedField,

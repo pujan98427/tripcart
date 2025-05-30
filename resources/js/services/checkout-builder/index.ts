@@ -8,3 +8,7 @@ export async function saveCheckoutFormTraveler(payload)
 {
     return await Api().post("/checkout-form/travelers", payload);
 }
+export async function saveFormSettings(payload)
+{
+    return await Api().post("/checkout-form/travelers/settings", payload);
+}

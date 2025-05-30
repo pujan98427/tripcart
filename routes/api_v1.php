@@ -677,6 +677,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::prefix('travelers')->group(function () {
             Route::get('/', [CheckoutFormTravelerController::class, 'index'])->name('index');
             Route::post('/', [CheckoutFormTravelerController::class, 'store'])->name('store');
+            Route::post('/settings', [CheckoutFormTravelerController::class, 'updateSettings'])->name('settings');
         });
     });
 });
