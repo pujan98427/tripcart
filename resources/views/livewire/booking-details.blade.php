@@ -143,58 +143,6 @@
                                     </div>
                                 </template>
                             </div>
-
-                            <template x-if="traveller.is_dynamic_traveller && Array.isArray(traveller.other_info)">
-                                <div>
-                                    <template x-for="(group, groupIdx) in traveller.other_info" :key="groupIdx">
-                                        <template x-if="!group.groupLabel || group.groupLabel === ''">
-                                            <div>
-                                                <template x-for="(column, colIdx) in (group.columns || [])" :key="colIdx">
-                                                    <div>
-                                                        <template x-for="(field, fieldIdx) in (column.fields || [])" :key="fieldIdx">
-                                                            <div>
-                                                                <template x-if="field.label">
-                                                                    <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                                                        <span x-text="field.label"></span>:
-                                                                    </span>
-                                                                </template>
-                                                                <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                                                    <span x-text="field.value"></span>
-                                                                </strong>
-                                                            </div>
-                                                        </template>
-                                                    </div>
-                                                </template>
-                                            </div>
-                                        </template>
-                                    </template>
-                                </div>
-                            </template>
-                        </div>
-                        <div class="mt-6" x-show="traveller.is_dynamic_traveller && Array.isArray(traveller.other_info) && traveller.other_info.some(group => group.groupLabel && group.groupLabel !== '')">
-                            <template x-for="(group, groupIdx) in traveller.other_info" :key="groupIdx">
-                                <template x-if="group.groupLabel && group.groupLabel !== ''">
-                                    <div>
-                                        <span class="text-tc_sm text-[rgb(var(--base-color-100))] font-semibold" x-text="group.groupLabel"></span>
-                                        <div class="grid grid-cols-2 gap-6 mt-2">
-                                            <template x-for="(column, colIdx) in (group.columns || [])" :key="colIdx">
-                                                <template x-for="(field, fieldIdx) in (column.fields || [])" :key="fieldIdx">
-                                                    <div>
-                                                        <template x-if="field.label">
-                                                            <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                                                <span x-text="field.label"></span>:
-                                                            </span>
-                                                        </template>
-                                                        <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                                            <span x-text="field.value"></span>
-                                                        </strong>
-                                                    </div>
-                                                </template>
-                                            </template>
-                                        </div>
-                                    </div>
-                                </template>
-                            </template>
                         </div>
                     </div>
                 </template>
