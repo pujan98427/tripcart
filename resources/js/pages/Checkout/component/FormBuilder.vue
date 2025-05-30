@@ -212,6 +212,10 @@ const handleGroupLabelBackspace = (event, row) => {
         }
     }
 };
+
+const toggleAdditionalTravelerField = () => {
+    console.log(store.settings);
+};
 </script>
 
 <template>
@@ -245,6 +249,7 @@ const handleGroupLabelBackspace = (event, row) => {
                 <div class="max-w-[200px] flex items-center">
                     <SwitchToggle
                         v-model="store.settings.is_additional_traveler_enabled"
+                        @update:model-value="toggleAdditionalTravelerField"
                     />
                 </div>
             </div>      
