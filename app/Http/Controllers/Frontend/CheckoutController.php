@@ -443,7 +443,7 @@ class CheckoutController extends Controller
             $razorPayPayment = OnPagePaymentService::createPayment(PaymentStatusType::PENDING, $booking, $request->get('payment_type'));
             // Adding a session value to identify it as onsite payment
             $sessionKey = OnPagePaymentService::getSessionKeyForOnsitePayment($agency->id);
-            $sessionValue = OnPagePaymentService::getPayloadForRazorPay(strtoupper($currencyCode), $trip, $booking, $razorPayPayment, $sessionKey);
+            $sessionValue = OnPagePaymentService::buildRazorpayPayload(strtoupper($currencyCode), $trip, $booking, $razorPayPayment, $sessionKey);
             if ($sessionKey && $sessionValue) {
                 if(Session::has($sessionKey)){
                     Session::forget($sessionKey);
