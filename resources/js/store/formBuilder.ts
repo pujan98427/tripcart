@@ -17,7 +17,8 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
     const checkoutFormResponse = ref(null);
     const selectedCategory = ref(null);
     const settings = ref({
-        enable_disable_field: false
+        is_lead_traveler_enabled: false,
+        is_additional_traveler_enabled: false
     });
     const formElements = shallowRef([
         { type: "paragraph", label: "Paragraph", icon: TextIndentationSvg },
@@ -37,6 +38,13 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
     const selectedField = ref(null);
     const countries = computed(() => {
         return checkoutFormResponse.value?.countries??[];
+    });
+    
+    const isLeadTravelerEnabled = computed(() => {
+        return checkoutFormResponse.value?.lead_travelers?.status ?? false;
+    });
+    const isAdditionalTravelerEnabled = computed(() => {
+        return checkoutFormResponse.value?.additional_travelers?.status ?? false;
     });
     function addRow() {
         const newRow = {
@@ -175,13 +183,8 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         const response = await getCheckoutFormTravelers();
         if(response.data.status == "success") {
             checkoutFormResponse.value = response.data.data;
-            // Initialize settings from response
-            if (checkoutFormResponse.value?.settings) {
-                settings.value = {
-                    ...settings.value,
-                    ...checkoutFormResponse.value.settings
-                };
-            }
+            settings.value.is_lead_traveler_enabled = checkoutFormResponse.value.lead_travelers?.status ?? true;
+            settings.value.is_additional_traveler_enabled = checkoutFormResponse.value.additional_travelers?.status ?? true;
         }
     }
 
@@ -190,16 +193,10 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
             const formData: {
                 traveller_category: string;
                 form_fields: any[];
-                settings?: typeof settings.value;
             } = {
                 traveller_category: travellerCategory,
                 form_fields: formRows.value
             };
-
-            // Add settings data if saving settings
-            if (travellerCategory === "settings") {
-                formData.settings = settings.value;
-            }
 
             const response = await saveCheckoutFormTraveler(formData);
             if(response.data.status == "success") {
@@ -220,9 +217,6 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
                 break;
             case 'additional_traveller':
                 formRows.value = checkoutFormResponse.value.additional_travelers?.form_fields ?? [];
-                break;
-            case 'settings':
-                formRows.value = checkoutFormResponse.value.settings?.form_fields ?? [];
                 break;
             default:
                 formRows.value = [];
@@ -249,6 +243,8 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         setSelectedField,
         clearForm,
         setSelectedCategory,
-        countries
+        countries,
+        isLeadTravelerEnabled,
+        isAdditionalTravelerEnabled
     };
 }); 

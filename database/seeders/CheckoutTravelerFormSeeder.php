@@ -262,9 +262,10 @@ class CheckoutTravelerFormSeeder extends Seeder
 
     private function createOrUpdateForm(int $agencyId, string $type, array $formFields): void
     {
+        $status = $type == 'additional_traveller' ? true : false;
         CheckoutFormTraveler::updateOrCreate(
             ['agency_id' => $agencyId, 'type' => $type],
-            ['form_fields' => $formFields]
+            ['form_fields' => $formFields, 'status' => $status]
         );
     }
 

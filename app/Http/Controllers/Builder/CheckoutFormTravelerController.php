@@ -48,7 +48,7 @@ class CheckoutFormTravelerController extends Controller
 
     private function getTravelerData($travelerType)
     {
-        return CheckoutFormTraveler::select('type', 'form_fields')
+        return CheckoutFormTraveler::select('type', 'form_fields', 'status')
             ->userAgency()
             ->$travelerType()
             ->first();

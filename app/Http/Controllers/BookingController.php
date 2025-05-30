@@ -223,7 +223,7 @@ class BookingController extends Controller
                         'nationality' => $traveller['nationality'] ?? null,
                         'is_dynamic_traveller' => true,
                         'other_info' => array_filter(
-                            array_diff_key($traveller, array_flip(['honorific', 'name', 'firstName', 'lastName', 'email', 'phone', 'dob', 'nationality','additional_info'])),
+                            array_diff_key($traveller, array_flip(['honorific', 'name', 'firstName', 'lastName', 'email', 'phone', 'dob', 'nationality','additional_info','status'])),
                             function($value) {
                                 return !is_null($value) && $value !== '';
                             }

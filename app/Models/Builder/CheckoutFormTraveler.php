@@ -13,6 +13,7 @@ class CheckoutFormTraveler extends Model
         'agency_id',
         'type',
         'form_fields',
+        'status',
     ];
 
     protected $casts = [

@@ -244,11 +244,10 @@ const handleGroupLabelBackspace = (event, row) => {
                 </div>
                 <div class="max-w-[200px] flex items-center">
                     <SwitchToggle
-                        v-model="store.settings.enable_disable_field"
+                        v-model="store.settings.is_additional_traveler_enabled"
                     />
                 </div>
-            </div>
-      
+            </div>      
     </div>
     <div
         class="grid grid-cols-12 gap-6"
