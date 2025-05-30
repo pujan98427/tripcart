@@ -1469,7 +1469,7 @@ if (!function_exists('mapTravellerFieldInfo')) {
             ] : null;
         })->filter()->values()->toArray();
         return [
-            'nameWithValues' => $nameWithValues,
+            'nameWithValues' => $otherInfo+$nameWithValues,
             'mappedFields' => $mappedFields
         ];
     }

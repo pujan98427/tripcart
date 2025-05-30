@@ -214,6 +214,7 @@ class BookingController extends Controller
 
                 if($request->has('is_dynamic_traveller') && $request->input('is_dynamic_traveller') == true){
                     return [
+                        'trip_price_category_id' => $traveller['trip_price_category_id'] ?? null,
                         'honorific' => $traveller['honorific'] ?? null,
                         'full_name' => (isset($traveller["firstName"]) ? $traveller["firstName"] : '') . " " . (isset($traveller["lastName"]) ? $traveller["lastName"] : ''),
                         'email' => $traveller['email'] ?? null,
@@ -221,11 +222,11 @@ class BookingController extends Controller
                         'dob' => $traveller['dob'] ?? null,
                         'nationality' => $traveller['nationality'] ?? null,
                         'is_dynamic_traveller' => true,
-                        'other_info' => array_merge(
-                            array_filter(array_diff_key($traveller, array_flip(['honorific', 'name', 'firstName', 'lastName', 'email', 'phone', 'dob', 'nationality'])), function($value) {
+                        'other_info' => array_filter(
+                            array_diff_key($traveller, array_flip(['honorific', 'name', 'firstName', 'lastName', 'email', 'phone', 'dob', 'nationality','additional_info'])),
+                            function($value) {
                                 return !is_null($value) && $value !== '';
-                            }),
-                            ['traveller_type' => $key === 0 ? 'lead_traveller' : 'additional_traveller', 'agency_id' => $booking->agency_id]
+                            }
                         )
                         ];
                 }else{
