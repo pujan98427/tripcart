@@ -48,8 +48,13 @@
                     <span class="text-red-500 error-element block">{{ $error }}</span>
                 @endforeach
             @endif
-
-            @foreach ($travellers as $traveller_index => $traveller)
+            @php
+                $loopTravelerData = $travellers;
+                if(!(bool)$formData['additional_traveler_enabled']){
+                    $loopTravelerData = $travellers?[$travellers[0]]:[];
+                }
+            @endphp
+            @foreach ($loopTravelerData as $traveller_index => $traveller)
                 @php
                     $travellerFormFields =
                         $traveller_index == 0
@@ -301,8 +306,7 @@
                         ></div>
                     @endif
                 @endforeach
-            </form>
-        
+        </form>        
 </div>
 
 <script>
