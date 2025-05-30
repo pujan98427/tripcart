@@ -16,9 +16,10 @@ class RazorPay extends Payment
 
     public function processPayment(): string
     {
-        $paymentId = Session::get("booking_razor_pay_{$this->booking->id}");
+        $paymentId = Session::get("razor_pay_{$this->booking->id}");
         $this->setConfig();
-        $payment = $this->createPayment(PaymentStatusType::STARTED);
+        $payment = PaymentModel::where('booking_id', $this->booking->id)->first();
+        Session::forget("razor_pay_{$this->booking->id}");
         if(!$paymentId){
             return route('payments.cancel', ['paymentId' => encrypt($payment->id)]);
         }
