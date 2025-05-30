@@ -16,6 +16,9 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
     const toast = createToaster();
     const checkoutFormResponse = ref(null);
     const selectedCategory = ref(null);
+    const settings = ref({
+        enable_disable_field: false
+    });
     const formElements = shallowRef([
         { type: "paragraph", label: "Paragraph", icon: TextIndentationSvg },
         { type: "select", label: "Select", icon: CursorBoxSvg },
@@ -170,21 +173,42 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
 
     async function getForm() {
         const response = await getCheckoutFormTravelers();
-        if(response.data.status == 'success') {
+        if(response.data.status == "success") {
             checkoutFormResponse.value = response.data.data;
+            // Initialize settings from response
+            if (checkoutFormResponse.value?.settings) {
+                settings.value = {
+                    ...settings.value,
+                    ...checkoutFormResponse.value.settings
+                };
+            }
         }
     }
 
     async function saveForm(travellerCategory) {
         try {
-            const response = await saveCheckoutFormTraveler({traveller_category: travellerCategory, form_fields: formRows.value});
-            if(response.data.status == 'success') {
+            const formData: {
+                traveller_category: string;
+                form_fields: any[];
+                settings?: typeof settings.value;
+            } = {
+                traveller_category: travellerCategory,
+                form_fields: formRows.value
+            };
+
+            // Add settings data if saving settings
+            if (travellerCategory === "settings") {
+                formData.settings = settings.value;
+            }
+
+            const response = await saveCheckoutFormTraveler(formData);
+            if(response.data.status == "success") {
                 await getForm();
                 await setSelectedCategory();
-                toast.success(response.data.message || 'Form saved successfully');
+                toast.success(response.data.message || "Form saved successfully");
             }
         } catch (error) {
-            toast.error(error.response.data.message || 'Failed to save form');
+            toast.error(error.response.data.message || "Failed to save form");
         }
     }
 
@@ -196,6 +220,9 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
                 break;
             case 'additional_traveller':
                 formRows.value = checkoutFormResponse.value.additional_travelers?.form_fields ?? [];
+                break;
+            case 'settings':
+                formRows.value = checkoutFormResponse.value.settings?.form_fields ?? [];
                 break;
             default:
                 formRows.value = [];
@@ -209,6 +236,7 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         formElements,
         formRows,
         selectedField,
+        settings,
         addRow,
         isImmutableRow,
         isImmutableColumn,

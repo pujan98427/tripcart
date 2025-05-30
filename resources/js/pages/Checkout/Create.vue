@@ -9,11 +9,13 @@ import Button from "@/components/Button.vue";
 import { useFormBuilderStore } from "@/store/formBuilder";
 import YoutubeSvg from "@/svgs/YoutubeSvg.vue";
 import FileSvg from "@/svgs/FileSvg.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 
 const store = useFormBuilderStore();
 const travellerCategories = [
     { title: "Lead Traveler", slug: "lead_traveller" },
     { title: "Additional Traveler", slug: "additional_traveller" },
+    { title: "Settings", slug: "settings" },
 ];
 
 const travellerCategory = ref(travellerCategories[0]);
@@ -98,6 +100,7 @@ watch(travellerCategory, (newCategory) => {
                         <div v-if="travellerCategory" class="relative">
                             <FormBuilder :traveller-category="travellerCategory" />
                         </div>
+                        
                     </div>
                 </div>
             </section>
