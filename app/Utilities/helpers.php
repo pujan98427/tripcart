@@ -1363,13 +1363,11 @@ if (!function_exists('mapCustomTravellerInfo')) {
                         if (isset($field['type']) && $field['type'] == 'date') {
                             $fieldValue = $fieldValue ? Carbon::parse($fieldValue)->format('j M, Y') : null;
                         }
-                        if (isset($field['label']) && $field['label'] !== null) {
                             $flattenedFields[] = [
                                 'groupLabel' => $groupLabel,
                                 'label' => $field['label'],
                                 'value' => $fieldValue,
                             ];
-                        }
                     }
                 }
             }
