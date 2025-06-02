@@ -51,8 +51,8 @@ class CustomPaymentController extends Controller
     {
         $details = $this->customPaymentService->show($paymentFlag);
         if ($details['data']) {
+            $agency = agency();
             if ($details['type'] == 'custom-booking' && $details['data']['current_travelers'] >= $details['data']['max_travelers']) {
-                $agency = agency();
                 return view('frontend.payment.no-longer-link', [
                     'home' => $this->useAgencyHomePage($agency)
                 ]);
@@ -94,8 +94,9 @@ class CustomPaymentController extends Controller
             }
             $currencySymbol = BookingService::getCodeBasedOnSymbol();
 
+            $sessionKey = $this->customPaymentService->getSessionKeyForOnsiteCustomPayment($paymentFlag);
 
-            return view('frontend.custom-payments', compact('type', 'bookingDetail', 'paymentGateways', 'defaultConsent','show_authorize_button','authorize_net_keys', 'razor_pay_keys', 'currencySymbol', 'paymentTitle'));
+            return view('frontend.custom-payments', compact('type', 'bookingDetail', 'paymentGateways', 'defaultConsent','show_authorize_button','authorize_net_keys', 'razor_pay_keys', 'currencySymbol', 'paymentTitle', 'sessionKey'));
         }
         abort(404);
     }
@@ -138,7 +139,8 @@ class CustomPaymentController extends Controller
         $navigations = agency()->navigationMenuProvider();
         $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol($agency->currency_symbol));
 
-        $checkCurrencyValidation = AcceptedCurrencyService::isCurrencyAccepted($currencyCode, $request->get('payment_type'));
+        $paymentType = $request->get('payment_type');
+        $checkCurrencyValidation = AcceptedCurrencyService::isCurrencyAccepted($currencyCode, $paymentType);
         if (!$checkCurrencyValidation) {
             return view('frontend.payment.fail', [
                 'error' => 'Currency is not accepted by the payment gateway.',
@@ -147,17 +149,79 @@ class CustomPaymentController extends Controller
                 'home' => $this->useAgencyHomePage($agency)
             ]);
         }
-        $sessionKey = "booking_razor_pay_$paymentID";
-
-        if ($request->razorpay_payment_id) {
-            if (Session::has($sessionKey)) {
-                // As same payment flag can be used for multiple bookings, so we need to clear the session key if it already exists
-                Session::forget($sessionKey);
-            }
-            Session::put($sessionKey, $request->razorpay_payment_id);
-        }
+        
         $bookingPayment = $this->customPaymentService->save($paymentID, $request);
-        return redirect()->away($this->paymentService->processPayment($bookingPayment, $request->get('payment_type')));
+        $onSitePayments = ['razor_pay'];
+        if (in_array($paymentType, $onSitePayments)) {
+            $sessionKey = $this->customPaymentService->getSessionKeyForOnsiteCustomPayment($paymentID);
+            $paymentScript = $this->customPaymentService->getInitiatingPaymentPayload(
+                strtoupper($currencyCode),
+                $bookingPayment,
+                $paymentType
+            );
+            if ($sessionKey && $paymentScript) {
+                // Clear any previous session data
+                Session::forget($sessionKey);
+                Session::forget("{$sessionKey}_fail");
+
+                // Set new session data with expiry
+                Session::put($sessionKey, [
+                    'booking' => $bookingPayment,
+                    'payment_type' => $paymentType,
+                    'script' => $paymentScript,
+                ], now()->addMinutes(5));
+
+                Session::put("{$sessionKey}_fail", [
+                    'payment' => $bookingPayment,
+                    'message' => '',
+                    'checkout' => route(
+                        'payments.custom',
+                        ['payment_flag' => $paymentID]
+                    ),
+                    'home' => $this->useAgencyHomePage(),
+                    'navigations' => $navigations
+                ], now()->addMinutes(10));
+
+                return redirect()->to(request()->url());
+            }
+            // show error message if session value is not created
+            return view('custom-payment.cancel', [
+                'payment' => $bookingPayment,
+                'message' => 'Payment session value is not created.', // need to update this and add in translations
+                'checkout' => route(
+                    'payments.custom',
+                    ['payment_flag' => $paymentID]
+                ),
+                'home' => $this->useAgencyHomePage(),
+                'navigations' => $navigations
+            ]);
+        }
+        // amount is the same as the booking amount
+        return redirect()->away($this->paymentService->processPayment($bookingPayment, $paymentType));
+    }
+
+    // For onsite payments
+    public function processOnSiteCustomPayment(Request $request)
+    {
+        $sessionKey = $request['session_key'];
+        if (!$request->has('razorpay_payment_id')) {
+            // User cancelled or payment failed
+            Session::forget($sessionKey);
+            $cancelData = Session::pull("{$sessionKey}_fail");
+            return view('custom-payment.cancel', $cancelData);
+        }
+        $sessionData = Session::pull($sessionKey);
+        $failSessionKey = "{$sessionKey}_fail";
+        Session::forget($sessionKey);
+        Session::forget($failSessionKey);
+        $paymentType = $sessionData['payment_type'] ?? null;
+        $booking = $sessionData['booking'] ?? null;
+        if (!$paymentType || !$booking) {
+            $cancelData = Session::pull("{$sessionKey}_fail");
+            return view('custom-payment.cancel', $cancelData);
+        }
+        Session::put("{$paymentType}_{$booking->payment_flag}", $request['razorpay_payment_id']);
+        return redirect()->away($this->paymentService->processPayment($booking, $paymentType));
     }
 
     public function cancel($paymentCode, $paymentFlag, Request $request)
