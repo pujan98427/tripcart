@@ -17,7 +17,7 @@ class AddIndexesToTablesCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'app:add-indexes-from-tables';
+    protected $signature = 'app:add-indexes-to-tables';
 
     /**
      * The console command description.
@@ -75,7 +75,7 @@ class AddIndexesToTablesCommand extends Command
     protected function getIndexes(): array
     {
         return [
-            ['table' => 'agencies', 'columns' => ['title', 'has_custom_domain', 'domain', 'currency', 'custom_domain', 'site_password', 'has_site_password', 'trial_ends_at', 'address1', 'address2', 'city', 'state', 'zipcode', 'phone_code', 'phone_code_id', 'phone_number', 'is_configured', 'setup_widget_complete', 'website_configured']],
+            ['table' => 'agencies', 'columns' => ['title', 'has_custom_domain', 'domain', 'currency', 'custom_domain', 'site_password', 'has_site_password', 'trial_ends_at', 'address1', 'address2', 'city', 'state', 'zipcode', 'phone_code', 'phone_number', 'is_configured', 'setup_widget_complete', 'website_configured']],
             ['table' => 'agency_navigations', 'columns' => ['title', 'preview_items']],
             ['table' => 'agency_navigation_menus', 'columns' => ['name', 'general_id', 'initial_slug', 'custom_link', 'has_children', 'is_collection', 'resource_type', 'resource_id']],
             ['table' => 'agency_subscriptions', 'columns' => ['amount', 'stripe_string', 'subscription_id']],
