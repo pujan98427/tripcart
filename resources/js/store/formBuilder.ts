@@ -21,17 +21,17 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         is_additional_traveler_enabled: false
     });
     const formElements = shallowRef([
-        { type: "paragraph", label: "Paragraph", icon: TextIndentationSvg },
-        { type: "select", label: "Select", icon: CursorBoxSvg },
-        { type: "textarea", label: "Textarea", icon: TextInputSvg },
-        { type: "radio", label: "Radio", icon: RadioButtonSvg },
+        { type: "paragraph", label: "Notes", icon: TextIndentationSvg },
+        { type: "select", label: "Drop Down", icon: CursorBoxSvg },
+        { type: "textarea", label: "Paragraph Text", icon: TextInputSvg },
+        { type: "radio", label: "Multiple Choice", icon: RadioButtonSvg },
         { type: "checkbox", label: "Checkbox", icon: CheckboxSvg },
-        { type: "text", label: "Text ", icon: TextSvg },
+        { type: "text", label: "Simple Text", icon: TextSvg },
         { type: "email", label: "Email ", icon: EmailSvg },
         { type: "number", label: "Number ", icon: NumberSvg },
         { type: "tel", label: "Telephone ", icon: PhoneSvg },
         { type: "date", label: "Date ", icon: CalendarCheckSvg },
-        { type: "country", label: "Country DropDown", icon: CalendarCheckSvg },
+        { type: "country", label: "List of Countries", icon: CalendarCheckSvg },
     ]);
 
     const formRows = ref([]);
