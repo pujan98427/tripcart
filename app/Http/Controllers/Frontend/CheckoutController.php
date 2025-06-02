@@ -473,7 +473,7 @@ class CheckoutController extends Controller
                     'checkout' => $checkoutRoute,
                     'navigations' => $navigations,
                     'home' => $this->useAgencyHomePage($agency),
-                ], now()->addMinutes(10));
+                ], now()->addMinutes(5));
 
                 return redirect()->to($checkoutRoute);
             }
@@ -492,20 +492,20 @@ class CheckoutController extends Controller
     public function processOnSitePayment(Request $request)
     {
         $sessionKey = $request['session_key'];
+        $failSessionKey = "{$sessionKey}_fail";
+        $cancelData = Session::get($failSessionKey);
         if(!$request->has('razorpay_payment_id')){
             // User cancelled or payment failed
             Session::forget($sessionKey);
-            $cancelData = Session::pull("{$sessionKey}_fail");
+            Session::forget($failSessionKey);
             return view('frontend.payment.cancel', $cancelData);
         }
-        $sessionData = Session::pull($sessionKey);
-        $failSessionKey = "{$sessionKey}_fail";
+        $sessionData = Session::get($sessionKey);
         Session::forget($sessionKey);
         Session::forget($failSessionKey);
         $paymentType = $sessionData['payment_type'] ?? null;
         $booking = $sessionData['booking'] ?? null;
         if (!$paymentType || !$booking) {
-            $cancelData = Session::pull("{$sessionKey}_fail");
             return view('frontend.payment.cancel', $cancelData);
         }
         Session::put("{$paymentType}_{$booking->id}", $request['razorpay_payment_id']);
