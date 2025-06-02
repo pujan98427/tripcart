@@ -1456,7 +1456,7 @@ function copyToClipboard() {
                                                 </div>
 
                                                 <!-- Booking Fee Section -->
-                                                <div v-if="booking_fee && booking_fee.show_booking_fee" class="flex items-center justify-between">
+                                                <div v-if="booking_fee && booking_fee.show_booking_fee && booking_fee.amount > 0" class="flex items-center justify-between">
                                                     <span class="inline-flex gap-2 text-sm text-[rgb(var(--base-color-70))]">
                                                     {{ booking_fee.label }}
                                                         <span
