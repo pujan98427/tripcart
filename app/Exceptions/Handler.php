@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use Illuminate\Support\ItemNotFoundException;
 use Illuminate\Validation\UnauthorizedException;
+use Sentry\Laravel\Integration;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
 use Throwable;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
@@ -79,6 +80,9 @@ class Handler extends ExceptionHandler
     {
         $this->reportable(function (Throwable $e) {
             //
+        });
+        $this->reportable(function (Throwable $e) {
+            Integration::captureUnhandledException($e);
         });
     }
 
