@@ -9,6 +9,8 @@ import "@vueform/slider/themes/default.css";
 import { ColorPicker } from "vue-color-kit";
 import "vue-color-kit/dist/vue-color-kit.css";
 import { onMounted, onUnmounted, ref, watch } from "vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
 
 const showColorPicker = ref(false);
 const props = defineProps({
@@ -225,7 +227,21 @@ watch(
             </fieldset>
             <fieldset>
                 <label class="block text-sm font-medium text-base-100"
-                    >CSS classes</label
+                    >CSS classes
+                    <span
+                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                        >
+                            <HelpToolSvg />
+                            <ToolTip
+                                class="!z-[99999]"
+                                :centerMode="true"
+                                :bottomMode="true"
+                            >
+                                Enter CSS class names for this field container. Multiple class names should be separated with spaces.
+
+                            </ToolTip>
+                        </span>
+                    </label
                 >
                 <div class="relative">
                     <Input
@@ -234,9 +250,7 @@ watch(
                         type="text"
                         class="mt-1.5"
                     />
-                    <span class="text-xs text-gray-500 mt-1 block">
-                        Enter CSS class names for this field container. Multiple class names should be separated with spaces.
-                    </span>
+             
                 </div>
             </fieldset>
             <fieldset
@@ -308,7 +322,22 @@ watch(
                 v-if="!['paragraph'].includes(localField.type)"
             >
                 <label class="text-sm font-medium text-base-100"
-                    >Disable Field</label
+                    >Disable Field
+                    <span
+                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                        >
+                            <HelpToolSvg />
+                            <ToolTip
+                                class="!z-[99999]"
+                                :centerMode="true"
+                                :bottomMode="true"
+                            >
+                            Check this option to mark the field disabled. This field will show but the customer won’t be able to fill this field.
+
+
+                            </ToolTip>
+                        </span>
+                    </label
                 >
                 <SwitchToggle v-model="localField.disable" />
             </fieldset>
@@ -317,7 +346,21 @@ watch(
                 v-if="!['paragraph'].includes(localField.type)"
             >
                 <label class="text-sm font-medium text-base-100"
-                    >Required</label
+                    >Required
+                    <span
+                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                        >
+                            <HelpToolSvg />
+                            <ToolTip
+                                class="!z-[99999]"
+                                :centerMode="true"
+                                :bottomMode="true"
+                            >
+                            Check this option to mark the field required. A form will not submit unless all required fields are provided.
+
+                            </ToolTip>
+                        </span>
+                    </label
                 >
                 <SwitchToggle v-model="localField.required" />
             </fieldset>
