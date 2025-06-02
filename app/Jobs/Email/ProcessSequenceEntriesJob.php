@@ -43,106 +43,110 @@ class ProcessSequenceEntriesJob
         public float $tripRoomSumAmount,
         public string $currency,
         public $agency
-    ){}
+    ) {}
 
     /**
      * Execute the job.
      */
     public function handle(): void
     {
-        $user = User::where('id', $this->userId)->first();
-        $booking = Booking::where('id', $this->resourceId)->first();
-        $sequences = EmailSequenceEmail::whereNotIn('slug', ['custom-booking-confirmation','due-payment-reminder','new-account','forgot-password'])->where('agency_id', $user->agency_id)->where('is_active',1)->get();
-        foreach ($sequences as $key=>$sequence) {
-            $create_sequence = true;
-            if ($sequence->is_active === 0) {
-                return;
-            }
-            $time = now();
-            if ($sequence->is_scheduled) {
-                switch ($sequence->trigger_timing) {
-                    case 'After Booked Date':
-                        $time = $this->trip['created_at'];
-                        break;
-                    case 'Before Tour Starting Date':
-                        $time = $this->startsOn;
-                        break;
-                    case 'After Tour End Date':
-                        $time = $this->endsOn;
-                        break;
-                    default:
-                        $time = now();
-                        break;
+        try {
+            $user = User::where('id', $this->userId)->first();
+            $sequences = EmailSequenceEmail::whereNotIn('slug', ['custom-booking-confirmation', 'due-payment-reminder', 'new-account', 'forgot-password'])->where('agency_id', $user->agency_id)->where('is_active', 1)->get();
+            foreach ($sequences as $key => $sequence) {
+                $create_sequence = true;
+                if ($sequence->is_active === 0) {
+                    return;
                 }
-                $time = DelayDateTimeService::timestamp($time)
+                $time = now();
+                if ($sequence->is_scheduled) {
+                    switch ($sequence->trigger_timing) {
+                        case 'After Booked Date':
+                            $time = $this->trip['created_at'];
+                            break;
+                        case 'Before Tour Starting Date':
+                            $time = $this->startsOn;
+                            break;
+                        case 'After Tour End Date':
+                            $time = $this->endsOn;
+                            break;
+                        default:
+                            $time = now();
+                            break;
+                    }
+                    $time = DelayDateTimeService::timestamp($time)
                         ->specifyTime($sequence->trigger_duration)
                         ->generate(Str::lower(Str::upper($sequence->trigger_unit)));
-            }else{
-                if ($sequence->name=="Payment Pending" || $sequence->name=="Abandon Cart") {
-                    $create_sequence = false;
-                }else{
-                    $time = DelayDateTimeService::timestamp($time)
-                        ->specifyTime(1)
-                        ->generate('minute');
+                } else {
+                    if ($sequence->name == "Payment Pending" || $sequence->name == "Abandon Cart") {
+                        $create_sequence = false;
+                    } else {
+                        $time = DelayDateTimeService::timestamp($time)
+                            ->specifyTime(1)
+                            ->generate('minute');
+                    }
                 }
-            }
-            if ($create_sequence) {
-                $sequenceEntry = SequenceEntry::create([
-                    'agency_id' => $this->agency->id,
-                    'user_id' => $this->userId, // is this needed?
-                    'resourceable_type' => $this->resourceType,
-                    'resourceable_id' => $this->resourceId,
-                    'customer_details' =>json_encode(
-                        [
-                            'name' => $sequence->type=='admin'?$user->name:$this->customerName,
-                            'email' => $sequence->type=='admin'?$user->email:$this->customerEmail
-                        ]
-                    ),
-                    'booking_info'=>json_encode(
-                        [
-                            'payment_processor' => $this->paymentProcessor??null,
-                            'ends_on' => $this->endsOn??null,
-                            'trip' => $this->trip??null,
-                            'traveller_sum_amount' => $this->travellerSumAmount??null,
-                            'extra_service_sum_amount' => $this->extraServiceSumAmount??null,
-                            'trip_room_sum_amount' => $this->tripRoomSumAmount??null,
-                            'currency' => $this->currency??null
-                        ]
-                    ),
-                    'sequence_email_id' => $sequence->id,
-                    'is_pending' => false,
-                    'is_executed' => false,
-                    'execute_at' => $time,
-                ]);
-                $emailIntegration = EmailIntegration::where('agency_id', $user->agency_id)->first();
-                if($emailIntegration && $emailIntegration->integration_type == 'custom'){
-                    $formattedEmailContent = EmailTemplateFormattingService::getFormattedEmailContent(
-                        $sequenceEntry,
-                        $user,
-                    );
-                    EmailLog::create([
-                        'agency_id' => $user->agency_id,
-                        'email_sequence_email_id' => $sequence->id,
-                        'sequence_entry_id' => $sequenceEntry->id,
-                        'subject' => $formattedEmailContent['formattedSubject'],
-                        'body' => $formattedEmailContent['formattedBody'],
+                if ($create_sequence) {
+                    $sequenceEntry = SequenceEntry::create([
+                        'agency_id' => $this->agency->id,
+                        'user_id' => $this->userId, // is this needed?
+                        'resourceable_type' => $this->resourceType,
+                        'resourceable_id' => $this->resourceId,
+                        'customer_details' => json_encode(
+                            [
+                                'name' => $sequence->type == 'admin' ? $user->name : $this->customerName,
+                                'email' => $sequence->type == 'admin' ? $user->email : $this->customerEmail
+                            ]
+                        ),
+                        'booking_info' => json_encode(
+                            [
+                                'payment_processor' => $this->paymentProcessor ?? null,
+                                'ends_on' => $this->endsOn ?? null,
+                                'trip' => $this->trip ?? null,
+                                'traveller_sum_amount' => $this->travellerSumAmount ?? null,
+                                'extra_service_sum_amount' => $this->extraServiceSumAmount ?? null,
+                                'trip_room_sum_amount' => $this->tripRoomSumAmount ?? null,
+                                'currency' => $this->currency ?? null
+                            ]
+                        ),
+                        'sequence_email_id' => $sequence->id,
+                        'is_pending' => false,
+                        'is_executed' => false,
+                        'execute_at' => $time,
                     ]);
+                    $emailIntegration = EmailIntegration::where('agency_id', $user->agency_id)->first();
+                    if ($emailIntegration && $emailIntegration->integration_type == 'custom') {
+                        $formattedEmailContent = EmailTemplateFormattingService::getFormattedEmailContent(
+                            $sequenceEntry,
+                            $user,
+                        );
+                        EmailLog::create([
+                            'agency_id' => $user->agency_id,
+                            'email_sequence_email_id' => $sequence->id,
+                            'sequence_entry_id' => $sequenceEntry->id,
+                            'subject' => $formattedEmailContent['formattedSubject'],
+                            'body' => $formattedEmailContent['formattedBody'],
+                        ]);
+                    }
+                    // if(in_array($sequence->slug,['tour-booked','booking-confirmation'])){
+                    //     $this->fireConfirmationEmail($sequenceEntry);
+                    // }
                 }
-                // if(in_array($sequence->slug,['tour-booked','booking-confirmation'])){
-                //     $this->fireConfirmationEmail($sequenceEntry);
-                // }
             }
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
         }
     }
-    public function fireConfirmationEmail($sequenceEntry){
-        try{
+    public function fireConfirmationEmail($sequenceEntry)
+    {
+        try {
             EmailTemplateFormattingService::sendFormattedEmail($sequenceEntry);
             $sequenceEntry->fill([
                 'executed_at' => now(),
                 'is_pending' => 0,
                 'is_executed' => 1
             ])->save();
-        }catch(\Exception $e){
+        } catch (\Exception $e) {
             Log::error($e->getMessage());
             $sequenceEntry->fill([
                 'is_pending' => 0
