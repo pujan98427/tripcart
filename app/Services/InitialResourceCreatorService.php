@@ -8,9 +8,11 @@ use App\Enums\UserType;
 use App\Models\AgencyCurrencySetting;
 use App\Models\BlockLayout;
 use App\Models\BlogPage;
+use App\Models\Builder\CheckoutFormTraveler;
 use App\Models\CustomForm as ModelsCustomForm;
 use App\Models\EmailIntegration;
 use App\Models\EmailSequenceGlobal;
+use App\Models\Feature;
 use App\Models\GatewayMethodConset;
 use App\Models\Page;
 use App\Models\PaymentGateway;
@@ -46,7 +48,7 @@ class InitialResourceCreatorService
         static::createPriceCategory($user, $agency);
         static::createTourTab($agency);
         static::createAgencyCurrencySetting($agency);
-        Artisan::call('db:seed', ['class' => CheckoutTravelerFormSeeder::class]);
+        static::createCheckoutFormBuilder($agency);
     }
 
     /*
@@ -770,5 +772,263 @@ class InitialResourceCreatorService
             $agencyCurrency->display_format = '{currency_code} {currency_symbol}{amount}';
             $agencyCurrency->save();
         }
+    }
+
+    public static function createCheckoutFormBuilder($agency){
+        $formFields = [
+            'lead_traveller' => self::getLeadTravelerFormFields(),
+            'additional_traveller' => self::getAdditionalTravelerFormFields()
+        ];
+        self::createFeature($agency->id, $agency->user_id);
+        foreach ($formFields as $type => $fields) {
+            self::createOrUpdateForm($agency->id, $type, $fields);
+        }
+    }
+
+    public static function getLeadTravelerFormFields(): array
+    {
+        $id = self::generateRandomId();
+        return [
+            [
+                "id" => $id,
+                "groupLabel" => "Full Name",
+                "isEditingGroupLabel" => true,
+                "isImmutable" => true,
+                "columns" => [
+                    [
+                        "id" => ++$id,
+                        "fields" => [
+                            [
+                                "id" => ++$id,
+                                "type" => "select",
+                                "placeholder" => "Title",
+                                "required" => true,
+                                "options" => [
+                                    ["label" => "Mr.", "value" => "Mr."],
+                                    ["label" => "Ms.", "value" => "Ms."],
+                                    ["label" => "Mrs.", "value" => "Mrs."],
+                                    ["label" => "Miss", "value" => "Miss"]
+                                ],
+                                "class" => "initial-row-base-column",
+                                "name" => "honorific",
+                                "isImmutable" => true,
+                            ]
+                        ]
+                    ],
+                    [
+                        "id" => ++$id,
+                        "fields" => [
+                            [
+                                "id" => ++$id,
+                                "type" => "text",
+                                "placeholder" => "First Name",
+                                "required" => true,
+                                "name" => "firstName",
+                                "class" => "initial-row-base-column",
+                                "isImmutable" => true
+                            ]
+                        ]
+                    ],
+                    [
+                        "id" => ++$id,
+                        "fields" => [
+                            [
+                                "id" => ++$id,
+                                "type" => "text",
+                                "placeholder" => "Last Name",
+                                "required" => true,
+                                "name" => "lastName",
+                                "class" => "initial-row-base-column",
+                                "isImmutable" => true
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            [
+                "id" => $id,
+                "columns" => [
+                    [
+                        "id" => ++$id,
+                        "fields" => [
+                            [
+                                "id" => ++$id,
+                                "type" => "email",
+                                "label" => "Email Address",
+                                "placeholder" => "Email Address",
+                                "required" => true,
+                                "class" => "",
+                                "name" => "email",
+                                "isImmutable" => true
+                            ]
+                        ]
+                    ],
+                    [
+                        "id" => ++$id,
+                        "fields" => [
+                            [
+                                "id" => ++$id,
+                                "type" => "tel",
+                                "label" => "Phone Number",
+                                "placeholder" => "1234567890",
+                                "required" => true,
+                                "class" => "",
+                                "name" => "phone"
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            [
+                "id" => $id,
+                "columns" => [
+                    [
+                        "id" => ++$id,
+                        "fields" => [
+                            [
+                                "id" => ++$id,
+                                "type" => "date",
+                                "label" => "Date of Birth",
+                                "required" => true,
+                                "name" => "dob",
+                                "class" => ""
+                            ]
+                        ]
+                    ],
+                    [
+                        "id" => ++$id,
+                        "fields" => [
+                            [
+                                "id" => ++$id,
+                                "type" => "country",
+                                "label" => "Nationality",
+                                "placeholder" => "Select Nationality",
+                                "required" => true,
+                                "options" => [],
+                                "class" => "",
+                                "name" => "nationality"
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    }
+
+    public static function getAdditionalTravelerFormFields(): array
+    {
+        $id = self::generateRandomId();
+        return [
+            [
+                "id" => $id,
+                "groupLabel" => "Full Name",
+                "isEditingGroupLabel" => true,
+                "columns" => [
+                    [
+                        "id" => ++$id,
+                        "fields" => [
+                            [
+                                "id" => ++$id,
+                                "type" => "select",
+                                "placeholder" => "Title",
+                                "required" => true,
+                                "options" => [
+                                    ["label" => "Mr.", "value" => "Mr."],
+                                    ["label" => "Ms.", "value" => "Ms."],
+                                    ["label" => "Mrs.", "value" => "Mrs."],
+                                    ["label" => "Miss", "value" => "Miss"]
+                                ],
+                                "class" => "initial-row-base-column",
+                                "name" => "honorific"
+                            ]
+                        ]
+                    ],
+                    [
+                        "id" => ++$id,
+                        "fields" => [
+                            [
+                                "id" => ++$id,
+                                "type" => "text",
+                                "placeholder" => "First Name",
+                                "required" => true,
+                                "name" => "firstName",
+                                "class" => "initial-row-base-column"
+                            ]
+                        ]
+                    ],
+                    [
+                        "id" => ++$id,
+                        "fields" => [
+                            [
+                                "id" => ++$id,
+                                "type" => "text",
+                                "placeholder" => "Last Name",
+                                "required" => true,
+                                "name" => "lastName",
+                                "class" => "initial-row-base-column"
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            [
+                "id" => ++$id,
+                "columns" => [
+                    [
+                        "id" => ++$id,
+                        "fields" => [
+                            [
+                                "id" => ++$id,
+                                "type" => "date",
+                                "label" => "Date of Birth",
+                                "required" => true,
+                                "name" => "dob",
+                                "class" => ""
+                            ]
+                        ]
+                    ],
+                    [
+                        "id" => ++$id,
+                        "fields" => [
+                            [
+                                "id" => ++$id,
+                                "type" => "country",
+                                "label" => "Nationality",
+                                "placeholder" => "Select Nationality",
+                                "required" => true,
+                                "options" => [],
+                                "class" => "",
+                                "name" => "nationality"
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    }
+
+    public static function createFeature(int $agencyId, int $userId): void
+    {
+        if (!Feature::where('agency_id', $agencyId)->exists()) {
+            Feature::create([
+                'agency_id' => $agencyId,
+                'user_id' => $userId,
+                'custom_checkout' => true
+            ]);
+        }
+    }
+
+    public static function createOrUpdateForm(int $agencyId, string $type, array $formFields): void
+    {
+        $status = $type == 'additional_traveller' ? true : false;
+        CheckoutFormTraveler::updateOrCreate(
+            ['agency_id' => $agencyId, 'type' => $type],
+            ['form_fields' => $formFields, 'status' => $status]
+        );
+    }
+
+    public static function generateRandomId(): int
+    {
+        return (int) (microtime(true) * 10000);
     }
 }
