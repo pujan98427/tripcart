@@ -257,16 +257,16 @@ class CheckoutController extends Controller
             $leadTraveller = CheckoutFormTraveler::agency()->leadTraveller()->select('status','form_fields')->first();
             $additionalTraveller = CheckoutFormTraveler::agency()->additionalTraveller()->select('status','form_fields')->first();
         }
-        $customCheckoutEnabled = $feature->custom_checkout 
-            && $leadTraveller?->form_fields 
-            && $additionalTraveller?->form_fields;
+        $customCheckoutEnabled = $feature?->custom_checkout 
+            && ($leadTraveller && $leadTraveller->form_fields) 
+            && ($additionalTraveller && $additionalTraveller->form_fields);
 
         return [
             'custom_checkout_enabled' => (bool)$customCheckoutEnabled,
-            'lead_traveler_enabled' => (bool)$leadTraveller->status ?? false,
-            'additional_traveler_enabled' => (bool)$additionalTraveller->status ?? false,
-            'lead_travelers' => $leadTraveller->form_fields ?? null,
-            'additional_travelers' => $additionalTraveller->form_fields ?? null,
+            'lead_traveler_enabled' => $leadTraveller ? (bool)$leadTraveller->status : false,
+            'additional_traveler_enabled' => $additionalTraveller ? (bool)$additionalTraveller->status : false,
+            'lead_travelers' => $leadTraveller ? $leadTraveller->form_fields : null,
+            'additional_travelers' => $additionalTraveller ? $additionalTraveller->form_fields : null,
         ];
     }
 
