@@ -16,25 +16,13 @@
             }
         }
     </style>
-
-    <div class="space-y-4 animate-pulse w-full" wire:loading >
-        @for ($j = 0; $j < 3; $j++)
-            <div class="grid grid-cols-1 md:grid-cols-{{3 - $j}} gap-x-4 gap-y-8 ">
-                @for ($i = 0; $i < (3 - $j); $i++)
-                <div class="flex flex-col gap-2">
-                    {{-- Label skeleton --}}
-                    <div class="flex items-center gap-1">
-                        <div class="h-4 bg-base-20 rounded w-24"></div>
-                        <div class="h-4 bg-base-20 rounded w-2"></div>
-                    </div>
-                    {{-- Input skeleton --}}
-                    <div class="h-14 bg-base-20 rounded border-2 border-base-20"></div>
-                </div>
-                @endfor
-            </div>
-        @endfor
-    </div>
-
+    @if ($isLoading)
+        @include('components.checkout-loader')
+    @else
+        <div class="space-y-4 animate-pulse w-full" wire:loading>
+            @include('components.checkout-loader',['grid' => true])
+        </div>
+    @endif
         <form class="mt-6 space-y-4 form-builder md:space-y-6" wire:loading.remove>
             <input
                 type="hidden"
