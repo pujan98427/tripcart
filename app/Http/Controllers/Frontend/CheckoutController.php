@@ -268,8 +268,8 @@ class CheckoutController extends Controller
             $request->query('on'),
             'self_checkout'
         );
-
-        if ($request->get('payment_type') === null || $request->get('amount') === null) {
+        $paymentType = $request->get('payment_type');
+        if ($paymentType === null || $request->get('amount') === null) {
             return redirect()->to($checkoutRoute);
         }
 
@@ -396,7 +396,7 @@ class CheckoutController extends Controller
         // Validate that the requested currency code is accepted by the payment gateway
         $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol());
 
-        $checkCurrencyValidation = AcceptedCurrencyService::isCurrencyAccepted($currencyCode, $request->get('payment_type'));
+        $checkCurrencyValidation = AcceptedCurrencyService::isCurrencyAccepted($currencyCode, $paymentType);
         if (!$checkCurrencyValidation) {
             return view('frontend.payment.fail', [
                 'error' => 'Currency is not accepted by the payment gateway.',
@@ -438,31 +438,43 @@ class CheckoutController extends Controller
         }
 
         $onSitePayments = ['razor_pay'];
-        if (in_array($request->get('payment_type'), $onSitePayments)) {
-            // Creating a payment record
-            $razorPayPayment = OnPagePaymentService::createPayment(PaymentStatusType::PENDING, $booking, $request->get('payment_type'));
-            // Adding a session value to identify it as onsite payment
+        if (in_array($paymentType, $onSitePayments)) {
+            $payment = OnPagePaymentService::createPayment(
+                PaymentStatusType::PENDING,
+                $booking,
+                $paymentType
+            );
+
             $sessionKey = OnPagePaymentService::getSessionKeyForOnsitePayment($agency->id);
-            $sessionValue = OnPagePaymentService::buildRazorpayPayload(strtoupper($currencyCode), $trip, $booking, $razorPayPayment, $sessionKey);
-            if ($sessionKey && $sessionValue) {
-                if(Session::has($sessionKey)){
-                    Session::forget($sessionKey);
-                }
+
+            $paymentScript = OnPagePaymentService::buildRazorpayPayload(
+                strtoupper($currencyCode),
+                $trip,
+                $booking,
+                $payment,
+                $sessionKey
+            );
+
+            if ($sessionKey && $paymentScript) {
+                // Clear any previous session data
+                Session::forget($sessionKey);
+                Session::forget("{$sessionKey}_fail");
+
+                // Set new session data with expiry
                 Session::put($sessionKey, [
                     'booking' => $booking,
-                    'payment_type' => $request->get('payment_type'),
-                    'script' => $sessionValue
+                    'payment_type' => $paymentType,
+                    'script' => $paymentScript,
                 ], now()->addMinutes(5));
-                if(Session::has("{$sessionKey}_fail")){
-                    Session::forget("{$sessionKey}_fail");
-                }
+
                 Session::put("{$sessionKey}_fail", [
                     'message' => '',
-                    'payment' => $razorPayPayment,
+                    'payment' => $payment,
                     'checkout' => $checkoutRoute,
                     'navigations' => $navigations,
-                    'home' => $this->useAgencyHomePage($agency)
+                    'home' => $this->useAgencyHomePage($agency),
                 ], now()->addMinutes(10));
+
                 return redirect()->to($checkoutRoute);
             }
             // show error message if session value is not created
@@ -473,25 +485,29 @@ class CheckoutController extends Controller
                 'home' => $this->useAgencyHomePage($agency)
             ]);
         }
-        return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
+        return redirect()->away($this->paymentService->processPayment($booking, $paymentType));
     }
 
     // For onsite payments
     public function processOnSitePayment(Request $request)
     {
         $sessionKey = $request['session_key'];
-        $sessionData = Session::get($sessionKey);
         if(!$request->has('razorpay_payment_id')){
+            // User cancelled or payment failed
             Session::forget($sessionKey);
-            $cancelData = Session::get("{$sessionKey}_fail");
-            Session::forget("{$sessionKey}_fail");
+            $cancelData = Session::pull("{$sessionKey}_fail");
             return view('frontend.payment.cancel', $cancelData);
         }
+        $sessionData = Session::pull($sessionKey);
         $failSessionKey = "{$sessionKey}_fail";
         Session::forget($sessionKey);
         Session::forget($failSessionKey);
-        $paymentType = $sessionData['payment_type'];
-        $booking = $sessionData['booking'];
+        $paymentType = $sessionData['payment_type'] ?? null;
+        $booking = $sessionData['booking'] ?? null;
+        if (!$paymentType || !$booking) {
+            $cancelData = Session::pull("{$sessionKey}_fail");
+            return view('frontend.payment.cancel', $cancelData);
+        }
         Session::put("{$paymentType}_{$booking->id}", $request['razorpay_payment_id']);
         return redirect()->away($this->paymentService->processPayment($booking, $paymentType));
     }
