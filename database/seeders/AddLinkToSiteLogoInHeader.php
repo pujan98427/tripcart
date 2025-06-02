@@ -26,15 +26,15 @@ class AddLinkToSiteLogoInHeader extends Seeder
                 [
                     "type"=>"switch_toggle",
                     "name"=>"show_link_logo",
-                    "text" => "Enable Link Logo",
+                    "text" => "Link Logo/Title to External Site",
                     "value" => false,
-                    "description" => "Enable this option to show the link logo",
+                    "description" => "Enable this option to enable the link logo",
                     "classes"=>'my-2',
                 ],
                 [
                     "type"=>"url",
                     "name"=>"link_logo_url",
-                    "text" => "Link Logo/Title to External Site",
+                    "text" => "External Site URL",
                     "value" => null,
                     "classes"=>'my-2',
                 ],
