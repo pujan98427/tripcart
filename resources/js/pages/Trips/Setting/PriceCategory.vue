@@ -20,8 +20,11 @@ import {
     getPriceCategory,
     savePriceCategory,
     updatePriceCategory,
+    batchUpdatePriceCategories,
 } from "@/services/trip";
 import { useTripStore } from "@/store/useTripStore";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import Button from "@/components/Button.vue";
 
 const toast = createToaster();
 const isLoading = ref(true);
@@ -35,6 +38,8 @@ const processing = ref({
 interface CategoryInterface {
     name: string;
     slug: string;
+    age_group: string;
+    description: string;
     isDefault: boolean;
     status: boolean;
     canDelete: boolean;
@@ -186,6 +191,30 @@ function orderCategories(): void {
     sorting.value = sorting.value === "asc" ? "desc" : "asc";
     sortCategories(categories.value);
 }
+
+const submitting = ref(false);
+
+async function saveAllCategories() {
+    submitting.value = true;
+    try {
+        // Prepare the payload with all editable fields
+        const payload = {
+            categories: categories.value.map(cat => ({
+                slug: cat.slug,
+                name: cat.name,
+                age_group: cat.age_group,
+                description: cat.description,
+            })),
+        };
+        await batchUpdatePriceCategories(payload);
+        toast.success("Saved Successfully!");
+        fetchPriceCategories();
+    } catch (error) {
+        toast.error("Failed to save all categories.");
+    } finally {
+        submitting.value = false;
+    }
+}
 </script>
 
 <template>
@@ -302,8 +331,6 @@ function orderCategories(): void {
                                                 ]
                                             "
                                             class="min-w-[200px]"
-                                            @input="changeCategory(pCategory)"
-                                            @blur="changeCategory(pCategory)"
                                         />
                                     </td>
                                     <td
@@ -312,8 +339,6 @@ function orderCategories(): void {
                                         <textarea
                                             v-model="pCategory.description"
                                             class="w-full border border-base-30 py-2.5 px-4 [field-sizing:content] rounded"
-                                            @input="changeCategory(pCategory)"
-                                            @blur="changeCategory(pCategory)"
                                         ></textarea>
                                     </td>
 
@@ -399,6 +424,7 @@ function orderCategories(): void {
                         </tbody>
                     </table>
                 </div>
+
                 <button-outline
                     classes="py-[11px] gap-2 inline-flex  px-6  mt-6 text-sm"
                     @button-clicked="addCategory"
@@ -408,6 +434,14 @@ function orderCategories(): void {
                     </span>
                     Add Price Category
                 </button-outline>
+                <div class="border-t border-base-20 mt-6 mb-8"></div>
+                    <Button type="submit" :disabled="submitting" classes="py-[11px] px-6" @click="saveAllCategories">
+                        <SpinnerSvg1
+                            v-if="submitting"
+                            class="inline-block mr-2 mb-1"
+                        />Save
+                    </Button>
+
             </section>
         </main>
     </layout>

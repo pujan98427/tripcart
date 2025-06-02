@@ -157,6 +157,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::post('agency', [AgencyController::class, 'store']);
         Route::post('agency-website', [AgencyController::class, 'storeWebsiteInfo']);
         Route::post('agency-address', [AgencyController::class, 'storeAgencyAddress']);
+        Route::post('price-categories/batch-update', [PriceCategoryController::class, 'batchUpdate']);
         Route::get('swift/price-categories', [PriceCategoryController::class, 'pricing']);
         Route::apiResource('price-categories', PriceCategoryController::class);
     });
