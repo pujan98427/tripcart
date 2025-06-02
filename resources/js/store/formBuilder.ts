@@ -1,8 +1,6 @@
 import CheckboxSvg from "@/svgs/CheckboxSvg.vue";
-import CursorBoxSvg from "@/svgs/CursorBoxSvg.vue";
 import NumberSvg from "@/svgs/NumberSvg.vue";
 import RadioButtonSvg from "@/svgs/RadioButtonSvg.vue";
-import TextIndentationSvg from "@/svgs/TextIndentationSvg.vue";
 import TextSvg from "@/svgs/TextSvg.vue";
 import TextInputSvg from "@/svgs/TextInputSvg.vue";
 import { defineStore } from "pinia";
@@ -10,8 +8,11 @@ import { ref, computed, shallowRef } from "vue";
 import PhoneSvg from "@/svgs/PhoneSvg.vue";
 import EmailSvg from "@/svgs/EmailSvg.vue";
 import { createToaster } from "@/toast";
-import CalendarCheckSvg from "@/svgs/CalendarCheckSvg.vue";
 import { getCheckoutFormTravelers, saveCheckoutFormTraveler, saveFormSettings } from "@/services/checkout-builder";
+import DropDownSvg from "@/svgs/DropDownSvg.vue";
+import FileSvg from "@/svgs/FileSvg.vue";
+import Globe2Svg from "@/svgs/Globe2Svg.vue";
+import Calendar2Svg from "@/svgs/Calendar2Svg.vue";
 export const useFormBuilderStore = defineStore("formBuilder", () => {
     const toast = createToaster();
     const checkoutFormResponse = ref(null);
@@ -21,8 +22,8 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         is_additional_traveler_enabled: false
     });
     const formElements = shallowRef([
-        { type: "paragraph", label: "Notes", icon: TextIndentationSvg },
-        { type: "select", label: "Drop Down", icon: CursorBoxSvg },
+        { type: "paragraph", label: "Notes", icon: FileSvg },
+        { type: "select", label: "Drop Down", icon: DropDownSvg },
         { type: "textarea", label: "Paragraph Text", icon: TextInputSvg },
         { type: "radio", label: "Multiple Choice", icon: RadioButtonSvg },
         { type: "checkbox", label: "Checkbox", icon: CheckboxSvg },
@@ -30,8 +31,8 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
         { type: "email", label: "Email ", icon: EmailSvg },
         { type: "number", label: "Number ", icon: NumberSvg },
         { type: "tel", label: "Telephone ", icon: PhoneSvg },
-        { type: "date", label: "Date ", icon: CalendarCheckSvg },
-        { type: "country", label: "List of Countries", icon: CalendarCheckSvg },
+        { type: "date", label: "Date ", icon: Calendar2Svg },
+        { type: "country", label: "List of Countries", icon: Globe2Svg },
     ]);
 
     const formRows = ref([]);
