@@ -326,16 +326,16 @@
             .font-medium {
                 font-weight: 500;
             }
-            .  .border-b {
-        border-bottom-width: 1px;
-    }
-    .border-t {
-        border-top-width: 1px;
-    }
+            .border-b {
+                border-bottom-width: 1px;
+            }
+            .border-t {
+                border-top-width: 1px;
+            }
 
             .font-semibold {
-    font-weight: 600;
-}
+                font-weight: 600;
+            }
 
             .transition-all {
                 transition-property: all;
@@ -384,6 +384,12 @@
             }
             .overflow-hidden {
                 overflow: hidden;
+            }
+            @media only screen and (max-width: 600px) {
+                .details-table td {
+                    display: block !important;
+                    width: 100% !important;
+                }
             }
         </style>
     </head>

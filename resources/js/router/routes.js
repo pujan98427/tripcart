@@ -304,6 +304,14 @@ let routes = [
         },
     },
     {
+        path: "/checkout/create",
+        name: "checkout-create",
+        component: importPageFromDir("Checkout", "Create"),
+        meta: {
+            title: "Checkout",
+        },
+    },
+    {
         path: "/custom/payment/:code",
         name: "custom-payment-update",
         component: importPageFromDir("CustomPayment", "Create"),

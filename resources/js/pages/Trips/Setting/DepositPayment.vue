@@ -305,7 +305,11 @@ interface validationErrorsType {
                                             >
                                             <Input
                                                 v-model.number="depositValue"
-                                                placeholder="$6000"
+                                                :placeholder="
+                                                    depositType === 'percentage'
+                                                        ? '20'
+                                                        : '200'
+                                                "
                                                 class="w-full border-transparent"
                                                 type="text"
                                             />

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Builder\CheckoutFormTraveler;
 use App\Models\CustomPayment\CustomPayment;
 use App\Services\AgencyNavigationLinksService;
 use App\Traits\AgencyHomePage;
@@ -340,5 +341,15 @@ class Agency extends Model
     public function defaultPriceCategory()
     {
         return $this->hasOne(TripPriceCategory::class);
+    }
+
+    public function checkoutTravelerForm(): HasMany
+    {
+        return $this->hasMany(CheckoutFormTraveler::class);
+    }
+
+    public function hasCheckoutTravelerForm(): bool
+    {
+        return $this->checkoutTravelerForm()->exists();
     }
 }
