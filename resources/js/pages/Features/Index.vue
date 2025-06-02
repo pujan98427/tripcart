@@ -294,7 +294,7 @@ const updateFeatureStatus = (section, value) => {
                                 <div class="p-4">
                                     <CreditCardSvg class="text-primary-100"/>
                                     <h3 class="mt-2">Checkout Form Editor</h3>
-                                    <p class="mt-2 text-sm text-base-70">This feature allows you to customize the checkout process for your tours.</p>
+                                    <p class="mt-2 text-sm text-base-70">This feature allows you to customize the travelers form on the checkout page.</p>
                                 </div>
                                 <div class="border-t border-base-30 "></div>
 

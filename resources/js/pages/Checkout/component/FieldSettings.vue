@@ -152,7 +152,7 @@ watch(
         <div class="space-y-5">
             <fieldset v-if="!['paragraph'].includes(localField.type)">
                 <label class="block text-sm font-medium text-base-100"
-                    >Field Label</label
+                    >Label</label
                 >
                 <Input
                     v-model="localField.label"
@@ -181,7 +181,7 @@ watch(
                 "
             >
                 <label class="block text-sm font-medium text-base-100"
-                    >Field Placeholder</label
+                    >Placeholder</label
                 >
                 <Input
                     v-model="localField.placeholder"
@@ -225,18 +225,17 @@ watch(
             </fieldset>
             <fieldset>
                 <label class="block text-sm font-medium text-base-100"
-                    >Column Class</label
+                    >CSS classes</label
                 >
                 <div class="relative">
                     <Input
                         v-model="localField.class"
-                        placeholder="Enter CSS class for column"
+                        placeholder="Enter CSS class for field"
                         type="text"
                         class="mt-1.5"
                     />
                     <span class="text-xs text-gray-500 mt-1 block">
-                        Add unique custom CSS classes to style this column.
-                        Classes will be applied to the column container.
+                        Enter CSS class names for this field container. Multiple class names should be separated with spaces.
                     </span>
                 </div>
             </fieldset>
@@ -309,7 +308,7 @@ watch(
                 v-if="!['paragraph'].includes(localField.type)"
             >
                 <label class="text-sm font-medium text-base-100"
-                    >Enable/Disable Field</label
+                    >Disable Field</label
                 >
                 <SwitchToggle v-model="localField.disable" />
             </fieldset>
@@ -318,7 +317,7 @@ watch(
                 v-if="!['paragraph'].includes(localField.type)"
             >
                 <label class="text-sm font-medium text-base-100"
-                    >Is Required</label
+                    >Required</label
                 >
                 <SwitchToggle v-model="localField.required" />
             </fieldset>
@@ -327,7 +326,7 @@ watch(
                 v-if="!localField.isImmutable"
             >
                 <label class="text-sm font-medium text-base-100"
-                    >Delete Field</label
+                    >Delete</label
                 >
                 <button
                     class="text-alert-red hover:text-alert-red-dark"
