@@ -54,18 +54,22 @@
     <p><strong class="text-tc_xl text-base-100">Traveller {{++$index}}</strong></p>
     <div class="border-b border-base-30 mt-4 mb-6"></div>
     <div class="flex">
+        @if (isset($traveller->honorific) || (isset($traveller->name) && !empty($traveller->name)))
         <div class="w-2/4">
             <div>
                 <span class="text-base-70">Full Name:</span>
                 <strong class="font-semibold block mt-2">{{$traveller->name}}</strong>
             </div>
         </div>
+        @endif
+        @if (isset($traveller->email) && $traveller->email)
         <div class="w-2/4">
             <div>
                 <span class="text-base-70">Email Address:</span>
                 <strong class="block mt-2">{{$traveller->email}}</strong>
             </div>
         </div>
+        @endif
     </div>
     @endforeach @endif
     <div class="border-b border-base-30 my-6"></div>

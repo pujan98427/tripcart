@@ -21,21 +21,26 @@ class BookingUpdateRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        $rules = [
             "booking.date.booked"                 => "required",
             "booking.date.start"                  => "required",
             "booking.date.end"                    => "required",
             "booking.note"                        => "nullable|string|min:3",
             "booking.travelers.list"              => "required|array|min:1",
-            "booking.travelers.list.*.honorific"  => "required|string",
-            "booking.travelers.list.*.first_name" => "required|string",
-            "booking.travelers.list.*.last_name"  => "required|string",
-            "booking.travelers.list.*.email"      => "required_if:booking.travelers.list.*.leader,true", //required if leader is true
-            "booking.travelers.list.*.phone"      => "required_if:booking.travelers.list.*.leader,true", //required if leader is true
-            "booking.travelers.list.*.dob.year"   => "required|numeric|min:1900|max:".date("Y"),
-            "booking.travelers.list.*.dob.month"  => "required|numeric|min:1|max:12",
-            "booking.travelers.list.*.dob.day"    => "required|numeric|min:1|max:31",
         ];
+        if(!request()->has('is_dynamic_traveller') || request()->input('is_dynamic_traveller') == false){
+            $rules = $rules +[
+                "booking.travelers.list.*.honorific"  => "required|string",
+                "booking.travelers.list.*.first_name" => "required|string",
+                "booking.travelers.list.*.last_name"  => "required|string",
+                "booking.travelers.list.*.email"      => "required_if:booking.travelers.list.*.leader,true",
+                "booking.travelers.list.*.phone"      => "required_if:booking.travelers.list.*.leader,true",
+                "booking.travelers.list.*.dob.year"   => "required|numeric|min:1900|max:".date("Y"),
+                "booking.travelers.list.*.dob.month"  => "required|numeric|min:1|max:12",
+                "booking.travelers.list.*.dob.day"    => "required|numeric|min:1|max:31",
+            ];
+        }
+        return $rules;
     }
 
     public function messages()
