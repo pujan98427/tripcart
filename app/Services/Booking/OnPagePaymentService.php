@@ -8,11 +8,17 @@ use Illuminate\Support\Facades\{Crypt, Http, Session};
 
 class OnPagePaymentService
 {
+    /*
+    * Get payment gateway id based on payment type
+    */
     public static function getPaymentGatewayId(string $paymentType): ?int
     {
         return PaymentGateway::where('type', $paymentType)->value('id');
     }
 
+    /*
+    * Create payment
+    */
     public static function createPayment(PaymentStatusType $status, Booking $booking, string $paymentType): ?Payment
     {
         return Payment::create([
@@ -26,6 +32,65 @@ class OnPagePaymentService
         ]);
     }
 
+    /*
+    * Get credentials of payment gateway
+    */
+    public static function getCredentials($type): array
+    {
+        $gateway = PaymentGateway::with(['credentialFields.agencyCredential'])
+            ->whereHas('credentialFields.agencyCredential')
+            ->where('type', $type)
+            ->first();
+
+        if (!$gateway) return [];
+
+        $credentials = [];
+        foreach ($gateway->credentialFields as $field) {
+            $credentials[$field->field_name] = Crypt::decryptString($field->agencyCredential->value);
+        }
+
+        return $credentials;
+    }
+
+    /*
+    * Get the amount being paid
+    */
+    public static function calculateAmount(Booking $booking): float
+    {
+        return $booking->paying_due_amount
+            ? $booking->amount - $booking->paid_amount
+            : ($booking->deposit_amount ?: $booking->amount);
+    }
+
+    /*
+    * Get session key for onsite payment based on the booking of the agency
+    */
+    public static function getSessionKeyForOnsitePayment(int $agencyId): string
+    {
+        $bookingId = Booking::where('agency_id', $agencyId)->latest()->value('booking_id') ?? 1;
+        return "booking_razor_pay_{$agencyId}_{$bookingId}";
+    }
+
+    /*
+    * Convert amount to minor units
+    */
+    public static function convertToMinorUnits(float $amount, string $currency): int
+    {
+        $exponents = self::getCurrencyExponents();
+        return (int) ($amount * pow(10, $exponents[$currency] ?? 2));
+    }
+
+    /*
+    * Get currency exponents based on currency
+    */
+    private static function getCurrencyExponents(): array
+    {
+        return require base_path('config/currency_exponents.php');
+    }
+
+    /*
+    * Razor pay methods
+    */
     public static function buildRazorpayPayload(string $currency, $trip, Booking $booking, Payment $payment, string $sessionKey): ?string
     {
         $paymentGatewayType = optional($payment->paymentGateway)->type;
@@ -88,42 +153,6 @@ class OnPagePaymentService
         JS;
     }
 
-    public static function calculateAmount(Booking $booking): float
-    {
-        return $booking->paying_due_amount
-            ? $booking->amount - $booking->paid_amount
-            : ($booking->deposit_amount ?: $booking->amount);
-    }
-
-    public static function getSessionKeyForOnsitePayment(int $agencyId): string
-    {
-        $bookingId = Booking::where('agency_id', $agencyId)->latest()->value('booking_id') ?? 1;
-        return "booking_razor_pay_{$agencyId}_{$bookingId}";
-    }
-
-    public static function convertToMinorUnits(float $amount, string $currency): int
-    {
-        $exponents = self::getCurrencyExponents();
-        return (int) ($amount * pow(10, $exponents[$currency] ?? 2));
-    }
-
-    public static function getCredentials($type): array
-    {
-        $gateway = PaymentGateway::with(['credentialFields.agencyCredential'])
-            ->whereHas('credentialFields.agencyCredential')
-            ->where('type', $type)
-            ->first();
-
-        if (!$gateway) return [];
-
-        $credentials = [];
-        foreach ($gateway->credentialFields as $field) {
-            $credentials[$field->field_name] = Crypt::decryptString($field->agencyCredential->value);
-        }
-
-        return $credentials;
-    }
-
     public static function createRazorpayOrder(array $credentials, int $amount, string $currency): ?string
     {
         $url = env('RAZOR_PAY_API_URL', 'https://api.razorpay.com/v1/orders');
@@ -143,10 +172,5 @@ class OnPagePaymentService
             report($e);
             return null;
         }
-    }
-
-    private static function getCurrencyExponents(): array
-    {
-        return require base_path('config/currency_exponents.php');
     }
 }
