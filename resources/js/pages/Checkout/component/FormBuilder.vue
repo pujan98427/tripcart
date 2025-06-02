@@ -31,7 +31,7 @@ defineProps({
 
 const FieldElementsAttributes = [
     { label: "Fields", value: "fields", key: "fields" },
-    { label: "Options", value: "options", key: "options" },
+    { label: "Settings", value: "options", key: "options" },
 ];
 
 const currentIntegration = ref(FieldElementsAttributes[0]);
