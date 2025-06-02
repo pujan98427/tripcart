@@ -68,7 +68,7 @@ class OnPagePaymentService
     public static function getSessionKeyForOnsitePayment(int $agencyId): string
     {
         $bookingId = Booking::where('agency_id', $agencyId)->latest()->value('booking_id') ?? 1;
-        return "booking_razor_pay_{$agencyId}_{$bookingId}";
+        return "booking_{$agencyId}_{$bookingId}";
     }
 
     /*
@@ -89,9 +89,23 @@ class OnPagePaymentService
     }
 
     /*
+    * Get Payload for Initiating Payment
+    */
+    public static function getInitiatingPaymentPayload(string $currency, $trip, Booking $booking, Payment $payment, string $paymentGatewayType): ?string
+    {
+        // update the methods for different payment gateways
+        switch ($paymentGatewayType) {
+            case 'razor_pay':
+                return self::buildRazorpayPayload($currency, $trip, $booking, $payment);
+            default:
+                return null;
+        }
+    }
+
+    /*
     * Razor pay methods
     */
-    public static function buildRazorpayPayload(string $currency, $trip, Booking $booking, Payment $payment, string $sessionKey): ?string
+    public static function buildRazorpayPayload(string $currency, $trip, Booking $booking, Payment $payment): ?string
     {
         $paymentGatewayType = optional($payment->paymentGateway)->type;
         if (!$paymentGatewayType) return null;
@@ -153,6 +167,9 @@ class OnPagePaymentService
         JS;
     }
 
+    /*
+    * Create Razorpay order
+    */
     public static function createRazorpayOrder(array $credentials, int $amount, string $currency): ?string
     {
         $url = env('RAZOR_PAY_API_URL', 'https://api.razorpay.com/v1/orders');

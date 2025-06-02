@@ -447,12 +447,12 @@ class CheckoutController extends Controller
 
             $sessionKey = OnPagePaymentService::getSessionKeyForOnsitePayment($agency->id);
 
-            $paymentScript = OnPagePaymentService::buildRazorpayPayload(
+            $paymentScript = OnPagePaymentService::getInitiatingPaymentPayload(
                 strtoupper($currencyCode),
                 $trip,
                 $booking,
                 $payment,
-                $sessionKey
+                $paymentType
             );
 
             if ($sessionKey && $paymentScript) {
