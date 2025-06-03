@@ -77,7 +77,9 @@
                 :button_url="$button_url"
                 :social_icons="$social_icons"
                 :social_icon_urls="$social_icon_urls"
-                  :linkWhatsapp="$linkWhatsapp"
+                :linkWhatsapp="$linkWhatsapp"
+                :show_link_logo="$showLinkLogo"
+                :link_logo_url="$linkLogoUrl"
             />
         </div>
 
@@ -107,6 +109,8 @@
                 :social_icons="$social_icons"
                 :social_icon_urls="$social_icon_urls"
                 :linkWhatsapp="$linkWhatsapp"
+                :show_link_logo="$showLinkLogo"
+                :link_logo_url="$linkLogoUrl"
             />
         </x-sticky-header>
     @endif
