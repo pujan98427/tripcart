@@ -38,7 +38,7 @@
                 >
                     <!-- logo -->
                     @if ($siteLogo || $siteTitle || $siteTagline)
-                        <livewire:site-branding :site_logo="$siteLogo"  :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
+                        <livewire:site-branding :site_logo="$siteLogo"  :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" :show_link_logo="$showLinkLogo" :link_logo_url="$linkLogoUrl"/>
                     @endif
                     <!-- contact & social icon -->
                     <div
@@ -90,7 +90,7 @@
             <nav class="hidden lg:flex items-center justify-between gap-x-10 gap-y-5 flex-wrap" aria-label="Global">
                 <div class="flex" >
                     @if ($siteLogo || $siteTitle || $siteTagline)
-                        <livewire:site-branding :site_logo="$siteLogo" :sticky_menu="true" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
+                        <livewire:site-branding :site_logo="$siteLogo" :sticky_menu="true" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" :show_link_logo="$showLinkLogo" :link_logo_url="$linkLogoUrl"/>
                     @endif
                 </div>
                 <div class="flex-1 max-w-fit"><livewire:header.navigation :navigations="$navigations" :layout="$render_page" :sticky_menu="true"/></div>
