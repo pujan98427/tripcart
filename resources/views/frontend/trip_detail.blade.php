@@ -100,7 +100,7 @@
         <div id="sticky-marker" class="h-0"></div>
 
         <div
-            class="sticky -top-[1px] z-[9999999] hidden shadow-8  bg-[rgb(var(--white-color))] pt-2   main-sticky-nav"
+            class="fixed left-0 right-0 -top-[1px] z-[9999999] hidden shadow-8  bg-[rgb(var(--white-color))] pt-2   main-sticky-nav"
             x-data="{ isSticky: false }"
             x-init="
                 const marker = document.getElementById('sticky-marker')
@@ -125,7 +125,7 @@
             x-cloak
         >
          
-               <div class="container-1320 mx-auto overflow-hidden">
+               <div class=" overflow-hidden">
                    <livewire:trip-detail-nav
                        :trip="[
                            'tripType' => $tripType,
