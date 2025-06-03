@@ -22,6 +22,8 @@ class Header extends Component
     public $showSiteTitle = false;
     public $showSiteTagline = false;
     public $siteFavicon = '/images/fav-icon.svg';
+    public $showLinkLogo = false;
+    public $linkLogoUrl = null;
     public $menu_id = 'default';
     public $stickyMenu = false;
     public $linkWhatsapp = false;
@@ -74,16 +76,18 @@ class Header extends Component
             $this->siteTagline = $layout_settings && $layout_settings[3]->value?$layout_settings[3]->value:null;
             $this->showSiteTitle = $layout_settings && $layout_settings[4]->value?$layout_settings[4]->value:false;
             $this->showSiteTagline = $layout_settings && $layout_settings[5]->value?$layout_settings[5]->value:false;
-            $this->siteFavicon = $layout_settings && $layout_settings[6]->options && $layout_settings[6]->options->image && $layout_settings[6]->options->image->value?$layout_settings[6]->options->image->value->path:'/images/fav-icon.svg';
-            $this->menu_id = $layout_settings && $layout_settings[7] && $layout_settings[7]->menu_id && property_exists($layout_settings[7]->menu_id, 'slug') && $layout_settings[7]->menu_id->slug?$layout_settings[7]->menu_id->slug:null;
-            $this->stickyMenu = $layout_settings && $layout_settings[8]->value?$layout_settings[8]->value:false;
-            $this->linkWhatsapp = $layout_settings && $layout_settings[9]->value?$layout_settings[9]->value:false;
-            $this->contact_email = $layout_settings && $layout_settings[10]->fields && $layout_settings[10]->fields[0]->value?$layout_settings[10]->fields[0]->value:null;
-            $this->contact_phone = $layout_settings && $layout_settings[10]->fields && $layout_settings[10]->fields[1]->value?$layout_settings[10]->fields[1]->value:null;
-            $this->social_icons = $layout_settings && $layout_settings[11]->value?$layout_settings[11]->value:[];
-            $this->social_icon_urls = $layout_settings && $layout_settings[11]->url?$layout_settings[11]->url:[];
-            $this->button_label =  $layout_settings && $layout_settings[12]->fields && $layout_settings[12]->fields[0]->value?$layout_settings[12]->fields[0]->value:null;
-            $this->button_url =$layout_settings && $layout_settings[12]->fields && $layout_settings[12]->fields[1]->value?$layout_settings[12]->fields[1]->value:null;
+            $this->showLinkLogo = $layout_settings && $layout_settings[6]->fields && $layout_settings[6]->fields[0]->value?$layout_settings[6]->fields[0]->value:false;
+            $this->linkLogoUrl = $layout_settings && $layout_settings[6]->fields && $layout_settings[6]->fields[1]->value?$layout_settings[6]->fields[1]->value:null;
+            $this->siteFavicon = $layout_settings && $layout_settings[7]->options && $layout_settings[7]->options->image && $layout_settings[7]->options->image->value?$layout_settings[7]->options->image->value->path:'/images/fav-icon.svg';
+            $this->menu_id = $layout_settings && $layout_settings[8] && $layout_settings[8]->menu_id && property_exists($layout_settings[8]->menu_id, 'slug') && $layout_settings[8]->menu_id->slug?$layout_settings[8]->menu_id->slug:null;
+            $this->stickyMenu = $layout_settings && $layout_settings[9]->value?$layout_settings[9]->value:false;
+            $this->linkWhatsapp = $layout_settings && $layout_settings[10]->value?$layout_settings[10]->value:false;
+            $this->contact_email = $layout_settings && $layout_settings[11]->fields && $layout_settings[11]->fields[0]->value?$layout_settings[11]->fields[0]->value:null;
+            $this->contact_phone = $layout_settings && $layout_settings[11]->fields && $layout_settings[11]->fields[1]->value?$layout_settings[11]->fields[1]->value:null;
+            $this->social_icons = $layout_settings && $layout_settings[12]->value?$layout_settings[12]->value:[];
+            $this->social_icon_urls = $layout_settings && $layout_settings[12]->url?$layout_settings[12]->url:[];
+            $this->button_label =  $layout_settings && $layout_settings[13]->fields && $layout_settings[13]->fields[0]->value?$layout_settings[13]->fields[0]->value:null;
+            $this->button_url =$layout_settings && $layout_settings[13]->fields && $layout_settings[13]->fields[1]->value?$layout_settings[13]->fields[1]->value:null;
         }
         if ($style_settings) {
             $this->siteTitleFont= $style_settings && $style_settings[0] && $style_settings[0]->options?$style_settings[0]->options->site_title_font->value.'px':'26px';
@@ -162,6 +166,8 @@ class Header extends Component
                     'componentIndex'=>$this->componentIndex,
                     'customcss'=>$this->customcss,
                     'linkWhatsapp'=>$this->linkWhatsapp,
+                    'showLinkLogo'=>$this->showLinkLogo,
+                    'linkLogoUrl'=>$this->linkLogoUrl,
                 ]
         );
         // return view('livewire.header');

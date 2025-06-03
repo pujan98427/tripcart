@@ -15,8 +15,10 @@ class SiteBranding extends Component
     public $show_site_tagline = false;
     public $centered= false;
     public $location;
+    public $show_link_logo = false;
+    public $link_logo_url = null;
 
-    public function mount($site_logo, $site_logo_width, $site_title, $site_tagline,$sticky_menu=false, $show_site_title=false, $show_site_tagline=false, $centered=false): void
+    public function mount($site_logo, $site_logo_width, $site_title, $site_tagline,$sticky_menu=false, $show_site_title=false, $show_site_tagline=false, $centered=false, $show_link_logo=false, $link_logo_url=null): void
     {
         $this->site_logo = $site_logo;
         $this->site_logo_width = $site_logo_width;
@@ -27,6 +29,8 @@ class SiteBranding extends Component
         $this->show_site_tagline = $show_site_tagline;
         $this->centered = $centered;
         $this->location = agencyDomainURL();
+        $this->show_link_logo = $show_link_logo;
+        $this->link_logo_url = $link_logo_url;
     }
 
     public function getLogoURLProperty(): string

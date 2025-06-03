@@ -131,7 +131,7 @@ class Agency extends Model
                 'links' => []
             ],
             [
-                'name' => 'Account',
+                'name' => 'Traveler Login',
                 'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->client_account),
                 'gid' => ':id/client/' . $seo->id,
                 'links' => []

@@ -1942,19 +1942,24 @@ const checkValidation = (block,max) => {
                                             class=""
                                             v-if="field.type == 'url'"
                                         >
-                                            <label
-                                                class="text-sm block font-medium"
-                                            >
-                                                {{ field.text }}
-                                            </label>
-                                            <fieldset class="mt-1.5">
-                                                <Input
-                                                    v-model="field.value"
-                                                    placeholder="Enter text here"
-                                                    type="url"
-                                                    :name="field.name"
-                                                />
-                                            </fieldset>
+                                            <template v-if="block.fields[fieldindex-1].type=='switch_toggle' && block.fields[fieldindex-1].name=='show_link_logo' && ! block.fields[fieldindex-1].value">
+                                                
+                                            </template>
+                                            <template v-else>
+                                                <label
+                                                    class="text-sm block font-medium"
+                                                >
+                                                    {{ field.text }}
+                                                </label>
+                                                <fieldset class="mt-1.5">
+                                                    <Input
+                                                        v-model="field.value"
+                                                        placeholder="Enter text here"
+                                                        type="url"
+                                                        :name="field.name"
+                                                    />
+                                                </fieldset>
+                                            </template>
                                         </div>
                                     </div>
                                 </div>

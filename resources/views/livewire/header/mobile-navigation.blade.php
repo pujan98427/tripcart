@@ -2,7 +2,7 @@
     <div class="flex items-center justify-between lg:hidden">
         @if ($siteLogo || $siteTitle || $siteTagline)
             <livewire:site-branding :sticky_menu="true" :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline"
-                :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
+                :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" :show_link_logo="$showLinkLogo" :link_logo_url="$linkLogoUrl" />
         @endif
 
         <button type="button"
