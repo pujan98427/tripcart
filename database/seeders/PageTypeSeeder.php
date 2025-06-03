@@ -24,6 +24,10 @@ class PageTypeSeeder extends Seeder
             [
                 'title'      => 'Home Page',
                 'identifier' => 'home',
+            ],
+            [
+                'title'      => 'Account',
+                'identifier' => 'account',
             ]
         ];
 

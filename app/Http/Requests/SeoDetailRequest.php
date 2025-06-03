@@ -24,6 +24,7 @@ class SeoDetailRequest extends FormRequest
         return [
             'seo_page_type_identifier' => ['required', 'string', 'min:1', 'max:255'],
             'title'                    => ['required', 'string', 'min:1', 'max:255'],
+            'description'              => ['required', 'string', 'min:1'],
 //            'description'              => [function ($attr, $value, $fail) {
 //                if (empty(json_decode($value, true)["blocks"])) {
 //                    $fail('Description is required');
