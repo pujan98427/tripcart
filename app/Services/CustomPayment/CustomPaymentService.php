@@ -305,10 +305,15 @@ class CustomPaymentService
     /*
     * Create payment
     */
-    protected function createPayment(PaymentStatusType $status, CustomPayment $payment, PaymentGateway $paymentGateway)
+    public function createPayment(PaymentStatusType $status, CustomPayment $payment, string $type)
     {
+        $gateway = PaymentGateway::with(['credentialFields.agencyCredential'])
+            ->whereHas('credentialFields.agencyCredential')
+            ->where('type', $type)
+            ->first();
+        
         $payment->fill([
-            'payment_gateway_id' => $paymentGateway->id,
+            'payment_gateway_id' => $gateway->id,
             'status' => $status,
         ])->save();
         $payment = $payment->refresh();

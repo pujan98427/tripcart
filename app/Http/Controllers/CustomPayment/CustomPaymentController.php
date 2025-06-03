@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\CustomPayment;
 
 use App\Enums\PaymentGatewayType;
+use App\Enums\PaymentStatusType;
 use App\Services\Payment\CustomPaymentService as PaymentService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CustomPayment\PaymentRequest;
@@ -153,6 +154,8 @@ class CustomPaymentController extends Controller
         $bookingPayment = $this->customPaymentService->save($paymentID, $request);
         $onSitePayments = ['razor_pay'];
         if (in_array($paymentType, $onSitePayments)) {
+            // Update the payment status to pending
+            $this->customPaymentService->createPayment(PaymentStatusType::PENDING, $bookingPayment, $paymentType);
             $sessionKey = $this->customPaymentService->getSessionKeyForOnsiteCustomPayment($paymentID);
             $paymentScript = $this->customPaymentService->getInitiatingPaymentPayload(
                 strtoupper($currencyCode),
