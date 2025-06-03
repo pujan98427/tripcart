@@ -26,9 +26,9 @@ class AddLinkToSiteLogoInHeader extends Seeder
                 [
                     "type"=>"switch_toggle",
                     "name"=>"show_link_logo",
-                    "text" => "Link Logo/Title to External Site",
+                    "text" => "Enable URL Redirect",
                     "value" => false,
-                    "description" => "Enable this option to enable the link logo",
+                    "description" => "Enable if you want to redirect customers to an external website when they click the title/logo of your website.",
                     "classes"=>'my-2',
                 ],
                 [
