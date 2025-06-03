@@ -132,15 +132,19 @@ const saveIncludeExcludeItems = async () => {
             loading.value[props.type] = true;
             const saveFunction = isInclude ? saveGlobalInclude : saveGlobalExclude;
             const response = await saveFunction({ items: items.value });
-            await fetchIncludeExclude();
-            // const message = response.data.message;
-            // response.data.status ? toast.success(message) : toast.error(message);
+            
+            if (response.data.status) {
+                // Update items with the response data instead of refetching
+                items.value = response.data.data;
+            } else {
+                throw new Error(response.data.message || `Failed to save ${props.type} items`);
+            }
         } else {
             console.warn(`Unknown type: ${props.type}`);
         }
     } catch (error) {
         console.error("Save error:", error);
-        toast.error(`Failed to save ${props.type} items`);
+        throw error; // Propagate error to parent
     } finally {
         loading.value.include = false;
         loading.value.exclude = false;
@@ -156,10 +160,10 @@ defineExpose({
             <div class="py-4 rounded-2xl bg-base-20 px-6">
                 <h4 class="text-xl">{{ props.title }}</h4>
                 <Subdued class="!mt-1" v-if="props.type === 'include'">
-                    You can add items here to quickly assign them as inclusions for each tour in the “Predefined Includes” tab. Any changes made here will automatically update across all tours.
+                    You can add items here to quickly assign them as inclusions for each tour in the "Predefined Includes" tab. Any changes made here will automatically update across all tours.
                 </Subdued>
                 <Subdued class="!mt-1" v-else>
-                    You can add items here to easily set them as exclusions for each tour in the “Predefined Excludes” tab. Any changes made here will automatically update across all tours.
+                    You can add items here to easily set them as exclusions for each tour in the "Predefined Excludes" tab. Any changes made here will automatically update across all tours.
                 </Subdued>
             </div>
             
