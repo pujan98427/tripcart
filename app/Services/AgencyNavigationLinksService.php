@@ -204,7 +204,7 @@ class AgencyNavigationLinksService
         });
         $agencySeo = Seo::where('agency_id',userAgency('id'))->first();
         $links[] = [
-            'label' => 'Account',
+            'label' => 'Traveler Login',
             'link' => "/$agencySeo->client_account",
             'gid' => ":id/client/$agencySeo->id",
             'hasParent' => false,
