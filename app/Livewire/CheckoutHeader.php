@@ -39,7 +39,7 @@ class CheckoutHeader extends Component
             $this->siteTagline = $layout_settings && $layout_settings[3]->value?$layout_settings[3]->value:null;
             $this->showSiteTitle = $layout_settings && $layout_settings[4]->value?$layout_settings[4]->value:false;
             $this->showSiteTagline = $layout_settings && $layout_settings[5]->value?$layout_settings[5]->value:false;
-            $this->siteFavicon = $layout_settings && $layout_settings[6]->options && $layout_settings[6]->options->image && $layout_settings[6]->options->image->value?$layout_settings[6]->options->image->value->path:'/images/fav-icon.svg';
+            $this->siteFavicon = $layout_settings && $layout_settings[7]->options && $layout_settings[7]->options->image && $layout_settings[7]->options->image->value?$layout_settings[7]->options->image->value->path:'/images/fav-icon.svg';
         }
         if ($style_settings) {
             $this->siteTitleFont= $style_settings && $style_settings[0] && $style_settings[0]->options?$style_settings[0]->options->site_title_font->value.'px':'26px';

@@ -86,6 +86,7 @@ function getPreviewUrl() {
 function changeToDefaut() {
     builderStore.openGlobalSettingTab = false;
     builderStore.showPageSettingTab = true;
+    builderStore.fetchBlocks();
     router.push({
         name: "dashboard",
     });
