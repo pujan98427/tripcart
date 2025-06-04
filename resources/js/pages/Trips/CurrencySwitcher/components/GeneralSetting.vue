@@ -112,7 +112,7 @@ onMounted(async () => {
                         <span>{{ option.label }}</span>
                     </template>
                     <template #selected-option="option">
-                        <div :class="`mr-1 mb-1 fflag fflag-${option.country_code} ff-round ff-md`" :title="`${option.label} (${option.country_code})`" :style="{ backgroundImage: `url('/images/flagSprite42.png')` }"></div>
+                        <div :class="`mr-1 fflag fflag-${option.country_code} ff-round ff-md`" :title="`${option.label} (${option.country_code})`" :style="{ backgroundImage: `url('/images/flagSprite42.png')` }"></div>
                         <span>{{ option.label }}</span>
                     </template>
                 </v-select>
