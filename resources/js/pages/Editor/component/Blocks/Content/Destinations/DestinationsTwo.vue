@@ -424,4 +424,3 @@ const getImageIndexes = () => {
     </div>
 
 </template>
-

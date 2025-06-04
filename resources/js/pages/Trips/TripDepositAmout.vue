@@ -110,7 +110,7 @@ const { generalTrip } = storeToRefs(tripStore);
                             ></span>
                         </label>
                     </div>
-                    <div class="flex-1">
+                    <div class="flex-1 max-w-[190px]">
                         <div
                             class="flex items-center bg-white gap-1.5 max-w-[320px] px-1 rounded border border-base-30"
                         >
@@ -141,3 +141,14 @@ const { generalTrip } = storeToRefs(tripStore);
         </div>
 </template>
 
+<style scoped>
+.remove-spin-button::-webkit-outer-spin-button,
+.remove-spin-button::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.remove-spin-button[type="number"] {
+    -moz-appearance: textfield;
+}
+</style>

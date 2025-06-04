@@ -111,41 +111,49 @@ function handleDefaultPackageChange() {
         });
     }
 }
-
-// Add watch for reordering navigation
-watch(
-    () => useTrip.primaryPriceCategorySlug,
-    (newValue, oldValue) => {
+const reOrderNavigation = (priceCategorySlug) =>{
+    if (priceCategorySlug){
         // Reorder navigation to show the selected category first
         const reorderedCategories = useTrip.priceCategories
             .map((category) => ({
                 label: category.name,
                 key: category.slug,
             }))
-            .filter((category) => category.key !== newValue);
+            .filter((category) => category.key !== priceCategorySlug);
 
         navigation.value = [
             { label: "General", key: "general" },
-            ...[{ label: useTrip.priceCategories.find((category) => category.slug === newValue)?.name, key: newValue }],
+            ...[{ label: useTrip.priceCategories.find((category) => category.slug === priceCategorySlug)?.name, key: priceCategorySlug }],
             ...reorderedCategories,
             { label: "Details", key: "details" },
         ];
+    }
+}
+
+
+// Add watch for reordering navigation
+watch(
+    () => useTrip.primaryPriceCategorySlug,
+    (newValue, oldValue) => {
+        reOrderNavigation(newValue);
     },
     { immediate: true }
 );
 
 
+
 onMounted(async () => {
     await fetchPackages();
     //     mutate navigation(adult and child categories) with priceCategories
-    navigation.value = [
-        { label: "General", key: "general" },
-        ...useTrip.priceCategories.map((category) => ({
-            label: category.name,
-            key: category.slug,
-        })),
-        { label: "Details", key: "details" },
-    ];
+    // navigation.value = [
+    //     { label: "General", key: "general" },
+    //     ...useTrip.priceCategories.map((category) => ({
+    //         label: category.name,
+    //         key: category.slug,
+    //     })),
+    //     { label: "Details", key: "details" },
+    // ];
+    reOrderNavigation(useTrip.primaryPriceCategorySlug);
     if (tourPackages.value.length == 0) {
         tourPackages.value = [
             {
@@ -160,7 +168,7 @@ onMounted(async () => {
                     key: category.slug,
                     selling_price: null,
                     crossed_price: null,
-                    min_pax: null,
+                    min_pax: useTrip.primaryPriceCategorySlug === category.slug ? 1 : null,
                     max_pax: null,
                     is_group_discount_enabled:false,
                     group_discounts: [],
@@ -315,7 +323,7 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
 
     // Auto-set min field when max is added
     if (currentMaxValue && !currentMinValue) {
-        priceCategory.group_discounts[discountIndex].min_person = discountIndex === 0 ? 1 : 
+        priceCategory.group_discounts[discountIndex].min_person = discountIndex === 0 ? 1 :
             (discountIndex > 0 ? Number(priceCategory.group_discounts[discountIndex - 1].max_person) + 1 : 1);
     }
 
@@ -731,7 +739,7 @@ defineExpose({
                                             class="!z-[99999]"
                                             :center-mode="true"
                                             :bottom-mode="true"
-                                        >Number of persons required for the package.</ToolTip
+                                        >Set the minimum and maximum number of participants required to book this tour. If there’s no minimum needed, just leave the fields blank or enter 0.</ToolTip
                                         >
                                     </span>
                                         </div>

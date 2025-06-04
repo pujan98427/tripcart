@@ -27,6 +27,8 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import GlobalIncludeExclude from "./GlobalIncludeExclude.vue";
 import GlobalFaq from "./GlobalFaq.vue";
+import { getSeoData } from "@/services/seo";
+import axios, { AxiosError } from "axios";
 
 const toast = createToaster();
 const submitting = ref(false);
@@ -53,6 +55,16 @@ const whatsAppInfo = ref({
     initial_message: "Hello, how can I help you?",
     number: "",
     sticky: false,
+});
+
+const travelerLogin = ref({
+    detail_title: "Traveler Login",
+    detail_description: "Please log in if you've already made a booking. Your login details were emailed to you after your booking was confirmed.",
+});
+
+const travelerLoginErrors = ref({
+    title: [],
+    description: [],
 });
 
 const validationErrors = ref({
@@ -145,14 +157,19 @@ async function submitForm() {
             bookingButtonLabel: bookingButtonLabel.value,
         });
           // Save include/exclude items
-          await Promise.all([
+        await Promise.all([
             includeRef.value?.saveIncludeExcludeItems(),
             excludeRef.value?.saveIncludeExcludeItems(),
-            faqRef.value?.saveFaqs()
+            faqRef.value?.saveFaqs(),
+            saveTravelerLogin()
         ]);
         if (response) {
             toast.success("Saved!");
             validationErrors.value = {};
+            travelerLoginErrors.value = {
+                title: [],
+                description: [],
+            };
         }
     } catch (e) {
         submitting.value = false;
@@ -166,9 +183,38 @@ async function updateValue(value) {
     description.value = value;
 }
 
+async function fetchTravelerLogin() {
+    try {
+        const response = await getSeoData("account");
+        if (response) {
+            travelerLogin.value.detail_title = response.data.data.detail_title ?? travelerLogin.value.detail_title;
+            travelerLogin.value.detail_description = response.data.data.detail_description ?? travelerLogin.value.detail_description;
+        }
+    } catch (e) {
+        toast.error("Error fetching traveler login data");
+    }
+};
+
+async function saveTravelerLogin() {
+    const data = {
+        title: travelerLogin.value.detail_title,
+        description: travelerLogin.value.detail_description,
+        seo_page_type_identifier: "account",
+    };
+    try {
+        const response = await axios.put("/seo/detail", data);
+        return response;
+    } catch (error: AxiosError) {
+        console.log(error);
+        travelerLoginErrors.value = error.response.data.errors;
+        throw error; // Re-throw the error so Promise.all can catch it
+    }
+}
+
 onBeforeMount(async () => {
     await getTripHighlight();
     await fetchInquiryForm();
+    await fetchTravelerLogin();
 });
 
 </script>
@@ -667,6 +713,50 @@ onBeforeMount(async () => {
                             </div>
                         </template>
                         <!--end whats app-->
+                        <div class="border-t border-base-30"></div>
+                        <div>
+                            <h4 class="text-xl">Traveler Login Page</h4>
+                            <Subdued>
+                                You can configure the details for Traveler Login page here.
+                            </Subdued>
+                        </div>
+                        <div class="flex flex-col items-center tablet-md:flex-row gap-4">
+                            <div class="basis-[248px]">
+                                <label
+                                    class="text-sm font-semibold text-base-100 block"
+                                    for="email_address"
+                                >
+                                    Page Title
+                                </label>
+                            </div>
+                            <div class="w-full">
+                                <Input 
+                                    v-model="travelerLogin.detail_title"
+                                    type="text" 
+                                    placeholder="Enter Page Title"
+                                />
+                                <ValidationError :errors="travelerLoginErrors.title" />
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center tablet-md:flex-row gap-4">
+                            <div class="basis-[248px]">
+                                <label
+                                    class="text-sm font-semibold text-base-100 block"
+                                    for="email_address"
+                                >
+                                    Page Description
+                                </label>
+                            </div>
+                            <div class="w-full">
+                                <textarea
+                                    v-model="travelerLogin.detail_description"
+                                    class="w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
+                                    placeholder="Enter Description"
+                                ></textarea>
+                                <ValidationError :errors="travelerLoginErrors.description" />
+                            </div>
+                        </div>
+                        <div class="border-t border-base-30"></div>
                         <GlobalIncludeExclude ref="includeRef" title="Global Cost Include" type="include" buttonText="Add Cost Inclusion" />
                         <GlobalIncludeExclude ref="excludeRef" title="Global Cost Exclude" type="exclude" buttonText="Add Cost Exclusion" />
                         <div class="border-t border-base-30"></div>

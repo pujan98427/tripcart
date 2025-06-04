@@ -26,7 +26,7 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
-    Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:1,2');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:2,1');
     Route::post("/page-form", [PageController::class, 'pageForm'])->name('page.form')->middleware('throttle:1,1');
     Route::prefix('payments')->group(function () {
         Route::get("/{payment_flag}", [CustomPaymentController::class, 'payment'])->name('payments.custom');

@@ -67,7 +67,9 @@ const deleteItem = (item: FaqItem, index: number): void => {
 // Confirm delete action
 const confirmDelete = async () => {
     if (deletableItemIndex.value !== null) {
-        const response = await deleteGlobalFaq(items.value[deletableItemIndex.value].id);
+        if(items.value[deletableItemIndex.value].id){
+            await deleteGlobalFaq(items.value[deletableItemIndex.value].id);
+        }
         items.value.splice(deletableItemIndex.value, 1);
         show_delete_modal.value = false;
         toast.success("FAQ deleted successfully");

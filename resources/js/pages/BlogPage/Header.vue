@@ -166,7 +166,6 @@ const updatePublishedOn = (date: string) => {
             <Button
                 :primaryOutline="true"
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                :disabled="!formData.published && !createMode"
                 @click="submit(false)"
                 >Draft</Button
             >
@@ -291,7 +290,7 @@ const updatePublishedOn = (date: string) => {
                                 />
                             </fieldset>
                             <div class="border-b border-base-20 my-4"></div>
-                            
+
                             <fieldset>
                                 <label
                                     class="text-sm inline-flex gap-3 font-semibold text-base-100"

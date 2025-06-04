@@ -2,7 +2,9 @@
 import Button from "@/components/Button.vue";
 import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
-import { computed, onMounted, reactive, ref } from "vue";
+import { useDebounceFn } from "@vueuse/core";
+import SearchField from "@/components/SearchField.vue";
+import { computed, onMounted, reactive, ref, watch } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import { Image } from "@/services/gallery/types.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
@@ -31,6 +33,7 @@ const props = defineProps({
 });
 
 const store = useGalleryStore();
+const gallery_search = ref("");
 
 const galleryDirective = reactive({
     attachmentDetail: false,
@@ -124,6 +127,13 @@ function checkSelected(id: number) {
 onMounted(() => {
     store.dispatchGetGalleryImages();
 });
+
+watch(gallery_search, () => debounceFn(), { deep: true });
+
+// debounce search
+const debounceFn = useDebounceFn(() => {
+    store.dispatchGetGalleryImages(gallery_search.value);
+});
 </script>
 
 <template>
@@ -145,39 +155,48 @@ onMounted(() => {
             style="z-index: 9999999999 !important"
             @close-modal="closeModal"
         >
-            <div class="flex mt-6">
-                <span class="">
-                    <input
-                        id="galleryLibrary"
-                        v-model="galleryDirective.selectedOption"
-                        class="hidden peer"
-                        type="radio"
-                        value="library"
-                        @change="handleTabChange"
-                    />
-                    <label
-                        class="block pb-3.5 cursor-pointer text-sm font-semibold border-b-2 text-base-50 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-100 transition-all duration-300 w-full text-center ease-in-out px-1"
-                        for="galleryLibrary"
-                    >
-                        Media Library
-                    </label>
-                </span>
-                <span class="">
-                    <input
-                        id="galleryUpload"
-                        v-model="galleryDirective.selectedOption"
-                        class="hidden peer"
-                        type="radio"
-                        value="upload"
-                        @change="handleTabChange"
-                    />
-                    <label
-                        class="block pb-3.5 cursor-pointer text-sm font-semibold text-base-50 border-b-2 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-100 transition-all duration-300 w-full text-center ease-in-out px-6"
-                        for="galleryUpload"
-                    >
-                        Upload Files
-                    </label>
-                </span>
+            <div class="flex items-start justify-between  mt-6">
+                <div class="flex  items-end">
+                    <span class="">
+                        <input
+                            id="galleryLibrary"
+                            v-model="galleryDirective.selectedOption"
+                            class="hidden peer"
+                            type="radio"
+                            value="library"
+                            @change="handleTabChange"
+                        />
+                        <label
+                            class="block pb-8 cursor-pointer text-sm font-semibold border-b-2 text-base-50 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-100 transition-all duration-300 w-full text-center ease-in-out px-1"
+                            for="galleryLibrary"
+                        >
+                            Media Library
+                        </label>
+                    </span>
+                    <span class="">
+                        <input
+                            id="galleryUpload"
+                            v-model="galleryDirective.selectedOption"
+                            class="hidden peer"
+                            type="radio"
+                            value="upload"
+                            @change="handleTabChange"
+                        />
+                        <label
+                            class="block pb-8 cursor-pointer text-sm font-semibold text-base-50 border-b-2 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-100 transition-all duration-300 w-full text-center ease-in-out px-6"
+                            for="galleryUpload"
+                        >
+                            Upload Files
+                        </label>
+                    </span>
+
+                </div>
+                <div class="">
+                    <SearchField
+                            class="lg:!w-[320px]"
+                            v-model="gallery_search"
+                        />
+                </div>
             </div>
             <div class="border-b border-base-30"></div>
             <div
@@ -186,6 +205,7 @@ onMounted(() => {
             >
                 <template v-if="store.galleryImages.length > 0">
                     <div class="flex items-start gap-6">
+                        
                         <div class="flex-1">
                             <ul class="flex flex-wrap gap-4">
                                 <li

@@ -44,10 +44,17 @@ class ClientController extends Controller
         if (!session()->has('url.intended')) {
             session(['url.intended' => url()->full()]);
         }
-        
-        $navigations = agency()->navigationMenuProvider();
-        $seoMataHeaders = $this->seoMetaHeaders();
-        return view('client.auth.login', compact('navigations', 'seoMataHeaders'));
+        $navigations          = agency()->navigationMenuProvider();
+        $seoMataHeaders       = $this->seoMetaHeaders();
+        $agency               = agency();
+        $seo                  = $agency->seo ?? $agency->user->seo;
+        $accountSeoDetail     = $seo->seoDetails()
+            ->whereHas("seoPageType", function ($q) {
+                $q->where('identifier', 'account');
+            })->first();
+        $page_title           = $accountSeoDetail->title ?? "Traveler Login";
+        $page_description     = $accountSeoDetail->description ?? "Please log in if you’ve already made a booking. Your login details were emailed to you after your booking was confirmed.";
+        return view('client.auth.login', compact('navigations', 'seoMataHeaders', 'page_title', 'page_description'));
     }
 
     public function seoMetaHeaders()

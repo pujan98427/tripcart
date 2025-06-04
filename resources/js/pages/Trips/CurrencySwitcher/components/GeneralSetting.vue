@@ -62,7 +62,7 @@ const saveCurrencySetting = async () => {
 const getDisplayFormat = () => {
     const displayFormat = agencyCurrency.value.display_format;
     if (displayFormat) {
-        const amount = "1000.00"
+        const amount = "1000"
             .replace(
                 /(\d)(?=(\d{3})+(?!\d))/g,
                 `$1${agencyCurrency.value.thousand_separator}`,
