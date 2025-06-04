@@ -82,10 +82,6 @@ const fetchData = async () => {
 };
 // onMounted get data from api
 onMounted(() => {
-    if(authStore.user.is_trial_expired && !authStore.user.is_subscribed){
-        console.log({ name: 'plans' });
-        router.push({ name: 'plans' });
-    }
     redirectIfAuthenticated();
     fetchData();
     onEvent("setup-complete", () => {
