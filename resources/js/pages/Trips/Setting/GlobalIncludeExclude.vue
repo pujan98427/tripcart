@@ -127,29 +127,30 @@ const saveIncludeExcludeItems = async () => {
     try {
         const isInclude = props.type === 'include';
         const isExclude = props.type === 'exclude';
-
         if (isInclude || isExclude) {
             loading.value[props.type] = true;
             const saveFunction = isInclude ? saveGlobalInclude : saveGlobalExclude;
             const response = await saveFunction({ items: items.value });
-            
-            if (response.data.status) {
-                // Update items with the response data instead of refetching
-                items.value = response.data.data;
-            } else {
-                throw new Error(response.data.message || `Failed to save ${props.type} items`);
-            }
+            await fetchIncludeExclude();
+            // const message = response.data.message;
+            // response.data.status ? toast.success(message) : toast.error(message);
         } else {
             console.warn(`Unknown type: ${props.type}`);
         }
     } catch (error) {
         console.error("Save error:", error);
-        throw error; // Propagate error to parent
+        toast.error(`Failed to save ${props.type} items`);
     } finally {
         loading.value.include = false;
         loading.value.exclude = false;
     }
 };
+
+
+
+
+
+
 defineExpose({
     saveIncludeExcludeItems
 });

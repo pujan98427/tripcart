@@ -165,9 +165,14 @@
             </x-button>
             @endif
             @endif
-            @if($inquiryFormInfo)
+            @if($inquiryFormInfo && $selectedInquiryButton == 'inquiry-form')
             <x-button type="button" id="ask-qstn-btn" x-on:click="loadRecaptcha(); modal = !modal" outline="true"
                 class="py-3 inquire-btn w-full px-4  {{!$isChooseDateButtonEnabled ? 'mt-6' : 'mt-4'}} ">
+                {{$inquiryFormInfo['button_label']??'Ask a Question'}}
+            </x-button>
+            @else
+            <x-button link="true" href="{{ $buttonLink }}" target="{{ $inquiryButtonLinkNewTab ? '_blank' : '_self' }}"
+                class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
                 {{$inquiryFormInfo['button_label']??'Ask a Question'}}
             </x-button>
             @endif

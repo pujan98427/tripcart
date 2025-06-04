@@ -93,16 +93,10 @@ const updateAnswer = (index: number, value: any) => {
 const saveFaqs = async () => {
     try {
         loading.value = true;
-        const response = await saveGlobalFaq({faqs: items.value});
-        if (response.data.status) {
-            // Update items with the response data instead of refetching
-            items.value = response.data.data;
-        } else {
-            throw new Error(response.data.message || "Failed to save FAQs");
-        }
+        await saveGlobalFaq({faqs: items.value});
+        getFaqs();
     } catch (error) {
-        console.error("Failed to save FAQs:", error);
-        throw error; // Propagate error to parent
+        console.log("Failed to save FAQs");
     } finally {
         loading.value = false;
     }

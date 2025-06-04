@@ -190,6 +190,9 @@
                                 :contact_numbers="$contactNumbers"
                                 :priceCategories="$priceCategories"
                                 :booking_button_label="$agency->getValue('booking_button_label')"
+                                :selectedInquiryButton="$selectedInquiryButton"
+                                :inquiryButtonLinkNewTab="$inquiryButtonLinkNewTab"
+                                :buttonLink="$buttonLink"
                             />
                         </div>
                     </div>
@@ -388,6 +391,9 @@
                         :show_custom_booking_link="$show_custom_booking_link"
                         :custom_booking_link="$custom_booking_link"
                         :booking_button_label="$agency->getValue('booking_button_label')"
+                        :selectedInquiryButton="$selectedInquiryButton"
+                        :inquiryButtonLinkNewTab="$inquiryButtonLinkNewTab"
+                        :buttonLink="$buttonLink"
                     />
                 </div>
             </div>
