@@ -89,7 +89,7 @@ class PaymentController extends Controller
             }
             // show error message if session value is not created
             return view('frontend.payment.fail', [
-                'error' => '', // update this later on with adding it to translations
+                'error' => '',
                 'checkout' => $checkoutRoute,
                 'navigations' => $navigations,
                 'home' => $this->useAgencyHomePage($agency)

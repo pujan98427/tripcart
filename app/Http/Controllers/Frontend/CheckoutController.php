@@ -72,7 +72,6 @@ class CheckoutController extends Controller
 
         $show_authorize_button = false;
         $authorize_net_keys = null;
-        $razor_pay_keys = null;
         //check if paymentGateways has authorize.net or razor pay
         foreach ($paymentGateways as $paymentGateway) {
             if ($paymentGateway->type == PaymentGatewayType::AUTHORIZE_NET) {
@@ -80,12 +79,6 @@ class CheckoutController extends Controller
                 $authorize_net_keys = [];
                 foreach ($paymentGateway->credentialFields as $credentialField) {
                     $authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
-                }
-            }
-            if ($paymentGateway->type == PaymentGatewayType::RAZOR_PAY) {
-                $razor_pay_keys = [];
-                foreach ($paymentGateway->credentialFields as $credentialField) {
-                    $razor_pay_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
                 }
             }
         }
@@ -243,7 +236,7 @@ class CheckoutController extends Controller
         }
         // Sending the session key and later on will be used to identify if the payment is onsite or not
         $sessionKey = OnPagePaymentService::getSessionKeyForOnsitePayment($agency->id);
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'razor_pay_keys', 'currencySymbol', 'sessionKey'));
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'currencySymbol', 'sessionKey'));
     }
 
     public function store(StoreBookingRequest $request)
@@ -479,7 +472,7 @@ class CheckoutController extends Controller
             }
             // show error message if session value is not created
             return view('frontend.payment.fail', [
-                'error' => 'Payment session value is not created.', // update this later on with adding it to translations
+                'error' => '',
                 'checkout' => $checkoutRoute,
                 'navigations' => $navigations,
                 'home' => $this->useAgencyHomePage($agency)

@@ -66,7 +66,6 @@ class CustomPaymentController extends Controller
             }
             $show_authorize_button = false;
             $authorize_net_keys = null;
-            $razor_pay_keys = null;
             
             $defaultConsent = $this->credentialService->defaultConsent();
             $payment_gateway_id = $defaultConsent ? $defaultConsent->payment_gateway_id : 0;
@@ -86,18 +85,12 @@ class CustomPaymentController extends Controller
                         $authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
                     }
                 }
-                if ($paymentGateway->type == PaymentGatewayType::RAZOR_PAY) {
-                    $razor_pay_keys = [];
-                    foreach ($paymentGateway->credentialFields as $credentialField) {
-                        $razor_pay_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
-                    }
-                }
             }
             $currencySymbol = BookingService::getCodeBasedOnSymbol();
 
             $sessionKey = $this->customPaymentService->getSessionKeyForOnsiteCustomPayment($paymentFlag);
 
-            return view('frontend.custom-payments', compact('type', 'bookingDetail', 'paymentGateways', 'defaultConsent','show_authorize_button','authorize_net_keys', 'razor_pay_keys', 'currencySymbol', 'paymentTitle', 'sessionKey'));
+            return view('frontend.custom-payments', compact('type', 'bookingDetail', 'paymentGateways', 'defaultConsent','show_authorize_button','authorize_net_keys', 'currencySymbol', 'paymentTitle', 'sessionKey'));
         }
         abort(404);
     }
