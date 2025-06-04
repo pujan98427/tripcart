@@ -55,7 +55,7 @@ class AuthUserResource extends JsonResource
             )->startOfDay();
         };
         $is_trial_expired = false;
-        $trial_ends_time = [];
+        $trial_ends_time = null;
         if ($agency) {
             if ($agency->trial_ends_at) {
                 $trialEndDate = $getTrialEndDate($agency->trial_ends_at);
