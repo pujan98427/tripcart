@@ -757,6 +757,7 @@ onBeforeMount(async () => {
                             </div>
                         </div>
                         <div class="border-t border-base-30"></div>
+                        <GlobalIncludeExclude ref="includeRef" title="Global Cost Include" type="include" buttonText="Add Cost Inclusion" />
                         <GlobalIncludeExclude ref="excludeRef" title="Global Cost Exclude" type="exclude" buttonText="Add Cost Exclusion" />
                         <div class="border-t border-base-30"></div>
                         <GlobalFaq ref="faqRef" title="Global FAQ" type="faq"  />
