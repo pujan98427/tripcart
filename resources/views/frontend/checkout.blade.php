@@ -356,8 +356,6 @@
                             @endif
                             <x-button class="py-3 w-full px-4" id="Authorize-net"
                                 style="display: none;">{{ $translations['Book Now'] }}</x-button>
-                            <x-button class="py-3 w-full px-4" id="rzp-button1"
-                                style="display: none;">{{ $translations['Book Now'] }}</x-button>
                         </div>
                     </div>
                 </div>
@@ -430,7 +428,6 @@
         function paymentFormUpdate(opaqueData) {
             document.querySelector('#paymentButton').style.display = 'block';
             document.querySelector('#Authorize-net').style.display = 'none';
-            document.querySelector('#rzp-button1').style.display = 'none';
             document.querySelector('input[name="transaction_details"]').value = JSON.stringify(opaqueData);
             document.getElementById('checkout-form').submit();
         }
