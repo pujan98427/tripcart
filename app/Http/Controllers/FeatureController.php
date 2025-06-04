@@ -148,6 +148,7 @@ class FeatureController extends Controller
             'social_sharing' => 'is_social_sharing_enabled',
             'reusable_blocks' => 'is_reusable_blocks_enabled',
             'jquery' => 'is_jquery_enabled',
+            'custom_checkout' => 'custom_checkout',
         ];
 
         $dbField = $sections[$request->section] ?? null;

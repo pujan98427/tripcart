@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from "vue";
+import { onMounted, onUnmounted, ref, watchEffect } from "vue";
 import Input from "@/components/Input.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
@@ -29,42 +29,74 @@ const router = useRouter();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 // Watch for primary price category changes
-watch(() => useTrip.primaryPriceCategorySlug, (newValue, oldValue) => {
-  if (pricing.value && pricing.value.length > 0) {
-    // Update groupDiscountType
-    if (oldValue && (newValue !== oldValue)) {
-      pricing.value.forEach(price => {
-        // Disable the group discount for the previously selected primary category if it was using a group size discount
-        if (oldValue && (price.for === oldValue) && (price.groupDiscountType === 'group_size_discount')){
-            price.groupDiscountEnabled = false;
-        }
-        if (price.groupDiscountType && price.groupDiscountType !== 'group_range_discount') {
-            price.groupDiscountType = 'group_range_discount';
-        }
-      });
-    }
+// watch(() => useTrip.primaryPriceCategorySlug, (newValue, oldValue) => {
+//   if (pricing.value && pricing.value.length > 0) {
+//     // Update groupDiscountType
+//     if (oldValue && (newValue !== oldValue)) {
+//       pricing.value.forEach(price => {
+//         // Disable the group discount for the previously selected primary category if it was using a group size discount
+//         if (oldValue && (price.for === oldValue) && (price.groupDiscountType === 'group_size_discount')){
+//             price.groupDiscountEnabled = false;
+//         }
+//         if (price.groupDiscountType && price.groupDiscountType !== 'group_range_discount') {
+//             price.groupDiscountType = 'group_range_discount';
+//         }
+//       });
+//     }
+//
+//     // Reorder pricing array
+//     if (newValue) {
+//     // Create a map from slug to index for quick lookup
+//     const orderMap = Object.fromEntries(useTrip.priceCategories.map((item, index) => [item.slug, index]));
+//
+//       // Find the primary category and the other categories
+//       const primaryCategory = pricing.value.find(price => price.for === newValue);
+//       const otherCategories = pricing.value.filter(price => price.for !== newValue);
+//
+//       // Sort other categories according to original order
+//       otherCategories.sort((a, b) =>{
+//         return orderMap[a.for] - orderMap[b.for];
+//       });
+//
+//       // Create new array with primary category first, followed by others in original order
+//       if (primaryCategory) {
+//         pricing.value = [primaryCategory, ...otherCategories];
+//       }
+//     }
+//   }
+// }, { immediate: true });
 
-    // Reorder pricing array
-    if (newValue) {
-    // Create a map from slug to index for quick lookup
+watchEffect(() => {
+    const newValue = useTrip.primaryPriceCategorySlug;
     const orderMap = Object.fromEntries(useTrip.priceCategories.map((item, index) => [item.slug, index]));
 
-      // Find the primary category and the other categories
-      const primaryCategory = pricing.value.find(price => price.for === newValue);
-      const otherCategories = pricing.value.filter(price => price.for !== newValue);
+    if (pricing.value && pricing.value.length > 0 && newValue) {
+        const oldPrimaryIndex = pricing.value.findIndex(price => price.for === newValue);
 
-      // Sort other categories according to original order
-      otherCategories.sort((a, b) =>{
-        return orderMap[a.for] - orderMap[b.for];
-      });
+        // Mutate pricing entries based on groupDiscountType rules
+        pricing.value.forEach((price, index) => {
+            if (price.for !== newValue && price.groupDiscountType === 'group_size_discount') {
+                price.groupDiscountEnabled = false;
+            }
+            if (price.groupDiscountType && price.groupDiscountType !== 'group_range_discount') {
+                price.groupDiscountType = 'group_range_discount';
+            }
+        });
 
-      // Create new array with primary category first, followed by others in original order
-      if (primaryCategory) {
-        pricing.value = [primaryCategory, ...otherCategories];
-      }
+        // Reorder pricing array
+        const primaryCategory = pricing.value.find(price => price.for === newValue);
+        const otherCategories = pricing.value.filter(price => price.for !== newValue);
+
+        otherCategories.sort((a, b) => {
+            return orderMap[a.for] - orderMap[b.for];
+        });
+
+        if (primaryCategory) {
+            pricing.value = [primaryCategory, ...otherCategories];
+        }
     }
-  }
-}, { immediate: true });
+});
+
 
 /**
  * Pricing
@@ -171,9 +203,11 @@ async function fetchPriceCategory(): void {
         // To add empty fields in of the active categories which may have been added or made active after creating specific tour pricing.value
 
         let pricingSlugs = [];
+        let pricingLength = pricing.value.length; //is price already populated?
         pricing.value.forEach((price) => {
             pricingSlugs.push(price.for);
         });
+
         useTrip.priceCategories.map((category) => {
             if (!pricingSlugs.includes(category.slug)) {
                 pricing.value.push({
@@ -182,7 +216,7 @@ async function fetchPriceCategory(): void {
                     sellingPrice: null,
                     sellingType: "per_person",
                     crossedPrice: null,
-                    minPax: null,
+                    minPax: (pricingLength === 0 && category.slug === useTrip.primaryPriceCategorySlug) ? 1 : null,
                     maxPax: null,
                     groupDiscountType: "group_range_discount",
                     groupDiscountEnabled: false,
@@ -191,6 +225,7 @@ async function fetchPriceCategory(): void {
                 });
             }
         });
+
         if (pricing.value.length < 1) {
             populatePriceAndDiscount();
         }
@@ -223,6 +258,10 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
 // }
 
 onMounted(async () => {
+    console.log(useTrip.primaryPriceCategorySlug);
+    await packageStore.initializePackageType(generalTrip.value.slug);
+    console.log(useTrip.primaryPriceCategorySlug);
+
     fetchPriceCategoryAndCheckIfItIsEditPage();
 });
 
@@ -274,7 +313,7 @@ function updateDiscounts(
 
     // Auto-set min field when max is added
     if (currentMaxValue && !currentMinValue) {
-        pricing.value[pricingIndex].discounts[discountIndex].min = discountIndex === 0 ? 1 : 
+        pricing.value[pricingIndex].discounts[discountIndex].min = discountIndex === 0 ? 1 :
             (Number(discountIndex) > 0 ? Number(pricing.value[pricingIndex].discounts[Number(discountIndex) - 1].max) +1 : 1);
     }
 
@@ -306,7 +345,7 @@ function updateDiscounts(
     // Handle first discount case
     if (discountIndex === 0) {
         pricing.value[pricingIndex].discounts[discountIndex].min = 1;
-        
+
         if (pricing.value[pricingIndex].discounts.length === 1) {
             addNewDiscount();
         } else {
@@ -314,10 +353,10 @@ function updateDiscounts(
         }
 
         // Handle empty max value case
-        if (pricing.value[pricingIndex].discounts.length > 1 && 
-            (pricing.value[pricingIndex].discounts[discountIndex].max == null || 
+        if (pricing.value[pricingIndex].discounts.length > 1 &&
+            (pricing.value[pricingIndex].discounts[discountIndex].max == null ||
              pricing.value[pricingIndex].discounts[discountIndex].max == '')) {
-            pricing.value[pricingIndex].discounts[discountIndex].max = 
+            pricing.value[pricingIndex].discounts[discountIndex].max =
                 pricing.value[pricingIndex].discounts[discountIndex].min;
         }
         return;
@@ -484,8 +523,7 @@ defineExpose({
                                             >
                                                 <span
                                                     v-if="
-                                                        packageStore.currency
-                                                            .length > 0
+                                                        packageStore.currency?.length > 0
                                                     "
                                                     class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
                                                     >{{
@@ -550,8 +588,7 @@ defineExpose({
                                         >
                                             <span
                                                 v-if="
-                                                    packageStore.currency
-                                                        .length > 0
+                                                    packageStore.currency?.length > 0
                                                 "
                                                 class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
                                                 >{{
@@ -591,6 +628,17 @@ defineExpose({
                                             class="text-sm font-semibold text-base-100"
                                         >
                                             Number of Pax.
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class=" "
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >Set the minimum and maximum number of participants required to book this tour. If there’s no minimum needed, just leave the fields blank or enter 0.</ToolTip
+                                                >
+                                            </span>
                                         </label>
                                     </div>
 

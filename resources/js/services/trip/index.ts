@@ -389,6 +389,10 @@ export async function updatePriceCategory(category, condition = '') {
     return await Api().put(`/travel/price-categories/${category.slug}?change=${condition}`, { ...category });
 }
 
+export async function batchUpdatePriceCategories(payload) {
+    return Api().post("/travel/price-categories/batch-update", payload);
+}
+
 export async function deletePriceCategory(slug) {
     return await Api().delete(`/travel/price-categories/${slug}`);
 }
