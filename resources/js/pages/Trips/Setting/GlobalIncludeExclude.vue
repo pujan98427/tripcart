@@ -219,7 +219,7 @@ defineExpose({
                                         v-model="element.title"
                                     /> -->
                                     <div
-                                        class="rounded shadow-1 customFocus max-w-[700px] focus:border-primary-100 outline-none border border-base-30 w-full text-base-100 placeholder-base-50 text-sm py-2.5 px-4  "
+                                        class="rounded shadow-1 customFocus focus:border-primary-100 outline-none border border-base-30 w-full text-base-100 placeholder-base-50 text-sm py-2.5 px-4  "
                                         contenteditable="true"
                                        @blur="updateItemTitle($event, element)"
                                         placeholder="Enter item title"
