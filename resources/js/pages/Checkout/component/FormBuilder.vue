@@ -378,7 +378,7 @@ const handleGroupLabelBackspace = (event, row) => {
                                                 }}
                                             </span>
                                         </span>
-                                        <span
+                                        <span v-if="!store.isImmutableRow(row)"
                                             class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                             @click="store.cloneRow(row.id)"
                                         >
