@@ -156,12 +156,31 @@
       
                                                  {{-- date --}}
                                              @elseif ($field["type"] === "date")
+                                             @php
+                                             $date = "";
+                                                if($field["name"] == "dob"){
+                                                    if (
+                                                        isset($oldData["person"][$traveller_index]["dob_year"]) &&
+                                                        isset($oldData["person"][$traveller_index]["dob_month"]) &&
+                                                        isset($oldData["person"][$traveller_index]["dob_day"])
+                                                    ) {
+                                                        $year = $oldData["person"][$traveller_index]["dob_year"];
+                                                        $month = str_pad($oldData["person"][$traveller_index]["dob_month"], 2, '0', STR_PAD_LEFT);
+                                                        $day = str_pad($oldData["person"][$traveller_index]["dob_day"], 2, '0', STR_PAD_LEFT);
+                                                        $date = "{$year}-{$month}-{$day}";
+                                                    }else{
+                                                        $date = $oldData["person"][$traveller_index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "";
+                                                    }
+                                                }else{
+                                                    $date = $oldData["person"][$traveller_index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "";
+                                                }
+                                             @endphp
                                                  <input
                                                      form="checkout-form"
                                                      type="date"
                                                      id="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
                                                      name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
-                                                     value="{{ $oldData["person"][$traveller_index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "" }}"
+                                                     value="{{ $date }}"
                                                      @if (isset($field['required']) && $field['required']) required @endif
                                                      @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                      class="rounded  input-field-{{ $field["type"] }} shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm px-4 {{ $field["class"] ?? "" }}"
