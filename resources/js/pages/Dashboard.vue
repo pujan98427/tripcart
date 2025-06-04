@@ -7,6 +7,7 @@ import TrendUpSvg from "@/svgs/TrendUpSvg.vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import EyeSvg from "@/svgs/EyeSvg.vue";
+import { useRouter } from "vue-router";
 import {
     fetchRecords,
     getBookingsAndRevenues,
@@ -21,7 +22,7 @@ import useAuthHelper from "@/composables/useAuthHelper";
 import SetupWidget from "@/components/SetupWidget.vue";
 import AlertBox from "@/components/AlertBox.vue";
 import EditorjsRender from "@/editorjs/EditorjsRender.vue";
-
+const router = useRouter();
 const { onEvent } = useEventBus();
 const { redirectIfAuthenticated } = useAuthHelper();
 const authStore = useAuthStore();
@@ -81,6 +82,10 @@ const fetchData = async () => {
 };
 // onMounted get data from api
 onMounted(() => {
+    if(authStore.user.is_trial_expired && !authStore.user.is_subscribed){
+        console.log({ name: 'plans' });
+        router.push({ name: 'plans' });
+    }
     redirectIfAuthenticated();
     fetchData();
     onEvent("setup-complete", () => {
@@ -199,7 +204,12 @@ function closeModal(){
                                     </svg>
                                 </span>
                                 Your free trial will expire in
-                                {{ authStore.user?.trial_remaining_days }} days.
+                                <span v-if="authStore.user?.trial_remaining_days > 0">
+                                    {{ authStore.user?.trial_remaining_days }} days.
+                                </span>
+                                <span v-else>
+                                    {{ authStore.user?.trial_ends_time }}.
+                                </span>
                                 <router-link
                                     :to="{ name: 'plans' }"
                                     class="text-alert-yellow font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"

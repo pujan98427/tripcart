@@ -56,7 +56,7 @@ router.afterEach((to) => {
 })
 
 async function checkSubscription(to) {
-    const trialRemainingDays = JSON.parse(localStorage.getItem("trialRemainingDays"));
+    const isTrialExpired = JSON.parse(localStorage.getItem("isTrialExpired"));
     const isSubscribed = JSON.parse(localStorage.getItem("isSubscribed"));
     const excludedRoutes = [
         "agency-info",
@@ -70,11 +70,11 @@ async function checkSubscription(to) {
         "forget-password",
         "password-notification"
     ];
-    if (!trialRemainingDays && !isSubscribed && !excludedRoutes.includes(to.name.trim())) {
-        if (trialRemainingDays == null && isSubscribed == null) {
+    if (isTrialExpired && !isSubscribed && !excludedRoutes.includes(to.name.trim())) {
+        if (isTrialExpired == null && isSubscribed == null) {
             const response = await fetchUserData();
             if (response.data.data) {
-                localStorage.setItem("trialRemainingDays", response.data.data.trial_remaining_days);
+                localStorage.setItem("isTrialExpired", response.data.data.is_trial_expired);
                 localStorage.setItem("isSubscribed", response.data.data.is_subscribed);
                 return true;
             }

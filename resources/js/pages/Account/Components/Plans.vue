@@ -152,7 +152,7 @@ const closeSubscriptionModal = () => {
             </Button>
         </div>
         <div
-            v-if="useAuth.user?.trial_remaining_days <= 0 && !useAuth.user?.is_subscribed"
+            v-if="useAuth.user?.is_trial_expired && !useAuth.user?.is_subscribed"
             class="bg-[#F5DF3A] border border-black border-opacity-[16%] mt-9 px-8 py-6 rounded-xl mb-6"
         >
             <div class="space-y-2">

@@ -22,6 +22,9 @@ export const useAuthStore = defineStore("useAuthStore", {
         trialRemainingDays() {
             return JSON.parse(localStorage.getItem('trialRemainingDays'));
         },
+        isTrialExpired() {
+            return JSON.parse(localStorage.getItem('isTrialExpired'));
+        },
         plansAndUsages() {
             const plansAndUsages = localStorage.getItem('plansAndUsages');
             return plansAndUsages?JSON.parse(plansAndUsages):{};
@@ -59,7 +62,7 @@ export const useAuthStore = defineStore("useAuthStore", {
                 if (response.data.data) {
                     const data = response.data.data;
                     const routeName = window.location.pathname.replaceAll('/', '').trim();
-                    if(routeName != 'accountplans' && data.trial_remaining_days <=0 && !data.is_subscribed && data.is_configured){
+                    if(routeName != 'accountplans' && data.is_trial_expired && !data.is_subscribed && data.is_configured){
                         window.location.href = '/account/plans';
                     }
                 }
@@ -91,22 +94,24 @@ export const useAuthStore = defineStore("useAuthStore", {
                 let isVerified = data?.email_verified ?? false;
                 let isAgencyConfigured = data?.agency_configured ?? false;
                 let trialRemainingDays = data?.trial_remaining_days ?? 0;
+                let isTrialExpired = data?.is_trial_expired ?? false;
                 let isSubscribed = data?.is_subscribed ?? false;
                 let showOnboardingModal = data && data.hide?!data.hide['onboarding'] : true;
                 const plansAndUsages = data?.plansAndUsages??{}; 
                 localStorage.setItem('plansAndUsages', JSON.stringify(plansAndUsages));
-                await this.setAuthSession(isVerified, isAgencyConfigured, trialRemainingDays, isSubscribed, showOnboardingModal);
+                await this.setAuthSession(isVerified, isAgencyConfigured, trialRemainingDays,isTrialExpired, isSubscribed, showOnboardingModal);
                 //@ts-ignore
                 window.Laravel.jsPermissions = data.permissions;
                 return true;
             }
         },
 
-        async setAuthSession(isVerified, isAgencyConfigured, trialRemainingDays, isSubscribed, showOnboardingModal) {
+        async setAuthSession(isVerified, isAgencyConfigured, trialRemainingDays, isTrialExpired, isSubscribed, showOnboardingModal) {
             localStorage.setItem('isAuthenticated', JSON.stringify(true));
             localStorage.setItem('isVerified', JSON.stringify(isVerified));
             localStorage.setItem('isAgencyConfigured', JSON.stringify(isAgencyConfigured));
             localStorage.setItem('trialRemainingDays', trialRemainingDays);
+            localStorage.setItem('isTrialExpired', JSON.stringify(isTrialExpired));
             localStorage.setItem('isSubscribed', JSON.stringify(isSubscribed));
             localStorage.setItem('showOnboardingModal',JSON.stringify(showOnboardingModal));
         },
@@ -118,6 +123,7 @@ export const useAuthStore = defineStore("useAuthStore", {
             localStorage.removeItem('isAgencyConfigured');
             localStorage.removeItem('trialRemainingDays');
             localStorage.removeItem('plansAndUsages');
+            localStorage.removeItem('isTrialExpired');
             localStorage.removeItem('isSubscribed');
             localStorage.removeItem('showOnboardingModal');
             localStorage.removeItem(`${domainKey}-user`);
