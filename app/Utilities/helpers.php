@@ -1366,7 +1366,7 @@ if (!function_exists('mapCustomTravellerInfo')) {
                         }
                             $flattenedFields[] = [
                                 'groupLabel' => $groupLabel,
-                                'label' => $field['label'],
+                                'label' => $field['label'] ?? null,
                                 'value' => $fieldValue,
                             ];
                     }
