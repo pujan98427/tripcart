@@ -170,6 +170,7 @@ class TripFrontController extends Controller
 
                     $defaultPackage = $packages->where('is_default', 1)->first();
                     // Get the data for the inquiry form and sold out form
+                    dd($this->tripInquiryForm());
                     $inquiryFormData = $this->redisService->get("trip-inquiry-form") ?? $this->tripInquiryForm();
                     $soldOutFormData = $this->redisService->get("trip-sold-out-form") ?? $this->soldOutForm();
                     $contactNumbers = $this->redisService->get("contact-numbers") ?? $this->ContactNumbers();

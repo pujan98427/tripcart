@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeMount, ref } from "vue";
+import { onBeforeMount, ref, computed } from "vue";
 import { createToaster } from "@/toast";
 import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
@@ -82,10 +82,7 @@ function selectAgentPhoto(image) {
     selectedImage.value = image;
     whatsAppInfo.value.photoId = image.id;
 }
-const selectedInquiryButton = ref({
-    label:"Inquiry Form",
-    slug:"inquiry-form"
-});
+
 const inquiryButton = ref([{
     label:"Inquiry Form",
     slug:"inquiry-form"
@@ -94,6 +91,18 @@ const inquiryButton = ref([{
     label:"Link",
     slug:"link"
 }]);
+const selectedInquiryButton = ref('inquiry-form');
+
+// Computed property for v-select
+const selectedInquiryButtonLabel = computed({
+    get: () => {
+        return inquiryButton.value.find(btn => btn.slug === selectedInquiryButton.value) || inquiryButton.value[0];
+    },
+    set: (val) => {
+        selectedInquiryButton.value = val.slug;
+    }
+});
+
 const removeSelectedImage = () => {
     selectedImage.value = null;
     whatsAppInfo.value.photoId = "";
@@ -115,7 +124,6 @@ async function fetchInquiryForm() {
     try {
         const response = await getFormData();
         if (response) {
-            console.log(response.data.data);
             customForms.value = response.data.data?.customForms;
             roundOffDiscount.value = response.data.data?.roundOffDiscount;
             itineraryToggle.value = response.data.data?.itineraryToggle;
@@ -134,9 +142,9 @@ async function fetchInquiryForm() {
                 };
                 buttonLabel.value = inquiryData.button_label;
                 inquiryFormLabelMobile.value = inquiryData.button_label_mobile;
-                selectedInquiryButton.value = inquiryData.selectedInquiryButton.slug;
+                selectedInquiryButton.value = inquiryData.selectedInquiryButton || 'inquiry-form';
                 inquiryButtonLinkNewTab.value = inquiryData.inquiryButtonLinkNewTab ?? false;
-                buttonLink.value =inquiryData.buttonLink ?? "";
+                buttonLink.value = inquiryData.buttonLink ?? "";
             } else {
                 inquiryForm.value = customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {};
             }
@@ -177,20 +185,7 @@ async function submitForm() {
             inquiryButtonLinkNewTab: inquiryButtonLinkNewTab.value,
             buttonLink: buttonLink.value,
         });
-        console.log( {description: description.value,
-            inquiryForm: inquiryForm.value,
-            button_label: buttonLabel.value,
-            button_label_mobile: inquiryFormLabelMobile.value,
-            soldOutForm: soldOutForm.value,
-            sold_out_button_label: soldOutButtonLabel.value,
-            roundOffDiscount: roundOffDiscount.value,
-            itineraryToggle: itineraryToggle.value,
-            displayWhatsAppInfo: displayWhatsAppInfo.value,
-            whatsAppInfo: whatsAppInfo.value,
-            bookingButtonLabel: bookingButtonLabel.value,
-            selectedInquiryButton: selectedInquiryButton.value,
-            inquiryButtonLinkNewTab: inquiryButtonLinkNewTab.value,
-            buttonLink: buttonLink.value,});
+   
           // Save include/exclude items
         await Promise.all([
             includeRef.value?.saveIncludeExcludeItems(),
@@ -343,7 +338,7 @@ onBeforeMount(async () => {
                                 </div>
                                 <div class=" flex-1">
                                     <v-select
-                                        v-model="selectedInquiryButton"
+                                        v-model="selectedInquiryButtonLabel"
                                         :options="inquiryButton"
                                         label="label"
                                         class="w-full text-sm"
@@ -356,7 +351,7 @@ onBeforeMount(async () => {
                                 </div>
                         </div>
                         <div class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg">
-                            <div v-if="selectedInquiryButton.slug === 'inquiry-form'" class="space-y-6" >
+                            <div v-if="selectedInquiryButton === 'inquiry-form'" class="space-y-6" >
                                 <div
                                     class="flex flex-col items-center tablet-md:flex-row gap-4"
                                 >
@@ -421,7 +416,7 @@ onBeforeMount(async () => {
                                     </div>
                                 </div>
                             </div>
-                            <div v-if="selectedInquiryButton.slug === 'link'" class="space-y-6" >
+                            <div v-if="selectedInquiryButton === 'link'" class="space-y-6" >
                                 <div
                                     class="flex flex-col items-center tablet-md:flex-row gap-4"
                                 >
@@ -691,7 +686,7 @@ onBeforeMount(async () => {
                                         <span
                                             class="mt-2 inline-block text-xs text-base-70"
                                         >
-                                        A short and catchy sentence that introduces or highlights the contact person’s role or availability, designed to grab attention.
+                                        A short and catchy sentence that introduces or highlights the contact person's role or availability, designed to grab attention.
                                         </span>
                                         <ValidationError :errors="validationErrors['whatsAppInfo.tagline']" />
                                     </div>
@@ -834,7 +829,7 @@ onBeforeMount(async () => {
                                     Page Title
                                 </label>
                             </div>
-                            <div class="w-full">
+                            <div class="flex-1">
                                 <Input 
                                     v-model="travelerLogin.detail_title"
                                     type="text" 
@@ -852,7 +847,7 @@ onBeforeMount(async () => {
                                     Page Description
                                 </label>
                             </div>
-                            <div class="w-full">
+                            <div class="flex-1">
                                 <textarea
                                     v-model="travelerLogin.detail_description"
                                     class="w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
