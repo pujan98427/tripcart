@@ -281,9 +281,7 @@
                                              @endforeach
                                             @endif
         
-                                            <x-validationError
-                                                :props="array_key_exists("name", $field) ? $field["name"] : 'text' . '-' . $traveller_index"
-                                            />
+                                            <x-validationError props="{{ $field['name'] }}-{{ $traveller_index }}" />
                                          </div>
                                          
                                      @endforeach
