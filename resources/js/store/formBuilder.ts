@@ -98,7 +98,8 @@ export const useFormBuilderStore = defineStore("formBuilder", () => {
                     fields: column.fields.map(field => ({
                         ...field,
                         id: Date.now() + Math.random(),
-                        isImmutable: false
+                        isImmutable: false,
+                        name: field.type + "_" + Date.now() + "_" + Math.floor(Math.random() * 1000)
                     }))
                 }))
             };
