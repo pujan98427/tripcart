@@ -32,6 +32,7 @@ if ($agency) {
         Route::post("/save-password/{remember_token}", [ClientController::class, 'savePassword'])->name('save.password');
         Route::post("/login", [AuthController::class, 'login'])->name('login');
         Route::post("/payment", [PaymentController::class, 'pay'])->name('pay')->middleware('throttle:1,1');
+        Route::get('/onsite-checkout', [PaymentController::class, 'processOnSitePayment'])->name('onsite.checkout')->middleware('throttle:3,2');
     });
 
 }

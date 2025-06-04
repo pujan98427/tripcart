@@ -3,12 +3,14 @@
 namespace App\Livewire;
 
 use App\Enums\PaymentGatewayType;
+use App\Models\Booking;
 use App\Models\Bookkeeping;
 use App\Models\ExtraServiceItem;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Session;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -116,9 +118,20 @@ class BookingDetails extends Component
 
     public function render()
     {
+        // Check if it's onsite payment
+        $sessionKey = null;
+        if (request()->query('booking')) {
+            $booking = Booking::where('slug', request()->query('booking'))->first();
+            $tempKey = "client_booking_{$booking->agency_id}_{$booking->id}";
+            if (Session::has($tempKey)) {
+                $sessionKey = $tempKey;
+            }
+        }
+
         $submitUrl = route('client.pay');
         return view('livewire.booking-details', [
             'submitUrl' => $submitUrl,
+            'sessionKey' => $sessionKey,
         ]);
     }
 }
