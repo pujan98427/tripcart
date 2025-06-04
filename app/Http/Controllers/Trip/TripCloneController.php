@@ -149,7 +149,7 @@ class TripCloneController extends Controller
                         TripFaq::updateOrCreate([
                             'trip_id' => $newTrip->id,
                             'faqable_type' => Faq::class,
-                            'faqable_id' => $faq->id,
+                            'faqable_id' => $faq->faqable_id,
                         ],[
                             'order' => $faq->order
                         ]);
