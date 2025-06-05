@@ -8,7 +8,9 @@ use App\Services\Booking\BookingService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
 use Livewire\Component;
+use App\Models\Booking as BookingModel;
 
 class Booking extends Component
 {
@@ -52,19 +54,11 @@ class Booking extends Component
 //        exclude book now and pay later payment gateway
         $show_authorize_button = false;
         $authorize_net_keys = [];
-        $show_razor_pay_button = false;
-        $razor_pay_keys = [];
-        $paymentGateways = $paymentGateways->filter(function ($paymentGateway) use (&$show_authorize_button, &$authorize_net_keys, &$razor_pay_keys, &$show_razor_pay_button) {
+        $paymentGateways = $paymentGateways->filter(function ($paymentGateway) use (&$show_authorize_button, &$authorize_net_keys) {
             if ( $paymentGateway->type == PaymentGatewayType::AUTHORIZE_NET){
                 $show_authorize_button = true;
                 foreach ($paymentGateway->credentialFields as $credentialField) {
                     $authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
-                }
-            }
-            if($paymentGateway->type == PaymentGatewayType::RAZOR_PAY){
-                $show_razor_pay_button = true;
-                foreach ($paymentGateway->credentialFields as $credentialField) {
-                    $razor_pay_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
                 }
             }
             return $paymentGateway->type?->value != 'book_now_and_pay_later';
@@ -72,6 +66,24 @@ class Booking extends Component
 
         $currencySymbol = BookingService::getCodeBasedOnSymbol($agency->currency_symbol);
 
-        return view('livewire.booking', compact('activeBookings', 'bookings', 'defaultConsent', 'paymentGateways', 'payment_gateway_id', 'show_authorize_button', 'authorize_net_keys', 'currencySymbol', 'show_razor_pay_button', 'razor_pay_keys'));
+        $sessionKey = null;
+        if (request()->query('booking')) {
+            $booking = BookingModel::where('slug', request()->query('booking'))->first();
+            $tempKey = "client_booking_{$booking->agency_id}_{$booking->id}";
+            if (Session::has($tempKey)) {
+                $sessionKey = $tempKey;
+            }
+        }
+        if($sessionKey){
+            if (Session::has("{$sessionKey}_refresh") && Session::get("{$sessionKey}_refresh") == true) {
+                Session::forget($sessionKey);
+                Session::forget("{$sessionKey}_fail");
+                Session::forget("{$sessionKey}_refresh");
+            }
+            // As its initiated at first, so if the page is refreshed, then the session will be cleared
+            Session::forget("{$sessionKey}_refresh");
+            Session::put("{$sessionKey}_refresh", true);
+        }
+        return view('livewire.booking', compact('activeBookings', 'bookings', 'defaultConsent', 'paymentGateways', 'payment_gateway_id', 'show_authorize_button', 'authorize_net_keys', 'currencySymbol', 'sessionKey'));
     }
 }

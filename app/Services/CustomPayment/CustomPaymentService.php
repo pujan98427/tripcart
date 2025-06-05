@@ -2,6 +2,7 @@
 
 namespace App\Services\CustomPayment;
 
+use App\Enums\PaymentStatusType;
 use App\Http\Resources\CustomBooking\CustomInvoiceResource;
 use App\Http\Resources\CustomBooking\CustomPaymentResource;
 use App\Http\Resources\CustomBooking\CustomPaymentResources;
@@ -16,7 +17,9 @@ use App\Models\CustomPayment\CustomInvoiceTraveler;
 use App\Models\CustomPayment\CustomPayment;
 use App\Models\PaymentGateway;
 use App\Traits\AgencyHomePage;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 
 class CustomPaymentService
 {
@@ -273,5 +276,175 @@ class CustomPaymentService
     public function paymentGateway(CustomPayment $payment)
     {
         return PaymentGateway::where('id', $payment->payment_gateway_id)->first();
+    }
+
+    /*
+    * Onsite payment methods
+    */
+
+    /*
+    * Get credentials of payment gateway
+    */
+    public function getCredentials(string $type): array
+    {
+        $gateway = PaymentGateway::with(['credentialFields.agencyCredential'])
+            ->whereHas('credentialFields.agencyCredential')
+            ->where('type', $type)
+            ->first();
+
+        if (!$gateway) return [];
+
+        $credentials = [];
+        foreach ($gateway->credentialFields as $field) {
+            $credentials[$field->field_name] = Crypt::decryptString($field->agencyCredential->value);
+        }
+
+        return $credentials;
+    }
+
+    /*
+    * Create payment
+    */
+    public function createPayment(PaymentStatusType $status, CustomPayment $payment, string $type)
+    {
+        $gateway = PaymentGateway::with(['credentialFields.agencyCredential'])
+            ->whereHas('credentialFields.agencyCredential')
+            ->where('type', $type)
+            ->first();
+        
+        $payment->fill([
+            'payment_gateway_id' => $gateway->id,
+            'status' => $status,
+        ])->save();
+        $payment = $payment->refresh();
+        return $payment;
+    }
+    
+    /*
+    * Get session key for onsite custom payment based on the booking of the agency
+    */
+    public function getSessionKeyForOnsiteCustomPayment(string $paymentFlag): string
+    {
+        return "custom_booking_{$paymentFlag}";
+    }
+
+    /*
+    * Get Payload for Initiating Payment
+    */
+    public function getInitiatingPaymentPayload(string $currency, CustomPayment $payment, string $paymentGatewayType): ?string
+    {
+        $booking = $this->getResourceByFlag($payment->payment_flag);
+        // update the methods for different payment gateways
+        switch ($paymentGatewayType) {
+            case 'razor_pay':
+                return $this->buildRazorpayPayload($currency, $booking, $paymentGatewayType);
+            default:
+                return null;
+        }
+    }
+    
+
+    /*
+    * Convert amount to minor units
+    */
+    public function convertToMinorUnits(float $amount, string $currency): int
+    {
+        $exponents = $this->getCurrencyExponents();
+        return (int) ($amount * pow(10, $exponents[$currency] ?? 2));
+    }
+
+    /*
+    * Get currency exponents based on currency
+    */
+    private function getCurrencyExponents(): array
+    {
+        return require base_path('config/currency_exponents.php');
+    }
+
+    /*
+    * Razor pay methods
+    */
+    public function buildRazorpayPayload(string $currency, array $booking, string $paymentGatewayType): ?string
+    {
+        $credentials = $this->getCredentials($paymentGatewayType);
+        if (empty($credentials)) return null;
+
+        $amount      = $booking['data']['price'];
+        $unitAmount  = $this->convertToMinorUnits($amount, $currency);
+        $orderId     = $this->createRazorpayOrder($credentials, $unitAmount, $currency);
+
+        if (!$orderId) return null;
+
+        $agencyLogo  = getAgencyLogo() ?? '';
+        $keyId       = $credentials['key_id'];
+
+        return <<<JS
+            function initiateRazorPay() {
+                const options = {
+                    key: "$keyId",
+                    amount: "$unitAmount",
+                    currency: "$currency",
+                    name: "{$booking['data']['title']}",
+                    description: "Booking for {$booking['data']['title']}",
+                    image: "$agencyLogo",
+                    order_id: "$orderId",
+                    handler: function (response) {
+                        const form = document.getElementById('onsite-checkout-form');
+                        if (!form) return console.error('Payment form not found');
+                        document.querySelector('.loader')?.style.setProperty('display', 'flex');
+
+                        const input = document.createElement('input');
+                        input.type = 'hidden';
+                        input.name = 'razorpay_payment_id';
+                        input.value = response.razorpay_payment_id;
+                        form.appendChild(input);
+
+                        if (response.razorpay_payment_id) form.submit();
+                    },
+                    modal: {
+                        ondismiss: function () {
+                            const form = document.getElementById('onsite-checkout-form');
+                            if (form) form.submit();
+                        }
+                    },
+                    theme: { color: "#3399cc" },
+                    notes: { address: "Additional Information" },
+                    prefill: { name: "", email: "", contact: "" },
+                };
+
+                const rzp = new Razorpay(options);
+                rzp.on('payment.failed', function (response) {
+                    const form = document.getElementById('onsite-checkout-form');
+                    if (form) form.submit();
+                });
+                rzp.open();
+            }
+            initiateRazorPay();
+        JS;
+    }
+
+
+    /*
+    * Create Razorpay order
+    */
+    public function createRazorpayOrder(array $credentials, int $amount, string $currency): ?string
+    {
+        $url = env('RAZOR_PAY_API_URL', 'https://api.razorpay.com/v1/orders');
+
+        try {
+            $response = Http::withBasicAuth($credentials['key_id'], $credentials['secret_key'])
+                ->post($url, [
+                    'amount'   => $amount,
+                    'currency' => $currency,
+                    'receipt'  => 'order_rcptid_11',
+                ]);
+
+            $data = $response->json();
+
+            return ($response->successful() && $data['status'] === 'created') ? $data['id'] : null;
+        } catch (\Exception $e) {
+            report($e);
+            return null;
+        }
     }
 }
