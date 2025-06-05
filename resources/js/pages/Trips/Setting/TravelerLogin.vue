@@ -1,0 +1,108 @@
+<script setup lang="ts">
+import { ref } from "vue";
+import Input from "@/components/Input.vue";
+import Subdued from "@/components/Subdued.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import axios from "axios";
+import { getSeoData } from "@/services/seo";
+
+const travelerLogin = ref({
+    detail_title: "Traveler Login",
+    detail_description: "Please log in if you've already made a booking. Your login details were emailed to you after your booking was confirmed.",
+});
+
+const travelerLoginErrors = ref({
+    title: [],
+    description: [],
+});
+
+async function fetchTravelerLogin() {
+    try {
+        const response = await getSeoData("account");
+        if (response) {
+            travelerLogin.value.detail_title = response.data.data.detail_title ?? travelerLogin.value.detail_title;
+            travelerLogin.value.detail_description = response.data.data.detail_description ?? travelerLogin.value.detail_description;
+        }
+    } catch (e) {
+        console.error("Error fetching traveler login data:", e);
+    }
+}
+
+async function saveTravelerLogin() {
+    const data = {
+        title: travelerLogin.value.detail_title,
+        description: travelerLogin.value.detail_description,
+        seo_page_type_identifier: "account",
+    };
+    try {
+        const response = await axios.put("/seo/detail", data);
+        travelerLoginErrors.value = {
+            title: [],
+            description: [],
+        };
+        return response;
+    } catch (error) {
+        console.error(error);
+        if (error.response?.data?.errors) {
+            travelerLoginErrors.value = error.response.data.errors;
+        }
+        throw error;
+    }
+}
+
+// Expose methods and data that parent component might need
+defineExpose({
+    saveTravelerLogin,
+    fetchTravelerLogin,
+    travelerLogin,
+    travelerLoginErrors
+});
+</script>
+
+<template>
+    <div>
+        <h4 class="text-xl">Traveler Login Page</h4>
+        <Subdued>
+            You can configure the details for Traveler Login page here.
+        </Subdued>
+    </div>
+    <div class="flex flex-col items-center tablet-md:flex-row gap-4">
+        <div class="basis-[248px]">
+            <label
+                class="text-sm font-semibold text-base-100 block"
+                for="email_address"
+            >
+                Page Title
+            </label>
+        </div>
+        <div class="flex-1">
+            <Input 
+                v-model="travelerLogin.detail_title"
+                type="text" 
+                placeholder="Enter Page Title"
+            />
+            <ValidationError :errors="travelerLoginErrors.title" />
+        </div>
+    </div>
+    <div class="flex flex-col items-center tablet-md:flex-row gap-4">
+        <div class="basis-[248px]">
+            <label
+                class="text-sm font-semibold text-base-100 block"
+                for="email_address"
+            >
+                Page Description
+            </label>
+        </div>
+        <div class="flex-1">
+            <textarea
+                v-model="travelerLogin.detail_description"
+                class="w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
+                placeholder="Enter Description"
+            ></textarea>
+            <ValidationError :errors="travelerLoginErrors.description" />
+        </div>
+    </div>
+</template>
+<style>
+
+</style>
