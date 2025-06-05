@@ -89,8 +89,7 @@ class TotalVerificationService
     {
         $filteredDatePrice = $this->getFilteredDatePrice($travelers['accountable_id']);
         $filteredTripPrice = $this->getFilteredTripPrice($travelers['accountable_id']);
-
-        $groupDiscounts = $filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->groupDiscounts : (($filteredDatePrice->selling_price == $filteredTripPrice->selling_price) ? $filteredTripPrice->groupDiscounts : []);
+        $groupDiscounts = $filteredDatePrice?->groupDiscounts->where('is_active', 1)->count() ? $filteredDatePrice->groupDiscounts : (($filteredDatePrice->selling_price == $filteredTripPrice->selling_price) ? $filteredTripPrice->groupDiscounts : []);
         //        $sellingPrice   = (int) ($filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->selling_price : ($filteredDatePrice->selling_price ?? $filteredTripPrice->selling_price));
         $sellingPrice = $filteredDatePrice->selling_price ?? $filteredTripPrice->selling_price;
         $crossedPrice = $filteredDatePrice->crossed_price;
