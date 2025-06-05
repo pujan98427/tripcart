@@ -110,7 +110,7 @@
                 const form = document.createElement('form');
                 form.setAttribute('id', 'onsite-checkout-form');
                 form.setAttribute('method', 'GET');
-                form.setAttribute('action', '{{ route('client.onsite.checkout') }}'); // Replace with actual route
+                form.setAttribute('action', '{{ route('client.onsite.checkout') }}');
                 form.setAttribute('role', 'form');
                 form.classList.add('hidden');
 
