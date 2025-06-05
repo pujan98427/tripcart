@@ -12,10 +12,15 @@ class TripDetailNav extends Component
     public $tripDetailMenu = [];
     public $finalMenu = [];
     public $customTourTabs = [];
-    public function mount($trip, $tourTabs = [], $customTourTabs = []): void
+    public $main_trip_nav = false;
+    public $sub_trip_nav = false;
+
+    public function mount($trip, $tourTabs = [], $customTourTabs = [], $main_trip_nav = false, $sub_trip_nav = false): void
     {
         $this->trip = $trip;
         $this->tripDetailMenu = $tourTabs;
+        $this->main_trip_nav = $main_trip_nav;
+        $this->sub_trip_nav = $sub_trip_nav;
         // Filter out "Booking" if trip type is "single day"
         foreach ($this->tripDetailMenu as $menu) {
             if ($trip['tripType'] == 'single day' && $menu['id'] == 'availability') {
@@ -32,7 +37,6 @@ class TripDetailNav extends Component
             }
         }
     }
-
 
     public function render()
     {
