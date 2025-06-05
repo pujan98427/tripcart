@@ -450,6 +450,7 @@
             }
         }
         function validationCheck() {
+            let radioElementValidators = [];
             const container = document.getElementById('checkout-container');
 
             // Check if at least one traveller is selected
@@ -487,6 +488,12 @@
                 const validatorKey = element.hasAttribute('data-validator')
                     ? element.getAttribute('data-validator')
                     : element.getAttribute('id');
+                if(radioElementValidators.includes(validatorKey)){
+                    return;
+                }
+                if(element.type === 'radio'){
+                    radioElementValidators.push(validatorKey);
+                }
                 const span = container.querySelector(
                     `span[data-for="${validatorKey}"]`,
                 );
