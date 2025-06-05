@@ -477,7 +477,10 @@ class AgencyController extends Controller
                 "inquiryForm",
                 TripInquiryForm::class,
                 'button_label',
-                'button_label_mobile'
+                'button_label_mobile',
+                'selectedInquiryButton',
+                'inquiryButtonLinkNewTab',
+                'buttonLink'
             );
             $this->saveFormData(
                 $request,
@@ -571,16 +574,23 @@ class AgencyController extends Controller
             return ApiResponse::error([], $e->getMessage());
         }
     }
-    public function saveFormData($request, $agencyId, $formType, $className, $btnLabel, $btnLabelMobile=null)
+    public function saveFormData($request, $agencyId, $formType, $className, $btnLabel, $btnLabelMobile=null, $selectedInquiryButton=null, $inquiryButtonLinkNewTab=null, $buttonLink=null)
     {
 
         if ($request->has($formType) && !empty($request->$formType) && $customForm = CustomForm::where([
             'agency_id' => $agencyId,
             'slug' => $request->$formType['slug']
         ])->first()) {
+       
             $className::updateOrCreate(
                 ['agency_id' => $agencyId],
-                ['custom_form_id' => $customForm->id, 'button_label' => $request->$btnLabel ?? 'Ask a Question', 'button_label_mobile' => $request[$btnLabelMobile] ?? 'Need help with booking?']
+                ['custom_form_id' => $customForm->id,
+                 'button_label' => $request->$btnLabel ?? 'Ask a Question',
+                 'button_label_mobile' => $request[$btnLabelMobile] ?? 'Need help with booking?',
+                 'selected_inquiry_button' => $request->$selectedInquiryButton ?? null,
+                 'inquiry_button_link_new_tab' => $request->$inquiryButtonLinkNewTab ?? false,
+                 'button_link' => $request->$buttonLink ?? null
+                ]
             );
         } else {
             $form = $className::where('agency_id', $agencyId)->first();

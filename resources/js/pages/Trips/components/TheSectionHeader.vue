@@ -245,9 +245,7 @@ watch(() => generalTrip.value.is_sticky, (newValue) => {
             <Button
                 :primaryOutline="true"
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                :disabled="
-                    (useTrip.isTripSaved && !tripCheckerStack.is_published) || (tripCheckerStack.save_loading || tripCheckerStack.draft_loading)
-                "
+                :disabled="(tripCheckerStack.save_loading || tripCheckerStack.draft_loading)"
                 @button-clicked="savedAsDraft"
             >
                 <spinner-svg1 class="mr-1 mt-0.5" v-if="tripCheckerStack.draft_loading"/> Draft
@@ -260,7 +258,7 @@ watch(() => generalTrip.value.is_sticky, (newValue) => {
             </Button>
             <span
                 class="border-l border-base-30 pl-4 relative"
-     
+
             >
                 <span
                     class="text-base-50 postSettingIcon cursor-pointer"
@@ -372,8 +370,8 @@ watch(() => generalTrip.value.is_sticky, (newValue) => {
         page-type="trip"
         :url="tripUrl"
         :title="useTrip.generalTrip?.name"
-        :content="{}"                    
-        :focus-keywords="useTrip.generalTrip?.focus_keywords??[]" 
+        :content="{}"
+        :focus-keywords="useTrip.generalTrip?.focus_keywords??[]"
         @handleSeoModal="handleSeoModal"
         @closeSeoAnalyzer="closeSeoAnalyzer"
     />

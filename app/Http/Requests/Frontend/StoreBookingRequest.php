@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Frontend;
 
+use App\Models\Builder\CheckoutFormTraveler;
 use App\Models\TripRoomSetting;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
@@ -24,6 +25,12 @@ class StoreBookingRequest extends FormRequest
      */
     public function rules(): array
     {
+        $rules = [];
+        if (request()->has('traveller-category') && request()->input('traveller-category') == sha1('dynamic-traveller')) {
+            $rules = $this->dynamicTravellerValidation();
+        } else {
+            $rules = $this->defaultTravellerValidation();
+        }
         return [
             'amount'                            => ['required', 'numeric', 'min:0'],
             'discount'                          => ['required', 'numeric', 'min:0'],
@@ -36,6 +43,18 @@ class StoreBookingRequest extends FormRequest
             'extra.*.extra'                     => ['required', 'string', 'min:1'],
             'extra.*.price'                     => ['required', 'numeric', 'min:0'],
             'extra.*.quantity'                  => ['required', 'integer', 'min:1'],
+            'consent'                           => ['sometimes', 'required', function ($attribute, $value, $fail) {
+                if ($value != 1) {
+                    $fail('You must agree to the terms and conditions.');
+                }
+            }],
+            'customerNote'                => ['nullable', 'string', 'min:1'],
+        ] + $rules;
+    }
+
+    public function defaultTravellerValidation(): array
+    {
+        return [
             'person'                            => ['required', 'array', 'min:1'],
             'person.*.honorific'                => ['required', 'string', 'min:2'],
             'person.*.firstName'                => ['required', 'string', 'min:2'],
@@ -64,15 +83,100 @@ class StoreBookingRequest extends FormRequest
                     if (!strtotime($dob) || now()->lt($dob)) {
                         $fail("The person.$index.dob_date must be a valid date of birth.");
                     }
-                }],
-            'person.*.nationality'              => ['required'],
-            'consent'                           => ['sometimes', 'required', function ($attribute, $value, $fail) {
-                if ($value != 1) {
-                    $fail('You must agree to the terms and conditions.');
                 }
-            }],
-            'customerNote'                => ['nullable', 'string', 'min:1'],
+            ],
+            'person.*.nationality'              => ['required'],
         ];
+    }
+
+    public function dynamicTravellerValidation(): array
+    {
+        $rules = [
+            'person' => ['required', 'array', 'min:1'],
+        ];
+        // $leadTraveler = CheckoutFormTraveler::agency()->leadTraveller()->first();
+        // $additionalTraveler = CheckoutFormTraveler::agency()->additionalTraveller()->first();
+
+        // if ($leadTraveler && !empty($leadTraveler->form_fields)) {
+        //     $leadTravelerArray = is_string($leadTraveler->form_fields)
+        //         ? json_decode($leadTraveler->form_fields, true)
+        //         : $leadTraveler->form_fields;
+
+        //     foreach ($leadTravelerArray as $group) {
+        //         foreach ($group['columns'] as $column) {
+        //             foreach ($column['fields'] as $field) {
+        //                 $fieldName = $field['name'] ?? null;
+        //                 $fieldType = $field['type'] ?? null;
+        //                 $isRequired = $field['required'] ?? false;
+
+        //                 if (!$fieldName || !$fieldType) continue;
+
+        //                 $rule = $isRequired ? ['required'] : ['nullable'];
+        //                 switch ($fieldType) {
+        //                     case 'text':
+        //                     case 'textarea':
+        //                     case 'tel':
+        //                         $rule[] = 'string';
+        //                         break;
+        //                     case 'number':
+        //                         $rule[] = 'numeric';
+        //                         break;
+        //                     case 'email':
+        //                         $rule[] = 'email';
+        //                         break;
+        //                     case 'date':
+        //                         $rule[] = 'date';
+        //                         break;
+        //                 }
+        //                 if (in_array($fieldType, ['text', 'email'])) {
+        //                     $rule[] = 'max:255';
+        //                 }
+        //                 $rules["person.0.$fieldName"] = $rule; // Apply rules for the lead traveler (first person)
+        //             }
+        //         }
+        //     }
+        // }
+
+        // if ($additionalTraveler && !empty($additionalTraveler->form_fields)) {
+        //     $additionalTravelerArray = is_string($additionalTraveler->form_fields)
+        //         ? json_decode($additionalTraveler->form_fields, true)
+        //         : $additionalTraveler->form_fields;
+
+        //     foreach ($additionalTravelerArray as $group) {
+        //         foreach ($group['columns'] as $column) {
+        //             foreach ($column['fields'] as $field) {
+        //                 $fieldName = $field['name'] ?? null;
+        //                 $fieldType = $field['type'] ?? null;
+        //                 $isRequired = $field['required'] ?? false;
+
+        //                 if (!$fieldName || !$fieldType) continue;
+
+        //                 $rule = $isRequired ? ['required'] : ['nullable'];
+        //                 switch ($fieldType) {
+        //                     case 'text':
+        //                     case 'textarea':
+        //                     case 'tel':
+        //                         $rule[] = 'string';
+        //                         break;
+        //                     case 'number':
+        //                         $rule[] = 'numeric';
+        //                         break;
+        //                     case 'email':
+        //                         $rule[] = 'email';
+        //                         break;
+        //                     case 'date':
+        //                         $rule[] = 'date';
+        //                         break;
+        //                 }
+        //                 if (in_array($fieldType, ['text', 'email'])) {
+        //                     $rule[] = 'max:255';
+        //                 }
+        //                 $rules["person.*.$fieldName"] = $rule; // Apply rules for all additional travelers (index > 0)
+        //             }
+        //         }
+        //     }
+        // }
+        return $rules;
     }
 
     /**

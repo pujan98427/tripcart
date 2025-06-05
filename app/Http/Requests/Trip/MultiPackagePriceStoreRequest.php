@@ -44,14 +44,6 @@ class MultiPackagePriceStoreRequest extends FormRequest
                         // Check if default price category exists and has price set
                         $hasDefaultCategory = false;
                         foreach ($package['priceCategories'] as $category) {
-                            // if crossed price is set check if it is valid and greater than selling price
-                            if (isset($category['crossed_price']) && $category['crossed_price'] <= 0) {
-                                $fail("The crossed price must be greater than 0.");
-                            }
-                            if (isset($category['crossed_price']) && $category['selling_price'] >= $category['crossed_price']) {
-                                $fail("The crossed price must be greater than the selling price.");
-                            }
-
                             if (isset($category['key']) && $category['key'] === $defaultPriceCategory->slug ?? '') {
                                 $hasDefaultCategory = true;
                                 // Check if selling price is set and valid for default category
@@ -81,13 +73,38 @@ class MultiPackagePriceStoreRequest extends FormRequest
                 'nullable',
                 'numeric',
                 'min:0',
+                function ($attribute, $value, $fail) {
+                    if ($value !== null && $value <= 0) {
+                        $fail("The selling price must be greater than 0.");
+                    }
+                }
             ],
-            'packages.*.priceCategories.*.crossed_price'                => ['nullable', 'numeric', 'min:0'],
+            'packages.*.priceCategories.*.crossed_price'                => [
+                'nullable',
+                'numeric',
+                'min:0',
+                function ($attribute, $value, $fail) {
+                    if ($value !== null) {
+                        if ($value <= 0) {
+                            $fail("The crossed price must be greater than 0.");
+                        }
+
+                        $parts = explode('.', $attribute);
+                        $packageIndex = $parts[1];
+                        $categoryIndex = $parts[3];
+                        $sellingPrice = $this->input("packages.{$packageIndex}.priceCategories.{$categoryIndex}.selling_price");
+
+                        if ($sellingPrice !== null && $sellingPrice >= $value) {
+                            $fail("The crossed price must be greater than the selling price.");
+                        }
+                    }
+                }
+            ],
             'packages.*.priceCategories.*.min_pax'                      => ['nullable', 'integer', 'min:0'],
             'packages.*.priceCategories.*.max_pax'                      => ['nullable', 'integer', 'min:1'],
             'packages.*.priceCategories.*.is_selling_price_changed'     => ['nullable', 'boolean'],
             'packages.*.priceCategories.*.is_group_discount_enabled'    => ['nullable', 'boolean'],
-            'packages.*.priceCategories.*.group_discounts'              => ['nullable', 'array', 
+            'packages.*.priceCategories.*.group_discounts'              => ['nullable', 'array',
                 function ($attribute, $value, $fail) {
                     if (!is_array($value)) return;
 
@@ -105,8 +122,8 @@ class MultiPackagePriceStoreRequest extends FormRequest
                 'required_with:packages.*.priceCategories.*.group_discounts', 'nullable', 'integer', 'min:1'
             ],
             'packages.*.priceCategories.*.group_discounts.*.max_person' => [
-                'nullable', 
-                'integer', 
+                'nullable',
+                'integer',
                 'min:1',
                 function ($attribute, $value, $fail) {
                     if ($value !== null) {
@@ -115,7 +132,7 @@ class MultiPackagePriceStoreRequest extends FormRequest
                         $categoryIndex = $parts[3];
                         $discountIndex = $parts[5];
                         $minValue = $this->input("packages.{$packageIndex}.priceCategories.{$categoryIndex}.group_discounts.{$discountIndex}.min_person");
-                        
+
                         if ($value < $minValue) {
                             $fail('The maximum number of person must be greater than or equal to the minimum number of person.');
                         }

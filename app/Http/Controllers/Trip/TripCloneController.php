@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Trip;
 
 use App\Enums\TripPackageType;
 use App\Http\Controllers\Controller;
+use App\Models\Faq;
 use App\Models\Trip;
+use App\Models\TripFaq;
 use App\Models\TripGroupDiscount;
 use App\Models\TripItinerary;
 use App\Models\TripMap;
@@ -131,7 +133,29 @@ class TripCloneController extends Controller
 
             //clone faqs
             if ($trip->faqs->count()) {
-                $newTrip->faqs()->createMany($trip->faqs->toArray());
+                $trip->faqs->map(function ($faq) use ($newTrip) {
+                    $faq_data = Faq::where('id', $faq->faqable_id)->where('type', 'faq')->first();
+                    if ($faq_data) {
+                        $newFaq = Faq::create($faq_data->replicate()->toArray());
+                        $newFaq->save();
+                        TripFaq::updateOrCreate([
+                            'trip_id' => $newTrip->id,
+                            'faqable_type' => Faq::class,
+                            'faqable_id' => $newFaq->id,
+                        ],[
+                            'order' => $faq->order
+                        ]);
+                    }else{
+                        TripFaq::updateOrCreate([
+                            'trip_id' => $newTrip->id,
+                            'faqable_type' => Faq::class,
+                            'faqable_id' => $faq->faqable_id,
+                        ],[
+                            'order' => $faq->order
+                        ]);
+                    }
+                });
+                //clone faq section title
                 $newTrip->faq_section_title = $trip->faq_section_title;
                 $newTrip->save();
             }

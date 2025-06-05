@@ -127,7 +127,6 @@ const saveIncludeExcludeItems = async () => {
     try {
         const isInclude = props.type === 'include';
         const isExclude = props.type === 'exclude';
-
         if (isInclude || isExclude) {
             loading.value[props.type] = true;
             const saveFunction = isInclude ? saveGlobalInclude : saveGlobalExclude;
@@ -146,6 +145,12 @@ const saveIncludeExcludeItems = async () => {
         loading.value.exclude = false;
     }
 };
+
+
+
+
+
+
 defineExpose({
     saveIncludeExcludeItems
 });
@@ -156,10 +161,10 @@ defineExpose({
             <div class="py-4 rounded-2xl bg-base-20 px-6">
                 <h4 class="text-xl">{{ props.title }}</h4>
                 <Subdued class="!mt-1" v-if="props.type === 'include'">
-                    You can add items here to quickly assign them as inclusions for each tour in the “Predefined Includes” tab. Any changes made here will automatically update across all tours.
+                    You can add items here to quickly assign them as inclusions for each tour in the "Predefined Includes" tab. Any changes made here will automatically update across all tours.
                 </Subdued>
                 <Subdued class="!mt-1" v-else>
-                    You can add items here to easily set them as exclusions for each tour in the “Predefined Excludes” tab. Any changes made here will automatically update across all tours.
+                    You can add items here to easily set them as exclusions for each tour in the "Predefined Excludes" tab. Any changes made here will automatically update across all tours.
                 </Subdued>
             </div>
             
@@ -219,7 +224,7 @@ defineExpose({
                                         v-model="element.title"
                                     /> -->
                                     <div
-                                        class="rounded shadow-1 customFocus max-w-[700px] focus:border-primary-100 outline-none border border-base-30 w-full text-base-100 placeholder-base-50 text-sm py-2.5 px-4  "
+                                        class="rounded shadow-1 customFocus focus:border-primary-100 outline-none border border-base-30 w-full text-base-100 placeholder-base-50 text-sm py-2.5 px-4  "
                                         contenteditable="true"
                                        @blur="updateItemTitle($event, element)"
                                         placeholder="Enter item title"

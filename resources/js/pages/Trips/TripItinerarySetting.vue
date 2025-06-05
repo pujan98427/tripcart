@@ -27,6 +27,7 @@ import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import AltitudeChart from "@/pages/Trips/AltitudeChart.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import { getSelectedTools } from "@/editorjs/editorTools.ts";
 
 const toast = createToaster();
 const tripStore = useTripStore();
@@ -176,7 +177,7 @@ const addItinerary = (): void => {
         info: freshInfo,
         altitude_chart: {
             indicator: "",
-            locations: [{ name: "", altitude: "", altitude_unit: altitudeChartConfig.value?.altitude_unit??''}]            
+            locations: [{ name: "", altitude: "", altitude_unit: altitudeChartConfig.value?.altitude_unit??''}]
         },
         meals: [],
         selectedImages: [],
@@ -314,16 +315,8 @@ watch(
 function debouncedTextEditor() {
     showdescription.value = true;
 }
-const editorTools = {
-    header: {
-        class: Header,
-        inlineToolbar: ["link"],
-    },
-    list: {
-        class: List,
-        inlineToolbar: true,
-    },
-};
+const editorTools = getSelectedTools(["header", "list"]);
+
 </script>
 
 <template>
@@ -681,7 +674,7 @@ const editorTools = {
                                                         for="trek_distance"
                                                         class="text-sm font-medium text-base-70"
                                                     >
-                                                        {{ info.name }} 
+                                                        {{ info.name }}
                                                     </label>
                                                     <Input
                                                         id="trek_distance"

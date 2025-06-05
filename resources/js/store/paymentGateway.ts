@@ -19,7 +19,7 @@ export const useGatewayStore = defineStore("useGatewayStore", () => {
     });
     const bookingFee = ref({
         show_booking_fee: false,
-        booking_fee_label: "Booking Fee",
+        booking_fee_label: "Traveler Fee",
         booking_fee_percentage: 3,
         booking_fee_tooltip: "Card Processing Fee : 3%",
     });

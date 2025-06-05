@@ -12,6 +12,7 @@ use App\Http\Controllers\BlockDateController;
 use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
+use App\Http\Controllers\Builder\CheckoutFormTravelerController;
 use App\Http\Controllers\CacheController;
 use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\CustomerController;
@@ -156,6 +157,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::post('agency', [AgencyController::class, 'store']);
         Route::post('agency-website', [AgencyController::class, 'storeWebsiteInfo']);
         Route::post('agency-address', [AgencyController::class, 'storeAgencyAddress']);
+        Route::post('price-categories/batch-update', [PriceCategoryController::class, 'batchUpdate']);
         Route::get('swift/price-categories', [PriceCategoryController::class, 'pricing']);
         Route::apiResource('price-categories', PriceCategoryController::class);
     });
@@ -671,6 +673,13 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('/', [GlobalFaqController::class, 'index'])->name('index');
         Route::post('/', [GlobalFaqController::class, 'store'])->name('store');
         Route::delete('/{id}', [GlobalFaqController::class, 'destroy'])->name('destroy');
+    });
+    Route::prefix('checkout-form')->group(function () {
+        Route::prefix('travelers')->group(function () {
+            Route::get('/', [CheckoutFormTravelerController::class, 'index'])->name('index');
+            Route::post('/', [CheckoutFormTravelerController::class, 'store'])->name('store');
+            Route::post('/settings', [CheckoutFormTravelerController::class, 'updateSettings'])->name('settings');
+        });
     });
 });
 

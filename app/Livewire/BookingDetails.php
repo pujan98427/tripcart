@@ -35,10 +35,12 @@ class BookingDetails extends Component
     public $paymentGateways;
     public $show_authorize_button = false;
     public $authorize_net_keys = [];
+    public $isDynamicTraveller = false;
     #[On('updateBookingDetails')]
     public function updateBookingDetails($booking)
     {
-        $booking              = \App\Models\Booking::find($booking['id']);
+        $booking              = \App\Models\Booking::with('travellers')->find($booking['id']);
+        $this->isDynamicTraveller = (bool) ($booking->travellers->isNotEmpty() && $booking->travellers->first()->is_dynamic_traveller);
         $this->booking        = $booking;
         $this->currency       = $booking->agency->currency;
         $this->bookingDetails = $booking->load('bookkeepings.accountable');
@@ -52,9 +54,9 @@ class BookingDetails extends Component
                 $this->travellers[] = [
                     'label'          => $bookKeeping->accountable->label,
                     'quantity'       => $bookKeeping->quantity,
-                    'price'          => $this->currency.$bookKeeping->base_price,
-                    'discount_label' => roundOff((($bookKeeping->discount_amount / ($bookKeeping->base_price + $bookKeeping->discount_amount)) * 100)),
-                    'total'          => $this->currency.$bookKeeping->quantity * $bookKeeping->base_price,
+                    'price'          => $this->currency . $bookKeeping->base_price,
+                    'discount_label' => $bookKeeping->base_price + $bookKeeping->discount_amount > 0 ? roundOff((($bookKeeping->discount_amount / ($bookKeeping->base_price + $bookKeeping->discount_amount)) * 100)) : 0,
+                    'total'          => $this->currency . $bookKeeping->quantity * $bookKeeping->base_price,
                 ];
             }
 
@@ -63,8 +65,8 @@ class BookingDetails extends Component
                 $this->tripRooms[] = [
                     'room_type' => $bookKeeping->accountable?->globalRoomSetting?->room_type,
                     'quantity'  => $bookKeeping->quantity,
-                    'price'     => $this->currency.$bookKeeping->base_price,
-                    'total'     => $this->currency.$bookKeeping->quantity * $bookKeeping->base_price,
+                    'price'     => $this->currency . $bookKeeping->base_price,
+                    'total'     => $this->currency . $bookKeeping->quantity * $bookKeeping->base_price,
                 ];
             }
 
@@ -73,12 +75,10 @@ class BookingDetails extends Component
                 $this->addOns[]        = [
                     'title'    => $bookKeeping->accountable->title,
                     'quantity' => $bookKeeping->quantity,
-                    'price'    => $this->currency.$bookKeeping->base_price,
-                    'total'    => $this->currency.$bookKeeping->quantity * $bookKeeping->base_price,
+                    'price'    => $this->currency . $bookKeeping->base_price,
+                    'total'    => $this->currency . $bookKeeping->quantity * $bookKeeping->base_price,
                 ];
             }
-
-
         });
         $payment             = $booking->completedPayment ?? $booking->incompletedPayment;
         $bookingFee = $booking->agency->bookingfee;
@@ -91,12 +91,12 @@ class BookingDetails extends Component
         $this->paymentMethod = $payment->paymentGateway->name;
     }
 
-//    public function mount($defaultConsent, $paymentGateways, $payment_gateway_id)
-//    {
-//        $this->defaultConsent     = $defaultConsent;
-//        $this->payment_gateway_id = $payment_gateway_id;
-//        $this->paymentGateways    = $paymentGateways;
-//    }
+    //    public function mount($defaultConsent, $paymentGateways, $payment_gateway_id)
+    //    {
+    //        $this->defaultConsent     = $defaultConsent;
+    //        $this->payment_gateway_id = $payment_gateway_id;
+    //        $this->paymentGateways    = $paymentGateways;
+    //    }
 
     public function hydrate(UserPaymentGatewayCredentialService $credentialService)
     {
@@ -104,14 +104,14 @@ class BookingDetails extends Component
         $this->payment_gateway_id = $this->defaultConsent ? $this->defaultConsent->payment_gateway_id : 0;
         $this->paymentGateways = $credentialService->paymentGatewaysWithDefaultTop($this->payment_gateway_id);
 
-//        exclude book now and pay later payment gateway
+        //        exclude book now and pay later payment gateway
         $this->paymentGateways = $this->paymentGateways->filter(function ($paymentGateway) {
-           if ( $paymentGateway->type == PaymentGatewayType::AUTHORIZE_NET){
-               $this->show_authorize_button = true;
-               foreach ($paymentGateway->credentialFields as $credentialField) {
-                   $this->authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
-               }
-           }
+            if ($paymentGateway->type == PaymentGatewayType::AUTHORIZE_NET) {
+                $this->show_authorize_button = true;
+                foreach ($paymentGateway->credentialFields as $credentialField) {
+                    $this->authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
+                }
+            }
             return $paymentGateway->type?->value != 'book_now_and_pay_later';
         });
     }

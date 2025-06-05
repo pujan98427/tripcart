@@ -270,20 +270,29 @@ const toggleGlobalFaq = (faqId: number): void => {
 };
 
 function addGlobalFaqs(): void {
-    if(selectedGlobalFaqs.value?.length){
-        selectedGlobalFaqs.value.forEach(faqId => {
-            const globalFaq = globalFaqs.value.find(faq => faq.id === faqId);
-            if(globalFaq && !faqIDs.value.includes(faqId)){
-                faqs.value.push({
-                    id: faqId,
-                    title: globalFaq.question,
-                    description: globalFaq.answer,
-                    type: "global-faq",
-                });
+    if (!selectedGlobalFaqs.value?.length) return;
+
+    selectedGlobalFaqs.value.forEach((faqId: number) => {
+        const globalFaq = globalFaqs.value.find(faq => faq.id === faqId);
+        if (!globalFaq || faqIDs.value.includes(faqId)) return;
+
+        // Remove empty FAQ at the top if present
+        if (faqs.value?.length) {
+            const firstFaq = faqs.value[0];
+            if (!firstFaq.title && !firstFaq.description) {
+                faqs.value.splice(0, 1);
             }
+        }
+
+        faqs.value.push({
+            id: faqId,
+            title: globalFaq.question,
+            description: globalFaq.answer,
+            type: "global-faq",
         });
-        globalFaqsModalToggle.value = false;
-    }
+    });
+
+    globalFaqsModalToggle.value = false;
 }
 
 const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
