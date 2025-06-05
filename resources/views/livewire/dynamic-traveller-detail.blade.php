@@ -124,7 +124,9 @@
                                                      form="checkout-form"
                                                      type="{{ $field["type"] }}"
                                                      id="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
+                                                     data-validator="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
                                                      name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
+                                                     data-label="{{ $field["label"]??'' }}"
                                                      placeholder="{{ $field["placeholder"] }}"
                                                      value="{{ $oldData["person"][$traveller_index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "" }}"
                                                      @if (isset($field['required']) && $field['required']) required @endif
@@ -136,7 +138,9 @@
                                                  <select
                                                      form="checkout-form"
                                                      id="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
+                                                     data-validator="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
                                                      name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
+                                                     data-label="{{ $field["label"]??'' }}"
                                                      @if (isset($field['required']) && $field['required']) required @endif
                                                      @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                      class="sass-ui select-field-{{$field["type"]}} text-[16px] border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded {{ $field["class"] ?? "" }}"
@@ -179,8 +183,10 @@
                                                      form="checkout-form"
                                                      type="date"
                                                      id="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
+                                                     data-validator="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
                                                      name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
                                                      value="{{ $date }}"
+                                                     data-label="{{ $field["label"]??'' }}"
                                                      @if (isset($field['required']) && $field['required']) required @endif
                                                      @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                      class="rounded  input-field-{{ $field["type"] }} shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm px-4 {{ $field["class"] ?? "" }}"
@@ -191,8 +197,10 @@
                                                  <textarea
                                                      form="checkout-form"
                                                      id="{{ array_key_exists("name", $field) ? $field["name"] : 'textarea' }}-{{ $traveller_index }}"
+                                                     data-validator="{{ array_key_exists("name", $field) ? $field["name"] : 'textarea' }}-{{ $traveller_index }}"
                                                      name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
                                                      placeholder="{{ $field["placeholder"] }}"
+                                                     data-label="{{ $field["label"]??'' }}"
                                                      @if (isset($field['required']) && $field['required']) required @endif
                                                      @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                      class="rounded input-field-{{ $field["type"] }} shadow-1 text-left block min-h-[100px] [field-sizing:content] border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm py-2.5 px-4"4 {{ $field["class"] ?? "" }}"
@@ -201,7 +209,7 @@
                                                  {{-- radio --}}
                                              @elseif ($field["type"] === "radio")
                                                  <ul class="list-none radio-list">
-                                                     @foreach ($field["options"] as $option)
+                                                     @foreach ($field["options"] as $option_index => $option)
                                                          <li>
                                                              <span
                                                                  class="inline-flex gap-2 items-center"
@@ -211,9 +219,12 @@
                                                                  >
                                                                      <input
                                                                          type="radio"
-                                                                         id="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
-                                                                         name="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
+                                                                         id="{{ array_key_exists("name", $field) ? $field["name"] : 'radio' }}-{{ $traveller_index }}-{{ $option_index }}"
+                                                                         data-validator="{{ array_key_exists("name", $field) ? $field["name"] : 'radio' }}-{{ $traveller_index }}"
+                                                                         name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'radio' }}]"
                                                                          value="{{str_replace(' ', '_', $option["label"])}}"
+                                                                         data-label="{{ $field["label"]??'' }}"
+                                                                         @if (isset($field['required']) && $field['required']) required @endif
                                                                          @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                                          class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
                                                                      />
@@ -223,7 +234,7 @@
                                                                  </label>
                                                                  <label
                                                                      class="text-[rgb(var(--base-color-80))] radio-label text-tc_sm cursor-pointer"
-                                                                         for="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
+                                                                         for="{{ array_key_exists("name", $field) ? $field["name"] : 'radio' }}-{{ $traveller_index }}-{{ $option_index }}"
                                                                      >
                                                                      {{ $option["label"] }}
                                                                  </label>
@@ -234,31 +245,33 @@
                                                  {{-- checkbox --}}
                                              @elseif ($field["type"] === "checkbox")
                                                  <ul class="list-none checkbox-list">
-                                                     @foreach ($field["options"] as $option)
+                                                     @foreach ($field["options"] as $option_index => $option)
                                                          <li>
                                                              <span
                                                                  class="inline-flex gap-2 items-center"
                                                              >
                                                                  <span
                                                                      class="inline-flex items-center"
-                                                                 >
-                                                                     
+                                                                 >                                                                     
                                                                      <input
                                                                          type="checkbox"
-                                                                         id="{{ $field['name'] }}-{{ $traveller_index }}-{{str_replace(' ', '_', $option['label'])}}"
-                                                                         name="{{ $field['name'] }}-{{ $traveller_index }}-{{str_replace(' ', '_', $option['label'])}}"
+                                                                         id="{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}-{{ $traveller_index }}-{{ $option_index }}"
+                                                                         data-validator="{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}-{{ $traveller_index }}"
+                                                                         name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}]"
                                                                          value="{{str_replace(' ', '_', $option['label'])}}"
+                                                                         data-label="{{ $field["label"]??'' }}"
+                                                                         @if (isset($field['required']) && $field['required']) required @endif
                                                                          @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                                          class="hidden simple-checkbox"
                                                                      />
                                                                      <label
                                                                          class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"
-                                                                         for="{{ $field['name'] }}-{{ $traveller_index }}-{{str_replace(' ', '_', $option['label'])}}"
+                                                                         for="{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}-{{ $traveller_index }}-{{ $option_index }}"
                                                                      ></label>
                                                                  </span>
                                                                  <label
                                                                      class="text-[rgb(var(--base-color-80))] checkbox-label text-tc_sm cursor-pointer"
-                                                                         for="{{ $field['name'] }}-{{ $traveller_index }}-{{str_replace(' ', '_', $option['label'])}}"
+                                                                         for="{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}-{{ $traveller_index }}-{{ $option_index }}"
                                                                      >
                                                                      {{ $option['label'] }}
                                                                  </label>

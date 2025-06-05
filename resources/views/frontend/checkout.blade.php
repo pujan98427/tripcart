@@ -450,6 +450,7 @@
             }
         }
         function validationCheck() {
+            let radioElementValidators = [];
             const container = document.getElementById('checkout-container');
 
             // Check if at least one traveller is selected
@@ -469,9 +470,9 @@
                 travellerCountError.classList.add('hidden');
             }
 
-            // Select all input and select elements except those with id starting with 'accommodation_'
+            // Select all input, select, and textarea elements except those with id starting with 'accommodation_'
             const elements = Array.from(
-                container.querySelectorAll('input, select'),
+                container.querySelectorAll('input, select, textarea'),
             ).filter((element) => {
                 return !(
                     element.tagName.toLowerCase() === 'input' &&
@@ -483,20 +484,31 @@
 
             // Helper function to show or hide error messages
             function handleError(element, message) {
-                const elementID = element.getAttribute('id');
+                // Use data-validator if present, else use id
+                const validatorKey = element.hasAttribute('data-validator')
+                    ? element.getAttribute('data-validator')
+                    : element.getAttribute('id');
+                if(radioElementValidators.includes(validatorKey)){
+                    return;
+                }
+                if(element.type === 'radio'){
+                    radioElementValidators.push(validatorKey);
+                }
                 const span = container.querySelector(
-                    `span[data-for="${elementID}"]`,
+                    `span[data-for="${validatorKey}"]`,
                 );
                 const errorWrapperElement = document.getElementById(
-                    `error-${elementID}-wrapper`,
+                    `error-${validatorKey}-wrapper`,
                 );
 
                 if (span) {
                     span.textContent = message || '';
-                    errorWrapperElement.classList.toggle(
-                        'hidden',
-                        !message,
-                    );
+                    if (errorWrapperElement) {
+                        errorWrapperElement.classList.toggle(
+                            'hidden',
+                            !message,
+                        );
+                    }
                     if (message && !firstErrorElement) {
                         firstErrorElement = element; // Capture the first element with an error
                     }
@@ -517,14 +529,6 @@
                 let totalGuests = 0;
 
                 roomCapacityInputs.forEach((input) => {
-                    // const roomCapacity = parseInt(
-                    //     input.getAttribute('data-room-capacity'),
-                    //     10,
-                    // );
-                    // const quantity = parseInt(input.value, 10);
-                    // if (!isNaN(quantity) && !isNaN(roomCapacity)) {
-                    //     totalGuests += roomCapacity * quantity;
-                    // }
                     const selectedGuests = parseInt(input.value, 10);
                     totalGuests += selectedGuests;
                 });
@@ -540,40 +544,123 @@
                 }
             }
 
-            // Validate input and select elements
+            // Validate input, select, and textarea elements by type
             elements.forEach((element) => {
                 const isRequired = element.hasAttribute('required');
-                const value = element.value.trim();
                 const elementID = element.getAttribute('id');
+                const elementLabel = element.getAttribute('data-label')?element.getAttribute('data-label'):formatLabelFromId(elementID);
+                const tag = element.tagName.toLowerCase();
+                const type = element.getAttribute('type') ? element.getAttribute('type').toLowerCase() : '';
+
+                // Helper for radio/checkbox group validation
+                function isRadioOrCheckboxGroupChecked(name) {
+                    const group = container.querySelectorAll(`input[name="${name}"]`);
+                    return Array.from(group).some(input => input.checked);
+                }
 
                 if (elementID) {
-                    if (isRequired && !value) {
-                        hasErrors = true;
-                        handleError(
-                            element,
-                            `The ${formatLabelFromId(elementID)} field is required.`,
-                        );
-                    } else if (
-                        elementID.includes('name') &&
-                        /\d/.test(value)
-                    ) {
-                        hasErrors = true;
-                        handleError(
-                            element,
-                            `The ${formatLabelFromId(elementID)} field should not contain numbers.`,
-                        );
-                    } else if (elementID.includes('phone') && !/^\+?[0-9]{7,14}$/.test(value)) {
-                        hasErrors = true;
-                        handleError(
-                            element,
-                            `The ${formatLabelFromId(elementID)} field should be a valid phone number.`,
-                        );
-                    } else {
-                        handleError(element);
+                    // Handle required fields
+                    if (isRequired) {
+                        if (type === 'checkbox') {
+                            if (!element.checked) {
+                                hasErrors = true;
+                                handleError(
+                                    element,
+                                    `The ${elementLabel} field is required.`,
+                                );
+                                return;
+                            } else {
+                                handleError(element);
+                            }
+                        } else if (type === 'radio') {
+                            // Only validate the first radio in the group
+                            if (element === container.querySelector(`input[name="${element.name}"]`)) {
+                                if (!isRadioOrCheckboxGroupChecked(element.name)) {
+                                    hasErrors = true;
+                                    handleError(
+                                        element,
+                                        `The ${elementLabel} field is required.`,
+                                    );
+                                    return;
+                                } else {
+                                    handleError(element);
+                                }
+                            }
+                        } else if (tag === 'select' || tag === 'textarea' || type === 'text' || type === 'email' || type === 'tel' || type === 'number' || type === 'date' || type === '') {
+                            let value = element.value.trim();
+                            if (!value) {
+                                hasErrors = true;
+                                handleError(
+                                    element,
+                                    `The ${elementLabel} field is required.`,
+                                );
+                                return;
+                            } else {
+                                handleError(element);
+                            }
+                        }
                     }
+
+                    // Type-specific validation
+                    let value = element.value.trim();
+                    if (type === 'tel' || elementID.includes('phone')) {
+                        if (value && !/^\+?[0-9]{7,14}$/.test(value)) {
+                            hasErrors = true;
+                            handleError(
+                                element,
+                                `The ${elementLabel} field should be a valid phone number.`,
+                            );
+                            return;
+                        }
+                    } else if (type === 'email' || elementID.includes('email')) {
+                        if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                            hasErrors = true;
+                            handleError(
+                                element,
+                                `The ${elementLabel} field should be a valid email address.`,
+                            );
+                            return;
+                        }
+                    } else if (type === 'number') {
+                        if (value && isNaN(value)) {
+                            hasErrors = true;
+                            handleError(
+                                element,
+                                `The ${elementLabel} field should be a valid number.`,
+                            );
+                            return;
+                        }
+                    } else if (type === 'date') {
+                        // Check for valid date and not in the future (if needed)
+                        if (value) {
+                            const dateValue = new Date(value);
+                            if (isNaN(dateValue.getTime())) {
+                                hasErrors = true;
+                                handleError(
+                                    element,
+                                    `The ${elementLabel} field should be a valid date.`,
+                                );
+                                return;
+                            }
+                        }
+                    }
+
+                    // Name field should not contain numbers
+                    if (elementID.includes('name') && /\d/.test(value)) {
+                        hasErrors = true;
+                        handleError(
+                            element,
+                            `The ${elementLabel} field should not contain numbers.`,
+                        );
+                        return;
+                    }
+
+                    // For other types, clear error if no error found
+                    handleError(element);
                 }
             });
 
+            // Consent checkbox validation (if present)
             const consent = document.getElementById('consent');
             if (consent && !consent.checked) {
                 hasErrors = true;
@@ -593,6 +680,8 @@
             }
             return hasErrors;
         }
+
+        
         document
             .querySelector('.booking-button button[type=submit]')
             .addEventListener('click', function(event) {
@@ -610,10 +699,13 @@
 
 
         function formatLabelFromId(id) {
+            if (typeof id !== 'string') return '';
+            // Replace underscores with dashes, but only if id is not null/undefined
+            const safeId = id.replace ? id.replace(/_/g, '-') : '';
             // Split the ID into parts using '-' as a delimiter
-            const parts = id.replace('_', '-').split('-');
-            // Filter out parts that are purely numeric
-            const filteredParts = parts.filter((part) => isNaN(part));
+            const parts = safeId.split('-');
+            // Filter out parts that are not purely alphabetic (remove numbers and mixed)
+            const filteredParts = parts.filter((part) => /^[A-Za-z]+$/.test(part));
             // Capitalize the first letter of each part and join them with a space
             const formatted = filteredParts
                 .map(
