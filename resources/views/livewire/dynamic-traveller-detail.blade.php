@@ -211,9 +211,10 @@
                                                                  >
                                                                      <input
                                                                          type="radio"
-                                                                         id="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
-                                                                         name="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
+                                                                         id="{{ array_key_exists("name", $field) ? $field["name"] : 'radio' }}-{{ $traveller_index }}"
+                                                                         name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'radio' }}]"
                                                                          value="{{str_replace(' ', '_', $option["label"])}}"
+                                                                         @if (isset($field['required']) && $field['required']) required @endif
                                                                          @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                                          class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
                                                                      />
@@ -223,7 +224,7 @@
                                                                  </label>
                                                                  <label
                                                                      class="text-[rgb(var(--base-color-80))] radio-label text-tc_sm cursor-pointer"
-                                                                         for="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}]"
+                                                                         for="{{ array_key_exists("name", $field) ? $field["name"] : 'radio' }}-{{ $traveller_index }}"
                                                                      >
                                                                      {{ $option["label"] }}
                                                                  </label>
@@ -245,20 +246,21 @@
                                                                      
                                                                      <input
                                                                          type="checkbox"
-                                                                         id="{{ $field['name'] }}-{{ $traveller_index }}-{{str_replace(' ', '_', $option['label'])}}"
-                                                                         name="{{ $field['name'] }}-{{ $traveller_index }}-{{str_replace(' ', '_', $option['label'])}}"
+                                                                         id="{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}-{{ $traveller_index }}"
+                                                                         name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}]"
                                                                          value="{{str_replace(' ', '_', $option['label'])}}"
+                                                                         @if (isset($field['required']) && $field['required']) required @endif
                                                                          @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                                          class="hidden simple-checkbox"
                                                                      />
                                                                      <label
                                                                          class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"
-                                                                         for="{{ $field['name'] }}-{{ $traveller_index }}-{{str_replace(' ', '_', $option['label'])}}"
+                                                                         for="{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}-{{ $traveller_index }}"
                                                                      ></label>
                                                                  </span>
                                                                  <label
                                                                      class="text-[rgb(var(--base-color-80))] checkbox-label text-tc_sm cursor-pointer"
-                                                                         for="{{ $field['name'] }}-{{ $traveller_index }}-{{str_replace(' ', '_', $option['label'])}}"
+                                                                         for="{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}-{{ $traveller_index }}"
                                                                      >
                                                                      {{ $option['label'] }}
                                                                  </label>

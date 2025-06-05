@@ -471,7 +471,7 @@
 
             // Select all input and select elements except those with id starting with 'accommodation_'
             const elements = Array.from(
-                container.querySelectorAll('input, select'),
+                container.querySelectorAll('input, select, textarea'),
             ).filter((element) => {
                 return !(
                     element.tagName.toLowerCase() === 'input' &&
@@ -611,9 +611,9 @@
 
         function formatLabelFromId(id) {
             // Split the ID into parts using '-' as a delimiter
-            const parts = id.replace('_', '-').split('-');
-            // Filter out parts that are purely numeric
-            const filteredParts = parts.filter((part) => isNaN(part));
+            const parts = id.replaceAll('_', '-').split('-');
+            // Filter out parts that are not purely alphabetic (remove numbers and mixed)
+            const filteredParts = parts.filter((part) => /^[A-Za-z]+$/.test(part));
             // Capitalize the first letter of each part and join them with a space
             const formatted = filteredParts
                 .map(
