@@ -779,6 +779,10 @@ function copyToClipboard() {
                                                                                 :key="
                                                                                     option.label
                                                                                 "
+                                                                                :class="{
+                                                                                    'pointer-events-none cursor-pointer':
+                                                                                        !editable,
+                                                                                }"
                                                                             >
                                                                                 <CheckBox
                                                                                     :name="
@@ -798,6 +802,7 @@ function copyToClipboard() {
                                                                                         'opacity-50 ':
                                                                                             field.disable,
                                                                                     }"
+                                                                                    @click.prevent="field.value.includes(option.label) ? field.value.splice(field.value.indexOf(option.label), 1) : field.value.push(option.label); traveller[field.name] = field.value;"
                                                                                 />
                                                                             </li>
                                                                         </ul>

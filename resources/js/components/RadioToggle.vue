@@ -29,7 +29,8 @@ const elementId = Math.random().toString(36).slice(2);
             :name="props.name"
             :id="elementId"
             :value="props.modelValue"
-            class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+            class="h-5 w-5  align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+            :class="props.disabled ? 'cursor-default': 'cursor-pointer'"
             @click="emitValue"
             :checked="props.checked || props.value === props.modelValue"
             :disabled="props.disabled"
@@ -41,7 +42,7 @@ const elementId = Math.random().toString(36).slice(2);
         >
             <slot></slot>
         </label>
-        <label :for="elementId"  :class="[cssClass,'text-sm font-semibold text-base-100 cursor-pointer']">
+        <label :for="elementId"  :class="[cssClass,'text-sm font-semibold text-base-100 ', props.disabled ? 'cursor-default': 'cursor-pointer']">
             {{ $props.label }}</label>
     </span>
 </template>
