@@ -259,7 +259,7 @@
                                                                          type="checkbox"
                                                                          id="{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}-{{ $traveller_index }}-{{ $option_index }}"
                                                                          data-validator="{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}-{{ $traveller_index }}"
-                                                                         name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}]"
+                                                                         name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}][]"
                                                                          value="{{$option['label']??''}}"
                                                                          data-label="{{ $field["label"]??'' }}"
                                                                          @if (isset($field['required']) && $field['required']) required @endif
