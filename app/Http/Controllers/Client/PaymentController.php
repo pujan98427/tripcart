@@ -60,7 +60,7 @@ class PaymentController extends Controller
                 $paymentType
             );
 
-            $checkoutRoute = url(userDomain() . "/" . data_get($agency->seo, 'client_account') . "/dashboard/?booking=" . $booking->slug);
+            $checkoutRoute = secure_url(userDomain() . "/" . data_get($agency->seo, 'client_account') . "/dashboard/?booking=" . $booking->slug);
             if ($sessionKey && $paymentScript) {
                 // Clear any previous session data
                 Session::forget($sessionKey);
