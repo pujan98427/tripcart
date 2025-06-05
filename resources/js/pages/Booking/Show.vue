@@ -777,7 +777,7 @@ function copyToClipboard() {
                                                                             <li
                                                                                 v-for="option in field.options"
                                                                                 :key="
-                                                                                    option.value
+                                                                                    option.label
                                                                                 "
                                                                             >
                                                                                 <CheckBox
@@ -789,10 +789,10 @@ function copyToClipboard() {
                                                                                         option.label
                                                                                     "
                                                                                     :disabled="!editable"
-                                                                                    :checked="traveller[field.name] === option.label"
+                                                                                    :checked="field.value.includes(option.label)"
                                                                                     cssClass="font-normal  text-base-80"
                                                                                     :value="
-                                                                                        option.value
+                                                                                        option.label
                                                                                     "
                                                                                     :class="{
                                                                                         'opacity-50 ':
