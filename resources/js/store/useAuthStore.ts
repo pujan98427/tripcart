@@ -86,6 +86,11 @@ export const useAuthStore = defineStore("useAuthStore", {
                             return; // Stop further execution
                         }
                     }
+                    if (data.trial_remaining_milliseconds && data.trial_remaining_milliseconds > 0) {
+                        setTimeout(() => {
+                            this.fetchUser();
+                        }, data.trial_remaining_milliseconds);
+                    }
                 }
                 this.mapUserEssentials(response.data.data);
                 return false;

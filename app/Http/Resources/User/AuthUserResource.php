@@ -56,6 +56,7 @@ class AuthUserResource extends JsonResource
         };
         $is_trial_expired = false;
         $trial_ends_time = null;
+        $trial_remaining_milliseconds = null;
         if ($agency) {
             if ($agency->trial_ends_at) {
                 $trialEndDate = $getTrialEndDate($agency->trial_ends_at);
@@ -64,6 +65,7 @@ class AuthUserResource extends JsonResource
                 $is_trial_expired = Carbon::parse($agency->trial_ends_at)->isPast();
                 if (!$is_trial_expired && $trial_remaining_days == 0) {
                     $trial_ends_time = Carbon::parse($agency->trial_ends_at)->diffForHumans();
+                    $trial_remaining_milliseconds = Carbon::parse($agency->trial_ends_at)->diffInMilliseconds(Carbon::now());
                 }
             } else {
                 $trial_remaining_days = $defaultTrialDays;
@@ -116,6 +118,7 @@ class AuthUserResource extends JsonResource
             'updated_at' => $this->updated_at,
             'user_type' => $this->user_type,
             'is_trial_expired' => $is_trial_expired,
+            'trial_remaining_milliseconds' => $trial_remaining_milliseconds,
             'trial_ends_time' => $trial_ends_time,
             'is_subscribed' => $this->is_subscribed,
             'has_subscription' => $hasSubscription,
