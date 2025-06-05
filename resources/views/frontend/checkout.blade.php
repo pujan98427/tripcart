@@ -450,7 +450,7 @@
             }
         }
         function validationCheck() {
-            let radioElementValidators = [];
+            let elementValidators = [];
             const container = document.getElementById('checkout-container');
 
             // Check if at least one traveller is selected
@@ -488,11 +488,11 @@
                 const validatorKey = element.hasAttribute('data-validator')
                     ? element.getAttribute('data-validator')
                     : element.getAttribute('id');
-                if(radioElementValidators.includes(validatorKey)){
+                if(elementValidators.includes(validatorKey)){
                     return;
                 }
-                if(element.type === 'radio'){
-                    radioElementValidators.push(validatorKey);
+                if(['radio','checkbox'].includes(element.type)){
+                    elementValidators.push(validatorKey);
                 }
                 const span = container.querySelector(
                     `span[data-for="${validatorKey}"]`,
@@ -561,19 +561,7 @@
                 if (elementID) {
                     // Handle required fields
                     if (isRequired) {
-                        if (type === 'checkbox') {
-                            if (!element.checked) {
-                                hasErrors = true;
-                                handleError(
-                                    element,
-                                    `The ${elementLabel} field is required.`,
-                                );
-                                return;
-                            } else {
-                                handleError(element);
-                            }
-                        } else if (type === 'radio') {
-                            // Only validate the first radio in the group
+                        if (['radio','checkbox'].includes(type)) {
                             if (element === container.querySelector(`input[name="${element.name}"]`)) {
                                 if (!isRadioOrCheckboxGroupChecked(element.name)) {
                                     hasErrors = true;
