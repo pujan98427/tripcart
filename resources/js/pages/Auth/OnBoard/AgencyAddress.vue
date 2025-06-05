@@ -162,12 +162,12 @@ async function getCountryCode(e = null, value = null) {
                     :reduce="(country) => country.id"
                 >
                     <template v-slot:option="option">
-                        <span class="mr-2">{{ option.flag_emoji }}</span
-                        ><span>{{ option.name }}</span>
+                        <div :class="`mr-2 fflag fflag-${option.iso2} ff-round ff-md`" :title="`${option.name} (${option.iso2})`" :style="{ backgroundImage: `url('/images/flagSprite42.png')` }"></div>
+                        <span>{{ option.name }}</span>
                     </template>
                     <template v-slot:selected-option="option">
-                        <span class="mr-1 mb-1">{{ option.flag_emoji }}</span
-                        ><span>{{ option.name }}</span>
+                        <div :class="`mr-1 fflag fflag-${option.iso2} ff-round ff-md`" :title="`${option.name} (${option.iso2})`" :style="{ backgroundImage: `url('/images/flagSprite42.png')` }"></div>
+                        <span>{{ option.name }}</span>
                     </template>
                 </v-select>
                 <ValidationError :errors="validationError.country ?? []" />
@@ -216,12 +216,11 @@ async function getCountryCode(e = null, value = null) {
                                         : 'pointer-events-none ps-2'
                                 "
                             >
-                                <span
-                                    class="mb-1"
+                                <div
+                                    class=""
                                     v-if="selectedCode && selectedCode.length"
                                 >
-                                    <select
-                                        v-model="formData.phone_code_id"
+                                    <div
                                         class="bg-transparent focus:!outline-none text-sm focus:!shadow-none"
                                         :class="
                                             selectedCode.length > 1
@@ -229,18 +228,19 @@ async function getCountryCode(e = null, value = null) {
                                                 : 'appearance-none '
                                         "
                                     >
-                                        <option
+                                        <div
                                             v-for="(
                                                 item, index
                                             ) in selectedCode"
-                                            :value="item.id"
-                                            :selected="index === 0"
                                             :key="index"
+                                            @click="formData.phone_code_id = item.id"
+                                            class="cursor-pointer hover:bg-gray-100 p-1 flex items-center"
+                                            :class="{ 'font-bold': index === 0 }"
                                         >
-                                            {{ item.flag_emoji ?? item.iso3 }}
-                                        </option>
-                                    </select>
-                                </span>
+                                            <div :class="`mr-2 fflag fflag-${item.iso2} ff-round ff-md`" :title="`${item.name} (${item.iso2})`" :style="{ backgroundImage: `url('/images/flagSprite42.png')` }"></div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <Input
