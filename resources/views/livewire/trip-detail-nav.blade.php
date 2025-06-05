@@ -7,7 +7,7 @@
     }
 </style>
 <ul
-    class="one-page-nav   text-tc_sm  gap-9  {{ $main_trip_nav ? 'whitespace-nowrap text-center space-x-9 snap-x snap-mandatory  overflow-auto' : '' }} {{ $sub_trip_nav ? 'flex border-b border-[rgb(var(--base-color-20))] items-center max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto' : '' }}"
+    class="one-page-nav   text-tc_sm  gap-9  {{ $main_trip_nav ? 'whitespace-nowrap text-center space-x-9 snap-x snap-mandatory  overflow-auto small-v-scroll' : '' }} {{ $sub_trip_nav ? 'flex border-b border-[rgb(var(--base-color-20))] items-center max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto' : '' }}"
 >
     @foreach ($finalMenu as $menuName)
         <li class="inline-block">

@@ -58,7 +58,7 @@
                     before:top-0 before:left-[33px] before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
                         after:bottom-[33px] after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A] trip-badge
                     ">
-                    <span class="bg-[#FF754C] text-center absolute text-[12px] font-bold  -left-[25px] w-[255px] rotate-45 top-[30px] text-[rgb(var(--white-color))] px-[10px] py-[6px]
+                    <span class="bg-[#FF754C] text-center absolute text-[14px] font-bold -left-[25px] w-[255px] rotate-45 top-[30px] text-[rgb(var(--white-color))] px-[10px] py-[4px] transform-gpu backface-visibility-hidden"
                         ">{{ $pricing['discount_percentage'] }}% {{ $translations['Off'] }}</span>
                 </div>
             @endif
@@ -167,12 +167,12 @@
             @endif
             @if($inquiryFormInfo && $selectedInquiryButton == 'inquiry-form')
             <x-button type="button" id="ask-qstn-btn" x-on:click="loadRecaptcha(); modal = !modal" outline="true"
-                class="py-3 inquire-btn w-full px-4  {{!$isChooseDateButtonEnabled ? 'mt-6' : 'mt-4'}} ">
+                class="py-3 inquire-btn w-full px-4 mt-4  ">
                 {{$inquiryFormInfo['button_label']??'Ask a Question'}}
             </x-button>
             @else
             <x-button link="true" href="{{ $buttonLink }}" target="{{ $inquiryButtonLinkNewTab ? '_blank' : '_self' }}"
-                class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
+                class=" py-3 w-full inquire-btn choose-date-btn px-4 mt-4  inline-block text-center   ">
                 {{$inquiryFormInfo['button_label']??'Ask a Question'}}
             </x-button>
             @endif
