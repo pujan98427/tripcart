@@ -126,7 +126,10 @@
                         <strong
                             class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]"
                         >
-                            {{ $field["value"] ?? '' }}
+                            @php
+                                $value = $field["value"] ?? '';
+                            @endphp
+                            {{ is_array($value) ? implode(', ', $value) : $value }}
                         </strong>
                     </div>
                 @endforeach
