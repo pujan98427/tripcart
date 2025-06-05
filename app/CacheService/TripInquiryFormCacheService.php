@@ -45,7 +45,10 @@ class TripInquiryFormCacheService extends BaseCacheService
         $this->redisService->set('trip-inquiry-form', [
             'formInfo' => $formInfo,
             'formId'   => $formId,
-            'button_label' => $button_label
+            'button_label' => $button_label,
+            'selectedInquiryButton' => $formData->selected_inquiry_button ?? null,
+            'inquiryButtonLinkNewTab' => $formData->inquiry_button_link_new_tab ?? null,
+            'buttonLink' => $formData->button_link ?? null
         ]);
     }
 
