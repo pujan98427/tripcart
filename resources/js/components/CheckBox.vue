@@ -5,6 +5,7 @@ interface PropsInterface {
     checked?: boolean;
     modelValue?: Object | boolean | string | number;
     secondaryColor?: boolean;
+    disabled?: boolean;
 }
 
 const props = defineProps<PropsInterface>();
@@ -24,6 +25,7 @@ const unique: string = Math.random().toString(36).slice(2);
                 :value="unique"
                 :id="unique"
                 :checked="props.checked"
+                :disabled="props.disabled"
             />
             <label
                 :for="unique"

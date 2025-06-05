@@ -309,7 +309,10 @@
                                 </span>
                             @endif
                             <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                {{ $flattenedFields[$i]["value"] }}
+                                @php
+                                    $value = $flattenedFields[$i]["value"] ?? '';
+                                @endphp
+                                {{ is_array($value) ? implode(', ', $value) : $value }}
                             </strong>
                         </td>
                         @if (isset($flattenedFields[$i + 1]))
@@ -327,7 +330,10 @@
                                     </span>
                                 @endif
                                 <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                    {{ $flattenedFields[$i + 1]["value"] }}
+                                    @php
+                                        $value = $flattenedFields[$i + 1]["value"] ?? '';
+                                    @endphp
+                                    {{ is_array($value) ? implode(', ', $value) : $value }}
                                 </strong>
                             </td>
                         @endif
