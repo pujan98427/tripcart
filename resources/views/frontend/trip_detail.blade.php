@@ -106,7 +106,7 @@
         x-cloak
     >
      
-           <div class=" overflow-hidden px-4">
+            <div class="container-1320 mx-auto overflow-hidden ">
                <livewire:trip-detail-nav
                    :trip="[
                        'tripType' => $tripType,
