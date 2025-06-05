@@ -16,7 +16,7 @@
             }
         }
     </style>
-    @if ($isLoading)
+    @if ($isLoading && count($travellers) > 0)
         @include('components.checkout-loader')
     @else
         <div class="space-y-4 animate-pulse w-full" wire:loading>
