@@ -112,7 +112,7 @@ class CheckoutTravelerFormSeeder extends Seeder
                                 "id" => ++$id,
                                 "type" => "tel",
                                 "label" => "Phone Number",
-                                "placeholder" => "1234567890",
+                                "placeholder" => "+971 234567890",
                                 "required" => true,
                                 "class" => "",
                                 "name" => "phone"

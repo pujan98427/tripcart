@@ -12,10 +12,12 @@ class MobileNumber implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        // Ensure it's a valid mobile number (e.g., 7-14 digits, starting with a '+' optional)
-        if (!preg_match('/^\+?[0-9]{7,14}$/', $value)) {
-            $fail('The :attribute must be a valid mobile number.');
+        // Remove spaces and hyphens for digit count check
+        $normalized = preg_replace('/[\s\-–]+/', '', $value);
+
+        // Must start with '+', allow spaces/hyphens, and have 7-15 digits after '+'
+        if (!preg_match('/^\+[\d\s\-–]{7,20}$/', $value) || !preg_match('/^\+\d{7,15}$/', $normalized)) {
+            $fail('Enter a valid mobile number with country code, starting with + and 7-15 digits.');
         }
     }
-
 }
