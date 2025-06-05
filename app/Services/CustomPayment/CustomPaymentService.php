@@ -395,7 +395,7 @@ class CustomPaymentService
 
                         const input = document.createElement('input');
                         input.type = 'hidden';
-                        input.name = 'razorpay_payment_id';
+                        input.name = 'onsite_payment_id';
                         input.value = response.razorpay_payment_id;
                         form.appendChild(input);
 

@@ -213,7 +213,7 @@ class CustomPaymentController extends Controller
     public function processOnSiteCustomPayment(Request $request)
     {
         $sessionKey = $request['session_key'];
-        if (!$request->has('razorpay_payment_id')) {
+        if (!$request->has('onsite_payment_id')) {
             // User cancelled or payment failed
             Session::forget($sessionKey);
             Session::forget("{$sessionKey}_refresh");
@@ -231,7 +231,7 @@ class CustomPaymentController extends Controller
             $cancelData = Session::pull("{$sessionKey}_fail");
             return view('custom-payment.cancel', $cancelData);
         }
-        Session::put("{$paymentType}_{$booking->payment_flag}", $request['razorpay_payment_id']);
+        Session::put("{$paymentType}_{$booking->payment_flag}", $request['onsite_payment_id']);
         return redirect()->away($this->paymentService->processPayment($booking, $paymentType));
     }
 

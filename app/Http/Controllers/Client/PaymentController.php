@@ -40,9 +40,6 @@ class PaymentController extends Controller
             ]);
         }
         $booking->paying_due_amount = true;
-        if ($request->razorpay_payment_id) {
-            Session::put("booking_razor_pay_$booking->id", $request->razorpay_payment_id);
-        }
 
         // Onsite payments
         $onSitePayments = ['razor_pay'];
@@ -111,7 +108,7 @@ class PaymentController extends Controller
         $sessionData = Session::get($sessionKey);
         $booking = $sessionData['booking'] ?? null;
         $payment = $sessionData['payment'] ?? null;
-        if (!$request->has('razorpay_payment_id')) {
+        if (!$request->has('onsite_payment_id')) {
             // User cancelled or payment failed
             if ($payment) {
                 $payment->delete();
@@ -128,7 +125,7 @@ class PaymentController extends Controller
         if (!$paymentType || !$booking) {
             return view('frontend.payment.cancel', $cancelData);
         }
-        Session::put("{$paymentType}_{$booking->id}", $request['razorpay_payment_id']);
+        Session::put("{$paymentType}_{$booking->id}", $request['onsite_payment_id']);
         $payments = Payment::where('booking_id', $booking->id)->whereNot('id', $payment->id)->get();
         foreach ($payments as $payment) {
             $payment->delete();
