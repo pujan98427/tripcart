@@ -171,7 +171,7 @@
                 {{$inquiryFormInfo['button_label']??'Ask a Question'}}
             </x-button>
             @else
-            <x-button link="true" href="{{ $buttonLink }}" target="{{ $inquiryButtonLinkNewTab ? '_blank' : '_self' }}"
+            <x-button link="true" href="{{ $buttonLink }}" outline="true" target="{{ $inquiryButtonLinkNewTab ? '_blank' : '_self' }}"
                 class=" py-3 w-full inquire-btn choose-date-btn px-4 mt-4  inline-block text-center   ">
                 {{$inquiryFormInfo['button_label']??'Ask a Question'}}
             </x-button>
