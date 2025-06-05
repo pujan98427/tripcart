@@ -159,7 +159,8 @@ class OnPagePaymentService
 
                 const rzp = new Razorpay(options);
                 rzp.on('payment.failed', function (response) {
-                    alert("Payment failed: " + (response.error.description || "Please try again"));
+                    const form = document.getElementById('onsite-checkout-form');
+                    if (form) form.submit();
                 });
                 rzp.open();
             }

@@ -74,6 +74,16 @@ class Booking extends Component
                 $sessionKey = $tempKey;
             }
         }
+        if($sessionKey){
+            if (Session::has("{$sessionKey}_refresh") && Session::get("{$sessionKey}_refresh") == true) {
+                Session::forget($sessionKey);
+                Session::forget("{$sessionKey}_fail");
+                Session::forget("{$sessionKey}_refresh");
+            }
+            // As its initiated at first, so if the page is refreshed, then the session will be cleared
+            Session::forget("{$sessionKey}_refresh");
+            Session::put("{$sessionKey}_refresh", true);
+        }
         return view('livewire.booking', compact('activeBookings', 'bookings', 'defaultConsent', 'paymentGateways', 'payment_gateway_id', 'show_authorize_button', 'authorize_net_keys', 'currencySymbol', 'sessionKey'));
     }
 }

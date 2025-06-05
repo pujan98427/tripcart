@@ -236,6 +236,14 @@ class CheckoutController extends Controller
         }
         // Sending the session key and later on will be used to identify if the payment is onsite or not
         $sessionKey = OnPagePaymentService::getSessionKeyForOnsitePayment($agency->id);
+        if(Session::has("{$sessionKey}_refresh") && Session::get("{$sessionKey}_refresh") == true){
+            Session::forget($sessionKey);
+            Session::forget("{$sessionKey}_fail");
+            Session::forget("{$sessionKey}_refresh");
+        }
+        // As its initiated at first, so if the page is refreshed, then the session will be cleared
+        Session::forget("{$sessionKey}_refresh");
+        Session::put("{$sessionKey}_refresh", true);
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'currencySymbol', 'sessionKey'));
     }
 
@@ -452,6 +460,7 @@ class CheckoutController extends Controller
                 // Clear any previous session data
                 Session::forget($sessionKey);
                 Session::forget("{$sessionKey}_fail");
+                Session::forget("{$sessionKey}_refresh");
 
                 // Set new session data with expiry
                 Session::put($sessionKey, [
@@ -467,6 +476,9 @@ class CheckoutController extends Controller
                     'navigations' => $navigations,
                     'home' => $this->useAgencyHomePage($agency),
                 ], now()->addMinutes(5));
+
+                // To check if the page is refreshed or left in between while payment
+                Session::put("{$sessionKey}_refresh", false);
 
                 return redirect()->to($checkoutRoute);
             }
@@ -490,11 +502,13 @@ class CheckoutController extends Controller
         if(!$request->has('razorpay_payment_id')){
             // User cancelled or payment failed
             Session::forget($sessionKey);
+            Session::forget("{$sessionKey}_refresh");
             Session::forget($failSessionKey);
             return view('frontend.payment.cancel', $cancelData);
         }
         $sessionData = Session::get($sessionKey);
         Session::forget($sessionKey);
+        Session::forget("{$sessionKey}_refresh");
         Session::forget($failSessionKey);
         $paymentType = $sessionData['payment_type'] ?? null;
         $booking = $sessionData['booking'] ?? null;

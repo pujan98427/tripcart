@@ -68,6 +68,7 @@ class PaymentController extends Controller
                 // Clear any previous session data
                 Session::forget($sessionKey);
                 Session::forget("{$sessionKey}_fail");
+                Session::forget("{$sessionKey}_refresh");
 
                 // Set new session data with expiry
                 Session::put($sessionKey, [
@@ -84,6 +85,9 @@ class PaymentController extends Controller
                     'navigations' => $navigations,
                     'home' => $this->useAgencyHomePage($agency),
                 ], now()->addMinutes(5));
+
+                // To check if the page is refreshed or left in between while payment
+                Session::put("{$sessionKey}_refresh", false);
 
                 return redirect()->to($checkoutRoute);
             }
@@ -114,10 +118,12 @@ class PaymentController extends Controller
             }
             Session::forget($sessionKey);
             Session::forget($failSessionKey);
+            Session::forget("{$sessionKey}_refresh");
             return view('frontend.payment.cancel', $cancelData);
         }
         Session::forget($sessionKey);
         Session::forget($failSessionKey);
+        Session::forget("{$sessionKey}_refresh");
         $paymentType = $sessionData['payment_type'] ?? null;
         if (!$paymentType || !$booking) {
             return view('frontend.payment.cancel', $cancelData);

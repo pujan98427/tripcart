@@ -90,6 +90,15 @@ class CustomPaymentController extends Controller
 
             $sessionKey = $this->customPaymentService->getSessionKeyForOnsiteCustomPayment($paymentFlag);
 
+            if (Session::has("{$sessionKey}_refresh") && Session::get("{$sessionKey}_refresh") == true) {
+                Session::forget($sessionKey);
+                Session::forget("{$sessionKey}_fail");
+                Session::forget("{$sessionKey}_refresh");
+            }
+            // As its initiated at first, so if the page is refreshed, then the session will be cleared
+            Session::forget("{$sessionKey}_refresh");
+            Session::put("{$sessionKey}_refresh", true);
+            
             return view('frontend.custom-payments', compact('type', 'bookingDetail', 'paymentGateways', 'defaultConsent','show_authorize_button','authorize_net_keys', 'currencySymbol', 'paymentTitle', 'sessionKey'));
         }
         abort(404);
@@ -159,6 +168,7 @@ class CustomPaymentController extends Controller
                 // Clear any previous session data
                 Session::forget($sessionKey);
                 Session::forget("{$sessionKey}_fail");
+                Session::forget("{$sessionKey}_refresh");
 
                 // Set new session data with expiry
                 Session::put($sessionKey, [
@@ -177,6 +187,9 @@ class CustomPaymentController extends Controller
                     'home' => $this->useAgencyHomePage(),
                     'navigations' => $navigations
                 ], now()->addMinutes(10));
+
+                // To check if the page is refreshed or left in between while payment
+                Session::put("{$sessionKey}_refresh", false);
 
                 return redirect()->to(request()->url());
             }
@@ -203,6 +216,7 @@ class CustomPaymentController extends Controller
         if (!$request->has('razorpay_payment_id')) {
             // User cancelled or payment failed
             Session::forget($sessionKey);
+            Session::forget("{$sessionKey}_refresh");
             $cancelData = Session::pull("{$sessionKey}_fail");
             return view('custom-payment.cancel', $cancelData);
         }
@@ -210,6 +224,7 @@ class CustomPaymentController extends Controller
         $failSessionKey = "{$sessionKey}_fail";
         Session::forget($sessionKey);
         Session::forget($failSessionKey);
+        Session::forget("{$sessionKey}_refresh");
         $paymentType = $sessionData['payment_type'] ?? null;
         $booking = $sessionData['booking'] ?? null;
         if (!$paymentType || !$booking) {
