@@ -548,6 +548,7 @@
             elements.forEach((element) => {
                 const isRequired = element.hasAttribute('required');
                 const elementID = element.getAttribute('id');
+                const elementLabel = element.getAttribute('data-label')?element.getAttribute('data-label'):formatLabelFromId(elementID);
                 const tag = element.tagName.toLowerCase();
                 const type = element.getAttribute('type') ? element.getAttribute('type').toLowerCase() : '';
 
@@ -565,7 +566,7 @@
                                 hasErrors = true;
                                 handleError(
                                     element,
-                                    `The ${formatLabelFromId(elementID)} field is required.`,
+                                    `The ${elementLabel} field is required.`,
                                 );
                                 return;
                             } else {
@@ -578,7 +579,7 @@
                                     hasErrors = true;
                                     handleError(
                                         element,
-                                        `The ${formatLabelFromId(elementID)} field is required.`,
+                                        `The ${elementLabel} field is required.`,
                                     );
                                     return;
                                 } else {
@@ -591,7 +592,7 @@
                                 hasErrors = true;
                                 handleError(
                                     element,
-                                    `The ${formatLabelFromId(elementID)} field is required.`,
+                                    `The ${elementLabel} field is required.`,
                                 );
                                 return;
                             } else {
@@ -607,7 +608,7 @@
                             hasErrors = true;
                             handleError(
                                 element,
-                                `The ${formatLabelFromId(elementID)} field should be a valid phone number.`,
+                                `The ${elementLabel} field should be a valid phone number.`,
                             );
                             return;
                         }
@@ -616,7 +617,7 @@
                             hasErrors = true;
                             handleError(
                                 element,
-                                `The ${formatLabelFromId(elementID)} field should be a valid email address.`,
+                                `The ${elementLabel} field should be a valid email address.`,
                             );
                             return;
                         }
@@ -625,7 +626,7 @@
                             hasErrors = true;
                             handleError(
                                 element,
-                                `The ${formatLabelFromId(elementID)} field should be a valid number.`,
+                                `The ${elementLabel} field should be a valid number.`,
                             );
                             return;
                         }
@@ -637,7 +638,7 @@
                                 hasErrors = true;
                                 handleError(
                                     element,
-                                    `The ${formatLabelFromId(elementID)} field should be a valid date.`,
+                                    `The ${elementLabel} field should be a valid date.`,
                                 );
                                 return;
                             }
@@ -649,7 +650,7 @@
                         hasErrors = true;
                         handleError(
                             element,
-                            `The ${formatLabelFromId(elementID)} field should not contain numbers.`,
+                            `The ${elementLabel} field should not contain numbers.`,
                         );
                         return;
                     }
@@ -698,8 +699,11 @@
 
 
         function formatLabelFromId(id) {
+            if (typeof id !== 'string') return '';
+            // Replace underscores with dashes, but only if id is not null/undefined
+            const safeId = id.replace ? id.replace(/_/g, '-') : '';
             // Split the ID into parts using '-' as a delimiter
-            const parts = id.replaceAll('_', '-').split('-');
+            const parts = safeId.split('-');
             // Filter out parts that are not purely alphabetic (remove numbers and mixed)
             const filteredParts = parts.filter((part) => /^[A-Za-z]+$/.test(part));
             // Capitalize the first letter of each part and join them with a space
