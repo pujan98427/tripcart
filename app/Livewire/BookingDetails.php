@@ -128,7 +128,7 @@ class BookingDetails extends Component
             }
         }
 
-        $submitUrl = route('client.pay');
+        $submitUrl = secureURL(route('client.pay'));
         return view('livewire.booking-details', [
             'submitUrl' => $submitUrl,
             'sessionKey' => $sessionKey,
