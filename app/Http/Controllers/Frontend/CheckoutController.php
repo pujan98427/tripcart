@@ -181,7 +181,11 @@ class CheckoutController extends Controller
         $params = $request->all();
 
         if ($request->query('group_size_title')) {
-            $groupDiscount = $date->prices->first()->groupDiscounts->where('group_name', $request->query('group_size_title'))->first();
+            $groupDiscount = $date->prices->first()
+                ->groupDiscounts
+                ->where('is_active', 1)
+                ->where('group_name', $request->query('group_size_title'))
+                ->first();
             if (!$groupDiscount) {
                 if ($trip->prices->first()->has_group_discount) {
                     $groupDiscount = $trip->prices->first()->groupDiscounts->where('group_name', $request->query('group_size_title'))->first();
