@@ -528,7 +528,7 @@ class CheckoutController extends Controller
         $sessionKey = $request['session_key'];
         $failSessionKey = "{$sessionKey}_fail";
         $cancelData = Session::get($failSessionKey);
-        if(!$request->has('razorpay_payment_id')){
+        if(!$request->has('onsite_payment_id')){
             // User cancelled or payment failed
             Session::forget($sessionKey);
             Session::forget("{$sessionKey}_refresh");
@@ -544,7 +544,7 @@ class CheckoutController extends Controller
         if (!$paymentType || !$booking) {
             return view('frontend.payment.cancel', $cancelData);
         }
-        Session::put("{$paymentType}_{$booking->id}", $request['razorpay_payment_id']);
+        Session::put("{$paymentType}_{$booking->id}", $request['onsite_payment_id']);
         return redirect()->away($this->paymentService->processPayment($booking, $paymentType));
     }
 }
