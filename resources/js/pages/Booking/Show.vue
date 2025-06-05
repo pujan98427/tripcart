@@ -779,6 +779,10 @@ function copyToClipboard() {
                                                                                 :key="
                                                                                     option.label
                                                                                 "
+                                                                                :class="{
+                                                                                    'pointer-events-none cursor-pointer':
+                                                                                        !editable,
+                                                                                }"
                                                                             >
                                                                                 <CheckBox
                                                                                     :name="
