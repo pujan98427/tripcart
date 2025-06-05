@@ -463,7 +463,7 @@
             }
         }
         function validationCheck() {
-            let radioElementValidators = [];
+            let elementValidators = [];
             const container = document.getElementById('checkout-container');
 
             // Check if at least one traveller is selected
@@ -501,11 +501,11 @@
                 const validatorKey = element.hasAttribute('data-validator')
                     ? element.getAttribute('data-validator')
                     : element.getAttribute('id');
-                if(radioElementValidators.includes(validatorKey)){
+                if(elementValidators.includes(validatorKey)){
                     return;
                 }
-                if(element.type === 'radio'){
-                    radioElementValidators.push(validatorKey);
+                if(['radio','checkbox'].includes(element.type)){
+                    elementValidators.push(validatorKey);
                 }
                 const span = container.querySelector(
                     `span[data-for="${validatorKey}"]`,
@@ -574,19 +574,7 @@
                 if (elementID) {
                     // Handle required fields
                     if (isRequired) {
-                        if (type === 'checkbox') {
-                            if (!element.checked) {
-                                hasErrors = true;
-                                handleError(
-                                    element,
-                                    `The ${elementLabel} field is required.`,
-                                );
-                                return;
-                            } else {
-                                handleError(element);
-                            }
-                        } else if (type === 'radio') {
-                            // Only validate the first radio in the group
+                        if (['radio','checkbox'].includes(type)) {
                             if (element === container.querySelector(`input[name="${element.name}"]`)) {
                                 if (!isRadioOrCheckboxGroupChecked(element.name)) {
                                     hasErrors = true;
@@ -617,11 +605,20 @@
                     // Type-specific validation
                     let value = element.value.trim();
                     if (type === 'tel' || elementID.includes('phone')) {
-                        if (value && !/^\+?[0-9]{7,14}$/.test(value)) {
+                        // Remove spaces and hyphens for digit count check
+                        const normalized = value.replace(/[\s\-–]+/g, '');
+                        // Must start with '+', allow spaces/hyphens, and have 7-15 digits after '+'
+                        if (
+                            value &&
+                            (
+                                !/^\+[\d\s\-–]{7,20}$/.test(value) || // must start with +, allow spaces/hyphens, 7-20 chars
+                                !/^\+\d{7,15}$/.test(normalized)      // after removing spaces/hyphens, must be + and 7-15 digits
+                            )
+                        ) {
                             hasErrors = true;
                             handleError(
                                 element,
-                                `The ${elementLabel} field should be a valid phone number.`,
+                                `Enter a valid mobile number with country code, starting with + and 7-15 digits. Spaces and hyphens are allowed.`,
                             );
                             return;
                         }
