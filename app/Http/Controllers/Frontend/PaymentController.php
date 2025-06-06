@@ -78,7 +78,7 @@ class PaymentController extends Controller
 
         // Linking to the client dashboard's specific booking
         if ($payment && $payment->is_due_payment) {
-            $checkoutURI = route('client.dashboard') . "/?booking={$payment->booking->slug}";
+            $checkoutURI = secureURL(route('client.dashboard') . "/?booking={$payment->booking->slug}");
         }
 
         $message = 'Something went wrong.';
