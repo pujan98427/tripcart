@@ -9,7 +9,7 @@
     $animationDelay = $style_settings && $style_settings[3] && $style_settings[3]->value ? floatval($style_settings[3]->value) : 0;
     $cardAnimation = $style_settings && $style_settings[4] && $style_settings[4]->value ? $style_settings[4]->value : "none";
 @endphp
-<div class="m-[var(--section-spacing)] relative destination-section">
+<div class="m-[var(--section-spacing)] relative destination-section destination-default">
     @if (($layout_settings && $layout_settings[1] && $layout_settings[1]->value) || ($layout_settings && $layout_settings[2] && $layout_settings[2]->value))
         <div class="container-1320 mx-auto">
             @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)

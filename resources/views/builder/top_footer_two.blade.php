@@ -3,7 +3,7 @@
         {{ $style_settings[0]->value }}
     </style>
 @endif
-<div id="userBlockLayout-{{ $componentIndex }}" class=" footer m-[var(--section-spacing)] top-footer-img">
+<div id="userBlockLayout-{{ $componentIndex }}" class=" footer top-footer-two m-[var(--section-spacing)] top-footer-img">
     @if ($showImage)
         @if ($footerImage)
             <img loading="lazy" src="{{ \Agent::isMobile() && $footerImage->mobile_thumbnail ? $footerImage->mobile_thumbnail : $footerImage->path }}"

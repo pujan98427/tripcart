@@ -18,7 +18,7 @@
 @endphp
 <div
     id="userBlockLayout-{{ $componentIndex }}"
-    class="m-[var(--section-spacing)] relative tour-package-section"
+    class="m-[var(--section-spacing)] relative tour-package-section tour-package-default"
 >
     <div
         class="bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-8 md:py-24 relative"
