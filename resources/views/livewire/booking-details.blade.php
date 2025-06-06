@@ -365,7 +365,6 @@
                             @endif
                         </form>
                         <x-button type="button" @click="showAuthorizeNetForm" class="py-3 w-full px-4" id="Authorize-net" style="display: none;">{{ $translations['Pay Now'] ?? "Pay Now" }}</x-button>
-                        <x-button type="button" @click="showRazorPayForm" class="py-3 w-full px-4" id="Razor-pay" style="display: none;">{{ $translations['Pay Now'] ?? "Pay Now" }}</x-button>
                     </div>
                     <div class="fixed z-[99999] bg-base-100/50   inset-0  items-center justify-center hidden loader"
                          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="transform opacity-0 scale-95"

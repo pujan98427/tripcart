@@ -27,8 +27,10 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
     Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:1,2');
+    Route::get('/onsite-checkout', [CheckoutController::class, 'processOnSitePayment'])->name('onsite.checkout')->middleware('throttle:3,2');
     Route::post("/page-form", [PageController::class, 'pageForm'])->name('page.form')->middleware('throttle:1,1');
     Route::prefix('payments')->group(function () {
+        Route::get("/onsite-custom-checkout", [CustomPaymentController::class, 'processOnSiteCustomPayment'])->name('payments.onsite.custom.checkout')->middleware('throttle:3,2');
         Route::get("/{payment_flag}", [CustomPaymentController::class, 'payment'])->name('payments.custom');
         Route::post("/{payment_flag}", [CustomPaymentController::class, 'paymentStore'])->name('payments.custom.store')->middleware('throttle:1,1');
         Route::match(['get', 'post'], 'success/{payment_code}/{payment_flag}', [CustomPaymentController::class, 'success'])->name('payments.custom.success');
