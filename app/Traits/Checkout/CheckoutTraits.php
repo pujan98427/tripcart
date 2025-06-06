@@ -47,7 +47,7 @@ trait CheckoutTraits
         $count = $this->travellerDetail[$categoryId];
 
         foreach ($prices as $price) {
-            if ($price->trip_price_category_id !== $categoryId || $price->groupDiscounts->isEmpty()) {
+            if ($price->trip_price_category_id !== $categoryId || $price->groupDiscounts->where('is_active', 1)->isEmpty()) {
                 continue;
             }
 

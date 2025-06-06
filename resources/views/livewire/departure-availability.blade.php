@@ -49,7 +49,7 @@
                 </select>
 
 {{--                group size selector--}}
-                <template x-if="groupSizeTitles.length > 1">
+                <template x-if="groupSizeTitles.length > 1 && showGroupSizeHandler">
                     <div
                         class="lg:mt-9 mb-7 py-1 sticky px-1 top-[46px] space-y-2 z-10 bg-white space-x-2"
                     >
@@ -75,7 +75,7 @@
                 </template>
 {{--                end group size selector--}}
 
-                <div class="flex flex-col gap-7 lg:gap-10 booking-container">
+                <div class="flex flex-col gap-7 lg:gap-10 booking-container" :class="!showGroupSizeHandler ? 'mt-7 lg:mt-14' : ''">
                     <template
                         x-for="(date, index) in dates.dates[selectedIndex]"
                         :key="index"
@@ -273,7 +273,7 @@
                                                     <span
                                                         class="break-normal"
                                                         x-text="
-                                                            (getDatePrice(date).group_discount_type == 'group_range_discount'
+                                                            ((getDatePrice(date).group_discount_type == 'group_range_discount' || getDatePrice(date).group_size_details.length == 0)
                                                                 ? getPriceWithCurrency(getDatePrice(date).selling)
                                                                 : getPriceWithCurrency(getDatePrice(date)?.group_size_details[
                                                                       groupSizeTitles[selectedGroupSizeIndex]?.group_name
@@ -426,12 +426,23 @@
             datePrice: null,
             prevIndex: null,
             showConfirmationBox: false,
+            showGroupSizeHandler: true,
             shouldShowCustomBooking: @json($show_custom_booking_link),
             init() {
                 this.dates.selectors[this.selectedIndex].current = true;
+                // Check if all group_size_details are empty arrays
+                const allGroupSizeEmpty = this.dates.dates[this.selectedIndex].every(
+                    d => Array.isArray(d.price.group_size_details) && d.price.group_size_details.length === 0
+                );
+                this.showGroupSizeHandler = !allGroupSizeEmpty;
             },
             toggleHandler(index) {
                 //for desktop
+                // Check if all group_size_details are empty arrays
+                const allGroupSizeEmpty = this.dates.dates[index].every(
+                    d => Array.isArray(d.price.group_size_details) && d.price.group_size_details.length === 0
+                );
+                this.showGroupSizeHandler = !allGroupSizeEmpty;
                 this.shouldShowCustomBooking = true;
                 this.dates.selectors[this.selectedIndex].current = false;
                 this.dates.selectors[index].current = true;
@@ -447,8 +458,8 @@
                 this.selectedGroupSizeIndex = index;
             },
             matchesSelectedGroupSize(date) {
-                // Check if there are multiple group sizes available
-                if (this.groupSizeTitles.length > 0) {
+                // Check if there are multiple group sizes available and if the date has group size details
+                if ((this.groupSizeTitles.length > 0) && date?.price?.group_size_details.length > 0) {
                     // Get the group size titles from the date's price details
                     let groupSizeTitles = Object.keys(date?.price?.group_size_details);
                     // Check if the selected group size is included in the date's group size titles
