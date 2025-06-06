@@ -229,7 +229,7 @@ onBeforeMount(async () => {
         <AsideMenu />
         <main class="bg-white min-h-full overflow-hidden">
             <section class="pl-[282px]">
-                <div class="max-w-[1139px] p-8 bg-white mx-auto">
+                <div class="max-w-[1139px] p-8 pr-16 laptop-md:pr-20 bg-white mx-auto">
                     <h2 class="text-3xl text-base-90">Miscellaneous Settings</h2>
                     <div
                         class="border-t border-base-30 mx-[calc(50%_-_50vw)] w-screen my-6"
