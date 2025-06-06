@@ -64,7 +64,7 @@ class PaymentController extends Controller
     public function cancel(Request $request, $paymentId): View
     {
         $paymentId = $this->decodePaymentId($paymentId);
-        $payment = Payment::where('id', $paymentId)->firstOrFail();
+        $payment = Payment::with('booking')->where('id', $paymentId)->firstOrFail();
 
         if ($payment->paymentGateway->type->value == PaymentGatewayType::NABIL_BANK->value) {
             //Log the response
@@ -75,6 +75,11 @@ class PaymentController extends Controller
             'trip' => $payment->booking->user->seo->trip,
             'slug' => $payment->booking->trip->slug
         ]);
+
+        // Linking to the client dashboard's specific booking
+        if ($payment && $payment->is_due_payment) {
+            $checkoutURI = route('client.dashboard') . "/?booking={$payment->booking->slug}";
+        }
 
         $message = 'Something went wrong.';
         if ($payment->booking && $payment->booking->user->agency->domain !== $domain) {
