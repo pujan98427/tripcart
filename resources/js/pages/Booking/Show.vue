@@ -28,6 +28,8 @@ import AlertBox from "@/components/AlertBox.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import { CheckIcon } from "@heroicons/vue/20/solid";
 import CopySvg from "@/svgs/CopySvg.vue";
+import RadioToggle from "@/components/RadioToggle.vue";
+import CheckBox from "@/components/CheckBox.vue";
 
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
@@ -727,6 +729,83 @@ function copyToClipboard() {
                                                                                class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
                                                                                v-model="traveller[field.name]"
                                                                            ></textarea>
+                                                                       </template>
+                                                                       <template v-else-if="field.type === 'radio'">
+                                                                        <ul
+                                                                            class="space-y-2 mt-1.5"
+                                                                            
+                                                                        >
+                                                                            <li
+                                                                                v-for="option in field.options"
+                                                                                :key="
+                                                                                    option.value
+                                                                                "
+                                                                            >
+                                                                                <RadioToggle
+                                                                                    :modelValue="traveller[field.name]"
+                                                                                    @update:modelValue="
+                                                                                        (val) => {
+                                                                                            traveller[field.name] = val;
+                                                                                        }
+                                                                                    "
+                                                                                    :label="
+                                                                                        option.label
+                                                                                    "
+                                                                                    cssClass="!font-normal  !text-base-80"
+                                                                                    :value="
+                                                                                        option.label
+                                                                                    "
+                                                                                    :checked="traveller[field.name] === option.label"
+                                                                                    :name="
+                                                                                        field.name ??
+                                                                                        'no-name'
+                                                                                    "
+                                                                                    :disabled="!editable"
+                                                                                    :class="{
+                                                                                        'opacity-50 ':
+                                                                                            field.disable,
+                                                                                    }"
+                                                                                />
+                                                                            </li>
+                                                                        </ul>
+                                                                       </template>
+                                                                       <template v-else-if="field.type === 'checkbox'">
+                                                                        <ul
+                                                                            class="space-y-2 mt-1.5"
+                                                                            
+                                                                        >
+                                                                            <li
+                                                                                v-for="option in field.options"
+                                                                                :key="
+                                                                                    option.label
+                                                                                "
+                                                                                :class="{
+                                                                                    'pointer-events-none cursor-pointer':
+                                                                                        !editable,
+                                                                                }"
+                                                                            >
+                                                                                <CheckBox
+                                                                                    :name="
+                                                                                        field.name ??
+                                                                                        'no-name'
+                                                                                    "
+                                                                                    :label="
+                                                                                        option.label
+                                                                                    "
+                                                                                    :disabled="!editable"
+                                                                                    :checked="field.value.includes(option.label)"
+                                                                                    cssClass="font-normal  text-base-80"
+                                                                                    :value="
+                                                                                        option.label
+                                                                                    "
+                                                                                    :class="{
+                                                                                        'opacity-50 ':
+                                                                                            field.disable,
+                                                                                    }"
+                                                                                    @click.prevent="field.value.includes(option.label) ? field.value.splice(field.value.indexOf(option.label), 1) : field.value.push(option.label); traveller[field.name] = field.value;"
+                                                                                />
+                                                                            </li>
+                                                                        </ul>
                                                                        </template>
            
                                                                        <ValidationError

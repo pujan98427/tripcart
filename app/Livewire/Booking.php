@@ -37,8 +37,8 @@ class Booking extends Component
                 $booking->due             = $agency->currency.round($booking->amount - $booking->paid_amount); // Add due attribute with agency currency
                 $booking->due_amount      = $booking->amount - $booking->paid_amount; // Add due_amount attribute
                 $booking->image           = $booking->trip->defaultImage?->image->image ? asset(DIRECTORY_SEPARATOR.'storage'.DIRECTORY_SEPARATOR.'tour-thumbnails'.DIRECTORY_SEPARATOR.$booking->trip->defaultImage?->image->image) : null ; // Add image attribute
-                $booking->travellers      = $booking->travellers->map(function ($traveller) {
-                    $traveller->date_of_birth = $traveller->dob->format('M d, Y');
+                $booking->travellers = $booking->travellers->map(function ($traveller) {
+                    $traveller->date_of_birth = $traveller->dob?->format('M d, Y');
                     return $traveller;
                 });
                 $booking->tripUrl         = url($seo['trip'].'/'.$booking->trip->slug);

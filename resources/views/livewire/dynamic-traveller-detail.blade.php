@@ -16,7 +16,7 @@
             }
         }
     </style>
-    @if ($isLoading)
+    @if ($isLoading && count($travellers) > 0)
         @include('components.checkout-loader')
     @else
         <div class="space-y-4 animate-pulse w-full" wire:loading>
@@ -218,11 +218,12 @@
                                                                      class="relative flex items-center rounded-full cursor-pointer"
                                                                  >
                                                                      <input
+                                                                        form="checkout-form"
                                                                          type="radio"
                                                                          id="{{ array_key_exists("name", $field) ? $field["name"] : 'radio' }}-{{ $traveller_index }}-{{ $option_index }}"
                                                                          data-validator="{{ array_key_exists("name", $field) ? $field["name"] : 'radio' }}-{{ $traveller_index }}"
                                                                          name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'radio' }}]"
-                                                                         value="{{str_replace(' ', '_', $option["label"])}}"
+                                                                         value="{{$option["label"]??''}}"
                                                                          data-label="{{ $field["label"]??'' }}"
                                                                          @if (isset($field['required']) && $field['required']) required @endif
                                                                          @if (isset($field['disable']) && $field['disable']) disabled @endif
@@ -254,11 +255,12 @@
                                                                      class="inline-flex items-center"
                                                                  >                                                                     
                                                                      <input
+                                                                        form="checkout-form"
                                                                          type="checkbox"
                                                                          id="{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}-{{ $traveller_index }}-{{ $option_index }}"
                                                                          data-validator="{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}-{{ $traveller_index }}"
-                                                                         name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}]"
-                                                                         value="{{str_replace(' ', '_', $option['label'])}}"
+                                                                         name="person[{{ $traveller_index }}][{{ array_key_exists("name", $field) ? $field["name"] : 'checkbox' }}][]"
+                                                                         value="{{$option['label']??''}}"
                                                                          data-label="{{ $field["label"]??'' }}"
                                                                          @if (isset($field['required']) && $field['required']) required @endif
                                                                          @if (isset($field['disable']) && $field['disable']) disabled @endif
