@@ -7,6 +7,7 @@ import TrendUpSvg from "@/svgs/TrendUpSvg.vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import EyeSvg from "@/svgs/EyeSvg.vue";
+import { useRouter } from "vue-router";
 import {
     fetchRecords,
     getBookingsAndRevenues,
@@ -21,7 +22,7 @@ import useAuthHelper from "@/composables/useAuthHelper";
 import SetupWidget from "@/components/SetupWidget.vue";
 import AlertBox from "@/components/AlertBox.vue";
 import EditorjsRender from "@/editorjs/EditorjsRender.vue";
-
+const router = useRouter();
 const { onEvent } = useEventBus();
 const { redirectIfAuthenticated } = useAuthHelper();
 const authStore = useAuthStore();
@@ -149,7 +150,7 @@ function closeModal(){
         <main class="flex h-full relative">
             <AsideMenu />
             <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
-                <div class="max-w-[1139px] p-8 mx-auto">
+                <div class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[92px] mx-auto">
                     <transition
                         enter-active-class="transition ease-out duration-100"
                         enter-from-class="transform opacity-0 scale-95"
@@ -199,7 +200,12 @@ function closeModal(){
                                     </svg>
                                 </span>
                                 Your free trial will expire in
-                                {{ authStore.user?.trial_remaining_days }} days.
+                                <span v-if="authStore.user?.trial_remaining_days > 0">
+                                    {{ authStore.user?.trial_remaining_days }} days.
+                                </span>
+                                <span v-else>
+                                    {{ authStore.user?.trial_ends_time }}.
+                                </span>
                                 <router-link
                                     :to="{ name: 'plans' }"
                                     class="text-alert-yellow font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"

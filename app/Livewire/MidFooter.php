@@ -53,8 +53,8 @@ class MidFooter extends Component
             $header_layout_settings = $header_settings?$header_settings[0]->layout_settings:null;
             if ($header_layout_settings) {
                 $headerSiteLogo = isset($header_layout_settings[0]->options->image->value->path) ? $header_layout_settings[0]->options->image->value->path : null;
-                $this->social_icons = isset($header_layout_settings[11]->value) ? $header_layout_settings[11]->value : [];
-                $this->social_icon_urls = isset($header_layout_settings[11]->url) ? $header_layout_settings[11]->url : [];
+                $this->social_icons = isset($header_layout_settings[12]->value) ? $header_layout_settings[12]->value : [];
+                $this->social_icon_urls = isset($header_layout_settings[12]->url) ? $header_layout_settings[12]->url : [];
             }
         }
             $userPageBlock = $agency ? UserPageBlock::query()

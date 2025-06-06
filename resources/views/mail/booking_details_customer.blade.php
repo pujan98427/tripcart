@@ -229,9 +229,8 @@
     </div>
 @endif
 <div class=" ">
-    <div class="border-b border-base-30 my-8"></div>
     @foreach ($booking->travellers as $traveller)
-        <p>
+        <p style="margin-top: 24px; padding-top: 16px; padding-bottom: 16px; border-top: 1px solid rgb(220, 223, 234, 1); border-bottom: 1px solid rgb(220, 223, 234, 1);">
             <strong class="text-tc_xl text-base-100">Traveller {{ $loop->iteration }}</strong>
             @if ($traveller->email || $loop->index === 0)
                 <span class="text-tc_xl">(Lead Traveller)</span>
@@ -239,49 +238,109 @@
                 <span class="text-tc_xl">({{ $traveller->category->label }})</span>
             @endif
         </p>
-        <div class="border-b border-base-30 mt-4 mb-6"></div>
-        <div class="flex">
-            <div class="w-2/4">
-                <div>
-                    <span class="text-base-70">Full Name:</span>
-                    <strong class="font-semibold block mt-2">
-                        {{ $traveller->honorific }}
-                        {{ $traveller->full_name }}
-                    </strong>
+        @if (! $traveller->is_dynamic_traveller)
+            <div class="flex mt-6">
+                <div class="w-2/4">
+                    @if (isset($traveller->honorific) || (isset($traveller->full_name) && !empty($traveller->full_name)))
+                        <div>
+                            <span class="text-base-70">Full Name:</span>
+                            <strong class="font-semibold block mt-2">
+                                {{ isset($traveller->honorific) ? $traveller->honorific : '' }}
+                                {{ isset($traveller->full_name) ? $traveller->full_name : '' }}
+                            </strong>
+                        </div>
+                    @endif
+                    @if (isset($traveller->phone) && $traveller->phone)
+                        <div class="mt-6">
+                            <span class="text-base-70">Phone:</span>
+                            <strong class="block mt-2">
+                                {{ $traveller->phone }}
+                            </strong>
+                        </div>
+                    @endif
+                    @if (isset($traveller->dob) && $traveller->dob)
+                        <div class="mt-6">
+                            <span class="text-base-70 mt-6">Date of Birth:</span>
+                            <strong class="block mt-2">
+                                {{ $traveller->dob->format('j M, Y') }}
+                            </strong>
+                        </div>
+                    @endif
                 </div>
-                @if ($traveller->phone)
-                    <div class="mt-6">
-                        <span class="text-base-70">Phone:</span>
-                        <strong class="block mt-2">
-                            {{ $traveller->phone }}
-                        </strong>
-                    </div>
+                @if (isset($traveller->email) || isset($traveller->nationality))
+                <div class="w-2/4">
+                    @if (isset($traveller->email) && $traveller->email)
+                        <div>
+                            <span class="text-base-70">Email Address:</span>
+                            <strong class="block mt-2">
+                                {{ $traveller->email }}
+                            </strong>
+                        </div>
+                    @endif
+                    @if (isset($traveller->nationality) && $traveller->nationality)
+                        <div class="mt-6">
+                            <span class="text-base-70">Nationality:</span>
+                            <strong class="block mt-2">
+                                {{ $traveller->nationality }}
+                            </strong>
+                        </div>
+                    @endif
+                </div>
                 @endif
-                <div class="mt-6">
-                    <span class="text-base-70 mt-6">Date of Birth:</span>
-                    <strong class="block mt-2">
-                        {{ $traveller->dob->format('j M, Y') }}
-                    </strong>
-                </div>
             </div>
-            <div class="w-2/4">
-                @if ($traveller->email)
-                    <div>
-                        <span class="text-base-70">Email Address:</span>
-                        <strong class="block mt-2">
-                            {{ $traveller->email }}
-                        </strong>
-                    </div>
-                @endif
-                <div class="mt-6">
-                    <span class="text-base-70">Nationality:</span>
-                    <strong class="block mt-2">
-                        {{ $traveller->nationality }}
-                    </strong>
-                </div>
-            </div>
-        </div>
-        <div class="border-b border-base-30 my-6"></div>
+        @else
+            @php
+                $flattenedFields = mapCustomTravellerInfo($traveller) ?? [];
+            @endphp
+            <table class="details-table" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                @for ($i = 0; $i < count($flattenedFields); $i += 2)
+                    <tr>
+                        <td width="50%" valign="bottom" style="padding-top: 16px;">
+                            @if ($flattenedFields[$i]["groupLabel"] && ($i === 0 || $flattenedFields[$i - 1]["groupLabel"] !== $flattenedFields[$i]["groupLabel"]))
+                                <div>
+                                    <span>
+                                        {{ $flattenedFields[$i]["groupLabel"] }}
+                                    </span>
+                                </div>
+                            @endif
+                            @if ($flattenedFields[$i]["label"])
+                                <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                    {{ $flattenedFields[$i]["label"] }}:
+                                </span>
+                            @endif
+                            <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                @php
+                                    $value = $flattenedFields[$i]["value"] ?? '';
+                                @endphp
+                                {{ is_array($value) ? implode(', ', $value) : $value }}
+                            </strong>
+                        </td>
+                        @if (isset($flattenedFields[$i + 1]))
+                            <td width="50%" valign="bottom" style="padding-top: 24px;">
+                                @if ($flattenedFields[$i + 1]["groupLabel"] && ($i + 1 === 0 || $flattenedFields[$i]["groupLabel"] !== $flattenedFields[$i + 1]["groupLabel"]))
+                                    <div>
+                                        <span>
+                                            {{ $flattenedFields[$i + 1]["groupLabel"] }}
+                                        </span>
+                                    </div>
+                                @endif
+                                @if ($flattenedFields[$i + 1]["label"])
+                                    <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                        {{ $flattenedFields[$i + 1]["label"] }}:
+                                    </span>
+                                @endif
+                                <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                    @php
+                                        $value = $flattenedFields[$i + 1]["value"] ?? '';
+                                    @endphp
+                                    {{ is_array($value) ? implode(', ', $value) : $value }}
+                                </strong>
+                            </td>
+                        @endif
+                    </tr>
+                @endfor
+            </table>
+        @endif
     @endforeach
 </div>
 @if ($booking->customer_note)

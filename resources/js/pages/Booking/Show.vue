@@ -28,6 +28,8 @@ import AlertBox from "@/components/AlertBox.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import { CheckIcon } from "@heroicons/vue/20/solid";
 import CopySvg from "@/svgs/CopySvg.vue";
+import RadioToggle from "@/components/RadioToggle.vue";
+import CheckBox from "@/components/CheckBox.vue";
 
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
@@ -51,7 +53,7 @@ const price_categories = ref<PriceCategories[]>([]);
 const isDeleting = ref(false);
 const payment_link = ref("");
 const isCopied = ref(false);
-
+const isDynamicTraveller = ref(false);
 const booking = ref<Booking>({
     booking_id: 0,
     package_name: "",
@@ -262,91 +264,11 @@ async function fetchBooking(): void {
         roundOffDiscount.value = response.data.data.round_off_discount;
         payment.value = (response.data.data.booking.payment?.id) ? response.data.data.booking.payment : response.data.data.booking.incompletepayment;
         payment_link.value = response.data.data.payment_link;
+        isDynamicTraveller.value = response?.data?.data?.is_dynamic_traveller??false;
     } catch (error) {
         toast.error(error.response.data.message);
     }
 }
-
-const addTraveller = (): void => {
-    booking.value.travelers.list.push({
-        leader: false,
-        honorific: "",
-        name: "",
-        first_name: "",
-        last_name: "",
-        email: "",
-        phone: "",
-        child: false,
-        adult: true,
-        dob: {
-            day: 0,
-            month: 0,
-            year: 0
-        },
-        country: "",
-        is_newly_added: true
-    });
-
-    //update total costs and no of traveller
-    booking.value.payment.total = add_ons.value
-        .map((add_on) => add_on.cost)
-        .reduce((acc, cost) => acc + cost, 0);
-
-    price_categories.value.forEach((category) => {
-        const group_discounts = booking.value.trip.group_discounts[category.id];
-        Object.entries(price_details.value).forEach((entry) => {
-            const [key, detail] = entry;
-            if (category.slug == "adult" && key == "adult") {
-                price_details.value[category.slug].quantity =
-                    booking.value.travelers.list.filter(
-                        (traveller) => traveller[key]
-                    ).length;
-
-                // adjust group discounts if available
-                if (
-                    group_discounts != undefined &&
-                    price_details.value[category.slug] != undefined
-                ) {
-                    group_discounts.forEach((discount) => {
-                        if (
-                            price_details.value[category.slug].quantity >=
-                            discount.min
-                        ) {
-                            detail.price = discount.price;
-                        }
-                    });
-                }
-
-                detail.cost = detail.quantity * detail.price;
-                booking.value.payment.total += detail.quantity * detail.price;
-            }
-            if (category.slug == "child" && key == "child") {
-                price_details.value[category.slug].quantity =
-                    booking.value.travelers.list.filter(
-                        (traveller) => traveller[key]
-                    ).length;
-
-                // adjust group discounts if available
-                if (
-                    group_discounts != undefined &&
-                    price_details.value[category.slug] != undefined
-                ) {
-                    group_discounts.forEach((discount) => {
-                        if (
-                            price_details.value[category.slug].quantity >=
-                            discount.min
-                        ) {
-                            detail.price = discount.price;
-                        }
-                    });
-                }
-
-                detail.cost = detail.quantity * detail.price;
-                booking.value.payment.total += detail.quantity * detail.price;
-            }
-        });
-    });
-};
 
 onMounted(() => {
     fetchBooking();
@@ -356,6 +278,7 @@ onMounted(() => {
 const updateBooking = (): void => {
     loading.value = true;
     let payload = {
+        is_dynamic_traveller: isDynamicTraveller.value,
         booking: booking.value,
         price_details: price_details.value
     };
@@ -692,7 +615,216 @@ function copyToClipboard() {
                                 </form>
                                 <!-- Traveller(s) Details -->
 
-                                <div class="mt-12">
+                                <div class="mt-12" v-if="isDynamicTraveller">
+                                    <h3 class="text-xl">Traveller(s) Details</h3>
+                                    <div class="border-b border-base-30 mt-4 mb-6"></div>
+                                    <div class="space-y-6">
+                                       
+                                        <template v-for="(traveller, index) in booking.travelers.list" :key="`traveller-section-${index}`">
+                                            
+                                            <div class="space-y-6">
+                                                <h4 class="mt-6 text-lg">
+                                                    Traveller {{ index + 1 }}
+                                                    <template v-if="!traveller.is_newly_added">
+                                                        {{ index === 0 ? "(Lead Traveller)" : (traveller.category ? `(${traveller.category})` : '') }}
+                                                    </template>
+                                                </h4>
+                                                <div class="space-y-6">
+                                                    <template v-for="(row, rowIndex) in traveller.additional_info" :key="`traveller-row-${index}-${rowIndex}`">
+                                                       <div class="">
+                                                           <div v-if="row.groupLabel" >
+                                                               <label class="font-semibold">
+                                                                   {{ row.groupLabel }} <span class="text-alert-red">*</span>
+                                                               </label>
+                                                           </div>
+                                                           <div class="flex gap-4 items-center ">
+                                                               <template v-for="(column, columnIndex) in row.columns" :key="`traveller-column-${index}-${rowIndex}-${columnIndex}`">
+                                                                   <div v-for="(field, fieldIndex) in column.fields" :key="fieldIndex" :class="field.class || 'flex-1'">
+                                                                       <label class="font-semibold block mb-3" v-if="field.label">
+                                                                           {{ field.label }} <span  v-if="field.required" class="text-alert-red">*</span>
+                                                                       </label>
+                                                                       <!-- Select Field -->
+           
+                                                                       <template v-if="field.type === 'select' ">
+                                                                           <v-select
+                                                                               v-model="traveller[field.name]"
+                                                                               :options="field.options"
+                                                                               class="min-w-[147px] nationality"
+                                                                               :label="field.options.label"
+                                                                               :reduce="option => option.value"
+                                                                               :disabled="!editable"
+                                                                           >
+                                                                               <template #no-options>
+                                                                                   <span>{{ field.placeholder }}</span>
+                                                                               </template>
+                                                                           </v-select>
+                                                                       </template>
+           
+                                                                       <!-- Text Field -->
+                                                                       <template v-else-if="field.type === 'text'">
+                                                                           <Input
+                                                                               :placeholder="field.placeholder"
+                                                                               type="text"
+                                                                               class="min-h-[56px]"
+                                                                               v-model="traveller[field.name]"
+                                                                               :readonly="!editable"
+                                                                           />
+                                                                       </template>
+           
+                                                                       <!-- Email Field -->
+                                                                       <template v-else-if="field.type === 'email'">
+                                                                           <Input
+                                                                               :placeholder="field.placeholder"
+                                                                               type="email"
+                                                                               class="min-h-[56px]"
+                                                                               v-model="traveller[field.name]"
+                                                                               :readonly="!editable"
+                                                                           />
+                                                                       </template>
+           
+                                                                       <!-- Telephone Field -->
+                                                                       <template v-else-if="field.type === 'tel'">
+                                                                           <Input
+                                                                               :placeholder="field.placeholder"
+                                                                               type="tel"
+                                                                               class="min-h-[56px]"
+                                                                               v-model="traveller[field.name]"
+                                                                               :readonly="!editable"
+                                                                           />
+                                                                       </template>
+           
+                                                                       <!-- Date Field -->
+                                                                       <template v-else-if="field.type === 'date'">
+                                                                           <vue-date-picker
+                                                                               :placeholder="field.label"
+                                                                               :enable-time-picker="false"
+                                                                               class="w-full dynamic-date-picker"
+                                                                               format="yyyy-MM-dd"
+                                                                               :readonly="!editable"
+                                                                               v-model="traveller[field.name]"
+                                                                           />
+                                                                       </template>
+           
+                                                                       <!-- Country Field -->
+                                                                       <template v-else-if="field.type === 'country'">
+                                                                           <v-select
+                                                                               v-model="traveller[field.name]"
+                                                                               :options="nationalities"
+                                                                               class="w-full nationality"
+                                                                               :disabled="!editable"
+                                                                           >
+                                                                               <template #no-options>
+                                                                                   <span>{{ field.placeholder }}</span>
+                                                                               </template>
+                                                                           </v-select>
+                                                                       </template>
+           
+                                                                       <!-- Textarea Field -->
+                                                                       <template v-else-if="field.type === 'textarea'">
+                                                                           <textarea
+                                                                               v-autoResize
+                                                                               rows="2"
+                                                                               :placeholder="field.placeholder"
+                                                                               :readonly="!editable"
+                                                                               class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
+                                                                               v-model="traveller[field.name]"
+                                                                           ></textarea>
+                                                                       </template>
+                                                                       <template v-else-if="field.type === 'radio'">
+                                                                        <ul
+                                                                            class="space-y-2 mt-1.5"
+                                                                            
+                                                                        >
+                                                                            <li
+                                                                                v-for="option in field.options"
+                                                                                :key="
+                                                                                    option.value
+                                                                                "
+                                                                            >
+                                                                                <RadioToggle
+                                                                                    :modelValue="traveller[field.name]"
+                                                                                    @update:modelValue="
+                                                                                        (val) => {
+                                                                                            traveller[field.name] = val;
+                                                                                        }
+                                                                                    "
+                                                                                    :label="
+                                                                                        option.label
+                                                                                    "
+                                                                                    cssClass="!font-normal  !text-base-80"
+                                                                                    :value="
+                                                                                        option.label
+                                                                                    "
+                                                                                    :checked="traveller[field.name] === option.label"
+                                                                                    :name="
+                                                                                        field.name ??
+                                                                                        'no-name'
+                                                                                    "
+                                                                                    :disabled="!editable"
+                                                                                    :class="{
+                                                                                        'opacity-50 ':
+                                                                                            field.disable,
+                                                                                    }"
+                                                                                />
+                                                                            </li>
+                                                                        </ul>
+                                                                       </template>
+                                                                       <template v-else-if="field.type === 'checkbox'">
+                                                                        <ul
+                                                                            class="space-y-2 mt-1.5"
+                                                                            
+                                                                        >
+                                                                            <li
+                                                                                v-for="option in field.options"
+                                                                                :key="
+                                                                                    option.label
+                                                                                "
+                                                                                :class="{
+                                                                                    'pointer-events-none cursor-pointer':
+                                                                                        !editable,
+                                                                                }"
+                                                                            >
+                                                                                <CheckBox
+                                                                                    :name="
+                                                                                        field.name ??
+                                                                                        'no-name'
+                                                                                    "
+                                                                                    :label="
+                                                                                        option.label
+                                                                                    "
+                                                                                    :disabled="!editable"
+                                                                                    :checked="field.value.includes(option.label)"
+                                                                                    cssClass="font-normal  text-base-80"
+                                                                                    :value="
+                                                                                        option.label
+                                                                                    "
+                                                                                    :class="{
+                                                                                        'opacity-50 ':
+                                                                                            field.disable,
+                                                                                    }"
+                                                                                    @click.prevent="field.value.includes(option.label) ? field.value.splice(field.value.indexOf(option.label), 1) : field.value.push(option.label); traveller[field.name] = field.value;"
+                                                                                />
+                                                                            </li>
+                                                                        </ul>
+                                                                       </template>
+           
+                                                                       <ValidationError
+                                                                           :errors="validationErrors[`booking.travelers.list.${index}.${field.name}`]"
+                                                                       />
+                                                                   </div>
+                                                               </template>
+                                                           </div>
+
+                                                       </div>
+                                                    </template>
+
+                                                </div>
+
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="mt-12" v-else>
                                     <h3 class="text-xl">Traveller(s) Details</h3>
                                     <div
                                         class="border-b border-base-30 mt-4 mb-6"
@@ -933,17 +1065,6 @@ function copyToClipboard() {
                                                 </div>
                                             </div>
                                         </template>
-                                        <!--                  <div class="" v-if="editable">-->
-                                        <!--                    <button-->
-                                        <!--                      @click="addTraveller"-->
-                                        <!--                      class="inline-flex items-center gap-1 border-b border-primary-100 text-sm font-normal text-primary-100 hover:text-primary-100/90 hover:pb-0.5"
-                                                        >-->
-                                        <!--                                            <span class="">-->
-                                        <!--                                                <AddSvg />-->
-                                        <!--                                            </span>-->
-                                        <!--                      Add New Traveller-->
-                                        <!--                    </button>-->
-                                        <!--                  </div>-->
                                     </div>
                                 </div>
 
@@ -1663,5 +1784,8 @@ function copyToClipboard() {
 }
 .payment-status .vs__dropdown-menu {
     @apply relative transition-all duration-300 ease-in-out;
+}
+.dynamic-date-picker .dp__input{
+    @apply h-14;
 }
 </style>

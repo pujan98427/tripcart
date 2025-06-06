@@ -9,7 +9,8 @@
 
     <div class="my-10 md:my-20">
         <div class="max-w-[547px] w-full px-4 rounded-lg mx-auto">
-            <h1 class="text-tc_2xl">Log into Your Account</h1>
+            <h1 class="text-tc_2xl">{{ $page_title }}</h1>
+            <p class="text-tc_sm mt-2">{{ $page_description }}</p>
             <div class="border-t border-[rgb(var(--base-color-20))] mt-4 mb-6"></div>
             <form class="" id="loginForm" method="POST">
                 @csrf

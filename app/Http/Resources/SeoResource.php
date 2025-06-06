@@ -40,7 +40,9 @@ class SeoResource extends JsonResource
 
             $data['detail_title']       = $seoDetail->title ?? null;
 //            $data['detail_description'] = $seoDetail->description ?? null;
-            $data['detail_description'] = json_decode($seoDetail->description ?? null, true);
+            $data['detail_description'] = request("seoPageTypeIdentifier") === "account" 
+                ? $seoDetail->description ?? null
+                : json_decode($seoDetail->description ?? null, true);
         }
 
         return $data;

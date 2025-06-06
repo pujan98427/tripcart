@@ -150,7 +150,7 @@ watch(
             class="pl-[282px] pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
         >
             <section class="relative">
-                <div class="max-w-[1200px] p-8 w-full mx-auto">
+                <div class="max-w-[1200px] p-8 pr-16 laptop-md:pr-[92px] w-full mx-auto">
                     <div class="flex justify-between mb-6">
                         <div class="inline-flex items-center gap-3">
                             <h1 class="text-3xl">Custom Payments</h1>

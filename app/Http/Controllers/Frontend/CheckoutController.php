@@ -7,9 +7,12 @@ use App\Enums\PaymentStatusType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreBookingRequest;
 use App\Models\Booking;
+use App\Models\Builder\CheckoutFormTraveler;
+use App\Models\Country;
 use App\Models\Coupon;
 use App\Models\CouponUseLog;
 use App\Models\ExtraService;
+use App\Models\Feature;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
 use App\Models\Trip;
@@ -248,7 +251,32 @@ class CheckoutController extends Controller
         // As its initiated at first, so if the page is refreshed, then the session will be cleared
         Session::forget("{$sessionKey}_refresh");
         Session::put("{$sessionKey}_refresh", true);
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'currencySymbol', 'sessionKey'));
+
+        $nationalities = Country::select('id', 'name')->get();
+        $travellerFormElements = $this->checkoutTravellerFormElements();
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys', 'checkoutMessage', 'isDepositBooking', 'coupon_count', 'sessionKey', 'currencySymbol', 'nationalities', 'travellerFormElements'));
+    }
+
+    public function checkoutTravellerFormElements()
+    {
+        $feature = Feature::select('custom_checkout')->filterByAgency()->first();
+        $leadTraveller = null;
+        $additionalTraveller = null;
+        if ($feature?->custom_checkout) {
+            $leadTraveller = CheckoutFormTraveler::agency()->leadTraveller()->select('status','form_fields')->first();
+            $additionalTraveller = CheckoutFormTraveler::agency()->additionalTraveller()->select('status','form_fields')->first();
+        }
+        $customCheckoutEnabled = $feature?->custom_checkout 
+            && ($leadTraveller && $leadTraveller->form_fields) 
+            && ($additionalTraveller && $additionalTraveller->form_fields);
+
+        return [
+            'custom_checkout_enabled' => (bool)$customCheckoutEnabled,
+            'lead_traveler_enabled' => $leadTraveller ? (bool)$leadTraveller->status : false,
+            'additional_traveler_enabled' => $additionalTraveller ? (bool)$additionalTraveller->status : false,
+            'lead_travelers' => $leadTraveller ? $leadTraveller->form_fields : null,
+            'additional_travelers' => $additionalTraveller ? $additionalTraveller->form_fields : null,
+        ];
     }
 
     public function store(StoreBookingRequest $request)
@@ -257,7 +285,7 @@ class CheckoutController extends Controller
         $navigations = agency()->navigationMenuProvider();
 
         $request->person = array_map(function ($item) {
-            $item['name'] = $item['firstName'] . ' ' . $item['lastName'];
+            $item['name'] = trim((isset($item['firstName']) ? $item['firstName'] : '') . ' ' . (isset($item['lastName']) ? $item['lastName'] : ''));
             return $item;
         }, $request->person);
 
@@ -430,7 +458,8 @@ class CheckoutController extends Controller
             $request->applied_coupon_value ?? null,
             $request->query('group_size_title') ?? null,
             $package->name ?? null,
-            $fullPaymentDiscount
+            $fullPaymentDiscount,
+            $request->travelerSize ?? null
         );
 
         if ($appliedCoupon) {

@@ -78,7 +78,7 @@ const saveCurrency = async () => {
         <main
             class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
         >
-            <section class="max-w-[1139px] p-8 bg-white mx-auto">
+            <section class="max-w-[1139px] p-8 pr-16 laptop-md:pr-20 bg-white mx-auto">
                 <h2 class="text-3xl text-base-90">Currency Setting Page</h2>
 
                 <div

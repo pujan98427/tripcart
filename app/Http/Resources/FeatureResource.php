@@ -40,6 +40,7 @@ class FeatureResource extends JsonResource
                 'social_sharing' => $this->is_social_sharing_enabled ?? true,
                 'reusable_blocks' => $this->is_reusable_blocks_enabled ?? false,
                 'jquery' => $this->is_jquery_enabled ?? false,
+                'custom_checkout' => $this->custom_checkout ?? false,
             ],
             'redirection' => $redirections ?? null,
             'custom_script' => [
