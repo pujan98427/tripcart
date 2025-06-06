@@ -31,7 +31,7 @@ class Payment extends ActionRequest
                 "paymentType" => 'CC',
                 "paymentCategory" => 'ECOM',
                 "mcpFlag" => 'N',
-                'request3dsFlag'=> 'Y',
+                'request3dsFlag'=> 'N',
                 "transactionAmount" => [
                     "amountText" => str_pad((string)(($amt == null ? 0 : $amt) * 100), 12, "0", STR_PAD_LEFT),
                     "currencyCode" => $curr,
@@ -40,7 +40,7 @@ class Payment extends ActionRequest
                 ],
                 "notificationURLs" => [
                     "confirmationURL" => $success_url,
-                    "failedURL" => $failed_url,
+                    "failedURL" => $cancel_url,
                     "cancellationURL" => $cancel_url,
                     "backendURL" => $backend_url
                 ],
