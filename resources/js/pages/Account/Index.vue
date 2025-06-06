@@ -186,7 +186,7 @@ const useAuth = useAuthStore();
         :class="{ 'pl-[265px]': useAuth.user?.is_subscribed || !useAuth.user?.is_trial_expired }"
     >
         <section class="flex-1 h-full relative">
-            <div class="max-w-[1139px] p-8 bg-white mx-auto">
+            <div class="max-w-[1139px] p-8  bg-white mx-auto">
                 <router-view />
             </div>
         </section>

@@ -184,7 +184,7 @@ const addNewBooking = () => {
         <main>
             <AsideMenu />
             <section class="pl-[282px]">
-                <div class="max-w-[1139px] p-8  pr-16 laptop-md:pr-[92px]bg-white mx-auto">
+                <div class="max-w-[1139px] p-8  pr-16 laptop-md:pr-[92px] bg-white mx-auto">
                     <div class=" mb-6">
                         <div class="flex justify-between items-center gap-4">
                             <h1 class="text-3xl">Booking Reports</h1>

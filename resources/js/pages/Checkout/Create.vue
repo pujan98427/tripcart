@@ -41,7 +41,7 @@ watch(travellerCategory, (newCategory) => {
         <Header />
         <AsideMenu />
         <main class="pl-[271px]">
-            <section class="max-w-[1139px] p-8 bg-white mx-auto">
+            <section class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[92px] bg-white mx-auto">
                 <div class="flex items-center justify-between">
                     <div class="">
                         <h2 class="text-3xl text-base-90">Checkout Form Editor</h2>
