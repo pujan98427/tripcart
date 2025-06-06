@@ -71,12 +71,16 @@
     </style>
 @endpush
 
-@section('content')
-    @livewire('header')
+@section("content")
+    @livewire("header")
 
     {{-- Image gallery Section --}}
-    <livewire:trip-gallery :galleries="$galleries" :slide_galleries="$slide_galleries" :counter="$agency->getValue('trip_gallery_layout')" />
-        @php
+    <livewire:trip-gallery
+        :galleries="$galleries"
+        :slide_galleries="$slide_galleries"
+        :counter="$agency->getValue('trip_gallery_layout')"
+    />
+    @php
         $hasTripDescription =
             $tripDescription !== "" &&
             $tripDescription !== '""' &&
@@ -87,7 +91,7 @@
     <div id="sticky-marker" class="h-0"></div>
 
     <div
-        class="fixed left-0 right-0 -top-[1px] z-[9999999] hidden shadow-8  bg-[rgb(var(--white-color))] pt-2   main-sticky-nav"
+        class="fixed left-0 right-0 -top-[1px] z-[9999999] hidden shadow-8 bg-[rgb(var(--white-color))] pt-2 main-sticky-nav"
         x-data="{ isSticky: false }"
         x-init="
             const marker = document.getElementById('sticky-marker')
@@ -111,10 +115,9 @@
         x-transition:leave-end="opacity-0 transform translate-y-full"
         x-cloak
     >
-     
-            <div class="container-1320 mx-auto overflow-hidden ">
-               <livewire:trip-detail-nav
-                   :trip="[
+        <div class="container-1320 mx-auto overflow-hidden">
+            <livewire:trip-detail-nav
+                :trip="[
                        'tripType' => $tripType,
                        'overview' => $hasTripDescription,
                        'itinerary' => $itineraries && count($itineraries) > 0 ? true : false,
@@ -126,16 +129,21 @@
                        'reviews' => $tripadvisor_reviews || $google_reviews || $trustpilot_reviews ? true : false,
                        'packages' => $packages && count($packages) && $tripType != 'single day' ? true : false,
                        ]"
-                   :tourTabs="$tourTabs"
-                   :customTourTabs="$customTourTabs"
-                   :main_trip_nav="true"
-               />
-            
-           </div>
-
-           
-        
+                :tourTabs="$tourTabs"
+                :customTourTabs="$customTourTabs"
+                :main_trip_nav="true"
+            />
+        </div>
     </div>
+
+    <div
+        x-data="{
+            modal: @json($errors->any()),
+            soldOutModal: @json($errors->any()),
+            toggleDate: false,
+            togglePackageDetail: false,
+        }"
+    >
         <div class="container-1320 mx-auto">
             <div class="mt-6">
                 @if ($breadcrumb_settings["enabled"])
@@ -184,7 +192,9 @@
                         </div>
                     </div>
 
-                    <div class="relative  page-container {{ isSocialSharingEnabled() ? 'lg:pl-10 laptop-xl:pl-0' : '' }}">
+                    <div
+                        class="relative page-container {{ isSocialSharingEnabled() ? "lg:pl-10 laptop-xl:pl-0" : "" }}"
+                    >
                         @foreach ($tourTabs as $tourTab)
                             @if ($tourTab["id"] == "overview")
                                 @if ($hasTripDescription)
