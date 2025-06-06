@@ -226,6 +226,7 @@ onMounted(() => {
                         document.execCommand('insertText', false, text);
                     });
                 }
+
             },
             onChange: () => {
                 if (props.pasteWithoutFormatting) {
@@ -235,6 +236,24 @@ onMounted(() => {
                         editorInstance.value.blocks.delete(blocks - 1);
                     }
                 }
+                // Handle paste event for the current block for paragraphs
+                // This replaces <strong> tags with <b> for consistency
+                // Prevents default paste behavior to avoid unwanted formatting from external sources.
+                // const currentBlockIndex = editorInstance.value.blocks.getCurrentBlockIndex();
+                // const block = editorInstance.value.blocks.getBlockByIndex(currentBlockIndex);
+                // if (block && block.holder && block.name === 'paragraph') {
+                //     block.holder.addEventListener('paste', (event) => {
+                //         event.preventDefault();
+                //         let html = event.clipboardData.getData('text/html');
+                //         if (html) {
+                //             html = html.replace(/<strong/gi, '<b').replace(/<\/strong>/gi, '</b>');
+                //             editorInstance.value.blocks.update(block.id, {
+                //                 ...block.data,
+                //                 text: html
+                //             });
+                //         }
+                //     });
+                // }
                 autoSave();
             },
         });
