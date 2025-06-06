@@ -59,15 +59,9 @@ const whatsAppInfo = ref({
     sticky: false,
 });
 
-const travelerLogin = ref({
-    detail_title: "Traveler Login",
-    detail_description: "Please log in if you've already made a booking. Your login details were emailed to you after your booking was confirmed.",
-});
 
-const travelerLoginErrors = ref({
-    title: [],
-    description: [],
-});
+
+
 
 const validationErrors = ref({
     "whatsAppInfo.name": [],
@@ -75,6 +69,7 @@ const validationErrors = ref({
     "whatsAppInfo.number": [],
     "whatsAppInfo.tagline": [],
     "whatsAppInfo.sticky": [],
+    "buttonLink": [],
 });
 
 const selectedImage = ref(null);
@@ -201,12 +196,19 @@ async function submitForm() {
                 "whatsAppInfo.number": [],
                 "whatsAppInfo.tagline": [],
                 "whatsAppInfo.sticky": [],
+                "buttonLink": [],
             };
         }
     } catch (e) {
         submitting.value = false;
         validationErrors.value = e.response.data.errors;
-        toast.error("Error submitting form");
+        
+        // Display all validation errors
+        const errorMessages = Object.values(e.response.data.errors).flat();
+        errorMessages.forEach(message => {
+            toast.error(message);
+        });
+        
     } finally {
         submitting.value = false;
     }
@@ -229,7 +231,7 @@ onBeforeMount(async () => {
         <AsideMenu />
         <main class="bg-white min-h-full overflow-hidden">
             <section class="pl-[282px]">
-                <div class="max-w-[1139px] p-8 bg-white mx-auto">
+                <div class="max-w-[1139px] p-8 pr-16 laptop-md:pr-20 bg-white mx-auto">
                     <h2 class="text-3xl text-base-90">Miscellaneous Settings</h2>
                     <div
                         class="border-t border-base-30 mx-[calc(50%_-_50vw)] w-screen my-6"

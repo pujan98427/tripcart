@@ -182,7 +182,7 @@ const cancelDelete = (): void => {
         <main
             class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
         >
-            <section class="max-w-[1139px] p-8 bg-white mx-auto">
+            <section class="max-w-[1139px] p-8 pr-16 laptop-md:pr-20 bg-white mx-auto">
                 <div class="">
                     <h2 class="text-3xl">Difficulty Level</h2>
                     <div
@@ -192,7 +192,7 @@ const cancelDelete = (): void => {
                         <TableLoader />
                     </div>
                     <div
-                        class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                        class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1380px]:overflow-x-auto max-[1380px]:overflow-y-hidden"
                         v-if="difficultyLevelDatas.length"
                     >
                         <table

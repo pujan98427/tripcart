@@ -303,7 +303,7 @@ function toggleSeoImageDialog(socialType) {
         <Header />
         <AsideMenu />
         <main class="pl-[282px] bg-white min-h-full overflow-hidden">
-            <section class="max-w-[1139px] p-8 bg-white mx-auto">
+            <section class="max-w-[1139px] p-8 pr-16 laptop-md:pr-20 bg-white mx-auto">
                 <div class="-mt-8" v-if="loading">
                     <TableLoader />
                 </div>

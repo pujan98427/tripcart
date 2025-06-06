@@ -90,7 +90,7 @@ onMounted(() => {
         <main>
             <AsideMenu />
             <section class="pl-[282px]">
-                <div class="max-w-[1169px] px-8 py-6 bg-white mx-auto">
+                <div class="max-w-[1169px] pl-8 pr-16 laptop-md:pr-[92px] py-6 bg-white mx-auto">
                     <div
                         class="flex flex-wrap gap-5 justify-between items-center mb-6"
                     >

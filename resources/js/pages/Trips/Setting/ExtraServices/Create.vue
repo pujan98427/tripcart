@@ -155,7 +155,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
         <main>
             <aside-menu />
             <section class="pl-[282px]">
-                <div class="max-w-[1139px] p-8 bg-white mx-auto">
+                <div class="max-w-[1139px] p-8 pr-16 laptop-md:pr-20 bg-white mx-auto">
                     <form @submit.prevent="createExtraService">
                         <div class="flex items-baseline justify-left">
                             <router-link :to="{ name: 'trip-extra-services' }" class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4">

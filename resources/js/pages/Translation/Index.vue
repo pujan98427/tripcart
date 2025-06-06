@@ -171,7 +171,7 @@ const updateTranslation = useDebounceFn(async (keyword) => {
         <main
             class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
         >
-            <section class="max-w-[1139px] p-8 bg-white mx-auto">
+            <section class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[92px] bg-white mx-auto">
                 <div class="-mt-6" v-if="pageloading">
                     <TableLoader />
                 </div>

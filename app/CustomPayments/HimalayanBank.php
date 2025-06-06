@@ -18,24 +18,33 @@ class HimalayanBank extends Payment
     public function processPayment(): string
     {
         $this->setConfig();
-        $payment  = $this->createPayment(PaymentStatusType::STARTED);
+        $payment  = $this->createPayment(PaymentStatusType::PENDING);
         $redirectUrls = $this->getPaymentUrls($payment);
         $currency        = BookingService::getCurrencyCode($this->booking, true);
         $amount          = $this->booking->deposit_amount ?: $this->booking->amount;
         SecurityData::$AccessToken = $this->config['apiKey'];
         SecurityData::$EncryptionKeyId = $this->config['encryptionKeyId'];
         $hblPayment = new HBLPayment();
-        $joseResponse = $hblPayment->ExecutePaymentNow(
-            $this,
-            $currency,
-            $amount,
-            $redirectUrls['success_url'],
-            $redirectUrls['fail_url'],
-            $redirectUrls['cancel_url'],
-            $redirectUrls['backend_url'],
-        );
-        $response_obj = json_decode($joseResponse);
-        return $response_obj->response->Data->paymentPage->paymentPageURL;
+        try {
+            $joseResponse = $hblPayment->ExecutePaymentNow(
+                $this->config['officeId'],
+                $this->config['merchantSigningPrivateKey'],
+                $this->config['merchantDecryptionPrivateKey'],
+                $this->config['pacoSigningPublicKey'],
+                $this->config['pacoEncryptionPublicKey'],
+                $currency,
+                $amount,
+                $redirectUrls['success_url'],
+                $redirectUrls['fail_url'],
+                $redirectUrls['cancel_url'],
+                $redirectUrls['backend_url'],
+            );
+            $response_obj = json_decode($joseResponse);
+            return $response_obj->response->Data->paymentPage->paymentPageURL;
+        } catch (\Exception $e) {
+            \Log::info($e->getMessage());
+            return $redirectUrls['fail_url'];
+        }
     }
     
     public function setConfig(): void
@@ -64,7 +73,7 @@ class HimalayanBank extends Payment
     {
         return [
             'success_url' => secureURL(route('payments.custom.success', ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag])),
-            'fail_url' => secureURL(route('payments.custom.declined', ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag])),
+            'fail_url' => secureURL(route('payments.custom.cancel', ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag])),
             'cancel_url'  => secureURL(route('payments.custom.cancel', ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag])),
             'backend_url' => secureURL(route('payments.custom.success', ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag])),
         ];

@@ -218,7 +218,7 @@ watchEffect(() => {
                 </div>
             </aside>
             <section class="pl-[282px] ">
-                <div class="max-w-[1139px] p-8 bg-white mx-auto ">
+                <div class="max-w-[1139px] p-8 pr-16 laptop-md:pr-20 bg-white mx-auto ">
                     <div v-if="customizeField">
                         <transition name="slide-anim">
                             <component

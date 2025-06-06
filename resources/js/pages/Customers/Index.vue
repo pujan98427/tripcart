@@ -117,7 +117,7 @@ watch(filters, (newValue) => {
         <main>
             <AsideMenu />
             <section class="pl-[282px]">
-                <div class="max-w-[1200px] p-8 bg-white mx-auto">
+                <div class="max-w-[1200px]  p-8 pr-16 laptop-md:pr-[92px] bg-white mx-auto">
                     <div class="flex justify-between items-center mb-6">
                         <div class="inline-flex items-center gap-3">
                             <h1 class="text-3xl">Customers</h1>
