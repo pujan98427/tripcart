@@ -12,7 +12,7 @@ const builderStore = useBuilderStore();
 interface PropsInterface {
     name: string;
     index: string | number;
-    userBlockId: number;
+    userBlockId: number;    
     layout_settings: Object;
     style_settings: Object;
 }
@@ -114,7 +114,7 @@ watch(props, () => {
         }
     </component>
     <div
-        class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer relative"
+        class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer mid-footer-one relative"
         v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image) || 
             (props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value) || 
             props.layout_settings && props.layout_settings[4] && props.layout_settings[4].features && props.layout_settings[4].features.length >0 ||

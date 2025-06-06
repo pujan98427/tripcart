@@ -146,7 +146,7 @@ const overlayComputed = computed(() => {
 
     <div
         aria-labelledby="hero-section"
-        class="mx-auto relative hero-section scroll-mt-12"
+        class="mx-auto relative hero-section hero-default scroll-mt-12"
         :alignment="styles.textAlignment"
     >
         <div class="relative overflow-hidden">

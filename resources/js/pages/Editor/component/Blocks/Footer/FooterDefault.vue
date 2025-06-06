@@ -64,7 +64,7 @@ onMounted(() => {
         {{ props.style_settings[1]?props.style_settings[1].value:'' }}
     </component>
     <!-- removed text color from below line -->
-    <footer class=" footer-section  border-t  border-white/[0.08]"
+    <footer class=" footer-section footer-default border-t  border-white/[0.08]"
     :style="`--footer-text-color:${props.style_settings[0] && props.style_settings[0].value ?hexToRgb(props.style_settings[0].value):'rgb(74, 85, 120)'}`"
     >
         <div class="bg-white   text-center md:text-left py-4   "

@@ -79,7 +79,7 @@ watch(props, () => {
         }
         {{ customStyle }}
     </component>
-    <div class="m-[var(--section-spacing)] relative about-section" :alignment="styles.imageAlignment">
+    <div class="m-[var(--section-spacing)] relative about-section about-one" :alignment="styles.imageAlignment">
         <div
             class="container-1320 mx-auto flex items-center gap-6 lg:gap-24 about-alignment"
         >

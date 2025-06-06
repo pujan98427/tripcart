@@ -285,7 +285,7 @@ const getPostsData = async () => {
     <component :is="'style'">
         {{ customStyle }}
     </component>
-    <div class="m-[var(--section-spacing)] relative blog-section">
+    <div class="m-[var(--section-spacing)] relative blog-section blog-default">
         <h2
             class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
             :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"

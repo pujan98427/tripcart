@@ -78,7 +78,7 @@ watch(props, () => {
         {{ customStyle }}
     </component>
     <div
-        class="m-[var(--section-spacing)] relative about-section"
+        class="m-[var(--section-spacing)] relative about-section about-default"
         :alignment="styles.imageAlignment"
     >
         <div

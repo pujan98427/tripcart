@@ -247,7 +247,7 @@ const getActivitiesData = async () => {
     <component :is="'style'">
         {{ customStyle }}
     </component>
-    <div  class="m-[var(--section-spacing)] relative activity-section">
+    <div  class="m-[var(--section-spacing)] relative activity-section activity-one">
         <div class="container-1320 mx-auto">
             <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto" 
                 :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"

@@ -135,7 +135,7 @@ watch( props, () => {
         }
         {{ props.style_settings[12]?props.style_settings[12].value:'' }}
     </component>
-    <header class="relative site-header">
+    <header class="relative site-header site-header-two">
         <div class="bg-[rgb(var(--topHeaderBackgroundColor))] header-section"
             v-if="siteLogo || siteTitle || siteTagline || (contactInfo || contactInfo[0].value)
                 || (socialIcons || socialIcons.length)

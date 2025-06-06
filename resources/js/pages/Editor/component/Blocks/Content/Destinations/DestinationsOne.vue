@@ -258,7 +258,7 @@ const getDestinationsData = async () => {
     <component :is="'style'">
         {{ props.style_settings[5] ? props.style_settings[5].value : "" }}
     </component>
-    <div class="m-[var(--section-spacing)] relative destination-section">
+    <div class="m-[var(--section-spacing)] relative destination-section destination-one">
         <h2
             class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
             :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"

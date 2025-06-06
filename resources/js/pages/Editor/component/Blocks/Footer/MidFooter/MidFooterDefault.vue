@@ -120,7 +120,7 @@ watch(
     </component>
 
     <div
-        class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer relative"
+        class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer mid-footer-default relative"
         v-if="
             (props.layout_settings &&
                 props.layout_settings[0] &&

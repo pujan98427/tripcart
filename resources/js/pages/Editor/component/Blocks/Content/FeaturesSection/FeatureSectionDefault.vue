@@ -85,7 +85,7 @@ watch(props, () => {
         }
         {{ customStyle }}
     </component>
-    <div class="mt-10 md:mt-24 relative feature-section">
+    <div class="mt-10 md:mt-24 relative feature-section feature-section-default">
         <h2
             class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
             :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"

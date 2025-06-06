@@ -135,7 +135,7 @@ watch( props, () => {
         }
         {{ props.style_settings[12]?props.style_settings[12].value:'' }}
     </component>
-    <header id="userBlockLayout-{{index }}" class="relative site-header" >
+    <header id="userBlockLayout-{{index }}" class="relative site-header site-header-default" >
         <div class="bg-[rgb(var(--topHeaderBackgroundColor))] header-section hidden md:block "
             :class="(buttonInfo && buttonInfo[1] && buttonInfo[1].value)? '':'py-3'"
             v-if="(contactInfo && contactInfo[0] && (contactInfo[0].value||contactInfo[1].value))
