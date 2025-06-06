@@ -33,17 +33,17 @@ class CheckoutHeader extends Component
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
         if ($layout_settings) {
-            $this->siteLogo = $layout_settings && $layout_settings[0]->options && $layout_settings[0]->options->image && $layout_settings[0]->options->image->value?$layout_settings[0]->options->image->value->path:null;
-            $this->siteLogoWidth = $layout_settings && $layout_settings[1]->value?$layout_settings[1]->value:'120';
-            $this->siteTitle = $layout_settings && $layout_settings[2]->value?$layout_settings[2]->value:null;
-            $this->siteTagline = $layout_settings && $layout_settings[3]->value?$layout_settings[3]->value:null;
-            $this->showSiteTitle = $layout_settings && $layout_settings[4]->value?$layout_settings[4]->value:false;
-            $this->showSiteTagline = $layout_settings && $layout_settings[5]->value?$layout_settings[5]->value:false;
-            $this->siteFavicon = $layout_settings && $layout_settings[7]->options && $layout_settings[7]->options->image && $layout_settings[7]->options->image->value?$layout_settings[7]->options->image->value->path:'/images/fav-icon.svg';
+            $this->siteLogo = isset($layout_settings[0]->options->image->value->path) ? $layout_settings[0]->options->image->value->path : null;
+            $this->siteLogoWidth = isset($layout_settings[1]->value) ? $layout_settings[1]->value : '120';
+            $this->siteTitle = isset($layout_settings[2]->value) ? $layout_settings[2]->value : null;
+            $this->siteTagline = isset($layout_settings[3]->value) ? $layout_settings[3]->value : null;
+            $this->showSiteTitle = isset($layout_settings[4]->value) ? $layout_settings[4]->value : false;
+            $this->showSiteTagline = isset($layout_settings[5]->value) ? $layout_settings[5]->value : false;
+            $this->siteFavicon = isset($layout_settings[7]->options->image->value->path) ? $layout_settings[7]->options->image->value->path : '/images/fav-icon.svg';
         }
         if ($style_settings) {
-            $this->siteTitleFont= $style_settings && $style_settings[0] && $style_settings[0]->options?$style_settings[0]->options->site_title_font->value.'px':'26px';
-            $this->siteTaglineFont= $style_settings && $style_settings[0] && $style_settings[0]->options?$style_settings[0]->options->site_tagline_font->value.'px':'14px';
+            $this->siteTitleFont = isset($style_settings[0]->options->site_title_font->value) ? $style_settings[0]->options->site_title_font->value . 'px' : '26px';
+            $this->siteTaglineFont = isset($style_settings[0]->options->site_tagline_font->value) ? $style_settings[0]->options->site_tagline_font->value . 'px' : '14px';
         }
         $this->componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock? $userPageBlock->id:'104812')));
     }

@@ -223,7 +223,7 @@ async function saveAllCategories() {
 
         <aside-menu />
         <main class="pl-[282px] bg-white min-h-full overflow-hidden">
-            <section class="max-w-[1139px] p-8 bg-white mx-auto">
+            <section class="max-w-[1139px] p-8 pr-16 laptop-md:pr-20 bg-white mx-auto">
                 <h2 class="text-3xl text-base-90">Price Category</h2>
                 <subdued> Add pricing categories for tours. </subdued>
                 <div

@@ -84,7 +84,7 @@ const confirmDelete = async (): Promise<void> => {
         <AsideMenu />
         <main class="bg-white min-h-full">
             <section class="pl-[282px] pb-8">
-                <div class="max-w-[1139px] pt-8 px-8 bg-white mx-auto" >
+                <div class="max-w-[1139px] pt-8 pl-8  pr-16 laptop-md:pr-[92px] bg-white mx-auto" >
                    
                     <div class="flex items-center justify-between gap-8">
                         
@@ -112,7 +112,7 @@ const confirmDelete = async (): Promise<void> => {
                 </div>
 
                 
-                <div class="max-w-[1139px] mx-auto px-8">
+                <div class="max-w-[1139px] mx-auto pl-8  pr-16 laptop-md:pr-[92px]">
                     <div class="border-t border-base-30 my-6"></div>
                     <div class="" v-if="loading">
                         <TableLoader />
