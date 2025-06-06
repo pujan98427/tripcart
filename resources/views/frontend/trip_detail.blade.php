@@ -891,7 +891,7 @@
                                                 name="blocks"
                                                 hidden
                                             >
-{{ $package->description }}</textarea
+                                            {{ $package->description }}</textarea
                                             >
                                         </div>
                                     </div>
