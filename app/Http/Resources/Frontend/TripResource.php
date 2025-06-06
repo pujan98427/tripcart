@@ -76,7 +76,7 @@ class TripResource extends JsonResource
                             });
 
                         // Only set pricing for default price category
-                        if ($price->trip_price_category_id  && $tripDefaultPrice->trip_price_category_id && ($price->trip_price_category_id == $tripDefaultPrice->trip_price_category_id)) {
+                        if ($price && $price->trip_price_category_id && $tripDefaultPrice && $tripDefaultPrice->trip_price_category_id &&   $price->trip_price_category_id == $tripDefaultPrice->trip_price_category_id) {
                             $multiPackagePricing[$packageSlug] = [
                                 'starting_price'      => $price->crossed_price ?? $price->selling_price,
                                 'discount_price'      => $price->selling_price,
