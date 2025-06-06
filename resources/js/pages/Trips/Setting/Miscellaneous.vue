@@ -59,15 +59,9 @@ const whatsAppInfo = ref({
     sticky: false,
 });
 
-const travelerLogin = ref({
-    detail_title: "Traveler Login",
-    detail_description: "Please log in if you've already made a booking. Your login details were emailed to you after your booking was confirmed.",
-});
 
-const travelerLoginErrors = ref({
-    title: [],
-    description: [],
-});
+
+
 
 const validationErrors = ref({
     "whatsAppInfo.name": [],
@@ -75,6 +69,7 @@ const validationErrors = ref({
     "whatsAppInfo.number": [],
     "whatsAppInfo.tagline": [],
     "whatsAppInfo.sticky": [],
+    "buttonLink": [],
 });
 
 const selectedImage = ref(null);
@@ -201,12 +196,19 @@ async function submitForm() {
                 "whatsAppInfo.number": [],
                 "whatsAppInfo.tagline": [],
                 "whatsAppInfo.sticky": [],
+                "buttonLink": [],
             };
         }
     } catch (e) {
         submitting.value = false;
         validationErrors.value = e.response.data.errors;
-        toast.error("Error submitting form");
+        
+        // Display all validation errors
+        const errorMessages = Object.values(e.response.data.errors).flat();
+        errorMessages.forEach(message => {
+            toast.error(message);
+        });
+        
     } finally {
         submitting.value = false;
     }

@@ -576,12 +576,12 @@ class AgencyController extends Controller
     }
     public function saveFormData($request, $agencyId, $formType, $className, $btnLabel, $btnLabelMobile=null, $selectedInquiryButton=null, $inquiryButtonLinkNewTab=null, $buttonLink=null)
     {
-
+       
         if ($request->has($formType) && !empty($request->$formType) && $customForm = CustomForm::where([
             'agency_id' => $agencyId,
             'slug' => $request->$formType['slug']
         ])->first()) {
-       
+           
             $className::updateOrCreate(
                 ['agency_id' => $agencyId],
                 ['custom_form_id' => $customForm->id,
