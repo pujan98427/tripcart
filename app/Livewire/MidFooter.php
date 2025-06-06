@@ -52,9 +52,9 @@ class MidFooter extends Component
             $header_settings = $headerPageBlock->settings?json_decode($headerPageBlock->settings):null;
             $header_layout_settings = $header_settings?$header_settings[0]->layout_settings:null;
             if ($header_layout_settings) {
-                $headerSiteLogo = $header_layout_settings && $header_layout_settings[0]->options && $header_layout_settings[0]->options->image && $header_layout_settings[0]->options->image->value?$header_layout_settings[0]->options->image->value->path:null;
-                $this->social_icons = $header_layout_settings && $header_layout_settings[11]->value?$header_layout_settings[11]->value:[];
-                $this->social_icon_urls = $header_layout_settings && $header_layout_settings[11]->url?$header_layout_settings[11]->url:[];
+                $headerSiteLogo = isset($header_layout_settings[0]->options->image->value->path) ? $header_layout_settings[0]->options->image->value->path : null;
+                $this->social_icons = isset($header_layout_settings[11]->value) ? $header_layout_settings[11]->value : [];
+                $this->social_icon_urls = isset($header_layout_settings[11]->url) ? $header_layout_settings[11]->url : [];
             }
         }
             $userPageBlock = $agency ? UserPageBlock::query()
@@ -64,7 +64,7 @@ class MidFooter extends Component
                     $query->where('identifier','like', '%mid_footer%');
                 })
                 ->first() : null;
-        
+
         $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'mid_footer_default';
         $settings = $userPageBlock && $userPageBlock->settings?json_decode($userPageBlock->settings):null;
         $this->layout_settings = $settings?$settings[0]->layout_settings:null;

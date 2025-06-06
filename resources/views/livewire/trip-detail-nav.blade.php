@@ -1,8 +1,5 @@
 <style>
-    .sticking {
-        background-color: rgba(65, 184, 131, 0.3);
-        box-shadow: 0 8px 12px 0 rgba(0, 0, 0, 0.3);
-    }
+    
 
     .one-page-nav .active {
         border-color: rgb(var(--primary-color-100));
@@ -10,13 +7,13 @@
     }
 </style>
 <ul
-    class="one-page-nav flex flex-wrap text-tc_sm items-center gap-9 border-b border-[rgb(var(--base-color-20))] max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto"
+    class="one-page-nav   text-tc_sm  gap-9  {{ $main_trip_nav ? 'whitespace-nowrap  space-x-9 snap-x snap-mandatory  overflow-auto small-v-scroll' : '' }} {{ $sub_trip_nav ? 'flex border-b border-[rgb(var(--base-color-20))] items-center max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto' : '' }}"
 >
     @foreach ($finalMenu as $menuName)
-        <li>
+        <li class="inline-block">
             <a
                 href="#{{ $menuName["id"] }}"
-                class="tripNav-item border-b-2 whitespace-nowrap px-1 max-[767px]:pt-2 pb-2 inline-block font-semibold text-[rgb(var(--base-color-70))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] border-white {{ $menuName["id"] === $currentSection ? "active" : "" }}"
+                class="tripNav-item border-b-2 whitespace-nowrap px-1  pb-2 inline-block font-semibold text-[rgb(var(--base-color-70))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] border-white {{ $menuName["id"] === $currentSection ? "active" : "" }}"
                 aria-label="{{ $menuName["name"] }}"
             >
                 {{ array_key_exists($menuName["name"], $translations) ? $translations[$menuName["name"]] : $menuName["name"] }}

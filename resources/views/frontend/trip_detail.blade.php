@@ -70,7 +70,66 @@
 
     {{-- Image gallery Section --}}
     <livewire:trip-gallery :galleries="$galleries" :slide_galleries="$slide_galleries" :counter="$agency->getValue('trip_gallery_layout')" />
+        @php
+        $hasTripDescription =
+            $tripDescription !== "" &&
+            $tripDescription !== '""' &&
+            $tripDescription !== null &&
+            $tripDescription !== "null";
+    @endphp
 
+    <div id="sticky-marker" class="h-0"></div>
+
+    <div
+        class="fixed left-0 right-0 -top-[1px] z-[9999999] hidden shadow-8  bg-[rgb(var(--white-color))] pt-2   main-sticky-nav"
+        x-data="{ isSticky: false }"
+        x-init="
+            const marker = document.getElementById('sticky-marker')
+            const observer = new IntersectionObserver(
+                ([entry]) => {
+                    isSticky = ! entry.isIntersecting
+                },
+                {
+                    threshold: 1,
+                    rootMargin: '1px 0px 0px 0px',
+                },
+            )
+            observer.observe(marker)
+        "
+        :class="{ 'opacity-100 visible block': isSticky, 'opacity-0 invisible hidden': !isSticky }"
+        x-transition:enter="transition-all duration-300 ease-in-out"
+        x-transition:enter-start="opacity-0 transform translate-y-full"
+        x-transition:enter-end="opacity-100 transform translate-y-0"
+        x-transition:leave="transition-all duration-300 ease-in-out"
+        x-transition:leave-start="opacity-100 transform translate-y-0"
+        x-transition:leave-end="opacity-0 transform translate-y-full"
+        x-cloak
+    >
+     
+            <div class="container-1320 mx-auto overflow-hidden ">
+               <livewire:trip-detail-nav
+                   :trip="[
+                       'tripType' => $tripType,
+                       'overview' => $hasTripDescription,
+                       'itinerary' => $itineraries && count($itineraries) > 0 ? true : false,
+                       'includeExclude' => $hasIncludeExcludes ? true : false,
+                       'availability' => $dates && count($dates['dates']) > 0 ? true : false,
+                       'faq' => $faqs && count($faqs) ? true : false,
+                       'map' => $map && ($map['iframe'] || $map['map_image']) ? true : false,
+                       'other_infos' => $other_info != 'null' && $other_info && json_decode($other_info)->blocks ? true : false,
+                       'reviews' => $tripadvisor_reviews || $google_reviews || $trustpilot_reviews ? true : false,
+                       'packages' => $packages && count($packages) && $tripType != 'single day' ? true : false,
+                       ]"
+                   :tourTabs="$tourTabs"
+                   :customTourTabs="$customTourTabs"
+                   :main_trip_nav="true"
+               />
+            
+           </div>
+
+           
+        
+    </div>
 
     <div x-data="{ modal: @json($errors->any()), soldOutModal: @json($errors->any()), toggleDate: false, togglePackageDetail: false }">
         <div class="container-1320 mx-auto">
@@ -96,7 +155,7 @@
                     </div>
 
                     <div class="relative  page-container {{ isSocialSharingEnabled() ? 'lg:pl-10 laptop-xl:pl-0' : '' }}">
-                        @php
+                        {{-- @php
                             $hasTripDescription =
                                 $tripDescription !== '' &&
                                 $tripDescription !== '""' &&
@@ -122,7 +181,7 @@
                                     $tripadvisor_reviews || $google_reviews || $trustpilot_reviews ? true : false,
                                 'packages' => $packages && count($packages) && $tripType != 'single day' ? true : false,
                             ]" :tourTabs="$tourTabs" :customTourTabs="$customTourTabs"/>
-                        </div>
+                        </div> --}}
                         @foreach ($tourTabs as $tourTab)
                             @if ($tourTab['id']=='overview')
                                 @if ($hasTripDescription)
