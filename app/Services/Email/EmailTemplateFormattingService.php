@@ -303,7 +303,6 @@ class EmailTemplateFormattingService
         }
         try {
             if ($userIntegration && $userIntegration->integration_type == 'other') {
-                \Log::info(config('mail.mailers.dynamic_smtp'));
                 $mailer = new Mailer(
                     'dynamic_smtp',
                     app('view'),
