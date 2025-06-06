@@ -79,8 +79,8 @@ class AgencySubscriptionResource extends JsonResource
      */
     private function getDaysRemaining(Carbon $expirationDate): int
     {
-        $daysRemaining = Carbon::now()->diffInDays($expirationDate);
-        return $expirationDate->isPast() ? $daysRemaining : $daysRemaining + 1;
+        $daysRemaining = Carbon::now()->startOfDay()->diffInDays($expirationDate);
+        return $expirationDate->isPast() ? $daysRemaining : $daysRemaining;
     }
 
     /**

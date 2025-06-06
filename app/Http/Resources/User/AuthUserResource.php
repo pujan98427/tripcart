@@ -90,6 +90,7 @@ class AuthUserResource extends JsonResource
         }
 
         $hasSubscription = $this->agencySubscriptions()->exists();
+        $subscription_remaining_days = 0;
         $subscription_ends_time = null;
         $subscription_remaining_milliseconds = null;
 
@@ -154,8 +155,9 @@ class AuthUserResource extends JsonResource
             'hide' => $this->toggleType(),
             'plansAndUsages' => agencyUsages($this->agency_id),
             'agencies' => AgencyResourceMin::collection($this->agencies),
-            'subscription_ends_time' => $subscription_ends_time,
             'subscription_remaining_milliseconds' => $subscription_remaining_milliseconds,
+            'subscription_remaining_days' => $subscription_remaining_days,
+            'subscription_ends_time' => $subscription_ends_time,
         ];
     }
 
