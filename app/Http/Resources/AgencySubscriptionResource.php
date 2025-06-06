@@ -29,11 +29,19 @@ class AgencySubscriptionResource extends JsonResource
         $features = $this->extractFeatures();
 
         $subscriptionType = str_contains($this->stripe_string, 'monthly') ? 'Monthly' : 'Annual';
+        $subscription_remaining_milliseconds = null;
+        $subscription_ends_time = null;
+        if (!$expirationDate->isPast() && $daysRemaining <= 1) {
+            $subscription_ends_time = Carbon::parse($this->expires_at)->diffForHumans();
+            $subscription_remaining_milliseconds = Carbon::parse($this->expires_at)->diffInMilliseconds(Carbon::now());
+        }
         return array_merge([
             'title' => $this->plan->title ?? '',
             'description' => $this->plan->description ?? '',
             'expires_at' => $this->expires_at,
             'is_expired' => $expirationDate->isPast(),
+            'subscription_ends_time' => $subscription_ends_time,
+            'subscription_remaining_milliseconds' => $subscription_remaining_milliseconds,
             'days' => $daysRemaining,
             'subscription_string' => $this->stripe_string,
             'amount' => $this->amount,
