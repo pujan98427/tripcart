@@ -16,7 +16,7 @@
                     aria-label="brand-logo"
                     class="inline-block flex-shrink-0 {{ $sticky_menu ? "" : "max-w-[var(--logoMaxWidth)]" }}"
                     href="{{ $show_link_logo ? $link_logo_url : $location }}"
-                    target="{{ $show_link_logo ? '_blank' : '_self' }}"
+                    target="{{ $show_link_logo && $link_logo_url ? '_blank' : '_self' }}"
                     {{ $show_link_logo ? 'rel="noopener noreferrer nofollow"' : '' }}
                 >
                     <img
@@ -36,7 +36,9 @@
                             <a
                                 class="{{ $sticky_menu ? "text-base-100" : "text-[rgb(var(--siteTitleColor))]" }} leading-none font-semibold  text-tc_3xl md:[font-size:var(--siteTitleFontSize)]"
                                 aria-label="link"
-                                href="{{ trailSlash($location) }}"
+                                href="{{ $show_link_logo ? $link_logo_url : trailSlash($location)  }}"
+                                target="{{ $show_link_logo && $link_logo_url ? '_blank' : '_self' }}"
+                                {{ $show_link_logo ? 'rel="noopener noreferrer nofollow"' : '' }}
                             >
                                 {{ $site_title }}
                             </a>
