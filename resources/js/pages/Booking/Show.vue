@@ -396,6 +396,13 @@ function copyToClipboard() {
     }
 }
 
+function isArrayAndIncludes(arr, val) {
+    return Array.isArray(arr) && arr.includes(val);
+}
+
+function ensureArray(obj) {
+    return Array.isArray(obj) ? obj : [];
+}
 </script>
 
 <template>
@@ -793,7 +800,7 @@ function copyToClipboard() {
                                                                                         option.label
                                                                                     "
                                                                                     :disabled="!editable"
-                                                                                    :checked="field.value.includes(option.label)"
+                                                                                    :checked="isArrayAndIncludes(field.value, option.label)"
                                                                                     cssClass="font-normal  text-base-80"
                                                                                     :value="
                                                                                         option.label
@@ -802,7 +809,18 @@ function copyToClipboard() {
                                                                                         'opacity-50 ':
                                                                                             field.disable,
                                                                                     }"
-                                                                                    @click.prevent="field.value.includes(option.label) ? field.value.splice(field.value.indexOf(option.label), 1) : field.value.push(option.label); traveller[field.name] = field.value;"
+                                                                                    @click.prevent="
+                                                                                        (() => {
+                                                                                            let arr = ensureArray(field.value);
+                                                                                            if (arr.includes(option.label)) {
+                                                                                                arr.splice(arr.indexOf(option.label), 1);
+                                                                                            } else {
+                                                                                                arr.push(option.label);
+                                                                                            }
+                                                                                            field.value = arr;
+                                                                                            traveller[field.name] = arr;
+                                                                                        })()
+                                                                                    "
                                                                                 />
                                                                             </li>
                                                                         </ul>
