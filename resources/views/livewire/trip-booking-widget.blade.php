@@ -365,7 +365,7 @@
         @endif
 
     </div>
-    <div class="max-lg:hidden sticky-point"></div>
+    <div class="max-lg:hidden  sticky-point"></div>
     @endif
 </div>
 @if(!blank($highlight))
