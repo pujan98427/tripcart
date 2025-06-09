@@ -246,7 +246,7 @@
         @foreach ($booking->travellers as $traveller)
             <tr>
                 <td colspan="2" style="padding-bottom: 8px; padding-top: 4px;" class="text-base">
-                <strong class="text-base">Traveler {{ $loop->iteration }}</strong>
+                <strong class="text-base">Traveller {{ $loop->iteration }}</strong>
                 @if ($traveller->email || $loop->index === 0)
                     <span>(Lead Traveller)</span>
                 @elseif($traveller->category && $traveller->category->label)
