@@ -76,7 +76,7 @@ class HimalayanBank extends Payment
             'success_url' => secureURL(route('payments.success', ['paymentId' => $encryptedOrderId])),
             'fail_url' => secureURL(route('payments.declined', ['paymentId' => $encryptedOrderId])),
             'cancel_url'  => secureURL(route('payments.cancel', ['paymentId' => $encryptedOrderId])),
-            'backend_url' => secureURL(route('payments.cancel', ['paymentId' => $encryptedOrderId])),
+            'backend_url' => secureURL(route('agency.home')),
         ];
     }
 
