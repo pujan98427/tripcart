@@ -206,14 +206,13 @@ class BookingController extends Controller
             $booking->note       = $request["booking"]["note"] ?? "";
             $booking->save();
 
-            $booking->travellers()->delete();
-
-            $booking->travellers()->createMany(collect($request["booking"]["travelers"]["list"])->map(function (
+            $travellersData = collect($request["booking"]["travelers"]["list"])->map(function (
                 $traveller, $key
             ) use ($request, $booking) {
 
                 if($request->has('is_dynamic_traveller') && $request->input('is_dynamic_traveller') == true){
                     return [
+                        'id' => $traveller['id'] ?? null,
                         'trip_price_category_id' => $traveller['trip_price_category_id'] ?? null,
                         'honorific' => $traveller['honorific'] ?? null,
                         'full_name' => (isset($traveller["firstName"]) ? $traveller["firstName"] : '') . " " . (isset($traveller["lastName"]) ? $traveller["lastName"] : ''),
@@ -227,13 +226,13 @@ class BookingController extends Controller
                             function($value) {
                                 return !is_null($value) && $value !== '';
                             }
-                        ),
-                        'form_info' => self::getFormInfo($traveller['traveller_type'], $booking->agency_id)
-                        ];
+                        )
+                    ];
                 }else{
                     $dob = $traveller["dob"];
                     
                     return [
+                        'id' => $traveller['id'] ?? null,
                         "honorific"   => $traveller["honorific"],
                         "full_name"   => $traveller["first_name"] . " " . $traveller["last_name"],
                         "email"       => $traveller["email"],
@@ -245,7 +244,17 @@ class BookingController extends Controller
                         "nationality" => $traveller["country"],
                     ];
                 }
-            })->toArray());
+            })->toArray();
+
+            foreach ($travellersData as $travellerData) {
+                $id = $travellerData['id'] ?? null;
+                $attributes = $travellerData;
+                unset($attributes['id']);
+                $booking->travellers()->updateOrCreate(
+                    ['id' => $id, 'booking_id' => $booking->id],
+                    $attributes
+                );
+            }
 
             // Handle payment status updates based on booking status changes
             $paymentStatus = match($requestStatus) {
