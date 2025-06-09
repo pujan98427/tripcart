@@ -661,10 +661,10 @@ function copyToClipboard() {
                                                                        </template>
            
                                                                        <!-- Text Field -->
-                                                                       <template v-else-if="field.type === 'text'">
+                                                                       <template v-else-if="['text', 'number'].includes(field.type)">
                                                                            <Input
                                                                                :placeholder="field.placeholder"
-                                                                               type="text"
+                                                                               :type="field.type === 'number' ? 'number' : 'text'"
                                                                                class="min-h-[56px]"
                                                                                v-model="traveller[field.name]"
                                                                                :readonly="!editable"
