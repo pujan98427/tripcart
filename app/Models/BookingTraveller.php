@@ -23,12 +23,14 @@ class BookingTraveller extends Model
         'dob',
         'nationality',
         'is_dynamic_traveller',
-        'other_info'
+        'other_info',
+        'form_info'
     ];
 
     protected $casts = [
         'dob' => 'datetime',
-        'other_info' => 'array'
+        'other_info' => 'array',
+        'form_info' => 'array'
     ];
 
     public function category(): HasOne

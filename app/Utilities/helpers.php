@@ -1319,19 +1319,15 @@ if (!function_exists('mapCustomTravellerInfo')) {
             return [];
         }
 
-        $travellerFields = match ($travellerType) {
-            'lead_traveller' => CheckoutFormTraveler::where(['agency_id' => $agencyID])->leadTraveller()->first(),
-            'additional_traveller' => CheckoutFormTraveler::where(['agency_id' => $agencyID])->additionalTraveller()->first(),
-            default => null,
-        };
+        $travellerFields = $travellerInfo['form_info'];
 
-        if (!$travellerFields || !$travellerFields->form_fields) {
+        if (!$travellerFields || empty($travellerFields)) {
             return [];
         }
 
         $flattenedFields = [];
 
-        foreach ($travellerFields->form_fields as $group) {
+        foreach ($travellerFields as $group) {
             $groupLabel = isset($group['groupLabel']) && !empty($group['groupLabel']) ? $group['groupLabel'] : null;
             if (empty($group['columns'])) {
                 continue;
@@ -1402,13 +1398,9 @@ if (!function_exists('mapTravellerFieldInfo')) {
         }
 
         // Fetch the correct form fields based on traveller type
-        $travellerFields = match ($travellerType) {
-            'lead_traveller' => CheckoutFormTraveler::where(['agency_id' => $agencyID])->leadTraveller()->first(),
-            'additional_traveller' => CheckoutFormTraveler::where(['agency_id' => $agencyID])->additionalTraveller()->first(),
-            default => null,
-        };
+        $travellerFields = $travellerInfo['form_info'];
 
-        if (!$travellerFields || empty($travellerFields->form_fields)) {
+        if (!$travellerFields || empty($travellerFields)) {
             return null;
         }
 
@@ -1416,7 +1408,7 @@ if (!function_exists('mapTravellerFieldInfo')) {
         // assigning to $nameWithValues[$fieldName] = ... only affects a local variable, not the parent scope.
         // To fix this, we need to use the 'use' keyword with '&$nameWithValues' to pass by reference.
 
-        $mappedFields = collect($travellerFields->form_fields)->map(function ($group) use ($traveller, $travellerInfo, &$nameWithValues) {
+        $mappedFields = collect($travellerFields)->map(function ($group) use ($traveller, $travellerInfo, &$nameWithValues) {
             if (empty($group['columns']) || !is_array($group['columns'])) {
                 return null;
             }

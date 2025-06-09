@@ -18,6 +18,7 @@ use App\Services\TripDate\DateService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use App\Models\Builder\CheckoutFormTraveler;
 
 class BookingService extends SetterService
 {
@@ -208,7 +209,8 @@ class BookingService extends SetterService
                             return !is_null($value) && $value !== '';
                         }),
                         ['traveller_type' => $key === 0 ? 'lead_traveller' : 'additional_traveller','agency_id' => $booking->agency_id]
-                    )
+                    ),
+                    'form_info' => self::getFormInfo($key === 0 ? 'lead_traveller' : 'additional_traveller', $booking->agency_id)
                 ]);
             } else {
                 BookingTraveller::create([
@@ -242,6 +244,23 @@ class BookingService extends SetterService
                 }
             }
         }
+    }
+
+    public static function getFormInfo($travellerType, $agencyID)
+    {
+        if (!in_array($travellerType, ['lead_traveller', 'additional_traveller'])) {
+            return null;
+        }
+
+        $query = CheckoutFormTraveler::where('agency_id', $agencyID);
+
+        $form = match ($travellerType) {
+            'lead_traveller' => $query->leadTraveller()->first(),
+            'additional_traveller' => $query->additionalTraveller()->first(),
+            default => null,
+        };
+
+        return $form?->form_fields ?? null;
     }
 
     public static function getCurrencyCode(Booking $booking, bool $isCodeInUpperCase)
