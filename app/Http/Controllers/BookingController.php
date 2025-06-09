@@ -227,7 +227,8 @@ class BookingController extends Controller
                             function($value) {
                                 return !is_null($value) && $value !== '';
                             }
-                        )
+                        ),
+                        'form_info' => self::getFormInfo($traveller['traveller_type'], $booking->agency_id)
                         ];
                 }else{
                     $dob = $traveller["dob"];
@@ -290,6 +291,23 @@ class BookingController extends Controller
         }
 
         return ApiResponse::success([], "Updated Successfully");
+    }
+
+    public static function getFormInfo($travellerType, $agencyID)
+    {
+        if (!in_array($travellerType, ['lead_traveller', 'additional_traveller'])) {
+            return null;
+        }
+
+        $query = CheckoutFormTraveler::where('agency_id', $agencyID);
+
+        $form = match ($travellerType) {
+            'lead_traveller' => $query->leadTraveller()->first(),
+            'additional_traveller' => $query->additionalTraveller()->first(),
+            default => null,
+        };
+
+        return $form?->form_fields ?? null;
     }
 
     public function markAsComplete(Request $request, $slug)
