@@ -351,11 +351,11 @@
                     {{ $booking->customer_note }}
                 </td>
             </tr>
+            <tr>
+                <td colspan="2" style="padding-top: 6px;">
+                    <hr class="border-base-30">
+                </td>
+            </tr>
         @endif
-        <tr>
-            <td colspan="2" style="padding-top: 6px;">
-                <hr class="border-base-30">
-            </td>
-        </tr>
     </tbody>
 </table>
