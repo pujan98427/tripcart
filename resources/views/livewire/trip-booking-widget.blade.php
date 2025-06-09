@@ -360,7 +360,7 @@
         @endif
 
     </div>
-    <div class="max-lg:hidden sticky-point"></div>
+    <div class="max-lg:hidden  sticky-point"></div>
     @endif
 </div>
 @if(!blank($highlight))
@@ -389,10 +389,10 @@
             // Access and update the Alpine.js state
             if(scrollY > stickyPointPosition){
                 // widgetState.setAttribute('x-data', `{ widgetSticky: true }`);
-                 document.querySelector('.Booking-widget-container .booking-widget').classList.add('sticky', 'top-6');
+                 document.querySelector('.Booking-widget-container .booking-widget').classList.add('sticky', 'top-20');
             }else{
                 // widgetState.setAttribute('x-data', `{ widgetSticky: false }`);
-                 document.querySelector('.Booking-widget-container .booking-widget').classList.remove('sticky', 'top-6');
+                 document.querySelector('.Booking-widget-container .booking-widget').classList.remove('sticky', 'top-20');
             }
 
         });
