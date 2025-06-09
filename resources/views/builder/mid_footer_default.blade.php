@@ -17,7 +17,7 @@
     ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0] && $layout_settings[11]->fields[0]->value) || ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1] && $layout_settings[11]->fields[1]->features) ||
     ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0] && $layout_settings[10]->fields[0]->value) || ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features) ||
     ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[1] && $layout_settings[9]->fields[1]->value && $layout_settings[9]->fields[0]->value==true) || ($social_icons && count($social_icons)>0))
-    <div id="userBlockLayout-{{ $componentIndex }}" class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer">
+    <div id="userBlockLayout-{{ $componentIndex }}" class="bg-[rgb(var(--footerBgColor))] mid-footer-default text-[rgb(var(--footerTextColor))] mid-footer">
         @if ($layout_settings || $style_settings)
             <div class="container-1320 mx-auto">
                 <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16 {{ $shouldApplyGridClass ? 'md:grid-cols-[400px,repeat(auto-fit,_minmax(180px,_1fr))]':'' }}">

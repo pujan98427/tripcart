@@ -181,7 +181,12 @@ const closeSubscriptionModal = () => {
                         }}
                     </p>
                     <p class="mt-2 text-base-60 text-sm" v-else>
-                        {{ activePlan.days }} days left
+                        <span v-if="activePlan.days > 1">
+                            {{ activePlan.days }} days left
+                        </span>
+                        <span v-else>
+                            {{ activePlan.subscription_ends_time.replace('from now', 'left') }}
+                        </span>
                     </p>
                 </div>
                 <div class="border-b border-base-30"></div>

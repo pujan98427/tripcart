@@ -9,7 +9,7 @@
     $animationDelay = $style_settings && $style_settings[3] && $style_settings[3]->value ? floatval($style_settings[3]->value) : 0;
     $cardAnimation = $style_settings && $style_settings[4] && $style_settings[4]->value ? $style_settings[4]->value : "none";
 @endphp
-<div class="m-[var(--section-spacing)] relative activity-section">
+<div class="m-[var(--section-spacing)] relative activity-section activity-default">
     <div class="container-1320 mx-auto">
         @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
             <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"

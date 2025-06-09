@@ -131,7 +131,7 @@ watch(
     </component>
 
     <div
-        class="html-block m-[var(--section-spacing)] md:mt-[var(--spacingTop)] mb-[var(--spacingBottom)]"
+        class="html-block html-block-default m-[var(--section-spacing)] md:mt-[var(--spacingTop)] mb-[var(--spacingBottom)]"
     >
         <div class="container-1320 mx-auto">
             <div

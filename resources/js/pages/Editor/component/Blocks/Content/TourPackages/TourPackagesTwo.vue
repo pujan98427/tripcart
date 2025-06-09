@@ -318,7 +318,7 @@ const customCss = computed(() => props.style_settings?.[7]?.value || '');
         --batchBackgroundColor:{{ styles.batchBackgroundColor }}; }
         {{ customCss }}
     </component>
-    <div class="m-[var(--section-spacing)] relative tour-package-section">
+    <div class="m-[var(--section-spacing)] relative tour-package-section tour-package-two">
         <div
             class="bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-8 md:py-24 relative"
         >

@@ -319,7 +319,7 @@ function showMoreDestinations(index) {
         }}; }
         {{ customCss }}
     </component>
-    <div class="m-[var(--section-spacing)] relative tour-package-section">
+    <div class="m-[var(--section-spacing)] relative tour-package-section tour-package-one">
         <div class="container-1320 mx-auto">
             <h2
                 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"

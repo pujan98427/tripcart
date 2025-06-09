@@ -6,7 +6,7 @@
 
 <div
     id="userBlockLayout-{{ $componentIndex }}"
-    class="footer m-[var(--section-spacing)] top-footer-img"
+    class="footer top-footer-default m-[var(--section-spacing)] top-footer-img"
 >
     @if ($showImage)
         @if ($footerImage)

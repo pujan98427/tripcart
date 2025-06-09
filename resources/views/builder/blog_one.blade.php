@@ -11,7 +11,7 @@
 @endphp
 <div
     id="userBlockLayout-{{ $componentIndex }}"
-    class="mt-10 md:mt-24 blog-section"
+    class="mt-10 md:mt-24 blog-section blog-one"
 >
     @if (($layout_settings && $layout_settings[0] && $layout_settings[0]->value) || ($layout_settings && $layout_settings[1] && $layout_settings[1]->value))
         <div class="container-1320 mx-auto">

@@ -62,7 +62,7 @@ watch(props, () => {
         }
         {{ customStyle }}
     </component>
-    <div class="m-[var(--section-spacing)] relative partner-section">
+    <div class="m-[var(--section-spacing)] relative partner-section partner-default">
         <div class="container-1320 mx-auto">
             <h2 class="text-center text-tc_sm relative before:content-[''] before:absolute before:top-[50%] before:-translate-y-[50%] before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0] section-title"
                 :class="[styles.animation !== 'none' ? `${styles.animation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
