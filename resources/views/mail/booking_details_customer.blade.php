@@ -101,7 +101,7 @@
             </tr>
         @endif
         <tr>
-            <td colspan="2" style="padding-bottom: 12px; padding-top: 6px;">
+            <td colspan="2" style="padding-bottom: 12px; padding-top: 4px;">
                 <table width="100%" cellpadding="0" cellspacing="0" style="background-color: rgba(17, 19, 34, 0.06);border-radius: 40px; font-size: 16px; padding: 8px 16px;">
                     <tr>
                         <td width="50%">
@@ -128,7 +128,7 @@
             </td>
         </tr>
         <tr>
-            <td valign="top" style="padding-bottom: 4px;">
+            <td valign="top" style="padding-bottom: 6px;">
                 Total:
             </td>
             <td valign="top" class="text-right" style="padding-bottom: 4px;">
@@ -326,7 +326,7 @@
                             @endif
                         </td>
                         <td valign="top" class="text-right" style="padding-bottom: 4px;">
-                            @php
+                            @php    
                                 $value = $field["value"] ?? '';
                             @endphp
                             <strong>{{ is_array($value) ? implode(', ', $value) : $value }}</strong>
@@ -342,20 +342,20 @@
         </tr>
         @if ($booking->customer_note)
             <tr>
-                <td colspan="2" style="padding-bottom: 12px;">
+                <td colspan="2" style="padding-bottom: 4px;">
                     <strong class="text-base">Special Requests/Comments</strong>
                 </td>
             </tr>
             <tr>
-                <td colspan="2" class="text-tc_xs">
+                <td colspan="2" class="text-tc_xs" style="padding-bottom: 12px;">
                     {{ $booking->customer_note }}
                 </td>
             </tr>
+            <tr>
+                <td colspan="2" style="padding-top: 6px;">
+                    <hr class="border-base-30">
+                </td>
+            </tr>
         @endif
-        <tr>
-            <td colspan="2" style="padding-top: 12px;">
-                <hr class="border-base-30">
-            </td>
-        </tr>
     </tbody>
 </table>
