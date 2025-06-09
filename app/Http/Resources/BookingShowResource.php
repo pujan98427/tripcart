@@ -64,6 +64,7 @@ class BookingShowResource extends JsonResource
                     $travelerData=[];
                     if(!$traveller->is_dynamic_traveller){
                         $travelerData=[
+                            'id'         => $traveller->id,
                             'honorific'  => !empty($traveller->honorific) ? $traveller->honorific : '',
                             'name'       => !empty($traveller->full_name) ? $traveller->full_name : '',
                             'first_name' => !empty($traveller->full_name) ? explode(' ', $traveller->full_name)[0] : '',
@@ -89,6 +90,7 @@ class BookingShowResource extends JsonResource
                         $nameWithValues = $travellerFieldInfo['nameWithValues'];
                     }
                     return $travelerData + $nameWithValues + [
+                        'id'         => $traveller->id,
                         'leader'     => isset($this->leadTraveller->id) && $this->leadTraveller->id == $traveller->id,
                         'trip_price_category_id' => $traveller->trip_price_category_id,
                         'additional_info' => $additionalInfo,
