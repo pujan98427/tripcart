@@ -80,6 +80,21 @@ const fetchPaymentGateways = async (): void => {
     try {
         const response = await getPaymentGateways();
         paymentGateways.value = response?.data?.data;
+        // Update the credential_fields to the correct order of retrieving the credentials of Himalayan Bank
+        const orderedArray = [
+            'officeId',
+            'pacoSigningPublicKey',
+            'pacoEncryptionPublicKey',
+            'encryptionKeyId',
+            'merchantSigningPrivateKey',
+            'merchantDecryptionPrivateKey',
+            'apikey'
+        ];
+        paymentGateways.value.map((gateway) => {
+            if(gateway.type == 'himalayan_bank'){
+                gateway.credential_fields = orderedArray.map(fieldName => gateway.credential_fields.find(field => field.field_name === fieldName))
+            }
+        });
     } catch (error) {
         toast.error(error.response.data.message);
     } finally {
@@ -119,6 +134,17 @@ const navigation = ref([
     { label: "Settings", key: "settings" },
     { label: "Booking Fee", key: "booking-fee" },
 ]);
+
+// Tooltips for the credential fields of Himalayan Bank
+const credentialFieldTooltips = ref({
+    officeId: "This will be provided to you by Himalayan Bank.",
+    pacoSigningPublicKey: "This will be provided to you by Himalayan Bank.",
+    pacoEncryptionPublicKey: "This will be provided to you by Himalayan Bank.",
+    apikey: "Himalayan Bank will provide you with the API Key once you submit the Merchant Signing Public Key and Merchant Decryption Public Key.",
+    merchantSigningPrivateKey: "Copy the Merchant Signing Private Key from the site where you generated the RSA key pairs and paste here.",
+    merchantDecryptionPrivateKey: "Copy the Merchant Decryption Private Key from the site where you generated the RSA key pair and paste here.",
+    encryptionKeyId: "This will be provided to you by Himalayan Bank.",
+});
 
 const requestPaymentGateway = ref(false);
 
@@ -574,6 +600,12 @@ function selectThisImage(image, socialType = null) {
                                 for="email_address"
                                 >{{ credential.label }}</label
                             >
+                            <span v-if="gateway.type == 'himalayan_bank'" class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2">
+                                <HelpToolSvg />
+                                <ToolTip class="!z-[999999]" :leftMode="true">
+                                    {{ credentialFieldTooltips[credential.field_name] }}
+                                </ToolTip>
+                            </span>
                         </div>
                         <div class="flex-1">
                             <div class="relative">
