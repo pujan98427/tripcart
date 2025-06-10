@@ -119,7 +119,26 @@
                                              @endif
       
                                              {{-- text , email, number, telephone --}}
-                                             @if (in_array($field["type"], ["text", "email", "number", "tel"]) )
+                                             @if ($field["type"]=="tel")
+                                                @php
+                                                    $fieldName = "person[{$traveller_index}][" . (array_key_exists("name", $field) ? $field["name"] : 'text') . "]";
+                                                @endphp
+                                                 <input type="text" id="country-code-{{ $fieldName }}" placeholder="+1" field-name="{{ $fieldName }}" oninput="phoneNumberChange(this)"/>
+                                                 <input type="number" id="phone-number-{{ $fieldName }}" field-name="{{ $fieldName }}" oninput="phoneNumberChange(this)"/>
+                                                 <input
+                                                     form="checkout-form"
+                                                     type="{{ $field["type"] }}"
+                                                     id="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
+                                                     data-validator="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
+                                                     name="{{ $fieldName }}"
+                                                     data-label="{{ $field["label"]??'' }}"
+                                                     placeholder="{{ $field["placeholder"] }}"
+                                                     value="{{ $oldData["person"][$traveller_index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "" }}"
+                                                     @if (isset($field['required']) && $field['required']) required @endif
+                                                     @if (isset($field['disable']) && $field['disable']) disabled @endif
+                                                     class="hidden"
+                                                 />
+                                            @elseif (in_array($field["type"], ["text", "email", "number"]) )
                                                  <input
                                                      form="checkout-form"
                                                      type="{{ $field["type"] }}"
