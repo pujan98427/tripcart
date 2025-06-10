@@ -21,10 +21,12 @@
                         <td valign="top" style="padding-bottom: 4px; font-style: italic;">
                             {{ $keeping->accountable->label }}: {{ $keeping->quantity }} x
                             {{ $currency }}{{ $keeping->base_price }}
-                            <span class="text-alert-green block">
-                                {{ roundOff(($keeping->discount_amount / ($keeping->base_price + $keeping->discount_amount)) * 100, $booking->agency) }}%
-                                Off
-                            </span>
+                            @if ($keeping->discount_amount > 0)
+                                <span class="text-alert-green block">
+                                    {{ roundOff(($keeping->discount_amount / ($keeping->base_price + $keeping->discount_amount)) * 100, $booking->agency) }}%
+                                    Off
+                                </span>
+                            @endif
                         </td>
                         <td valign="top" class="text-right" style="padding-bottom: 4px;">
                             <strong>{{ $currency }}{{ $keeping->base_price * $keeping->quantity }}</strong>
@@ -246,12 +248,13 @@
         @foreach ($booking->travellers as $traveller)
             <tr>
                 <td colspan="2" style="padding-bottom: 8px; padding-top: 4px;" class="text-base">
-                <strong class="text-base">Traveller {{ $loop->iteration }}</strong>
-                @if ($traveller->email || $loop->index === 0)
-                    <span>(Lead Traveller)</span>
-                @elseif($traveller->category && $traveller->category->label)
-                    <span>({{ $traveller->category->label }})</span>
-                @endif
+                <strong class="text-base">Traveller {{ $loop->iteration }}
+                    @if ($traveller->email || $loop->index === 0)
+                        <span>(Lead Traveller)</span>
+                    @elseif($traveller->category && $traveller->category->label)
+                        <span>({{ $traveller->category->label }})</span>
+                    @endif
+                </strong>
                 </td>
             </tr>
             @if (! $traveller->is_dynamic_traveller)
@@ -320,7 +323,7 @@
                             @if ($field['label'])
                                 {{ $field['label'] }}:
                             @elseif ($field['groupLabel'])
-                                {{ $field['groupLabel'] }}   
+                                {{ $field['groupLabel'] }}:   
                             @else
                                 -
                             @endif
