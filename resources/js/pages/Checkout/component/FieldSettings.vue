@@ -46,12 +46,13 @@ watch(
     () => localField.value.label,
     (newLabel) => {
         const { isImmutable, type, id } = localField.value;
+        const fieldId = id || Date.now();
         if (newLabel) {
             if (!isImmutable) {
                 localField.value.name = newLabel
                     .toLowerCase()
                     .replace(/\s+/g, "_")
-                    .replace(/[^\w_]/g, "");
+                    .replace(/[^\w_]/g, "") + "_" + fieldId;
             }
         } else {
             // Determine field type for name fallback
@@ -59,7 +60,6 @@ watch(
             if (fieldType !== "textarea" && fieldType !== "select") {
                 fieldType = "text";
             }
-            const fieldId = id || Date.now();
             if (!isImmutable) {
                 localField.value.name = `${fieldType}_${fieldId}`;
             }
