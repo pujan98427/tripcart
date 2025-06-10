@@ -28,7 +28,7 @@ class Accommodation extends Component
      * @param $oldData
      * @return void
      */
-    public function mount(Collection $tripRooms, string $currency, $oldData): void
+    public function mount(Collection $tripRooms, string $currency, $oldData, Collection $categories): void
     {
         $oldTripRooms = collect($oldData['trip_rooms'] ?? []);
         $redisService = new RedisService();
@@ -73,6 +73,10 @@ class Accommodation extends Component
         if (count($oldData)) {
             $this->travellerCount = count($oldData['person']) ?? 1;
             $this->nomadTraveller = 0;
+        }else{
+            $this->travellerCount = 0;
+            $categories->each(fn($category) => $this->travellerCount += $category->counter);
+            $this->nomadTraveller = $this->travellerCount;
         }
 
         $this->travellers = [
