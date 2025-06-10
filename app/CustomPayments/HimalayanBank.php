@@ -20,6 +20,11 @@ class HimalayanBank extends Payment
         $this->setConfig();
         $payment  = $this->createPayment(PaymentStatusType::PENDING);
         $redirectUrls = $this->getPaymentUrls($payment);
+        if($this->booking->booking){
+            $description = $this->booking->booking->title;
+        } else{
+            $description = $this->booking->invoice->title;
+        }
         $currency        = BookingService::getCurrencyCode($this->booking, true);
         $amount          = $this->booking->deposit_amount ?: $this->booking->amount;
         SecurityData::$AccessToken = $this->config['apiKey'];
@@ -38,6 +43,7 @@ class HimalayanBank extends Payment
                 $redirectUrls['fail_url'],
                 $redirectUrls['cancel_url'],
                 $redirectUrls['backend_url'],
+                $description,
             );
             $response_obj = json_decode($joseResponse);
             return $response_obj->response->Data->paymentPage->paymentPageURL;

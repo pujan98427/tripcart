@@ -42,6 +42,7 @@ class HimalayanBank extends Payment
                 $redirectUrls['fail_url'],
                 $redirectUrls['cancel_url'],
                 $redirectUrls['backend_url'],
+                $this->booking->trip->name,
             );
             $response_obj = json_decode($joseResponse);
             return $response_obj->response->Data->paymentPage->paymentPageURL;
