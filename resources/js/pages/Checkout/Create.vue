@@ -53,7 +53,7 @@ watch(travellerCategory, (newCategory) => {
                     <div
                         class="inline-flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-30 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
                     >
-                        <a
+                        <!-- <a
                             href="https://www.youtube.com/watch?v=Bl-J9G97B6U"
                             rel="noopener noreferrer nofollow"
                             target="_blank"
@@ -63,7 +63,7 @@ watch(travellerCategory, (newCategory) => {
                                 <YoutubeSvg />
                             </span>
                             Video Tutorial
-                        </a>
+                        </a> -->
                         <a
                             href="https://docs.tripcart.com/article/checkout-form-editor/"
                             rel="noopener noreferrer nofollow"
