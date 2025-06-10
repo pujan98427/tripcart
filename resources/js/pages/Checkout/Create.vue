@@ -65,7 +65,7 @@ watch(travellerCategory, (newCategory) => {
                             Video Tutorial
                         </a>
                         <a
-                            href="https://docs.tripcart.com/article/custom-domain/"
+                            href="https://docs.tripcart.com/article/checkout-form-editor/"
                             rel="noopener noreferrer nofollow"
                             target="_blank"
                             class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
