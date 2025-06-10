@@ -18,7 +18,11 @@ class HimalayanBank extends Payment
     public function processPayment(): string
     {
         $this->setConfig();
-        $payment  = $this->createPayment(PaymentStatusType::PENDING);
+        if ($this->booking->deposit_amount) {
+            $payment  = $this->createPayment(PaymentStatusType::COMPLETED);
+        } else {
+            $payment  = $this->createPayment(PaymentStatusType::PENDING);
+        }
         $redirectUrls = $this->getPaymentUrls($payment->id);
         $currency        = BookingService::getCurrencyCode($this->booking, true);
         $amount          = $this->getPaymentAmount();
