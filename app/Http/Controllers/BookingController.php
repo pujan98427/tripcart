@@ -11,6 +11,7 @@ use App\Http\Resources\Email\EmailSequenceGlobalResource;
 use App\Http\Resources\UpcomingTourResource;
 use App\Mail\AccountCreationNotification;
 use App\Models\Booking;
+use App\Models\Builder\CheckoutFormTraveler;
 use App\Models\Client\ClientUser;
 use App\Models\EmailIntegration;
 use Illuminate\Support\Str;
@@ -139,7 +140,7 @@ class BookingController extends Controller
             ];
         }
         $partialPaymentLink = $booking->status == 'Partial Paid' ? url(userDomain() . "/" . data_get($agency->seo, 'client_account') . "/dashboard/?booking=" . $booking->slug) : null;
-
+        $isDynamicTraveller = (bool) ($booking->travellers->isNotEmpty() && $booking->travellers->first()->is_dynamic_traveller);
         return ApiResponse::success(data: [
             "booking"          => new BookingShowResource($booking),
             "currency"         => $currency,
@@ -152,6 +153,7 @@ class BookingController extends Controller
             "trip_prices"      => $trip_prices,
             "booking_fee"      => $booking_fee,
             "payment_link"     => $partialPaymentLink,
+            'is_dynamic_traveller' => $isDynamicTraveller
         ]);
     }
 
@@ -204,25 +206,55 @@ class BookingController extends Controller
             $booking->note       = $request["booking"]["note"] ?? "";
             $booking->save();
 
-            $booking->travellers()->delete();
+            $travellersData = collect($request["booking"]["travelers"]["list"])->map(function (
+                $traveller, $key
+            ) use ($request, $booking) {
 
-            $booking->travellers()->createMany(collect($request["booking"]["travelers"]["list"])->map(function (
-                $traveller
-            ) {
-                $dob = $traveller["dob"];
+                if($request->has('is_dynamic_traveller') && $request->input('is_dynamic_traveller') == true){
+                    return [
+                        'id' => $traveller['id'] ?? null,
+                        'trip_price_category_id' => $traveller['trip_price_category_id'] ?? null,
+                        'honorific' => $traveller['honorific'] ?? null,
+                        'full_name' => (isset($traveller["firstName"]) ? $traveller["firstName"] : '') . " " . (isset($traveller["lastName"]) ? $traveller["lastName"] : ''),
+                        'email' => $traveller['email'] ?? null,
+                        'phone' => $traveller['phone'] ?? null,
+                        'dob' => $traveller['dob'] ?? null,
+                        'nationality' => $traveller['nationality'] ?? null,
+                        'is_dynamic_traveller' => true,
+                        'other_info' => array_filter(
+                            array_diff_key($traveller, array_flip(['honorific', 'name', 'firstName', 'lastName', 'email', 'phone', 'dob', 'nationality','additional_info','status'])),
+                            function($value) {
+                                return !is_null($value) && $value !== '';
+                            }
+                        )
+                    ];
+                }else{
+                    $dob = $traveller["dob"];
+                    
+                    return [
+                        'id' => $traveller['id'] ?? null,
+                        "honorific"   => $traveller["honorific"],
+                        "full_name"   => $traveller["first_name"] . " " . $traveller["last_name"],
+                        "email"       => $traveller["email"],
+                        "phone"       => $traveller["phone"],
+                        "dob"         => Carbon::createFromFormat(
+                            "Y-m-d",
+                            $dob["year"] . "-" . $dob["month"] . "-" . $dob["day"]
+                        )->toDateTimeString(),
+                        "nationality" => $traveller["country"],
+                    ];
+                }
+            })->toArray();
 
-                return [
-                    "honorific"   => $traveller["honorific"],
-                    "full_name"   => $traveller["first_name"] . " " . $traveller["last_name"],
-                    "email"       => $traveller["email"],
-                    "phone"       => $traveller["phone"],
-                    "dob"         => Carbon::createFromFormat(
-                        "Y-m-d",
-                        $dob["year"] . "-" . $dob["month"] . "-" . $dob["day"]
-                    )->toDateTimeString(),
-                    "nationality" => $traveller["country"],
-                ];
-            })->toArray());
+            foreach ($travellersData as $travellerData) {
+                $id = $travellerData['id'] ?? null;
+                $attributes = $travellerData;
+                unset($attributes['id']);
+                $booking->travellers()->updateOrCreate(
+                    ['id' => $id, 'booking_id' => $booking->id],
+                    $attributes
+                );
+            }
 
             // Handle payment status updates based on booking status changes
             $paymentStatus = match($requestStatus) {
@@ -268,6 +300,23 @@ class BookingController extends Controller
         }
 
         return ApiResponse::success([], "Updated Successfully");
+    }
+
+    public static function getFormInfo($travellerType, $agencyID)
+    {
+        if (!in_array($travellerType, ['lead_traveller', 'additional_traveller'])) {
+            return null;
+        }
+
+        $query = CheckoutFormTraveler::where('agency_id', $agencyID);
+
+        $form = match ($travellerType) {
+            'lead_traveller' => $query->leadTraveller()->first(),
+            'additional_traveller' => $query->additionalTraveller()->first(),
+            default => null,
+        };
+
+        return $form?->form_fields ?? null;
     }
 
     public function markAsComplete(Request $request, $slug)
@@ -441,7 +490,7 @@ class BookingController extends Controller
 
                 // if the booking is completed and there is a payment, then decrease the booking count
                 if ($bookingStatus && $bookingStatus->booking_count > 0 && $booking->completedPayment) {
-                    $bookingStatus->booking_count = $bookingStatus->booking_count - 1;
+                    $bookingStatus->booking_count = $bookingStatus->booking_count - $booking->traveler_size;
                     $bookingStatus->save();
                     // if the booking count for a specific date and time is 0, then delete the booking status data
                     if ($bookingStatus->booking_count == 0) {

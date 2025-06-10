@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from "vue-router";
-
 import { fetchUserData } from "@/services/account";
 import routes from "./routes";
 import posthog from 'posthog-js'
@@ -29,11 +28,7 @@ router.beforeEach(async (to, from, next) => {
                 await middleware(to, from, next);
             }
         }
-        /**
-         * Check if user is subscribed / trial remaining days
-         * If not subscribed, redirect to plans page
-         * If subscribed, redirect to dashboard
-         */
+        // Check team-management-create route usage
         if (to.name == 'team-management-create') {
             let plansAndUsages = localStorage.getItem('plansAndUsages');
             plansAndUsages = plansAndUsages ? JSON.parse(plansAndUsages) : {};
@@ -47,17 +42,23 @@ router.beforeEach(async (to, from, next) => {
                 }
             }
         }
-        await checkSubscription(to) ? next() : next({ name: "plans" });
+        // Refined subscription check
+        const canProceed = await checkSubscription(to);
+        if (canProceed) {
+            next();
+        } else {
+            next({ name: "plans" });
+        }
     }
 });
+
 // Automatically track page views
 router.afterEach((to) => {
     posthog.capture('$pageview', { current_url: to.fullPath })
 })
 
 async function checkSubscription(to) {
-    const trialRemainingDays = JSON.parse(localStorage.getItem("trialRemainingDays"));
-    const isSubscribed = JSON.parse(localStorage.getItem("isSubscribed"));
+    // Excluded routes that don't require subscription/trial check
     const excludedRoutes = [
         "agency-info",
         "website-info",
@@ -70,17 +71,57 @@ async function checkSubscription(to) {
         "forget-password",
         "password-notification"
     ];
-    if (!trialRemainingDays && !isSubscribed && !excludedRoutes.includes(to.name.trim())) {
-        if (trialRemainingDays == null && isSubscribed == null) {
+
+    // Defensive: if route name is missing, allow navigation
+    if (!to.name || typeof to.name !== "string") return true;
+
+    const routeName = to.name.trim();
+
+    // If route is excluded, allow navigation
+    if (excludedRoutes.includes(routeName)) {
+        return true;
+    }
+
+    // Try to get values from localStorage, but if missing, fetch from API
+    let isTrialExpired = null;
+    let isSubscribed = null;
+
+    try {
+        isTrialExpired = JSON.parse(localStorage.getItem("isTrialExpired"));
+    } catch (e) {
+        isTrialExpired = null;
+    }
+    try {
+        isSubscribed = JSON.parse(localStorage.getItem("isSubscribed"));
+    } catch (e) {
+        isSubscribed = null;
+    }
+
+    // If values are missing or not boolean, fetch from API
+    if (typeof isTrialExpired !== "boolean" || typeof isSubscribed !== "boolean") {
+        try {
             const response = await fetchUserData();
-            if (response.data.data) {
-                localStorage.setItem("trialRemainingDays", response.data.data.trial_remaining_days);
-                localStorage.setItem("isSubscribed", response.data.data.is_subscribed);
+            if (response && response.data && response.data.data) {
+                isTrialExpired = !!response.data.data.is_trial_expired;
+                isSubscribed = !!response.data.data.is_subscribed;
+                localStorage.setItem("isTrialExpired", JSON.stringify(isTrialExpired));
+                localStorage.setItem("isSubscribed", JSON.stringify(isSubscribed));
+            } else {
+                // If API fails, allow navigation to avoid lockout
                 return true;
             }
+        } catch (e) {
+            // If API fails, allow navigation to avoid lockout
+            return true;
         }
+    }
+
+    // If trial is expired and not subscribed, block navigation
+    if (isTrialExpired && !isSubscribed) {
         return false;
     }
+
+    // Otherwise, allow navigation
     return true;
 }
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeMount, ref } from "vue";
+import { onBeforeMount, ref, computed } from "vue";
 import { createToaster } from "@/toast";
 import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
@@ -27,6 +27,7 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import GlobalIncludeExclude from "./GlobalIncludeExclude.vue";
 import GlobalFaq from "./GlobalFaq.vue";
+import TravelerLogin from "./TravelerLogin.vue";
 
 const toast = createToaster();
 const submitting = ref(false);
@@ -42,10 +43,13 @@ const soldOutButtonLabel = ref("Sold Out");
 const buttonLabel = ref("Ask a Question");
 const bookingButtonLabel = ref("Choose Your Date");
 const inquiryFormLabelMobile = ref("Need help with booking?");
+const inquiryButtonLinkNewTab = ref(false);
+const buttonLink = ref("");
 const displayWhatsAppInfo = ref(false);
 const includeRef = ref();
 const excludeRef = ref();
 const faqRef = ref();
+const travelerLoginRef = ref();
 const whatsAppInfo = ref({
     name: "",
     photoId: "",
@@ -55,12 +59,17 @@ const whatsAppInfo = ref({
     sticky: false,
 });
 
+
+
+
+
 const validationErrors = ref({
     "whatsAppInfo.name": [],
     "whatsAppInfo.initial_message": [],
     "whatsAppInfo.number": [],
     "whatsAppInfo.tagline": [],
     "whatsAppInfo.sticky": [],
+    "buttonLink": [],
 });
 
 const selectedImage = ref(null);
@@ -68,6 +77,27 @@ function selectAgentPhoto(image) {
     selectedImage.value = image;
     whatsAppInfo.value.photoId = image.id;
 }
+
+const inquiryButton = ref([{
+    label:"Inquiry Form",
+    slug:"inquiry-form"
+},
+{
+    label:"Link",
+    slug:"link"
+}]);
+const selectedInquiryButton = ref('inquiry-form');
+
+// Computed property for v-select
+const selectedInquiryButtonLabel = computed({
+    get: () => {
+        return inquiryButton.value.find(btn => btn.slug === selectedInquiryButton.value) || inquiryButton.value[0];
+    },
+    set: (val) => {
+        selectedInquiryButton.value = val.slug;
+    }
+});
+
 const removeSelectedImage = () => {
     selectedImage.value = null;
     whatsAppInfo.value.photoId = "";
@@ -107,6 +137,9 @@ async function fetchInquiryForm() {
                 };
                 buttonLabel.value = inquiryData.button_label;
                 inquiryFormLabelMobile.value = inquiryData.button_label_mobile;
+                selectedInquiryButton.value = inquiryData.selectedInquiryButton || 'inquiry-form';
+                inquiryButtonLinkNewTab.value = inquiryData.inquiryButtonLinkNewTab ?? false;
+                buttonLink.value = inquiryData.buttonLink ?? "";
             } else {
                 inquiryForm.value = customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {};
             }
@@ -143,21 +176,39 @@ async function submitForm() {
             displayWhatsAppInfo: displayWhatsAppInfo.value,
             whatsAppInfo: whatsAppInfo.value,
             bookingButtonLabel: bookingButtonLabel.value,
+            selectedInquiryButton: selectedInquiryButton.value,
+            inquiryButtonLinkNewTab: inquiryButtonLinkNewTab.value,
+            buttonLink: buttonLink.value,
         });
-          // Save include/exclude items
-          await Promise.all([
+   
+        // Save include/exclude items
+        await Promise.all([
             includeRef.value?.saveIncludeExcludeItems(),
             excludeRef.value?.saveIncludeExcludeItems(),
-            faqRef.value?.saveFaqs()
+            faqRef.value?.saveFaqs(),
+            travelerLoginRef.value?.saveTravelerLogin()
         ]);
         if (response) {
             toast.success("Saved!");
-            validationErrors.value = {};
+            validationErrors.value = {
+                "whatsAppInfo.name": [],
+                "whatsAppInfo.initial_message": [],
+                "whatsAppInfo.number": [],
+                "whatsAppInfo.tagline": [],
+                "whatsAppInfo.sticky": [],
+                "buttonLink": [],
+            };
         }
     } catch (e) {
         submitting.value = false;
         validationErrors.value = e.response.data.errors;
-        toast.error("Error submitting form");
+        
+        // Display all validation errors
+        const errorMessages = Object.values(e.response.data.errors).flat();
+        errorMessages.forEach(message => {
+            toast.error(message);
+        });
+        
     } finally {
         submitting.value = false;
     }
@@ -169,6 +220,7 @@ async function updateValue(value) {
 onBeforeMount(async () => {
     await getTripHighlight();
     await fetchInquiryForm();
+    await travelerLoginRef.value?.fetchTravelerLogin();
 });
 
 </script>
@@ -179,7 +231,7 @@ onBeforeMount(async () => {
         <AsideMenu />
         <main class="bg-white min-h-full overflow-hidden">
             <section class="pl-[282px]">
-                <div class="max-w-[1139px] p-8 bg-white mx-auto">
+                <div class="max-w-[1139px] p-8 pr-16 laptop-md:pr-20 bg-white mx-auto">
                     <h2 class="text-3xl text-base-90">Miscellaneous Settings</h2>
                     <div
                         class="border-t border-base-30 mx-[calc(50%_-_50vw)] w-screen my-6"
@@ -197,7 +249,7 @@ onBeforeMount(async () => {
                             <ArticleLoader v-if="loader" :editor="true" />
                             <div
                                 v-if="loadEditor"
-                                class="mic-editor rounded-lg border w-full border-base-30 misc-editor"
+                                class="mic-editor rounded-lg border flex-1 border-base-30 misc-editor"
                             >
                                 <Editor
                                     :tools="{
@@ -227,7 +279,7 @@ onBeforeMount(async () => {
                                     Booking Button Label
                                 </label>
                             </div>
-                            <div class=" w-full">
+                            <div class="flex-1">
                                 <Input
                                     v-model="bookingButtonLabel"
                                     type="text"
@@ -247,68 +299,138 @@ onBeforeMount(async () => {
                             </subdued>
 
                         </div>
+
+                        <div class="border-t border-base-30"></div>
                         <div
-                            class="flex flex-col items-center tablet-md:flex-row gap-4"
-                        >
-                            <div class="basis-[248px]">
-                                <label
-                                    class="text-sm font-semibold text-base-100 block"
-                                    for="email_address"
-                                >
-                                    Inquiry Form
-                                </label>
-                            </div>
-                            <div v-if="loadEditor" class="w-full">
-                                <v-select
-                                    v-model="inquiryForm"
-                                    :options="customForms"
-                                    label="title"
-                                    class="w-full text-sm"
-                                    placeholder="Select Filter"
-                                >
-                                    <template #no-options="{}">
-                                        This is the no options slot.
-                                    </template>
-                                </v-select>
-                            </div>
+                                class="flex flex-col items-center tablet-md:flex-row gap-4"
+                            >
+                                <div class="basis-[248px]">
+                                    <label
+                                        class="text-sm font-semibold text-base-100 block"
+                                        for="email_address"
+                                    >
+                                    Inquiry Button
+                                    </label>
+                                </div>
+                                <div class=" flex-1">
+                                    <v-select
+                                        v-model="selectedInquiryButtonLabel"
+                                        :options="inquiryButton"
+                                        label="label"
+                                        class="w-full text-sm"
+                                        placeholder="Select Inquiry Button"
+                                    >
+                                        <template #no-options="{}">
+                                            This is the no options slot.
+                                        </template>
+                                    </v-select>
+                                </div>
                         </div>
-                        <div
-                            class="flex flex-col items-center tablet-md:flex-row gap-4"
-                        >
-                            <div class="basis-[248px]">
-                                <label
-                                    class="text-sm font-semibold text-base-100 block"
-                                    for="email_address"
+                        <div class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg">
+                            <div v-if="selectedInquiryButton === 'inquiry-form'" class="space-y-6" >
+                                <div
+                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
                                 >
-                                    Button Label
-                                </label>
-                            </div>
-                            <div class=" w-full">
-                                <Input
-                                    v-model="buttonLabel"
-                                    type="text"
-                                    placeholder="Enter Button Label"
-                                />
-                            </div>
-                        </div>
-                        <div
-                            class="flex flex-col items-center tablet-md:flex-row gap-4"
-                        >
-                            <div class="basis-[248px]">
-                                <label
-                                    class="text-sm font-semibold text-base-100 block"
-                                    for="email_address"
+                                    <div class="basis-[224px]">
+                                        <label
+                                            class="text-sm font-semibold text-base-100 block"
+                                            for="email_address"
+                                        >
+                                           Choose Inquiry Form
+                                        </label>
+                                    </div>
+                                    <div v-if="loadEditor" class="flex-1">
+                                        <v-select
+                                            v-model="inquiryForm"
+                                            :options="customForms"
+                                            label="title"
+                                            class="w-full text-sm"
+                                            placeholder="Select Filter"
+                                        >
+                                            <template #no-options="{}">
+                                                This is the no options slot.
+                                            </template>
+                                        </v-select>
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
                                 >
-                                Inquiry Form Label (Mobile)
-                                </label>
+                                    <div class="basis-[224px]">
+                                        <label
+                                            class="text-sm font-semibold text-base-100 block"
+                                            for="email_address"
+                                        >
+                                            Button Label
+                                        </label>
+                                    </div>
+                                    <div class="flex-1">
+                                        <Input
+                                            v-model="buttonLabel"
+                                            type="text"
+                                            placeholder="Enter Button Label"
+                                        />
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
+                                >
+                                    <div class="basis-[224px]">
+                                        <label
+                                            class="text-sm font-semibold text-base-100 block"
+                                            for="email_address"
+                                        >
+                                        Inquiry Form Label (Mobile)
+                                        </label>
+                                    </div>
+                                    <div class="flex-1">
+                                        <Input
+                                            v-model="inquiryFormLabelMobile"
+                                            type="text"
+                                            placeholder="Enter Inquiry Form Label (Mobile)"
+                                        />
+                                    </div>
+                                </div>
                             </div>
-                            <div class=" w-full">
-                                <Input
-                                    v-model="inquiryFormLabelMobile"
-                                    type="text"
-                                    placeholder="Enter Inquiry Form Label (Mobile)"
-                                />
+                            <div v-if="selectedInquiryButton === 'link'" class="space-y-6" >
+                                <div
+                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
+                                >
+                                    <div class="basis-[224px]">
+                                        <label
+                                            class="text-sm font-semibold text-base-100 block"
+                                            for="email_address"
+                                        >
+                                            Button Link
+                                        </label>
+                                    </div>
+                                    <div class="flex-1">
+                                        <Input
+                                            v-model="buttonLink"
+                                            type="text"
+                                            placeholder="Enter Button Link"
+                                        />
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
+                                >
+                                    <div class="basis-[224px]">
+                                        <label
+                                            class="text-sm font-semibold text-base-100 block"
+                                            for="email_address"
+                                        >
+                                        Open in new tab
+                                        </label>
+                                    </div>
+                                    <div class="flex-1">
+                                        <switch-toggle
+                                            v-model="inquiryButtonLinkNewTab"
+                                        />
+                                    </div>
+                                </div>
                             </div>
+
                         </div>
                         <!-- sold out form-->
                         <div class="border-t border-base-30"></div>
@@ -334,7 +456,7 @@ onBeforeMount(async () => {
                                     Sold Out  Form
                                 </label>
                             </div>
-                            <div v-if="loadEditor" class="w-full">
+                            <div v-if="loadEditor" class="flex-1">
                                 <v-select
                                     v-model="soldOutForm"
                                     :options="customForms"
@@ -359,7 +481,7 @@ onBeforeMount(async () => {
                                     Sold Out Label
                                 </label>
                             </div>
-                            <div class=" w-full">
+                            <div class="flex-1">
                                 <Input
                                     v-model="soldOutButtonLabel"
                                     type="text"
@@ -372,7 +494,7 @@ onBeforeMount(async () => {
                         <div class="border-t border-base-30 pb-2"></div>
                         <div class="flex md:items-center flex-col tablet-md:flex-row gap-4">
                             <div
-                                class="basis-[200px] inline-flex items-center gap-1.5"
+                                class="basis-[248px] inline-flex items-center gap-1.5"
                             >
                                 <label
                                     class="text-sm font-semibold text-base-100"
@@ -421,7 +543,7 @@ onBeforeMount(async () => {
                         <div class="border-t border-base-30 pb-2"></div>
                         <div class="flex md:items-center flex-col tablet-md:flex-row gap-4">
                             <div
-                                class="basis-[200px] inline-flex items-center gap-1.5"
+                                class="basis-[248px] inline-flex items-center gap-1.5"
                             >
                                 <label
                                     class="text-sm font-semibold text-base-100"
@@ -480,7 +602,7 @@ onBeforeMount(async () => {
                                     Display WhatsApp Info
                                 </label>
                             </div>
-                            <div class=" w-full">
+                            <div class="flex-1">
                                 <switch-toggle
                                     v-model="displayWhatsAppInfo"/>
                             </div>
@@ -503,7 +625,7 @@ onBeforeMount(async () => {
                                 <div
                                     class="flex flex-col items-center tablet-md:flex-row gap-4"
                                 >
-                                    <div class="basis-[248px]">
+                                    <div class="basis-[224px]">
                                         <label
                                             class="text-sm font-semibold text-base-100 block"
                                             for="email_address"
@@ -511,7 +633,7 @@ onBeforeMount(async () => {
                                              Name
                                         </label>
                                     </div>
-                                    <div class=" w-full">
+                                    <div class="flex-1">
                                         <Input
                                             v-model="whatsAppInfo.name"
                                             type="text"
@@ -523,7 +645,7 @@ onBeforeMount(async () => {
                                 <div
                                     class="flex flex-col items-center tablet-md:flex-row gap-4"
                                 >
-                                    <div class="basis-[248px]">
+                                    <div class="basis-[224px]">
                                         <label
                                             class="text-sm font-semibold text-base-100 block"
                                             for="email_address"
@@ -531,7 +653,7 @@ onBeforeMount(async () => {
                                             Tagline
                                         </label>
                                     </div>
-                                    <div class=" w-full">
+                                    <div class="flex-1">
                                         <Input
                                             v-model="whatsAppInfo.tagline"
                                             type="text"
@@ -540,7 +662,7 @@ onBeforeMount(async () => {
                                         <span
                                             class="mt-2 inline-block text-xs text-base-70"
                                         >
-                                        A short and catchy sentence that introduces or highlights the contact person’s role or availability, designed to grab attention.
+                                        A short and catchy sentence that introduces or highlights the contact person's role or availability, designed to grab attention.
                                         </span>
                                         <ValidationError :errors="validationErrors['whatsAppInfo.tagline']" />
                                     </div>
@@ -548,7 +670,7 @@ onBeforeMount(async () => {
                                 <div
                                     class="flex flex-col items-center tablet-md:flex-row gap-4"
                                 >
-                                    <div class="basis-[248px]">
+                                    <div class="basis-[224px]">
                                         <label
                                             class="text-sm font-semibold text-base-100 block"
                                             for="email_address"
@@ -556,7 +678,7 @@ onBeforeMount(async () => {
                                             Greeting Message
                                         </label>
                                     </div>
-                                    <div class=" w-full">
+                                    <div class="flex-1">
                                         <Input
                                             v-model="whatsAppInfo.initial_message"
                                             type="text"
@@ -573,7 +695,7 @@ onBeforeMount(async () => {
                                 <div
                                     class="flex flex-col items-center tablet-md:flex-row gap-4"
                                 >
-                                    <div class="basis-[248px]">
+                                    <div class="basis-[224px]">
                                         <label
                                             class="text-sm font-semibold text-base-100 block"
                                             for="email_address"
@@ -581,7 +703,7 @@ onBeforeMount(async () => {
                                             WhatsApp Number
                                         </label>
                                     </div>
-                                    <div class=" w-full">
+                                    <div class="flex-1">
                                         <Input
                                             v-model="whatsAppInfo.number"
                                             type="text"
@@ -599,7 +721,7 @@ onBeforeMount(async () => {
                                 <div
                                 class="flex flex-col items-center tablet-md:flex-row gap-4"
                                 >
-                                    <div class="basis-[248px]">
+                                    <div class="basis-[224px]">
                                         <label
                                             class="flex items-center gap-1 text-sm font-semibold text-base-100"
                                         >
@@ -618,7 +740,7 @@ onBeforeMount(async () => {
                                             </span>
                                         </label>
                                     </div>
-                                    <div class=" w-full">
+                                    <div class="flex-1">
                                         <switch-toggle
                                             v-model="whatsAppInfo.sticky"/>
                                         <ValidationError :errors="validationErrors['whatsAppInfo.sticky']" />
@@ -627,7 +749,7 @@ onBeforeMount(async () => {
                                 <div
                                     class="flex flex-col items-center tablet-md:flex-row gap-4"
                                 >
-                                    <div class="basis-[248px]">
+                                    <div class="basis-[224px]">
                                         <label
                                             class="text-sm font-semibold text-base-100 block"
                                             for="email_address"
@@ -635,7 +757,7 @@ onBeforeMount(async () => {
                                             Photo
                                         </label>
                                     </div>
-                                    <div class=" w-full">
+                                    <div class="flex-1">
                                         <select-file ref="agentImage" class="!z-[9999999]" @file-selected="selectAgentPhoto" />
                                         <div v-if="!selectedImage && displayWhatsAppInfo">
                                             <div
@@ -667,6 +789,9 @@ onBeforeMount(async () => {
                             </div>
                         </template>
                         <!--end whats app-->
+                        <div class="border-t border-base-30"></div>
+                        <TravelerLogin ref="travelerLoginRef" />
+                        <div class="border-t border-base-30"></div>
                         <GlobalIncludeExclude ref="includeRef" title="Global Cost Include" type="include" buttonText="Add Cost Inclusion" />
                         <GlobalIncludeExclude ref="excludeRef" title="Global Cost Exclude" type="exclude" buttonText="Add Cost Exclusion" />
                         <div class="border-t border-base-30"></div>

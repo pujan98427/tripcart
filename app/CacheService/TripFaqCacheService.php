@@ -29,10 +29,7 @@ class TripFaqCacheService extends BaseCacheService
      */
     public function updateCache($tripFaq): void
     {
-        $tripFaq = $tripFaq->load('trip');
-        if ($tripFaq->trip) {
-            $this->tripCacheService->resetCache($tripFaq->trip);
-        }
+        $this->resetCache($tripFaq);
     }
 
     /**
@@ -43,6 +40,6 @@ class TripFaqCacheService extends BaseCacheService
      */
     public function resetCache($tripFaq): void
     {
-        $this->updateCache($tripFaq);
+        $this->redisService->flushAll();
     }
 }

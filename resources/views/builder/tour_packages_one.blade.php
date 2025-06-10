@@ -18,7 +18,7 @@
 @endphp
 <div
     id="userBlockLayout-{{ $componentIndex }}"
-    class="m-[var(--section-spacing)] relative tour-package-section"
+    class="m-[var(--section-spacing)] relative tour-package-section tour-package-one"
 >
     @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
         <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto px-4 {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"

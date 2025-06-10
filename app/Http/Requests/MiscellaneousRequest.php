@@ -32,6 +32,7 @@ class MiscellaneousRequest extends FormRequest
             'whatsAppInfo.photoId'         => 'nullable|integer',
             'whatsAppInfo.initial_message' => 'nullable|string',
             'whatsAppInfo.sticky'          => 'nullable|boolean',
+            'buttonLink'                    => 'nullable|url',
         ];
     }
 
@@ -47,6 +48,7 @@ class MiscellaneousRequest extends FormRequest
             'whatsAppInfo.photoId.integer'        => 'The photoId field must be an integer.',
             'whatsAppInfo.initial_message.string' => 'The initial message field must be a string.',
             'whatsAppInfo.sticky.boolean'         => 'The sticky field must be a boolean.',
+            'buttonLink.url'                      => 'The button link must be a valid URL.',
         ];
     }
 }

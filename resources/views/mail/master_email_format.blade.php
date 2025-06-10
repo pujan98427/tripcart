@@ -14,7 +14,6 @@
             }
             body {
                 color: #111322;
-
                 font-family: 'Inter', sans-serif;
             }
             .max-w-\[150px\] {
@@ -36,7 +35,7 @@
                 }
             }
             p {
-                font-size: 16px !important;
+                font-size: 14px !important;
                 color: #111322 !important;
             }
 
@@ -44,25 +43,9 @@
                 text-align: center;
             }
 
-            .py-8 {
-                padding-top: 32px;
-                padding-bottom: 32px;
-            }
-
-            .px-8 {
-                padding-left: 32px;
-                padding-right: 32px;
-            }
-
-            .mx-auto {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
             .max-w-\[526px\] {
                 max-width: 526px;
             }
-
             .bg-white {
                 background-color: #ffff;
             }
@@ -75,19 +58,18 @@
                 border-radius: 8px;
             }
 
-            .mt-4 {
-                margin-top: 16px;
-            }
-
             .space-y-4 > :not([hidden]) ~ :not([hidden]) {
                 margin-top: 16px;
+                margin-bottom: 0;
+            }
+            .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 12px;
                 margin-bottom: 0;
             }
             .space-y-2 > :not([hidden]) ~ :not([hidden]) {
                 margin-top: 8px;
                 margin-bottom: 0;
             }
-         
 
             .text-primary-100 {
                 color: rgba(42, 133, 255, 1);
@@ -106,17 +88,6 @@
                 font-size: 14px;
                 line-height: 1.42;
             }
-            .text-tc_lg {
-                font-size: 20px;
-            }
-
-            .mt-10 {
-                margin-top: 10px;
-            }
-
-            .mt-4 {
-                margin-top: 16px;
-            }
 
             .text-base{
                 font-size:16px;
@@ -124,7 +95,6 @@
             .text-xl{
                 font-size: 20px;
             }
-
             .text-base-100 {
                 color: #111322 !important;
             }
@@ -133,10 +103,6 @@
             }
             .text-sm {
                 font-size: 14px;
-            }
-
-            .p-8 {
-                padding: 32px;
             }
             .text-base-80 {
                 color: rgba(74, 85, 120, 1);
@@ -160,19 +126,14 @@
                 padding-left: 16px;
                 padding-right: 16px;
             }
-
-            .p-8 {
-                padding: 32px;
-            }
-
             .px-6 {
                 padding-left: 24px;
                 padding-right: 24px;
             }
 
-            .py-8 {
-                padding-top: 32px;
-                padding-bottom: 32px;
+            .px-8 {
+                padding-left: 32px;
+                padding-right: 32px;
             }
 
             .p-4 {
@@ -180,6 +141,18 @@
             }
             .p-6 {
                 padding: 24px;
+            }
+
+            .p-8 {
+                padding: 32px;
+            }
+            .py-8 {
+                padding-top: 32px;
+                padding-bottom: 32px;
+            }
+            .py-2\.5 {
+                padding-top: 10px;
+                padding-bottom: 10px;
             }
             img {
                 max-width: 100%;
@@ -192,22 +165,11 @@
             .w-full {
                 width: 100%;
             }
-
-            .mt-6 {
-                margin-top: 24px;
-            }
-
             .mb-8 {
                 margin-bottom: 32px;
             }
 
-            .mt-4 {
-                margin-top: 16px;
-            }
 
-            .mt-5 {
-                margin-top: 1.25em;
-`            }
             .my-6 {
                 margin-top: 24px;
                 margin-bottom: 24px;
@@ -238,7 +200,20 @@
             .mt-3 {
                 margin-top: 12px;
             }
+            .mt-4 {
+                margin-top: 16px;
+            }
 
+            .mt-5 {
+                margin-top: 1.25em;
+            }
+            .mt-6 {
+                margin-top: 24px;
+            }
+
+            .mt-10 {
+                margin-top: 10px;
+            }
             .bg-[rgb(var(--white-color))] {
                 background-color: #ffff;
             }
@@ -281,17 +256,15 @@
             }
 
             .text-tc_xl {
-                font-size: clamp(1.12em, 1vw + 0.75em,  1.223em);
+                font-size: 24px
             }
 
             .text-tc_lg {
-                font-size: clamp(1em, 2vw + 0.5em, 1.111em);
+                font-size: 20px;
             }
             .mr-3 {
                 margin-right: 12px;
             }
-
-
             .space-y-6 > :not([hidden]) ~ :not([hidden]) {
                 margin-top: 24px;
             }
@@ -318,24 +291,19 @@
                 color: #2a85ff;
             }
 
-            .py-2\.5 {
-                padding-top: 10px;
-                padding-bottom: 10px;
-            }
-
             .font-medium {
                 font-weight: 500;
             }
-            .  .border-b {
-        border-bottom-width: 1px;
-    }
-    .border-t {
-        border-top-width: 1px;
-    }
+            .border-b {
+                border-bottom-width: 1px;
+            }
+            .border-t {
+                border-top-width: 1px;
+            }
 
             .font-semibold {
-    font-weight: 600;
-}
+                font-weight: 600;
+            }
 
             .transition-all {
                 transition-property: all;
@@ -384,6 +352,12 @@
             }
             .overflow-hidden {
                 overflow: hidden;
+            }
+            @media only screen and (max-width: 600px) {
+                .details-table td {
+                    display: block !important;
+                    width: 100% !important;
+                }
             }
         </style>
     </head>
@@ -455,7 +429,7 @@
                                     <tr>
                                         <td class="content-cell">
                                             <div
-                                                class="p-8 text-base bg-white border-base-30 rounded-lg space-y-4"
+                                                class="p-8 text-base bg-white border-base-30 rounded-lg space-y-3"
                                             >
                                                 {{ Illuminate\Mail\Markdown::parse($basic_info["body"]) }}
                                             </div>

@@ -176,7 +176,7 @@ function paginationData(pagination_param, page_no) {
         <main class="">
             <AsideMenu />
             <section class="pl-[282px]">
-                <div class="max-w-[1139px] p-8 bg-white mx-auto">
+                <div class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[92px] bg-white mx-auto">
                     <div class="flex items-center justify-between">
                         <h2
                             class="inline-flex text-3xl text-base-90 items-center gap-2"

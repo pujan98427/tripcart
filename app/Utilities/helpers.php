@@ -19,6 +19,7 @@ use App\Models\Translation;
 use App\Models\TripPrice;
 use App\Models\User;
 use App\Models\AgencyCurrencySetting;
+use App\Models\Builder\CheckoutFormTraveler;
 use App\Models\UserAgency;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -1070,7 +1071,7 @@ if (!function_exists('formatCurrency')) {
             if ($currencySetting->decimal_separator && $currencySetting->thousand_separator) {
                 $decimalSeparator = $decimalSeparator ?? $currencySetting->decimal_separator;
                 $thousandSeparator = $thousandSeparator ?? $currencySetting->thousand_separator;
-                $decimal = $currencySetting->decimal ?? 2;
+                $decimal = $currencySetting->display_currency_switcher && $currencySetting->decimal ? $currencySetting->decimal : null;
 
                 // Format the number with specified separators and decimals
                 $formattedAmount = number_format(
@@ -1096,7 +1097,8 @@ if (!function_exists('formatCurrency')) {
                 );
                 return ['format' => $formatted, 'formattedAmount' => $formattedAmount, 'exchangeRate' => $exchangeRate ?? 1,
                         'decimalSeparator' => $decimalSeparator ?? '.', 'thousandSeparator' => $thousandSeparator ?? ',',
-                        'decimal' => $currencySetting->decimal ?? 2, 'decimalRound' => $currencySetting->decimal_round ?? false,
+                        'decimal' => $currencySetting->display_currency_switcher && $currencySetting->decimal ? $currencySetting->decimal : null,
+                        'decimalRound' => $currencySetting->decimal_round ?? false,
                 ];
             } else {
                 $formatted = str_replace(
@@ -1147,7 +1149,7 @@ if (!function_exists('formatUserCurrency')) {
                 if ($currencySetting->decimal_separator && $currencySetting->thousand_separator) {
                     $decimalSeparator = $currencySetting->decimal_separator;
                     $thousandSeparator = $currencySetting->thousand_separator;
-                    $decimal = $currencySetting->decimal ?? 2;
+                    $decimal = $currencySetting->display_currency_switcher && $currencySetting->decimal ? $currencySetting->decimal : null;
 
                     // Format the number with specified separators and decimals
                     $formattedAmount = number_format(
@@ -1296,5 +1298,168 @@ if (!function_exists('getSetting')) {
         }
         
         return $settings[$index]->value ?? $default;
+    }
+}
+
+if (!function_exists('mapCustomTravellerInfo')) {
+    function mapCustomTravellerInfo($travellerInfo) {
+        if (empty($travellerInfo['other_info'])) {
+            return [];
+        }
+
+        $travellerType = $travellerInfo['other_info']['traveller_type'] ?? null;
+        $agencyID = $travellerInfo['other_info']['agency_id'] ?? null;
+
+        if (!$agencyID) {
+            return [];
+        }
+
+        $traveller = array_diff_key($travellerInfo['other_info'], array_flip(['traveller_type', 'category']));
+        if (empty($traveller)) {
+            return [];
+        }
+
+        $travellerFields = $travellerInfo['form_info'];
+
+        if (!$travellerFields || empty($travellerFields)) {
+            return [];
+        }
+
+        $flattenedFields = [];
+
+        foreach ($travellerFields as $group) {
+            $groupLabel = isset($group['groupLabel']) && !empty($group['groupLabel']) ? $group['groupLabel'] : null;
+            if (empty($group['columns'])) {
+                continue;
+            }
+            foreach ($group['columns'] as $column) {
+                if (empty($column['fields'])) {
+                    continue;
+                }
+                foreach ($column['fields'] as $field) {
+                    if (empty($field['name'])) {
+                        continue;
+                    }
+
+                    $fieldValue = null;
+                    $fieldName = $field['name'];
+
+                    if (in_array($fieldName, ['firstName', 'phone', 'dob', 'email', 'nationality'])) {
+                        if ($fieldName === 'firstName') {
+                            $honorific = $travellerInfo['honorific'] ?? '';
+                            $fullName = $travellerInfo['full_name'] ?? '';
+                            $fieldValue = trim($honorific . ' ' . $fullName);
+                            $field['label'] = !$groupLabel ? 'Full Name' : '';
+                        } else {
+                            $fieldValue = $travellerInfo[$fieldName] ?? null;
+                        }
+                    }
+
+                    if (isset($traveller[$fieldName]) || $fieldValue) {
+                        $fieldValue = $fieldValue ?? $traveller[$fieldName];
+                        if (isset($field['type']) && $field['type'] == 'date') {
+                            $fieldValue = $fieldValue ? Carbon::parse($fieldValue)->format('j M, Y') : null;
+                        }
+                            $flattenedFields[] = [
+                                'groupLabel' => $groupLabel,
+                                'label' => $field['label'] ?? null,
+                                'value' => $fieldValue,
+                            ];
+                    }
+                }
+            }
+        }
+
+        return $flattenedFields;
+    }
+}
+
+
+if (!function_exists('mapTravellerFieldInfo')) {
+    function mapTravellerFieldInfo($travellerInfo) {
+        $nameWithValues = [];
+        // Ensure other_info exists and is an array
+        if (empty($travellerInfo['other_info']) || !is_array($travellerInfo['other_info'])) {
+            return null;
+        }
+
+        $otherInfo = $travellerInfo['other_info'];
+        $travellerType = $otherInfo['traveller_type'] ?? null;
+        $agencyID = $otherInfo['agency_id'] ?? null;
+
+        if (!$agencyID) {
+            return null;
+        }
+
+        // Remove keys that are not actual traveller fields
+        $traveller = array_diff_key($otherInfo, array_flip(['traveller_type', 'category']));
+        if (empty($traveller)) {
+            return null;
+        }
+
+        // Fetch the correct form fields based on traveller type
+        $travellerFields = $travellerInfo['form_info'];
+
+        if (!$travellerFields || empty($travellerFields)) {
+            return null;
+        }
+
+        // The issue: $nameWithValues is defined in the parent function, but inside the closure (map), 
+        // assigning to $nameWithValues[$fieldName] = ... only affects a local variable, not the parent scope.
+        // To fix this, we need to use the 'use' keyword with '&$nameWithValues' to pass by reference.
+
+        $mappedFields = collect($travellerFields)->map(function ($group) use ($traveller, $travellerInfo, &$nameWithValues) {
+            if (empty($group['columns']) || !is_array($group['columns'])) {
+                return null;
+            }
+
+            $columns = collect($group['columns'])->map(function ($column) use ($traveller, $travellerInfo, &$nameWithValues) {
+                if (empty($column['fields']) || !is_array($column['fields'])) {
+                    return null;
+                }
+
+                $fields = collect($column['fields'])->map(function ($field) use ($traveller, $travellerInfo, &$nameWithValues) {
+                    if (empty($field['name'])) {
+                        return null;
+                    }
+
+                    $fieldName = $field['name'];
+                    $fieldValue = null;
+
+                    // Special handling for common fields
+                    if (in_array($fieldName, ['firstName', 'lastName', 'honorific', 'phone', 'dob', 'email', 'nationality'])) {
+                        if ($fieldName === 'firstName') {
+                            $fieldValue = !empty($travellerInfo['full_name']) ? explode(' ', $travellerInfo['full_name'])[0] : '';
+                        } elseif ($fieldName === 'lastName') {
+                            $parts = !empty($travellerInfo['full_name']) ? explode(' ', $travellerInfo['full_name']) : [];
+                            $fieldValue = count($parts) > 1 ? implode(' ', array_slice($parts, 1)) : '';
+                        } else {
+                            $fieldValue = $travellerInfo[$fieldName] ?? null;
+                        }
+                    }
+                    if (isset($field['id'])) {
+                        unset($field['id']);
+                    }
+                    if (isset($field['isImmutable'])) {
+                        unset($field['isImmutable']);
+                    }
+                    $field['value'] = $fieldValue ?? ($traveller[$fieldName] ?? null);
+                    // This now works because $nameWithValues is passed by reference
+                    $nameWithValues[$fieldName] = $field['value'];
+                    return $field;
+                })->filter()->values()->toArray();
+
+                return !empty($fields) ? ['fields' => $fields] : null;
+            })->filter()->values()->toArray();
+
+            return !empty($columns) ? [
+                'groupLabel' => $group['groupLabel'] ?? null,
+                'columns' => $columns
+            ] : null;
+        })->filter()->values()->toArray();
+        return [
+            'nameWithValues' => $otherInfo+$nameWithValues,
+            'mappedFields' => $mappedFields
+        ];
     }
 }

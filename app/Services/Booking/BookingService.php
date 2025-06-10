@@ -18,6 +18,7 @@ use App\Services\TripDate\DateService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use App\Models\Builder\CheckoutFormTraveler;
 
 class BookingService extends SetterService
 {
@@ -70,7 +71,7 @@ class BookingService extends SetterService
      * @return Booking
      */
 
-    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId, $customerNote, $coupon_discount, $group_size = null, $package_name = null, $fullPaymentDiscount = 0): Booking
+    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId, $customerNote, $coupon_discount, $group_size = null, $package_name = null, $fullPaymentDiscount = 0, $travelerSize = null): Booking
     {
         $booking = Booking::create([
             'user_id'            => static::$userId,
@@ -92,7 +93,8 @@ class BookingService extends SetterService
             'customer_note'      => $customerNote,
             'group_size'         => $group_size,
             'package_name'       => $package_name,
-            'discount_on_full_payment' => $fullPaymentDiscount
+            'discount_on_full_payment' => $fullPaymentDiscount,
+            'traveler_size' => $travelerSize
         ]);
         static::bookingDate($booking, $dateId);
         static::bookkeeping($booking);
@@ -143,7 +145,7 @@ class BookingService extends SetterService
                 ])
                 ->where('starts_at', $startsAt)
                 ->update([
-                    'booking_count' => (int)$bookingStatus->booking_count + $booking->travellers->count(),
+                    'booking_count' => (int)$bookingStatus->booking_count + $booking->traveler_size??0,
                     'last_transaction' => sha1($booking->slug), // Update the last transaction hash to avoid duplicate booking count
                 ]);
         } else {
@@ -151,7 +153,7 @@ class BookingService extends SetterService
             DB::table('trip_booking_status')->insert([
                 'trip_id' => $booking->trip_id,
                 'trip_date_id' => $bookingDate->trip_date_id,
-                'booking_count' => $booking->travellers->count(),
+                'booking_count' => $booking->traveler_size??0,
                 'starts_at' => $startsAt,
                 'last_transaction' => sha1($booking->slug),
             ]);
@@ -188,20 +190,43 @@ class BookingService extends SetterService
      */
     private static function travellers(Booking $booking): void
     {
-        foreach (static::$travellers as $traveller) {
+        $isDynamicTraveller = request()->has('traveller-category') && request()->input('traveller-category') == sha1('dynamic-traveller');
+        foreach (static::$travellers as $key => $traveller) {
             $tripPriceCategory = TripPriceCategory::select('id')->where(['label' => $traveller['category'], 'agency_id' => $booking->agency_id])->first();
-            BookingTraveller::create([
-                'booking_id'  => $booking->id,
-                'honorific'   => $traveller['honorific'],
-                'full_name'   => $traveller['name'],
-                'email'       => array_key_exists('email', $traveller) ? $traveller['email'] : null,
-                'phone'       => array_key_exists('phone', $traveller) ? $traveller['phone'] : null,
-                'dob'         => $traveller['dob_year'] . '-' . $traveller['dob_month'] . '-' . $traveller['dob_day'],
-                'nationality' => $traveller['nationality'],
-                'trip_price_category_id' => $tripPriceCategory->id ?? null
-            ]);
-        }
+            if ($isDynamicTraveller) {
+                BookingTraveller::create([
+                    'booking_id' => $booking->id,
+                    'honorific' => $traveller['honorific'] ?? null,
+                    'full_name' => $traveller['name'] ?? null,
+                    'email' => $traveller['email'] ?? null,
+                    'phone' => $traveller['phone'] ?? null,
+                    'dob' => $traveller['dob'] ?? null,
+                    'nationality' => $traveller['nationality'] ?? null,
+                    'trip_price_category_id' => $tripPriceCategory->id ?? null,
+                    'is_dynamic_traveller' => true,
+                    'other_info' => array_merge(
+                        array_filter(array_diff_key($traveller, array_flip(['honorific', 'name', 'firstName', 'lastName', 'email', 'phone', 'dob', 'nationality','status'])), function($value) {
+                            return !is_null($value) && $value !== '';
+                        }),
+                        ['traveller_type' => $key === 0 ? 'lead_traveller' : 'additional_traveller','agency_id' => $booking->agency_id]
+                    ),
+                    'form_info' => self::getFormInfo($key === 0 ? 'lead_traveller' : 'additional_traveller', $booking->agency_id)
+                ]);
+            } else {
+                BookingTraveller::create([
+                    'booking_id'  => $booking->id,
+                    'honorific'   => $traveller['honorific'],
+                    'full_name'   => $traveller['name'],
+                    'email'       => array_key_exists('email', $traveller) ? $traveller['email'] : null,
+                    'phone'       => array_key_exists('phone', $traveller) ? $traveller['phone'] : null,
+                    'dob'         => $traveller['dob_year'] . '-' . $traveller['dob_month'] . '-' . $traveller['dob_day'],
+                    'nationality' => $traveller['nationality'],
+                    'trip_price_category_id' => $tripPriceCategory->id ?? null
+                ]);
+            }
+        }        
     }
+
     private static function duePaymentReminder(Booking $booking): void
     {
         if (!$booking->is_payment_settled && $booking->deposit_amount > 0) {
@@ -219,6 +244,23 @@ class BookingService extends SetterService
                 }
             }
         }
+    }
+
+    public static function getFormInfo($travellerType, $agencyID)
+    {
+        if (!in_array($travellerType, ['lead_traveller', 'additional_traveller'])) {
+            return null;
+        }
+
+        $query = CheckoutFormTraveler::where('agency_id', $agencyID);
+
+        $form = match ($travellerType) {
+            'lead_traveller' => $query->leadTraveller()->first(),
+            'additional_traveller' => $query->additionalTraveller()->first(),
+            default => null,
+        };
+
+        return $form?->form_fields ?? null;
     }
 
     public static function getCurrencyCode(Booking $booking, bool $isCodeInUpperCase)

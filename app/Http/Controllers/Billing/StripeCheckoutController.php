@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Billing;
 
 use App\Http\Controllers\Controller;
+use App\Models\Agency;
 use App\Models\PaymentPlan;
 use App\Response\ApiResponse;
 use App\Services\PaymentGateway\PaymentMailService;
@@ -240,6 +241,12 @@ class StripeCheckoutController extends Controller
             );
         }
 
+        $agency = Agency::find($user->agency_id);
+        if ($agency && $agency->trial_ends_at && Carbon::parse($agency->trial_ends_at)->gt(now())) {
+            $agency->update([
+                'trial_ends_at' => now()
+            ]);
+        }
         // Send subscription success email notification
         $this->paymentMailService->subscriptionNotification($subscription);
 

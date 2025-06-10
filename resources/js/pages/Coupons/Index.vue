@@ -166,7 +166,7 @@ function paginationData(pagination_param, page_no) {
             class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
         >
             <section class="relative">
-                <div class="max-w-[1200px] p-8 w-full mx-auto">
+                <div class="max-w-[1200px] p-8 pr-16 laptop-md:pr-[92px] w-full mx-auto">
                     <div class="flex justify-between mb-6">
                         <div class="inline-flex items-center gap-3">
                             <h1 class="text-3xl">Coupons</h1>
@@ -218,7 +218,7 @@ function paginationData(pagination_param, page_no) {
                         <!-- <pre>{{ authStore.user.plansAndUsages }}</pre> -->
 
                         <div
-                            class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                            class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1388px]:overflow-x-auto max-[1388px]:overflow-y-hidden"
                         >
                             <EmptyCase
                                 v-if="couponList.data?.length < 1"

@@ -39,7 +39,7 @@ class CheckoutHeader extends Component
             $this->siteTagline = isset($layout_settings[3]->value) ? $layout_settings[3]->value : null;
             $this->showSiteTitle = isset($layout_settings[4]->value) ? $layout_settings[4]->value : false;
             $this->showSiteTagline = isset($layout_settings[5]->value) ? $layout_settings[5]->value : false;
-            $this->siteFavicon = isset($layout_settings[6]->options->image->value->path) ? $layout_settings[6]->options->image->value->path : '/images/fav-icon.svg';
+            $this->siteFavicon = isset($layout_settings[7]->options->image->value->path) ? $layout_settings[7]->options->image->value->path : '/images/fav-icon.svg';
         }
         if ($style_settings) {
             $this->siteTitleFont = isset($style_settings[0]->options->site_title_font->value) ? $style_settings[0]->options->site_title_font->value . 'px' : '26px';

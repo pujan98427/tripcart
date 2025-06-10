@@ -136,7 +136,7 @@ const cancelDelete = (): void => {
         <aside-menu />
         <main class="pl-[282px] bg-white min-h-full overflow-hidden">
             <section class="relative">
-                <div class="max-w-[1139px] w-full mx-auto p-8">
+                <div class="max-w-[1139px] w-full mx-auto p-8 pr-16 laptop-md:pr-[92px]">
                     <div class="">
                         <div class="flex items-center justify-between">
                             <h2 class="text-3xl text-base-90">Accommodation</h2>
@@ -181,7 +181,7 @@ const cancelDelete = (): void => {
                         >
                         <div
                             v-if="globalRoomSettings.length > 0"
-                            class="text-left border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                            class="text-left border border-base-20 rounded-lg small-v-scroll max-[1380px]:overflow-x-auto max-[1380px]:overflow-y-hidden"
                         >
                             <table class="w-full rounded-lg">
                                 <thead class="w-full">

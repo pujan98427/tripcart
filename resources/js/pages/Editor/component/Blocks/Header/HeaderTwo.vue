@@ -39,6 +39,22 @@ const hexToRgb = (hex: string) => {
         : null;
 };
 
+const siteLogo = computed(() => props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null);
+const siteLogoWidth = computed(() => props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:null);
+const siteTitle = computed(() => props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:null);
+const siteTagline = computed(() => props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value?props.layout_settings[3].value:null);
+const showTitle = computed(() => props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:false);
+const showTagline = computed(() => props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:false);
+const showLinkLogo = computed(() => props.layout_settings && props.layout_settings[6] && props.layout_settings[6].options && props.layout_settings[6].options.show_link_logo && props.layout_settings[6].options.show_link_logo.value?props.layout_settings[6].options.show_link_logo.value:false);
+const linkLogoUrl = computed(() => props.layout_settings && props.layout_settings[6] && props.layout_settings[6].options && props.layout_settings[6].options.link_logo_url && props.layout_settings[6].options.link_logo_url.value?props.layout_settings[6].options.link_logo_url.value:null);
+
+const navigationMenu = computed(() => props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id?props.layout_settings[8].menu_id.slug:'default');
+const stickyMenu = computed(() => props.layout_settings && props.layout_settings[9] && props.layout_settings[9].value?props.layout_settings[9].value:false);
+const linkWhatsapp = computed(() => props.layout_settings && props.layout_settings[10] && props.layout_settings[10].value?props.layout_settings[10].value:false);
+const contactInfo = computed(() => props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields);
+const socialIcons = computed(() => props.layout_settings && props.layout_settings[12] && props.layout_settings[12].value);
+const buttonInfo = computed(() => props.layout_settings && props.layout_settings[13] && props.layout_settings[13].fields);
+
 interface Styles {
     siteTitleFont: string;
     siteTaglineFont: string;
@@ -119,13 +135,11 @@ watch( props, () => {
         }
         {{ props.style_settings[12]?props.style_settings[12].value:'' }}
     </component>
-    <header class="relative site-header">
+    <header class="relative site-header site-header-two">
         <div class="bg-[rgb(var(--topHeaderBackgroundColor))] header-section"
-            v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value)
-                || (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value)
-                || (props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value)
-                || (props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && (props.layout_settings[10].fields[0].value||props.layout_settings[10].fields[1].value))
-                || (props.layout_settings && props.layout_settings[11] && props.layout_settings[11].value.length)"
+            v-if="siteLogo || siteTitle || siteTagline || (contactInfo || contactInfo[0].value)
+                || (socialIcons || socialIcons.length)
+                || (buttonInfo || buttonInfo[0] && (buttonInfo[0].value||buttonInfo[1].value))"
             >
             <div class="container-1320 mx-auto hidden md:block">
                 <div
@@ -134,20 +148,20 @@ watch( props, () => {
                     <!-- logo -->
                     <SiteTitle
                         :centered="false"
-                        :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
-                        :site_logo_width="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:null"
-                        :site_title="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:null"
-                        :site_tagline="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value?props.layout_settings[3].value:null"
-                        :show_title="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:false"
-                        :show_tagline="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:false"
+                        :site_logo="siteLogo"
+                        :site_logo_width="siteLogoWidth"
+                        :site_title="siteTitle"
+                        :site_tagline="siteTagline"
+                        :show_title="showTitle"
+                        :show_tagline="showTagline"
                     />
                     <!-- contact & social icon -->
                     <div
                         class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
                     >
-                    <Contact  :email_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[0].value:null" :contact_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[1].value:null"  
-                    :linkWhatsapp="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].value)?props.layout_settings[9].value:false"/>
-                    <SocialIcon :social_icons="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].value)?props.layout_settings[11].value:null" :urls="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].url)?props.layout_settings[11].url:null"/>
+                    <Contact  :email_text="(contactInfo && contactInfo[0] && contactInfo[0].value)?contactInfo[0].value:null" :contact_text="(contactInfo && contactInfo[1] && contactInfo[1].value)?contactInfo[1].value:null"  
+                    :linkWhatsapp="(linkWhatsapp && linkWhatsapp.value)?linkWhatsapp.value:false"/>
+                    <SocialIcon :social_icons="socialIcons" :urls="socialIcons.url"/>
                     </div>
                 </div>
             </div>
@@ -155,47 +169,47 @@ watch( props, () => {
         <div class="bg-[rgb(var(--mainHeaderBackgroundColor))]">
             <div class="container-1320 mx-auto">
                 <div class="flex items-center justify-between py-4 md:py-0 lg:gap-x-8"
-                :class="(props.layout_settings && props.layout_settings[12] && props.layout_settings[12].fields && props.layout_settings[12].fields[0] && props.layout_settings[12].fields[0].value)? '':'py-3'"
+                :class="(buttonInfo && buttonInfo[0] && buttonInfo[0].value)? '':'py-3'"
                 >
                     <div class="md:hidden">
                         <SiteTitle
                             :centered="false"
-                            :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
-                            :site_logo_width="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:null"
-                            :site_title="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:null"
-                            :site_tagline="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value?props.layout_settings[3].value:null"
-                            :show_title="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:false"
-                            :show_tagline="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:false"
+                            :site_logo="siteLogo"
+                            :site_logo_width="siteLogoWidth"
+                            :site_title="siteTitle"
+                            :site_tagline="siteTagline"
+                            :show_title="showTitle"
+                            :show_tagline="showTagline"
                         />
                     </div>
                     <div class="py-3">
                         <Navigation
-                            :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
+                            :navigation_id="navigationMenu"
                         />
                     </div>
                     <div class="hidden md:block flex-shrink-0">
-                        <HeaderButton :button_text="(props.layout_settings && props.layout_settings[12] && props.layout_settings[12].fields)?props.layout_settings[12].fields[0].value:'Departure Calendar'" :button_link="(props.layout_settings && props.layout_settings[12] && props.layout_settings[12].fields)?props.layout_settings[12].fields[1].value:'#'"/>
+                        <HeaderButton :button_text="(buttonInfo && buttonInfo[0] && buttonInfo[0].value)?buttonInfo[0].value:'Departure Calendar'" :button_link="(buttonInfo && buttonInfo[1] && buttonInfo[1].value)?buttonInfo[1].value:'#'"/>
                     </div>
 
                 </div>
             </div>
         </div>
     </header>
-    <StickyHeader v-if="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].value && props.layout_settings[8].value ==true " >
-        <div class="flex" v-if=" (props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value) || (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value)|| (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value)">
+    <StickyHeader v-if="stickyMenu" >
+        <div class="flex" v-if="siteLogo || siteLogoWidth || siteTitle || siteTagline">
             <SiteTitle
-                :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
-                :site_logo_width="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:null"
-                :site_title="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:null"
-                :site_tagline="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value?props.layout_settings[3].value:null"
-                :show_title="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:false"
-                :show_tagline="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:false"
+                :site_logo="siteLogo"
+                :site_logo_width="siteLogoWidth"
+                :site_title="siteTitle"
+                :site_tagline="siteTagline"
+                :show_title="showTitle"
+                :show_tagline="showTagline"
                  :stickyMenu="true"
             />
         </div>
         <div class="flex-1 max-w-fit">
             <Navigation
-                :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
+                :navigation_id="navigationMenu"
                  :stickyMenu="true"
             />
         </div>

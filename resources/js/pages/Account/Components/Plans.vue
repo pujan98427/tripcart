@@ -152,7 +152,7 @@ const closeSubscriptionModal = () => {
             </Button>
         </div>
         <div
-            v-if="useAuth.user?.trial_remaining_days <= 0 && !useAuth.user?.is_subscribed"
+            v-if="useAuth.user?.is_trial_expired && !useAuth.user?.is_subscribed"
             class="bg-[#F5DF3A] border border-black border-opacity-[16%] mt-9 px-8 py-6 rounded-xl mb-6"
         >
             <div class="space-y-2">
@@ -181,7 +181,12 @@ const closeSubscriptionModal = () => {
                         }}
                     </p>
                     <p class="mt-2 text-base-60 text-sm" v-else>
-                        {{ activePlan.days }} days left
+                        <span v-if="activePlan.days > 1">
+                            {{ activePlan.days }} days left
+                        </span>
+                        <span v-else>
+                            {{ activePlan.subscription_ends_time.replace('from now', 'left') }}
+                        </span>
                     </p>
                 </div>
                 <div class="border-b border-base-30"></div>
@@ -566,7 +571,7 @@ const closeSubscriptionModal = () => {
         </div>
         <div
             class="flex justify-between gap-4 items-center mt-8 border border-primary-100 rounded-lg py-4 px-6"
-            v-if="activePlan && !activePlan?.is_canceled"
+            v-if="useAuth.user?.is_subscribed && activePlan && !activePlan?.is_canceled"
         >
             <div class="flex-1">
                 <h4 class="text-lg font-semibold">Cancel Subscription</h4>

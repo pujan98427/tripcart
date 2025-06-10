@@ -9,7 +9,7 @@ import {
     onUnmounted,
     onMounted,
 } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import BookingSvg from "@/svgs/BookingSvg.vue";
 import DashboardSvg from "@/svgs/DashboardSvg.vue";
 import IntegrationSvg from "@/svgs/IntegrationSvg.vue";
@@ -52,6 +52,7 @@ const add_agency_submitting = ref(false);
 const { redirectIfAuthenticated } = useAuthHelper();
 const agencies = ref([]);
 const userAgency = ref("");
+const router = useRouter();
 
 const onboardingAside = ref(
     localStorage.getItem("showOnboardingModal") == "true" ? true : false,
@@ -377,6 +378,14 @@ const allMenuItems = [
                 onboarding: false,
             },
             {
+                label: "Checkout Form Editor",
+                icon: false,
+                to: { name: "checkout-create" },
+                title: "Checkout",
+                description: "Manage checkout settings",
+                onboarding: false,
+            },
+            {
                 label: "Translation",
                 icon: false,
                 to: { name: "translation" },
@@ -571,8 +580,15 @@ const switchUserAgency = async (agency, index) => {
         agency_id: agency.id,
     };
     const response = await switchAgency(payload);
+    const userResponse = await authStore.fetchUser();
     switch_agency_submitting.value = false;
-    window.location.href = "/dashboard";
+    
+    // Check if trial expired and not subscribed from the API response
+    if (userResponse?.data?.data?.is_trial_expired && !userResponse?.data?.data?.is_subscribed) {
+        window.location.href = "/account/plans";
+    } else {
+        window.location.href = "/dashboard";
+    }
 };
 
 const addNewAgency = async () => {

@@ -35,7 +35,7 @@
 @endphp
 <div
     id="userBlockLayout-{{ $componentIndex }}"
-    class="m-[var(--section-spacing)] relative about-section"
+    class="m-[var(--section-spacing)] relative about-section about-one"
     alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : "left" }}"
 >
     <div

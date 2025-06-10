@@ -108,7 +108,7 @@ const useAuth = useAuthStore();
         class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
     ></div>
     <aside
-        v-if="useAuth.user?.is_subscribed || useAuth.user?.trial_remaining_days > 0"
+        v-if="useAuth.user?.is_subscribed || !useAuth.user?.is_trial_expired"
         class="w-[265px] fixed top-0 bg-base-10 bottom-0 left-0 z-[9998] border-r border-base-30 transition-all duration-300 ease-in-out"
     >
         <div class="pt-24 h-screen overflow-y-auto small-scroll">
@@ -183,10 +183,10 @@ const useAuth = useAuthStore();
     </aside>
     <main 
         class="bg-white min-h-full overflow-x-clip"
-        :class="{ 'pl-[265px]': useAuth.user?.is_subscribed || useAuth.user?.trial_remaining_days > 0 }"
+        :class="{ 'pl-[265px]': useAuth.user?.is_subscribed || !useAuth.user?.is_trial_expired }"
     >
         <section class="flex-1 h-full relative">
-            <div class="max-w-[1139px] p-8 bg-white mx-auto">
+            <div class="max-w-[1139px] p-8  bg-white mx-auto">
                 <router-view />
             </div>
         </section>

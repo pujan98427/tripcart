@@ -9,6 +9,7 @@ import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
 import ValidationError from "@/components/ValidationError.vue";
+import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 
 const store = useAccountStore();
 const authStore = useAuthStore();
@@ -38,6 +39,9 @@ const formData = ref({
     phone_code_id: null,
     phone_number: "",
 });
+
+const isDropdownOpen = ref(false);
+
 const saveAgencyAddress = async () => {
     submitting.value = true;
     try {
@@ -135,6 +139,23 @@ async function getCountryCode(e = null, value = null) {
         formData.value.phone_code_id = null;
     }
 }
+
+function toggleDropdown() {
+    isDropdownOpen.value = !isDropdownOpen.value;
+}
+
+function selectOption(item) {
+    formData.value.phone_code_id = item.id;
+    isDropdownOpen.value = false;
+}
+
+function getSelectedOption() {
+    if (selectedCode.value && selectedCode.value.length) {
+        const selected = selectedCode.value.find(item => item.id === formData.value.phone_code_id);
+        return selected ? selected.iso2 : selectedCode.value[0].iso2;
+    }
+    return '';
+}
 </script>
 
 <template>
@@ -162,12 +183,12 @@ async function getCountryCode(e = null, value = null) {
                     :reduce="(country) => country.id"
                 >
                     <template v-slot:option="option">
-                        <span class="mr-2">{{ option.flag_emoji }}</span
-                        ><span>{{ option.name }}</span>
+                        <div :class="`mr-2 fflag fflag-${option.iso2} ff-round ff-md`" :title="`${option.name} (${option.iso2})`" :style="{ backgroundImage: `url('/images/flagSprite42.png')` }"></div>
+                        <span>{{ option.name }}</span>
                     </template>
                     <template v-slot:selected-option="option">
-                        <span class="mr-1 mb-1">{{ option.flag_emoji }}</span
-                        ><span>{{ option.name }}</span>
+                        <div :class="`mr-1 fflag fflag-${option.iso2} ff-round ff-md`" :title="`${option.name} (${option.iso2})`" :style="{ backgroundImage: `url('/images/flagSprite42.png')` }"></div>
+                        <span>{{ option.name }}</span>
                     </template>
                 </v-select>
                 <ValidationError :errors="validationError.country ?? []" />
@@ -209,19 +230,18 @@ async function getCountryCode(e = null, value = null) {
                                 @keypress="getCountryCode"
                             />
                             <div
-                                class="absolute inset-y-0 start-0 flex items-center z-20"
+                                class="absolute inset-y-0 start-0 flex items-center z-20 ps-3"
                                 :class="
                                     selectedCode && selectedCode.length > 1
                                         ? 'ps-1'
-                                        : 'pointer-events-none ps-2'
+                                        : 'pointer-events-none'
                                 "
                             >
-                                <span
-                                    class="mb-1"
+                                <div
+                                    class=""
                                     v-if="selectedCode && selectedCode.length"
                                 >
-                                    <select
-                                        v-model="formData.phone_code_id"
+                                    <div
                                         class="bg-transparent focus:!outline-none text-sm focus:!shadow-none"
                                         :class="
                                             selectedCode.length > 1
@@ -229,18 +249,54 @@ async function getCountryCode(e = null, value = null) {
                                                 : 'appearance-none '
                                         "
                                     >
-                                        <option
+                                        <div
+                                            v-if="selectedCode.length === 1"
                                             v-for="(
                                                 item, index
                                             ) in selectedCode"
-                                            :value="item.id"
-                                            :selected="index === 0"
                                             :key="index"
+                                            @click="formData.phone_code_id = item.id"
+                                            class="cursor-pointer hover:bg-gray-100 p-1 flex items-center"
+                                            :class="{ 'font-bold': index === 0 }"
                                         >
-                                            {{ item.flag_emoji ?? item.iso3 }}
-                                        </option>
-                                    </select>
-                                </span>
+                                            <div :class="`mr-2 fflag fflag-${item.iso2} ff-round ff-md`" :title="`${item.name} (${item.iso2})`" :style="{ backgroundImage: `url('/images/flagSprite42.png')` }"></div>
+                                        </div>
+                                        <div
+                                            v-if="selectedCode.length > 1"
+                                            class="relative"
+                                        >
+                                            <button
+                                                type="button"
+                                                @click="toggleDropdown"
+                                                class="bg-transparent focus:outline-none text-sm flex items-center justify-between cursor-pointer"
+                                            >
+                                                <span v-if="getSelectedOption() === 'UM'" class="mr-2 text-xs font-medium">{{getSelectedOption()}}</span>
+                                                <span v-else :class="`mr-2 fflag fflag-${getSelectedOption()} ff-round ff-md`" :title="`${getSelectedOption()} (${getSelectedOption()})`" :style="{ backgroundImage: `url('/images/flagSprite42.png')` }"></span>
+                                                <span
+                                                    class="text-base-50 -rotate-180 group-hover:text-primary-100 transition-transform duration-300"
+                                                    :class="{ '!rotate-0': isDropdownOpen }"
+                                                >
+                                                    <ChevronDownSvg />
+                                                </span>
+                                            </button>
+                                            <div
+                                                v-if="isDropdownOpen"
+                                                class="absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded-md shadow-lg z-50 min-w-[80px]"
+                                            >
+                                                <div
+                                                    v-for="(item, index) in selectedCode"
+                                                    :key="index"
+                                                    @click="selectOption(item)"
+                                                    class="px-3 py-2 text-sm cursor-pointer hover:bg-gray-100 first:rounded-t-md last:rounded-b-md"
+                                                    :class="{ 'bg-gray-50 font-medium': item.id === formData.phone_code_id }"
+                                                >
+                                                    <span v-if="item.iso2 === 'UM'" class="mr-2 text-xs font-medium">{{item.iso2}}</span>
+                                                    <span v-else :class="`mr-2 fflag fflag-${item.iso2} ff-round ff-md`" :title="`${item.name} (${item.iso2})`" :style="{ backgroundImage: `url('/images/flagSprite42.png')` }"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <Input

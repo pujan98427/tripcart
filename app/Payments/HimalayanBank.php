@@ -18,7 +18,7 @@ class HimalayanBank extends Payment
     public function processPayment(): string
     {
         $this->setConfig();
-        $payment  = $this->createPayment(PaymentStatusType::STARTED);
+        $payment  = $this->createPayment(PaymentStatusType::PENDING);
         $redirectUrls = $this->getPaymentUrls($payment->id);
         $currency        = BookingService::getCurrencyCode($this->booking, true);
         $amount          = $this->getPaymentAmount();
@@ -76,7 +76,7 @@ class HimalayanBank extends Payment
             'success_url' => secureURL(route('payments.success', ['paymentId' => $encryptedOrderId])),
             'fail_url' => secureURL(route('payments.declined', ['paymentId' => $encryptedOrderId])),
             'cancel_url'  => secureURL(route('payments.cancel', ['paymentId' => $encryptedOrderId])),
-            'backend_url' => secureURL(route('payments.success', ['paymentId' => $encryptedOrderId])),
+            'backend_url' => secureURL(route('agency.home')),
         ];
     }
 

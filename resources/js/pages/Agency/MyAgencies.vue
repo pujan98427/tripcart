@@ -93,7 +93,7 @@ watch(
         </header>
         <main class="">
             <section class="">
-                <div class="max-w-[1139px] p-8 bg-white mx-auto">
+                <div class="max-w-[1139px] p-8  bg-white mx-auto">
                     <div>
                         <div class="flex items-center justify-between">
                             <h2 class="text-3xl">Your Agencies</h2>

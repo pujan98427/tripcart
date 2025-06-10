@@ -234,17 +234,17 @@ class EmailTemplateFormattingService
         $headerText = null;
         $redirectionLink = 'https://tripcart.com';
         $user_name = $user?->first_name . ' ' . $user?->last_name;
-        if ($entry->sequenceEmail->type=='admin') {
-            $sender_information = [
-                'user_name' => 'Tripcart',
-                'to_email' => $user?->email,
-                'from_email' => 'notifications@ontripcart.com',
-                'reply_to' => 'support@tripcart.com',
-                'sender_address'=> 'notifications@ontripcart.com',
-            ];
-            $headerImage = 'https://tripcart.com/wp-content/uploads/2024/08/final-logo.png';
-            $footerNote = "This is an automated email from Tripcart. Please do not reply to this email.";
-        }else{
+        // if ($entry->sequenceEmail->type=='admin') {
+        //     $sender_information = [
+        //         'user_name' => 'Tripcart',
+        //         'to_email' => $user?->email,
+        //         'from_email' => 'notifications@ontripcart.com',
+        //         'reply_to' => 'support@tripcart.com',
+        //         'sender_address'=> 'notifications@ontripcart.com',
+        //     ];
+        //     $headerImage = 'https://tripcart.com/wp-content/uploads/2024/08/final-logo.png';
+        //     $footerNote = "This is an automated email from Tripcart. Please do not reply to this email.";
+        // }else{
             $sender_information = [
                 'user_name' => $user_name,
                 'to_email' => $client?->email,
@@ -257,7 +257,7 @@ class EmailTemplateFormattingService
             $headerText = $agency->title;
             $redirectionLink = domainToFullURL($agency->custom_domain ?? $agency->sub_domain);
             $footerNote = $emailSequenceGlobal?$emailSequenceGlobal['footer_note']:null;
-        }
+        // }
         $email_header_footer_setting = [
             'header_image' => $headerImage,
             'footer_note' => $footerNote,
@@ -303,7 +303,6 @@ class EmailTemplateFormattingService
         }
         try {
             if ($userIntegration && $userIntegration->integration_type == 'other') {
-                \Log::info(config('mail.mailers.dynamic_smtp'));
                 $mailer = new Mailer(
                     'dynamic_smtp',
                     app('view'),

@@ -82,7 +82,7 @@ const overlayComputed = computed(() => {
 
     <div
         aria-labelledby="cta-section"
-        class="m-[var(--section-spacing)] relative rounded-[32px] px-4 cta"
+        class="m-[var(--section-spacing)] relative rounded-[32px] px-4 cta cta-default"
         :alignment="styles.textAlignment"
     >
         <div

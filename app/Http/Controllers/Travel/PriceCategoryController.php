@@ -125,4 +125,32 @@ class PriceCategoryController extends Controller
         }
         return ApiResponse::noContent();
     }
+
+    public function batchUpdate(Request $request)
+    {
+        $agency = userAgency();
+        $categories = $request->input('categories', []);
+
+        if (!is_array($categories) || empty($categories)) {
+            return ApiResponse::error(message: 'No categories provided', statusCode: 422);
+        }
+
+
+        foreach ($categories as $cat) {
+            if (!isset($cat['slug'])) {
+                continue;
+            }
+            $category = TripPriceCategory::where('agency_id', $agency->id)->where('slug', $cat['slug'])->first();
+            if (!$category) {
+                continue;
+            }
+            // Validate fields as needed
+            $category->label = $cat['name'] ?? $category->label;
+            $category->localized = $cat['name'] ?? $category->localized;
+            $category->age_group = $cat['age_group'] ?? $category->age_group;
+            $category->description = $cat['description'] ?? $category->description;
+            $category->save();
+        }
+        return ApiResponse::success([], 'Batch update completed', 200);
+    }
 }

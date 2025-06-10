@@ -50,7 +50,7 @@ onMounted(() => {
             class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
         >
             <section class="relative">
-                <div class="max-w-[1200px] p-8 w-full mx-auto">
+                <div class="max-w-[1200px] p-8 pr-16 laptop-md:pr-[92px] w-full mx-auto">
                     <div class="space-y-1 pb-6 mb-6 border-b border-base-20">
                         <h2 class="text-3xl text-base-100 leading-9">Import</h2>
                         <p class="text-sm text-base-70 leading-7">

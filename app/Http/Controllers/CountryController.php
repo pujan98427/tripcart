@@ -13,7 +13,7 @@ class CountryController extends Controller
     public function getCountries(): \Illuminate\Http\JsonResponse
     {
         try {
-            $countries = Country::select('id', 'name', 'iso3', 'phone_code', 'currency_name', 'timezones', 'flag_emoji')->get();
+            $countries = Country::select('id', 'name', 'iso3', 'iso2', 'phone_code', 'currency_name', 'timezones', 'flag_emoji')->get();
             return ApiResponse::success($countries, 'success', 200);
         } catch (\Exception $exception) {
             return ApiResponse::error([], $exception->getMessage(), 500);
