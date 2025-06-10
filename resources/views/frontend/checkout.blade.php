@@ -485,7 +485,7 @@
 
             // Select all input, select, and textarea elements except those with id starting with 'accommodation_'
             const elements = Array.from(
-                container.querySelectorAll('input, select, textarea'),
+                container.querySelectorAll('input[form="checkout-form"], select[form="checkout-form"], textarea[form="checkout-form"]')
             ).filter((element) => {
                 return !(
                     element.tagName.toLowerCase() === 'input' &&
@@ -749,6 +749,41 @@
                 type: type,
             });
         }
+
+        function phoneNumberChange(inputElement) {
+            // Get the field name from the custom attribute
+            const fieldName = inputElement.getAttribute('field-name');
+
+            // Build selectors for country code and phone number input elements
+            const countryCodeInput = document.getElementById(`country-code-${fieldName}`);
+            const phoneNumberInput = document.getElementById(`phone-number-${fieldName}`);
+
+            // Get the actual values
+            const countryCode = countryCodeInput?.value || '';
+            const phoneNumber = phoneNumberInput?.value || '';
+
+            // Concatenate with no extra spaces
+            const fullPhoneNumber = `${countryCode} ${phoneNumber}`;
+
+            console.log(fullPhoneNumber);
+            // Set the value in the hidden input field
+            const hiddenInput = document.getElementById(`${getFieldNameKey(fieldName)}-${getTravellerIndex(fieldName)}`);
+            if (hiddenInput) {
+                hiddenInput.value = fullPhoneNumber;
+            }
+        }
+        // Helper to extract the field name (like 'phone')
+        function getFieldNameKey(fieldName) {
+            const match = fieldName.match(/\[([^\]]+)\]$/);
+            return match ? match[1] : '';
+        }
+
+        // Helper to extract the traveller index
+        function getTravellerIndex(fieldName) {
+            const match = fieldName.match(/person\[(\d+)\]/);
+            return match ? match[1] : '';
+        }
+
         document.querySelector('#Authorize-net').addEventListener('click', function(e) {
             e.preventDefault();
             if (!validationCheck()) {
