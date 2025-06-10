@@ -63,7 +63,7 @@ function copyToClipboard() {
         <main>
             <AsideMenu />
             <section class="pl-[282px] overflow-x-hidden">
-                <div class="max-w-[1139px] p-8 mx-auto">
+                <div class="max-w-[1139px] p-8  pr-16 laptop-md:pr-[92px] mx-auto">
                     <div class="flex items-center">
                         <router-link
                             :to="{ name: 'custom-payment' }"
