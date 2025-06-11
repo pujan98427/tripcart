@@ -18,6 +18,7 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { usePackageStore } from "@/store/usePackageStore.js";
 import AddSvg from "@/svgs/AddSvg.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
+import { debounce } from "lodash";
 
 const toast = createToaster();
 const packageStore = usePackageStore();
@@ -30,11 +31,17 @@ const { emitEvent, onEvent, offEvent } = useEventBus();
 
 function reorderPricingArray(primaryPriceCategorySlug) {
     // Create a map from slug to index for quick lookup
-    const orderMap = Object.fromEntries(useTrip.priceCategories.map((item, index) => [item.slug, index]));
+    const orderMap = Object.fromEntries(
+        useTrip.priceCategories.map((item, index) => [item.slug, index]),
+    );
 
     // Find the primary category and the other categories
-    const primaryCategory = pricing.value.find(price => price.for === primaryPriceCategorySlug);
-    const otherCategories = pricing.value.filter(price => price.for !== primaryPriceCategorySlug);
+    const primaryCategory = pricing.value.find(
+        (price) => price.for === primaryPriceCategorySlug,
+    );
+    const otherCategories = pricing.value.filter(
+        (price) => price.for !== primaryPriceCategorySlug,
+    );
 
     // Sort other categories according to original order
     otherCategories.sort((a, b) => {
@@ -48,27 +55,38 @@ function reorderPricingArray(primaryPriceCategorySlug) {
 }
 
 // Watch for primary price category changes
-watch(() => useTrip.primaryPriceCategorySlug, (newValue, oldValue) => {
-  if (pricing.value && pricing.value.length > 0) {
-    // Update groupDiscountType
-    if (oldValue && (newValue !== oldValue)) {
-      pricing.value.forEach(price => {
-        // Disable the group discount for the previously selected primary category if it was using a group size discount
-        if (oldValue && (price.for === oldValue) && (price.groupDiscountType === 'group_size_discount')){
-            price.groupDiscountEnabled = false;
-        }
-        if (price.groupDiscountType && price.groupDiscountType !== 'group_range_discount') {
-            price.groupDiscountType = 'group_range_discount';
-        }
-      });
-    }
+watch(
+    () => useTrip.primaryPriceCategorySlug,
+    (newValue, oldValue) => {
+        if (pricing.value && pricing.value.length > 0) {
+            // Update groupDiscountType
+            if (oldValue && newValue !== oldValue) {
+                pricing.value.forEach((price) => {
+                    // Disable the group discount for the previously selected primary category if it was using a group size discount
+                    if (
+                        oldValue &&
+                        price.for === oldValue &&
+                        price.groupDiscountType === "group_size_discount"
+                    ) {
+                        price.groupDiscountEnabled = false;
+                    }
+                    if (
+                        price.groupDiscountType &&
+                        price.groupDiscountType !== "group_range_discount"
+                    ) {
+                        price.groupDiscountType = "group_range_discount";
+                    }
+                });
+            }
 
-    // Reorder pricing array
-    if (newValue) {
-        reorderPricingArray(newValue);
-    }
-  }
-}, { immediate: true });
+            // Reorder pricing array
+            if (newValue) {
+                reorderPricingArray(newValue);
+            }
+        }
+    },
+    { immediate: true },
+);
 
 /**
  * Pricing
@@ -188,7 +206,11 @@ async function fetchPriceCategory(): void {
                     sellingPrice: null,
                     sellingType: "per_person",
                     crossedPrice: null,
-                    minPax: (pricingLength === 0 && category.slug === useTrip.primaryPriceCategorySlug) ? 1 : null,
+                    minPax:
+                        pricingLength === 0 &&
+                        category.slug === useTrip.primaryPriceCategorySlug
+                            ? 1
+                            : null,
                     maxPax: null,
                     groupDiscountType: "group_range_discount",
                     groupDiscountEnabled: false,
@@ -269,7 +291,9 @@ function updateDiscounts(
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
 
     // Add dynamic min/max constraints for max input
-    const maxInput = document.querySelector(`input[data-discount-max="${pricingIndex}-${discountIndex}"]`) as HTMLInputElement;
+    const maxInput = document.querySelector(
+        `input[data-discount-max="${pricingIndex}-${discountIndex}"]`,
+    ) as HTMLInputElement;
     if (maxInput) {
         // Set min constraint - allow max to be equal to min
         maxInput.min = discountIndex === 0 ? "1" : String(currentMinValue);
@@ -277,24 +301,39 @@ function updateDiscounts(
         // Set max constraint only if there's a limit
         if (priceMaxPax !== 0) {
             maxInput.max = String(priceMaxPax);
-        } else if (Number(discountIndex) < pricing.value[pricingIndex].discounts.length - 1) {
-            const nextMin = Number(pricing.value[pricingIndex].discounts[Number(discountIndex) + 1].min);
+        } else if (
+            Number(discountIndex) <
+            pricing.value[pricingIndex].discounts.length - 1
+        ) {
+            const nextMin = Number(
+                pricing.value[pricingIndex].discounts[Number(discountIndex) + 1]
+                    .min,
+            );
             maxInput.max = String(nextMin);
         } else {
-            maxInput.removeAttribute('max'); // Remove max constraint if no limit
+            maxInput.removeAttribute("max"); // Remove max constraint if no limit
         }
     }
 
     // Auto-set min field when max is added
     if (currentMaxValue && !currentMinValue) {
-        pricing.value[pricingIndex].discounts[discountIndex].min = discountIndex === 0 ? 1 :
-            (Number(discountIndex) > 0 ? Number(pricing.value[pricingIndex].discounts[Number(discountIndex) - 1].max) +1 : 1);
+        pricing.value[pricingIndex].discounts[discountIndex].min =
+            discountIndex === 0
+                ? 1
+                : Number(discountIndex) > 0
+                  ? Number(
+                        pricing.value[pricingIndex].discounts[
+                            Number(discountIndex) - 1
+                        ].max,
+                    ) + 1
+                  : 1;
     }
 
     // Handle max pax limit
     if (priceMaxPax !== 0 && priceMaxPax <= currentMaxValue) {
         pricing.value[pricingIndex].discounts[discountIndex].max = priceMaxPax;
-        pricing.value[pricingIndex].discounts.length = Number(discountIndex) + 1;
+        pricing.value[pricingIndex].discounts.length =
+            Number(discountIndex) + 1;
         return;
     }
 
@@ -309,9 +348,14 @@ function updateDiscounts(
 
     // Helper function to update next discount's min value
     const updateNextDiscountMin = () => {
-        if (Number(discountIndex) < pricing.value[pricingIndex].discounts.length - 1) {
+        if (
+            Number(discountIndex) <
+            pricing.value[pricingIndex].discounts.length - 1
+        ) {
             if (currentMaxValue !== 0) {
-                pricing.value[pricingIndex].discounts[Number(discountIndex) + 1].min = currentMaxValue + 1;
+                pricing.value[pricingIndex].discounts[
+                    Number(discountIndex) + 1
+                ].min = currentMaxValue + 1;
             }
         }
     };
@@ -327,9 +371,11 @@ function updateDiscounts(
         }
 
         // Handle empty max value case
-        if (pricing.value[pricingIndex].discounts.length > 1 &&
+        if (
+            pricing.value[pricingIndex].discounts.length > 1 &&
             (pricing.value[pricingIndex].discounts[discountIndex].max == null ||
-             pricing.value[pricingIndex].discounts[discountIndex].max == '')) {
+                pricing.value[pricingIndex].discounts[discountIndex].max == "")
+        ) {
             pricing.value[pricingIndex].discounts[discountIndex].max =
                 pricing.value[pricingIndex].discounts[discountIndex].min;
         }
@@ -338,7 +384,10 @@ function updateDiscounts(
 
     // Handle other discount cases
     if (currentMaxValue >= currentMinValue) {
-        if (pricing.value[pricingIndex].discounts.length - 1 === discountIndex) {
+        if (
+            pricing.value[pricingIndex].discounts.length - 1 ===
+            discountIndex
+        ) {
             addNewDiscount();
         } else {
             updateNextDiscountMin();
@@ -346,6 +395,9 @@ function updateDiscounts(
     }
     validateGroupDiscount(pricingIndex, discountIndex);
 }
+const debouncedUpdateDiscounts = debounce((index, discountIndex) => {
+    updateDiscounts(index, discountIndex);
+}, 400); // 400ms delay
 function validateGroupDiscount(
     pricingIndex: number | string,
     discountIndex: string | number,
@@ -367,10 +419,15 @@ function validateGroupDiscount(
     if (discountElement.max && discountElement.max <= discountElement.min) {
         discountElement.max = discountElement.min;
     }
-    if (discountElement.max == '' || discountElement.max == null) {
+    if (discountElement.max == "" || discountElement.max == null) {
         //check if there is a next discount
-        if (Number(discountIndex) < pricing.value[pricingIndex].discounts.length - 1) {
-            discountElement.max = pricing.value[pricingIndex].discounts[Number(discountIndex) + 1].min - 1;
+        if (
+            Number(discountIndex) <
+            pricing.value[pricingIndex].discounts.length - 1
+        ) {
+            discountElement.max =
+                pricing.value[pricingIndex].discounts[Number(discountIndex) + 1]
+                    .min - 1;
             if (discountElement.max < discountElement.min) {
                 discountElement.max = discountElement.min + 1;
             }
@@ -427,7 +484,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 defineExpose({
-    fetchPriceCategoryAndCheckIfItIsEditPage
+    fetchPriceCategoryAndCheckIfItIsEditPage,
 });
 </script>
 
@@ -497,7 +554,8 @@ defineExpose({
                                             >
                                                 <span
                                                     v-if="
-                                                        packageStore.currency?.length > 0
+                                                        packageStore.currency
+                                                            ?.length > 0
                                                     "
                                                     class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
                                                     >{{
@@ -562,7 +620,8 @@ defineExpose({
                                         >
                                             <span
                                                 v-if="
-                                                    packageStore.currency?.length > 0
+                                                    packageStore.currency
+                                                        ?.length > 0
                                                 "
                                                 class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
                                                 >{{
@@ -610,7 +669,13 @@ defineExpose({
                                                     class=" "
                                                     :centerMode="true"
                                                     :bottomMode="true"
-                                                >Set the minimum and maximum number of participants required to book this tour. If there’s no minimum needed, just leave the fields blank or enter 0.</ToolTip
+                                                    >Set the minimum and maximum
+                                                    number of participants
+                                                    required to book this tour.
+                                                    If there’s no minimum
+                                                    needed, just leave the
+                                                    fields blank or enter
+                                                    0.</ToolTip
                                                 >
                                             </span>
                                         </label>
@@ -699,7 +764,8 @@ defineExpose({
                                 <div
                                     v-if="
                                         price.groupDiscountEnabled &&
-                                        (price.for == useTrip.primaryPriceCategorySlug) &&
+                                        price.for ==
+                                            useTrip.primaryPriceCategorySlug &&
                                         generalTrip.type === 'multi day' &&
                                         packageStore.groupSizeDiscountEnabled
                                     "
@@ -823,7 +889,7 @@ defineExpose({
                                                         placeholder="∞"
                                                         :data-discount-max="`${index}-${discountIndex}`"
                                                         @update:model-value="
-                                                            updateDiscounts(
+                                                            debouncedUpdateDiscounts(
                                                                 index,
                                                                 discountIndex,
                                                             )
