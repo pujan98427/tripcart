@@ -146,7 +146,7 @@ class TripFrontController extends Controller
                     $related_trips = $this->redisService->get("$slug-related-tours");
                     $packages = $this->redisService->get("$slug-packages");
                     $packageWisePriceCategories = [];
-                    if ($packages->count()){
+                    if ($packages && $packages->count()){
                         $packageWisePriceCategories = $packages->mapWithKeys(function ($package) use ($trip) {
                             return [
                                 $package->slug => $package->tripPrices->map(function ($price) use ($trip) {
