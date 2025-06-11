@@ -137,13 +137,13 @@ const navigation = ref([
 
 // Tooltips for the credential fields of Himalayan Bank
 const credentialFieldTooltips = ref({
-    officeId: "This will be provided to you by Himalayan Bank.",
-    pacoSigningPublicKey: "This will be provided to you by Himalayan Bank.",
-    pacoEncryptionPublicKey: "This will be provided to you by Himalayan Bank.",
-    apikey: "Himalayan Bank will provide you with the API Key once you submit the Merchant Signing Public Key and Merchant Decryption Public Key.",
+    officeId: "Office ID will be provided to you by Himalayan Bank.",
+    pacoSigningPublicKey: "Paco Signing Public Key will be provided to you by Himalayan Bank.",
+    pacoEncryptionPublicKey: "Paco Encryption Public Key will be provided to you by Himalayan Bank.",
+    apikey: "Himalayan Bank will provide you with the API Key once you submit the Merchant Signing Public Key and Merchant Encryption Public Key.",
     merchantSigningPrivateKey: "Copy the Merchant Signing Private Key from the site where you generated the RSA key pairs and paste here.",
     merchantDecryptionPrivateKey: "Copy the Merchant Decryption Private Key from the site where you generated the RSA key pair and paste here.",
-    encryptionKeyId: "This will be provided to you by Himalayan Bank.",
+    encryptionKeyId: "Encryption Key ID will be provided to you by Himalayan Bank.",
 });
 
 const requestPaymentGateway = ref(false);
