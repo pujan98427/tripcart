@@ -437,15 +437,6 @@
 <meta name="description" content="{{ $description }}" />
 <meta name="keywords" content="{{ $keywords }}" />
 
-@if ($agency)
-    <link
-        rel="sitemap"
-        type="application/xml"
-        title="Sitemap"
-        href="{{ secureURL("sitemap/{$agency->domain}/sitemap.xml") }}"
-    />
-@endif
-
 <!-- Meta Author -->
 @if (request()->route()->getName() === "page.show" && isset($post))
     <meta name="author" content="{{ $post->author->name }}" />
