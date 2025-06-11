@@ -140,7 +140,6 @@ const checkIfTripExists = async (slug = "") => {
     }
 };
 function populatePriceAndDiscount(): void {
-    console.log("useTrip.priceCategories", useTrip.priceCategories);
     useTrip.priceCategories.forEach((category) => {
         pricing.value.push({
             name: category.name,
