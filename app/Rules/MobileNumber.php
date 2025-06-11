@@ -17,7 +17,7 @@ class MobileNumber implements ValidationRule
 
         // Must start with '+', allow spaces/hyphens, and have 7-15 digits after '+'
         if (!preg_match('/^\+[\d\s\-–]{7,20}$/', $value) || !preg_match('/^\+\d{7,15}$/', $normalized)) {
-            $fail('Enter a valid phone number with country code (e.g., +1 1234567890).');
+            $fail('Enter a valid phone number between 7 to 15 digits with country code (e.g., +1 1234567890).');
         }
     }
 }
