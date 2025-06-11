@@ -123,9 +123,12 @@
                                                 @php
                                                     $fieldName = "person[{$traveller_index}][" . (array_key_exists("name", $field) ? $field["name"] : 'text') . "]";
                                                 @endphp
-                                                 <input type="text" id="country-code-{{ $fieldName }}" placeholder="+1" field-name="{{ $fieldName }}" oninput="phoneNumberChange(this)"/>
-                                                 <input type="number" id="phone-number-{{ $fieldName }}" field-name="{{ $fieldName }}" oninput="phoneNumberChange(this)"/>
-                                                 <input
+                                                <div class="flex items-center ">
+                                                    <input type="text" id="country-code-{{ $fieldName }}" class="rounded-l border-r-0 shadow-1 max-w-[80px]  h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] focus:border-r-2 remove-spin-button transition-all duration-300 placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4 {{ $field["class"] ?? "" }}" placeholder="+1" field-name="{{ $fieldName }}" oninput="phoneNumberChange(this)"/>
+                                                    <input type="number" id="phone-number-{{ $fieldName }}" class="rounded-r shadow-1 input-field-{{ $field["type"] }} h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] remove-spin-button placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4 {{ $field["class"] ?? "" }}" 
+                                                    placeholder="1234567890"
+                                                    field-name="{{ $fieldName }}" oninput="phoneNumberChange(this)"/>
+                                                    <input
                                                      form="checkout-form"
                                                      type="{{ $field["type"] }}"
                                                      id="{{ array_key_exists("name", $field) ? $field["name"] : 'text' }}-{{ $traveller_index }}"
@@ -138,6 +141,7 @@
                                                      @if (isset($field['disable']) && $field['disable']) disabled @endif
                                                      class="hidden"
                                                  />
+                                                 </div>
                                             @elseif (in_array($field["type"], ["text", "email", "number"]) )
                                                  <input
                                                      form="checkout-form"

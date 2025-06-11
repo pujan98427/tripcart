@@ -90,7 +90,7 @@
                                 {{ $translations['Accommodation'] }}
                             </h3>
 
-                            <livewire:accommodation :trip-rooms="$tripRooms" :oldData="old()" :currency="$currency" />
+                            <livewire:accommodation :trip-rooms="$tripRooms" :oldData="old()" :currency="$currency" :categories="$priceCategories" />
                         </div>
                     @endif
 
@@ -691,7 +691,7 @@
             return hasErrors;
         }
 
-        
+
         document
             .querySelector('.booking-button button[type=submit]')
             .addEventListener('click', function(event) {
