@@ -15,8 +15,13 @@ class UserPaymentGatewayCredentialRequest extends FormRequest
     public function rules(UserPaymentGatewayCredentialRepository $userPaymentGatewayCredentialRepository): array
     {
         $rules = ['paymentLabel'=>'nullable|string|max:255'];
+        $hblPaymentGatewaysKeys = ['officeId', 'pacoSigningPublicKey', 'pacoEncryptionPublicKey', 'apikey', 'merchantSigningPrivateKey', 'merchantDecryptionPrivateKey', 'encryptionKeyId'];
         foreach ($this->all() as $key => $value) {
-            $rules[$key] = ['required'];
+            if(in_array($key, $hblPaymentGatewaysKeys)){
+                $rules[$key] = ['nullable'];
+            }else{
+                $rules[$key] = ['required'];
+            }
         }
 
         return $rules;
