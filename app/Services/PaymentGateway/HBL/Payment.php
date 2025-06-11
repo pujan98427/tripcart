@@ -11,7 +11,7 @@ use Exception;
 
 class Payment extends ActionRequest
 {
-    public function ExecutePaymentNow($officeId, $merchantSigningPrivateKey, $merchantDecryptionPrivateKey, $pacoSigningPublicKey, $pacoEncryptionPublicKey, $curr, $amt, $success_url, $failed_url, $cancel_url, $backend_url): string
+    public function ExecutePaymentNow($officeId, $merchantSigningPrivateKey, $merchantDecryptionPrivateKey, $pacoSigningPublicKey, $pacoEncryptionPublicKey, $curr, $amt, $success_url, $failed_url, $cancel_url, $backend_url, $description): string
     {
         set_time_limit(60);
         try {
@@ -27,7 +27,7 @@ class Payment extends ActionRequest
                 ],
                 "officeId" => $officeId,
                 "orderNo" => $orderNo,
-                "productDescription" => "Booking",
+                "productDescription" => strlen($description) > 45 ? substr($description, 0, 45) . '...' : $description,
                 "paymentType" => 'CC',
                 "paymentCategory" => 'ECOM',
                 "mcpFlag" => 'N',
