@@ -667,9 +667,9 @@
                 @endif
 
                 @if ($customerNote)
-                    <div class="max-w-[603px] mx-auto px-6 mt-6">
+                    <div class="max-w-[603px] mx-auto px-6">
                         <div
-                            class="border-b border-[rgb(var(--base-color-30))] my-4"
+                            class="border-b border-[rgb(var(--base-color-30))] mb-4"
                         ></div>
                         <h3 class="text-tc_2xl leading-[1.5] mb-4">
                             {{ $translations["Special Requests/Comments"] }}
