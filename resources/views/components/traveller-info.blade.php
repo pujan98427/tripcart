@@ -18,11 +18,11 @@
         @endif
     </h2>
 
-    <div class="mt-6 px-4">
+    <div class="mt-6">
         @if (!isset($traveller->is_dynamic_traveller) || !$traveller->is_dynamic_traveller)
-            <div class="grid grid-cols-2 gap-6">
+            <div class="grid grid-cols-2 gap-x-6">
                 @if (isset($traveller->honorific) || (isset($traveller->full_name) && !empty($traveller->full_name)))
-                    <div>
+                    <div class="mb-6">
                         <span
                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                         >
@@ -38,7 +38,7 @@
                 @endif
 
                 @if (isset($traveller->email) && $traveller->email)
-                    <div>
+                    <div class="mb-6">
                         <span
                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                         >
@@ -53,7 +53,7 @@
                 @endif
 
                 @if (isset($traveller->phone) && $traveller->phone)
-                    <div>
+                    <div class="mb-6">
                         <span
                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                         >
@@ -68,7 +68,7 @@
                 @endif
 
                 @if (isset($traveller->nationality) && $traveller->nationality)
-                    <div>
+                    <div class="mb-6">
                         <span
                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                         >
@@ -83,7 +83,7 @@
                 @endif
 
                 @if (isset($traveller->dob) && $traveller->dob)
-                    <div>
+                    <div class="mb-6">
                         <span
                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                         >
@@ -104,16 +104,18 @@
                 $flattenedFields = mapCustomTravellerInfo($traveller) ?? [];
             @endphp
 
-            <div class="grid grid-cols-2 gap-6 mt-2">
+            <div class="grid grid-cols-2 gap-x-6 mt-2">
                 @foreach ($flattenedFields as $fieldIndex => $field)
-                    <div class="self-end">
-                        @if (isset($field["groupLabel"]) && ($fieldIndex === 0 || !isset($flattenedFields[$fieldIndex - 1]["groupLabel"]) || $flattenedFields[$fieldIndex - 1]["groupLabel"] !== $field["groupLabel"]))
+                    @if (isset($field["groupLabel"]) && ($fieldIndex === 0 || !isset($flattenedFields[$fieldIndex - 1]["groupLabel"]) || $flattenedFields[$fieldIndex - 1]["groupLabel"] !== $field["groupLabel"]))
+                        <div class="col-span-2">
                             <span
                                 class="text-tc_sm text-[rgb(var(--base-color-70))] font-semibold block"
                             >
                                 {{ $field["groupLabel"] }}:
                             </span>
-                        @endif
+                        </div>
+                    @endif
+                    <div class="mb-6">
 
                         @if ($field["label"])
                             <span
