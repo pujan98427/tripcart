@@ -64,6 +64,8 @@ const props = defineProps({
 const errors = ref({
     focusKeyword: "",
 });
+
+
 const seoData = ref({
     title: "",
     description: "",
@@ -85,7 +87,7 @@ const basicSEOValidator = ref([
         title: "Focus Keyword not found in the SEO Title.",
         warning: "Don't forget to place the Focus Keyword in the SEO Title.",
         slug: "focus-keyword-to-seo-title",
-        alt: "You’re using the Focus Keyword in your SEO Title. Excellent!",
+        alt: "You're using the Focus Keyword in your SEO Title. Excellent!",
         status: "fail",
         tooltip:
             "An SEO Title is the main headline that appears in search results. Including the keyword in your SEO title helps your content rank higher and draw more clicks. Place it early and keep the title short and clear for best results.",
@@ -109,7 +111,7 @@ const basicSEOValidator = ref([
         alt: "Focus Keyword is used in the SEO URL. Fantastic!",
         status: "fail",
         tooltip:
-            "An SEO URL is an optimized web address with keywords that help search engines understand the page’s content. Include the keyword in your SEO URL to make it clear and relevant for both users and search engines. A keyword-rich URL helps improve rankings and click-through rates.",
+            "An SEO URL is an optimized web address with keywords that help search engines understand the page's content. Include the keyword in your SEO URL to make it clear and relevant for both users and search engines. A keyword-rich URL helps improve rankings and click-through rates.",
         centerMode: true,
     },
     {
@@ -121,7 +123,7 @@ const basicSEOValidator = ref([
         status: "fail",
     },
     {
-        title: "Focus Keyword isn’t used in the content. Try including it.",
+        title: "Focus Keyword isn't used in the content. Try including it.",
         warning:
             "Include the Focus Keyword consistently throughout your content.",
         slug: "focus-keyword-in-content",
@@ -139,7 +141,7 @@ const basicSEOValidator = ref([
 ]);
 const additionalSEOValidator = ref([
     {
-        title: "You haven’t used the Focus Keyword in any of the subheadings.",
+        title: "You haven't used the Focus Keyword in any of the subheadings.",
         warning:
             "Make sure your subheadings (H2, H3, H4, etc.) include the Focus Keyword.",
         slug: "focus-keyword-in-subheadings",
@@ -157,7 +159,7 @@ const additionalSEOValidator = ref([
         alt: "Image alt text includes Focus Keyword. Good job!",
         status: "fail",
         tooltip:
-            "Image alt text is a short description of an image on a webpage. It helps search engines understand the image and makes it more accessible for people who can’t see the image. Adding the focus keyword to your image alt text helps search engines understand your images and rank your content better.",
+            "Image alt text is a short description of an image on a webpage. It helps search engines understand the image and makes it more accessible for people who can't see the image. Adding the focus keyword to your image alt text helps search engines understand your images and rank your content better.",
         centerMode: true,
     },
     {
@@ -212,7 +214,7 @@ const additionalSEOValidator = ref([
         title: "Set a Focus Keyword for this content.",
         warning: "Your content needs a Focus Keyword. Add one.",
         slug: "set-focus-keyword",
-        alt: "You’ve never used this Focus Keyword before. Bravo!",
+        alt: "You've never used this Focus Keyword before. Bravo!",
         status: "fail",
         tooltip:
             "Ensure your content includes a keyword to define its main topic. Using unique keywords helps diversify your content. Repeated use of keywords signals consistency to search engines.",
@@ -842,7 +844,7 @@ const checkFocusKeyword = async (): void => {
             if (isInReserved) {
                 additionalSEO.value[setFocusKeywordIndex].status = "fail";
                 additionalSEO.value[setFocusKeywordIndex].title =
-                    "You’ve already used this Focus Keyword in past content.";
+                    "You've already used this Focus Keyword in past content.";
             } else {
                 additionalSEO.value[setFocusKeywordIndex].status = isInContent
                     ? "correct"
@@ -1097,19 +1099,18 @@ function getBadgeStatus(errorCount, warningCount) {
                         <v-select
                             ref="mySelect"
                             v-model="selectedKeywords"
-                            :options="selectedKeywords"
                             :key="selectedKeywords.length"
-                            clearable
                             class="w-full mt-2 text-sm"
                             placeholder="Focus Keyword"
                             select-on-tab
                             multiple
+                            :dropdown-should-open="() => false"
+                            :components="{
+                                OpenIndicator: () => null,
+                            }"
                             @search="onSearch"
                             @keyup.enter="addKeyword"
                         >
-                            <template v-slot:no-options>
-                                <span>No options available</span>
-                            </template>
                         </v-select>
                         <ValidationError :error="errors?.focusKeyword" />
                     </fieldset>
