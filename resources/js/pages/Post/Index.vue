@@ -365,7 +365,7 @@ const fetchCategories = async (): void => {
                                         class="odd:bg-base-150 relative rounded-2xl border-b border-base-20 last:border-b-0 even:bg-base-10"
                                     >
                                         <td
-                                            class="px-6 py-4 tablet-md:min-w-[600px]  tablet-md:max-w-[400px]  font-medium text-sm text-base-100 text-left align-middle"
+                                            class="px-6 py-4 tablet-md:min-w-[500px]  tablet-md:max-w-[400px]  font-medium text-sm text-base-100 text-left align-middle"
                                         >
                                         <span
                                                    v-if="post.is_sticky"
