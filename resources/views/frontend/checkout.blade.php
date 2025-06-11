@@ -618,7 +618,7 @@
                             hasErrors = true;
                             handleError(
                                 element,
-                                `Enter a valid mobile number with country code, starting with + and 7-15 digits. Spaces and hyphens are allowed.`,
+                                `Enter a valid phone number with country code (e.g., +1 1234567890).`,
                             );
                             return;
                         }
