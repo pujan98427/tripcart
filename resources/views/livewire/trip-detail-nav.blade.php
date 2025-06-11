@@ -42,13 +42,13 @@
                 ) {
                     document
                         .querySelector(
-                            '.one-page-nav a[href*=' + sectionId + ']',
+                            '.one-page-nav a[href="#' + sectionId + '"]',
                         )
                         ?.classList.add('active');
                 } else {
                     document
                         .querySelector(
-                            '.one-page-nav a[href*=' + sectionId + ']',
+                            '.one-page-nav a[href="#' + sectionId + '"]',
                         )
                         ?.classList.remove('active');
                 }
