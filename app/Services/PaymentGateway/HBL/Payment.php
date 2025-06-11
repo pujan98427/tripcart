@@ -31,7 +31,7 @@ class Payment extends ActionRequest
                 "paymentType" => 'CC',
                 "paymentCategory" => 'ECOM',
                 "mcpFlag" => 'N',
-                'request3dsFlag'=> 'N',
+                'request3dsFlag'=> config('travel-sass.himalayan_bank_checkout_url') === 'https://core.demo-paco.2c2p.com/' ? 'N' : 'Y',
                 "transactionAmount" => [
                     "amountText" => str_pad((string)(($amt == null ? 0 : $amt) * 100), 12, "0", STR_PAD_LEFT),
                     "currencyCode" => $curr,
