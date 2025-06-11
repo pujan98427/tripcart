@@ -618,7 +618,7 @@
                             hasErrors = true;
                             handleError(
                                 element,
-                                `Enter a valid phone number with country code (e.g., +1 1234567890).`,
+                                `Enter a valid phone number between 7 to 15 digits with country code (e.g., +1 1234567890).`,
                             );
                             return;
                         }
