@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watchEffect } from "vue";
+import { onMounted, onUnmounted, ref, watch, watchEffect } from "vue";
 import Input from "@/components/Input.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
@@ -28,75 +28,47 @@ const location = useRoute();
 const router = useRouter();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
-// Watch for primary price category changes
-// watch(() => useTrip.primaryPriceCategorySlug, (newValue, oldValue) => {
-//   if (pricing.value && pricing.value.length > 0) {
-//     // Update groupDiscountType
-//     if (oldValue && (newValue !== oldValue)) {
-//       pricing.value.forEach(price => {
-//         // Disable the group discount for the previously selected primary category if it was using a group size discount
-//         if (oldValue && (price.for === oldValue) && (price.groupDiscountType === 'group_size_discount')){
-//             price.groupDiscountEnabled = false;
-//         }
-//         if (price.groupDiscountType && price.groupDiscountType !== 'group_range_discount') {
-//             price.groupDiscountType = 'group_range_discount';
-//         }
-//       });
-//     }
-//
-//     // Reorder pricing array
-//     if (newValue) {
-//     // Create a map from slug to index for quick lookup
-//     const orderMap = Object.fromEntries(useTrip.priceCategories.map((item, index) => [item.slug, index]));
-//
-//       // Find the primary category and the other categories
-//       const primaryCategory = pricing.value.find(price => price.for === newValue);
-//       const otherCategories = pricing.value.filter(price => price.for !== newValue);
-//
-//       // Sort other categories according to original order
-//       otherCategories.sort((a, b) =>{
-//         return orderMap[a.for] - orderMap[b.for];
-//       });
-//
-//       // Create new array with primary category first, followed by others in original order
-//       if (primaryCategory) {
-//         pricing.value = [primaryCategory, ...otherCategories];
-//       }
-//     }
-//   }
-// }, { immediate: true });
-
-watchEffect(() => {
-    const newValue = useTrip.primaryPriceCategorySlug;
+function reorderPricingArray(primaryPriceCategorySlug) {
+    // Create a map from slug to index for quick lookup
     const orderMap = Object.fromEntries(useTrip.priceCategories.map((item, index) => [item.slug, index]));
 
-    if (pricing.value && pricing.value.length > 0 && newValue) {
-        const oldPrimaryIndex = pricing.value.findIndex(price => price.for === newValue);
+    // Find the primary category and the other categories
+    const primaryCategory = pricing.value.find(price => price.for === primaryPriceCategorySlug);
+    const otherCategories = pricing.value.filter(price => price.for !== primaryPriceCategorySlug);
 
-        // Mutate pricing entries based on groupDiscountType rules
-        pricing.value.forEach((price, index) => {
-            if (price.for !== newValue && price.groupDiscountType === 'group_size_discount') {
-                price.groupDiscountEnabled = false;
-            }
-            if (price.groupDiscountType && price.groupDiscountType !== 'group_range_discount') {
-                price.groupDiscountType = 'group_range_discount';
-            }
-        });
+    // Sort other categories according to original order
+    otherCategories.sort((a, b) => {
+        return orderMap[a.for] - orderMap[b.for];
+    });
 
-        // Reorder pricing array
-        const primaryCategory = pricing.value.find(price => price.for === newValue);
-        const otherCategories = pricing.value.filter(price => price.for !== newValue);
-
-        otherCategories.sort((a, b) => {
-            return orderMap[a.for] - orderMap[b.for];
-        });
-
-        if (primaryCategory) {
-            pricing.value = [primaryCategory, ...otherCategories];
-        }
+    // Create new array with primary category first, followed by others in original order
+    if (primaryCategory) {
+        pricing.value = [primaryCategory, ...otherCategories];
     }
-});
+}
 
+// Watch for primary price category changes
+watch(() => useTrip.primaryPriceCategorySlug, (newValue, oldValue) => {
+  if (pricing.value && pricing.value.length > 0) {
+    // Update groupDiscountType
+    if (oldValue && (newValue !== oldValue)) {
+      pricing.value.forEach(price => {
+        // Disable the group discount for the previously selected primary category if it was using a group size discount
+        if (oldValue && (price.for === oldValue) && (price.groupDiscountType === 'group_size_discount')){
+            price.groupDiscountEnabled = false;
+        }
+        if (price.groupDiscountType && price.groupDiscountType !== 'group_range_discount') {
+            price.groupDiscountType = 'group_range_discount';
+        }
+      });
+    }
+
+    // Reorder pricing array
+    if (newValue) {
+        reorderPricingArray(newValue);
+    }
+  }
+}, { immediate: true });
 
 /**
  * Pricing
@@ -229,6 +201,10 @@ async function fetchPriceCategory(): void {
         if (pricing.value.length < 1) {
             populatePriceAndDiscount();
         }
+        // Reorder pricing array based on primary price category
+        if (useTrip.primaryPriceCategorySlug) {
+            reorderPricingArray(useTrip.primaryPriceCategorySlug);
+        }
     } catch (error) {
         toast.error("Unable to load the prices");
     }
@@ -258,9 +234,7 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
 // }
 
 onMounted(async () => {
-    console.log(useTrip.primaryPriceCategorySlug);
     await packageStore.initializePackageType(generalTrip.value.slug);
-    console.log(useTrip.primaryPriceCategorySlug);
 
     fetchPriceCategoryAndCheckIfItIsEditPage();
 });
