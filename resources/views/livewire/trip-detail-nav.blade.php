@@ -36,7 +36,6 @@
                     window.pageYOffset -
                     100;
                 sectionId = current.getAttribute('id');
-                console.log(sectionId);
                 if (
                     scrollY > sectionTop &&
                     scrollY <= sectionTop + sectionHeight
