@@ -318,7 +318,7 @@ async function fetchReusableBlocks() {
                                         class="odd:bg-base-150 rounded-2xl border-b even:bg-base-10 border-base-20 last:border-b-0"
                                     >
                                         <td
-                                            class="px-6 py-4 tablet-md:min-w-[600px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                            class="px-6 py-4 tablet-md:min-w-[500px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
                                         >
                                             <span
                                                 class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
