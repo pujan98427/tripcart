@@ -646,7 +646,7 @@ function ensureArray(obj) {
                                                            </div>
                                                            <div class="flex gap-4 items-center ">
                                                                <template v-for="(column, columnIndex) in row.columns" :key="`traveller-column-${index}-${rowIndex}-${columnIndex}`">
-                                                                   <div v-for="(field, fieldIndex) in column.fields" :key="fieldIndex" :class="field.class || 'flex-1'">
+                                                                   <div v-for="(field, fieldIndex) in column.fields" :key="fieldIndex" class="flex-1" :class="field.class">
                                                                        <label class="font-semibold block mb-3" v-if="field.label">
                                                                            {{ field.label }} <span  v-if="field.required" class="text-alert-red">*</span>
                                                                        </label>
@@ -665,6 +665,21 @@ function ensureArray(obj) {
                                                                                    <span>{{ field.placeholder }}</span>
                                                                                </template>
                                                                            </v-select>
+                                                                       </template>
+                                                                       <template v-else-if="field.type === 'paragraph' ">
+                                                                        <div class="paragraph-wrapper">
+                                                                            <component :is="'style'">
+                                                                                .paragraph-wrapper {
+                                                                                    --paragraphFontSize:{{ field.fontSize }}px;
+                                                                                    --paragraphtextColor:{{field.textColor}};
+                                                                                }
+                                                                                
+                                                                            </component>
+                                                                            <p :style="{
+                                                                                fontSize: field.fontSize,
+                                                                                color: field.textColor
+                                                                            }" class="text-[--paragraphtextColor] [font-size:var(--paragraphFontSize)]">{{ field.description }}</p>
+                                                                        </div>
                                                                        </template>
            
                                                                        <!-- Text Field -->
