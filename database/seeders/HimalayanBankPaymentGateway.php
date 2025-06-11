@@ -49,12 +49,6 @@ class HimalayanBankPaymentGateway extends Seeder
         $paymentGatewayCredentialFields = [
             [
                 'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::HIMALAYAN_BANK)->value('id'),
-                'label' => 'API Key',
-                'field_name' => 'apikey',
-                'key_type' => PaymentGatewayCredentialFieldKeyType::API_KEY,
-            ],
-            [
-                'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::HIMALAYAN_BANK)->value('id'),
                 'label' => 'Office ID',
                 'field_name' => 'officeId',
                 'key_type' => PaymentGatewayCredentialFieldKeyType::OFFICE_ID,
@@ -64,6 +58,18 @@ class HimalayanBankPaymentGateway extends Seeder
                 'label' => 'Encryption Key ID',
                 'field_name' => 'encryptionKeyId',
                 'key_type' => PaymentGatewayCredentialFieldKeyType::ENCRYPTION_KEY_ID,
+            ],
+            [
+                'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::HIMALAYAN_BANK)->value('id'),
+                'label' => 'Paco Signing Public Key',
+                'field_name' => 'pacoSigningPublicKey',
+                'key_type' => PaymentGatewayCredentialFieldKeyType::PACO_SIGNING_PUBLIC_KEY,
+            ],
+            [
+                'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::HIMALAYAN_BANK)->value('id'),
+                'label' => 'Paco Encryption Public Key',
+                'field_name' => 'pacoEncryptionPublicKey',
+                'key_type' => PaymentGatewayCredentialFieldKeyType::PACO_ENCRYPTION_PUBLIC_KEY,
             ],
             [
                 'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::HIMALAYAN_BANK)->value('id'),
@@ -79,15 +85,9 @@ class HimalayanBankPaymentGateway extends Seeder
             ],
             [
                 'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::HIMALAYAN_BANK)->value('id'),
-                'label' => 'Paco Signing Public Key',
-                'field_name' => 'pacoSigningPublicKey',
-                'key_type' => PaymentGatewayCredentialFieldKeyType::PACO_SIGNING_PUBLIC_KEY,
-            ],
-            [
-                'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::HIMALAYAN_BANK)->value('id'),
-                'label' => 'Paco Encryption Public Key',
-                'field_name' => 'pacoEncryptionPublicKey',
-                'key_type' => PaymentGatewayCredentialFieldKeyType::PACO_ENCRYPTION_PUBLIC_KEY,
+                'label' => 'API Key',
+                'field_name' => 'apikey',
+                'key_type' => PaymentGatewayCredentialFieldKeyType::API_KEY,
             ],
         ];
 

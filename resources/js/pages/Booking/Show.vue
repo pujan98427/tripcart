@@ -413,7 +413,7 @@ function ensureArray(obj) {
             <section class=" pl-[282px] ">
                 <div class="bg-white pb-6">
                     <div class="pt-6 bg-white sticky top-[60px] z-20">
-                        <div class=" max-w-[1139px] px-8 mx-auto flex items-center justify-between gap-4">
+                        <div class=" max-w-[1139px] pl-8 pr-16 laptop-md:pr-[92px] mx-auto flex items-center justify-between gap-4">
                             <div class="flex items-center">
                                 <router-link
                                     :to="{ name: 'booking-report' }"
@@ -468,7 +468,7 @@ function ensureArray(obj) {
                             class="border-t border-base-30 mb-8 mt-6 "
                         ></div>
                     </div>
-                    <div class="max-w-[1139px] mx-auto  px-8">
+                    <div class="max-w-[1139px] mx-auto  pl-8 pr-16 laptop-md:pr-[92px]">
                         <div class="flex flex-wrap  gap-8">
                             <div class="flex-1">
                                 <h3 class="text-xl mb-6">

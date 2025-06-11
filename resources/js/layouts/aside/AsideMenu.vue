@@ -377,14 +377,7 @@ const allMenuItems = [
                 description: "Manage SEO settings",
                 onboarding: false,
             },
-            {
-                label: "Checkout Form Editor",
-                icon: false,
-                to: { name: "checkout-create" },
-                title: "Checkout",
-                description: "Manage checkout settings",
-                onboarding: false,
-            },
+           
             {
                 label: "Translation",
                 icon: false,
@@ -436,6 +429,14 @@ const allMenuItems = [
                 to: { name: "reviews" },
                 title: "Tools",
                 description: "Manage tools and features",
+                onboarding: false,
+            },
+            {
+                label: "Checkout Form Editor",
+                icon: false,
+                to: { name: "checkout-create" },
+                title: "Checkout",
+                description: "Manage checkout settings",
                 onboarding: false,
             },
             {

@@ -50,7 +50,7 @@
 ])
 <div class="h-full ">
     {{-- x-data="{ widgetSticky: false }" :class="{ 'sticky top-6': widgetSticky }" --}}
-    <div class="booking-widget {{!($rating_value && $review_count) && !$whatsapp_info ? 'sticky top-20' : ''}}" >
+    <div class="booking-widget {{!($rating_value && $review_count) && !$whatsapp_info ? 'sticky top-20' : ''}}">
         <div
             class=" rounded-[32px]  px-6  pb-6 border bg-[rgb(var(--white-color))] relative transition-all duration-300 ease-in-out border-[rgb(var(--base-color-30))] z-[1] shadow-6 {{ !($rating_value && $review_count) && !$whatsapp_info  ? 'sticky top-6' : ''}} {{ ($pricing['starting_price'] > $pricing['discount_price']) ? 'pt-8' : 'pt-6' }}">
             @if ($pricing['discount_percentage'] > 0)

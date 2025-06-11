@@ -90,7 +90,7 @@
                                 {{ $translations['Accommodation'] }}
                             </h3>
 
-                            <livewire:accommodation :trip-rooms="$tripRooms" :oldData="old()" :currency="$currency" />
+                            <livewire:accommodation :trip-rooms="$tripRooms" :oldData="old()" :currency="$currency" :categories="$priceCategories" />
                         </div>
                     @endif
 
@@ -485,7 +485,7 @@
 
             // Select all input, select, and textarea elements except those with id starting with 'accommodation_'
             const elements = Array.from(
-                container.querySelectorAll('input, select, textarea'),
+                container.querySelectorAll('input[form="checkout-form"], select[form="checkout-form"], textarea[form="checkout-form"]')
             ).filter((element) => {
                 return !(
                     element.tagName.toLowerCase() === 'input' &&
@@ -618,7 +618,7 @@
                             hasErrors = true;
                             handleError(
                                 element,
-                                `Enter a valid mobile number with country code, starting with + and 7-15 digits. Spaces and hyphens are allowed.`,
+                                `Enter a valid phone number with country code (e.g., +1 1234567890).`,
                             );
                             return;
                         }
@@ -691,7 +691,7 @@
             return hasErrors;
         }
 
-        
+
         document
             .querySelector('.booking-button button[type=submit]')
             .addEventListener('click', function(event) {
@@ -749,6 +749,41 @@
                 type: type,
             });
         }
+
+        function phoneNumberChange(inputElement) {
+            // Get the field name from the custom attribute
+            const fieldName = inputElement.getAttribute('field-name');
+
+            // Build selectors for country code and phone number input elements
+            const countryCodeInput = document.getElementById(`country-code-${fieldName}`);
+            const phoneNumberInput = document.getElementById(`phone-number-${fieldName}`);
+
+            // Get the actual values
+            const countryCode = countryCodeInput?.value || '';
+            const phoneNumber = phoneNumberInput?.value || '';
+
+            // Concatenate with no extra spaces
+            const fullPhoneNumber = `${countryCode} ${phoneNumber}`;
+
+            console.log(fullPhoneNumber);
+            // Set the value in the hidden input field
+            const hiddenInput = document.getElementById(`${getFieldNameKey(fieldName)}-${getTravellerIndex(fieldName)}`);
+            if (hiddenInput) {
+                hiddenInput.value = fullPhoneNumber;
+            }
+        }
+        // Helper to extract the field name (like 'phone')
+        function getFieldNameKey(fieldName) {
+            const match = fieldName.match(/\[([^\]]+)\]$/);
+            return match ? match[1] : '';
+        }
+
+        // Helper to extract the traveller index
+        function getTravellerIndex(fieldName) {
+            const match = fieldName.match(/person\[(\d+)\]/);
+            return match ? match[1] : '';
+        }
+
         document.querySelector('#Authorize-net').addEventListener('click', function(e) {
             e.preventDefault();
             if (!validationCheck()) {

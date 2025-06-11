@@ -227,8 +227,8 @@ const handleGroupLabelBackspace = (event, row) => {
                         class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
                         for="enable_disable_field"
                     >
-                        Disable Additional Traveler
-                        <span
+                        Show Additional Traveler Info
+                        <!-- <span
                             class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                         >
                             <HelpToolSvg />
@@ -239,7 +239,7 @@ const handleGroupLabelBackspace = (event, row) => {
                             >
                             Disable additional traveler field.
                             </ToolTip>
-                        </span>
+                        </span> -->
                     </label>
                 </div>
                 <div class="max-w-[200px] flex items-center">
