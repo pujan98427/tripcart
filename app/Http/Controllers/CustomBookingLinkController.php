@@ -31,7 +31,7 @@ class CustomBookingLinkController extends Controller
     /**
      * Update or create custom booking link for a trip
      */
-    public function store(Request $request, Trip $trip): JsonResponse
+    public function store(Request $request, $slug): JsonResponse
     {
         $request->validate([
             'enabled' => 'required|boolean',
@@ -40,6 +40,13 @@ class CustomBookingLinkController extends Controller
             'open_in_new_tab' => 'boolean|required_if:type,external_link',
             'html_code' => 'nullable|string|required_if:type,custom_html',
         ]);
+        $trip = Trip::filterByUserAgency()->where('slug', $slug)->first();
+        if(!$trip){
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Trip not found'
+            ], 404);
+        }
         $bookingLink = $trip->customBookingLink()->updateOrCreate(
             ['trip_id' => $trip->id],
             [
