@@ -110,14 +110,14 @@ class FAQsBlockSeeder extends Seeder
                         'type' => 'text',
                         'name' => 'title',
                         'text' => 'Title',
-                        'value' => 'Frequently Asked Questions',
+                        'value' => 'All Your Questions, Answered',
                         'classes' => 'my-2',
                     ],
                     [
                         'type' => 'description',
                         'name' => 'description',
                         'text' => 'Description',
-                        'value' => 'You can change this section from Website Settings > Website Builder > FAQs.',
+                        'value' => 'Everything you need to know before getting started.',
                         'classes' => 'border-b my-4',
                     ],
                     [
