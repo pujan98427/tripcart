@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, toRefs, onMounted, onUnmounted, watch, computed } from "vue";
+import { ref, toRefs, onMounted, onUnmounted, watch, computed, nextTick } from "vue";
 import Accordion from "@/components/Accordion.vue";
 import Button from "@/components/Button.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
@@ -262,6 +262,12 @@ const addKeyword = () => {
     ) {
         if (selectedKeywords.value.length < 5) {
             selectedKeywords.value.push(typedKeyword.value);
+            typedKeyword.value = "";
+            // Focus the input after adding keyword
+            nextTick(() => {
+                mySelect.value.search = '';
+                mySelect.value.$refs.search.focus();
+            });
         } else {
             errors.value.focusKeyword =
                 "You may include up to five target keywords for optimal focus.";
@@ -1100,7 +1106,7 @@ function getBadgeStatus(errorCount, warningCount) {
                             ref="mySelect"
                             v-model="selectedKeywords"
                             :key="selectedKeywords.length"
-                            class="w-full mt-2 text-sm"
+                            class="w-full mt-2 text-sm focus-keyword-select"
                             placeholder="Focus Keyword"
                             select-on-tab
                             multiple
@@ -1403,5 +1409,8 @@ function getBadgeStatus(errorCount, warningCount) {
     position: absolute;
     top: 0;
     left: 0;
+}
+.focus-keyword-select input.vs__search {
+    width: 100px;
 }
 </style>
