@@ -33,7 +33,6 @@ class TripActivityCacheService extends BaseCacheService
     {
         //cache activity details
         $this->redisService->set("trip-activity-$activity->slug", $activity->load(["seoSetting", "seoSocialSetting.galleries"]));
-        $this->redisService->set($activity->slug, $activity);
         $relations = $this->activityService->loadRelations($activity);
         $this->separateRelations($relations);
 
@@ -93,7 +92,6 @@ class TripActivityCacheService extends BaseCacheService
 
     public function resetCache($activity): void
     {
-        $this->redisService->delete($activity->slug);
         $this->redisService->delete("$activity->slug-galleries");
         $this->redisService->delete("$activity->slug-trips");
         $this->redisService->delete("trip-activity-$activity->slug");

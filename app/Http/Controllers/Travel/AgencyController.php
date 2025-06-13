@@ -46,6 +46,13 @@ use Intervention\Image\ImageManager;
 
 class AgencyController extends Controller
 {
+
+    protected $redisService;
+
+    public function __construct()
+    {
+        $this->redisService = new RedisService();
+    }
     public function store(AgencyStoreRequest $request): JsonResponse
     {
         $authUser = auth()->user();
@@ -514,9 +521,8 @@ class AgencyController extends Controller
                     ['value' => ($request->bookingButtonLabel ?? 'Choose Your Date')]
                 );
 
-            $redisService = new RedisService();
-            $redisService->delete('trip-inquiry-form');
-            $redisService->delete('trip-sold-out-form');
+            $this->redisService->delete('trip-inquiry-form');
+            $this->redisService->delete('trip-sold-out-form');
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
         } catch (Exception $e) {
             return ApiResponse::error([], $e->getMessage());
@@ -616,6 +622,7 @@ class AgencyController extends Controller
         if (blank($agencyId)) {
             $authUser->agency_id = null;
             $authUser->save();
+            $this->redisService->flushAll();
             return ApiResponse::success([], 'Agency switched successfully');
         }
 
@@ -634,6 +641,7 @@ class AgencyController extends Controller
         if ($userAgency) {
             $authUser->agency_id = $agencyId ?: null;
             $authUser->save();
+            $this->redisService->flushAll();
             return ApiResponse::success([], 'Agency switched successfully');
         }
         return ApiResponse::error([], 'Agency not found');
