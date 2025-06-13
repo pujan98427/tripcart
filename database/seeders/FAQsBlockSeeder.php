@@ -103,7 +103,7 @@ class FAQsBlockSeeder extends Seeder
         $block = [
             'name' => 'FAQs',
             'type' => 'content',
-            'identifier' => 'faqs',
+            'identifier' => 'faqs_section',
             'layout_settings' => json_encode(
                 [
                     [
@@ -131,14 +131,14 @@ class FAQsBlockSeeder extends Seeder
                                     'type' => 'text',
                                     'name' => 'question',
                                     'text' => 'Question',
-                                    'value' => 'What is the best way to travel?',
+                                    'value' => 'What is Tripcart and who is it for?',
                                     'classes' => 'my-2',
                                 ],
                                 [
                                     'type' => 'description',
                                     'name' => 'answer',
                                     'text' => 'Answer',
-                                    'value' => 'The best way to travel is to book with us.',
+                                    'value' => 'Tripcart is a powerful platform built for tour operators, travel agencies, and developers to create SEO-optimized, customizable booking websites with ease.',
                                     'classes' => 'my-2',
                                 ],
                             ],
@@ -147,14 +147,14 @@ class FAQsBlockSeeder extends Seeder
                                     'type' => 'text',
                                     'name' => 'question',
                                     'text' => 'Question',
-                                    'value' => 'What is the best way to travel?',
+                                    'value' => 'Do I need coding skills to use Tripcart?',
                                     'classes' => 'my-2',
                                 ],
                                 [
                                     'type' => 'description',
                                     'name' => 'answer',
                                     'text' => 'Answer',
-                                    'value' => 'The best way to travel is to book with us.',
+                                    'value' => "No, you don't need any coding knowledge to use Tripcart. It's a no-code platform with simple, user-friendly tools.",
                                     'classes' => 'my-2',
                                 ],
                             ]
@@ -169,7 +169,7 @@ class FAQsBlockSeeder extends Seeder
                         "text" => "Font Size",
                         "name" => "font_size",
                         "options" => [
-                            "title" => ["text" => " Title", "value" => 24, "default" => 24, "name" => "feature_title"],
+                            "title" => ["text" => " Title", "value" => 20, "default" => 20, "name" => "feature_title"],
                             "description" => ["text" => " Description", "value" => 18, "default" => 18, "name" => "feature_description"]
                         ],
                         "classes" => 'border-b my-4',
@@ -186,7 +186,9 @@ class FAQsBlockSeeder extends Seeder
                         "classes"=>'',
                     ],
                 ]
-            )
+            ),
+            'created_at' => now(),
+            'updated_at' => now()
         ];
 
         $createdBlock = Block::updateOrCreate(['identifier' => $block['identifier']], $block);
