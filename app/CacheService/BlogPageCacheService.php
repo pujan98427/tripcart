@@ -41,7 +41,7 @@ class BlogPageCacheService extends BaseCacheService
     {
         $blogPage                 = $this->loadRelations($blogPage);
         $blogPage->seoMetaHeaders = $this->seoMetaHeader($blogPage);
-        $this->redisService->set($blogPage->slug, $blogPage);
+        $this->redisService->set("blog-pages-$blogPage->slug", $blogPage);
     }
 
     public function loadRelations(BlogPage $page): BlogPage
@@ -70,6 +70,6 @@ class BlogPageCacheService extends BaseCacheService
      */
     public function resetCache($blogPage): void
     {
-        $this->redisService->delete($blogPage->slug);
+        $this->redisService->delete("blog-pages-$blogPage->slug");
     }
 }

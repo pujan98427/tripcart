@@ -41,7 +41,7 @@ class TripCacheService extends BaseCacheService
             if ($tourDetails) {
                 try{
                     $trip = (new TripResource($tourDetails))->resolve();
-                    $this->redisService->set($tour->slug, $trip);
+                    $this->redisService->set("tours-$tour->slug", $trip);
                     $this->tripMinMaxPrice($tourDetails->agency_id);
                     $this->nextDepartures($tourDetails);
                     $this->separateRelations($tourDetails);
@@ -425,7 +425,7 @@ class TripCacheService extends BaseCacheService
 
     public function resetCache($tour): void
     {
-        $this->redisService->delete($tour->slug);
+        $this->redisService->delete("tours-$tour->slug");
         $this->redisService->delete("$tour->slug-seo-setting");
         $this->redisService->delete("$tour->slug-seo-social-setting");
         $this->redisService->delete("$tour->slug-faqs");
