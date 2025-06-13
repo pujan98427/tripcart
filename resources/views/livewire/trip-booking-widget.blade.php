@@ -165,7 +165,7 @@
             </x-button>
             @endif
             @endif
-            @if($inquiryFormInfo && $selectedInquiryButton == 'inquiry-form')
+            @if($inquiryFormInfo && ($selectedInquiryButton == 'inquiry-form' || is_null($selectedInquiryButton)))
             <x-button type="button" id="ask-qstn-btn" x-on:click="loadRecaptcha(); modal = !modal" outline="true"
                 class="py-3 inquire-btn w-full px-4 mt-4  ">
                 {{$inquiryFormInfo['button_label']??'Ask a Question'}}
