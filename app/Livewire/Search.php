@@ -71,6 +71,7 @@ class Search extends Component
     public $userId;
 
     public $searchKey = '';
+    public $searchQuery = '';
     public $sortField = 'published_on';
     public $sortDirection = 'desc';
     public $sorting = 'published_on,desc';
@@ -414,19 +415,19 @@ class Search extends Component
             ->when(!empty($this->searchKey), function ($query) {
                 $searchTerm = "%{$this->searchKey}%";
                 $query->where(function ($query) use ($searchTerm) {
-                    $query->where('name', 'LIKE', $searchTerm)
-                        ->orWhere('slug', 'LIKE', $searchTerm)
-                        ->orWhere('excerpt', 'LIKE', $searchTerm)
+                    $query->whereRaw('LOWER(name) LIKE ?', [strtolower($searchTerm)])
+                        ->orWhereRaw('LOWER(slug) LIKE ?', [strtolower($searchTerm)])
+                        ->orWhereRaw('LOWER(excerpt) LIKE ?', [strtolower($searchTerm)])
                         ->orWhere(function ($query) use ($searchTerm) {
-                            $query->whereRaw("JSON_SEARCH(description->'$.blocks[*].data.text', 'one', ?) IS NOT NULL", [$searchTerm]);
+                            $query->whereRaw("JSON_SEARCH(LOWER(description->'$.blocks[*].data.text'), 'one', ?) IS NOT NULL", [strtolower($searchTerm)]);
                         });
                     $query->orWhereHas('activities', function ($q) use ($searchTerm) {
-                            $q->where('name', 'LIKE', $searchTerm)
-                                ->orWhere('slug', 'LIKE', $searchTerm);
+                            $q->whereRaw('LOWER(name) LIKE ?', [strtolower($searchTerm)])
+                                ->orWhereRaw('LOWER(slug) LIKE ?', [strtolower($searchTerm)]);
                         })
                         ->orWhereHas('destinations', function ($q) use ($searchTerm) {
-                            $q->where('name', 'LIKE', $searchTerm)
-                                ->orWhere('slug', 'LIKE', $searchTerm);
+                            $q->whereRaw('LOWER(name) LIKE ?', [strtolower($searchTerm)])
+                                ->orWhereRaw('LOWER(slug) LIKE ?', [strtolower($searchTerm)]);
                         });
                 });
             })
@@ -518,6 +519,7 @@ class Search extends Component
     {
         $this->resetPage();
         $this->applySearch();
+        $this->dispatch('remove-body-overflow');
         // $this->dispatch('contentChanged');
     }
 
@@ -545,10 +547,16 @@ class Search extends Component
         $this->applySearch();
     }
 
-    public function searchByKey($searchKey): void
+    public function updatedSearchQuery()
     {
+        $this->searchKey = $this->searchQuery;
         $this->resetPage();
-        $this->searchKey = trim($searchKey);
+    }
+
+    public function searchByKey(): void
+    {
+        $this->searchKey = $this->searchQuery;
+        $this->resetPage();
     }
 
     public function setSorting($sortData): void
