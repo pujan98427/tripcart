@@ -997,9 +997,9 @@
                                                     name="package"
                                                     id="package-{{ $package->id }}"
                                                     x-on:change="
-                                                        categories = @js($packageWisePriceCategories[$package->slug])
-                                                        counterEvent = mapCounterEvent(categories)
-                                                        $store.packageStore.setSelectedPackage(@js($package), counterEvent)
+                                                        categories = @js($packageWisePriceCategories[$package->slug]);
+                                                        counterEvent = mapCounterEvent(categories);
+                                                        $store.packageStore.setSelectedPackage(@js($package), counterEvent);
                                                     "
                                                     :checked="$store.packageStore.selectedPackage?.id === {{ $package->id }}"
                                                 />

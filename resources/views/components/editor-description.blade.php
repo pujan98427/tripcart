@@ -6,10 +6,17 @@
 <div class="space-y-4 ">
     @if ($content !== "" && $content !== '""' && $content !== null && $content !=='null')
         @php
-            if (gettype($content) === 'object') {
+//            if (gettype($content) === 'object') {
+//                $decodedContent = $content;
+//            } else {
+//                $decodedContent = json_decode($content);
+//            }
+            if (is_object($content)) {
                 $decodedContent = $content;
-            } else {
+            } elseif (is_string($content) && !empty($content)) {
                 $decodedContent = json_decode($content);
+            } else {
+                $decodedContent = null;
             }
         @endphp
         @if ($decodedContent && $decodedContent->blocks && count($decodedContent->blocks)> 0)
