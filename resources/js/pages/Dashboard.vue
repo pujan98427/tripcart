@@ -22,16 +22,20 @@ import useAuthHelper from "@/composables/useAuthHelper";
 import SetupWidget from "@/components/SetupWidget.vue";
 import AlertBox from "@/components/AlertBox.vue";
 import EditorjsRender from "@/editorjs/EditorjsRender.vue";
+import { useAccountStore } from "@/store/account.store.ts";
+
 const router = useRouter();
 const { onEvent } = useEventBus();
 const { redirectIfAuthenticated } = useAuthHelper();
 const authStore = useAuthStore();
 const chartBookings = ref([]);
 const chartRevenues = ref([]);
+const accountStore = useAccountStore();
 const chartBookingLabels = ref([]);
 const chartRevenueLabels = ref([]);
 const noticeModal = ref(false);
 const adminNotification = ref({});
+const currency = accountStore.companyProfile.currency ?? authStore.user.currency;
 
 const filters = ref({
     booking_chart: "",
@@ -343,8 +347,13 @@ function closeModal(){
                         >
                             <div class="">
                                 <p class="text-sm font-medium">Booking Value</p>
-                                <h2 class="text-5xl mt-4">
-                                    ${{ records.booking_value }}
+                                <h2 class="mt-4" >
+                                    <span  :class="String(records.booking_value).length > 2 ? 'text-xl':'text-5xl' ">
+                                        {{ currency }}
+                                    </span>
+                                    <span :class="String(records.booking_value).length > 3 ? 'text-3xl':'text-5xl' ">
+                                        {{ records.booking_value }}
+                                    </span>
                                 </h2>
                                 <p
                                     class="inline-flex item-center gap-2 text-base-60 mt-2 text-sm"
@@ -749,7 +758,7 @@ function closeModal(){
                                                     <td
                                                         class="px-6 py-4 text-sm text-center whitespace-nowrap text-base-70"
                                                     >
-                                                        ${{
+                                                        {{ currency }} {{
                                                             departure.total_cost
                                                         }}
                                                     </td>
@@ -936,7 +945,7 @@ function closeModal(){
                                                     <td
                                                         class="px-6 py-4 text-sm text-center whitespace-nowrap text-base-70"
                                                     >
-                                                        ${{
+                                                        {{ currency }} {{
                                                             booking.total_cost
                                                         }}
                                                     </td>
