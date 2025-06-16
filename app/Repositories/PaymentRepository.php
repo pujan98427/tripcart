@@ -46,4 +46,11 @@ class PaymentRepository
             ->where('id', $paymentId)
             ->update(['token' => $token]);
     }
+
+    public function updatePaymentMethod(int $paymentId, string $paymentMethod): bool
+    {
+        return (bool)Payment::query()
+            ->where('id', $paymentId)
+            ->update(['payment_method' => $paymentMethod]);
+    }
 }
