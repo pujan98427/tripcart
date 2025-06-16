@@ -153,7 +153,7 @@ class CheckoutController extends Controller
                 return "WHEN REPLACE(label, ' ', '') = '$normalizedLabel' THEN " . intval($value);
             })->implode(' ')
             : null;
-        $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
+        $priceCategories = TripPriceCategory::whereIn('id', $date->prices->where('selling_price', '>', 0)->pluck('trip_price_category_id'))
             ->where('status', 1)
             ->where('agency_id', $agency->id)
             ->with(['tripPrice' => function ($query) use ($trip) {
@@ -266,8 +266,8 @@ class CheckoutController extends Controller
             $leadTraveller = CheckoutFormTraveler::agency()->leadTraveller()->select('status','form_fields')->first();
             $additionalTraveller = CheckoutFormTraveler::agency()->additionalTraveller()->select('status','form_fields')->first();
         }
-        $customCheckoutEnabled = $feature?->custom_checkout 
-            && ($leadTraveller && $leadTraveller->form_fields) 
+        $customCheckoutEnabled = $feature?->custom_checkout
+            && ($leadTraveller && $leadTraveller->form_fields)
             && ($additionalTraveller && $additionalTraveller->form_fields);
 
         return [
