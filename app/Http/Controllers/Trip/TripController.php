@@ -241,12 +241,6 @@ class TripController extends Controller
                 })->whereIn('id', $categoryIds)->pluck('id')->toArray();
                 $trip->customCategory()->sync($validCategoryIds);
             }
-            $this->redisService->flushAll('homepage-activities-list');
-            $this->redisService->flushAll('homepage-post-list');
-            $this->redisService->flushAll('homepage-destination-list');
-            $this->redisService->flushAll('homepage-tour-list');
-            $this->redisService->flushAll("$trip->slug");
-            $this->redisService->flushAll("$trip->slug-difficulty-level");
             return ApiResponse::created('Updated successfully', Response::HTTP_OK);
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
