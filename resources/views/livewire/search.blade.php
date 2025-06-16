@@ -79,7 +79,7 @@
             <div class="mt-6 flex flex-col lg:flex-row gap-10">
                 <div class="flex-[0_0_313px] hidden min-[1201px]:block mb-8 md:mb-12">
                     <div
-                        class="rounded-[32px] px-6 py-8 border border-[rgb(var(--base-color-20))] shadow-6 sticky top-3">
+                        class="rounded-[32px] px-6 py-8 border border-[rgb(var(--base-color-20))] shadow-6 filter-bar">
                         <div class="flex justify-between items-center">
                             <strong class="text-tc_xl font-semibold filter-title text-[rgb(var(--base-color-100))]">
                                 {{ $translations['Sort & Filter'] }}
@@ -106,7 +106,7 @@
                             activeDuration: {{ $isDurationAvailable }},
                         }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                x-on:click="activeDuration = !activeDuration">
+                                x-on:click="activeDuration = !activeDuration; $nextTick(() => checkFilterBarHeight())">
                                 <strong
                                     class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Duration'] }}</strong>
                                 <span
@@ -154,7 +154,7 @@
 
                         <div class="filter-item" x-data="{ activeDate: {{ $isDateAvailable }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                x-on:click="activeDate = !activeDate">
+                                x-on:click="activeDate = !activeDate; $nextTick(() => checkFilterBarHeight())">
                                 <strong
                                     class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Dates'] }}</strong>
                                 <span
@@ -204,7 +204,7 @@
 
                         <div class="filter-item" x-data="{ activePrice: {{ $isPriceAvailable }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                x-on:click="activePrice = !activePrice">
+                                x-on:click="activePrice = !activePrice; $nextTick(() => checkFilterBarHeight())">
                                 <strong
                                     class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Price'] }}</strong>
                                 <span
@@ -256,7 +256,7 @@
                             activeDestination: {{ $isDestinationAvailable }},
                         }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                x-on:click="activeDestination = !activeDestination">
+                                x-on:click="activeDestination = !activeDestination; $nextTick(() => checkFilterBarHeight())">
                                 <strong
                                     class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Destination'] }}</strong>
                                 <span
@@ -336,7 +336,7 @@
                             activeActivities: {{ $isActivityAvailable }},
                         }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                x-on:click="activeActivities = !activeActivities">
+                                x-on:click="activeActivities = !activeActivities; $nextTick(() => checkFilterBarHeight())">
                                 <strong
                                     class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Activities'] }}</strong>
                                 <span
@@ -428,7 +428,7 @@
                         @endphp
                         <div class="filter-item" x-data="{ activeDifficulty: {{ $isDifficultyAvailable }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                x-on:click="activeDifficulty = !activeDifficulty">
+                                x-on:click="activeDifficulty = !activeDifficulty; $nextTick(() => checkFilterBarHeight())">
                                 <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                     {{ $translations['Difficulty Level'] }}
                                 </strong>
@@ -479,7 +479,7 @@
                         @endphp
                         <div class="filter-item" x-data="{ activeCustomFilter: {{ $isCustomFilterAvailable }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                x-on:click="activeCustomFilter = !activeCustomFilter">
+                                x-on:click="activeCustomFilter = !activeCustomFilter; $nextTick(() => checkFilterBarHeight())">
                                 <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                     {{ $customFilter['title'] }}
                                 </strong>
@@ -617,7 +617,7 @@
                                                 activeDuration: {{ $isDurationAvailable }},
                                             }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                                    x-on:click="activeDuration = !activeDuration">
+                                                    x-on:click="activeDuration = !activeDuration; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Duration'] }}
@@ -669,7 +669,7 @@
 
                                             <div class="filter-item" x-data="{ activePrice: {{ $isPriceAvailable }} }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                                    x-on:click="activePrice = !activePrice">
+                                                    x-on:click="activePrice = !activePrice; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Price'] }}
@@ -719,7 +719,7 @@
                                                 activeDestination: {{ $isDestinationAvailable }},
                                             }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                                    x-on:click="activeDestination = !activeDestination">
+                                                    x-on:click="activeDestination = !activeDestination; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Destination'] }}
@@ -810,7 +810,7 @@
                                                 activeActivities: {{ $isActivityAvailable }},
                                             }">
                                                 <div class="flex items-center justify-between cursor-pointer"
-                                                    x-on:click="activeActivities = !activeActivities">
+                                                    x-on:click="activeActivities = !activeActivities; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Activities'] }}
@@ -866,7 +866,7 @@
                                                 activeDate: {{ $isDepartureDateAvailable }},
                                             }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                                    x-on:click="activeDate = !activeDate">
+                                                    x-on:click="activeDate = !activeDate; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Dates'] }}
@@ -910,7 +910,7 @@
                                             @endphp
                                             <div class="filter-item" x-data="{ activeDifficulty: {{ $isDifficultyAvailable }} }" x-cloak>
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                                    x-on:click="activeDifficulty = !activeDifficulty">
+                                                    x-on:click="activeDifficulty = !activeDifficulty; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Difficulty Level'] }}
@@ -960,7 +960,7 @@
                                             @endphp
                                             <div class="filter-item" x-data="{ activeCustomFilter: {{ $isCustomFilterAvailable }} }" x-cloak>
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                                    x-on:click="activeCustomFilter = !activeCustomFilter">
+                                                    x-on:click="activeCustomFilter = !activeCustomFilter; $nextTick(() => checkFilterBarHeight())">
                                                     <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $customFilter['title'] }}
                                                     </strong>
@@ -1420,6 +1420,41 @@
     (function() {
         let isInitialized = false;
         const roundOffDiscount = parseInt("{{ $roundOffDiscount }}");
+        
+        // Add function to check filter bar height
+        function checkFilterBarHeight() {
+            const filterBar = document.querySelector('.filter-bar');
+            if (filterBar) {
+                // Get the actual height including margins and padding
+                const filterBarHeight = filterBar.getBoundingClientRect().height;
+                const windowHeight = window.innerHeight;
+                
+                // Add a small buffer (20px) to prevent edge cases
+                if (filterBarHeight + 20 < windowHeight) {
+                    filterBar.classList.add('sticky', 'top-3');
+                } else {
+                    filterBar.classList.remove('sticky', 'top-3');
+                }
+            }
+        }
+
+        // Make checkFilterBarHeight available globally
+        window.checkFilterBarHeight = function() {
+            // Wait for transitions to complete (300ms is the transition duration)
+            setTimeout(checkFilterBarHeight, 300);
+        };
+
+        // Check on load and resize
+        window.addEventListener('load', () => {
+            // Wait for all content to load
+            setTimeout(checkFilterBarHeight, 500);
+        });
+        window.addEventListener('resize', () => {
+            // Debounce resize event
+            clearTimeout(window.resizeTimeout);
+            window.resizeTimeout = setTimeout(checkFilterBarHeight, 100);
+        });
+
         window.calculateSavingPercentage = function(firstPrice, SecondPrice) {
             if (firstPrice && SecondPrice) {
                 if (roundOffDiscount === 1) {
