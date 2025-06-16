@@ -197,7 +197,7 @@ const toggleExpanded = (index: number) => {
                 :class="expandedItems[index] ? 'text-[rgb(var(--primary-color-100))]' : 'text-[rgb(var(--base-color-100))]'         "
             >
                 {{ getPropValue(feature, "question") }}
-                    <span class="transition-all duration-300 ease-in-out"
+                    <span class="transition-all duration-300 ease-in-out group-hover:text-[rgb(var(--primary-color-100))] group-focus-visible:text-[rgb(var(--primary-color-100))]"
                         :class="expandedItems[index] ? 'rotate-0 text-[rgb(var(--primary-color-100))]' : 'rotate-180 text-[rgb(var(--base-color-100))]'">
                         <ChevronDownSvg />
                     </span>
