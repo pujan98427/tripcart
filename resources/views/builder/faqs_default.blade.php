@@ -45,15 +45,15 @@
                     class="{{ $cardAnimation == 'none' ? '' : $cardAnimation . '-animation' }} {{ $cardAnimation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
                     @if ($cardAnimation != 'none') style="--animation-delay: {{ $animationDelay * ($loop->index+2) }}ms;" @endif
                 >
-                    <div x-data="{ isExpanded: false }" class="overflow-hidden rounded-lg transition-all duration-300 ease-in-out" x-bind:class="isExpanded ? 'bg-base-10' : ''">
-                        <button id="controlsAccordionItem-{{ $loop->index }}" type="button" class="flex w-full items-center justify-between p-6 leading-8 text-left font-semibold text-tc_lg md:[font-size:var(--questionFontSize,24px)] hover:text-primary-100 focus-visible:text-primary-100 focus-visible:outline-none" aria-controls="accordionItem-{{ $loop->index }}" x-on:click="isExpanded = ! isExpanded" x-bind:class="isExpanded ? 'text-primary-100 pb-3'  : 'text-base-100'" x-bind:aria-expanded="isExpanded ? 'true' : 'false'">
+                    <div x-data="{ isExpanded: false }" class="overflow-hidden rounded-lg transition-all duration-300 ease-in-out p-6" x-bind:class="isExpanded ? 'bg-base-10' : ''">
+                        <button id="controlsAccordionItem-{{ $loop->index }}" type="button" class="flex w-full items-center justify-between leading-8 text-left font-semibold text-tc_lg md:[font-size:var(--questionFontSize,24px)] hover:text-primary-100 focus-visible:text-primary-100 focus-visible:outline-none" aria-controls="accordionItem-{{ $loop->index }}" x-on:click="isExpanded = ! isExpanded" x-bind:class="isExpanded ? 'text-primary-100'  : 'text-base-100'" x-bind:aria-expanded="isExpanded ? 'true' : 'false'">
                             {{ collect($faq)->firstWhere('name', 'question')?->value }}
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="currentColor" class="size-5 shrink-0 transition" aria-hidden="true" x-bind:class="isExpanded  ?  'rotate-180'  :  ''">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
                             </svg>
                         </button>
                         <div x-cloak x-show="isExpanded" id="accordionItem-{{ $loop->index }}" role="region" aria-labelledby="controlsAccordionItem-{{ $loop->index }}"  x-collapse>
-                            <div class="text-tc_sm md:[font-size:var(--answerFontSize,18px)] text-pretty px-6 pb-6">
+                            <div class="text-tc_sm md:[font-size:var(--answerFontSize,18px)] text-pretty pt-3">
                                 {!! nl2br(e(collect($faq)->firstWhere('name', 'answer')?->value)) !!}
                             </div>
                         </div>
