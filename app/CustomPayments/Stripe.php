@@ -24,6 +24,12 @@ class Stripe extends Payment
             $payment = $this->createPayment(PaymentStatusType::STARTED);
             $currency  = BookingService::getCurrencyCode($this->booking, false);
             $session = Session::create([
+                'payment_method_types' => ['card', 'ideal', 'sepa_debit', 'link', 'cashapp', 'amazon_pay', 'us_bank_account'],
+                'payment_method_options' => [
+                    'card' => [
+                        'request_three_d_secure' => 'automatic',
+                    ],
+                ],
                 'line_items' => [
                     [
                         'price_data' => [
