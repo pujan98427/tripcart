@@ -41,6 +41,7 @@ class TripActivityCacheService extends BaseCacheService
         $this->seoMetaHeader();
         $this->updateAssociatedTrip($relations->trips??[]);
         $this->updateActivitiseWithCount($activity->agency_id);
+        $this->redisService->flushAll('homepage-activities-list');
     }
 
     public function separateRelations($activity): void
@@ -80,7 +81,7 @@ class TripActivityCacheService extends BaseCacheService
             $this->tripCacheService->updateCache($trip);
         }
     }
-    
+
     public function updateActivitiseWithCount($agencyId=''){
         if($agencyId){
             $activities = TripActivity::where('agency_id', $agencyId)->withCount(['trips' => function ($builder) {

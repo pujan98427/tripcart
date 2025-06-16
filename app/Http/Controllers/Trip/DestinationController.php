@@ -89,14 +89,13 @@ class DestinationController extends Controller
                 $menu->save();
             }
         }
-        
+
         if ($request->filled('gallery_id') && ($request->gallery_id != $destination->galleries->first()?->id)) {
             GalleryService::removeAllGalleryAssociations($destination->id, TripDestination::class);
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $destination->id, 'galleryable_type' => TripDestination::class]);
         }
 
         $destination->update($validatedData);
-        $this->redisService->flushAll('homepage-destination-list');
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
