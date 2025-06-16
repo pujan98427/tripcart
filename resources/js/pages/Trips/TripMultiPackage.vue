@@ -26,6 +26,7 @@ import {getSelectedTools} from "@/editorjs/editorTools.ts";
 import DeleteModal from "@/components/DeleteModal.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import TheDerivedGroupDiscountMultiPackage from "@/pages/Trips/components/TheDerivedGroupDiscountMultiPackage.vue";
+import { debounce } from "lodash";
 
 // Add interfaces for type safety
 interface PackageGeneral {
@@ -289,7 +290,9 @@ function handleCancelDelete() {
     showDeleteModal.value = false;
     packageToDelete.value = null;
 }
-
+const debouncedUpdateDiscounts = debounce((packageIndex, categoryIndex, discountIndex) => {
+    updateDiscounts(packageIndex, categoryIndex, discountIndex);
+}, 600); // 600ms delay
 function updateDiscounts(packageIndex: number, categoryIndex: number, discountIndex: number): void {
     const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
     const currentMinValue = Number(priceCategory.group_discounts[discountIndex].min_person);
@@ -855,7 +858,7 @@ defineExpose({
                                                             min="0"
                                                             placeholder="∞"
                                                             :data-discount-max="`${packageIndex}-${categoryIndex}-${discountIndex}`"
-                                                            @update:model-value="updateDiscounts(packageIndex, categoryIndex, discountIndex)"
+                                                            @update:model-value="debouncedUpdateDiscounts(packageIndex, categoryIndex, discountIndex)"
                                                             v-numericOnly
                                                         />
                                                     </div>
