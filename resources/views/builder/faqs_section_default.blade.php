@@ -28,7 +28,7 @@
             @endif
             @if ($layoutSettings && $layoutSettings->description)
                 <p
-                    class="textarea-content mt-2 md:mt-4  text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                    class="textarea-content mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
                     @if ($animation !='none' ) style="--animation-delay: {{ $animationDelay*1 }}ms;" @endif
                 >
                     {!! nl2br(e($layoutSettings->description)) !!}

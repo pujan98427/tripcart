@@ -101,7 +101,7 @@ class FAQsBlockSeeder extends Seeder
     public function run(): void
     {
         $block = [
-            'name' => 'FAQs',
+            'name' => 'FAQs Section',
             'type' => 'content',
             'identifier' => 'faqs_section',
             'layout_settings' => json_encode(
@@ -194,9 +194,9 @@ class FAQsBlockSeeder extends Seeder
         $createdBlock = Block::updateOrCreate(['identifier' => $block['identifier']], $block);
 
         $blockLayout = [
-            'name' => 'FAQs Default',
+            'name' => 'FAQs Section Default',
             'block_id' => $createdBlock->id,
-            'identifier' => 'faqs_default',
+            'identifier' => 'faqs_section_default',
         ];
 
         BlockLayout::updateOrCreate(['identifier' => $blockLayout['identifier']], $blockLayout);
