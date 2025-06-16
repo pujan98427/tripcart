@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { reactive, watch, computed, ref } from "vue";
-import { Disclosure, DisclosureButton, DisclosurePanel } from "@headlessui/vue";
+import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
+
 
 interface PropsInterface {
     name: string;
@@ -189,29 +190,17 @@ const toggleExpanded = (index: number) => {
             <button
                 :id="`controlsAccordionItem-${index}`"
                 type="button"
-                class="faq-title flex w-full items-center justify-between leading-8 text-left font-semibold text-tc_lg md:[font-size:var(--questionFontSize,24px)] hover:text-primary-100 focus-visible:text-primary-100 focus-visible:outline-none"
+                class="faq-title flex w-full items-center justify-between leading-8 text-left font-semibold text-tc_lg md:[font-size:var(--questionFontSize,24px)] group hover:text-[rgb(var(--primary-color-100))] focus-visible:text-[rgb(var(--primary-color-100))] focus-visible:outline-none"
                 :aria-controls="`accordionItem-${index}`"
                 :aria-expanded="expandedItems[index] ? 'true' : 'false'"
                 @click="toggleExpanded(index)"
-                :class="expandedItems[index] ? 'text-primary-100' : 'text-base-100'"
+                :class="expandedItems[index] ? 'text-[rgb(var(--primary-color-100))]' : 'text-[rgb(var(--base-color-100))]'         "
             >
                 {{ getPropValue(feature, "question") }}
-                <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke-width="2"
-                stroke="currentColor"
-                class="size-5 shrink-0 transition"
-                :class="{ 'rotate-180': expandedItems[index] }"
-                aria-hidden="true"
-                >
-                <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M19.5 8.25l-7.5 7.5-7.5-7.5"
-                />
-                </svg>
+                    <span class="transition-all duration-300 ease-in-out"
+                        :class="expandedItems[index] ? 'rotate-0 text-[rgb(var(--primary-color-100))]' : 'rotate-180 text-[rgb(var(--base-color-100))]'">
+                        <ChevronDownSvg />
+                    </span>
             </button>
             <transition
                 enter-active-class="transition-all duration-300 ease-in-out"
