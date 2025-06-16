@@ -12,6 +12,8 @@ use App\Services\CustomBooking\BookingService;
 use Exception;
 use Illuminate\Support\Facades\Log;
 use Stripe\Checkout\Session;
+use Stripe\PaymentIntent;
+use Stripe\PaymentMethod;
 
 class Stripe extends Payment
 {
@@ -91,7 +93,15 @@ class Stripe extends Payment
             && $response['status'] == 'complete'
             && $payment['session_id'] === session()->getId()
         ) {
-            $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+            // Fetch the PaymentIntent to get the selected payment method
+            $paymentIntent = PaymentIntent::retrieve($response->payment_intent);
+            $paymentMethodId = $paymentIntent->payment_method;
+            $paymentMethod = null;
+            if ($paymentMethodId) {
+                $paymentMethod = PaymentMethod::retrieve($paymentMethodId);
+                $paymentMethod = $paymentMethod->type ?? null;
+            }
+            $payment->fill(['status' => PaymentStatusType::COMPLETED, 'payment_method' => $paymentMethod])->save();
             parent::incrementBookingCounter($payment);
             return $payment->refresh();
         }

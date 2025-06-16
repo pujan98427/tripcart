@@ -14,6 +14,10 @@ return new class extends Migration
         Schema::table('payments', function (Blueprint $table) {
             $table->string('payment_method')->nullable();
         });
+        Schema::table('custom_payments', function (Blueprint $table) {
+            $table->string('payment_method')->nullable();
+        });
+
     }
 
     /**
@@ -22,6 +26,9 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('payments', function (Blueprint $table) {
+            $table->dropColumn('payment_method');
+        });
+        Schema::table('custom_payments', function (Blueprint $table) {
             $table->dropColumn('payment_method');
         });
     }
