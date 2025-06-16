@@ -45,7 +45,7 @@
                     class="faq-item {{ $cardAnimation == 'none' ? '' : $cardAnimation . '-animation' }} {{ $cardAnimation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
                     @if ($cardAnimation != 'none') style="--animation-delay: {{ $animationDelay * ($loop->index+2) }}ms;" @endif
                 >
-                    <div x-data="{ isExpanded: false }" class="overflow-hidden rounded-lg transition-all duration-300 ease-in-out p-6" x-bind:class="isExpanded ? 'bg-base-10' : ''">
+                    <div x-data="{ isExpanded: false }" class="overflow-hidden rounded-lg transition-all duration-300 ease-in-out p-6" x-bind:class="isExpanded ? 'bg-[rgb(var(--base-color-10))]' : ''">
                         <button id="controlsAccordionItem-{{ $loop->index }}" type="button" class="faq-title flex w-full items-center justify-between leading-8 text-left font-semibold text-tc_lg md:[font-size:var(--questionFontSize,24px)] group hover:text-[rgb(var(--primary-color-100))] focus-visible:text-[rgb(var(--primary-color-100))] focus-visible:outline-none" aria-controls="accordionItem-{{ $loop->index }}" x-on:click="isExpanded = ! isExpanded" x-bind:class="isExpanded ? 'text-[rgb(var(--primary-color-100))]'  : 'text-[rgb(var(--base-color-100))]'" x-bind:aria-expanded="isExpanded ? 'true' : 'false'">
                             {{ collect($faq)->firstWhere('name', 'question')?->value }}
                             <span
