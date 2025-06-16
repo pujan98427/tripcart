@@ -387,6 +387,25 @@ const addField = (block_name, blockindex = null, fieldindex = null) => {
                             classes: "my-2",
                         },
                     ]);
+                } else if (block_name == "FAQs") {
+                    block.features.push([
+                        {
+                            type: "text",
+                            name: "question",
+                            text: "Question",
+                            value: null,
+                            classes: "my-2",
+                        },
+                        {
+                            type: "description",
+                            name: "answer",
+                            text: "Answer",
+                            value: null,
+                            classes: "my-2",
+                        },
+                    ]);
+                } else {
+                    console.log('No matching condition for block_name:', block_name);
                 }
             }
         });
@@ -406,6 +425,16 @@ const deleteFeature = (index, blockindex = null, fieldindex = null) => {
         });
     }
 };
+
+const repeaterLabel = (block_name, feature) => {
+    if (block_name == "Features") {
+        return feature[2].value ? feature[2].value : "Feature";
+    } else if (block_name == "Brands") {
+        return feature[1].value ? feature[1].value : "Brand";
+    } else if (block_name == "FAQs") {
+        return feature[0].value ? feature[0].value : "FAQ";
+    }
+}
 
 //image upload logic
 interface validationErrorInterface {
@@ -1102,18 +1131,7 @@ const checkValidation = (block,max) => {
                                                     <label
                                                         class="text-sm font-medium cursor-pointer"
                                                         >{{
-                                                            block.text ==
-                                                            "Features"
-                                                                ? feature[2]
-                                                                      .value
-                                                                    ? feature[2]
-                                                                          .value
-                                                                    : "Feature"
-                                                                : feature[1]
-                                                                        .value
-                                                                  ? feature[1]
-                                                                        .value
-                                                                  : "Brand"
+                                                            repeaterLabel(block.text, feature)
                                                         }}</label
                                                     >
                                                 </div>
