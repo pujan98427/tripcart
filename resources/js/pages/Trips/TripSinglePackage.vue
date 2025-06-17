@@ -397,7 +397,9 @@ function updateDiscounts(
 }
 const debouncedUpdateDiscounts = debounce((index, discountIndex) => {
     updateDiscounts(index, discountIndex);
-}, 400); // 400ms delay
+
+}, 600); // 600ms delay
+
 function validateGroupDiscount(
     pricingIndex: number | string,
     discountIndex: string | number,
