@@ -640,7 +640,7 @@ function ensureArray(obj) {
                                                     <template v-for="(row, rowIndex) in traveller.additional_info" :key="`traveller-row-${index}-${rowIndex}`">
                                                        <div class="">
                                                            <div v-if="row.groupLabel" >
-                                                               <label class="font-semibold">
+                                                               <label class="font-semibold block mb-3">
                                                                    {{ row.groupLabel }} <span class="text-alert-red">*</span>
                                                                </label>
                                                            </div>
@@ -660,6 +660,7 @@ function ensureArray(obj) {
                                                                                :label="field.options.label"
                                                                                :reduce="option => option.value"
                                                                                :disabled="!editable"
+                                                                               :clearable="false"
                                                                            >
                                                                                <template #no-options>
                                                                                    <span>{{ field.placeholder }}</span>
