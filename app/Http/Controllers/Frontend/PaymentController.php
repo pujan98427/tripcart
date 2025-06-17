@@ -151,7 +151,7 @@ class PaymentController extends Controller
             // if payment is PayPal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
             $paymentGatewayType = $paymentDetail->paymentGateway->type;
 
-            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource", "authorize_net", "himalayan_bank", "xendit", "global_ime", "razor_pay", "revolut", "midtrans"]))) {
+            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource", "authorize_net", "himalayan_bank", "xendit", "global_ime", "razor_pay", "revolut", "midtrans", "getnet"]))) {
                 $booking->paid_amount = $booking->deposit_amount;
                 if ($booking->deposit_amount == 0) {
                     $booking->paid_amount = $booking->amount;
