@@ -35,7 +35,7 @@ const deleteLocation = (index, locationIndex) => {
             <h4 class="text-xl">Altitude Chart</h4>
             <Subdued class="mt-1 text-sm text-base-70">
                 Add an altitude chart to show elevation changes along the tour
-                route, helping travellers assess terrain and difficulty.
+                route, helping travelers assess terrain and difficulty.
             </Subdued>
         </div>
         <div class="border-b border-base-20 my-6"></div>

@@ -51,7 +51,7 @@
                                 >
                                     1
                                 </span>
-                                {{ $translations['Add Traveller Details'] }}
+                                {{ $translations['Add Traveler Details'] }}
                             </h3>
                             <div
                                 class="border-b border-[rgb(var(--base-color-30))] my-4"

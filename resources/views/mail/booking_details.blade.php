@@ -250,7 +250,7 @@
                 <td colspan="2" style="padding-bottom: 8px; padding-top: 4px;" class="text-base">
                 <strong class="text-base">Traveller {{ $loop->iteration }}
                     @if ($traveller->email || $loop->index === 0)
-                        <span>(Lead Traveller)</span>
+                        <span>(Lead Traveler)</span>
                     @elseif($traveller->category && $traveller->category->label)
                         <span>({{ $traveller->category->label }})</span>
                     @endif

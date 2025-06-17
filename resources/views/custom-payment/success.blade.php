@@ -88,7 +88,7 @@
                         <div class="">
                             <p class="text-[rgb(var(--base-color-100))]">
                                 <label class="text-tc_sm block font-semibold">
-                                    {{ $translations['Traveller(s)'] }}:
+                                    {{ $translations['Traveler(s)'] }}:
                                 </label>
                             <div class="flex justify-between items-center gap-4 uppercase">
                                 <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
@@ -222,7 +222,7 @@
                 <div class="max-w-[603px] px-6 mx-auto">
                     <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                     <h2 class="text-tc_2xl mb-4">
-                        {{ $translations['Traveller'] }} {{++$index}}
+                        {{ $translations['Traveler'] }} {{++$index}}
                     </h2>
                     <div class="border-b border-[rgb(var(--base-color-30))]"></div>
                     <div class="flex justify-between mt-6">

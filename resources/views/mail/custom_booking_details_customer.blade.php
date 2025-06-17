@@ -51,7 +51,7 @@
 <div class="hr mt-6"></div>
 <div class=" ">
     @if(isset($travellers) && count($travellers)) @foreach ($travellers as $index=>$traveller)<div class="border-b border-base-30 my-8"></div>
-    <p><strong class="text-tc_xl text-base-100">Traveller {{++$index}}</strong></p>
+    <p><strong class="text-tc_xl text-base-100">Traveler {{++$index}}</strong></p>
     <div class="border-b border-base-30 mt-4 mb-6"></div>
     <div class="flex">
         @if (isset($traveller->honorific) || (isset($traveller->name) && !empty($traveller->name)))

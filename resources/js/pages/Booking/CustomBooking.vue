@@ -243,7 +243,7 @@ const toggleDeleteModal = (id) => {
                                         <th
                                             class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                         >
-                                            Lead Traveller Name
+                                            Lead Traveler Name
                                         </th>
 
                                         <th
@@ -255,7 +255,7 @@ const toggleDeleteModal = (id) => {
                                         <th
                                             class="px-6 py-3 text-base-70 font-medium text-sm text-center"
                                         >
-                                            Travellers
+                                            Travelers
                                         </th>
                                         <th
                                             class="px-6 py-3 text-base-70 font-medium text-sm"

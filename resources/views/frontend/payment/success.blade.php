@@ -106,7 +106,7 @@
                         <div class="">
                             <p class="text-[rgb(var(--base-color-100))]">
                                 <label class="text-tc_sm block font-semibold">
-                                    {{ $translations["Traveller(s)"] }}:
+                                    {{ $translations["Traveler(s)"] }}:
                                 </label>
                                 @foreach ($booking->bookkeepings as $keeping)
                                     @if ($keeping->accountable_type === "App\\Models\\TripPriceCategory")

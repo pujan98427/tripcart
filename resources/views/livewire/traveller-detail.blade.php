@@ -31,10 +31,10 @@
         @foreach ($travellers as $traveller_index => $traveller)
             <div class="space-y-4 md:space-y-6">
                 <h4 class="text-tc_lg inline-flex items-center gap-2">
-                    {{ $translations['Traveller'] }} {{ $loop->iteration }}
+                    {{ $translations['Traveler'] }} {{ $loop->iteration }}
                     <span>
                     @if($loop->index === 0)
-                        ({{ $translations['Lead Traveller'] }})
+                        ({{ $translations['Lead Traveler'] }})
                     @else
                         ({{ $traveller=='Adult' ? $translations['Adult'] : ($traveller=='Child' ? $translations['Child'] : $traveller) }})
                     @endif

@@ -312,7 +312,7 @@ function closeModal() {
             <div class="bg-primary-20 rounded-t-lg px-4 py-1.5 font-semibold">
                 Name
             </div>
-            <p class="px-12 py-1.5 font-medium">Traveller's Name</p>
+            <p class="px-12 py-1.5 font-medium">Traveler's Name</p>
             <div class="bg-primary-20 px-4 py-1.5 font-semibold">Email</div>
             <p class="px-12 py-1.5 font-medium">name@company.com</p>
             <div class="bg-primary-20 px-4 py-1.5 font-semibold">
@@ -323,7 +323,7 @@ function closeModal() {
             <p class="px-12 py-1.5 font-medium">Booking Confirmed!</p>
             <div class="bg-primary-20 px-4 py-1.5 font-semibold">Subject</div>
             <p class="px-12 py-1.5 font-medium">
-                Traveller's Name
+                Traveler's Name
                 <br />
                 <br />
                 We are delighted to confirm your booking for an unforgettable

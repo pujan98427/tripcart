@@ -80,12 +80,12 @@ class Accommodation extends Component
         }
 
         $this->travellers = [
-            0 => '0 ' . $translations['Traveller'],
-            1 => '1 ' . $translations['Traveller'],
+            0 => '0 ' . $translations['Traveler'],
+            1 => '1 ' . $translations['Traveler'],
         ];
 
         for ($i = 2; $i <= $this->travellerCount; $i++) {
-            $this->travellers[$i] = $i . ' ' . $translations['Travellers'];
+            $this->travellers[$i] = $i . ' ' . $translations['Travelers'];
         }
 
         $this->currency = $currency;
@@ -142,8 +142,8 @@ class Accommodation extends Component
         }, $this->tripRooms);
 
         $this->travellers = [
-            0 => '0 ' . $translations['Traveller'],
-            1 => '1 ' . $translations['Traveller'],
+            0 => '0 ' . $translations['Traveler'],
+            1 => '1 ' . $translations['Traveler'],
         ];
 
         if ($type === 'add') {
@@ -153,7 +153,7 @@ class Accommodation extends Component
         }
 
         for ($i = 2; $i <= $this->travellerCount; $i++) {
-            $this->travellers[$i] = $i . ' ' . $translations['Travellers'];
+            $this->travellers[$i] = $i . ' ' . $translations['Travelers'];
         }
 
         $this->nomadTraveller = $this->travellerCount;

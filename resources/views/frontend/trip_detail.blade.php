@@ -1117,7 +1117,7 @@
                                                         <strong
                                                             class="font-medium traveller-count"
                                                         >
-                                                            {{ $translations["No. of Travellers"] }}
+                                                            {{ $translations["No. of Travelers"] }}
                                                         </strong>
                                                         <strong
                                                             class="font-medium price-per-person"
@@ -1228,7 +1228,7 @@
                                 <x-svgs.ErrorSvg />
                             </span>
                             <span class="error-message-label">
-                                {{ $translations["Please select at least 1 traveller."] }}
+                                {{ $translations["Please select at least 1 traveler."] }}
                             </span>
                         </span>
                         <div class="border-t border-base-30 mt-4 pt-4"></div>
