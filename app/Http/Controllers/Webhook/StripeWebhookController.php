@@ -13,8 +13,10 @@ class StripeWebhookController extends Controller
 {
     public function handle(Request $request)
     {
-        Log::info('Stripe webhook received');
-        Log::info($request->all());
+        Log::info('Received Stripe webhook request', [
+            'headers' => $request->headers->all(),
+            'body' => $request->getContent()
+        ]);
         $payload = $request->getContent();
         $sigHeader = $request->header('Stripe-Signature');
         $secret = config('services.stripe.webhook_secret');
@@ -24,7 +26,9 @@ class StripeWebhookController extends Controller
                 $payload, $sigHeader, $secret
             );
         } catch (\Exception $e) {
-            Log::error('Stripe webhook error: ' . $e->getMessage());
+            Log::error('Stripe webhook signature verification failed', [
+                'error' => $e->getMessage()
+            ]);
             return response('Invalid signature', 400);
         }
 
@@ -50,35 +54,58 @@ class StripeWebhookController extends Controller
                 break;
 
             default:
-                Log::info('Stripe webhook received: ' . $event->type);
+                Log::info('Unhandled Stripe webhook event type received', [
+                    'event_type' => $event->type
+                ]);
                 break;
         }
-        Log::info('Stripe webhook received');
-        return response()->json(['message' => 'Webhook received'], 200);
+        Log::info('Stripe webhook processed successfully', [
+            'event_type' => $event->type
+        ]);
         return response('Webhook received', 200);
     }
 
     protected function handleSucceeded($intent)
     {
-        Log::info("PaymentIntent succeeded: {$intent->id}");
+        Log::info("Stripe PaymentIntent succeeded", [
+            'payment_intent_id' => $intent->id,
+            'amount' => $intent->amount,
+            'currency' => $intent->currency,
+            'customer' => $intent->customer ?? null
+        ]);
         // Lookup payment by intent ID, update status to completed
     }
 
     protected function handleProcessing($intent)
     {
-        Log::info("PaymentIntent processing (e.g., SEPA): {$intent->id}");
+        Log::info("Stripe PaymentIntent is processing", [
+            'payment_intent_id' => $intent->id,
+            'amount' => $intent->amount,
+            'currency' => $intent->currency,
+            'customer' => $intent->customer ?? null
+        ]);
         // Update payment status to processing
     }
 
     protected function handleFailed($intent)
     {
-        Log::warning("PaymentIntent failed: {$intent->id}");
+        Log::warning("Stripe PaymentIntent failed", [
+            'payment_intent_id' => $intent->id,
+            'amount' => $intent->amount,
+            'currency' => $intent->currency,
+            'customer' => $intent->customer ?? null,
+            'last_payment_error' => $intent->last_payment_error->message ?? null
+        ]);
         // Update payment as failed
     }
 
     protected function handleCheckoutSession($session)
     {
-        Log::info("Checkout session completed: {$session->id}");
+        Log::info("Stripe Checkout session completed", [
+            'session_id' => $session->id,
+            'customer' => $session->customer ?? null,
+            'payment_intent' => $session->payment_intent ?? null
+        ]);
         // Optional: cross-check session/payment status
     }
 }
