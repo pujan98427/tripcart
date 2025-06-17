@@ -736,7 +736,9 @@ function calculatePriceDiscount(discountIndex: string | number): void {
 }
 const debouncedCalculatePriceDiscount = debounce((discountIndex) => {
     calculatePriceDiscount(discountIndex);
-}, 400); // 400ms delay
+
+}, 600); // 600ms delay
+
 function validateGroupDiscount(
     discountIndex: string | number,
 ): void {

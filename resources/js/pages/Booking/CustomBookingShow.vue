@@ -399,6 +399,7 @@ const deleteCurrentBooking = async () => {
                                                                 honorific.title
                                                         "
                                                         :disabled="!editable"
+                                                        :clearable="false"
                                                     >
                                                         <template #no-options>
                                                             <span>

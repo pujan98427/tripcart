@@ -35,7 +35,7 @@ class CustomerReviews extends ComponentBuilder
                     ->where('disable_review', false)
                 ->with('images')
                 ->where('type', $platform)
-                ->latest()
+                ->orderBy('review_time', 'desc')
                 ->limit($layout_settings[3]->value)
                 ->get()
                 ->map(function ($review) use ($platform) {
