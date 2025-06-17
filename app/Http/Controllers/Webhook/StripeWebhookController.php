@@ -53,7 +53,8 @@ class StripeWebhookController extends Controller
                 Log::info('Stripe webhook received: ' . $event->type);
                 break;
         }
-
+        Log::info('Stripe webhook received');
+        return response()->json(['message' => 'Webhook received'], 200);
         return response('Webhook received', 200);
     }
 
