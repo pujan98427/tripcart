@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeMount, ref, computed } from "vue";
+import { onBeforeMount, ref } from "vue";
 import { createToaster } from "@/toast";
 import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
@@ -15,7 +15,6 @@ import {
 import List from "@editorjs/list";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { OutputData } from "@editorjs/editorjs";
-import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import Input from "@/components/Input.vue";
 import ArticleLoader from "@/components/ArticleLoader.vue";
@@ -28,6 +27,7 @@ import ToolTip from "@/components/ToolTip.vue";
 import GlobalIncludeExclude from "./GlobalIncludeExclude.vue";
 import GlobalFaq from "./GlobalFaq.vue";
 import TravelerLogin from "./TravelerLogin.vue";
+import FormSettings from "./FormSettings.vue";
 
 const toast = createToaster();
 const submitting = ref(false);
@@ -35,21 +35,15 @@ const loader = ref(true);
 const description = ref<OutputData>(null);
 const loadEditor = ref(false);
 const customForms = ref([]);
-const inquiryForm = ref({});
-const soldOutForm = ref({});
+const formSettings = ref({});
 const roundOffDiscount = ref(1);
 const itineraryToggle = ref(0);
-const soldOutButtonLabel = ref("Sold Out");
-const buttonLabel = ref("Ask a Question");
-const bookingButtonLabel = ref("Choose Your Date");
-const inquiryFormLabelMobile = ref("Need help with booking?");
-const inquiryButtonLinkNewTab = ref(false);
-const buttonLink = ref("");
 const displayWhatsAppInfo = ref(false);
 const includeRef = ref();
 const excludeRef = ref();
 const faqRef = ref();
 const travelerLoginRef = ref();
+const formSettingsRef = ref();
 const whatsAppInfo = ref({
     name: "",
     photoId: "",
@@ -57,11 +51,8 @@ const whatsAppInfo = ref({
     initial_message: "Hello, how can I help you?",
     number: "",
     sticky: false,
+    photo: null
 });
-
-
-
-
 
 const validationErrors = ref({
     "whatsAppInfo.name": [],
@@ -73,30 +64,12 @@ const validationErrors = ref({
 });
 
 const selectedImage = ref(null);
+const agentImage = ref<InstanceType<typeof SelectFile> | null>(null);
+
 function selectAgentPhoto(image) {
     selectedImage.value = image;
     whatsAppInfo.value.photoId = image.id;
 }
-
-const inquiryButton = ref([{
-    label:"Inquiry Form",
-    slug:"inquiry-form"
-},
-{
-    label:"Link",
-    slug:"link"
-}]);
-const selectedInquiryButton = ref('inquiry-form');
-
-// Computed property for v-select
-const selectedInquiryButtonLabel = computed({
-    get: () => {
-        return inquiryButton.value.find(btn => btn.slug === selectedInquiryButton.value) || inquiryButton.value[0];
-    },
-    set: (val) => {
-        selectedInquiryButton.value = val.slug;
-    }
-});
 
 const removeSelectedImage = () => {
     selectedImage.value = null;
@@ -122,7 +95,6 @@ async function fetchInquiryForm() {
             customForms.value = response.data.data?.customForms;
             roundOffDiscount.value = response.data.data?.roundOffDiscount;
             itineraryToggle.value = response.data.data?.itineraryToggle;
-            bookingButtonLabel.value = response.data.data?.bookingButtonLabel;
             const inquiryData = response.data.data?.inquiryForm.form;
             if (response.data.data?.whatsAppInfo){
                 whatsAppInfo.value = response.data.data?.whatsAppInfo;
@@ -131,28 +103,27 @@ async function fetchInquiryForm() {
             }
 
             if (inquiryData) {
-                inquiryForm.value = {
-                    title: inquiryData.title,
-                    slug: inquiryData.slug
-                };
-                buttonLabel.value = inquiryData.button_label;
-                inquiryFormLabelMobile.value = inquiryData.button_label_mobile;
-                selectedInquiryButton.value = inquiryData.selectedInquiryButton || 'inquiry-form';
-                inquiryButtonLinkNewTab.value = inquiryData.inquiryButtonLinkNewTab ?? false;
-                buttonLink.value = inquiryData.buttonLink ?? "";
+                formSettingsRef.value?.setInitialValues({
+                    selectedInquiryButton: inquiryData.selectedInquiryButton || "inquiry-form",
+                    inquiryForm: {
+                        title: inquiryData.title,
+                        slug: inquiryData.slug
+                    },
+                    buttonLabel: inquiryData.button_label,
+                    inquiryFormLabelMobile: inquiryData.button_label_mobile,
+                    inquiryButtonLinkNewTab: inquiryData.inquiryButtonLinkNewTab ?? false,
+                    buttonLink: inquiryData.buttonLink ?? "",
+                    bookingButtonLabel: response.data.data?.bookingButtonLabel,
+                    soldOutForm: response.data.data?.soldOutForm?.form || {},
+                    soldOutButtonLabel: response.data.data?.soldOutForm?.form?.button_label || "Sold Out"
+                });
             } else {
-                inquiryForm.value = customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {};
-            }
-
-            const soldOutData = response.data.data?.soldOutForm?.form;
-            if (soldOutData) {
-                soldOutForm.value = {
-                    title: soldOutData.title,
-                    slug: soldOutData.slug
-                };
-                soldOutButtonLabel.value = soldOutData.button_label;
-            } else {
-                soldOutForm.value = customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {};
+                formSettingsRef.value?.setInitialValues({
+                    inquiryForm: customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {},
+                    bookingButtonLabel: response.data.data?.bookingButtonLabel,
+                    soldOutForm: customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {},
+                    soldOutButtonLabel: "Sold Out"
+                });
             }
             loadEditor.value = true;
         }
@@ -164,30 +135,41 @@ async function fetchInquiryForm() {
 async function submitForm() {
     try {
         submitting.value = true;
+        const formData = formSettingsRef.value?.getFormData();
+        
+        // Validate form data
+        if (!formData) {
+            throw new Error("Form data is missing");
+        }
+
         const response = await saveMiscellaneous({
             description: description.value,
-            inquiryForm: inquiryForm.value,
-            button_label: buttonLabel.value,
-            button_label_mobile: inquiryFormLabelMobile.value,
-            soldOutForm: soldOutForm.value,
-            sold_out_button_label: soldOutButtonLabel.value,
+            inquiryForm: formData.inquiryForm,
+            button_label: formData.buttonLabel,
+            button_label_mobile: formData.inquiryFormLabelMobile,
+            soldOutForm: formData.soldOutForm,
+            sold_out_button_label: formData.soldOutButtonLabel,
             roundOffDiscount: roundOffDiscount.value,
             itineraryToggle: itineraryToggle.value,
             displayWhatsAppInfo: displayWhatsAppInfo.value,
             whatsAppInfo: whatsAppInfo.value,
-            bookingButtonLabel: bookingButtonLabel.value,
-            selectedInquiryButton: selectedInquiryButton.value,
-            inquiryButtonLinkNewTab: inquiryButtonLinkNewTab.value,
-            buttonLink: buttonLink.value,
+            bookingButtonLabel: formData.bookingButtonLabel,
+            selectedInquiryButton: formData.selectedInquiryButton,
+            inquiryButtonLinkNewTab: formData.inquiryButtonLinkNewTab,
+            buttonLink: formData.buttonLink,
         });
    
         // Save include/exclude items
-        await Promise.all([
+        const savePromises = [
             includeRef.value?.saveIncludeExcludeItems(),
             excludeRef.value?.saveIncludeExcludeItems(),
             faqRef.value?.saveFaqs(),
-            travelerLoginRef.value?.saveTravelerLogin()
-        ]);
+            travelerLoginRef.value?.saveTravelerLogin(),
+            formSettingsRef.value?.saveFormSettings()
+        ].filter(Boolean); // Filter out undefined promises
+
+        await Promise.all(savePromises);
+
         if (response) {
             toast.success("Saved!");
             validationErrors.value = {
@@ -201,14 +183,18 @@ async function submitForm() {
         }
     } catch (e) {
         submitting.value = false;
-        validationErrors.value = e.response.data.errors;
-        
-        // Display all validation errors
-        const errorMessages = Object.values(e.response.data.errors).flat();
-        errorMessages.forEach(message => {
-            toast.error(message);
-        });
-        
+        if (e.response?.data?.errors) {
+            validationErrors.value = e.response.data.errors;
+            
+            // Display all validation errors
+            const errorMessages = Object.values(e.response.data.errors).flat();
+            errorMessages.forEach(message => {
+                toast.error(message);
+            });
+        } else {
+            console.error("Save error:", e);
+            toast.error("An error occurred while saving the form");
+        }
     } finally {
         submitting.value = false;
     }
@@ -269,227 +255,12 @@ onBeforeMount(async () => {
                             </div>
                         </div>
                         <div class="border-t border-base-30"></div>
-                        <div
-                            class="flex flex-col items-center tablet-md:flex-row gap-4"
-                        >
-                            <div class="basis-[248px]">
-                                <label
-                                    class="text-sm font-semibold text-base-100 block"
-                                >
-                                    Booking Button Label
-                                </label>
-                            </div>
-                            <div class="flex-1">
-                                <Input
-                                    v-model="bookingButtonLabel"
-                                    type="text"
-                                    placeholder="Enter Booking Button Label"
-                                />
-                            </div>
-                        </div>
-                        <div class="border-t border-base-30"></div>
-                        <div class="">
-                            <label
-                                class="text-base font-semibold text-base-100 block"
-                            >
-                                Tour Inquiry Lead Form
-                            </label>
-                            <subdued>
-                                Select the lead form you want to display on tour page. Customer can ask your questions about tours using this form.
-                            </subdued>
-
-                        </div>
-
-                        <div class="border-t border-base-30"></div>
-                        <div
-                                class="flex flex-col items-center tablet-md:flex-row gap-4"
-                            >
-                                <div class="basis-[248px]">
-                                    <label
-                                        class="text-sm font-semibold text-base-100 block"
-                                        for="email_address"
-                                    >
-                                    Inquiry Button
-                                    </label>
-                                </div>
-                                <div class=" flex-1">
-                                    <v-select
-                                        v-model="selectedInquiryButtonLabel"
-                                        :options="inquiryButton"
-                                        label="label"
-                                        class="w-full text-sm"
-                                        placeholder="Select Inquiry Button"
-                                    >
-                                        <template #no-options="{}">
-                                            This is the no options slot.
-                                        </template>
-                                    </v-select>
-                                </div>
-                        </div>
-                        <div class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg">
-                            <div v-if="selectedInquiryButton === 'inquiry-form'" class="space-y-6" >
-                                <div
-                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="text-sm font-semibold text-base-100 block"
-                                            for="email_address"
-                                        >
-                                           Choose Inquiry Form
-                                        </label>
-                                    </div>
-                                    <div v-if="loadEditor" class="flex-1">
-                                        <v-select
-                                            v-model="inquiryForm"
-                                            :options="customForms"
-                                            label="title"
-                                            class="w-full text-sm"
-                                            placeholder="Select Filter"
-                                        >
-                                            <template #no-options="{}">
-                                                This is the no options slot.
-                                            </template>
-                                        </v-select>
-                                    </div>
-                                </div>
-                                <div
-                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="text-sm font-semibold text-base-100 block"
-                                            for="email_address"
-                                        >
-                                            Button Label
-                                        </label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <Input
-                                            v-model="buttonLabel"
-                                            type="text"
-                                            placeholder="Enter Button Label"
-                                        />
-                                    </div>
-                                </div>
-                                <div
-                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="text-sm font-semibold text-base-100 block"
-                                            for="email_address"
-                                        >
-                                        Inquiry Form Label (Mobile)
-                                        </label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <Input
-                                            v-model="inquiryFormLabelMobile"
-                                            type="text"
-                                            placeholder="Enter Inquiry Form Label (Mobile)"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                            <div v-if="selectedInquiryButton === 'link'" class="space-y-6" >
-                                <div
-                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="text-sm font-semibold text-base-100 block"
-                                            for="email_address"
-                                        >
-                                            Button Link
-                                        </label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <Input
-                                            v-model="buttonLink"
-                                            type="text"
-                                            placeholder="Enter Button Link"
-                                        />
-                                    </div>
-                                </div>
-                                <div
-                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="text-sm font-semibold text-base-100 block"
-                                            for="email_address"
-                                        >
-                                        Open in new tab
-                                        </label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <switch-toggle
-                                            v-model="inquiryButtonLinkNewTab"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                        <!-- sold out form-->
-                        <div class="border-t border-base-30"></div>
-                        <div class="">
-                            <label
-                                class="text-base font-semibold text-base-100 block"
-                            >
-                                Sold Out Lead Form
-                            </label>
-                            <subdued>
-                                Select the lead form you want to display instead of "Book Now" button when a tour sold. The lead form will replace "Book Now" button.
-                            </subdued>
-
-                        </div>
-                        <div
-                            class="flex flex-col items-center tablet-md:flex-row gap-4"
-                        >
-                            <div class="basis-[248px]">
-                                <label
-                                    class="text-sm font-semibold text-base-100 block"
-                                    for="email_address"
-                                >
-                                    Sold Out  Form
-                                </label>
-                            </div>
-                            <div v-if="loadEditor" class="flex-1">
-                                <v-select
-                                    v-model="soldOutForm"
-                                    :options="customForms"
-                                    label="title"
-                                    class="w-full text-sm"
-                                    placeholder="Select Filter"
-                                >
-                                    <template #no-options="{}">
-                                        This is the no options slot.
-                                    </template>
-                                </v-select>
-                            </div>
-                        </div>
-                        <div
-                            class="flex flex-col items-center tablet-md:flex-row gap-4"
-                        >
-                            <div class="basis-[248px]">
-                                <label
-                                    class="text-sm font-semibold text-base-100 block"
-                                    for="email_address"
-                                >
-                                    Sold Out Label
-                                </label>
-                            </div>
-                            <div class="flex-1">
-                                <Input
-                                    v-model="soldOutButtonLabel"
-                                    type="text"
-                                    placeholder="Enter Button Label"
-                                />
-                            </div>
-                        </div>
-                        <!--end sold out form-->
+                        <FormSettings
+                            ref="formSettingsRef"
+                            :custom-forms="customForms"
+                            :load-editor="loadEditor"
+                            v-model="formSettings"
+                        />
 
                         <div class="border-t border-base-30 pb-2"></div>
                         <div class="flex md:items-center flex-col tablet-md:flex-row gap-4">
