@@ -14,7 +14,7 @@ class StatusFilter extends Filter
             if ($statusRequest && $statusRequest != 'all_status') {
                 $query->whereHas('payments', function ($q) use ($statusRequest) {
                     if($statusRequest == 'pending'){
-                        $q->whereIn('status', [PaymentStatusType::STARTED, PaymentStatusType::PENDING]);
+                        $q->whereIn('status', [PaymentStatusType::STARTED, PaymentStatusType::PENDING, PaymentStatusType::PROCESSING]);
                     }else if(in_array($statusRequest, ['partial_paid', 'completed'])){
                         $q->where('status', PaymentStatusType::COMPLETED);
                     }
