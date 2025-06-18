@@ -22,7 +22,6 @@ import useAuthHelper from "@/composables/useAuthHelper";
 import SetupWidget from "@/components/SetupWidget.vue";
 import AlertBox from "@/components/AlertBox.vue";
 import EditorjsRender from "@/editorjs/EditorjsRender.vue";
-import { useAccountStore } from "@/store/account.store.ts";
 
 const router = useRouter();
 const { onEvent } = useEventBus();
@@ -30,12 +29,11 @@ const { redirectIfAuthenticated } = useAuthHelper();
 const authStore = useAuthStore();
 const chartBookings = ref([]);
 const chartRevenues = ref([]);
-const accountStore = useAccountStore();
 const chartBookingLabels = ref([]);
 const chartRevenueLabels = ref([]);
 const noticeModal = ref(false);
 const adminNotification = ref({});
-const currency = accountStore.companyProfile.currency ?? authStore.user.currency;
+const currency = authStore.user.currency;
 
 const filters = ref({
     booking_chart: "",
