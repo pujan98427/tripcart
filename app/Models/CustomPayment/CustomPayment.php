@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class CustomPayment extends Model
 {
     use HasFactory;
-    protected $fillable = ['payment_code', 'agency_id', 'payment_flag', 'trip_id', 'session_id', 'title', 'currency', 'amount', 'payment_gateway_id', 'token', 'status', 'is_payment_settled', 'payment_method'];
+    protected $fillable = ['payment_code', 'agency_id', 'payment_flag', 'trip_id', 'session_id', 'title', 'currency', 'amount', 'payment_gateway_id', 'token', 'status', 'is_payment_settled', 'payment_method', 'payment_intent'];
 
     public function paymentGateway(): BelongsTo
     {
