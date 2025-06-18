@@ -95,7 +95,8 @@ class Stripe extends Payment
         ) {
             // Fetch the PaymentIntent to get the selected payment method
             $paymentIntent = PaymentIntent::retrieve($response->payment_intent);
-            $paymentMethodId = $paymentIntent->payment_method;
+            $paymentMethodId = $paymentIntent?->payment_method;
+            $paymentIntentId = $paymentIntent?->id;
             $paymentMethod = null;
             if ($paymentMethodId) {
                 $paymentMethod = PaymentMethod::retrieve($paymentMethodId);
@@ -115,7 +116,7 @@ class Stripe extends Payment
             ){
                 $isWebhooksRecommended = true;
             }
-            $payment->fill(['status' => $isWebhooksRecommended ? PaymentStatusType::PENDING : PaymentStatusType::COMPLETED, 'payment_method' => $paymentMethod])->save();
+            $payment->fill(['status' => $isWebhooksRecommended ? PaymentStatusType::PENDING : PaymentStatusType::COMPLETED, 'payment_method' => $paymentMethod, 'payment_intent' => $paymentIntentId])->save();
             parent::incrementBookingCounter($payment);
             return $payment->refresh();
         }

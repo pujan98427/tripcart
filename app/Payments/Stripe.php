@@ -113,7 +113,7 @@ class Stripe extends Payment
                 ){
                     $isWebhooksRecommended = true;
                 }
-                $this->paymentRepository->updatePaymentMethod($payment->id, $paymentMethod->type);
+                $this->paymentRepository->updatePaymentMethod($payment->id, $paymentIntent->id, $paymentMethod->type);
             }
         }
         if (

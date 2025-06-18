@@ -47,10 +47,10 @@ class PaymentRepository
             ->update(['token' => $token]);
     }
 
-    public function updatePaymentMethod(int $paymentId, string $paymentMethod): bool
+    public function updatePaymentMethod(int $paymentId, string $paymentIntent, string $paymentMethod): bool
     {
         return (bool)Payment::query()
             ->where('id', $paymentId)
-            ->update(['payment_method' => $paymentMethod]);
+            ->update(['payment_method' => $paymentMethod, 'payment_intent' => $paymentIntent]);
     }
 }
