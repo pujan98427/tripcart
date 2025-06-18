@@ -183,11 +183,11 @@ defineExpose({
             </div>
         </div>
     </div>
-    <div class="border-t border-base-30"></div>
+    <!-- <div class="border-t border-base-30"></div>
     <Button type="submit" classes="py-[11px] px-6" @click="saveDisplayPreferences">
         <spinner-svg1
             v-if="submitting"
             class="inline-block mr-2 mb-1"
         />Save
-    </Button>
+    </Button> -->
 </template>
