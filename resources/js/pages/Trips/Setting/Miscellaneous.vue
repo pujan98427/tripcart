@@ -28,6 +28,7 @@ import GlobalIncludeExclude from "./GlobalIncludeExclude.vue";
 import GlobalFaq from "./GlobalFaq.vue";
 import TravelerLogin from "./TravelerLogin.vue";
 import FormSettings from "./FormSettings.vue";
+import DisplayPreferences from "./DisplayPreferences.vue";
 
 const toast = createToaster();
 const submitting = ref(false);
@@ -93,8 +94,8 @@ async function fetchInquiryForm() {
         const response = await getFormData();
         if (response) {
             customForms.value = response.data.data?.customForms;
-            roundOffDiscount.value = response.data.data?.roundOffDiscount;
-            itineraryToggle.value = response.data.data?.itineraryToggle;
+            roundOffDiscount.value = Number(response.data.data?.roundOffDiscount);
+            itineraryToggle.value = Number(response.data.data?.itineraryToggle);
             const inquiryData = response.data.data?.inquiryForm.form;
             if (response.data.data?.whatsAppInfo){
                 whatsAppInfo.value = response.data.data?.whatsAppInfo;
@@ -149,8 +150,8 @@ async function submitForm() {
             button_label_mobile: formData.inquiryFormLabelMobile,
             soldOutForm: formData.soldOutForm,
             sold_out_button_label: formData.soldOutButtonLabel,
-            roundOffDiscount: roundOffDiscount.value,
-            itineraryToggle: itineraryToggle.value,
+            roundOffDiscount: Number(roundOffDiscount.value),
+            itineraryToggle: Number(itineraryToggle.value),
             displayWhatsAppInfo: displayWhatsAppInfo.value,
             whatsAppInfo: whatsAppInfo.value,
             bookingButtonLabel: formData.bookingButtonLabel,
@@ -262,103 +263,11 @@ onBeforeMount(async () => {
                             v-model="formSettings"
                         />
 
-                        <div class="border-t border-base-30 pb-2"></div>
-                        <div class="flex md:items-center flex-col tablet-md:flex-row gap-4">
-                            <div
-                                class="basis-[248px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    class="text-sm font-semibold text-base-100"
-                                    for="email_address"
-                                >Discount % Format</label
-                                >
-                            </div>
-                            <div class="basis-1/2 ">
-                                <fieldset class=" p-1 rounded flex items-center bg-base-20 space-x-1">
-                                <span class="block flex-1">
-                                    <input
-                                        id="roundoff_discount_true"
-                                        v-model="roundOffDiscount"
-                                        name="roundoff_discount"
-                                        class="hidden peer"
-                                        type="radio"
-                                        :value="1"
-                                    />
-                                    <label
-                                        for="roundoff_discount_true"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Roundoff
-                                    </label>
-                                </span>
-                                    <span class="block flex-1">
-                                    <input
-                                        id="roundoff_discount_false"
-                                        v-model="roundOffDiscount"
-                                        name="roundoff_discount"
-                                        class="hidden peer"
-                                        type="radio"
-                                        :value="0"
-                                    />
-                                    <label
-                                        for="roundoff_discount_false"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Without RoundOff
-                                    </label>
-                                </span>
-                                </fieldset>
-
-                            </div>
-                        </div>
-                        <div class="border-t border-base-30 pb-2"></div>
-                        <div class="flex md:items-center flex-col tablet-md:flex-row gap-4">
-                            <div
-                                class="basis-[248px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    class="text-sm font-semibold text-base-100"
-                                    for="email_address"
-                                >Itinerary Display</label
-                                >
-                            </div>
-                            <div class="basis-1/2 ">
-                                <fieldset class=" p-1 rounded flex items-center bg-base-20 space-x-1">
-                                <span class="block flex-1">
-                                    <input
-                                        id="itinerary_collapsed"
-                                        v-model="itineraryToggle"
-                                        name="itinerary-toggle"
-                                        class="hidden peer"
-                                        type="radio"
-                                        :value="0"
-                                    />
-                                    <label
-                                        for="itinerary_collapsed"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                    Collapsed
-                                    </label>
-                                </span>
-                                    <span class="block flex-1">
-                                    <input
-                                        id="itinerary_expanded"
-                                        v-model="itineraryToggle"
-                                        name="itinerary-toggle"
-                                        class="hidden peer"
-                                        type="radio"
-                                        :value="1"
-                                    />
-                                    <label
-                                        for="itinerary_expanded"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                    Expanded
-                                    </label>
-                                </span>
-                                </fieldset>
-                            </div>
-                        </div>
+                        <div class="border-t border-base-30 "></div>
+                        <DisplayPreferences
+                            v-model:roundOffDiscount="roundOffDiscount"
+                            v-model:itineraryToggle="itineraryToggle"
+                        />
 
                         <!-- whatsapp-->
                         <div class="border-t border-base-30"></div>
