@@ -370,16 +370,15 @@ const toggleDeleteModal = (id) => {
                                                 >
                                                     {{ item.created_at }}
                                                 </td>
-                                                <td
-                                                    class="px-6 py-4 text-center text-sm"
-                                                >
+                                                <td class="px-6 py-4 text-center text-sm">
                                                     <span
                                                         class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
-                                                        :class="{
-                                                            'text-alert-green bg-[#E6F5EE]': item.status.toLowerCase() === 'completed',
-                                                            'text-alert-red bg-alert-red/10': item.status.toLowerCase() === 'pending',
-                                                            'text-alert-yellow bg-alert-yellow/10': item.status.toLowerCase() === 'started'
-                                                        }"
+                                                        :class="
+                                                            item.status ===
+                                                            'Completed'
+                                                                ? 'text-alert-green bg-[#E6F5EE]'
+                                                                : (item.status === 'Pending' ? 'text-alert-red bg-alert-red/10' : 'text-alert-yellow bg-[#FEEFEE]')
+                                                        "
                                                     >
                                                         {{ item.status }}
                                                     </span>
@@ -487,16 +486,15 @@ const toggleDeleteModal = (id) => {
                                                 >
                                                     {{ item.created_at }}
                                                 </td>
-                                                <td
-                                                    class="px-6 py-4 text-center text-sm"
-                                                >
-                                                <span
+                                                <td class="px-6 py-4 text-center text-sm">
+                                                    <span
                                                         class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
-                                                        :class="{
-                                                            'text-alert-green bg-[#E6F5EE]': item.status.toLowerCase() === 'completed',
-                                                            'text-alert-red bg-alert-red/10': item.status.toLowerCase() === 'pending',
-                                                            'text-alert-yellow bg-alert-yellow/10': item.status.toLowerCase() === 'started'
-                                                        }"
+                                                        :class="
+                                                            item.status ===
+                                                            'Completed'
+                                                                ? 'text-alert-green bg-[#E6F5EE]'
+                                                                : (item.status === 'Pending' ? 'text-alert-red bg-alert-red/10' : 'text-alert-yellow bg-[#FEEFEE]')
+                                                        "
                                                     >
                                                         {{ item.status }}
                                                     </span>
