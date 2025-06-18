@@ -56,14 +56,22 @@ class Getnet extends Payment
                 "cancelUrl"  => $redirectUrls['fail_url'],
                 "userAgent"  => request()->userAgent(),
             ];
+
+            \Log::info("Payload created");
+            
             $response = Http::withHeaders([
                 'Accept' => 'application/json',
                 'Content-Type' => 'application/json',
             ])->post($this->url, $payload);
+
+            \Log::info("Response received");
     
             $responseData = $response->json();
 
+            \Log::info("Response json created");
+
             if ($response->successful()) {
+                \Log::info("Response successful");
                 Session::put('getnet_cred_id_' . $payment->id, [
                     'login' => $this->config['login'],
                     'secret' => $this->config['secret'],
@@ -72,6 +80,7 @@ class Getnet extends Payment
                     'tranKey' => $tranKey,
                     'request_id' => $responseData['requestId'],
                 ]);
+                \Log::info("Session data stored");
                 return $responseData['processUrl'];
             } else {
                 return $redirectUrls['fail_url'];
