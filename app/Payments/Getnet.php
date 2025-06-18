@@ -138,8 +138,6 @@ class Getnet extends Payment
         return [
             'success_url' => secureURL(route('payments.success', ['paymentId' => $encryptedOrderId])),
             'fail_url' => secureURL(route('payments.cancel', ['paymentId' => $encryptedOrderId])),
-            // 'declined_url' => secureURL(route('payments.declined', ['paymentId' => $encryptedOrderId])),
-            // notification_url
         ];
     }
 }
