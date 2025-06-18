@@ -284,6 +284,7 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Child', 'English' => 'Child', 'Spanish' => 'Niño', 'German' => 'Kind', 'French' => 'Enfant', 'Japanese' => '子供'),
                 array('string' => 'Please select at least 1 traveller.', 'English' => 'Please select at least 1 traveller.', 'Spanish' => 'Por favor, seleccione al menos 1 viajero.', 'German' => 'Bitte wählen Sie mindestens 1 Reisende aus.', 'French' => 'Veuillez sélectionner au moins 1 voyageur.', 'Japanese' => '少なくとも1人の旅行者を選択してください。'),
                 array('string' => 'No. of', 'English' => 'No. of', 'Spanish' => 'Nº de', 'German' => 'Anzahl', 'French' => 'Nombre de', 'Japanese' => '数'),
+                array('string' => 'Processing', 'English' => 'Processing', 'Spanish' => 'Procesando', 'German' => 'Verarbeiten', 'French' => 'En traitement', 'Japanese' => '処理中'),
             );
         foreach ($translations as $translation) {
             // check if the translation already exists on character by character basis
