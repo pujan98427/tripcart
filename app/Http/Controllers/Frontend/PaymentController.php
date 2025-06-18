@@ -103,6 +103,7 @@ class PaymentController extends Controller
 
     public function success(Request $request,  $paymentId): View|RedirectResponse
     {
+        dd($request->all(), $paymentId);
         $paymentId = $this->decodePaymentId($paymentId);
         $payment = Payment::with('booking.trip')->where('id', $paymentId)->firstOrFail();
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
