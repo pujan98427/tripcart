@@ -65,7 +65,6 @@ class Getnet extends Payment
             $responseData = $response->json();
 
             if ($response->successful()) {
-                \Log::info("Response successful");
                 Session::put('getnet_cred_id_' . $payment->id, [
                     'login' => $this->config['login'],
                     'secret' => $this->config['secret'],
