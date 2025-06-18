@@ -79,6 +79,10 @@ class Booking extends Model
         ]);
     }
 
+    public function processingPayment(): HasOne
+    {
+        return $this->hasOne(Payment::class)->where('status', PaymentStatusType::PROCESSING);
+    }
     public function completedPayment(): HasOne
     {
         return $this->hasOne(Payment::class)->where('status', PaymentStatusType::COMPLETED);
@@ -127,6 +131,9 @@ class Booking extends Model
     {
         if ($this->completedPayment) {
             return $this->is_payment_settled ? ucfirst($this->completedPayment->status->value) : "Partial Paid";
+        }
+        if ($this->processingPayment) {
+            return 'Processing';
         }
         return 'Pending';
     }
