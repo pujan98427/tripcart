@@ -4,6 +4,7 @@ use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\Billing\StripeCheckoutController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\Redis\RedisController;
+use App\Http\Controllers\Webhook\GetNetWebhookController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
+Route::post('/webhooks/get-net/handle', [GetNetWebhookController::class, 'handle'])->name('get-net.webhook');
 Route::get('/guest-password', [\App\Http\Controllers\Auth\AuthController::class, 'getGuestPassword'])->name('password.page');
 Route::post('/guest-password', [\App\Http\Controllers\Auth\AuthController::class, 'setGuestPassword'])->name('guest.password');
 
