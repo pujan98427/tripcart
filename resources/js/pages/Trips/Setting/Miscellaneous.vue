@@ -137,40 +137,89 @@ async function fetchInquiryForm() {
 async function submitForm() {
     try {
         submitting.value = true;
-        const formData = formSettingsRef.value?.getFormData();
-        
-        // Validate form data
-        if (!formData) {
-            throw new Error("Form data is missing");
+        let response;
+
+        // Save data based on current tab
+        switch (currentTab.value.key) {
+            case 'tour-highlights':
+                response = await saveMiscellaneous({
+                    description: description.value,
+                    displayWhatsAppInfo: displayWhatsAppInfo.value,
+                    whatsAppInfo: {
+                        name: whatsAppInfo.value.name || "",
+                        number: whatsAppInfo.value.number || "",
+                        tagline: whatsAppInfo.value.tagline || "",
+                        initial_message: whatsAppInfo.value.initial_message || "",
+                        sticky: whatsAppInfo.value.sticky || false,
+                        photoId: whatsAppInfo.value.photoId || ""
+                    }
+                });
+                break;
+
+            case 'form-settings':
+                const formData = formSettingsRef.value?.getFormData();
+                if (!formData) {
+                    throw new Error("Form data is missing");
+                }
+                response = await saveMiscellaneous({
+                    inquiryForm: formData.inquiryForm,
+                    button_label: formData.buttonLabel,
+                    button_label_mobile: formData.inquiryFormLabelMobile,
+                    soldOutForm: formData.soldOutForm,
+                    sold_out_button_label: formData.soldOutButtonLabel,
+                    bookingButtonLabel: formData.bookingButtonLabel,
+                    selectedInquiryButton: formData.selectedInquiryButton,
+                    inquiryButtonLinkNewTab: formData.inquiryButtonLinkNewTab,
+                    buttonLink: formData.buttonLink,
+                    displayWhatsAppInfo: displayWhatsAppInfo.value,
+                    whatsAppInfo: {
+                        name: whatsAppInfo.value.name || "",
+                        number: whatsAppInfo.value.number || "",
+                        tagline: whatsAppInfo.value.tagline || "",
+                        initial_message: whatsAppInfo.value.initial_message || "",
+                        sticky: whatsAppInfo.value.sticky || false,
+                        photoId: whatsAppInfo.value.photoId || ""
+                    }
+                });
+                await formSettingsRef.value?.saveFormSettings();
+                break;
+
+            case 'display-preferences':
+                response = await saveMiscellaneous({
+                    roundOffDiscount: Number(roundOffDiscount.value),
+                    itineraryToggle: Number(itineraryToggle.value),
+                    displayWhatsAppInfo: displayWhatsAppInfo.value,
+                    whatsAppInfo: {
+                        name: whatsAppInfo.value.name || "",
+                        number: whatsAppInfo.value.number || "",
+                        tagline: whatsAppInfo.value.tagline || "",
+                        initial_message: whatsAppInfo.value.initial_message || "",
+                        sticky: whatsAppInfo.value.sticky || false,
+                        photoId: whatsAppInfo.value.photoId || ""
+                    }
+                });
+                break;
+
+            case 'whatsapp':
+                response = await saveMiscellaneous({
+                    displayWhatsAppInfo: displayWhatsAppInfo.value,
+                    whatsAppInfo: whatsAppInfo.value
+                });
+                break;
+
+            case 'traveler-login':
+                await travelerLoginRef.value?.saveTravelerLogin();
+                break;
+
+            case 'global-include-exclude':
+                await includeRef.value?.saveIncludeExcludeItems();
+                await excludeRef.value?.saveIncludeExcludeItems();
+                break;
+
+            case 'global-faq':
+                await faqRef.value?.saveFaqs();
+                break;
         }
-
-        const response = await saveMiscellaneous({
-            description: description.value,
-            inquiryForm: formData.inquiryForm,
-            button_label: formData.buttonLabel,
-            button_label_mobile: formData.inquiryFormLabelMobile,
-            soldOutForm: formData.soldOutForm,
-            sold_out_button_label: formData.soldOutButtonLabel,
-            roundOffDiscount: Number(roundOffDiscount.value),
-            itineraryToggle: Number(itineraryToggle.value),
-            displayWhatsAppInfo: displayWhatsAppInfo.value,
-            whatsAppInfo: whatsAppInfo.value,
-            bookingButtonLabel: formData.bookingButtonLabel,
-            selectedInquiryButton: formData.selectedInquiryButton,
-            inquiryButtonLinkNewTab: formData.inquiryButtonLinkNewTab,
-            buttonLink: formData.buttonLink,
-        });
-   
-        // Save include/exclude items
-        const savePromises = [
-            includeRef.value?.saveIncludeExcludeItems(),
-            excludeRef.value?.saveIncludeExcludeItems(),
-            faqRef.value?.saveFaqs(),
-            travelerLoginRef.value?.saveTravelerLogin(),
-            formSettingsRef.value?.saveFormSettings()
-        ].filter(Boolean); // Filter out undefined promises
-
-        await Promise.all(savePromises);
 
         if (response) {
             toast.success("Saved!");

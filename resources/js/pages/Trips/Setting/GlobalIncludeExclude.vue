@@ -132,6 +132,7 @@ const saveIncludeExcludeItems = async () => {
             const saveFunction = isInclude ? saveGlobalInclude : saveGlobalExclude;
             const response = await saveFunction({ items: items.value });
             await fetchIncludeExclude();
+            toast.success("Saved!");
             // const message = response.data.message;
             // response.data.status ? toast.success(message) : toast.error(message);
         } else {
