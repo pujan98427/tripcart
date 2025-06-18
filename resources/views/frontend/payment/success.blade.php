@@ -338,6 +338,12 @@
                             >
                                 {{ $translations["Pending"] }}
                             </span>
+                        @elseif ($booking->status == "Processing")
+                            <span
+                                class="text-alert-yellow text-tc_sm font-semibold"
+                            >
+                                {{ $translations["Processing"] }}
+                            </span>
                         @else
                             <span
                                 class="text-alert-yellow text-tc_sm font-semibold"

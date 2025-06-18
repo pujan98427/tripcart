@@ -29,6 +29,12 @@ class Stripe extends Payment
 
             $currency  = BookingService::getCurrencyCode($this->booking, false);
             $session = Session::create([
+                'payment_method_types' => ['card', 'ideal', 'sepa_debit', 'link', 'cashapp', 'amazon_pay', 'us_bank_account'],
+                'payment_method_options' => [
+                    'card' => [
+                        'request_three_d_secure' => 'automatic',
+                    ],
+                ],
                 'line_items' => [
                     [
                         'price_data' => [
@@ -90,10 +96,24 @@ class Stripe extends Payment
         // Fetch the PaymentIntent to get the selected payment method
         $paymentIntent = PaymentIntent::retrieve($response->payment_intent);
         $paymentMethodId = $paymentIntent->payment_method;
+        $isWebhooksRecommended = false;
         if ($paymentMethodId) {
             $paymentMethod = PaymentMethod::retrieve($paymentMethodId);
             if ($paymentMethod->type) {
-                $this->paymentRepository->updatePaymentMethod($payment->id, $paymentMethod->type);
+                if (
+                    $paymentMethod->type &&
+                    (
+                        strpos(strtolower(str_replace('-', '_', $paymentMethod->type)), 'multibanco') !== false ||
+                        strpos(strtolower(str_replace('-', '_', $paymentMethod->type)), 'sofort') !== false ||
+                        strpos(strtolower(str_replace('-', '_', $paymentMethod->type)), 'ach') !== false ||
+                        strpos(strtolower(str_replace('-', '_', $paymentMethod->type)), 'pre_authorized') !== false ||
+                        strpos(strtolower(str_replace('-', '_', $paymentMethod->type)), 'bank_') !== false ||
+                        strpos(strtolower(str_replace('-', '_', $paymentMethod->type)), 'sepa') !== false
+                    )
+                ){
+                    $isWebhooksRecommended = true;
+                }
+                $this->paymentRepository->updatePaymentMethod($payment->id, $paymentIntent->id, $paymentMethod->type);
             }
         }
         if (
@@ -103,7 +123,7 @@ class Stripe extends Payment
             && $this->verifyAmount($response->toArray())
             && $this->paymentRepository->updateStatus(
                 $payment,
-                PaymentStatusType::COMPLETED,
+                $isWebhooksRecommended ? PaymentStatusType::PROCESSING : PaymentStatusType::COMPLETED,
                 $this->booking->user_id
             )
         ) {
