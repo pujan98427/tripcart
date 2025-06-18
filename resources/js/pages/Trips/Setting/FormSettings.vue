@@ -47,27 +47,8 @@ const bookingButtonLabel = ref("Choose Your Date");
 const soldOutForm = ref({});
 const soldOutButtonLabel = ref("Sold Out");
 
-// Computed property for v-select
-const selectedInquiryButtonLabel = computed({
-    get: () => {
-        return inquiryButton.value.find(btn => btn.slug === selectedInquiryButton.value) || inquiryButton.value[0];
-    },
-    set: (val) => {
-        selectedInquiryButton.value = val.slug;
-        emitUpdate();
-    }
-});
 
-// Computed property for form selection
-const selectedForm = computed({
-    get: () => {
-        return inquiryForm.value.form;
-    },
-    set: (val) => {
-        inquiryForm.value.form = val;
-        emitUpdate();
-    }
-});
+
 
 function emitUpdate() {
     emit("update:modelValue", {
@@ -99,7 +80,6 @@ watch([
 
 // Watch for changes in modelValue
 watch(() => props.modelValue, (newValue) => {
-    console.log('modelValue changed:', newValue);
     if (newValue) {
         setInitialValues(newValue);
     }
@@ -107,14 +87,12 @@ watch(() => props.modelValue, (newValue) => {
 
 // Method to set initial values
 function setInitialValues(data) {
-    console.log('Setting initial values with data:', data);
     if (data) {
         // Tour Inquiry Form
         selectedInquiryButton.value = data.selectedInquiryButton || "inquiry-form";
         
         // Handle inquiry form data
         if (data.inquiryForm?.form) {
-            console.log('Found inquiry form data:', data.inquiryForm.form);
             inquiryForm.value = {
                 title: data.inquiryForm.form.title,
                 slug: data.inquiryForm.form.slug,
@@ -130,12 +108,10 @@ function setInitialValues(data) {
             inquiryButtonLinkNewTab.value = data.inquiryForm.form.inquiryButtonLinkNewTab ?? false;
             buttonLink.value = data.inquiryForm.form.buttonLink ?? "";
         } else {
-            console.log('No inquiry form data, looking for default form');
             // Find default form from customForms
             const defaultForm = props.customForms.find(form => 
                 form && (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")
             );
-            console.log('Found default form:', defaultForm);
             if (defaultForm) {
                 inquiryForm.value = {
                     title: defaultForm.title,
