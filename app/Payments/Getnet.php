@@ -57,21 +57,13 @@ class Getnet extends Payment
                 "userAgent"  => request()->userAgent(),
             ];
 
-            \Log::info("Payload created");
-            
             $response = Http::withHeaders([
                 'Accept' => 'application/json',
                 'Content-Type' => 'application/json',
             ])->post($this->url, $payload);
 
-            \Log::info("Response received");
-    
             $responseData = $response->json();
 
-            \Log::info("Response json created");
-
-
-            \Log::info("Response data: " . json_encode($responseData));
             if ($response->successful()) {
                 \Log::info("Response successful");
                 Session::put('getnet_cred_id_' . $payment->id, [
@@ -82,9 +74,9 @@ class Getnet extends Payment
                     'tranKey' => $tranKey,
                     'request_id' => $responseData['requestId'],
                 ]);
-                \Log::info("Session data stored");
                 return $responseData['processUrl'];
             } else {
+                \Log::error("Response not successful, response: " . json_encode($responseData));
                 return $redirectUrls['fail_url'];
             }
         } catch (\Exception $e) {
@@ -145,7 +137,7 @@ class Getnet extends Payment
 
     private function getPaymentUrls($orderId): array
     {
-        $encryptedOrderId = encrypt($orderId);
+        $encryptedOrderId = base64_encode((string)$orderId);
         return [
             'success_url' => secureURL(route('payments.success', ['paymentId' => $encryptedOrderId])),
             'fail_url' => secureURL(route('payments.cancel', ['paymentId' => $encryptedOrderId])),
