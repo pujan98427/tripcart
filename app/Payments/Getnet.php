@@ -70,6 +70,8 @@ class Getnet extends Payment
 
             \Log::info("Response json created");
 
+
+            \Log::info("Response data: " . json_encode($responseData));
             if ($response->successful()) {
                 \Log::info("Response successful");
                 Session::put('getnet_cred_id_' . $payment->id, [
