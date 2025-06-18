@@ -3,3 +3,8 @@ vendor
 config
 bootstrap
 storage
+# Ignore Alpine.js directives in Blade files
+**/*.blade.php
+!**/*.blade.php
+**/*.blade.php
+x-on:*
