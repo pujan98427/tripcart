@@ -116,7 +116,7 @@ class Stripe extends Payment
             ){
                 $isWebhooksRecommended = true;
             }
-            $payment->fill(['status' => $isWebhooksRecommended ? PaymentStatusType::PENDING : PaymentStatusType::COMPLETED, 'payment_method' => $paymentMethod, 'payment_intent' => $paymentIntentId])->save();
+            $payment->fill(['status' => $isWebhooksRecommended ? PaymentStatusType::PROCESSING : PaymentStatusType::COMPLETED, 'payment_method' => $paymentMethod, 'payment_intent' => $paymentIntentId])->save();
             parent::incrementBookingCounter($payment);
             return $payment->refresh();
         }

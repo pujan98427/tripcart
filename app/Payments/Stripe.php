@@ -123,7 +123,7 @@ class Stripe extends Payment
             && $this->verifyAmount($response->toArray())
             && $this->paymentRepository->updateStatus(
                 $payment,
-                $isWebhooksRecommended ? PaymentStatusType::PENDING : PaymentStatusType::COMPLETED,
+                $isWebhooksRecommended ? PaymentStatusType::PROCESSING : PaymentStatusType::COMPLETED,
                 $this->booking->user_id
             )
         ) {
