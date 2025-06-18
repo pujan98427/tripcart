@@ -110,7 +110,7 @@ class Stripe extends Payment
                     strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'sofort') !== false ||
                     strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'ach') !== false ||
                     strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'pre_authorized') !== false ||
-                    strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'bank_transfer') !== false ||
+                    strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'bank_') !== false ||
                     strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'sepa') !== false
                 )
             ){
