@@ -101,7 +101,21 @@ class Stripe extends Payment
                 $paymentMethod = PaymentMethod::retrieve($paymentMethodId);
                 $paymentMethod = $paymentMethod->type ?? null;
             }
-            $payment->fill(['status' => PaymentStatusType::COMPLETED, 'payment_method' => $paymentMethod])->save();
+            $isWebhooksRecommended = false;
+            if (
+                $paymentMethod &&
+                (
+                    strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'multibanco') !== false ||
+                    strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'sofort') !== false ||
+                    strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'ach') !== false ||
+                    strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'pre_authorized') !== false ||
+                    strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'bank_transfer') !== false ||
+                    strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'sepa') !== false
+                )
+            ){
+                $isWebhooksRecommended = true;
+            }
+            $payment->fill(['status' => $isWebhooksRecommended ? PaymentStatusType::PENDING : PaymentStatusType::COMPLETED, 'payment_method' => $paymentMethod])->save();
             parent::incrementBookingCounter($payment);
             return $payment->refresh();
         }

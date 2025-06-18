@@ -96,9 +96,23 @@ class Stripe extends Payment
         // Fetch the PaymentIntent to get the selected payment method
         $paymentIntent = PaymentIntent::retrieve($response->payment_intent);
         $paymentMethodId = $paymentIntent->payment_method;
+        $isWebhooksRecommended = false;
         if ($paymentMethodId) {
             $paymentMethod = PaymentMethod::retrieve($paymentMethodId);
             if ($paymentMethod->type) {
+                if (
+                    $paymentMethod->type &&
+                    (
+                        strpos(strtolower(str_replace('-', '_', $paymentMethod->type)), 'multibanco') !== false ||
+                        strpos(strtolower(str_replace('-', '_', $paymentMethod->type)), 'sofort') !== false ||
+                        strpos(strtolower(str_replace('-', '_', $paymentMethod->type)), 'ach') !== false ||
+                        strpos(strtolower(str_replace('-', '_', $paymentMethod->type)), 'pre_authorized') !== false ||
+                        strpos(strtolower(str_replace('-', '_', $paymentMethod->type)), 'bank_transfer') !== false ||
+                        strpos(strtolower(str_replace('-', '_', $paymentMethod->type)), 'sepa') !== false
+                    )
+                ){
+                    $isWebhooksRecommended = true;
+                }
                 $this->paymentRepository->updatePaymentMethod($payment->id, $paymentMethod->type);
             }
         }
@@ -109,7 +123,7 @@ class Stripe extends Payment
             && $this->verifyAmount($response->toArray())
             && $this->paymentRepository->updateStatus(
                 $payment,
-                PaymentStatusType::COMPLETED,
+                $isWebhooksRecommended ? PaymentStatusType::PENDING : PaymentStatusType::COMPLETED,
                 $this->booking->user_id
             )
         ) {
