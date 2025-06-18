@@ -58,6 +58,17 @@ const selectedInquiryButtonLabel = computed({
     }
 });
 
+// Computed property for form selection
+const selectedForm = computed({
+    get: () => {
+        return inquiryForm.value.form;
+    },
+    set: (val) => {
+        inquiryForm.value.form = val;
+        emitUpdate();
+    }
+});
+
 function emitUpdate() {
     emit("update:modelValue", {
         selectedInquiryButton: selectedInquiryButton.value,
@@ -88,29 +99,85 @@ watch([
 
 // Watch for changes in modelValue
 watch(() => props.modelValue, (newValue) => {
+    console.log('modelValue changed:', newValue);
     if (newValue) {
         setInitialValues(newValue);
     }
-}, { deep: true });
+}, { deep: true, immediate: true });
 
 // Method to set initial values
 function setInitialValues(data) {
+    console.log('Setting initial values with data:', data);
     if (data) {
         // Tour Inquiry Form
         selectedInquiryButton.value = data.selectedInquiryButton || "inquiry-form";
-        inquiryForm.value = data.inquiryForm || {};
-        buttonLabel.value = data.buttonLabel || "Ask a Question";
-        inquiryFormLabelMobile.value = data.inquiryFormLabelMobile || "Need help with booking?";
-        inquiryButtonLinkNewTab.value = data.inquiryButtonLinkNewTab ?? false;
-        buttonLink.value = data.buttonLink ?? "";
+        
+        // Handle inquiry form data
+        if (data.inquiryForm?.form) {
+            console.log('Found inquiry form data:', data.inquiryForm.form);
+            inquiryForm.value = {
+                title: data.inquiryForm.form.title,
+                slug: data.inquiryForm.form.slug,
+                button_label: data.inquiryForm.form.button_label,
+                button_label_mobile: data.inquiryForm.form.button_label_mobile,
+                selectedInquiryButton: data.inquiryForm.form.selectedInquiryButton,
+                inquiryButtonLinkNewTab: data.inquiryForm.form.inquiryButtonLinkNewTab,
+                buttonLink: data.inquiryForm.form.buttonLink
+            };
+            buttonLabel.value = data.inquiryForm.form.button_label;
+            inquiryFormLabelMobile.value = data.inquiryForm.form.button_label_mobile;
+            selectedInquiryButton.value = data.inquiryForm.form.selectedInquiryButton || "inquiry-form";
+            inquiryButtonLinkNewTab.value = data.inquiryForm.form.inquiryButtonLinkNewTab ?? false;
+            buttonLink.value = data.inquiryForm.form.buttonLink ?? "";
+        } else {
+            console.log('No inquiry form data, looking for default form');
+            // Find default form from customForms
+            const defaultForm = props.customForms.find(form => 
+                form && (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")
+            );
+            console.log('Found default form:', defaultForm);
+            if (defaultForm) {
+                inquiryForm.value = {
+                    title: defaultForm.title,
+                    slug: defaultForm.slug,
+                    button_label: buttonLabel.value,
+                    button_label_mobile: inquiryFormLabelMobile.value,
+                    selectedInquiryButton: selectedInquiryButton.value,
+                    inquiryButtonLinkNewTab: inquiryButtonLinkNewTab.value,
+                    buttonLink: buttonLink.value
+                };
+            }
+        }
 
         // Booking Button Label
         bookingButtonLabel.value = data.bookingButtonLabel || "Choose Your Date";
 
-        // Sold Out Form
-        soldOutForm.value = data.soldOutForm || {};
-        soldOutButtonLabel.value = data.soldOutButtonLabel || "Sold Out";
+        // Handle sold out form data
+        if (data.soldOutForm?.form) {
+            console.log('Found sold out form data:', data.soldOutForm.form);
+            soldOutForm.value = {
+                title: data.soldOutForm.form.title,
+                slug: data.soldOutForm.form.slug,
+                button_label: data.soldOutForm.form.button_label
+            };
+            soldOutButtonLabel.value = data.soldOutForm.form.button_label;
+        } else {
+            console.log('No sold out form data, looking for default form');
+            // Find default form from customForms
+            const defaultForm = props.customForms.find(form => 
+                form && (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")
+            );
+            console.log('Found default form for sold out:', defaultForm);
+            if (defaultForm) {
+                soldOutForm.value = {
+                    title: defaultForm.title,
+                    slug: defaultForm.slug,
+                    button_label: soldOutButtonLabel.value
+                };
+            }
+        }
     }
+    console.log('Final inquiryForm value:', inquiryForm.value);
 }
 
 // Method to get form data
@@ -187,7 +254,7 @@ defineExpose({
             </div>
             <div class="flex-1">
                 <v-select
-                    v-model="selectedInquiryButtonLabel"
+                    v-model="selectedInquiryButton"
                     :options="inquiryButton"
                     label="label"
                     class="w-full text-sm"
@@ -213,10 +280,14 @@ defineExpose({
                             :options="customForms"
                             label="title"
                             class="w-full text-sm"
-                            placeholder="Select Filter"
+                            placeholder="Select Form"
+                            @input="(val) => {
+                                console.log('Form selected:', val);
+                                emitUpdate();
+                            }"
                         >
-                            <template #no-options="{}">
-                                This is the no options slot.
+                            <template #no-options>
+                                No forms available
                             </template>
                         </v-select>
                     </div>
