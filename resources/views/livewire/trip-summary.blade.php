@@ -117,7 +117,7 @@
                 @endif
                 <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
                     <label class="max-w-[130px] w-full" for="">
-                        {{ $translations['No. of Travellers'] }}:
+                        {{ $translations['No. of Travelers'] }}:
                     </label>
                     <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]" id="total-traveller">
                         {{ $this->totalTraveller }}
@@ -224,7 +224,7 @@
                 <div class="border-t border-base-30 "></div>
                 <div class="space-y-1">
                     <label
-                        class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">{{ $translations['Traveller(s)'] }}:</label>
+                        class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">{{ $translations['Traveler(s)'] }}:</label>
                     <label class=" block align-middle w-full leading-[1.5] space-y-1" for="">
                         @foreach ($initialPriceForReference as $price)
                             @if ($travellerDetail[$price['category']] > 0)

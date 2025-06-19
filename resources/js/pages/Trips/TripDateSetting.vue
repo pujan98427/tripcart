@@ -2167,7 +2167,7 @@ const dayNight = ref([
                                         v-model="discount.group_name"
                                         type="text"
                                         tabindex="-1"
-                                        placeholder="Solo Traveller"
+                                        placeholder="Solo Traveler"
                                         readonly
                                     />
                                     <ValidationError

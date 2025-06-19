@@ -101,7 +101,7 @@ const fetchReviewData = async () => {
                 <Input
                     v-model="review.review_label"
                     class="w-full"
-                    placeholder="Traveller's Review"
+                    placeholder="Traveler's Review"
                     type="text"
                 />
                 <ValidationError :errors="validationErrors.review_label" />

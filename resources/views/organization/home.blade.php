@@ -441,7 +441,7 @@
     <div class="md:flex md:items-center md:justify-between text-center md:text-left container-1320 mx-auto">
         <div class="">
             <h2 class="  text-6xl ">The Magnificence Gallery</h2>
-            <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))]">Photos by the amazing travellers</p>
+            <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))]">Photos by the amazing travelers</p>
         </div>
        
             <a href="" aria-label="link" class="hidden md:inline-block group text-center relative  overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 md:px-20 ">View All Photos</a>
