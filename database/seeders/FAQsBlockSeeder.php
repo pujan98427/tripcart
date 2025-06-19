@@ -169,8 +169,8 @@ class FAQsBlockSeeder extends Seeder
                         "text" => "Font Size",
                         "name" => "font_size",
                         "options" => [
-                            "title" => ["text" => " Title", "value" => 20, "default" => 20, "name" => "feature_title"],
-                            "description" => ["text" => " Description", "value" => 18, "default" => 18, "name" => "feature_description"]
+                            "title" => ["text" => "Question", "value" => 20, "default" => 20, "name" => "feature_title"],
+                            "description" => ["text" => "Answer", "value" => 18, "default" => 18, "name" => "feature_description"]
                         ],
                         "classes" => 'border-b my-4',
                     ],
