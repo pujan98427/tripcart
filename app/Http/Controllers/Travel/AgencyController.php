@@ -23,6 +23,8 @@ use App\Models\TripSoldOutForm;
 use App\Models\UserAgency;
 use App\Models\Gallery;
 use App\Models\Galleryable;
+use App\Models\Seo;
+use App\Models\SeoPageType;
 use App\Notifications\CustomDomainRequestMail;
 use App\Response\ApiResponse;
 use App\Services\Booking\BookingService;
@@ -582,15 +584,31 @@ class AgencyController extends Controller
             'slug' => $request->$formType['slug']
         ])->first()) {
            
+            $data = [
+                'custom_form_id' => $customForm->id,
+                'button_label' => $request->$btnLabel ?? 'Ask a Question',
+            ];
+            
+            // Only add fields that exist in the model
+            if ($btnLabelMobile && $className === TripInquiryForm::class) {
+                $data['button_label_mobile'] = $request[$btnLabelMobile] ?? 'Need help with booking?';
+            }
+            
+            if ($selectedInquiryButton && $className === TripInquiryForm::class) {
+                $data['selected_inquiry_button'] = $request->$selectedInquiryButton ?? null;
+            }
+            
+            if ($inquiryButtonLinkNewTab && $className === TripInquiryForm::class) {
+                $data['inquiry_button_link_new_tab'] = $request->$inquiryButtonLinkNewTab ?? false;
+            }
+            
+            if ($buttonLink && $className === TripInquiryForm::class) {
+                $data['button_link'] = $request->$buttonLink ?? null;
+            }
+           
             $className::updateOrCreate(
                 ['agency_id' => $agencyId],
-                ['custom_form_id' => $customForm->id,
-                 'button_label' => $request->$btnLabel ?? 'Ask a Question',
-                 'button_label_mobile' => $request[$btnLabelMobile] ?? 'Need help with booking?',
-                 'selected_inquiry_button' => $request->$selectedInquiryButton ?? null,
-                 'inquiry_button_link_new_tab' => $request->$inquiryButtonLinkNewTab ?? false,
-                 'button_link' => $request->$buttonLink ?? null
-                ]
+                $data
             );
         } else {
             $form = $className::where('agency_id', $agencyId)->first();
@@ -671,5 +689,316 @@ class AgencyController extends Controller
             }
         }
         return ApiResponse::success([], 'Agency not found');
+    }
+
+    /**
+     * Save WhatsApp settings
+     */
+    public function saveWhatsAppSettings(Request $request): JsonResponse
+    {
+        try {
+            $request->validate([
+                'displayWhatsAppInfo' => 'boolean',
+                'whatsAppInfo' => 'nullable|array',
+                'whatsAppInfo.name' => 'required_if:displayWhatsAppInfo,true|nullable|string|max:255',
+                'whatsAppInfo.number' => 'required_if:displayWhatsAppInfo,true|nullable|string|max:20|regex:/^\+\d{1,3}-\d{7,15}$/',
+                'whatsAppInfo.tagline' => 'nullable|string|max:255',
+                'whatsAppInfo.initial_message' => 'nullable|string|max:500',
+                'whatsAppInfo.sticky' => 'boolean',
+                'whatsAppInfo.photoId' => 'nullable|string',
+            ], [
+                'whatsAppInfo.name.required_if' => 'The name field is required when WhatsApp info is displayed.',
+                'whatsAppInfo.number.required_if' => 'The number field is required when WhatsApp info is displayed.',
+                'whatsAppInfo.number.regex' => 'The number field must be in the format +1-2345678901 (country code-number).',
+            ]);
+
+            $agency = userAgency();
+            $this->storeWhatsAppNumber($request, $agency);
+
+            return ApiResponse::success([], 'WhatsApp settings saved successfully');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    /**
+     * Get WhatsApp settings
+     */
+    public function getWhatsAppSettings(): JsonResponse
+    {
+        try {
+            $agency = userAgency();
+            $whatsAppInfo = ContactNumber::where('agency_id', $agency->id)
+                ->where('type', ContactNumberType::WHATSAPP->value)
+                ->first();
+
+            if ($whatsAppInfo) {
+                $whatsAppInfo->photo = $whatsAppInfo->galleryable?->image;
+                if ($whatsAppInfo->photo) {
+                    $whatsAppInfo->photoId = $whatsAppInfo->photo->id;
+                    $whatsAppInfo->photo->path = GalleryService::getFullStorageImagePath($whatsAppInfo->galleryable?->image?->full_path);
+                }
+            }
+
+            return ApiResponse::successObject([
+                'displayWhatsAppInfo' => $whatsAppInfo ? true : false,
+                'whatsAppInfo' => $whatsAppInfo
+            ], 'WhatsApp settings fetched successfully');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    /**
+     * Save form settings
+     */
+    public function saveFormSettings(Request $request): JsonResponse
+    {
+        try {
+            $request->validate([
+                'inquiryForm' => 'nullable|array',
+                'button_label' => 'nullable|string|max:255',
+                'button_label_mobile' => 'nullable|string|max:255',
+                'soldOutForm' => 'nullable|array',
+                'sold_out_button_label' => 'nullable|string|max:255',
+                'bookingButtonLabel' => 'nullable|string|max:255',
+                'selectedInquiryButton' => 'nullable|string|in:inquiry-form,link',
+                'inquiryButtonLinkNewTab' => 'boolean',
+                'buttonLink' => 'required_if:selectedInquiryButton,link|nullable|string|url',
+            ], [
+                'buttonLink.required_if' => 'The button link is required when inquiry button type is set to link.',
+                'buttonLink.url' => 'The button link must be a valid URL.',
+            ]);
+
+            $agency = userAgency();
+
+            // Saving inquiry and sold out form
+            $this->saveFormData(
+                $request,
+                $agency->id,
+                "inquiryForm",
+                TripInquiryForm::class,
+                'button_label',
+                'button_label_mobile',
+                'selectedInquiryButton',
+                'inquiryButtonLinkNewTab',
+                'buttonLink'
+            );
+            $this->saveFormData(
+                $request,
+                $agency->id,
+                "soldOutForm",
+                TripSoldOutForm::class,
+                'sold_out_button_label'
+            );
+
+            // update booking button label
+            AgencyValue::query()
+                ->updateOrCreate(
+                    ['agency_id' => $agency->id, 'key' => 'booking_button_label'],
+                    ['value' => ($request->bookingButtonLabel ?? 'Choose Your Date')]
+                );
+
+            $redisService = new RedisService();
+            $redisService->delete('trip-inquiry-form');
+            $redisService->delete('trip-sold-out-form');
+
+            return ApiResponse::success([], 'Form settings saved successfully');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    /**
+     * Get form settings
+     */
+    public function getFormSettings(): JsonResponse
+    {
+        try {
+            $inquiryForm = $this->getForm(TripInquiryForm::class);
+            $soldOutForm = $this->getForm(TripSoldOutForm::class);
+            $customForms = CustomForm::select('title', 'slug')
+                ->where(['agency_id' => userAgency('id'), 'is_active' => true])
+                ->get();
+            $agencyValues = AgencyValue::where('agency_id', userAgency('id'))->get();
+            $bookingButtonLabel = $agencyValues->where('key', 'booking_button_label')->first()->value ?? 'Choose Your Date';
+            
+            // Include WhatsApp info for backward compatibility
+            $whatsAppInfo = ContactNumber::where('agency_id', userAgency('id'))
+                ->where('type', ContactNumberType::WHATSAPP->value)
+                ->first();
+            if ($whatsAppInfo) {
+                $whatsAppInfo->photo = $whatsAppInfo->galleryable?->image;
+                if ($whatsAppInfo->photo) {
+                    $whatsAppInfo->photoId = $whatsAppInfo->photo->id;
+                    $whatsAppInfo->photo->path = GalleryService::getFullStorageImagePath($whatsAppInfo->galleryable?->image?->full_path);
+                }
+            }
+
+            return ApiResponse::successObject([
+                'inquiryForm' => $inquiryForm,
+                'soldOutForm' => $soldOutForm,
+                'customForms' => $customForms,
+                'bookingButtonLabel' => $bookingButtonLabel,
+                'whatsAppInfo' => $whatsAppInfo,
+            ], 'Form settings fetched successfully');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    /**
+     * Save traveler login settings
+     */
+    public function saveTravelerLoginSettings(Request $request): JsonResponse
+    {
+        try {
+            $request->validate([
+                'title' => 'required|string|max:255',
+                'description' => 'required|string|max:1000',
+            ]);
+
+            $seo = Seo::query()
+                ->where("agency_id", userAgency('id'))
+                ->first();
+
+            if (!$seo) {
+                return ApiResponse::error([], 'SEO not found');
+            }
+
+            $seo->seoDetails()->updateOrCreate([
+                'seo_page_type_id' => SeoPageType::where('identifier', 'account')->first()->id,
+            ], [
+                'title' => $request->title,
+                'description' => $request->description,
+            ]);
+
+            return ApiResponse::success([], 'Traveler login settings saved successfully');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    /**
+     * Get traveler login settings
+     */
+    public function getTravelerLoginSettings(): JsonResponse
+    {
+        try {
+            $seo = Seo::query()
+                ->where("agency_id", userAgency('id'))
+                ->first();
+
+            if (!$seo) {
+                return ApiResponse::error([], 'SEO not found');
+            }
+
+            $seoDetail = $seo->seoDetails()
+                ->whereHas('seoPageType', function ($query) {
+                    $query->where('identifier', 'account');
+                })
+                ->first();
+
+            return ApiResponse::successObject([
+                'title' => $seoDetail->title ?? 'Traveler Login',
+                'description' => $seoDetail->description ?? 'Please log in if you\'ve already made a booking. Your login details were emailed to you after your booking was confirmed.',
+            ], 'Traveler login settings fetched successfully');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    /**
+     * Save display preferences
+     */
+    public function saveDisplayPreferences(Request $request): JsonResponse
+    {
+        try {
+            $request->validate([
+                'roundOffDiscount' => 'required|integer|in:0,1',
+                'itineraryToggle' => 'required|integer|in:0,1',
+            ]);
+
+            $agency = userAgency();
+
+            //update round off discount
+            AgencyValue::query()
+                ->updateOrCreate(
+                    ['agency_id' => $agency->id, 'key' => 'round_off_discount'],
+                    ['value' => (int) $request->roundOffDiscount]
+                );
+            
+            //update itinerary toggle
+            AgencyValue::query()
+                ->updateOrCreate(
+                    ['agency_id' => $agency->id, 'key' => 'itinerary_toggle'],
+                    ['value' => (int) $request->itineraryToggle]
+                );
+
+            return ApiResponse::success([], 'Display preferences saved successfully');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    /**
+     * Get display preferences
+     */
+    public function getDisplayPreferences(): JsonResponse
+    {
+        try {
+            $agency = userAgency();
+            $agencyValues = AgencyValue::where('agency_id', $agency->id)->get();
+            
+            $itineraryToggle = (int) ($agencyValues->where('key', 'itinerary_toggle')->first()->value ?? 0);
+            $roundOffDiscount = (int) ($agencyValues->where('key', 'round_off_discount')->first()->value ?? 1);
+
+            return ApiResponse::successObject([
+                'roundOffDiscount' => $roundOffDiscount,
+                'itineraryToggle' => $itineraryToggle,
+            ], 'Display preferences fetched successfully');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    /**
+     * Save tour highlights
+     */
+    public function saveTourHighlights(Request $request): JsonResponse
+    {
+        try {
+            $request->validate([
+                'description' => 'nullable|string',
+            ]);
+
+            $agency = userAgency();
+
+            $highlight = TripHighlight::updateOrCreate(
+                ['agency_id' => $agency->id],
+                ['description' => $request->description]
+            );
+
+            return ApiResponse::successObject($highlight, 'Tour highlights saved successfully');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    /**
+     * Get tour highlights
+     */
+    public function getTourHighlights(): JsonResponse
+    {
+        try {
+            $agency = userAgency();
+            $highlight = TripHighlight::where('agency_id', $agency->id)->first();
+
+            return ApiResponse::successObject([
+                'description' => $highlight ? $highlight->description : null,
+            ], 'Tour highlights fetched successfully');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
     }
 }

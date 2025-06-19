@@ -1,29 +1,24 @@
 <script setup lang="ts">
-import { onBeforeMount, ref } from "vue";
+import { onMounted, ref, watch, nextTick } from "vue";
 import { createToaster } from "@/toast";
 import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Button from "@/components/Button.vue";
-import Subdued from "@/components/Subdued.vue";
 import Editor from "@/components/Editor.vue";
 import {
-    getTourHighlight,
-    saveMiscellaneous,
-    getFormData,
+    getFormSettingsData,
+    saveFormSettings,
+    saveWhatsAppSettings,
+    saveDisplayPreferences,
+    getTourHighlights,
+    saveTourHighlights,
 } from "@/services/trip";
 import List from "@editorjs/list";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { OutputData } from "@editorjs/editorjs";
 import "vue-select/dist/vue-select.css";
-import Input from "@/components/Input.vue";
 import ArticleLoader from "@/components/ArticleLoader.vue";
-import SelectFile from "@/pages/Gallery/SelectFile.vue";
-import UploadSvg from "@/svgs/UploadSvg.vue";
-import SwitchToggle from "@/components/SwitchToggle.vue";
-import ValidationError from "@/components/ValidationError.vue";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import ToolTip from "@/components/ToolTip.vue";
 import GlobalIncludeExclude from "./GlobalIncludeExclude.vue";
 import GlobalFaq from "./GlobalFaq.vue";
 import TravelerLogin from "./TravelerLogin.vue";
@@ -38,14 +33,15 @@ const description = ref<OutputData>(null);
 const loadEditor = ref(false);
 const customForms = ref([]);
 const formSettings = ref({});
-const roundOffDiscount = ref(1);
-const itineraryToggle = ref(0);
+const roundOffDiscount = ref(undefined);
+const itineraryToggle = ref(undefined);
 const displayWhatsAppInfo = ref(false);
 const includeRef = ref();
 const excludeRef = ref();
 const faqRef = ref();
 const travelerLoginRef = ref();
 const formSettingsRef = ref();
+const displayPreferencesRef = ref();
 const whatsAppInfo = ref({
     name: "",
     photoId: "",
@@ -66,21 +62,10 @@ const validationErrors = ref({
 });
 
 const selectedImage = ref(null);
-const agentImage = ref<InstanceType<typeof SelectFile> | null>(null);
-
-function selectAgentPhoto(image) {
-    selectedImage.value = image;
-    whatsAppInfo.value.photoId = image.id;
-}
-
-const removeSelectedImage = () => {
-    selectedImage.value = null;
-    whatsAppInfo.value.photoId = "";
-};
 
 async function getTripHighlight() {
     try {
-        const response = await getTourHighlight();
+        const response = await getTourHighlights();
         if (response) {
             loader.value = false;
             description.value = response.data.data?.description;
@@ -90,14 +75,15 @@ async function getTripHighlight() {
         toast.error("Error submitting form");
     }
 }
+
 async function fetchInquiryForm() {
     try {
-        const response = await getFormData();
+        const response = await getFormSettingsData();
         if (response) {
             customForms.value = response.data.data?.customForms;
-            roundOffDiscount.value = Number(response.data.data?.roundOffDiscount);
-            itineraryToggle.value = Number(response.data.data?.itineraryToggle);
             const inquiryData = response.data.data?.inquiryForm.form;
+            
+            // Handle WhatsApp info
             if (response.data.data?.whatsAppInfo){
                 whatsAppInfo.value = response.data.data?.whatsAppInfo;
                 selectedImage.value = response.data.data?.whatsAppInfo.photo;
@@ -137,91 +123,64 @@ async function fetchInquiryForm() {
 async function submitForm() {
     try {
         submitting.value = true;
-        let response;
+        let apiResponse;
 
         // Save data based on current tab
         switch (currentTab.value.key) {
-            case 'tour-highlights':
-                response = await saveMiscellaneous({
-                    description: description.value,
-                    displayWhatsAppInfo: displayWhatsAppInfo.value,
-                    whatsAppInfo: {
-                        name: whatsAppInfo.value.name || "",
-                        number: whatsAppInfo.value.number || "",
-                        tagline: whatsAppInfo.value.tagline || "",
-                        initial_message: whatsAppInfo.value.initial_message || "",
-                        sticky: whatsAppInfo.value.sticky || false,
-                        photoId: whatsAppInfo.value.photoId || ""
-                    }
-                });
-                break;
+        case "tour-highlights":
+            apiResponse = await saveTourHighlights({
+                description: description.value,
+            });
+            break;
 
-            case 'form-settings':
-                const formData = formSettingsRef.value?.getFormData();
-                if (!formData) {
-                    throw new Error("Form data is missing");
-                }
-                response = await saveMiscellaneous({
-                    inquiryForm: formData.inquiryForm,
-                    button_label: formData.buttonLabel,
-                    button_label_mobile: formData.inquiryFormLabelMobile,
-                    soldOutForm: formData.soldOutForm,
-                    sold_out_button_label: formData.soldOutButtonLabel,
-                    bookingButtonLabel: formData.bookingButtonLabel,
-                    selectedInquiryButton: formData.selectedInquiryButton,
-                    inquiryButtonLinkNewTab: formData.inquiryButtonLinkNewTab,
-                    buttonLink: formData.buttonLink,
-                    displayWhatsAppInfo: displayWhatsAppInfo.value,
-                    whatsAppInfo: {
-                        name: whatsAppInfo.value.name || "",
-                        number: whatsAppInfo.value.number || "",
-                        tagline: whatsAppInfo.value.tagline || "",
-                        initial_message: whatsAppInfo.value.initial_message || "",
-                        sticky: whatsAppInfo.value.sticky || false,
-                        photoId: whatsAppInfo.value.photoId || ""
-                    }
-                });
-                await formSettingsRef.value?.saveFormSettings();
-                break;
-
-            case 'display-preferences':
-                response = await saveMiscellaneous({
-                    roundOffDiscount: Number(roundOffDiscount.value),
-                    itineraryToggle: Number(itineraryToggle.value),
-                    displayWhatsAppInfo: displayWhatsAppInfo.value,
-                    whatsAppInfo: {
-                        name: whatsAppInfo.value.name || "",
-                        number: whatsAppInfo.value.number || "",
-                        tagline: whatsAppInfo.value.tagline || "",
-                        initial_message: whatsAppInfo.value.initial_message || "",
-                        sticky: whatsAppInfo.value.sticky || false,
-                        photoId: whatsAppInfo.value.photoId || ""
-                    }
-                });
-                break;
-
-            case 'whatsapp':
-                response = await saveMiscellaneous({
-                    displayWhatsAppInfo: displayWhatsAppInfo.value,
-                    whatsAppInfo: whatsAppInfo.value
-                });
-                break;
-
-            case 'traveler-login':
-                await travelerLoginRef.value?.saveTravelerLogin();
-                break;
-
-            case 'global-include-exclude':
-                await includeRef.value?.saveIncludeExcludeItems();
-                await excludeRef.value?.saveIncludeExcludeItems();
-                break;
-
-            case 'global-faq':
-                await faqRef.value?.saveFaqs();
-                break;
+        case "form-settings": {
+            const formData = formSettingsRef.value?.getFormData();
+            if (!formData) {
+                throw new Error("Form data is missing");
+            }
+            apiResponse = await saveFormSettings({
+                inquiryForm: formData.inquiryForm,
+                button_label: formData.buttonLabel,
+                button_label_mobile: formData.inquiryFormLabelMobile,
+                soldOutForm: formData.soldOutForm,
+                sold_out_button_label: formData.soldOutButtonLabel,
+                bookingButtonLabel: formData.bookingButtonLabel,
+                selectedInquiryButton: formData.selectedInquiryButton,
+                inquiryButtonLinkNewTab: formData.inquiryButtonLinkNewTab,
+                buttonLink: formData.buttonLink,
+            });
+            break;
         }
 
-        if (response) {
+        case "display-preferences":
+            apiResponse = await saveDisplayPreferences({
+                roundOffDiscount: Number(roundOffDiscount.value),
+                itineraryToggle: Number(itineraryToggle.value),
+            });
+            break;
+
+        case "whatsapp":
+            apiResponse = await saveWhatsAppSettings({
+                displayWhatsAppInfo: displayWhatsAppInfo.value,
+                whatsAppInfo: whatsAppInfo.value
+            });
+            break;
+
+        case "traveler-login":
+            await travelerLoginRef.value?.saveTravelerLogin();
+            break;
+
+        case "global-include-exclude":
+            await includeRef.value?.saveIncludeExcludeItems();
+            await excludeRef.value?.saveIncludeExcludeItems();
+            break;
+
+        case "global-faq":
+            await faqRef.value?.saveFaqs();
+            break;
+        }
+
+        if (apiResponse) {
             toast.success("Saved!");
             validationErrors.value = {
                 "whatsAppInfo.name": [],
@@ -234,7 +193,21 @@ async function submitForm() {
         }
     } catch (e) {
         submitting.value = false;
+        console.error("Save error:", e);
+        console.log("Error structure:", {
+            hasResponse: !!e.response,
+            hasData: !!e.response?.data,
+            hasErrors: !!e.response?.data?.errors,
+            hasMessage: !!e.response?.data?.message,
+            hasStatusText: !!e.response?.statusText,
+            hasMessageProp: !!e.message,
+            responseData: e.response?.data,
+            status: e.response?.status,
+            statusText: e.response?.statusText
+        });
+        
         if (e.response?.data?.errors) {
+            // Validation errors from Laravel
             validationErrors.value = e.response.data.errors;
             
             // Display all validation errors
@@ -242,23 +215,34 @@ async function submitForm() {
             errorMessages.forEach(message => {
                 toast.error(message);
             });
+        } else if (e.response?.data?.message) {
+            // General API error message
+            toast.error(e.response.data.message);
+        } else if (e.response?.statusText) {
+            // HTTP status error
+            toast.error(`HTTP Error: ${e.response.status} - ${e.response.statusText}`);
+        } else if (e.message) {
+            // JavaScript error message
+            toast.error(e.message);
         } else {
-            console.error("Save error:", e);
+            // Fallback error message
             toast.error("An error occurred while saving the form");
         }
     } finally {
         submitting.value = false;
     }
 }
+
 async function updateValue(value) {
     description.value = value;
 }
 
-onBeforeMount(async () => {
+onMounted(async () => {
     await getTripHighlight();
     await fetchInquiryForm();
     await travelerLoginRef.value?.fetchTravelerLogin();
 });
+
 const currentTab = ref({
     label: "Tour Highlights",
     key: "tour-highlights",
@@ -273,6 +257,16 @@ const navigation = ref([
     { label: "Global Include/Exclude", key: "global-include-exclude" },
     { label: "Global FAQ", key: "global-faq" },
 ]);
+
+watch(currentTab, async (newTab) => {
+    if (newTab.key === "display-preferences") {
+        await nextTick();
+        console.log("Fetching display preferences from parent...");
+        await displayPreferencesRef.value?.fetchDisplayPreferences();
+        // Don't override the child component's state - let it handle its own data
+        console.log("Display preferences fetched by child component");
+    }
+});
 </script>
 
 <template>
@@ -339,10 +333,12 @@ const navigation = ref([
                             :custom-forms="customForms"
                             :load-editor="loadEditor"
                             v-model="formSettings"
+                            :validation-errors="validationErrors"
                             v-if="currentTab.key == 'form-settings'"
                         />
                         <!-- display preferences -->
                         <DisplayPreferences
+                            ref="displayPreferencesRef"
                             v-model:roundOffDiscount="roundOffDiscount"
                             v-model:itineraryToggle="itineraryToggle"
                             v-if="currentTab.key == 'display-preferences'"

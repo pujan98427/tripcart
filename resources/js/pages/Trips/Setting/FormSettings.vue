@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { ref, computed, watch } from "vue";
+import { ref, watch, computed } from "vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
+import { createToaster } from "@/toast";
 import Input from "@/components/Input.vue";
 import Subdued from "@/components/Subdued.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
+import ValidationError from "@/components/ValidationError.vue";
 
+const toast = createToaster();
 const props = defineProps({
     customForms: {
         type: Array,
@@ -16,6 +19,10 @@ const props = defineProps({
         required: true
     },
     modelValue: {
+        type: Object,
+        default: () => ({})
+    },
+    validationErrors: {
         type: Object,
         default: () => ({})
     }
@@ -34,6 +41,17 @@ const inquiryButton = ref([{
 }]);
 
 const selectedInquiryButton = ref("inquiry-form");
+
+// Computed property to get the selected option object for v-select
+const selectedInquiryButtonOption = computed({
+    get() {
+        return inquiryButton.value.find(option => option.slug === selectedInquiryButton.value);
+    },
+    set(value) {
+        selectedInquiryButton.value = value ? value.slug : "inquiry-form";
+    }
+});
+
 const inquiryForm = ref({});
 const buttonLabel = ref("Ask a Question");
 const inquiryFormLabelMobile = ref("Need help with booking?");
@@ -66,6 +84,7 @@ function emitUpdate() {
 
 // Watch for changes in form values
 watch([
+    selectedInquiryButton,
     inquiryForm, 
     buttonLabel, 
     inquiryFormLabelMobile, 
@@ -110,12 +129,12 @@ function setInitialValues(data) {
         } else {
             // Find default form from customForms
             const defaultForm = props.customForms.find(form => 
-                form && (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")
+                form && (form["slug"] === "inquiry-form" || form["slug"] === "inquiry-form-2")
             );
             if (defaultForm) {
                 inquiryForm.value = {
-                    title: defaultForm.title,
-                    slug: defaultForm.slug,
+                    title: defaultForm["title"],
+                    slug: defaultForm["slug"],
                     button_label: buttonLabel.value,
                     button_label_mobile: inquiryFormLabelMobile.value,
                     selectedInquiryButton: selectedInquiryButton.value,
@@ -130,7 +149,7 @@ function setInitialValues(data) {
 
         // Handle sold out form data
         if (data.soldOutForm?.form) {
-            console.log('Found sold out form data:', data.soldOutForm.form);
+            console.log("Found sold out form data:", data.soldOutForm.form);
             soldOutForm.value = {
                 title: data.soldOutForm.form.title,
                 slug: data.soldOutForm.form.slug,
@@ -138,22 +157,22 @@ function setInitialValues(data) {
             };
             soldOutButtonLabel.value = data.soldOutForm.form.button_label;
         } else {
-            console.log('No sold out form data, looking for default form');
+            console.log("No sold out form data, looking for default form");
             // Find default form from customForms
             const defaultForm = props.customForms.find(form => 
-                form && (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")
+                form && (form["slug"] === "inquiry-form" || form["slug"] === "inquiry-form-2")
             );
-            console.log('Found default form for sold out:', defaultForm);
+            console.log("Found default form for sold out:", defaultForm);
             if (defaultForm) {
                 soldOutForm.value = {
-                    title: defaultForm.title,
-                    slug: defaultForm.slug,
+                    title: defaultForm["title"],
+                    slug: defaultForm["slug"],
                     button_label: soldOutButtonLabel.value
                 };
             }
         }
     }
-    console.log('Final inquiryForm value:', inquiryForm.value);
+    console.log("Final inquiryForm value:", inquiryForm.value);
 }
 
 // Method to get form data
@@ -175,6 +194,7 @@ function getFormData() {
 async function saveFormSettings() {
     try {
         const formData = getFormData();
+        toast.success("Saved!");
         // Emit the form data to parent
         emit("update:modelValue", formData);
         return true;
@@ -230,7 +250,7 @@ defineExpose({
             </div>
             <div class="flex-1">
                 <v-select
-                    v-model="selectedInquiryButton"
+                    v-model="selectedInquiryButtonOption"
                     :options="inquiryButton"
                     label="label"
                     class="w-full text-sm"
@@ -243,7 +263,7 @@ defineExpose({
             </div>
         </div>
         <div class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg mt-6">
-            <div v-if="selectedInquiryButton === 'inquiry-form'" class="space-y-6">
+            <div v-if="selectedInquiryButton == 'inquiry-form'" class="space-y-6">
                 <div class="flex flex-col items-center tablet-md:flex-row gap-4">
                     <div class="basis-[224px]">
                         <label class="text-sm font-semibold text-base-100 block" for="email_address">
@@ -297,7 +317,7 @@ defineExpose({
                     </div>
                 </div>
             </div>
-            <div v-if="selectedInquiryButton === 'link'" class="space-y-6">
+            <div v-else class="space-y-6">
                 <div class="flex flex-col items-center tablet-md:flex-row gap-4">
                     <div class="basis-[224px]">
                         <label class="text-sm font-semibold text-base-100 block" for="email_address">
@@ -309,6 +329,9 @@ defineExpose({
                             v-model="buttonLink"
                             type="text"
                             placeholder="Enter Button Link"
+                        />
+                        <ValidationError
+                            :errors="validationErrors['buttonLink']"
                         />
                     </div>
                 </div>
