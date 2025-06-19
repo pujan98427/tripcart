@@ -272,7 +272,7 @@ class CustomFormService
             ->with(['images', 'trips'])
             ->where('disable_review', false)
             ->where(['agency_id' => agency('id'), 'type' => $selectedReview])
-            ->latest()
+            ->orderBy('review_time', 'desc')
             ->paginate($perPage, ['*'], 'page', $page);
 
         $nextPage = $reviews->currentPage() + 1;
@@ -299,7 +299,7 @@ class CustomFormService
             ->with(['images', 'trips'])
             ->where('disable_review', false)
             ->where(['agency_id' => agency('id'), 'type' => $selectedReview])
-            ->latest()
+            ->orderBy('review_time', 'desc')
             ->paginate($perPage, ['*'], 'page', $page);
 
         $nextPage = $reviews->currentPage() + 1;

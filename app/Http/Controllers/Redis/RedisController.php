@@ -48,7 +48,7 @@ class RedisController extends Controller
         $reviews = RatingReview::query()
             ->with(['images', 'trips'])
             ->where(['agency_id' => agency('id'), 'type' => 'google'])
-            ->latest()
+            ->orderBy('review_time', 'desc')
             ->paginate($perPage, ['*'], 'page', $page);
 
         $nextPage = $reviews->currentPage() + 1;

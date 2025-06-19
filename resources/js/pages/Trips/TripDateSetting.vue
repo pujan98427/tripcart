@@ -21,7 +21,7 @@ import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
 import { usePackageStore } from "@/store/usePackageStore";
-
+import { debounce } from "lodash";
 import {
     checkTripExists,
     getCurrency,
@@ -661,7 +661,7 @@ function calculatePriceDiscount(discountIndex: string | number): void {
     const maxInput = document.querySelector(`input[data-discount-max="${selectedDateIndex.value}-${selectedPriceIndex.value}-${discountIndex}"]`) as HTMLInputElement;
     if (maxInput) {
         maxInput.min = discountIndex === 0 ? "1" : String(currentMinValue);
-        
+
         if (priceMaxPax !== 0) {
             maxInput.max = String(priceMaxPax);
         } else if (Number(discountIndex) < dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts.length - 1) {
@@ -675,7 +675,7 @@ function calculatePriceDiscount(discountIndex: string | number): void {
     if (currentMaxValue && !currentMinValue) {
         dates.value[selectedDateIndex.value].pricing[
             selectedPriceIndex.value
-        ].discounts[discountIndex].min = discountIndex === 0 ? 1 : 
+        ].discounts[discountIndex].min = discountIndex === 0 ? 1 :
             (Number(discountIndex) > 0 ? Number(dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].discounts[Number(discountIndex) - 1].max) +1 : 1);
     }
 
@@ -734,6 +734,10 @@ function calculatePriceDiscount(discountIndex: string | number): void {
     }
     validateGroupDiscount(discountIndex);
 }
+const debouncedCalculatePriceDiscount = debounce((discountIndex) => {
+    calculatePriceDiscount(discountIndex);
+
+}, 600); // 600ms delay
 
 function validateGroupDiscount(
     discountIndex: string | number,
@@ -741,7 +745,7 @@ function validateGroupDiscount(
     const priceElement = { ...dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value] };
     const discountElement = priceElement.discounts[discountIndex];
     const sellingPrice = parseFloat(priceElement.sellingPrice);
-    
+
     if (
         (discountElement.max == "" || discountElement.max == null) &&
         (discountElement.amount == "" || discountElement.amount == null)
@@ -2078,7 +2082,7 @@ const dayNight = ref([
                                     placeholder="∞"
                                     :data-discount-max="`${selectedDateIndex}-${selectedPriceIndex}-${discountIndex}`"
                                     @update:model-value="
-                                        calculatePriceDiscount(discountIndex)
+                                        debouncedCalculatePriceDiscount(discountIndex)
                                     "
                                     v-numericOnly
                                 />
@@ -2163,7 +2167,7 @@ const dayNight = ref([
                                         v-model="discount.group_name"
                                         type="text"
                                         tabindex="-1"
-                                        placeholder="Solo Traveller"
+                                        placeholder="Solo Traveler"
                                         readonly
                                     />
                                     <ValidationError

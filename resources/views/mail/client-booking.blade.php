@@ -16,7 +16,7 @@
                     Base Price
                     @foreach($booking->bookkeepings as $keeping)
                         @if($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
-                            <span class="block [rgb(var(--base-color-80))] mt-1">{{ $keeping->quantity }} Travellers ({{ $keeping->accountable->label }}) x {{$currency}}{{ $keeping->base_price }}
+                            <span class="block [rgb(var(--base-color-80))] mt-1">{{ $keeping->quantity }} Travelers ({{ $keeping->accountable->label }}) x {{$currency}}{{ $keeping->base_price }}
                                 @if($booking->discount > 0)
                                     <span class="text-alert-green block">
                                                 ({{ roundOff(($keeping->discount_amount / ($keeping->base_price + $keeping->discount_amount)) * 100, $booking->agency)}}% off)
@@ -172,10 +172,10 @@
             <hr class=" my-8 "></hr>
             @foreach($booking->travellers as $traveller)
                 <p><strong class="text-tc_xl">
-                        Traveller {{ $loop->iteration }}
+                        Traveler {{ $loop->iteration }}
                     </strong>
                     @if($traveller->email || $loop->index === 0)
-                        <span class="text-tc_xl">(Lead Traveller)</span>
+                        <span class="text-tc_xl">(Lead Traveler)</span>
                     @endif
                 </p>
                 <hr class="mt-4 mb-6"></hr>

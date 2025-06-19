@@ -6,6 +6,8 @@ import GalleryImage from "../editorjs/GalleryImage";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
 import CustomForm from "../editorjs/CustomForm";
+import CustomBold from "../editorjs/inline-tool-bold";
+import CustomItalic from "../editorjs/inline-tool-italic";
 import CustomerReview from "../editorjs/CustomerReview";
 import Modal from "@/components/Modal.vue";
 import Api from "@/services/Api.ts";
@@ -63,6 +65,15 @@ const _addCustomerReview = ref(null);
 
 // --- Merge tools prop with advanced features ---
 const mergedTools = ref({ ...props.tools });
+// to support strong and em tags in the editor
+mergedTools.value["bold"] = {
+    class: CustomBold,
+    shortcut: 'CMD+B',
+};
+mergedTools.value["italic"] = {
+    class: CustomItalic,
+    shortcut: 'CMD+I',
+};
 
 if (props.galleryImageTool) {
     mergedTools.value["image"] = {

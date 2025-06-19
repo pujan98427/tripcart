@@ -106,7 +106,7 @@
                         <div class="">
                             <p class="text-[rgb(var(--base-color-100))]">
                                 <label class="text-tc_sm block font-semibold">
-                                    {{ $translations["Traveller(s)"] }}:
+                                    {{ $translations["Traveler(s)"] }}:
                                 </label>
                                 @foreach ($booking->bookkeepings as $keeping)
                                     @if ($keeping->accountable_type === "App\\Models\\TripPriceCategory")
@@ -337,6 +337,12 @@
                                 class="text-alert-red text-tc_sm font-semibold"
                             >
                                 {{ $translations["Pending"] }}
+                            </span>
+                        @elseif ($booking->status == "Processing")
+                            <span
+                                class="text-alert-yellow text-tc_sm font-semibold"
+                            >
+                                {{ $translations["Processing"] }}
                             </span>
                         @else
                             <span

@@ -41,12 +41,8 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perHour(20)->by($request->user()?->id ?: $request->ip());
         });
 
-        // Change encrypted paymentId to Model for controller model binding
-//        Route::bind('paymentId', function ($value) {
-//            return Payment::where('id', decrypt($value))->firstOrFail();
-//        });
-
         $this->routes(function () {
+            Route::middleware('web')->group(base_path('routes/webhooks.php'));
             Route::middleware('web')->group(base_path('routes/client.php'));
             Route::middleware('web')->prefix('api')->group(base_path('routes/api.php'));
             Route::middleware('web')->prefix('api/v1')->group(base_path('routes/api_v1.php'));

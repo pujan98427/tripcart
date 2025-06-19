@@ -426,7 +426,7 @@
             <p><strong class="text-tc_xl">
                     Passenger 1
                 </strong>
-                <span class="text-tc_xl">(Lead Traveller)</span>
+                <span class="text-tc_xl">(Lead Traveler)</span>
             </p>
             <hr class="mt-4 mb-6"></hr>
             <div class="flex">

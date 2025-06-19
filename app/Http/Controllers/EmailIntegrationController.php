@@ -7,6 +7,7 @@ use App\Mail\TestConfigMail;
 use App\Models\EmailIntegration;
 use App\Response\ApiResponse;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Mail\Mailer;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
@@ -105,7 +106,7 @@ class EmailIntegrationController extends Controller
                 $port,
                 $isSsl
             );
-                
+
             $smtpTransport->setUsername($smtpConfig['username']);
             $smtpTransport->setPassword($smtpConfig['password']);
         } else {
@@ -135,6 +136,7 @@ class EmailIntegrationController extends Controller
             $mailer->to(auth()->user()->email)->send(new TestConfigMail($agency, $from_address, $from_name, auth()->user()->email));
             return response()->json(['status' => 'success', 'message' => 'Email sent successfully.']);
         } catch (\Exception $e) {
+            Log::channel('mail')->error($e);
             return response()->json([
                 'status' => 'error', 'message' => $e->getMessage(), 'error' => $e->getMessage()
             ], 400);

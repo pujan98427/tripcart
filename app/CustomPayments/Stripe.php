@@ -12,6 +12,8 @@ use App\Services\CustomBooking\BookingService;
 use Exception;
 use Illuminate\Support\Facades\Log;
 use Stripe\Checkout\Session;
+use Stripe\PaymentIntent;
+use Stripe\PaymentMethod;
 
 class Stripe extends Payment
 {
@@ -24,6 +26,12 @@ class Stripe extends Payment
             $payment = $this->createPayment(PaymentStatusType::STARTED);
             $currency  = BookingService::getCurrencyCode($this->booking, false);
             $session = Session::create([
+                'payment_method_types' => ['card', 'ideal', 'sepa_debit', 'link', 'cashapp', 'amazon_pay', 'us_bank_account'],
+                'payment_method_options' => [
+                    'card' => [
+                        'request_three_d_secure' => 'automatic',
+                    ],
+                ],
                 'line_items' => [
                     [
                         'price_data' => [
@@ -85,7 +93,30 @@ class Stripe extends Payment
             && $response['status'] == 'complete'
             && $payment['session_id'] === session()->getId()
         ) {
-            $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+            // Fetch the PaymentIntent to get the selected payment method
+            $paymentIntent = PaymentIntent::retrieve($response->payment_intent);
+            $paymentMethodId = $paymentIntent?->payment_method;
+            $paymentIntentId = $paymentIntent?->id;
+            $paymentMethod = null;
+            if ($paymentMethodId) {
+                $paymentMethod = PaymentMethod::retrieve($paymentMethodId);
+                $paymentMethod = $paymentMethod->type ?? null;
+            }
+            $isWebhooksRecommended = false;
+            if (
+                $paymentMethod &&
+                (
+                    strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'multibanco') !== false ||
+                    strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'sofort') !== false ||
+                    strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'ach') !== false ||
+                    strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'pre_authorized') !== false ||
+                    strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'bank_') !== false ||
+                    strpos(strtolower(str_replace('-', '_', $paymentMethod)), 'sepa') !== false
+                )
+            ){
+                $isWebhooksRecommended = true;
+            }
+            $payment->fill(['status' => $isWebhooksRecommended ? PaymentStatusType::PROCESSING : PaymentStatusType::COMPLETED, 'payment_method' => $paymentMethod, 'payment_intent' => $paymentIntentId])->save();
             parent::incrementBookingCounter($payment);
             return $payment->refresh();
         }
