@@ -232,9 +232,16 @@
 
                                                         @if ($paymentGateway->name == 'Razor Pay')
                                                             <img loading="lazy" width="154" height="28"
-                                                                class="max-h-[28px] object-contain"
+                                                                class="max-h-[28px] object-contain w-auto"
                                                                 src="{{ asset('images/payment/payWithRazorPay.png') }}"
                                                                 alt="razor pay image" />
+                                                        @endif
+                                                        
+                                                        @if ($paymentGateway->name == 'Getnet')
+                                                            <img loading="lazy" width="154" height="28"
+                                                                class="max-h-[28px] object-contain"
+                                                                src="{{ asset('images/payment/payWithGetnet.png') }}"
+                                                                alt="getnet image" />
                                                         @endif
 
                                                         @if ($paymentGateway->name != "Stripe" &&
@@ -246,7 +253,8 @@
                                                             $paymentGateway->name != 'Himalayan Bank' &&
                                                             $paymentGateway->name != 'Xendit' &&
                                                             $paymentGateway->name != 'Revolut' &&
-                                                            $paymentGateway->name != 'Midtrans')
+                                                            $paymentGateway->name != 'Midtrans' &&
+                                                            $paymentGateway->name != 'Getnet')
                                                             <img
                                                                 loading="lazy"
                                                                 width="32"
