@@ -104,6 +104,8 @@ class Getnet extends Payment
             return null;
         }
 
+        Session::forget($sessionKey);
+
         $this->url = env('GETNET_CHECKOUT_URL') ?: 'https://checkout.test.getnet.cl/api/session/' . $sessionData['request_id'];
 
         $authPayload = [
