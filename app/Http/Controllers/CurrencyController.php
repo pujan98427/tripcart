@@ -12,14 +12,16 @@ use App\Models\Currency;
 use App\Models\CurrencyExchangeProvider;
 use App\Services\CurrencyExchangeRateService;
 use Illuminate\Http\Request;
+use App\Services\Redis\Agency\RedisService;
 
 class CurrencyController extends Controller
 {
     private $currencyExchangeRateService;
-
+    private $redisService;
     public function __construct(CurrencyExchangeRateService $currencyExchangeRateService)
     {
         $this->currencyExchangeRateService = $currencyExchangeRateService;
+        $this->redisService = new RedisService();
     }
 
     public function index()
@@ -95,6 +97,8 @@ class CurrencyController extends Controller
         $agencyCurrency->currency_exchange_provider_api_key = $request->currency_exchange_provider_api_key;
         $agencyCurrency->exchange_rate = json_encode($request->exchange_rate);
         $agencyCurrency->save();
+
+        $this->redisService->deleteMatching('selected-currency');
 
         return response()->json(['message' => 'Success']);
     }

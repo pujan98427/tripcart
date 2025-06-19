@@ -961,12 +961,15 @@ if (!function_exists('setGeoLocation')) {
     function setGeoLocation()
     {
         $ip = request()->ip();
+        if($ip == '127.0.0.1' || $ip == '::1'){
+            $ip = '';
+        }
         $response = Http::get('https://api.country.is/' . $ip);
         if ($response->successful()) {
             $currencyInfo = null;
             $data = $response->json();
+            $redisService = new ClientRedisService;
             if (isset($data['country'])) {
-                $redisService = new ClientRedisService;
                 $currencies = $redisService->get('currencies');
                 if (!$currencies) {
                     $currencyCacheService = new CurrencyCacheService;
@@ -976,7 +979,8 @@ if (!function_exists('setGeoLocation')) {
                 $country = Country::where('iso2', $data['country'])->first();
                 $currencyInfo = collect($currencies)->firstWhere('code', $country->currency);
             }
-            session(['selectedCurrency' => $currencyInfo]);
+            $selectedCurrencyKey = sessionID()."-selected-currency";
+            $redisService->set($selectedCurrencyKey, $currencyInfo);
             return true;
         }
         return false;
@@ -997,23 +1001,25 @@ if (!function_exists('setGeoLocation')) {
 if (!function_exists('formatCurrency')) {
     function formatCurrency($amount = null, $amountPlaceholder = false)
     {
+        $selectedCurrencyKey = sessionID()."-selected-currency";
         $agency = userAgency() ?: agency();
         $currencySetting = $agency->currencySetting;
 
+        $redisService = new ClientRedisService();
         if ($currencySetting && !$currencySetting->display_currency_switcher) {
-            session()->forget('selectedCurrency');
+            $redisService->delete($selectedCurrencyKey);
         }
 
-        if ($currencySetting && $currencySetting->display_currency_switcher && $currencySetting->geolocation && blank(session('selectedCurrency'))) {
+        if ($currencySetting && $currencySetting->display_currency_switcher && $currencySetting->geolocation && blank($redisService->get($selectedCurrencyKey))) {
             setGeoLocation();
         }
 
 
         if ($currencySetting) {
-            if (session('selectedCurrency')) {
-                $currency = session('selectedCurrency');
-            } else {
+            $currency = $redisService->get($selectedCurrencyKey) ?: $currencySetting->currency;
+            if (!$currency) {
                 $currency = $currencySetting->currency;
+                $redisService->set($selectedCurrencyKey, $currency);
             }
             // Get the display format from currency settings
             $displayFormat = $currencySetting->display_format ?? '{currency_code} {currency_symbol}{amount}';
@@ -1267,7 +1273,9 @@ if (!function_exists('getExchangeRate')) {
         $currencySetting = $agency->currencySetting;
 
         if ($currencySetting) {
-            $currency = session('selectedCurrency') ?: $currencySetting->currency;
+            $selectedCurrencyKey = sessionID()."-selected-currency";
+            $redisService = new ClientRedisService();
+            $currency = $redisService->get($selectedCurrencyKey) ?: $currencySetting->currency;
 
             if ($currencySetting->currency_id != $currency->id) {
                 $exchangeRates = json_decode($currencySetting->exchange_rate, true);
@@ -1461,5 +1469,12 @@ if (!function_exists('mapTravellerFieldInfo')) {
             'nameWithValues' => $otherInfo+$nameWithValues,
             'mappedFields' => $mappedFields
         ];
+    }
+}
+
+if (!function_exists('sessionID')) {
+    function sessionID()
+    {
+        return session()->getId();
     }
 }
