@@ -26,6 +26,7 @@ class BookingShowResource extends JsonResource
             ];
         }
         $bookingPayment = in_array($this->status, ['Started', 'Pending', 'Processing']) ? $this->incompletedPayment : $this->completedPayment;
+      
         return [
             'trip'                       => [
                 'name'            => $this->trip->name,
