@@ -25,7 +25,7 @@ class BookingShowResource extends JsonResource
                 'time' => $this->bookingDate->time ? Carbon::parse($this->bookingDate->time)->format('h:i A') : null,
             ];
         }
-        $bookingPayment = $this->status == 'Pending' ? $this->incompletedPayment : $this->completedPayment;
+        $bookingPayment = in_array($this->status, ['Pending', 'Started']) ? $this->incompletedPayment : $this->completedPayment;
         return [
             'trip'                       => [
                 'name'            => $this->trip->name,
