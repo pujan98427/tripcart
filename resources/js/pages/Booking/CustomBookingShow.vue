@@ -344,7 +344,7 @@ const deleteCurrentBooking = async () => {
                                             <label
                                                 for="name"
                                                 class="text-base-90 text-sm font-medium"
-                                                >No. of Travellers</label
+                                                >No. of Travelers</label
                                             >
                                             <!-- 
                                                     -->
@@ -355,7 +355,7 @@ const deleteCurrentBooking = async () => {
                                                     v-model="
                                                         booking.source.max_travelers
                                                     "
-                                                    placeholder="No. of Travellers"
+                                                    placeholder="No. of Travelers"
                                                     readonly
                                                 />
                                                 <span
@@ -369,13 +369,13 @@ const deleteCurrentBooking = async () => {
                                 <!-- Traveller(s) Details -->
 
                                 <div class="mt-12">
-                                    <h3 class="text-xl">Traveller(s) Details</h3>
+                                    <h3 class="text-xl">Traveler(s) Details</h3>
                                     <div
                                         class="border-b border-base-30 mt-4 mb-6"
                                     ></div>
                                     <div class="space-y-6" v-for="(traveller, index) in booking.travellers"
                                             :key="index">
-                                        <h4 class="mt-6 text-lg">Traveller {{ index+1 }}</h4>
+                                        <h4 class="mt-6 text-lg">Traveler {{ index+1 }}</h4>
                                         <div class="">
                                             <label class="font-semibold">
                                                 Full Name
@@ -745,7 +745,7 @@ const deleteCurrentBooking = async () => {
                                                 <label
                                                     class="basis-[135px] text-base-70"
                                                 >
-                                                    No. of Travellers:
+                                                    No. of Travelers:
                                                 </label>
                                                 <strong class="flex-1 text-right">
                                                     {{

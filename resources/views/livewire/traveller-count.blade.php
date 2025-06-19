@@ -1,7 +1,7 @@
 {{--    Adult Type --}}
 <div class="flex items-center justify-between  gap-x-6 gap-y-2 max-[575px]:flex-wrap ">
     <span class="max-[575px]:order-1 text-[rgb(var(--base-color-100))] text-tc_sm">{{ $translations['No. of'] }} {{ $category->localization ?($category->localization=='Adult' ? $translations['Adult'] : ($category->localization=='Child' ? $translations['Child'] : $category->localization)): ($category->label=='Adult' ? $translations['Adult'] : ($category->label=='Child' ? $translations['Child'] : $category->label)) }}{{$category->age_group?": $category->age_group":''}}
-{{--    <span class="max-[575px]:order-1 text-[rgb(var(--base-color-100))] text-tc_sm">{{ $translations['No. of Travellers'] }}        --}}
+{{--    <span class="max-[575px]:order-1 text-[rgb(var(--base-color-100))] text-tc_sm">{{ $translations['No. of Travelers'] }}        --}}
 {{--        <span class="text-base-50"> ({{ $category->localization ?($category->localization=='Adult' ? $translations['Adult'] : ($category->localization=='Child' ? $translations['Child'] : $category->localization)): ($category->label=='Adult' ? $translations['Adult'] : ($category->label=='Child' ? $translations['Child'] : $category->label)) }}{{$category->age_group?": $category->age_group":''}})</span>--}}
             @if($category->description)
             <span

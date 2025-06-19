@@ -89,7 +89,7 @@
                 <template x-for="(traveller, index) in selectedBooking.travellers" :key="index">
                     <div class="">
                         <div class="px-4 py-2.5 mt-6 rounded-lg bg-[rgb(var(--base-color-10))]">
-                            <h3 class="text-tc_lg">{{ $translations["Traveller"] }} <span x-text="index + 1"></span> ({{ $translations["Lead Traveller"] }})</h3>
+                            <h3 class="text-tc_lg">{{ $translations["Traveler"] }} <span x-text="index + 1"></span> ({{ $translations["Lead Traveler"] }})</h3>
                         </div>
                         <div class="flex justify-between  px-4">
                             <div class="space-y-6">
@@ -358,7 +358,7 @@
                     <div>
                         <p class="text-[rgb(var(--base-color-100))]">
                             <label class="text-sm block font-semibold">
-                                {{ $translations["Traveller(s)"] }}:
+                                {{ $translations["Traveler(s)"] }}:
                             </label>
                         </p>
                         @foreach($travellers as $traveller)

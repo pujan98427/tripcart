@@ -64,7 +64,7 @@
             </template>
         </div>
         <div class="mb-4">
-            <p class="text-lg font-semibold">Total Travellers: <span x-text="travellerCount"></span></p>
+            <p class="text-lg font-semibold">Total Travelers: <span x-text="travellerCount"></span></p>
         </div>
         {{-- Additional Travelers Section --}}
         <template x-if="travellerCount > 1">

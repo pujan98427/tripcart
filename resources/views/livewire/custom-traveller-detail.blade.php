@@ -4,7 +4,7 @@
         <div class="space-y-4 md:space-y-6">
             <div class="space-y-4">
                 <h4 class="text-tc_lg inline-flex items-center gap-2">
-                    Traveller {{$i+1}}
+                    Traveler {{$i+1}}
                 </h4>
                 <div class="flex sm:items-center flex-col sm:flex-row gap-4">
                     <div class="relative inputField flex-1">
