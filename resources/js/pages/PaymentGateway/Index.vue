@@ -544,7 +544,7 @@ function selectThisImage(image, socialType = null) {
                 <p class="mt-1 text-base-70 text-sm" v-else>
                     You can
                     <a
-                        :href="documentationLinks[gateway.type]"
+                        :href="documentationLinks.hasOwnProperty(gateway.type) && documentationLinks[gateway.type] ? documentationLinks[gateway.type] : 'https://docs.tripcart.com/docs-category/payment-gateways/'"
                         class="text-primary-100"
                         target="_blank"
                         rel="noopener noreferrer nofollow"
