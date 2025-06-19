@@ -961,6 +961,9 @@ if (!function_exists('setGeoLocation')) {
     function setGeoLocation()
     {
         $ip = request()->ip();
+        if($ip == '127.0.0.1' || $ip == '::1'){
+            $ip = '';
+        }
         $response = Http::get('https://api.country.is/' . $ip);
         if ($response->successful()) {
             $currencyInfo = null;
@@ -1007,7 +1010,7 @@ if (!function_exists('formatCurrency')) {
             $redisService->delete($selectedCurrencyKey);
         }
 
-        if ($currencySetting && $currencySetting->display_currency_switcher && $currencySetting->geolocation && blank(session($selectedCurrencyKey))) {
+        if ($currencySetting && $currencySetting->display_currency_switcher && $currencySetting->geolocation && blank($redisService->get($selectedCurrencyKey))) {
             setGeoLocation();
         }
 
