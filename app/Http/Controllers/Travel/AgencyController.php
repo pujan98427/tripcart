@@ -20,6 +20,7 @@ use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\TripPriceCategory;
 use App\Models\TripSoldOutForm;
+use App\Models\User;
 use App\Models\UserAgency;
 use App\Models\Gallery;
 use App\Models\Galleryable;
@@ -38,6 +39,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
@@ -369,7 +371,7 @@ class AgencyController extends Controller
     public function getCurrenciesOrCheckSymbol($type, $symbol = '')
     {
         $path                  = public_path('js/currencies.json');
-        $currencies            = \File::get($path);
+        $currencies            = File::get($path);
         $jsonDecodedCurrencies = json_decode($currencies, true);
 
         if ($type === 'list' && $symbol === '') {
@@ -822,25 +824,12 @@ class AgencyController extends Controller
                 ->get();
             $agencyValues = AgencyValue::where('agency_id', userAgency('id'))->get();
             $bookingButtonLabel = $agencyValues->where('key', 'booking_button_label')->first()->value ?? 'Choose Your Date';
-            
-            // Include WhatsApp info for backward compatibility
-            $whatsAppInfo = ContactNumber::where('agency_id', userAgency('id'))
-                ->where('type', ContactNumberType::WHATSAPP->value)
-                ->first();
-            if ($whatsAppInfo) {
-                $whatsAppInfo->photo = $whatsAppInfo->galleryable?->image;
-                if ($whatsAppInfo->photo) {
-                    $whatsAppInfo->photoId = $whatsAppInfo->photo->id;
-                    $whatsAppInfo->photo->path = GalleryService::getFullStorageImagePath($whatsAppInfo->galleryable?->image?->full_path);
-                }
-            }
 
             return ApiResponse::successObject([
                 'inquiryForm' => $inquiryForm,
                 'soldOutForm' => $soldOutForm,
                 'customForms' => $customForms,
                 'bookingButtonLabel' => $bookingButtonLabel,
-                'whatsAppInfo' => $whatsAppInfo,
             ], 'Form settings fetched successfully');
         } catch (Exception $e) {
             return ApiResponse::error([], $e->getMessage());

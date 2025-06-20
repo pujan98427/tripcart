@@ -97,16 +97,36 @@ watch([
     emitUpdate();
 }, { deep: true });
 
+// Add specific watch for buttonLink for debugging
+watch(buttonLink, (newValue, oldValue) => {
+    console.log("buttonLink changed from", oldValue, "to", newValue);
+    emitUpdate();
+});
+
 // Watch for changes in modelValue
-watch(() => props.modelValue, (newValue) => {
-    if (newValue) {
+watch(() => props.modelValue, (newValue, oldValue) => {
+    // Prevent recursive updates by checking if the value actually changed
+    if (newValue && JSON.stringify(newValue) !== JSON.stringify(oldValue)) {
         setInitialValues(newValue);
     }
 }, { deep: true, immediate: true });
 
-// Method to set initial values
+// Method to setInitialValues
 function setInitialValues(data) {
     if (data) {
+        console.log("Setting initial values with data:", data);
+        
+        // Set buttonLink from direct data property first (highest priority)
+        if (data.buttonLink !== undefined) {
+            buttonLink.value = data.buttonLink;
+            console.log("Set buttonLink from direct data:", data.buttonLink);
+        }
+        
+        // Set inquiryButtonLinkNewTab from direct data property if available
+        if (data.inquiryButtonLinkNewTab !== undefined) {
+            inquiryButtonLinkNewTab.value = data.inquiryButtonLinkNewTab;
+        }
+
         // Tour Inquiry Form
         selectedInquiryButton.value = data.selectedInquiryButton || "inquiry-form";
         
@@ -121,11 +141,26 @@ function setInitialValues(data) {
                 inquiryButtonLinkNewTab: data.inquiryForm.form.inquiryButtonLinkNewTab,
                 buttonLink: data.inquiryForm.form.buttonLink
             };
-            buttonLabel.value = data.inquiryForm.form.button_label;
-            inquiryFormLabelMobile.value = data.inquiryForm.form.button_label_mobile;
+            buttonLabel.value = data.inquiryForm.form.button_label || "Ask a Question";
+            inquiryFormLabelMobile.value = data.inquiryForm.form.button_label_mobile || "Need help with booking?";
             selectedInquiryButton.value = data.inquiryForm.form.selectedInquiryButton || "inquiry-form";
             inquiryButtonLinkNewTab.value = data.inquiryForm.form.inquiryButtonLinkNewTab ?? false;
-            buttonLink.value = data.inquiryForm.form.buttonLink ?? "";
+            // Only set buttonLink if it wasn't already set from direct data
+            if (data.buttonLink === undefined && data.inquiryForm.form.buttonLink !== undefined) {
+                buttonLink.value = data.inquiryForm.form.buttonLink;
+                console.log("Set buttonLink from inquiryForm.form:", data.inquiryForm.form.buttonLink);
+            }
+        } else if (data.inquiryForm?.title && data.inquiryForm?.slug) {
+            // Handle case where inquiryForm is directly an object with title and slug
+            inquiryForm.value = {
+                title: data.inquiryForm.title,
+                slug: data.inquiryForm.slug,
+                button_label: buttonLabel.value,
+                button_label_mobile: inquiryFormLabelMobile.value,
+                selectedInquiryButton: selectedInquiryButton.value,
+                inquiryButtonLinkNewTab: inquiryButtonLinkNewTab.value,
+                buttonLink: buttonLink.value
+            };
         } else {
             // Find default form from customForms
             const defaultForm = props.customForms.find(form => 
@@ -149,20 +184,24 @@ function setInitialValues(data) {
 
         // Handle sold out form data
         if (data.soldOutForm?.form) {
-            console.log("Found sold out form data:", data.soldOutForm.form);
             soldOutForm.value = {
                 title: data.soldOutForm.form.title,
                 slug: data.soldOutForm.form.slug,
                 button_label: data.soldOutForm.form.button_label
             };
-            soldOutButtonLabel.value = data.soldOutForm.form.button_label;
+            soldOutButtonLabel.value = data.soldOutForm.form.button_label || "Sold Out";
+        } else if (data.soldOutForm?.title && data.soldOutForm?.slug) {
+            // Handle case where soldOutForm is directly an object with title and slug
+            soldOutForm.value = {
+                title: data.soldOutForm.title,
+                slug: data.soldOutForm.slug,
+                button_label: soldOutButtonLabel.value
+            };
         } else {
-            console.log("No sold out form data, looking for default form");
             // Find default form from customForms
             const defaultForm = props.customForms.find(form => 
                 form && (form["slug"] === "inquiry-form" || form["slug"] === "inquiry-form-2")
             );
-            console.log("Found default form for sold out:", defaultForm);
             if (defaultForm) {
                 soldOutForm.value = {
                     title: defaultForm["title"],
@@ -171,8 +210,9 @@ function setInitialValues(data) {
                 };
             }
         }
+        
+        console.log("Final buttonLink value:", buttonLink.value);
     }
-    console.log("Final inquiryForm value:", inquiryForm.value);
 }
 
 // Method to get form data
@@ -207,10 +247,18 @@ async function saveFormSettings() {
     }
 }
 
+// Test method to manually set buttonLink
+function testSetButtonLink(value) {
+    console.log("Testing set buttonLink to:", value);
+    buttonLink.value = value;
+    emitUpdate();
+}
+
 defineExpose({
     setInitialValues,
     getFormData,
-    saveFormSettings
+    saveFormSettings,
+    testSetButtonLink
 });
 </script>
 
@@ -333,6 +381,14 @@ defineExpose({
                             type="text"
                             placeholder="Enter Button Link"
                         />
+ 
+                        <button 
+                            type="button" 
+                            @click="testSetButtonLink('https://test-link.com')"
+                            class="text-xs bg-blue-500 text-white px-2 py-1 rounded mt-1"
+                        >
+                            Test Set Link
+                        </button>
                         <ValidationError
                             :errors="validationErrors['buttonLink']"
                         />

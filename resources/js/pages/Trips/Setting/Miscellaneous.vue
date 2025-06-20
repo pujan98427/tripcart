@@ -10,6 +10,7 @@ import {
     getFormSettingsData,
     saveFormSettings,
     saveWhatsAppSettings,
+    getWhatsAppSettings,
     saveDisplayPreferences,
     getTourHighlights,
     saveTourHighlights,
@@ -61,8 +62,6 @@ const validationErrors = ref({
     "buttonLink": [],
 });
 
-const selectedImage = ref(null);
-
 async function getTripHighlight() {
     try {
         const response = await getTourHighlights();
@@ -81,38 +80,28 @@ async function fetchInquiryForm() {
         const response = await getFormSettingsData();
         if (response) {
             customForms.value = response.data.data?.customForms;
-            const inquiryData = response.data.data?.inquiryForm.form;
             
-            // Handle WhatsApp info
-            if (response.data.data?.whatsAppInfo){
-                whatsAppInfo.value = response.data.data?.whatsAppInfo;
-                selectedImage.value = response.data.data?.whatsAppInfo.photo;
-                displayWhatsAppInfo.value = whatsAppInfo.value ? true : false;
+            // Set form settings data
+            const formData = {
+                selectedInquiryButton: response.data.data?.inquiryForm?.form?.selectedInquiryButton || "inquiry-form",
+                inquiryForm: response.data.data?.inquiryForm?.form || response.data.data?.inquiryForm || {},
+                buttonLabel: response.data.data?.inquiryForm?.form?.button_label || "Ask a Question",
+                inquiryFormLabelMobile: response.data.data?.inquiryForm?.form?.button_label_mobile || "Need help with booking?",
+                inquiryButtonLinkNewTab: response.data.data?.inquiryForm?.form?.inquiryButtonLinkNewTab ?? false,
+                buttonLink: response.data.data?.inquiryForm?.form?.buttonLink ?? "",
+                bookingButtonLabel: response.data.data?.bookingButtonLabel || "Choose Your Date",
+                soldOutForm: response.data.data?.soldOutForm?.form || response.data.data?.soldOutForm || {},
+                soldOutButtonLabel: response.data.data?.soldOutForm?.form?.button_label || "Sold Out"
+            };
+            
+            // Set the form settings data
+            formSettings.value = formData;
+            
+            // Set initial values in the FormSettings component
+            if (formSettingsRef.value) {
+                formSettingsRef.value.setInitialValues(formData);
             }
-
-            if (inquiryData) {
-                formSettingsRef.value?.setInitialValues({
-                    selectedInquiryButton: inquiryData.selectedInquiryButton || "inquiry-form",
-                    inquiryForm: {
-                        title: inquiryData.title,
-                        slug: inquiryData.slug
-                    },
-                    buttonLabel: inquiryData.button_label,
-                    inquiryFormLabelMobile: inquiryData.button_label_mobile,
-                    inquiryButtonLinkNewTab: inquiryData.inquiryButtonLinkNewTab ?? false,
-                    buttonLink: inquiryData.buttonLink ?? "",
-                    bookingButtonLabel: response.data.data?.bookingButtonLabel,
-                    soldOutForm: response.data.data?.soldOutForm?.form || {},
-                    soldOutButtonLabel: response.data.data?.soldOutForm?.form?.button_label || "Sold Out"
-                });
-            } else {
-                formSettingsRef.value?.setInitialValues({
-                    inquiryForm: customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {},
-                    bookingButtonLabel: response.data.data?.bookingButtonLabel,
-                    soldOutForm: customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {},
-                    soldOutButtonLabel: "Sold Out"
-                });
-            }
+            
             loadEditor.value = true;
         }
     } catch (e) {
@@ -258,15 +247,47 @@ const navigation = ref([
     { label: "Global FAQ", key: "global-faq" },
 ]);
 
-watch(currentTab, async (newTab) => {
-    if (newTab.key === "display-preferences") {
+async function fetchWhatsAppData() {
+    try {
+        const response = await getWhatsAppSettings();
+        if (response && response.data.data) {
+            const data = response.data.data;
+            displayWhatsAppInfo.value = data.displayWhatsAppInfo || false;
+            if (data.whatsAppInfo) {
+                whatsAppInfo.value = {
+                    name: data.whatsAppInfo.name || "",
+                    photoId: data.whatsAppInfo.photoId || "",
+                    tagline: data.whatsAppInfo.tagline || "Need help? Talk to an expert.",
+                    initial_message: data.whatsAppInfo.initial_message || "Hello, how can I help you?",
+                    number: data.whatsAppInfo.number || "",
+                    sticky: data.whatsAppInfo.sticky || false,
+                    photo: data.whatsAppInfo.photo || null
+                };
+            }
+        }
+    } catch (e) {
+        console.error("Error fetching WhatsApp data:", e);
+        toast.error("Error fetching WhatsApp data");
+    }
+}
+
+watch(currentTab, async (newTab, oldTab) => {
+    // Only fetch display preferences when switching to that tab and it wasn't the previous tab
+    if (newTab.key === "display-preferences" && oldTab?.key !== "display-preferences") {
         await nextTick();
         console.log("Fetching display preferences from parent...");
         await displayPreferencesRef.value?.fetchDisplayPreferences();
-        // Don't override the child component's state - let it handle its own data
         console.log("Display preferences fetched by child component");
     }
-});
+    
+    // Fetch WhatsApp data when switching to WhatsApp tab
+    if (newTab.key === "whatsapp" && oldTab?.key !== "whatsapp") {
+        await nextTick();
+        console.log("Fetching WhatsApp data...");
+        await fetchWhatsAppData();
+        console.log("WhatsApp data fetched");
+    }
+}, { immediate: false });
 </script>
 
 <template>
