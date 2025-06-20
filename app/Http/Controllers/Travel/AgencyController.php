@@ -7,6 +7,7 @@ use App\Enums\UserType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\MiscellaneousRequest;
 use App\Http\Requests\Travel\AgencyStoreRequest;
+use App\Http\Requests\WhatsappSettingRequest;
 use App\Http\Resources\CurrencyResource;
 use App\Http\Resources\InquiryFormResource;
 use App\Jobs\CheckDomainStatus;
@@ -696,24 +697,9 @@ class AgencyController extends Controller
     /**
      * Save WhatsApp settings
      */
-    public function saveWhatsAppSettings(Request $request): JsonResponse
+    public function saveWhatsAppSettings(WhatsappSettingRequest $request): JsonResponse
     {
         try {
-            $request->validate([
-                'displayWhatsAppInfo' => 'boolean',
-                'whatsAppInfo' => 'nullable|array',
-                'whatsAppInfo.name' => 'required_if:displayWhatsAppInfo,true|nullable|string|max:255',
-                'whatsAppInfo.number' => 'required_if:displayWhatsAppInfo,true|nullable|string|max:20|regex:/^\+\d{1,3}-\d{7,15}$/',
-                'whatsAppInfo.tagline' => 'nullable|string|max:255',
-                'whatsAppInfo.initial_message' => 'nullable|string|max:500',
-                'whatsAppInfo.sticky' => 'boolean',
-                'whatsAppInfo.photoId' => 'nullable|string',
-            ], [
-                'whatsAppInfo.name.required_if' => 'The name field is required',
-                'whatsAppInfo.number.required_if' => 'The number field is required',
-                'whatsAppInfo.number.regex' => 'The number field must be in the format +1-2345678901',
-            ]);
-
             $agency = userAgency();
             $this->storeWhatsAppNumber($request, $agency);
 
