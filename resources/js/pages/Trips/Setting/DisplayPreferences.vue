@@ -195,7 +195,6 @@ defineExpose({
                 </fieldset>
             </div>
         </div>
-        <div class="border-t border-base-30 pb-2"></div>
         <div class="flex md:items-center flex-col tablet-md:flex-row gap-4">
             <div class="basis-[248px] inline-flex items-center gap-1.5">
                 <label

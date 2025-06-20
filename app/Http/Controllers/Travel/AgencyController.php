@@ -707,9 +707,9 @@ class AgencyController extends Controller
                 'whatsAppInfo.sticky' => 'boolean',
                 'whatsAppInfo.photoId' => 'nullable|string',
             ], [
-                'whatsAppInfo.name.required_if' => 'The name field is required when WhatsApp info is displayed.',
-                'whatsAppInfo.number.required_if' => 'The number field is required when WhatsApp info is displayed.',
-                'whatsAppInfo.number.regex' => 'The number field must be in the format +1-2345678901 (country code-number).',
+                'whatsAppInfo.name.required_if' => 'The name field is required',
+                'whatsAppInfo.number.required_if' => 'The number field is required',
+                'whatsAppInfo.number.regex' => 'The number field must be in the format +1-2345678901',
             ]);
 
             $agency = userAgency();

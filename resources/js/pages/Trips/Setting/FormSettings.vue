@@ -177,6 +177,7 @@ function setInitialValues(data) {
 
 // Method to get form data
 function getFormData() {
+
     return {
         selectedInquiryButton: selectedInquiryButton.value,
         inquiryForm: inquiryForm.value,
@@ -187,6 +188,8 @@ function getFormData() {
         bookingButtonLabel: bookingButtonLabel.value,
         soldOutForm: soldOutForm.value,
         soldOutButtonLabel: soldOutButtonLabel.value
+
+
     };
 }
 
