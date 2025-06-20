@@ -179,6 +179,7 @@ class GenerateSitemap implements ShouldQueue
             'payments',
             'password',
             'livewire',
+            'dOWBouNcen',
             'system-logs',
             'sanctum',
             'sitemap',
