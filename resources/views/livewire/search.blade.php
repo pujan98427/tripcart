@@ -1505,10 +1505,10 @@
                     document.body.style.overflow = 'hidden';
                 },
                 removeMobileFilter: function(removemMobileFilter) {
-                    // const mobileFilterContent = removemMobileFilter.parentElement.closest('.mobile-filter-content');
-                    // mobileFilterContent.classList.remove('translate-x-0');
-                    // mobileFilterContent.classList.add('translate-x-full');
-                    // document.body.style.overflow = '';
+                    const mobileFilterContent = removemMobileFilter.parentElement.closest('.mobile-filter-content');
+                    mobileFilterContent.classList.remove('translate-x-0');
+                    mobileFilterContent.classList.add('translate-x-full');
+                    document.body.style.overflow = '';
                 }
             };
 
