@@ -150,6 +150,7 @@ const documentationLinks = ref({
     "razor_pay": "https://docs.tripcart.com/article/razorpay-payment-gateway/",
     "revolut": "https://docs.tripcart.com/docs-category/payment-gateways/",
     "midtrans": "https://docs.tripcart.com/docs-category/payment-gateways/",
+    "getnet": "https://docs.tripcart.com/article/getnet-payment-gateway/",
 });
 
 // Tooltips for the credential fields of Himalayan Bank
