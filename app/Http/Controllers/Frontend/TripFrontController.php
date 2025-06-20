@@ -119,6 +119,13 @@ class TripFrontController extends Controller
                         $translations = $this->redisService->get('translations');
                     }
                     $breadcrumbSettings = $this->redisService->get("breadcrumb-settings");
+                    if (!$breadcrumbSettings) {
+                        $this->redisService->set("breadcrumb-settings", [
+                            'enabled' => $agency->seo->is_breadcrumb_enabled,
+                            'separator' => $agency->seo->breadcrumb_separator
+                        ]);
+                        $breadcrumbSettings = $this->redisService->get("breadcrumb-settings");
+                    }
                     $home_page_url = $this->redisService->get("home-page-url");
                     if (!$home_page_url) {
                         $this->redisService->set('home-page-url', $this->useAgencyHomePage($agency));
