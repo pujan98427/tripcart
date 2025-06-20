@@ -37,13 +37,13 @@ class MidFooter extends Component
     public function mount()
     {
         $agency = agency();
-            $headerPageBlock = UserPageBlock::query()
-                ->with('blockLayout')
-                ->where('agency_id', $agency->id)
-                ->whereHas('blockLayout', function ($query) {
-                    $query->where('identifier','like', '%header%');
-                })
-                ->first();
+        $headerPageBlock = $agency?UserPageBlock::query()
+            ->with('blockLayout')
+            ->where('agency_id', $agency->id)
+            ->whereHas('blockLayout', function ($query) {
+                $query->where('identifier','like', '%header%');
+            })
+            ->first():null;
         $headerSiteLogo = null;
         $this->social_icons = null;
         $this->social_icon_urls = null;
@@ -57,13 +57,13 @@ class MidFooter extends Component
                 $this->social_icon_urls = isset($header_layout_settings[12]->url) ? $header_layout_settings[12]->url : [];
             }
         }
-            $userPageBlock = $agency ? UserPageBlock::query()
-                ->with('blockLayout')
-                ->where('agency_id', $agency->id)
-                ->whereHas('blockLayout', function ($query) {
-                    $query->where('identifier','like', '%mid_footer%');
-                })
-                ->first() : null;
+        $userPageBlock = $agency ? UserPageBlock::query()
+            ->with('blockLayout')
+            ->where('agency_id', $agency->id)
+            ->whereHas('blockLayout', function ($query) {
+                $query->where('identifier','like', '%mid_footer%');
+            })
+            ->first() : null;
 
         $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'mid_footer_default';
         $settings = $userPageBlock && $userPageBlock->settings?json_decode($userPageBlock->settings):null;

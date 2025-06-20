@@ -180,6 +180,7 @@ class GenerateSitemap implements ShouldQueue
             'password',
             'livewire',
             'dOWBouNcen',
+            'system-logs',
             'sanctum',
             'sitemap',
             '_ignition',

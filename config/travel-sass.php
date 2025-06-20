@@ -127,7 +127,7 @@ return [
      * Log viewer
      */
     'log_accessing_emails' => [
-        'amit.codewing@gmail.com',
+        'alokcdhy@gmail.com',
         'alok.codewing@gmail.com',
         'bibek.jaiswal.codewing@gmail.com',
         'krishna.codewing@gmail.com',

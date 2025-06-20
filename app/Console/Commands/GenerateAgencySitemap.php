@@ -296,6 +296,7 @@ class GenerateAgencySitemap extends Command
             'password',
             'livewire',
             'dOWBouNcen',
+            'system-logs',
             'sanctum',
             'sitemap',
             '_ignition',
