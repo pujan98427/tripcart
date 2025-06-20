@@ -678,9 +678,16 @@ if (!function_exists('agencyPaymentMethods')) {
     function agencyPaymentMethods()
     {
         $gatewayMethod = [];
-        $methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods;
+        $agency = agency();
+        $methodSlugs = [];
+        if ($agency && isset($agency->defaultGatewayMethodConset) && $agency->defaultGatewayMethodConset) {
+            $methodSlugs = $agency->defaultGatewayMethodConset->gateway_methods ?? [];
+        }
         if ($methodSlugs) {
-            $gatewayMethod = GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->orderBy('sort_order')->get(['name', 'slug', 'icon']);
+            $gatewayMethod = GatewayMethod::whereIn('slug', $methodSlugs)
+                ->where('is_active', true)
+                ->orderBy('sort_order')
+                ->get(['name', 'slug', 'icon']);
         }
         return $gatewayMethod ? $gatewayMethod : [];
     }
