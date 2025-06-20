@@ -96,8 +96,8 @@ class EmailIntegrationController extends Controller
             $smtpConfig = $request->integration_data ?? $agency->smtp?->toArray();
 
             $encryption = strtolower($smtpConfig['encryption'] ?? '');
-            $from_address = $userIntegration->sender_email ?? config('mail.from.address');
-            $from_name = $userIntegration->sender_name ?? config('mail.from.name');
+            $from_address = $request['sender_email'] ?? config('mail.from.address');
+            $from_name = $request['sender_name'] ?? config('mail.from.name');
             $isSsl = $encryption === 'ssl';
             $port = isset($smtpConfig['port']) ? intval($smtpConfig['port']) : ($isSsl ? 465 : 587);
             $smtpTransport = new EsmtpTransport(
@@ -105,7 +105,7 @@ class EmailIntegrationController extends Controller
                 $port,
                 $isSsl
             );
-                
+
             $smtpTransport->setUsername($smtpConfig['username']);
             $smtpTransport->setPassword($smtpConfig['password']);
         } else {
