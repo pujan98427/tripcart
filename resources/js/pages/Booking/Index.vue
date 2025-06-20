@@ -382,10 +382,10 @@ const addNewBooking = () => {
                                             <span
                                                 class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
                                                 :class="
-                                                    booking.status ===
-                                                    'Completed'
+                                                    booking.status.toLowerCase() ===
+                                                    'completed'
                                                         ? 'text-alert-green bg-[#E6F5EE]'
-                                                        : (booking.status === 'Pending' ? 'text-alert-red bg-alert-red/10' : 'text-alert-yellow bg-[#FEEFEE]')
+                                                        : (booking.status.toLowerCase() === 'pending' ? 'text-alert-red bg-alert-red/10' : 'text-alert-yellow bg-[#FEEFEE]')
                                                 "
                                             >
                                                 {{ booking.status }}
