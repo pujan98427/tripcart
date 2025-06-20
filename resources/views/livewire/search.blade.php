@@ -534,14 +534,17 @@
 
 
                             <div class="relative flex-1">
-                                <input type="text" wire:change="searchByKey($event.target.value)" placeholder="{{$translations["Search"]}}..." class=" rounded-full bg-[rgb(var(--base-color-20))] text-tc_xs border border-transparent placeholder:text-[rgb(var(--base-color-50))] pr-3.5 pl-[42px] py-3  w-full ">
+                                <input type="text" 
+                                    wire:model.live.debounce.800ms="searchQuery" 
+                                    placeholder="{{$translations["Search"]}}..." 
+                                    class="rounded-full bg-[rgb(var(--base-color-20))] text-tc_xs border border-transparent placeholder:text-[rgb(var(--base-color-50))] pr-3.5 pl-[42px] py-3 w-full">
                                 <button aria-label="Search"
-                                type="button"
-                                class="admin absolute top-[14px]  left-4 text-base-100 hover:text-primary-100"
-                               wire:click="searchByKey($event.target.value)"
-                            >
-                                <x-svgs.SearchSvg />
-                            </button>
+                                    type="button"
+                                    class="admin absolute top-[14px] left-4 text-base-100 hover:text-primary-100"
+                                    wire:click="searchByKey"
+                                >
+                                    <x-svgs.SearchSvg />
+                                </button>
                             </div>
                                 <select wire:change="setSorting($event.target.value)" aria-label="trip sorting"
                                     class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded hidden min-[1201px]:block max-w-[260px]">
@@ -561,7 +564,7 @@
                         <h1 class="text-tc_4xl mt-4 page-title">
                             {{ $title }}
                         </h1>
-                        <div class="mt-4 description">
+                        <div class="mt-4 description editor-content">
                             {{--                            <x-single-editor-description :content="$description" /> --}}
                             <x-editor-description :content="$description" />
                         </div>
@@ -1489,6 +1492,11 @@
                             this.removeMobileFilter(removemMobileFilter);
                         });
                     }
+
+                    // Add event listener for remove-body-overflow
+                    Livewire.on('remove-body-overflow', () => {
+                        document.body.style.overflow = '';
+                    });
                 },
                 showMobileFilter: function(mobileFilterToggle) {
                     const mobileFilterContent = mobileFilterToggle.nextElementSibling;
@@ -1497,10 +1505,10 @@
                     document.body.style.overflow = 'hidden';
                 },
                 removeMobileFilter: function(removemMobileFilter) {
-                    const mobileFilterContent = removemMobileFilter.parentElement.closest('.mobile-filter-content');
-                    mobileFilterContent.classList.remove('translate-x-0');
-                    mobileFilterContent.classList.add('translate-x-full');
-                    document.body.style.overflow = '';
+                    // const mobileFilterContent = removemMobileFilter.parentElement.closest('.mobile-filter-content');
+                    // mobileFilterContent.classList.remove('translate-x-0');
+                    // mobileFilterContent.classList.add('translate-x-full');
+                    // document.body.style.overflow = '';
                 }
             };
 
