@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Travel;
 use App\Enums\ContactNumberType;
 use App\Enums\UserType;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\FormSettingsRequest;
 use App\Http\Requests\MiscellaneousRequest;
 use App\Http\Requests\Travel\AgencyStoreRequest;
+use App\Http\Requests\TravelerLoginSettingsRequest;
 use App\Http\Requests\WhatsappSettingRequest;
 use App\Http\Resources\CurrencyResource;
 use App\Http\Resources\InquiryFormResource;
@@ -740,23 +742,9 @@ class AgencyController extends Controller
     /**
      * Save form settings
      */
-    public function saveFormSettings(Request $request): JsonResponse
+    public function saveFormSettings(FormSettingsRequest $request): JsonResponse
     {
         try {
-            $request->validate([
-                'inquiryForm' => 'nullable|array',
-                'button_label' => 'nullable|string|max:255',
-                'button_label_mobile' => 'nullable|string|max:255',
-                'soldOutForm' => 'nullable|array',
-                'sold_out_button_label' => 'nullable|string|max:255',
-                'bookingButtonLabel' => 'nullable|string|max:255',
-                'selectedInquiryButton' => 'nullable|string|in:inquiry-form,link',
-                'inquiryButtonLinkNewTab' => 'boolean',
-                'buttonLink' => 'required_if:selectedInquiryButton,link|nullable|string|url',
-            ], [
-                'buttonLink.required_if' => 'The button link is required when inquiry button type is set to link.',
-                'buttonLink.url' => 'The button link must be a valid URL.',
-            ]);
 
             $agency = userAgency();
 
@@ -825,14 +813,9 @@ class AgencyController extends Controller
     /**
      * Save traveler login settings
      */
-    public function saveTravelerLoginSettings(Request $request): JsonResponse
+    public function saveTravelerLoginSettings(TravelerLoginSettingsRequest $request): JsonResponse
     {
         try {
-            $request->validate([
-                'title' => 'required|string|max:255',
-                'description' => 'required|string|max:1000',
-            ]);
-
             $seo = Seo::query()
                 ->where("agency_id", userAgency('id'))
                 ->first();
