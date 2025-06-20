@@ -6,7 +6,7 @@ use App\Models\AgencyCurrencySetting;
 use App\Models\Currency;
 use Livewire\Attributes\On;
 use Livewire\Component;
-
+use App\Services\Redis\Client\RedisService as ClientRedisService;
 class CurrencySwitcher extends Component
 {
     public $currencies;
@@ -15,8 +15,10 @@ class CurrencySwitcher extends Component
     public $exchangeCurrency;
     public $displayCurrencySwitcher = false;
     public $displayStickyCurrencySwitcher = false;
+    public $selectedCurrencyKey;
     public function mount()
     {
+        $this->selectedCurrencyKey = sessionID()."-selected-currency";
         $agency = userAgency() ?? agency();
         $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
         $this->displayCurrencySwitcher = $agencyCurrency->display_currency_switcher ?? false;
@@ -54,8 +56,8 @@ class CurrencySwitcher extends Component
         // if ($this->currencies->isEmpty()) {
         //     $this->currencies = Currency::all()->take(1);
         // }
-
-        $this->selectedCurrency = session('selectedCurrency') ?? $agencyCurrency->currency;
+        $redisService = new ClientRedisService();
+        $this->selectedCurrency = $redisService->get($this->selectedCurrencyKey) ?? $agencyCurrency->currency;
     }
 
     public function render()
@@ -69,7 +71,8 @@ class CurrencySwitcher extends Component
         $selectedCurrency = collect($this->currencies)->firstWhere('code', $currency);
         if ($selectedCurrency) {
             $this->selectedCurrency = $selectedCurrency;
-            session(['selectedCurrency' => $selectedCurrency]);
+            $redisService = new ClientRedisService();
+            $redisService->set($this->selectedCurrencyKey, $selectedCurrency);
         }
     }
 }

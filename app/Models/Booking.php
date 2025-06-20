@@ -85,12 +85,12 @@ class Booking extends Model
     }
     public function completedPayment(): HasOne
     {
-        return $this->hasOne(Payment::class)->latestOfMany()->where('status', PaymentStatusType::COMPLETED);
+        return $this->hasOne(Payment::class)->where('status', PaymentStatusType::COMPLETED)->latestOfMany();
     }
 
     public function incompletedPayment(): HasOne
     {
-        return $this->hasOne(Payment::class)->latestOfMany()->whereIn('status', [PaymentStatusType::PENDING, PaymentStatusType::CANCELED, PaymentStatusType::PROCESSING]);
+        return $this->hasOne(Payment::class)->whereIn('status', [PaymentStatusType::PENDING, PaymentStatusType::CANCELED, PaymentStatusType::STARTED, PaymentStatusType::PROCESSING])->latestOfMany();
     }
 
     public function bookingDate(): HasOne
