@@ -935,7 +935,7 @@ class AgencyController extends Controller
     {
         try {
             $request->validate([
-                'description' => 'nullable|string',
+                'description' => 'nullable',
             ]);
 
             $agency = userAgency();
