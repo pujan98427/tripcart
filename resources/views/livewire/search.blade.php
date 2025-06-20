@@ -75,9 +75,9 @@
             --}}
             {{-- @endif --}}
         </div>
-        <div class="lg:max-w-[1352px] lg:px-4 lg:mx-auto">
+        <div class="lg:max-w-[1352px] lg:px-4 lg:mx-auto trip-search-container">
             <div class="mt-6 flex flex-col lg:flex-row gap-10">
-                <div class="flex-[0_0_313px] hidden min-[1201px]:block mb-8 md:mb-12">
+                <div class="flex-[0_0_313px] hidden min-[1201px]:block mb-8 md:mb-12 trip-search-filter">
                     <div
                         class="rounded-[32px] px-6 py-8 border border-[rgb(var(--base-color-20))] shadow-6 sticky top-3">
                         <div class="flex justify-between items-center">
@@ -528,8 +528,8 @@
                     </div>
                 </div>
 
-                <div class="w-full mb-8 md:mb-12">
-                    <div class="max-[1200px]:px-4">
+                <div class="w-full mb-8 md:mb-12 trip-search-results">
+                    <div class="max-[1200px]:px-4 trip-search-results-header">
                         <div class="flex items-center gap-6 justify-between">
 
 
