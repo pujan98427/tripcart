@@ -39,15 +39,17 @@ class EmailIntegrationRequest extends FormRequest
                     'integration_data.username' => ['required', 'string', 'max:100'],
                     'integration_data.password' => ['required', 'string', 'max:200'],
                     'integration_data.encryption' => ['required', 'string', 'max:15'],
+                    'sender_name' => ['required', 'string', 'max:250'],
+                    'sender_email' => ['required', 'string', 'email'],
                 ];
                 break;
             case 'custom':
-                
+
                 break;
             default:
                 $customRules = [
                     'integration_data.api_key' => ['required', 'string', 'max:240'],
-                    'integration_data.list_id' => ['nullable'], 
+                    'integration_data.list_id' => ['nullable'],
                 ];
                 break;
         }
@@ -55,7 +57,7 @@ class EmailIntegrationRequest extends FormRequest
 
         return $finalRules;
     }
-    
+
     public function messages()
     {
         return [
