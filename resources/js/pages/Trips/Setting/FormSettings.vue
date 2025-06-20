@@ -382,13 +382,6 @@ defineExpose({
                             placeholder="Enter Button Link"
                         />
  
-                        <button 
-                            type="button" 
-                            @click="testSetButtonLink('https://test-link.com')"
-                            class="text-xs bg-blue-500 text-white px-2 py-1 rounded mt-1"
-                        >
-                            Test Set Link
-                        </button>
                         <ValidationError
                             :errors="validationErrors['buttonLink']"
                         />
