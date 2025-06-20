@@ -124,8 +124,13 @@
                                                     $fieldName = "person[{$traveller_index}][" . (array_key_exists("name", $field) ? $field["name"] : 'text') . "]";
                                                     $phoneNumber = $oldData["person"][$traveller_index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "";
                                                     $phoneNumberExp = explode(" ", $phoneNumber);
-                                                    $phoneNumber = $phoneNumberExp[1] ?? "";
-                                                    $countryCode = $phoneNumberExp[0] ?? "";
+                                                    if (count($phoneNumberExp) == 1) {
+                                                        $countryCode = "";
+                                                        $phoneNumber = $phoneNumberExp[0];
+                                                    } else {
+                                                        $countryCode = $phoneNumberExp[0] ?? "";
+                                                        $phoneNumber = $phoneNumberExp[1] ?? "";
+                                                    }
                                                 @endphp
                                                 <div class="flex items-center ">
                                                     <input type="text" value="{{ $countryCode }}" id="country-code-{{ $fieldName }}" class="rounded-l border-r-0 shadow-1 max-w-[80px]  h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] focus:border-r-2 remove-spin-button transition-all duration-300 placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4 {{ $field["class"] ?? "" }}" placeholder="+1" field-name="{{ $fieldName }}" oninput="phoneNumberChange(this)"/>
