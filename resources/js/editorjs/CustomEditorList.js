@@ -52,6 +52,15 @@ export default class EditorJsCustomList extends NestedList {
         }
 
         const pastedElement = event.detail.data;
+        // of pastedElement is not wrapped in a <ul> or <ol>, we need to wrap it
+        if (pastedElement.tagName !== "UL" && pastedElement.tagName !== "OL") {
+            const wrapper = document.createElement(this.listStyle === "ordered" ? "ol" : "ul");
+            wrapper.appendChild(pastedElement);
+            event.detail.data = wrapper;
+            super.onPaste(event);
+            return;
+        }
+
         // If it's a valid HTML structure, query it directly
         if (pastedElement instanceof HTMLElement) {
             event.detail.data = this.filterEmptyListItems(pastedElement);

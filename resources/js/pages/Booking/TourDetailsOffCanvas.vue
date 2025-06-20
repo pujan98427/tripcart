@@ -75,13 +75,13 @@ const emits = defineEmits<{
                     >
                 </template>
 
-                <span class="text-base-70 mr-8">No. of Travellers:</span>
+                <span class="text-base-70 mr-8">No. of Travelers:</span>
                 <span class="text-base-100 font-semibold">{{
                     tour.total_travellers
                 }}</span>
             </div>
             <div class="space-y-3">
-                <h4>Traveller(s) Details:</h4>
+                <h4>Traveler(s) Details:</h4>
                 <div
                     class="flex items-center justify-between"
                     v-for="(traveller, index) in tour.travellers"
@@ -94,7 +94,7 @@ const emits = defineEmits<{
                         <span
                             v-if="traveller.travellers_count > 1"
                             class="text-xs font-medium py-0.5 px-3 rounded-[60px] border border-base-30 shadow-1"
-                            >{{ traveller.travellers_count }} Traveller(s)</span
+                            >{{ traveller.travellers_count }} Traveler(s)</span
                         >
                     </div>
                     <router-link

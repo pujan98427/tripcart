@@ -543,7 +543,7 @@ const fetchBookingFee = async (): void => {
                                             <label
                                                 for="name"
                                                 class="text-base-90 text-sm font-medium"
-                                            >No. of Travellers</label
+                                            >No. of Travelers</label
                                             >
                                             <div class="relative mt-1.5">
                                                 <Input
@@ -552,7 +552,7 @@ const fetchBookingFee = async (): void => {
                                                     v-model="
                                                         bookingForm.travelers.total
                                                     "
-                                                    placeholder="No. of Travellers"
+                                                    placeholder="No. of Travelers"
                                                     min="1"
                                                 />
                                                 <span
@@ -572,7 +572,7 @@ const fetchBookingFee = async (): void => {
                                             <label
                                                 for="name"
                                                 class="text-base-90 text-sm font-medium"
-                                            >Price Per Traveller</label
+                                            >Price Per Traveler</label
                                             >
                                             <div class="flex mt-1.5">
                                                 <div
@@ -606,7 +606,7 @@ const fetchBookingFee = async (): void => {
                                 <!-- Traveller(s) Details -->
 
                                 <div class="mt-8">
-                                    <h3 class="text-xl">Traveller(s) Details</h3>
+                                    <h3 class="text-xl">Traveler(s) Details</h3>
                                     <div
                                         class="border-b border-base-30 mt-4 mb-6"
                                     ></div>
@@ -616,10 +616,10 @@ const fetchBookingFee = async (): void => {
                                                 .travelers.list"
                                         >
                                             <h4 class="mt-6 text-lg">
-                                                Traveller {{ index + 1 }}
+                                                Traveler {{ index + 1 }}
                                                 <template
                                                     v-if="!traveller.is_newly_added"
-                                                >{{ index == 0 ? "(Lead Traveller)" : "" }}</template>
+                                                >{{ index == 0 ? "(Lead Traveler)" : "" }}</template>
                                             </h4>
                                             <div class="">
                                                 <label class="font-semibold">
@@ -1258,7 +1258,7 @@ const fetchBookingFee = async (): void => {
                                                     class="flex text-sm justify-between gap-3"
                                                 >
                                                     <label class="basis-[135px] text-base-70">
-                                                        No. of Travellers:
+                                                        No. of Travelers:
                                                     </label>
                                                     <strong class="flex-1">
                                                         {{
@@ -1301,7 +1301,7 @@ const fetchBookingFee = async (): void => {
                                                     class="flex text-sm justify-between gap-3"
                                                 >
                                                     <label class="basis-[135px] text-base-70"
-                                                    >No. of Travellers:</label
+                                                    >No. of Travelers:</label
                                                     >
                                                     <strong class="flex-1">
                                                         {{
@@ -1322,7 +1322,7 @@ const fetchBookingFee = async (): void => {
                                             <div>
                                                 <p class="text-base-100">
                                                     <label class="text-sm block font-semibold">
-                                                        Traveller(s):
+                                                        Traveler(s):
                                                     </label>
                                                     <div
                                                         class="flex justify-between items-center gap-4">

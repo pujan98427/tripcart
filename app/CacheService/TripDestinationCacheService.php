@@ -37,8 +37,8 @@ class TripDestinationCacheService extends BaseCacheService
      */
     public function updateCache($destination): void
     {
+        $this->redisService->flushAll("homepage-destination-list");
         $this->redisService->set("trip-destination-$destination->slug", $destination->load(["seoSetting", "seoSocialSetting.galleries"]));
-        $this->redisService->set($destination->slug, $destination);
         $this->agencyTripDestinations($destination->agency_id);
         $destinationDetails = $this->destinationService->destinationDetail($destination);
         if ($destinationDetails) {
@@ -72,7 +72,7 @@ class TripDestinationCacheService extends BaseCacheService
         ->sortByDesc('created_by');
         $this->redisService->set("destinations", $destinations);
     }
-    
+
     public function separateRelations($destination): void
     {
         $this->redisService->set("$destination->slug-seo-setting", $destination->seoSetting);
@@ -145,7 +145,7 @@ class TripDestinationCacheService extends BaseCacheService
         }
     }
     public function resetCache($destination): void {
-        $this->redisService->delete($destination->slug);
+        $this->redisService->delete("trip-destination-$destination->slug");
         $this->redisService->delete("$destination->slug-seo-setting");
         $this->redisService->delete("$destination->slug-seo-social-setting");
         $this->redisService->delete("$destination->slug-galleries");
@@ -163,5 +163,5 @@ class TripDestinationCacheService extends BaseCacheService
         $this->seoMetaHeader($destination);
         $this->separateListRelations($destination);
         $this->seoMetaHeadersList();
-    }    
+    }
 }

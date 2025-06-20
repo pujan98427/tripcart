@@ -194,7 +194,7 @@ onMounted(() => {
                                                     class="text-sm leading-6 text-base-80"
                                                 >
                                                     {{ tour.total_travellers }}
-                                                    Travellers
+                                                    Travelers
                                                 </span>
                                             </div>
                                         </div>

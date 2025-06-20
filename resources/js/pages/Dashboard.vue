@@ -645,7 +645,7 @@ function closeModal(){
                                                 <th
                                                     class="px-6 py-3 whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                                 >
-                                                    Lead Traveller
+                                                    Lead Traveler
                                                 </th>
                                                 <th
                                                     class="px-6 py-3 text-base-70 font-medium text-sm text-left"
@@ -660,7 +660,7 @@ function closeModal(){
                                                 <th
                                                     class="px-6 py-3 text-base-70 font-medium text-sm"
                                                 >
-                                                    Travellers
+                                                    Travelers
                                                 </th>
 
                                                 <th
@@ -836,7 +836,7 @@ function closeModal(){
                                                 <th
                                                     class="px-6 py-3 whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                                 >
-                                                    Lead Traveller
+                                                    Lead Traveler
                                                 </th>
                                                 <th
                                                     class="px-6 py-3 text-base-70 font-medium text-sm text-left"
@@ -851,7 +851,7 @@ function closeModal(){
                                                 <th
                                                     class="px-6 py-3 text-base-70 font-medium text-sm"
                                                 >
-                                                    Travellers
+                                                    Travelers
                                                 </th>
 
                                                 <th

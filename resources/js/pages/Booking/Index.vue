@@ -33,6 +33,7 @@ const statusList = [
     { name: "Completed", value: "completed" },
     { name: "Pending", value: "pending" },
     { name: "Partial Paid", value: "partial_paid" },
+    { name: "Processing", value: "processing" },
 ];
 const checkedBookings = ref([]);
 const showDeleteModal = ref(false);
@@ -270,7 +271,7 @@ const addNewBooking = () => {
                                     <th
                                         class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                     >
-                                        Lead Traveller Name
+                                        Lead Traveler Name
                                     </th>
 
                                     <th
@@ -282,7 +283,7 @@ const addNewBooking = () => {
                                     <th
                                         class="px-6 py-3 text-base-70 font-medium text-sm text-center"
                                     >
-                                        Travellers
+                                        Travelers
                                     </th>
                                     <th
                                         class="px-6 py-3 text-base-70 font-medium text-sm"

@@ -175,6 +175,19 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::get('get-customization-data', [AgencyController::class, 'getCustomizationData']);
     Route::post('save-miscellaneous', [AgencyController::class, 'storeMiscellaneous']);
     Route::get('get-trip-highlight', [AgencyController::class, 'getTripHighlight']);
+    
+    // New separate endpoints for WhatsApp, FormSettings, and TravelerLogin
+    Route::get('whatsapp-settings', [AgencyController::class, 'getWhatsAppSettings']);
+    Route::post('whatsapp-settings', [AgencyController::class, 'saveWhatsAppSettings']);
+    Route::get('form-settings', [AgencyController::class, 'getFormSettings']);
+    Route::post('form-settings', [AgencyController::class, 'saveFormSettings']);
+    Route::get('traveler-login-settings', [AgencyController::class, 'getTravelerLoginSettings']);
+    Route::post('traveler-login-settings', [AgencyController::class, 'saveTravelerLoginSettings']);
+    Route::get('display-preferences', [AgencyController::class, 'getDisplayPreferences']);
+    Route::post('display-preferences', [AgencyController::class, 'saveDisplayPreferences']);
+    Route::get('tour-highlights', [AgencyController::class, 'getTourHighlights']);
+    Route::post('tour-highlights', [AgencyController::class, 'saveTourHighlights']);
+    
     Route::post('save-gallery-layout', [AgencyController::class, 'saveGalleryLayout']);
     Route::get('domain', [AgencyController::class, 'getDomain']);
     Route::post('check-connection', [AgencyController::class, 'checkConnection']);

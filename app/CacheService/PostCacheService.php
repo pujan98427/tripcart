@@ -53,7 +53,7 @@ class PostCacheService extends BaseCacheService
             $post->nextPost       = $this->getNextPost($post);
             $post->relatedPosts   = $this->getRelatedPosts($post);
             $post->seoMetaHeaders = $this->postService->seoMetaHeader($post);
-            $this->redisService->set($post->slug, $post);
+            $this->redisService->set("posts-$post->slug", $post);
         }
     }
 
@@ -151,7 +151,7 @@ class PostCacheService extends BaseCacheService
     public function resetCache($post): void
     {
         if($post){
-            $this->redisService->delete($post->slug);
+            $this->redisService->delete("posts-$post->slug");
             $this->redisService->flushAll('paginated_posts');
             $this->redisService->flushAll('posts');
             $this->redisService->flushAll('homepage-post-list');
