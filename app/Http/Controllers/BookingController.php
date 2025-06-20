@@ -431,7 +431,12 @@ class BookingController extends Controller
             return $item['trip_id'] . $item['bookingDate']['date'] . $item['bookingDate']['time'];
         });
 
-        return UpcomingTourResource::collection($bookings);
+        $filteredBookings = $bookings->filter(function ($booking) {
+            // check if booking has completedPayment
+            return $booking->completedPayment()
+                ->exists();
+        });
+        return UpcomingTourResource::collection($filteredBookings);
     }
 
     public function destroy($slug)
