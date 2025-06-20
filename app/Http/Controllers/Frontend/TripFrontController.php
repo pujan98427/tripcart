@@ -121,8 +121,8 @@ class TripFrontController extends Controller
                     $breadcrumbSettings = $this->redisService->get("breadcrumb-settings");
                     if (!$breadcrumbSettings) {
                         $this->redisService->set("breadcrumb-settings", [
-                            'enabled' => $agency->seo->is_breadcrumb_enabled,
-                            'separator' => $agency->seo->breadcrumb_separator
+                            'enabled' => $agency->seo->is_breadcrumb_enabled ?? false,
+                            'separator' => $agency->seo->breadcrumb_separator ?? '/'
                         ]);
                         $breadcrumbSettings = $this->redisService->get("breadcrumb-settings");
                     }
