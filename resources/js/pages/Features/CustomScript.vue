@@ -132,12 +132,25 @@ async function addCustomScripts() {
                             <div class="">
                                 <label
                                     class="text-sm font-semibold text-base-100"
-                                    >Google Search Console HTML Tag</label
+                                    >Insert Custom Meta tag or Script in
+                                    
+                                    <span
+                                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                    >
+                                        <HelpToolSvg />
+                                        <ToolTip
+                                            class="!z-[99999]"
+                                            :centerMode="true"
+                                        >
+                                        Insert HTML tags or scripts that requires loading immediately in the section. Common use cases include Google Search Console verification tags, chat scripts, custom styles, analytics tools or social platforms for site verification.
+                                        </ToolTip>
+                                    </span>
+                                    </label
                                 >
                                 <textarea
                                     v-model="custom_script.google_scripts"
                                     class="mt-1.5 w-full h-32 border border-base-30 rounded p-4 min-h-[164px]"
-                                    placeholder="Google Search Console HTML Tag">
+                                  >
                                 
                                 </textarea>
                                 <span class="text-sm block mt-1">Example code: <code class="bg-base-20 ml-2 text-base-100 px-2 py-2
