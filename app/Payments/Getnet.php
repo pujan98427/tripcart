@@ -103,7 +103,6 @@ class Getnet extends Payment
             \Log::warning("Getnet session data missing for payment ID: {$payment->id}");
             return null;
         }
-
         Session::forget($sessionKey);
 
         $this->url = env('GETNET_CHECKOUT_URL') ?: 'https://checkout.test.getnet.cl/api/session/' . $sessionData['request_id'];
