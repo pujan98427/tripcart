@@ -99,7 +99,6 @@ watch([
 
 // Add specific watch for buttonLink for debugging
 watch(buttonLink, (newValue, oldValue) => {
-    console.log("buttonLink changed from", oldValue, "to", newValue);
     emitUpdate();
 });
 
@@ -114,12 +113,10 @@ watch(() => props.modelValue, (newValue, oldValue) => {
 // Method to setInitialValues
 function setInitialValues(data) {
     if (data) {
-        console.log("Setting initial values with data:", data);
         
         // Set buttonLink from direct data property first (highest priority)
         if (data.buttonLink !== undefined) {
             buttonLink.value = data.buttonLink;
-            console.log("Set buttonLink from direct data:", data.buttonLink);
         }
         
         // Set inquiryButtonLinkNewTab from direct data property if available
@@ -148,7 +145,6 @@ function setInitialValues(data) {
             // Only set buttonLink if it wasn't already set from direct data
             if (data.buttonLink === undefined && data.inquiryForm.form.buttonLink !== undefined) {
                 buttonLink.value = data.inquiryForm.form.buttonLink;
-                console.log("Set buttonLink from inquiryForm.form:", data.inquiryForm.form.buttonLink);
             }
         } else if (data.inquiryForm?.title && data.inquiryForm?.slug) {
             // Handle case where inquiryForm is directly an object with title and slug
@@ -211,7 +207,6 @@ function setInitialValues(data) {
             }
         }
         
-        console.log("Final buttonLink value:", buttonLink.value);
     }
 }
 

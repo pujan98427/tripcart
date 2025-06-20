@@ -47,13 +47,11 @@ watch(itineraryToggle, (newValue) => {
 
 // Ensure initial values are set correctly
 onMounted(async () => {
-    console.log("DisplayPreferences component mounted");
-    console.log("Initial props - roundOffDiscount:", props.roundOffDiscount, "itineraryToggle:", props.itineraryToggle);
+
     
     // Try to fetch data from API first
     await fetchDisplayPreferences();
     
-    console.log("Final values - roundOffDiscount:", roundOffDiscount.value, "itineraryToggle:", itineraryToggle.value);
     
     // Emit the final values
     emit("update:roundOffDiscount", roundOffDiscount.value);
@@ -79,22 +77,16 @@ function setInitialValues(data) {
 // Method to fetch display preferences from API
 async function fetchDisplayPreferences() {
     try {
-        console.log("Fetching display preferences...");
         const response = await getDisplayPreferences();
-        console.log("Display preferences response:", response);
         
         if (response && response.data.data) {
             const data = response.data.data;
-            console.log("Display preferences data:", data);
-            console.log("Raw roundOffDiscount from API:", data.roundOffDiscount, "type:", typeof data.roundOffDiscount);
-            console.log("Raw itineraryToggle from API:", data.itineraryToggle, "type:", typeof data.itineraryToggle);
+        
             
             roundOffDiscount.value = Number(data.roundOffDiscount) ?? 1;
             itineraryToggle.value = Number(data.itineraryToggle) ?? 0;
             
-            console.log("After Number() conversion - roundOffDiscount:", Number(data.roundOffDiscount), "itineraryToggle:", Number(data.itineraryToggle));
-            console.log("Final assigned values - roundOffDiscount:", roundOffDiscount.value, "itineraryToggle:", itineraryToggle.value);
-            
+          
             // Emit updates to parent
             emit("update:roundOffDiscount", roundOffDiscount.value);
             emit("update:itineraryToggle", itineraryToggle.value);

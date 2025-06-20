@@ -183,17 +183,7 @@ async function submitForm() {
     } catch (e) {
         submitting.value = false;
         console.error("Save error:", e);
-        console.log("Error structure:", {
-            hasResponse: !!e.response,
-            hasData: !!e.response?.data,
-            hasErrors: !!e.response?.data?.errors,
-            hasMessage: !!e.response?.data?.message,
-            hasStatusText: !!e.response?.statusText,
-            hasMessageProp: !!e.message,
-            responseData: e.response?.data,
-            status: e.response?.status,
-            statusText: e.response?.statusText
-        });
+        
         
         if (e.response?.data?.errors) {
             // Validation errors from Laravel
@@ -275,17 +265,13 @@ watch(currentTab, async (newTab, oldTab) => {
     // Only fetch display preferences when switching to that tab and it wasn't the previous tab
     if (newTab.key === "display-preferences" && oldTab?.key !== "display-preferences") {
         await nextTick();
-        console.log("Fetching display preferences from parent...");
         await displayPreferencesRef.value?.fetchDisplayPreferences();
-        console.log("Display preferences fetched by child component");
     }
     
     // Fetch WhatsApp data when switching to WhatsApp tab
     if (newTab.key === "whatsapp" && oldTab?.key !== "whatsapp") {
         await nextTick();
-        console.log("Fetching WhatsApp data...");
         await fetchWhatsAppData();
-        console.log("WhatsApp data fetched");
     }
 }, { immediate: false });
 </script>
