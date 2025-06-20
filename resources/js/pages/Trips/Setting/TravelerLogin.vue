@@ -3,8 +3,7 @@ import { ref } from "vue";
 import Input from "@/components/Input.vue";
 import Subdued from "@/components/Subdued.vue";
 import ValidationError from "@/components/ValidationError.vue";
-import axios from "axios";
-import { getSeoData } from "@/services/seo";
+import { getTravelerLoginSettings, saveTravelerLoginSettings } from "@/services/trip";
 
 const travelerLogin = ref({
     detail_title: "Traveler Login",
@@ -18,10 +17,10 @@ const travelerLoginErrors = ref({
 
 async function fetchTravelerLogin() {
     try {
-        const response = await getSeoData("account");
+        const response = await getTravelerLoginSettings();
         if (response) {
-            travelerLogin.value.detail_title = response.data.data.detail_title ?? travelerLogin.value.detail_title;
-            travelerLogin.value.detail_description = response.data.data.detail_description ?? travelerLogin.value.detail_description;
+            travelerLogin.value.detail_title = response.data.data.title ?? travelerLogin.value.detail_title;
+            travelerLogin.value.detail_description = response.data.data.description ?? travelerLogin.value.detail_description;
         }
     } catch (e) {
         console.error("Error fetching traveler login data:", e);
@@ -32,10 +31,9 @@ async function saveTravelerLogin() {
     const data = {
         title: travelerLogin.value.detail_title,
         description: travelerLogin.value.detail_description,
-        seo_page_type_identifier: "account",
     };
     try {
-        const response = await axios.put("/seo/detail", data);
+        const response = await saveTravelerLoginSettings(data);
         travelerLoginErrors.value = {
             title: [],
             description: [],

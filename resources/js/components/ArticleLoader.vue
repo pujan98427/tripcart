@@ -13,7 +13,7 @@ const props = defineProps({
     <ContentLoader
         v-if="!props.editor"
         :speed="2"
-        height="{400}"
+        height="400"
         viewBox="0 0 400 300"
         backgroundColor="#f5f5f5"
         foregroundColor="#dbdbdb"
@@ -28,7 +28,7 @@ const props = defineProps({
     <ContentLoader
         v-else
         :speed="2"
-        height="{400}"
+        height="400"
         viewBox="0 0 400 100"
         backgroundColor="#f5f5f5"
         foregroundColor="#dbdbdb"

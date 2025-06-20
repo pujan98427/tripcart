@@ -95,6 +95,7 @@ const saveFaqs = async () => {
         loading.value = true;
         await saveGlobalFaq({faqs: items.value});
         getFaqs();
+        toast.success("Saved!");
     } catch (error) {
         console.log("Failed to save FAQs");
     } finally {
