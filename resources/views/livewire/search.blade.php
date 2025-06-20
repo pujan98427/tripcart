@@ -273,7 +273,7 @@
         x-transition:leave-start="opacity-100 max-h-[10000px]"
         x-transition:leave-end="opacity-0 max-h-0">
                                 <div class="mt-4 space-y-6 destination-list">
-                                    @if (count($destinations))
+                                    @if (is_countable($destinations) && count($destinations))
                                         @foreach ($destinations as $destination)
                                             <div class="flex items-center justify-between">
                                                 <div class="inline-flex items-center">
@@ -409,7 +409,7 @@
                                         @endforeach
                                     @endif
 
-                                    @if ($activities->count() > 4)
+                                    @if ($activities && $activities->count() > 4)
                                         <x-button-primary-blue wire:click="toggleShowAllActivityFilters()"
                                             class="py-[11px] text-tc_xs px-6 w-full mt-6">
                                             {{ $translations[$showAllActivityFiltersText] }}
@@ -564,7 +564,7 @@
                         <h1 class="text-tc_4xl mt-4 page-title">
                             {{ $title }}
                         </h1>
-                        <div class="mt-4 description">
+                        <div class="mt-4 description editor-content">
                             {{--                            <x-single-editor-description :content="$description" /> --}}
                             <x-editor-description :content="$description" />
                         </div>
@@ -738,7 +738,7 @@
                                                    
                                                     >
                                                     <div class="mt-4 space-y-6 destination-list">
-                                                        @if (count($destinations))
+                                                        @if (is_countable($destinations) && count($destinations))
                                                             @foreach ($destinations as $destination)
                                                                 <div class="flex items-center justify-between">
                                                                     <div class="inline-flex items-center">
@@ -1079,7 +1079,7 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    @if ($trip->galleries->count() > 0)
+                                                    @if ($trip->galleries && $trip->galleries->count() > 0)
                                                         <div id="carouselExampleCaptions{{ $trip->id }}"
                                                             class="relative slider-wrapper group z-[1] overflow-hidden"
                                                             data-te-carousel-init data-te-ride="false">
@@ -1128,7 +1128,7 @@
                                                             </div>
 
 
-                                                            @if ($trip->galleries->count() > 1)
+                                                            @if ($trip->galleries && $trip->galleries->count() > 1)
                                                                 <!--Carousel controls - prev item-->
                                                                 <button
                                                                     class="absolute outline-none bottom-0 btn-prev invisible group-hover:visible opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 left-0 top-0 z-[1] flex w-[15%] text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:outline-none focus:no-underline focus:outline-none motion-reduce:transition-none"
@@ -1164,7 +1164,7 @@
                                                     @endif
 
                                                     {{-- Placeholder Image --}}
-                                                    @if ($trip->galleries->count() < 1)
+                                                    @if ($trip->galleries && $trip->galleries->count() < 1)
                                                         <div
                                                             class="bg-[rgba(var(--primary-color-100),0.2)] image-fallback aspect-video rounded-2xl align-top h-full object-cover block w-full">
                                                         </div>
@@ -1211,13 +1211,13 @@
                                                         @endif
                                                     </div>
                                                     <div class="space-y-2 mt-4 trip-meta">
-                                                        @if ($trip->destinations->count() > 0 && $show_destination_info)
+                                                        @if ($trip->destinations && $trip->destinations->count() > 0 && $show_destination_info)
                                                             <x-destinations-comma-separated :showLabel="true"
                                                                 :destinations="$trip->destinations" :$seoDestinationSlug :tripId="$trip->id"
                                                                 :showMore="false" :class="'text-tc_xs'" :key="'destinations-' . $trip->id" />
                                                         @endif
 
-                                                        @if ($trip->activities->count() > 0 && $show_activity_info)
+                                                        @if ($trip->activities && $trip->activities->count() > 0 && $show_activity_info)
                                                             <x-activities-comma-separated :activities="$trip->activities"
                                                                 :seoActivitySlug="$seoActivitySlug" :tripId="$trip->id" :showMore="false"
                                                                 :key="'activities-' . $trip->id" />
@@ -1265,7 +1265,7 @@
                                                             </div>
                                                         @endif
 
-                                                        @if ($trip->customCategory->count() > 0)
+                                                        @if ($trip->customCategory && $trip->customCategory->count() > 0)
                                                             
                                                             <x-custom-tour-category :categories="$trip->customCategory"  :tripId="$trip->id"  />
                                                         @endif
