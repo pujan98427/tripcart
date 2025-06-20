@@ -411,6 +411,31 @@ export async function saveMiscellaneous(formData) {
     return await Api().post("save-miscellaneous", formData);
 }
 
+// New separate API functions for WhatsApp, FormSettings, and TravelerLogin
+export async function getWhatsAppSettings() {
+    return await Api().get("whatsapp-settings");
+}
+
+export async function saveWhatsAppSettings(formData) {
+    return await Api().post("whatsapp-settings", formData);
+}
+
+export async function getFormSettingsData() {
+    return await Api().get("form-settings");
+}
+
+export async function saveFormSettings(formData) {
+    return await Api().post("form-settings", formData);
+}
+
+export async function getTravelerLoginSettings() {
+    return await Api().get("traveler-login-settings");
+}
+
+export async function saveTravelerLoginSettings(formData) {
+    return await Api().post("traveler-login-settings", formData);
+}
+
 export async function saveGalleryLayout(formData) {
     return await Api().post("save-gallery-layout", formData);
 }
@@ -511,4 +536,20 @@ export async function fetchCustomTourSetting(tripId, tourTabId) {
 
 export async function updateTripCustomTourSetting(tourTabId, tripId, formData) {
     return await Api().post(`/trips/${tourTabId}/custom-tour-setting/${tripId}`, formData);
+}
+
+export async function getDisplayPreferences() {
+    return await Api().get("display-preferences");
+}
+
+export async function saveDisplayPreferences(formData) {
+    return await Api().post("display-preferences", formData);
+}
+
+export async function getTourHighlights() {
+    return await Api().get("tour-highlights");
+}
+
+export async function saveTourHighlights(formData) {
+    return await Api().post("tour-highlights", formData);
 }
