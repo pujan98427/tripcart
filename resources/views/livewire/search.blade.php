@@ -564,7 +564,7 @@
                         <h1 class="text-tc_4xl mt-4 page-title">
                             {{ $title }}
                         </h1>
-                        <div class="mt-4 description">
+                        <div class="mt-4 description editor-content">
                             {{--                            <x-single-editor-description :content="$description" /> --}}
                             <x-editor-description :content="$description" />
                         </div>
