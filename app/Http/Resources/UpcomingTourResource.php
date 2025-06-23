@@ -45,7 +45,8 @@ class UpcomingTourResource extends JsonResource
         ->toArray();
         $booking_data = Booking::whereIn('id', $bookingIds)
             ->with(['leadTraveller', 'completedPayment'])
-            ->withCount('travellers')->whereHas('completedPayment', function ($q) {
+            ->withCount('travellers')
+            ->whereHas('completedPayment', function ($q) {
                 $q->where('status', PaymentStatusType::COMPLETED->value);
             })->get();
 
