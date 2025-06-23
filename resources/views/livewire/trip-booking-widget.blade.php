@@ -41,6 +41,9 @@
     .price-highlights .cdx-block {
         padding: 0;
     }
+    body.sticky-nav-enabled   .single-activity-booking-widget-header  {
+        margin-top: 45px;
+    }
 </style>
 @props([
 "pricing" => "",
