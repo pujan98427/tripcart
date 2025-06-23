@@ -19,6 +19,7 @@ async function fetchTravelerLogin() {
     try {
         const response = await getTravelerLoginSettings();
         if (response) {
+          
             travelerLogin.value.detail_title = response.data.data.title ?? travelerLogin.value.detail_title;
             travelerLogin.value.detail_description = response.data.data.description ?? travelerLogin.value.detail_description;
         }
@@ -28,10 +29,12 @@ async function fetchTravelerLogin() {
 }
 
 async function saveTravelerLogin() {
+    console.log("saveTravelerLogin called");
     const data = {
         title: travelerLogin.value.detail_title,
         description: travelerLogin.value.detail_description,
     };
+    console.log("Saving data:", data);
     try {
         const response = await saveTravelerLoginSettings(data);
         travelerLoginErrors.value = {
@@ -40,7 +43,7 @@ async function saveTravelerLogin() {
         };
         return response;
     } catch (error) {
-        console.error(error);
+
         if (error.response?.data?.errors) {
             travelerLoginErrors.value = error.response.data.errors;
         }
