@@ -18,4 +18,5 @@ enum PaymentGatewayType: string
     case RAZOR_PAY = 'razor_pay';
     case REVOLUT = 'revolut';
     case MIDTRANS = 'midtrans';
+    case GETNET = 'getnet';
 }
