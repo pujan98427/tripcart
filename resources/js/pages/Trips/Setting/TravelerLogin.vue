@@ -2,8 +2,10 @@
 import { ref } from "vue";
 import Input from "@/components/Input.vue";
 import Subdued from "@/components/Subdued.vue";
+import { createToaster } from "@/toast";
 import ValidationError from "@/components/ValidationError.vue";
 import { getTravelerLoginSettings, saveTravelerLoginSettings } from "@/services/trip";
+const toast = createToaster();
 
 const travelerLogin = ref({
     detail_title: "Traveler Login",
@@ -35,6 +37,7 @@ async function saveTravelerLogin() {
     };
     try {
         const response = await saveTravelerLoginSettings(data);
+        toast.success("Saved!");
         travelerLoginErrors.value = {
             title: [],
             description: [],
