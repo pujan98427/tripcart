@@ -33,7 +33,10 @@ class AuthorController extends Controller
     public function index(Request $request): View|RedirectResponse
     {
         $username = $request->route('username');
-        $author   = User::whereSlug($username)->orWhere("id", $username)->first();
+        $author   = User::query()
+            ->whereSlug($username)
+            ->orWhere("id", $username)
+            ->first();
 
         if (!$author) {
             abort(404);

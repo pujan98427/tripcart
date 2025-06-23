@@ -358,7 +358,6 @@
     @if (request()->route()->getName() === "page.show" && isset($post))
         @php
             $postDescription = $post->description ? strip_tags(json_decode($post->description, true)["blocks"][0]["data"]["text"] ?? "") : $description;
-            $authorURL = route("author.index", $post->author->slug);
             $postImage = $ogImage ?? $twitterImage;
             $postImageHeight = $ogImageHeight ?? $twitterImageHeight;
             $postImageWidth = $ogImageWidth ?? $twitterImageWidth;
@@ -384,8 +383,8 @@
                     @if($post->author)
                     "author": {
                         "@type": "Person",
-                        "name": "{{ $post->author->name }}",
-                        "url": "{{ trailSlash(secureURL($authorURL)) }}"
+                        "name": "{{ $post->author->full_name }}",
+                        "url": "{{ trailSlash(secureURL(route("author.index", $post->author->slug))) }}"
                     },
                     @endif
                     "publisher": {
@@ -442,7 +441,7 @@
     <meta name="keywords" content="{{ $keywords }}" />
 
     <!-- Meta Author -->
-    @if (request()->route()->getName() === "page.show" && isset($post))
+    @if (request()->route()->getName() === "page.show" && isset($post) && isset($post->author))
         <meta name="author" content="{{ $post->author->name }}" />
         <meta name="article:author" content="{{ $post->author->name }}" />
     @endif
