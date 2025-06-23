@@ -29,12 +29,10 @@ async function fetchTravelerLogin() {
 }
 
 async function saveTravelerLogin() {
-    console.log("saveTravelerLogin called");
     const data = {
         title: travelerLogin.value.detail_title,
         description: travelerLogin.value.detail_description,
     };
-    console.log("Saving data:", data);
     try {
         const response = await saveTravelerLoginSettings(data);
         travelerLoginErrors.value = {
