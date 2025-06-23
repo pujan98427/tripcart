@@ -219,7 +219,6 @@ async function updateValue(value) {
 onMounted(async () => {
     await getTripHighlight();
     await fetchInquiryForm();
-    await travelerLoginRef.value?.fetchTravelerLogin();
 });
 
 const currentTab = ref({
@@ -272,6 +271,12 @@ watch(currentTab, async (newTab, oldTab) => {
     if (newTab.key === "whatsapp" && oldTab?.key !== "whatsapp") {
         await nextTick();
         await fetchWhatsAppData();
+    }
+
+    // Fetch traveler login data when switching to traveler-login tab
+    if (newTab.key === "traveler-login" && oldTab?.key !== "traveler-login") {
+        await nextTick();
+        await travelerLoginRef.value?.fetchTravelerLogin();
     }
 }, { immediate: false });
 </script>
