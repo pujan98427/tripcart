@@ -8,7 +8,7 @@
                 item.classList.remove('visible');
                 setTimeout(() => {
                     item.classList.add('visible');
-                }, index * 50);
+                }, index * 10);
             });
         }
 
@@ -42,18 +42,7 @@
 
 <div class="flex max-[991px]:justify-between md:items-baseline dest-list {{$class}}" >
  
-<style>
-    .animate-item {
-        opacity: 0;
-        transform: translateY(10px);
-        transition: opacity 0.2s ease, transform 0.2s ease;
-    }
 
-    .animate-item.visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
-</style>
 
     @if ($showLabel)
         <strong class="font-semibold title flex-[0_0_110px]">{{ $translations['Destinations'] }}:</strong>
