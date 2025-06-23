@@ -1353,14 +1353,15 @@ function ensureArray(obj) {
                                         <AlertBox v-if="booking.travelers.price_per_traveller && booking.date.booked" class="mt-4">
                                             This booking was manually added on <span class="font-semibold">{{ booking.date.booked}}</span>.
                                         </AlertBox>
-                                        <AlertBox v-else-if="booking.manually_completed" class="mt-4">
+                                        
+                                        <AlertBox v-else-if="booking.is_status_updated && booking.status_updated_at && booking.status_updated_by_user" class="mt-4">
+                                            This booking was marked as <strong class="lowercase">{{ booking.status }}</strong> by <span class="font-semibold">{{ booking.status_updated_by_user}}</span> on <span class="font-semibold">{{ booking.status_updated_at}}</span>.
+                                        </AlertBox>
+                                        
+                                        <AlertBox v-else-if="booking.manually_completed && booking.manually_completed_at && booking.manually_completed_by_user" class="mt-4">
                                             This booking was marked as <strong class="font-semibold">complete</strong> by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>.
                                         </AlertBox>
                                          
-                                        <AlertBox v-if="booking.is_status_updated && booking.status_updated_at && booking.status_updated_by_user" class="mt-4">
-                                            This booking was marked as <strong class="lowercase">{{ booking.status }}</strong> by <span class="font-semibold">{{ booking.status_updated_by_user}}</span> on <span class="font-semibold">{{ booking.status_updated_at}}</span>.
-                                        </AlertBox>
-
                                         <div class="space-y-4 mt-12" v-if="booking.customer_note">
                                             <label class="font-semibold text-xl"
                                             >Special Requests/Comments
