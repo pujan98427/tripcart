@@ -1,6 +1,6 @@
 <div class="review-wrapper scroll-mt-16" id="review">
     <h2 class="text-tc_4xl review-title">
-        {{ $review_label ?: "Travellers' Reviews" }}
+        {{ $review_label ?: "Travelers' Reviews" }}
     </h2>
     <div class="space-y-10 mt-8 md:space-y-[76px]" >
         {{-- trip advisor --}}

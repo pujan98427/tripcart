@@ -78,7 +78,7 @@ class PageController extends Controller
             $lines[] = 'Disallow: /storage/';
             $lines[] = 'Disallow: /login/';
             $lines[] = 'Disallow: /register/';
-            $lines[] = 'Disallow: /dOWBouNcen/';
+            $lines[] = 'Disallow: /system-logs/';
             $lines[] = 'Disallow: /forget-password/';
             $lines[] = 'Disallow: /password-notification/';
             $lines[] = 'Disallow: /verify-email/';
@@ -156,7 +156,7 @@ class PageController extends Controller
             abort(404);
         }
         $blogPageCacheService = new BlogPageCacheService();
-        $page = $this->redisService->get($slug);
+        $page = $this->redisService->get("blog-pages-$slug");
         if (!$page) {
             $page = BlogPage::query()
                 ->with(["seoSetting", "seoSocialSetting.galleries", "parent:id,slug,title"])
@@ -165,7 +165,7 @@ class PageController extends Controller
                 ->first();
             if ($page) {
                 $blogPageCacheService->cacheSingleBlogPage($page);
-                $page = $this->redisService->get($slug);
+                $page = $this->redisService->get("blog-pages-$slug");
             }
         }
 
@@ -231,7 +231,7 @@ class PageController extends Controller
             }
         } else {
             $postCacheService = new PostCacheService();
-            $post             = $this->redisService->get($slug);
+            $post             = $this->redisService->get("posts-$slug");
             if (!$post) {
                 $post = Post::query()
                     ->where('agency_id', $agency->id)
@@ -239,7 +239,7 @@ class PageController extends Controller
                     ->first();
                 if ($post) {
                     $postCacheService->cacheSinglePost($post);
-                    $post = $this->redisService->get($slug);
+                    $post = $this->redisService->get("posts-$slug");
                 }
             }
 

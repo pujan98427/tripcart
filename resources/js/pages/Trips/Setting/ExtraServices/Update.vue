@@ -182,7 +182,7 @@ const arrangeItemServices = async (event: any): void => {
                                     Edit New Add-ons
                                 </h2>
                                 <subdued>
-                                    Add one or more of this add-on. Traveller
+                                    Add one or more of this add-on. Traveler
                                     will be able to select one of the option.
                                 </subdued>
                             </div>

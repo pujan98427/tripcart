@@ -91,7 +91,7 @@ class RedisService extends AgencyRedisService
     public function deleteMatching(string $pattern): int
     {
         $key = $this->getDomainKeyPrefix() . '*' . $pattern;
-        return parent::deleteMatching($key);
+        return parent::deleteMatching(str_replace('-', '_', $key));
     }
 
     /**

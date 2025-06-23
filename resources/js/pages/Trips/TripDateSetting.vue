@@ -736,7 +736,9 @@ function calculatePriceDiscount(discountIndex: string | number): void {
 }
 const debouncedCalculatePriceDiscount = debounce((discountIndex) => {
     calculatePriceDiscount(discountIndex);
-}, 400); // 400ms delay
+
+}, 600); // 600ms delay
+
 function validateGroupDiscount(
     discountIndex: string | number,
 ): void {
@@ -2165,7 +2167,7 @@ const dayNight = ref([
                                         v-model="discount.group_name"
                                         type="text"
                                         tabindex="-1"
-                                        placeholder="Solo Traveller"
+                                        placeholder="Solo Traveler"
                                         readonly
                                     />
                                     <ValidationError

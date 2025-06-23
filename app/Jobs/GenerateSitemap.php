@@ -179,7 +179,7 @@ class GenerateSitemap implements ShouldQueue
             'payments',
             'password',
             'livewire',
-            'dOWBouNcen',
+            'system-logs',
             'sanctum',
             'sitemap',
             '_ignition',
@@ -188,7 +188,11 @@ class GenerateSitemap implements ShouldQueue
             'robots',
             'generate-thumbnail',
             'generate-missing-thumbnail',
-            'cron'
+            'cron',
+            'webhook',
+            'stripe',
+            'horizon',
+            'test'
         ];
 
         if (!in_array('GET', $methods)) {

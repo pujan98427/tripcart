@@ -20,6 +20,8 @@ class Payment extends Model
         'amount',
         'is_status_updated',
         'status_updated_at',
+        'payment_method',
+        'payment_intent',
     ];
 
     protected $casts = [

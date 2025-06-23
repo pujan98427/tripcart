@@ -33,6 +33,7 @@ const statusList = [
     { name: "Completed", value: "completed" },
     { name: "Pending", value: "pending" },
     { name: "Partial Paid", value: "partial_paid" },
+    { name: "Processing", value: "processing" },
 ];
 const checkedBookings = ref([]);
 const showDeleteModal = ref(false);
@@ -270,7 +271,7 @@ const addNewBooking = () => {
                                     <th
                                         class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                     >
-                                        Lead Traveller Name
+                                        Lead Traveler Name
                                     </th>
 
                                     <th
@@ -282,7 +283,7 @@ const addNewBooking = () => {
                                     <th
                                         class="px-6 py-3 text-base-70 font-medium text-sm text-center"
                                     >
-                                        Travellers
+                                        Travelers
                                     </th>
                                     <th
                                         class="px-6 py-3 text-base-70 font-medium text-sm"
@@ -381,10 +382,10 @@ const addNewBooking = () => {
                                             <span
                                                 class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
                                                 :class="
-                                                    booking.status ===
-                                                    'Completed'
+                                                    booking.status.toLowerCase() ===
+                                                    'completed'
                                                         ? 'text-alert-green bg-[#E6F5EE]'
-                                                        : (booking.status === 'Pending' ? 'text-alert-red bg-alert-red/10' : 'text-alert-yellow bg-[#FEEFEE]')
+                                                        : (booking.status.toLowerCase() === 'pending' ? 'text-alert-red bg-alert-red/10' : 'text-alert-yellow bg-[#FEEFEE]')
                                                 "
                                             >
                                                 {{ booking.status }}

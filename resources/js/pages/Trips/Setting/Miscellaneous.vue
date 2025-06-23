@@ -1,33 +1,31 @@
 <script setup lang="ts">
-import { onBeforeMount, ref, computed } from "vue";
+import { onMounted, ref, watch, nextTick } from "vue";
 import { createToaster } from "@/toast";
 import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Button from "@/components/Button.vue";
-import Subdued from "@/components/Subdued.vue";
 import Editor from "@/components/Editor.vue";
 import {
-    getTourHighlight,
-    saveMiscellaneous,
-    getFormData,
+    getFormSettingsData,
+    saveFormSettings,
+    saveWhatsAppSettings,
+    getWhatsAppSettings,
+    saveDisplayPreferences,
+    getTourHighlights,
+    saveTourHighlights,
 } from "@/services/trip";
 import List from "@editorjs/list";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { OutputData } from "@editorjs/editorjs";
-import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import Input from "@/components/Input.vue";
 import ArticleLoader from "@/components/ArticleLoader.vue";
-import SelectFile from "@/pages/Gallery/SelectFile.vue";
-import UploadSvg from "@/svgs/UploadSvg.vue";
-import SwitchToggle from "@/components/SwitchToggle.vue";
-import ValidationError from "@/components/ValidationError.vue";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import ToolTip from "@/components/ToolTip.vue";
 import GlobalIncludeExclude from "./GlobalIncludeExclude.vue";
 import GlobalFaq from "./GlobalFaq.vue";
 import TravelerLogin from "./TravelerLogin.vue";
+import FormSettings from "./FormSettings.vue";
+import DisplayPreferences from "./DisplayPreferences.vue";
+import WhatsApp from "./WhatsApp.vue";
 
 const toast = createToaster();
 const submitting = ref(false);
@@ -35,21 +33,16 @@ const loader = ref(true);
 const description = ref<OutputData>(null);
 const loadEditor = ref(false);
 const customForms = ref([]);
-const inquiryForm = ref({});
-const soldOutForm = ref({});
-const roundOffDiscount = ref(1);
-const itineraryToggle = ref(0);
-const soldOutButtonLabel = ref("Sold Out");
-const buttonLabel = ref("Ask a Question");
-const bookingButtonLabel = ref("Choose Your Date");
-const inquiryFormLabelMobile = ref("Need help with booking?");
-const inquiryButtonLinkNewTab = ref(false);
-const buttonLink = ref("");
+const formSettings = ref({});
+const roundOffDiscount = ref(undefined);
+const itineraryToggle = ref(undefined);
 const displayWhatsAppInfo = ref(false);
 const includeRef = ref();
 const excludeRef = ref();
 const faqRef = ref();
 const travelerLoginRef = ref();
+const formSettingsRef = ref();
+const displayPreferencesRef = ref();
 const whatsAppInfo = ref({
     name: "",
     photoId: "",
@@ -57,11 +50,8 @@ const whatsAppInfo = ref({
     initial_message: "Hello, how can I help you?",
     number: "",
     sticky: false,
+    photo: null
 });
-
-
-
-
 
 const validationErrors = ref({
     "whatsAppInfo.name": [],
@@ -72,40 +62,9 @@ const validationErrors = ref({
     "buttonLink": [],
 });
 
-const selectedImage = ref(null);
-function selectAgentPhoto(image) {
-    selectedImage.value = image;
-    whatsAppInfo.value.photoId = image.id;
-}
-
-const inquiryButton = ref([{
-    label:"Inquiry Form",
-    slug:"inquiry-form"
-},
-{
-    label:"Link",
-    slug:"link"
-}]);
-const selectedInquiryButton = ref('inquiry-form');
-
-// Computed property for v-select
-const selectedInquiryButtonLabel = computed({
-    get: () => {
-        return inquiryButton.value.find(btn => btn.slug === selectedInquiryButton.value) || inquiryButton.value[0];
-    },
-    set: (val) => {
-        selectedInquiryButton.value = val.slug;
-    }
-});
-
-const removeSelectedImage = () => {
-    selectedImage.value = null;
-    whatsAppInfo.value.photoId = "";
-};
-
 async function getTripHighlight() {
     try {
-        const response = await getTourHighlight();
+        const response = await getTourHighlights();
         if (response) {
             loader.value = false;
             description.value = response.data.data?.description;
@@ -115,45 +74,34 @@ async function getTripHighlight() {
         toast.error("Error submitting form");
     }
 }
+
 async function fetchInquiryForm() {
     try {
-        const response = await getFormData();
+        const response = await getFormSettingsData();
         if (response) {
             customForms.value = response.data.data?.customForms;
-            roundOffDiscount.value = response.data.data?.roundOffDiscount;
-            itineraryToggle.value = response.data.data?.itineraryToggle;
-            bookingButtonLabel.value = response.data.data?.bookingButtonLabel;
-            const inquiryData = response.data.data?.inquiryForm.form;
-            if (response.data.data?.whatsAppInfo){
-                whatsAppInfo.value = response.data.data?.whatsAppInfo;
-                selectedImage.value = response.data.data?.whatsAppInfo.photo;
-                displayWhatsAppInfo.value = whatsAppInfo.value ? true : false;
+            
+            // Set form settings data
+            const formData = {
+                selectedInquiryButton: response.data.data?.inquiryForm?.form?.selectedInquiryButton || "inquiry-form",
+                inquiryForm: response.data.data?.inquiryForm?.form || response.data.data?.inquiryForm || {},
+                buttonLabel: response.data.data?.inquiryForm?.form?.button_label || "Ask a Question",
+                inquiryFormLabelMobile: response.data.data?.inquiryForm?.form?.button_label_mobile || "Need help with booking?",
+                inquiryButtonLinkNewTab: response.data.data?.inquiryForm?.form?.inquiryButtonLinkNewTab ?? false,
+                buttonLink: response.data.data?.inquiryForm?.form?.buttonLink ?? "",
+                bookingButtonLabel: response.data.data?.bookingButtonLabel || "Choose Your Date",
+                soldOutForm: response.data.data?.soldOutForm?.form || response.data.data?.soldOutForm || {},
+                soldOutButtonLabel: response.data.data?.soldOutForm?.form?.button_label || "Sold Out"
+            };
+            
+            // Set the form settings data
+            formSettings.value = formData;
+            
+            // Set initial values in the FormSettings component
+            if (formSettingsRef.value) {
+                formSettingsRef.value.setInitialValues(formData);
             }
-
-            if (inquiryData) {
-                inquiryForm.value = {
-                    title: inquiryData.title,
-                    slug: inquiryData.slug
-                };
-                buttonLabel.value = inquiryData.button_label;
-                inquiryFormLabelMobile.value = inquiryData.button_label_mobile;
-                selectedInquiryButton.value = inquiryData.selectedInquiryButton || 'inquiry-form';
-                inquiryButtonLinkNewTab.value = inquiryData.inquiryButtonLinkNewTab ?? false;
-                buttonLink.value = inquiryData.buttonLink ?? "";
-            } else {
-                inquiryForm.value = customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {};
-            }
-
-            const soldOutData = response.data.data?.soldOutForm?.form;
-            if (soldOutData) {
-                soldOutForm.value = {
-                    title: soldOutData.title,
-                    slug: soldOutData.slug
-                };
-                soldOutButtonLabel.value = soldOutData.button_label;
-            } else {
-                soldOutForm.value = customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {};
-            }
+            
             loadEditor.value = true;
         }
     } catch (e) {
@@ -164,31 +112,64 @@ async function fetchInquiryForm() {
 async function submitForm() {
     try {
         submitting.value = true;
-        const response = await saveMiscellaneous({
-            description: description.value,
-            inquiryForm: inquiryForm.value,
-            button_label: buttonLabel.value,
-            button_label_mobile: inquiryFormLabelMobile.value,
-            soldOutForm: soldOutForm.value,
-            sold_out_button_label: soldOutButtonLabel.value,
-            roundOffDiscount: roundOffDiscount.value,
-            itineraryToggle: itineraryToggle.value,
-            displayWhatsAppInfo: displayWhatsAppInfo.value,
-            whatsAppInfo: whatsAppInfo.value,
-            bookingButtonLabel: bookingButtonLabel.value,
-            selectedInquiryButton: selectedInquiryButton.value,
-            inquiryButtonLinkNewTab: inquiryButtonLinkNewTab.value,
-            buttonLink: buttonLink.value,
-        });
-   
-        // Save include/exclude items
-        await Promise.all([
-            includeRef.value?.saveIncludeExcludeItems(),
-            excludeRef.value?.saveIncludeExcludeItems(),
-            faqRef.value?.saveFaqs(),
-            travelerLoginRef.value?.saveTravelerLogin()
-        ]);
-        if (response) {
+        let apiResponse;
+
+        // Save data based on current tab
+        switch (currentTab.value.key) {
+        case "tour-highlights":
+            apiResponse = await saveTourHighlights({
+                description: description.value,
+            });
+            break;
+
+        case "form-settings": {
+            const formData = formSettingsRef.value?.getFormData();
+            if (!formData) {
+                throw new Error("Form data is missing");
+            }
+            apiResponse = await saveFormSettings({
+                inquiryForm: formData.inquiryForm,
+                button_label: formData.buttonLabel,
+                button_label_mobile: formData.inquiryFormLabelMobile,
+                soldOutForm: formData.soldOutForm,
+                sold_out_button_label: formData.soldOutButtonLabel,
+                bookingButtonLabel: formData.bookingButtonLabel,
+                selectedInquiryButton: formData.selectedInquiryButton,
+                inquiryButtonLinkNewTab: formData.inquiryButtonLinkNewTab,
+                buttonLink: formData.buttonLink,
+            });
+            break;
+        }
+
+        case "display-preferences":
+            apiResponse = await saveDisplayPreferences({
+                roundOffDiscount: Number(roundOffDiscount.value),
+                itineraryToggle: Number(itineraryToggle.value),
+            });
+            break;
+
+        case "whatsapp":
+            apiResponse = await saveWhatsAppSettings({
+                displayWhatsAppInfo: displayWhatsAppInfo.value,
+                whatsAppInfo: whatsAppInfo.value
+            });
+            break;
+
+        case "traveler-login":
+            await travelerLoginRef.value?.saveTravelerLogin();
+            break;
+
+        case "global-include-exclude":
+            await includeRef.value?.saveIncludeExcludeItems();
+            await excludeRef.value?.saveIncludeExcludeItems();
+            break;
+
+        case "global-faq":
+            await faqRef.value?.saveFaqs();
+            break;
+        }
+
+        if (apiResponse) {
             toast.success("Saved!");
             validationErrors.value = {
                 "whatsAppInfo.name": [],
@@ -201,28 +182,103 @@ async function submitForm() {
         }
     } catch (e) {
         submitting.value = false;
-        validationErrors.value = e.response.data.errors;
+        console.error("Save error:", e);
         
-        // Display all validation errors
-        const errorMessages = Object.values(e.response.data.errors).flat();
-        errorMessages.forEach(message => {
-            toast.error(message);
-        });
         
+        if (e.response?.data?.errors) {
+            // Validation errors from Laravel
+            validationErrors.value = e.response.data.errors;
+            
+            // Display all validation errors
+            const errorMessages = Object.values(e.response.data.errors).flat();
+            errorMessages.forEach(message => {
+                toast.error(message);
+            });
+        } else if (e.response?.data?.message) {
+            // General API error message
+            toast.error(e.response.data.message);
+        } else if (e.response?.statusText) {
+            // HTTP status error
+            toast.error(`HTTP Error: ${e.response.status} - ${e.response.statusText}`);
+        } else if (e.message) {
+            // JavaScript error message
+            toast.error(e.message);
+        } else {
+            // Fallback error message
+            toast.error("An error occurred while saving the form");
+        }
     } finally {
         submitting.value = false;
     }
 }
+
 async function updateValue(value) {
     description.value = value;
 }
 
-onBeforeMount(async () => {
+onMounted(async () => {
     await getTripHighlight();
     await fetchInquiryForm();
-    await travelerLoginRef.value?.fetchTravelerLogin();
 });
 
+const currentTab = ref({
+    label: "Tour Highlights",
+    key: "tour-highlights",
+});
+
+const navigation = ref([
+    { label: "Tour Highlights", key: "tour-highlights" },
+    {label:"Form Settings", key:"form-settings"},
+    { label: "Display Preferences", key: "display-preferences" },
+    { label: "WhatsApp", key: "whatsapp" },
+    { label: "Traveler Login", key: "traveler-login" },
+    { label: "Global Include/Exclude", key: "global-include-exclude" },
+    { label: "Global FAQ", key: "global-faq" },
+]);
+
+async function fetchWhatsAppData() {
+    try {
+        const response = await getWhatsAppSettings();
+        if (response && response.data.data) {
+            const data = response.data.data;
+            displayWhatsAppInfo.value = data.displayWhatsAppInfo || false;
+            if (data.whatsAppInfo) {
+                whatsAppInfo.value = {
+                    name: data.whatsAppInfo.name || "",
+                    photoId: data.whatsAppInfo.photoId || "",
+                    tagline: data.whatsAppInfo.tagline || "Need help? Talk to an expert.",
+                    initial_message: data.whatsAppInfo.initial_message || "Hello, how can I help you?",
+                    number: data.whatsAppInfo.number || "",
+                    sticky: data.whatsAppInfo.sticky || false,
+                    photo: data.whatsAppInfo.photo || null
+                };
+            }
+        }
+    } catch (e) {
+        console.error("Error fetching WhatsApp data:", e);
+        toast.error("Error fetching WhatsApp data");
+    }
+}
+
+watch(currentTab, async (newTab, oldTab) => {
+    // Only fetch display preferences when switching to that tab and it wasn't the previous tab
+    if (newTab.key === "display-preferences" && oldTab?.key !== "display-preferences") {
+        await nextTick();
+        await displayPreferencesRef.value?.fetchDisplayPreferences();
+    }
+    
+    // Fetch WhatsApp data when switching to WhatsApp tab
+    if (newTab.key === "whatsapp" && oldTab?.key !== "whatsapp") {
+        await nextTick();
+        await fetchWhatsAppData();
+    }
+
+    // Fetch traveler login data when switching to traveler-login tab
+    if (newTab.key === "traveler-login" && oldTab?.key !== "traveler-login") {
+        await nextTick();
+        travelerLoginRef.value?.fetchTravelerLogin();
+    }
+}, { immediate: false });
 </script>
 
 <template>
@@ -232,12 +288,27 @@ onBeforeMount(async () => {
         <main class="bg-white min-h-full overflow-hidden">
             <section class="pl-[282px]">
                 <div class="max-w-[1139px] p-8 pr-16 laptop-md:pr-20 bg-white mx-auto">
-                    <h2 class="text-3xl text-base-90">Miscellaneous Settings</h2>
-                    <div
-                        class="border-t border-base-30 mx-[calc(50%_-_50vw)] w-screen my-6"
-                    ></div>
-                    <form class="space-y-6" @submit.prevent="submitForm">
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <h2 class="text-3xl text-base-90 mb-6">Miscellaneous Settings</h2>
+                    <div class="border-b border-base-20">
+                        <nav aria-label="Tabs" class="-mb-px flex space-x-5">
+                            <button
+                                v-for="(item, index) in navigation"
+                                :key="`tab-${index}`"
+                                @click.prevent="currentTab = item"
+                                :class="[
+                                    currentTab.key == item.key
+                                        ? 'border-primary-100 text-primary-100'
+                                        : ' border-transparent hover:border-primary-100 hover:text-primary-100 text-base-50',
+                                    'inline-flex items-center border-b  px-1 py-3 text-sm font-semibold',
+                                ]"
+                            >
+                                {{ item.label }}
+                            </button>
+                        </nav>
+                    </div>
+                    <form class="space-y-6 mt-6" @submit.prevent="submitForm">
+                        <!-- tour highlights -->
+                        <div class="flex flex-col tablet-md:flex-row gap-4" v-if="currentTab.key == 'tour-highlights'">
                             <div class="basis-[248px]">
                                 <label
                                     class="text-sm font-semibold text-base-100 block"
@@ -268,535 +339,37 @@ onBeforeMount(async () => {
                                 />
                             </div>
                         </div>
-                        <div class="border-t border-base-30"></div>
-                        <div
-                            class="flex flex-col items-center tablet-md:flex-row gap-4"
-                        >
-                            <div class="basis-[248px]">
-                                <label
-                                    class="text-sm font-semibold text-base-100 block"
-                                >
-                                    Booking Button Label
-                                </label>
-                            </div>
-                            <div class="flex-1">
-                                <Input
-                                    v-model="bookingButtonLabel"
-                                    type="text"
-                                    placeholder="Enter Booking Button Label"
-                                />
-                            </div>
-                        </div>
-                        <div class="border-t border-base-30"></div>
-                        <div class="">
-                            <label
-                                class="text-base font-semibold text-base-100 block"
-                            >
-                                Tour Inquiry Lead Form
-                            </label>
-                            <subdued>
-                                Select the lead form you want to display on tour page. Customer can ask your questions about tours using this form.
-                            </subdued>
-
-                        </div>
-
-                        <div class="border-t border-base-30"></div>
-                        <div
-                                class="flex flex-col items-center tablet-md:flex-row gap-4"
-                            >
-                                <div class="basis-[248px]">
-                                    <label
-                                        class="text-sm font-semibold text-base-100 block"
-                                        for="email_address"
-                                    >
-                                    Inquiry Button
-                                    </label>
-                                </div>
-                                <div class=" flex-1">
-                                    <v-select
-                                        v-model="selectedInquiryButtonLabel"
-                                        :options="inquiryButton"
-                                        label="label"
-                                        class="w-full text-sm"
-                                        placeholder="Select Inquiry Button"
-                                    >
-                                        <template #no-options="{}">
-                                            This is the no options slot.
-                                        </template>
-                                    </v-select>
-                                </div>
-                        </div>
-                        <div class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg">
-                            <div v-if="selectedInquiryButton === 'inquiry-form'" class="space-y-6" >
-                                <div
-                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="text-sm font-semibold text-base-100 block"
-                                            for="email_address"
-                                        >
-                                           Choose Inquiry Form
-                                        </label>
-                                    </div>
-                                    <div v-if="loadEditor" class="flex-1">
-                                        <v-select
-                                            v-model="inquiryForm"
-                                            :options="customForms"
-                                            label="title"
-                                            class="w-full text-sm"
-                                            placeholder="Select Filter"
-                                        >
-                                            <template #no-options="{}">
-                                                This is the no options slot.
-                                            </template>
-                                        </v-select>
-                                    </div>
-                                </div>
-                                <div
-                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="text-sm font-semibold text-base-100 block"
-                                            for="email_address"
-                                        >
-                                            Button Label
-                                        </label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <Input
-                                            v-model="buttonLabel"
-                                            type="text"
-                                            placeholder="Enter Button Label"
-                                        />
-                                    </div>
-                                </div>
-                                <div
-                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="text-sm font-semibold text-base-100 block"
-                                            for="email_address"
-                                        >
-                                        Inquiry Form Label (Mobile)
-                                        </label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <Input
-                                            v-model="inquiryFormLabelMobile"
-                                            type="text"
-                                            placeholder="Enter Inquiry Form Label (Mobile)"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                            <div v-if="selectedInquiryButton === 'link'" class="space-y-6" >
-                                <div
-                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="text-sm font-semibold text-base-100 block"
-                                            for="email_address"
-                                        >
-                                            Button Link
-                                        </label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <Input
-                                            v-model="buttonLink"
-                                            type="text"
-                                            placeholder="Enter Button Link"
-                                        />
-                                    </div>
-                                </div>
-                                <div
-                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="text-sm font-semibold text-base-100 block"
-                                            for="email_address"
-                                        >
-                                        Open in new tab
-                                        </label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <switch-toggle
-                                            v-model="inquiryButtonLinkNewTab"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                        <!-- sold out form-->
-                        <div class="border-t border-base-30"></div>
-                        <div class="">
-                            <label
-                                class="text-base font-semibold text-base-100 block"
-                            >
-                                Sold Out Lead Form
-                            </label>
-                            <subdued>
-                                Select the lead form you want to display instead of "Book Now" button when a tour sold. The lead form will replace "Book Now" button.
-                            </subdued>
-
-                        </div>
-                        <div
-                            class="flex flex-col items-center tablet-md:flex-row gap-4"
-                        >
-                            <div class="basis-[248px]">
-                                <label
-                                    class="text-sm font-semibold text-base-100 block"
-                                    for="email_address"
-                                >
-                                    Sold Out  Form
-                                </label>
-                            </div>
-                            <div v-if="loadEditor" class="flex-1">
-                                <v-select
-                                    v-model="soldOutForm"
-                                    :options="customForms"
-                                    label="title"
-                                    class="w-full text-sm"
-                                    placeholder="Select Filter"
-                                >
-                                    <template #no-options="{}">
-                                        This is the no options slot.
-                                    </template>
-                                </v-select>
-                            </div>
-                        </div>
-                        <div
-                            class="flex flex-col items-center tablet-md:flex-row gap-4"
-                        >
-                            <div class="basis-[248px]">
-                                <label
-                                    class="text-sm font-semibold text-base-100 block"
-                                    for="email_address"
-                                >
-                                    Sold Out Label
-                                </label>
-                            </div>
-                            <div class="flex-1">
-                                <Input
-                                    v-model="soldOutButtonLabel"
-                                    type="text"
-                                    placeholder="Enter Button Label"
-                                />
-                            </div>
-                        </div>
-                        <!--end sold out form-->
-
-                        <div class="border-t border-base-30 pb-2"></div>
-                        <div class="flex md:items-center flex-col tablet-md:flex-row gap-4">
-                            <div
-                                class="basis-[248px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    class="text-sm font-semibold text-base-100"
-                                    for="email_address"
-                                >Discount % Format</label
-                                >
-                            </div>
-                            <div class="basis-1/2 ">
-                                <fieldset class=" p-1 rounded flex items-center bg-base-20 space-x-1">
-                                <span class="block flex-1">
-                                    <input
-                                        id="roundoff_discount_true"
-                                        v-model="roundOffDiscount"
-                                        name="roundoff_discount"
-                                        class="hidden peer"
-                                        type="radio"
-                                        :value="1"
-                                    />
-                                    <label
-                                        for="roundoff_discount_true"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Roundoff
-                                    </label>
-                                </span>
-                                    <span class="block flex-1">
-                                    <input
-                                        id="roundoff_discount_false"
-                                        v-model="roundOffDiscount"
-                                        name="roundoff_discount"
-                                        class="hidden peer"
-                                        type="radio"
-                                        :value="0"
-                                    />
-                                    <label
-                                        for="roundoff_discount_false"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Without RoundOff
-                                    </label>
-                                </span>
-                                </fieldset>
-
-                            </div>
-                        </div>
-                        <div class="border-t border-base-30 pb-2"></div>
-                        <div class="flex md:items-center flex-col tablet-md:flex-row gap-4">
-                            <div
-                                class="basis-[248px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    class="text-sm font-semibold text-base-100"
-                                    for="email_address"
-                                >Itinerary Display</label
-                                >
-                            </div>
-                            <div class="basis-1/2 ">
-                                <fieldset class=" p-1 rounded flex items-center bg-base-20 space-x-1">
-                                <span class="block flex-1">
-                                    <input
-                                        id="itinerary_collapsed"
-                                        v-model="itineraryToggle"
-                                        name="itinerary-toggle"
-                                        class="hidden peer"
-                                        type="radio"
-                                        :value="0"
-                                    />
-                                    <label
-                                        for="itinerary_collapsed"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                    Collapsed
-                                    </label>
-                                </span>
-                                    <span class="block flex-1">
-                                    <input
-                                        id="itinerary_expanded"
-                                        v-model="itineraryToggle"
-                                        name="itinerary-toggle"
-                                        class="hidden peer"
-                                        type="radio"
-                                        :value="1"
-                                    />
-                                    <label
-                                        for="itinerary_expanded"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                    Expanded
-                                    </label>
-                                </span>
-                                </fieldset>
-                            </div>
-                        </div>
-
-                        <!-- whatsapp-->
-                        <div class="border-t border-base-30"></div>
-                        <div
-                            class="flex flex-col items-center tablet-md:flex-row gap-4"
-                        >
-                            <div class="basis-[248px]">
-                                <label
-                                    class="text-sm font-semibold text-base-100 block"
-                                    for="email_address"
-                                >
-                                    Display WhatsApp Info
-                                </label>
-                            </div>
-                            <div class="flex-1">
-                                <switch-toggle
-                                    v-model="displayWhatsAppInfo"/>
-                            </div>
-                        </div>
-
-                        <template v-if="displayWhatsAppInfo">
-                            <div
-                                class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg"
-                            >
-                                <div>
-                                    <span
-                                        class="text-base font-semibold text-base-100 block"
-                                    >
-                                        WhatsApp Quick Help
-                                    </span>
-                                    <subdued>
-                                        These information display below the pricing section display on the right on the tour page.
-                                    </subdued>
-                                </div>
-                                <div
-                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="text-sm font-semibold text-base-100 block"
-                                            for="email_address"
-                                        >
-                                             Name
-                                        </label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <Input
-                                            v-model="whatsAppInfo.name"
-                                            type="text"
-                                            placeholder="Sophia Reynolds"
-                                        />
-                                        <ValidationError :errors="validationErrors['whatsAppInfo.name']" />
-                                    </div>
-                                </div>
-                                <div
-                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="text-sm font-semibold text-base-100 block"
-                                            for="email_address"
-                                        >
-                                            Tagline
-                                        </label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <Input
-                                            v-model="whatsAppInfo.tagline"
-                                            type="text"
-                                            placeholder="Need help? Talk to an expert."
-                                        />
-                                        <span
-                                            class="mt-2 inline-block text-xs text-base-70"
-                                        >
-                                        A short and catchy sentence that introduces or highlights the contact person's role or availability, designed to grab attention.
-                                        </span>
-                                        <ValidationError :errors="validationErrors['whatsAppInfo.tagline']" />
-                                    </div>
-                                </div>
-                                <div
-                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="text-sm font-semibold text-base-100 block"
-                                            for="email_address"
-                                        >
-                                            Greeting Message
-                                        </label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <Input
-                                            v-model="whatsAppInfo.initial_message"
-                                            type="text"
-                                            placeholder="Hello, how can I help you?"
-                                        />
-                                        <span
-                                            class="mt-2 inline-block text-xs text-base-70"
-                                        >
-                                        Here you can add the default greetings message for Whatsapp.
-                                        </span>
-                                        <ValidationError :errors="validationErrors['whatsAppInfo.initial_message']" />
-                                    </div>
-                                </div>
-                                <div
-                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="text-sm font-semibold text-base-100 block"
-                                            for="email_address"
-                                        >
-                                            WhatsApp Number
-                                        </label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <Input
-                                            v-model="whatsAppInfo.number"
-                                            type="text"
-                                            placeholder="+1-2345678901"
-                                        />
-                                        <span
-                                            class="mt-2 inline-block text-xs text-base-70"
-                                        >
-                                        Please add the phone number with country code like +1-2345679081
-                                        </span>
-                                        <ValidationError :errors="validationErrors['whatsAppInfo.number']" />
-                                    </div>
-                                </div>
-                                
-                                <div
-                                class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="flex items-center gap-1 text-sm font-semibold text-base-100"
-                                        >
-                                            Make Sticky
-                                            <span
-                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                            >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    class="!z-[99999]"
-                                                    :centerMode="true"
-                                                    :bottomMode="true"
-                                                >
-                                                This feature makes the WhatsApp section sticky along with the pricing widget on your tour page.
-                                                </ToolTip>
-                                            </span>
-                                        </label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <switch-toggle
-                                            v-model="whatsAppInfo.sticky"/>
-                                        <ValidationError :errors="validationErrors['whatsAppInfo.sticky']" />
-                                    </div>
-                                </div>
-                                <div
-                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                >
-                                    <div class="basis-[224px]">
-                                        <label
-                                            class="text-sm font-semibold text-base-100 block"
-                                            for="email_address"
-                                        >
-                                            Photo
-                                        </label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <select-file ref="agentImage" class="!z-[9999999]" @file-selected="selectAgentPhoto" />
-                                        <div v-if="!selectedImage && displayWhatsAppInfo">
-                                            <div
-                                                class="rounded shadow-1 p-4 cursor-pointer text-center border border-base-30 w-full"
-                                                 @click="$refs.agentImage.openDialog()">
-                                                    <span class="inline-block text-center text-primary-100">
-                                                        <UploadSvg />
-                                                    </span>
-                                                <p class="text-sm">
-                                                    <span class="font-semibold text-primary-100">Open Image Gallery</span>
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div v-if="selectedImage && displayWhatsAppInfo" class="flex items-center justify-start gap-3">
-                                            <div class="group">
-                                                <img :src="selectedImage.path" class="rounded-full w-14 h-14 object-cover object-center aspect-square" />
-                                            </div>
-                                            <div class="flex items-center justify-center gap-4">
-                                                <Button @click="$refs.agentImage.openDialog()">
-                                                    Replace
-                                                </Button>
-                                                <Button :danger="true" @click="removeSelectedImage">
-                                                    Delete
-                                                </Button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </template>
-                        <!--end whats app-->
-                        <div class="border-t border-base-30"></div>
-                        <TravelerLogin ref="travelerLoginRef" />
-                        <div class="border-t border-base-30"></div>
-                        <GlobalIncludeExclude ref="includeRef" title="Global Cost Include" type="include" buttonText="Add Cost Inclusion" />
-                        <GlobalIncludeExclude ref="excludeRef" title="Global Cost Exclude" type="exclude" buttonText="Add Cost Exclusion" />
-                        <div class="border-t border-base-30"></div>
-                        <GlobalFaq ref="faqRef" title="Global FAQ" type="faq"  />
-                      
+                        <!-- form settings -->
+                        <FormSettings
+                            ref="formSettingsRef"
+                            :custom-forms="customForms"
+                            :load-editor="loadEditor"
+                            v-model="formSettings"
+                            :validation-errors="validationErrors"
+                            v-if="currentTab.key == 'form-settings'"
+                        />
+                        <!-- display preferences -->
+                        <DisplayPreferences
+                            ref="displayPreferencesRef"
+                            v-model:roundOffDiscount="roundOffDiscount"
+                            v-model:itineraryToggle="itineraryToggle"
+                            v-if="currentTab.key == 'display-preferences'"
+                        />
+                        <!-- whatsapp -->
+                        <WhatsApp
+                            v-model="displayWhatsAppInfo"
+                            v-model:whatsAppInfo="whatsAppInfo"
+                            :validation-errors="validationErrors"
+                            v-if="currentTab.key == 'whatsapp'"
+                        />
+                        <!-- traveler login -->
+                        <TravelerLogin ref="travelerLoginRef" v-if="currentTab.key == 'traveler-login'" />
+                        <!-- global include/exclude -->
+                        <GlobalIncludeExclude ref="includeRef" title="Global Cost Include" type="include" buttonText="Add Cost Inclusion" v-if="currentTab.key == 'global-include-exclude'" />
+                        <GlobalIncludeExclude ref="excludeRef" title="Global Cost Exclude" type="exclude" buttonText="Add Cost Exclusion" v-if="currentTab.key == 'global-include-exclude'" />
+                        <!-- global faq -->
+                        <GlobalFaq ref="faqRef" title="Global FAQ" type="faq" v-if="currentTab.key == 'global-faq'"  />
+                        <!-- save button -->
                         <div class="border-t border-base-30"></div>
                         <Button type="submit" classes="py-[11px] px-6 ">
                             <spinner-svg1

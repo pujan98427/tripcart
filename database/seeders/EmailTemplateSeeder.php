@@ -85,7 +85,7 @@ class EmailTemplateSeeder extends Seeder
                 'type' => 'customer',
                 'name' => 'Review Reminder',
                 'subject' => 'How Was Your Tour? We’d Love Your Feedback!',
-                'body' => "<p>Dear {customer_first_name},</p><p><br></p><p>We hope you had a fantastic time on your recent tour, {tour_name}! Your feedback is very important to us and helps us improve our services.</p><p><br></p><p>Would you mind taking a few moments to share your experience? Your insights will be incredibly valuable to future travellers.</p></p><p><br></p><p>[Leave a Review]</p><p><br></p><p>Thank you for choosing us. We hope to see you again on another adventure soon!</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
+                'body' => "<p>Dear {customer_first_name},</p><p><br></p><p>We hope you had a fantastic time on your recent tour, {tour_name}! Your feedback is very important to us and helps us improve our services.</p><p><br></p><p>Would you mind taking a few moments to share your experience? Your insights will be incredibly valuable to future travelers.</p></p><p><br></p><p>[Leave a Review]</p><p><br></p><p>Thank you for choosing us. We hope to see you again on another adventure soon!</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
                 'is_scheduled' => true,
                 'trigger' => 'booking',
                 'trigger_timing' => 'After Tour End Date',

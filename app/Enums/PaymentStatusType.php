@@ -8,4 +8,5 @@ enum PaymentStatusType: string
     case PENDING = 'pending';
     case COMPLETED = 'completed';
     case CANCELED = 'canceled';
+    case PROCESSING = 'processing';
 }

@@ -95,12 +95,12 @@ class TripFrontController extends Controller
         $currencyCode = $this->redisService->get('currency-code');
 
         if ($trip_url === $seo->trip) {
-            $trip = $this->redisService->get($slug);
+            $trip = $this->redisService->get("tours-$slug");
             if (!$trip) {
                 $trip = Trip::where('agency_id', $agency->id)->whereSlug($slug)->first();
                 if ($trip) {
                     $this->tourCacheService->updateCache($trip);
-                    $trip = $this->redisService->get($slug);
+                    $trip = $this->redisService->get("tours-$slug");
                 } else {
                     abort(404, 'Tour does not exist');
                 }
@@ -119,6 +119,13 @@ class TripFrontController extends Controller
                         $translations = $this->redisService->get('translations');
                     }
                     $breadcrumbSettings = $this->redisService->get("breadcrumb-settings");
+                    if (!$breadcrumbSettings) {
+                        $this->redisService->set("breadcrumb-settings", [
+                            'enabled' => $agency->seo->is_breadcrumb_enabled ?? false,
+                            'separator' => $agency->seo->breadcrumb_separator ?? '/'
+                        ]);
+                        $breadcrumbSettings = $this->redisService->get("breadcrumb-settings");
+                    }
                     $home_page_url = $this->redisService->get("home-page-url");
                     if (!$home_page_url) {
                         $this->redisService->set('home-page-url', $this->useAgencyHomePage($agency));

@@ -295,7 +295,7 @@ class GenerateAgencySitemap extends Command
             'payments',
             'password',
             'livewire',
-            'dOWBouNcen',
+            'system-logs',
             'sanctum',
             'sitemap',
             '_ignition',
