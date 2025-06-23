@@ -276,7 +276,7 @@ watch(currentTab, async (newTab, oldTab) => {
     // Fetch traveler login data when switching to traveler-login tab
     if (newTab.key === "traveler-login" && oldTab?.key !== "traveler-login") {
         await nextTick();
-        await travelerLoginRef.value?.fetchTravelerLogin();
+        travelerLoginRef.value?.fetchTravelerLogin();
     }
 }, { immediate: false });
 </script>
