@@ -1,6 +1,6 @@
 <style>
     
-
+  
     .one-page-nav .active {
         border-color: rgb(var(--primary-color-100));
         color: rgb(var(--primary-color-100));

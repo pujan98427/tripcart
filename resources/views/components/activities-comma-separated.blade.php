@@ -71,17 +71,4 @@
     </script>
 @endpush
 
-@push('styles')
-<style>
-    .animate-item {
-        opacity: 0;
-        transform: translateY(10px);
-        transition: opacity 0.3s ease, transform 0.3s ease;
-    }
 
-    .animate-item.visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
-</style>
-@endpush
