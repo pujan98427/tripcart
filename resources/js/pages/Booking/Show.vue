@@ -1341,7 +1341,7 @@ function ensureArray(obj) {
                                             This booking was marked as <strong class="font-semibold">complete</strong> by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>.
                                         </AlertBox>
                                          
-                                        <AlertBox v-if="booking.is_status_updated && booking.status_updated_at && booking.status_updated_by_user" class="mt-4">
+                                        <AlertBox v-else-if="booking.is_status_updated && booking.status_updated_at && booking.status_updated_by_user" class="mt-4">
                                             This booking was marked as <strong class="lowercase">{{ booking.status }}</strong> by <span class="font-semibold">{{ booking.status_updated_by_user}}</span> on <span class="font-semibold">{{ booking.status_updated_at}}</span>.
                                         </AlertBox>
 
