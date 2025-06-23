@@ -416,7 +416,7 @@ class BookingController extends Controller
         }
 
         $query = Booking::query();
-        $query->with(['trip', 'bookingDate','travellers'])->where("agency_id", userAgency('id'));
+        $query->with(['trip', 'bookingDate','travellers', 'completedPayment'])->where("agency_id", userAgency('id'));
 
         if (!blank($customDateFrom) or !blank($customDateTo)) {
             $query->whereBetween('starts_at', [$customDateFrom, $customDateTo]);
@@ -427,16 +427,17 @@ class BookingController extends Controller
         $query->withCount('travellers')
             ->orderBy('starts_at');
 
-        $bookings = $query->get()->unique(function ($item) {
-            return $item['trip_id'] . $item['bookingDate']['date'] . $item['bookingDate']['time'];
+        // Get all bookings with completed payment
+        $filteredBookings = $query->get()->filter(function ($booking) {
+            // check if booking has completedPayment
+            return $booking->completedPayment !== null;            
         });
 
-        $filteredBookings = $bookings->filter(function ($booking) {
-            // check if booking has completedPayment
-            return $booking->completedPayment()
-                ->exists();
+        // Get unique bookings based on trip_id, date, and time
+        $bookings = $filteredBookings->unique(function ($item) {
+            return $item['trip_id'] . $item['bookingDate']['date'] . $item['bookingDate']['time'];
         });
-        return UpcomingTourResource::collection($filteredBookings);
+        return UpcomingTourResource::collection($bookings);
     }
 
     public function destroy($slug)
