@@ -137,19 +137,20 @@ const navigation = ref([
 
 // link for documentation of payment gateways
 const documentationLinks = ref({
-    "paypal": "https://docs.tripcart.com/article/paypal-payment-gateway",
-    "stripe": "https://docs.tripcart.com/article/stripe-payment-gateway",
-    "cybersource": "https://docs.tripcart.com/article/cybersource-payment-gateway",
-    "nabil_bank": "https://docs.tripcart.com/article/nabil-bank",
-    "authorize_net": "https://docs.tripcart.com/article/authorize-net",
-    "xendit": "https://docs.tripcart.com/docs-category/payment-gateways/",
-    "himalayan_bank": "https://docs.tripcart.com/article/hbl-payment-gateway",
-    "custom_booking_link": "https://docs.tripcart.com/article/custom-booking-link-for-your-tours",
-    "book_now_and_pay_later": "https://docs.tripcart.com/article/book-now-and-pay-later",
-    "global_ime": "https://docs.tripcart.com/docs-category/payment-gateways/",
-    "razor_pay": "https://docs.tripcart.com/article/razorpay-payment-gateway/",
-    "revolut": "https://docs.tripcart.com/docs-category/payment-gateways/",
-    "midtrans": "https://docs.tripcart.com/docs-category/payment-gateways/",
+    "paypal": "paypal-payment-gateway",
+    "stripe": "stripe-payment-gateway",
+    "cybersource": "cybersource-payment-gateway",
+    "nabil_bank": "nabil-bank",
+    "authorize_net": "authorize-net",
+    "xendit": "xendit-payment-gateway/",
+    "himalayan_bank": "hbl-payment-gateway",
+    "custom_booking_link": "custom-booking-link-for-your-tours",
+    "book_now_and_pay_later": "book-now-and-pay-later",
+    "global_ime": "global-ime-payment-gateway/",
+    "razor_pay": "razorpay-payment-gateway/",
+    "revolut": "revolut-payment-gateway/",
+    "midtrans": "midtrans-payment-gateway/",
+    "getnet": "getnet-payment-gateway/",
 });
 
 // Tooltips for the credential fields of Himalayan Bank
@@ -544,7 +545,7 @@ function selectThisImage(image, socialType = null) {
                 <p class="mt-1 text-base-70 text-sm" v-else>
                     You can
                     <a
-                        :href="documentationLinks.hasOwnProperty(gateway.type) && documentationLinks[gateway.type] ? documentationLinks[gateway.type] : 'https://docs.tripcart.com/docs-category/payment-gateways/'"
+                        :href="documentationLinks.hasOwnProperty(gateway.type) && documentationLinks[gateway.type] ? ('https://docs.tripcart.com/article/' + documentationLinks[gateway.type]) : 'https://docs.tripcart.com/docs-category/payment-gateways/'"
                         class="text-primary-100"
                         target="_blank"
                         rel="noopener noreferrer nofollow"

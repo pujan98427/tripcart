@@ -18,7 +18,7 @@ class GetnetPaymentGateway extends Seeder
     public function run(): void
     {
         $payment = [
-            'name' => 'Getnet',
+            'name' => 'Getnet (Chile)',
             'type' => 'getnet',
             'icon' => 'images/payment/getnet.png',
             'payment_label' => 'Credit/Debit Card with Getnet',

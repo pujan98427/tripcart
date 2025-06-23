@@ -1010,7 +1010,7 @@ if (!function_exists('formatCurrency')) {
     {
         $selectedCurrencyKey = sessionID()."-selected-currency";
         $agency = userAgency() ?: agency();
-        $currencySetting = $agency->currencySetting;
+        $currencySetting = $agency ? $agency->currencySetting : null;
 
         $redisService = new ClientRedisService();
         if ($currencySetting && !$currencySetting->display_currency_switcher) {
@@ -1137,7 +1137,7 @@ if (!function_exists('formatUserCurrency')) {
     function formatUserCurrency($amount = null)
     {
         $agency = userAgency() ?: agency();
-        $currencySetting = $agency->currencySetting;
+        $currencySetting = $agency ? $agency->currencySetting : null;
 
         if ($currencySetting) {
             $currency = $currencySetting->currency;
@@ -1277,7 +1277,7 @@ if (!function_exists('getExchangeRate')) {
     {
         $exchangeRate    = 1; // Default to 1 if no exchange rate is found
         $agency          = userAgency() ?: agency();
-        $currencySetting = $agency->currencySetting;
+        $currencySetting = $agency ? $agency->currencySetting : null;
 
         if ($currencySetting) {
             $selectedCurrencyKey = sessionID()."-selected-currency";

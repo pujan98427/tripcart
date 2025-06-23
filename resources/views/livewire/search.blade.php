@@ -1507,47 +1507,48 @@
             document.head.appendChild(script);
         }
 
+        // Mobile filter functionality - runs immediately
+        const filter = {
+            init: function() {
+                const mobileFilterToggle = document.querySelector('.mobile-filter-toggle');
+                const removemMobileFilter = document.querySelector('.remove-mobile-filter');
+
+                if (mobileFilterToggle) {
+                    mobileFilterToggle.addEventListener('click', () => {
+                        this.showMobileFilter(mobileFilterToggle);
+                    });
+                }
+                if (removemMobileFilter) {
+                    removemMobileFilter.addEventListener('click', () => {
+                        this.removeMobileFilter(removemMobileFilter);
+                    });
+                }
+
+                // Add event listener for remove-body-overflow
+                Livewire.on('remove-body-overflow', () => {
+                    document.body.style.overflow = '';
+                });
+            },
+            showMobileFilter: function(mobileFilterToggle) {
+                const mobileFilterContent = mobileFilterToggle.nextElementSibling;
+                mobileFilterContent.classList.remove('translate-x-full');
+                mobileFilterContent.classList.add('translate-x-0');
+                document.body.style.overflow = 'hidden';
+            },
+            removeMobileFilter: function(removemMobileFilter) {
+                const mobileFilterContent = removemMobileFilter.parentElement.closest('.mobile-filter-content');
+                mobileFilterContent.classList.remove('translate-x-0');
+                mobileFilterContent.classList.add('translate-x-full');
+                document.body.style.overflow = '';
+            }
+        };
+
+        // Initialize mobile filter immediately
+        filter.init();
+
         function initializeFilterComponents() {
             // Get URL parameters if they exist
             const params = getUrlParams();
-
-            // Mobile filter functionality
-            const filter = {
-                init: function() {
-                    const mobileFilterToggle = document.querySelector('.mobile-filter-toggle');
-                    const removemMobileFilter = document.querySelector('.remove-mobile-filter');
-
-                    if (mobileFilterToggle) {
-                        mobileFilterToggle.addEventListener('click', () => {
-                            this.showMobileFilter(mobileFilterToggle);
-                        });
-                    }
-                    if (removemMobileFilter) {
-                        removemMobileFilter.addEventListener('click', () => {
-                            this.removeMobileFilter(removemMobileFilter);
-                        });
-                    }
-
-                    // Add event listener for remove-body-overflow
-                    Livewire.on('remove-body-overflow', () => {
-                        document.body.style.overflow = '';
-                    });
-                },
-                showMobileFilter: function(mobileFilterToggle) {
-                    const mobileFilterContent = mobileFilterToggle.nextElementSibling;
-                    mobileFilterContent.classList.remove('translate-x-full');
-                    mobileFilterContent.classList.add('translate-x-0');
-                    document.body.style.overflow = 'hidden';
-                },
-                removeMobileFilter: function(removemMobileFilter) {
-                    // const mobileFilterContent = removemMobileFilter.parentElement.closest('.mobile-filter-content');
-                    // mobileFilterContent.classList.remove('translate-x-0');
-                    // mobileFilterContent.classList.add('translate-x-full');
-                    // document.body.style.overflow = '';
-                }
-            };
-
-            filter.init();
 
             try {
                 // Initialize Duration Sliders
@@ -1627,8 +1628,6 @@
                 }
                 Livewire.dispatch('clear-filters');
             };
-
-
 
             // Scroll to top functionality
             Livewire.on('scroll-to-top', () => {
