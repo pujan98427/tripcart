@@ -202,7 +202,7 @@ async function fetchReusableBlocks() {
 
         <aside-menu />
         <main class="pl-[282px] bg-white min-h-full">
-            <section class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[92px] bg-white mx-auto">
+            <section class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[80px] bg-white mx-auto">
                 <div class="">
                     <div class="flex items-center justify-between">
                         <h2

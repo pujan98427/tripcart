@@ -124,7 +124,7 @@ onBeforeMount(async () => {
                         </div>
                     </div>
                 </div>
-                <div class="max-w-[1139px] pl-8 pr-16 laptop-md:pr-[92px] py-6 bg-white mx-auto">
+                <div class="max-w-[1139px] pl-8 pr-16 laptop-md:pr-[80px] py-6 bg-white mx-auto">
                     <form @submit.prevent="createCoupon">
                         <div
                             class="border-b border-base-20 pb-6 mb-8 space-y-6"
