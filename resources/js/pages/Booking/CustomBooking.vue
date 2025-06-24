@@ -250,7 +250,7 @@ const toggleDeleteModal = (id) => {
                                         <th
                                             class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                         >
-                                            Trip Name
+                                            Tour Name
                                         </th>
 
                                         <th

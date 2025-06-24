@@ -60,7 +60,7 @@ onMounted(async () => {
                     </div>
                     <div class="border-t border-base-30 my-2"></div>
                     <div class="mt-6">
-                        <div class="border-b border-base-30 mb-6">
+                        <div class="border-b border-base-30 ">
                             <nav
                                 aria-label="Tabs"
                                 class="-mb-px flex space-x-3"

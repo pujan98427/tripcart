@@ -89,7 +89,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="space-y-5 max-w-[1139px] mx-auto p-8 pr-16 laptop-md:pr-[92px]">
+    <div class="space-y-5 max-w-[1139px] mx-auto pl-8 pr-16 laptop-md:pr-[92px]">
         <div class="flex flex-col tablet-md:flex-row gap-2 tablet-md:gap-8">
             <div
                 class="max-w-[280px] flex-shrink w-full inline-flex items-center gap-1.5"
