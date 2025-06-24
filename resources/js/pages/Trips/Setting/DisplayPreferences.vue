@@ -47,10 +47,8 @@ watch(itineraryToggle, (newValue) => {
 
 // Ensure initial values are set correctly
 onMounted(async () => {
-
-    
     // Try to fetch data from API first
-    await fetchDisplayPreferences();
+    // await fetchDisplayPreferences();
     
     
     // Emit the final values
