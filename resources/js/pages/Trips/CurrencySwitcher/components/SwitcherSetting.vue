@@ -113,7 +113,7 @@ onMounted(() => {
 
 <template>
     <div class="space-y-5">
-        <div class="max-w-[1139px] mx-auto px-8">
+        <div class="max-w-[1139px] mx-auto px-8 pr-16 laptop-md:pr-[92px]">
             <AlertBox class="mb-5">
                 Set up multiple currency options so customers can view prices in
                 their local currency.

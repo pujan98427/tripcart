@@ -14,6 +14,7 @@ import {
     saveDisplayPreferences,
     getTourHighlights,
     saveTourHighlights,
+    getTravelerLoginSettings,
 } from "@/services/trip";
 import List from "@editorjs/list";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
@@ -51,6 +52,11 @@ const whatsAppInfo = ref({
     number: "",
     sticky: false,
     photo: null
+});
+
+const travelerLoginData = ref({
+    detail_title: "Traveler Login",
+    detail_description: "Please log in if you've already made a booking. Your login details were emailed to you after your booking was confirmed.",
 });
 
 const validationErrors = ref({
@@ -221,6 +227,14 @@ onMounted(async () => {
     await fetchInquiryForm();
 });
 
+const loadedTabs = ref({
+    "tour-highlights": true, // Already loaded in onMounted
+    "form-settings": true,   // Already loaded in onMounted
+    "display-preferences": false,
+    "whatsapp": false,
+    "traveler-login": false
+});
+
 const currentTab = ref({
     label: "Tour Highlights",
     key: "tour-highlights",
@@ -260,23 +274,37 @@ async function fetchWhatsAppData() {
     }
 }
 
-watch(currentTab, async (newTab, oldTab) => {
-    // Only fetch display preferences when switching to that tab and it wasn't the previous tab
-    if (newTab.key === "display-preferences" && oldTab?.key !== "display-preferences") {
+async function fetchTravelerLoginData() {
+    try {
+        const response = await getTravelerLoginSettings();
+        if (response) {
+            travelerLoginData.value.detail_title = response.data.data.title ?? travelerLoginData.value.detail_title;
+            travelerLoginData.value.detail_description = response.data.data.description ?? travelerLoginData.value.detail_description;
+        }
+    } catch (e) {
+        console.error("Error fetching traveler login data:", e);
+    }
+}
+
+watch(currentTab, async (newTab) => {
+    // Only fetch display preferences when switching to that tab and it wasn't loaded before
+    if (newTab.key === "display-preferences" && !loadedTabs.value["display-preferences"]) {
         await nextTick();
         await displayPreferencesRef.value?.fetchDisplayPreferences();
+        loadedTabs.value["display-preferences"] = true;
     }
     
-    // Fetch WhatsApp data when switching to WhatsApp tab
-    if (newTab.key === "whatsapp" && oldTab?.key !== "whatsapp") {
+    // Fetch WhatsApp data when switching to WhatsApp tab and it wasn't loaded before
+    if (newTab.key === "whatsapp" && !loadedTabs.value["whatsapp"]) {
         await nextTick();
         await fetchWhatsAppData();
+        loadedTabs.value["whatsapp"] = true;
     }
 
-    // Fetch traveler login data when switching to traveler-login tab
-    if (newTab.key === "traveler-login" && oldTab?.key !== "traveler-login") {
-        await nextTick();
-        travelerLoginRef.value?.fetchTravelerLogin();
+    // Fetch traveler login data when switching to traveler-login tab and it wasn't loaded before
+    if (newTab.key === "traveler-login" && !loadedTabs.value["traveler-login"]) {
+        await fetchTravelerLoginData();
+        loadedTabs.value["traveler-login"] = true;
     }
 }, { immediate: false });
 </script>
@@ -363,7 +391,11 @@ watch(currentTab, async (newTab, oldTab) => {
                             v-if="currentTab.key == 'whatsapp'"
                         />
                         <!-- traveler login -->
-                        <TravelerLogin ref="travelerLoginRef" v-if="currentTab.key == 'traveler-login'" />
+                        <TravelerLogin 
+                            ref="travelerLoginRef" 
+                            v-if="currentTab.key == 'traveler-login'" 
+                            v-model:traveler-login-data="travelerLoginData" 
+                        />
                         <!-- global include/exclude -->
                         <GlobalIncludeExclude ref="includeRef" title="Global Cost Include" type="include" buttonText="Add Cost Inclusion" v-if="currentTab.key == 'global-include-exclude'" />
                         <GlobalIncludeExclude ref="excludeRef" title="Global Cost Exclude" type="exclude" buttonText="Add Cost Exclusion" v-if="currentTab.key == 'global-include-exclude'" />

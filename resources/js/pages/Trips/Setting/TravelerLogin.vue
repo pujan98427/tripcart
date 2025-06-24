@@ -1,15 +1,25 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import Input from "@/components/Input.vue";
 import Subdued from "@/components/Subdued.vue";
 import { createToaster } from "@/toast";
 import ValidationError from "@/components/ValidationError.vue";
-import { getTravelerLoginSettings, saveTravelerLoginSettings } from "@/services/trip";
+import { saveTravelerLoginSettings } from "@/services/trip";
+
+const props = defineProps({
+    travelerLoginData: {
+        type: Object,
+        required: true
+    }
+});
+
+const emit = defineEmits(["update:travelerLoginData"]);
+
 const toast = createToaster();
 
 const travelerLogin = ref({
-    detail_title: "Traveler Login",
-    detail_description: "Please log in if you've already made a booking. Your login details were emailed to you after your booking was confirmed.",
+    detail_title: props.travelerLoginData.detail_title,
+    detail_description: props.travelerLoginData.detail_description,
 });
 
 const travelerLoginErrors = ref({
@@ -17,18 +27,16 @@ const travelerLoginErrors = ref({
     description: [],
 });
 
-async function fetchTravelerLogin() {
-    try {
-        const response = await getTravelerLoginSettings();
-        if (response) {
-          
-            travelerLogin.value.detail_title = response.data.data.title ?? travelerLogin.value.detail_title;
-            travelerLogin.value.detail_description = response.data.data.description ?? travelerLogin.value.detail_description;
-        }
-    } catch (e) {
-        console.error("Error fetching traveler login data:", e);
-    }
-}
+// Watch for changes in the form and emit them to parent
+watch(travelerLogin, (newValue) => {
+    emit("update:travelerLoginData", newValue);
+}, { deep: true });
+
+// Watch for changes in props and update local form
+watch(() => props.travelerLoginData, (newValue) => {
+    travelerLogin.value.detail_title = newValue.detail_title;
+    travelerLogin.value.detail_description = newValue.detail_description;
+}, { deep: true });
 
 async function saveTravelerLogin() {
     const data = {
@@ -55,7 +63,6 @@ async function saveTravelerLogin() {
 // Expose methods and data that parent component might need
 defineExpose({
     saveTravelerLogin,
-    fetchTravelerLogin,
     travelerLogin,
     travelerLoginErrors
 });

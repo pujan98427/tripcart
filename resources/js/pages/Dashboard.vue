@@ -650,7 +650,7 @@ function closeModal(){
                                                 <th
                                                     class="px-6 py-3 text-base-70 font-medium text-sm text-left"
                                                 >
-                                                    Trip Name
+                                                    Tour Name
                                                 </th>
                                                 <th
                                                     class="px-6 py-3 text-base-70 font-medium text-sm text-left"
@@ -841,7 +841,7 @@ function closeModal(){
                                                 <th
                                                     class="px-6 py-3 text-base-70 font-medium text-sm text-left"
                                                 >
-                                                    Trip Name
+                                                    Tour Name
                                                 </th>
                                                 <th
                                                     class="px-6 py-3 text-base-70 font-medium text-sm text-left"
