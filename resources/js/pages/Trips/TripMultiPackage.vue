@@ -141,7 +141,29 @@ watch(
     { immediate: true }
 );
 
-
+// Watch for min_pax changes and sync with first discount
+watch(
+    () => tourPackages.value,
+    (newTourPackages) => {
+        if (newTourPackages && newTourPackages.length > 0) {
+            newTourPackages.forEach((tourPackage, packageIndex) => {
+                tourPackage.priceCategories.forEach((priceCategory, categoryIndex) => {
+                    // Watch for min_pax changes in each price category
+                    watch(
+                        () => priceCategory.min_pax,
+                        (newMinPax) => {
+                            if (priceCategory.is_group_discount_enabled) {
+                                syncFirstDiscountWithMinPax(packageIndex, categoryIndex);
+                            }
+                        },
+                        { deep: true }
+                    );
+                });
+            });
+        }
+    },
+    { deep: true, immediate: true }
+);
 
 onMounted(async () => {
     await fetchPackages();
@@ -308,7 +330,7 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
     if (maxInput) {
         // Set min constraint - allow max to be equal to min
         if (discountIndex === 0) {
-            maxInput.min = "1"; // First discount min is 1, so max can be 1
+            maxInput.min = String(priceCategory.min_pax ?? 1); // First discount min is min_pax, so max can be min_pax
         } else {
             maxInput.min = String(currentMinValue);
         }
@@ -326,8 +348,8 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
 
     // Auto-set min field when max is added
     if (currentMaxValue && !currentMinValue) {
-        priceCategory.group_discounts[discountIndex].min_person = discountIndex === 0 ? 1 :
-            (discountIndex > 0 ? Number(priceCategory.group_discounts[discountIndex - 1].max_person) + 1 : 1);
+        priceCategory.group_discounts[discountIndex].min_person = discountIndex === 0 ? (priceCategory.min_pax ?? 1) :
+            (discountIndex > 0 ? Number(priceCategory.group_discounts[discountIndex - 1].max_person) + 1 : priceCategory.min_pax ?? 1);
     }
 
     if (priceMaxPax !== 0) {
@@ -339,7 +361,7 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
     }
 
     if (discountIndex === 0) {
-        priceCategory.group_discounts[discountIndex].min_person = 1;
+        priceCategory.group_discounts[discountIndex].min_person = priceCategory.min_pax ?? 1;
         if (priceCategory.group_discounts.length === 1) {
             priceCategory.group_discounts.push({
                 min_person: currentMaxValue + 1,
@@ -422,6 +444,17 @@ function populateDiscountField(packageIndex: number, categoryIndex: number): voi
     }
 }
 
+// Sync first discount min_person value with min_pax
+function syncFirstDiscountWithMinPax(packageIndex: number, categoryIndex: number): void {
+    const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
+    if (priceCategory.group_discounts.length > 0) {
+        // Update the first discount's min_person value to match min_pax
+        priceCategory.group_discounts[0].min_person = priceCategory.min_pax ?? 1;
+        
+    
+    }
+}
+
 function removeGroupDiscount(packageIndex: number, categoryIndex: number, discountIndex: number): void {
     const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
 
@@ -434,7 +467,7 @@ function removeGroupDiscount(packageIndex: number, categoryIndex: number, discou
 
     priceCategory.group_discounts.forEach((discount, index) => {
         if (index === 0) {
-            discount.min_person = 1;
+            discount.min_person = priceCategory.min_pax ?? 1;
         } else {
             discount.min_person = parseInt(priceCategory.group_discounts[index - 1].max_person) + 1;
         }
@@ -742,7 +775,7 @@ defineExpose({
                                             class="!z-[99999]"
                                             :center-mode="true"
                                             :bottom-mode="true"
-                                        >Set the minimum and maximum number of participants required to book this tour. If there’s no minimum needed, just leave the fields blank or enter 0.</ToolTip
+                                        >Set the minimum and maximum number of participants required to book this tour. If there's no minimum needed, just leave the fields blank or enter 0.</ToolTip
                                         >
                                     </span>
                                         </div>
@@ -759,6 +792,10 @@ defineExpose({
                                                     placeholder="0"
                                                     min="0"
                                                     class="max-w-[152px] mt-1.5"
+                                                    @update:model-value="
+                                                        priceCategory.is_group_discount_enabled && 
+                                                        syncFirstDiscountWithMinPax(packageIndex, categoryIndex)
+                                                    "
                                                 />
                                                 <ValidationError
                                                     :errors="props.priceError[`packages.${packageIndex}.priceCategories.${categoryIndex}.min_pax`]"

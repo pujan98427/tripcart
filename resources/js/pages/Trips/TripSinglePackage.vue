@@ -88,6 +88,28 @@ watch(
     { immediate: true },
 );
 
+// Watch for minPax changes and sync with first discount
+watch(
+    () => pricing.value,
+    (newPricing) => {
+        if (newPricing && newPricing.length > 0) {
+            newPricing.forEach((price, index) => {
+                // Watch for minPax changes in each price object
+                watch(
+                    () => price.minPax,
+                    (newMinPax) => {
+                        if (price.groupDiscountEnabled && price.groupDiscountType === 'group_range_discount') {
+                            syncFirstDiscountWithMinPax(index);
+                        }
+                    },
+                    { deep: true }
+                );
+            });
+        }
+    },
+    { deep: true, immediate: true }
+);
+
 /**
  * Pricing
  */
@@ -296,7 +318,7 @@ function updateDiscounts(
     ) as HTMLInputElement;
     if (maxInput) {
         // Set min constraint - allow max to be equal to min
-        maxInput.min = discountIndex === 0 ? "1" : String(currentMinValue);
+        maxInput.min = discountIndex === 0 ? String(pricing.value[pricingIndex].minPax ?? 1) : String(currentMinValue);
 
         // Set max constraint only if there's a limit
         if (priceMaxPax !== 0) {
@@ -319,14 +341,14 @@ function updateDiscounts(
     if (currentMaxValue && !currentMinValue) {
         pricing.value[pricingIndex].discounts[discountIndex].min =
             discountIndex === 0
-                ? 1
+                ? pricing.value[pricingIndex].minPax ?? 1
                 : Number(discountIndex) > 0
                   ? Number(
                         pricing.value[pricingIndex].discounts[
                             Number(discountIndex) - 1
                         ].max,
                     ) + 1
-                  : 1;
+                  : pricing.value[pricingIndex].minPax ?? 1;
     }
 
     // Handle max pax limit
@@ -362,7 +384,7 @@ function updateDiscounts(
 
     // Handle first discount case
     if (discountIndex === 0) {
-        pricing.value[pricingIndex].discounts[discountIndex].min = 1;
+        pricing.value[pricingIndex].discounts[discountIndex].min = pricing.value[pricingIndex].minPax ?? 1;
 
         if (pricing.value[pricingIndex].discounts.length === 1) {
             addNewDiscount();
@@ -456,6 +478,16 @@ function populateDiscountField(pricingIndex: number): void {
             group_size: 1,
             amount: pricing.value[pricingIndex].sellingPrice,
         });
+    }
+}
+
+// Sync first discount min value with minPax
+function syncFirstDiscountWithMinPax(pricingIndex: number): void {
+    const price = pricing.value[pricingIndex];
+    if (price.discounts.length > 0) {
+        // Update the first discount's min value to match minPax
+        price.discounts[0].min = price.minPax ?? 1;
+
     }
 }
 
@@ -674,7 +706,7 @@ defineExpose({
                                                     >Set the minimum and maximum
                                                     number of participants
                                                     required to book this tour.
-                                                    If there’s no minimum
+                                                    If there's no minimum
                                                     needed, just leave the
                                                     fields blank or enter
                                                     0.</ToolTip
@@ -698,6 +730,11 @@ defineExpose({
                                                 v-model.number="price.minPax"
                                                 v-optimistic
                                                 v-numericOnly
+                                                @update:model-value="
+                                                    price.groupDiscountEnabled && 
+                                                    price.groupDiscountType === 'group_range_discount' && 
+                                                    syncFirstDiscountWithMinPax(index)
+                                                "
                                             />
                                         </div>
                                         <div class="">
