@@ -14,6 +14,7 @@ class PaymentStagingPriceSeeder extends Seeder
     {
         //Publishable key pk_test_51QMjCEKxjqwIuBDwRI7MyRCG3UwQ5iLHKqIkfD8kNJSOFC1lHKhfoq8rk8l0NTWpxrJsybNkY38HxOcbb4tZ505i00CVNxRWvb
         //Secret key sk_test_51QMjCEKxjqwIuBDwRctLwA0K2D1XGIhgHXjNCI7Nk9omNIZQspNXrkcA7qUh9RVub3ZGoHpiJOPgNSRMC1GgxDok00ls8achpn
+        // webhooks whsec_vzluILVQsGfjAyiWu5a6eXrUBk8wtIZQ
         $plans =
             [
                 [
