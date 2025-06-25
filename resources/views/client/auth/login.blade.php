@@ -54,7 +54,7 @@
                         </label>
                     </div>
                     <div class="inputField inline-flex items-center">
-                        <span class="inline-flex items-center">
+                        <span class="inline-flex items-center relative">
                             <input
                                 class="hidden simple-checkbox"
                                 type="checkbox"
@@ -66,6 +66,15 @@
                                 for="remember-me"
                                 class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-20))] cursor-pointer w-5 h-5"
                             ></label>
+                            <span
+                            class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
+                        >
+                            <x-svgs.EyeSvg
+                                class="stroke-base-50 w-5"
+                               
+                            />
+                            <x-svgs.EyeOffSvg class="stroke-base-50 w-5"  />
+                        </span>
                         </span>
                         <label
                             for="remember-me"
