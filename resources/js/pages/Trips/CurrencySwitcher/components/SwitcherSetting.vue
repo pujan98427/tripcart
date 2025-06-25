@@ -113,7 +113,7 @@ onMounted(() => {
 
 <template>
     <div class="space-y-5">
-        <div class="max-w-[1139px] mx-auto px-8 pr-16 laptop-md:pr-[92px]">
+        <div class="max-w-[1139px] mx-auto px-8 pr-16 laptop-md:pr-[80px]">
             <AlertBox class="mb-5">
                 Set up multiple currency options so customers can view prices in
                 their local currency.
@@ -149,7 +149,7 @@ onMounted(() => {
             </div>
         </div>
         <div v-if="agencyCurrency.display_currency_switcher">
-            <div class="px-8 max-w-[1139px] mx-auto">
+            <div class="px-8 max-w-[1139px] mx-auto pr-16 laptop-md:pr-[80px]">
                 <div
                     class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg"
                 >
@@ -371,7 +371,7 @@ onMounted(() => {
                 </div>
             </div>
             <div class="border-t border-base-20 mt-7 mb-8"></div>
-            <div class="space-y-5 max-w-[1139px] mx-auto px-8">
+            <div class="space-y-5 max-w-[1139px] mx-auto px-8 pr-16 laptop-md:pr-[80px]">
                 <AlertBox v-if="(agencyCurrency.exchange_rate_base_currency_id != null) && (agencyCurrency.exchange_rate_base_currency_id != agencyCurrency.currency_id)">Since you have updated the default currency, please click on the "Update Rates" button to refresh the currency conversion values.</AlertBox>
 
                 <div class="flex items-center justify-between flex-wrap gap-4">

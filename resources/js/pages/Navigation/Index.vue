@@ -44,7 +44,7 @@ async function deleteNavigation(slug){
         <Header />
             <AsideMenu />
             <main class="pl-[282px] bg-white min-h-full overflow-hidden">
-            <section class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[92px] bg-white mx-auto">
+            <section class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[80px] bg-white mx-auto">
               
                     <h2 class="text-3xl">Navigation</h2>
                     <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
