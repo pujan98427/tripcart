@@ -428,7 +428,7 @@ const fetchBookingFee = async (): void => {
                             class="border-t border-base-30 mb-8 mt-4 "
                         ></div>
                     </div>
-                    <div class="max-w-[1139px] mx-auto  pl-8 pr-16 laptop-md:pr-[92px]">
+                    <div class="max-w-[1139px] mx-auto  pl-8 pr-16 laptop-md:pr-[80px]">
                         <div class="flex flex-col xl:flex-row   gap-8">
                             <div class="flex-1">
                              

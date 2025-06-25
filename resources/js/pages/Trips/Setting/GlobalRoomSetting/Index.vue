@@ -136,7 +136,7 @@ const cancelDelete = (): void => {
         <aside-menu />
         <main class="pl-[282px] bg-white min-h-full overflow-hidden">
             <section class="relative">
-                <div class="max-w-[1139px] w-full mx-auto p-8 pr-16 laptop-md:pr-[92px]">
+                <div class="max-w-[1139px] w-full mx-auto p-8 pr-16 laptop-md:pr-[80px]">
                     <div class="">
                         <div class="flex items-center justify-between">
                             <h2 class="text-3xl text-base-90">Accommodation</h2>

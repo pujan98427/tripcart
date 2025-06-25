@@ -260,7 +260,7 @@ function selectThisImage(image, socialType = null) {
             <AsideMenu />
             <section class="pl-[282px]">
                 <div
-                    class="max-w-[1139px] p-8  pr-16 laptop-md:pr-[92px] pb-[220px] relative bg-white mx-auto"
+                    class="max-w-[1139px] p-8  pr-16 laptop-md:pr-[80px] pb-[220px] relative bg-white mx-auto"
                 >
                     <div class="flex justify-between items-center mb-6">
                         <!-- <h1 class="text-3xl">{{ currentIntegration.label }}</h1> -->

@@ -90,7 +90,7 @@ const updateFeatureStatus = (section, value) => {
         <main class="">
             <AsideMenu />
             <section class="pl-[282px] overflow-hidden">
-                <div class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[92px] bg-white mx-auto">
+                <div class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[80px] bg-white mx-auto">
                     <div class="">
                         <h2 class="text-3xl text-base-90">Tools</h2>
 

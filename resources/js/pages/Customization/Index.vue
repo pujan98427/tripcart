@@ -114,7 +114,7 @@ onBeforeMount(async () => {
             <AsideMenu />
             <section class="pl-[282px]">
                 <div class="py-8">
-                    <div class="max-w-[1200px] pl-8 pr-16 laptop-md:pr-[92px] mx-auto">
+                    <div class="max-w-[1200px] pl-8 pr-16 laptop-md:pr-[80px] mx-auto">
                         <h1 class="text-3xl text-base-90">Customization</h1>
                         <Subdued>
                             Select from one of 7 banner layouts for your tour pages. The layout you choose will apply to all tour pages.
@@ -122,7 +122,7 @@ onBeforeMount(async () => {
                     </div>
                     <div class="border-t border-base-30 my-6"></div>
 
-                    <div class="max-w-[1200px] mx-auto pl-8 pr-16 laptop-md:pr-[92px]">
+                    <div class="max-w-[1200px] mx-auto pl-8 pr-16 laptop-md:pr-[80px]">
                         <h2 class="text-xl text-base-90 mb-3">Tour Banner</h2>
                         <ArticleLoader v-if="loader" />
                         <div class="grid grid-cols-4 gap-5">
