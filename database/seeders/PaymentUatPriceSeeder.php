@@ -26,8 +26,8 @@ class PaymentUatPriceSeeder extends Seeder
                 ],
                 [
                     'title' => 'Accelerate',
-                    'monthly_price_key' => 'price_1RdmSVHa43Vx8a4k6jADmJZi',
-                    'annual_price_key' => 'price_1R2SodKxjqwIuBDwjhbngnTb',
+                    'monthly_price_key' => 'price_1RdmSFHa43Vx8a4kx9kkwhJi',
+                    'annual_price_key' => 'price_1RdmSVHa43Vx8a4k6jADmJZi',
                     'monthly_charge' => '79',
                     'annual_charge' => '59'
                 ],
