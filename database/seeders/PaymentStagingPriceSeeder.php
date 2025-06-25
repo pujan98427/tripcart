@@ -5,13 +5,15 @@ namespace Database\Seeders;
 use App\Models\PaymentPlan;
 use Illuminate\Database\Seeder;
 
-class PaymentNewPriceSeeder extends Seeder
+class PaymentStagingPriceSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
+        //Publishable key pk_test_51QMjCEKxjqwIuBDwRI7MyRCG3UwQ5iLHKqIkfD8kNJSOFC1lHKhfoq8rk8l0NTWpxrJsybNkY38HxOcbb4tZ505i00CVNxRWvb
+        //Secret key sk_test_51QMjCEKxjqwIuBDwRctLwA0K2D1XGIhgHXjNCI7Nk9omNIZQspNXrkcA7qUh9RVub3ZGoHpiJOPgNSRMC1GgxDok00ls8achpn
         $plans =
             [
                 [
