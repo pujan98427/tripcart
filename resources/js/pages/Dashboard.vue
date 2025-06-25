@@ -152,7 +152,7 @@ function closeModal(){
         <main class="flex h-full relative">
             <AsideMenu />
             <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
-                <div class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[92px] mx-auto">
+                <div class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[80px] mx-auto">
                     <transition
                         enter-active-class="transition ease-out duration-100"
                         enter-from-class="transform opacity-0 scale-95"

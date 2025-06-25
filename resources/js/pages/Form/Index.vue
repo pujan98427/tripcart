@@ -121,7 +121,7 @@ const searchForm = useDebounceFn((event) => { fetchFormData(); },500,{ maxWait: 
         <Header />
         <AsideMenu />
         <main class="pl-[282px] bg-white min-h-full overflow-hidden">
-            <section class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[92px] bg-white mx-auto">
+            <section class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[80px] bg-white mx-auto">
                 <div class="flex items-center justify-between">
                     <h2 class="text-3xl">All Forms</h2>
 
