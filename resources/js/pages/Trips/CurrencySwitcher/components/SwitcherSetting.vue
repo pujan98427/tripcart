@@ -29,7 +29,7 @@ const tooltips = ref({
         "Choose how many decimal places to show in prices (e.g., 999 or 999.99).",
     decimalRound: "Round the currency switcher to the nearest whole number.",
     geolocate:
-        "Show prices in the visitor’s local currency (e.g., USD for Americans, EUR for Europeans).",
+        "Enable to automatically switch currency based on the visitor's location (e.g., Yen for Japanese visitors, EUR for European visitors).",
     autoUpdateRates:
         "Keep exchange rates accurate with automatic daily updates.",
 });
