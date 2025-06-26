@@ -109,7 +109,7 @@ class TripController extends Controller
 
         $validatedData = $request->validated();
 
-        // Create redirection if the slug is changed and update menu if slug or menu is changed
+        // Create redirection if the slug is changed and update menu if slug or name is changed
         if ($trip && !$trip->initial_factory && ($trip->slug !== $validatedData['slug'] || $trip->name !== $validatedData['name'])) {
             ContentRouteUpdateService::handle($trip, $validatedData, 'tour', 'trip');
         }

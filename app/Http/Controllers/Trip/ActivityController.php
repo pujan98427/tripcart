@@ -99,7 +99,7 @@ class ActivityController extends Controller
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple activities']]], 422);
         }
 
-        // Create redirection if the slug is changed
+        // Create redirection if the slug is changed and update menu if slug or name is changed
         if ($activity && ($activity->slug !== $validatedData['slug'] || $activity->name !== $validatedData['name'])) {
             ContentRouteUpdateService::handle($activity, $validatedData, 'activities', 'activity');
         }

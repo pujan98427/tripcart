@@ -77,7 +77,7 @@ class DestinationController extends Controller
         $validatedData['agency_id'] = $agency->id;
         $destination                = TripDestination::whereSlug($slug)->where('agency_id', $agency->id)->first();
 
-        // Create redirection if the slug is changed
+        // Create redirection if the slug is changed and update menu if slug or name is changed
         if ($destination && ($destination->slug !== $validatedData['slug'] || $destination->name !== $validatedData['name'])) {
             ContentRouteUpdateService::handle($destination, $validatedData, 'destination', 'destination');
         }
