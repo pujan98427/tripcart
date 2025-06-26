@@ -58,6 +58,13 @@ class TripItinerary extends Model
         return $this->hasMany(TripItineraryInfo::class);
     }
 
+    public function itineraryInfos()
+    {
+        return $this->belongsToMany(TripItineraryInfo::class, 'trip_itinerary_infos', 'trip_itinerary_id', 'itinerary_info_id')
+            ->withPivot('value')
+            ->withTimestamps();
+    }
+
     public function altitudeChart(): HasOne
     {
         return $this->hasOne(TourAltitudeChart::class);
