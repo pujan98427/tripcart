@@ -43,9 +43,17 @@
                 @endforeach
             @endif
             @php
+                // Always place Lead Traveler (index 0) at the top
                 $loopTravelerData = $travellers;
                 if(!(bool)$formData['additional_traveler_enabled']){
                     $loopTravelerData = $travellers?[$travellers[0]]:[];
+                } else {
+                    // If there are more than one traveller, ensure lead is first
+                    if (is_array($loopTravelerData) && count($loopTravelerData) > 1) {
+                        $lead = $loopTravelerData[0];
+                        $others = array_slice($loopTravelerData, 1);
+                        $loopTravelerData = array_merge([$lead], $others);
+                    }
                 }
             @endphp
             @foreach ($loopTravelerData as $traveller_index => $traveller)
