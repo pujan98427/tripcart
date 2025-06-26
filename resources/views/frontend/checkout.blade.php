@@ -63,10 +63,10 @@
                                 class="bg-[rgb(var(--primary-color-100))] text-tc_sm align-middle text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
-                            {{ $translations['Travellers'] }}
+                            {{ $translations['Travelers'] }}
                             <span class="text-alert-red hidden error-element text-[14px] font-normal  items-start my-2 scroll-mt-12" id="traveller-count-error">
                                     <span
-                                        class="error-message-label">{{ $translations['Please select at least 1 traveller.'] }}</span>
+                                        class="error-message-label">{{ $translations['Please select at least 1 traveler.'] }}</span>
                                 </span>
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
@@ -117,7 +117,7 @@
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
-                            {{ $translations['Add Traveller Details'] }}
+                            {{ $translations['Add Traveler Details'] }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         @if($travellerFormElements['custom_checkout_enabled'])

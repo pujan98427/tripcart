@@ -39,7 +39,7 @@ onMounted(async () => {
         <AsideMenu />
         <main class="pl-[282px] bg-white">
             <section class="bg-white">
-                <div class="max-w-[1139px] mx-auto p-8 pr-16 laptop-md:pr-[92px] pt-8">
+                <div class="max-w-[1139px] mx-auto p-8 pr-16 laptop-md:pr-[80px] pt-8">
                     <div class="flex items-center justify-between">
                         <h2 class="text-3xl text-base-90 leading-[1.5]">Currency Setting</h2>
                         <div
@@ -60,7 +60,7 @@ onMounted(async () => {
                     </div>
                     <div class="border-t border-base-30 my-2"></div>
                     <div class="mt-6">
-                        <div class="border-b border-base-30 mb-6">
+                        <div class="border-b border-base-30 ">
                             <nav
                                 aria-label="Tabs"
                                 class="-mb-px flex space-x-3"

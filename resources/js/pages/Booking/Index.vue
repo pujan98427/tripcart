@@ -33,6 +33,7 @@ const statusList = [
     { name: "Completed", value: "completed" },
     { name: "Pending", value: "pending" },
     { name: "Partial Paid", value: "partial_paid" },
+    { name: "Processing", value: "processing" },
 ];
 const checkedBookings = ref([]);
 const showDeleteModal = ref(false);
@@ -184,7 +185,7 @@ const addNewBooking = () => {
         <main>
             <AsideMenu />
             <section class="pl-[282px]">
-                <div class="max-w-[1139px] p-8  pr-16 laptop-md:pr-[92px] bg-white mx-auto">
+                <div class="max-w-[1139px] p-8  pr-16 laptop-md:pr-[80px] bg-white mx-auto">
                     <div class=" mb-6">
                         <div class="flex justify-between items-center gap-4">
                             <h1 class="text-3xl">Booking Reports</h1>
@@ -270,19 +271,19 @@ const addNewBooking = () => {
                                     <th
                                         class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                     >
-                                        Lead Traveller Name
+                                        Lead Traveler Name
                                     </th>
 
                                     <th
                                         class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                     >
-                                        Trip Name
+                                        Tour Name
                                     </th>
 
                                     <th
                                         class="px-6 py-3 text-base-70 font-medium text-sm text-center"
                                     >
-                                        Travellers
+                                        Travelers
                                     </th>
                                     <th
                                         class="px-6 py-3 text-base-70 font-medium text-sm"
@@ -381,10 +382,10 @@ const addNewBooking = () => {
                                             <span
                                                 class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
                                                 :class="
-                                                    booking.status ===
-                                                    'Completed'
+                                                    booking.status.toLowerCase() ===
+                                                    'completed'
                                                         ? 'text-alert-green bg-[#E6F5EE]'
-                                                        : (booking.status === 'Pending' ? 'text-alert-red bg-alert-red/10' : 'text-alert-yellow bg-[#FEEFEE]')
+                                                        : (booking.status.toLowerCase() === 'pending' ? 'text-alert-red bg-alert-red/10' : 'text-alert-yellow bg-[#FEEFEE]')
                                                 "
                                             >
                                                 {{ booking.status }}

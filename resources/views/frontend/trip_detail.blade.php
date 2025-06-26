@@ -98,6 +98,12 @@
             const observer = new IntersectionObserver(
                 ([entry]) => {
                     isSticky = ! entry.isIntersecting
+                    // Toggle class on body element
+                    if (isSticky) {
+                        document.body.classList.add('sticky-nav-enabled')
+                    } else {
+                        document.body.classList.remove('sticky-nav-enabled')
+                    }
                 },
                 {
                     threshold: 1,
@@ -940,11 +946,11 @@
         @endif
 
         <div
-            class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
+            class="pointer-events-none fixed inset-y-0 single-activity-booking-widget right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-200"
             x-cloak
             :class="toggleDate ? '' : 'translate-x-full'"
         >
-            <div class="max-w-[485px] w-screen pointer-events-auto">
+            <div class="max-w-[485px] w-screen pointer-events-auto single-activity-booking-widget-container">
                 <div
                     x-data="initializeData({{ json_encode($priceCategories) }})"
                     @counter-event-changed.window="validateAvailability($event.detail)"
@@ -953,7 +959,7 @@
                     class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto"
                 >
                     <div
-                        class="flex items-center px-8 py-4 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
+                        class="flex items-center mt-0 single-activity-booking-widget-header transition-all ease-in-out duration-300 px-8 py-4 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
                     >
                         <h2 class="text-tc_2xl filter-title">
                             {{ $translations["Booking"] }}
@@ -1117,7 +1123,7 @@
                                                         <strong
                                                             class="font-medium traveller-count"
                                                         >
-                                                            {{ $translations["No. of Travellers"] }}
+                                                            {{ $translations["No. of Travelers"] }}
                                                         </strong>
                                                         <strong
                                                             class="font-medium price-per-person"
@@ -1228,7 +1234,7 @@
                                 <x-svgs.ErrorSvg />
                             </span>
                             <span class="error-message-label">
-                                {{ $translations["Please select at least 1 traveller."] }}
+                                {{ $translations["Please select at least 1 traveler."] }}
                             </span>
                         </span>
                         <div class="border-t border-base-30 mt-4 pt-4"></div>

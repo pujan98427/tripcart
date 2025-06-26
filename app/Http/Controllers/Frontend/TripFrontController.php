@@ -95,12 +95,12 @@ class TripFrontController extends Controller
         $currencyCode = $this->redisService->get('currency-code');
 
         if ($trip_url === $seo->trip) {
-            $trip = $this->redisService->get($slug);
+            $trip = $this->redisService->get("tours-$slug");
             if (!$trip) {
                 $trip = Trip::where('agency_id', $agency->id)->whereSlug($slug)->first();
                 if ($trip) {
                     $this->tourCacheService->updateCache($trip);
-                    $trip = $this->redisService->get($slug);
+                    $trip = $this->redisService->get("tours-$slug");
                 } else {
                     abort(404, 'Tour does not exist');
                 }

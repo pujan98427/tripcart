@@ -164,7 +164,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                             <div class="">
                                 <h2 class="text-xl text-base-90">Add New Add-ons</h2>
                                 <subdued>
-                                    Add one or more of this add-on. Traveller will be
+                                    Add one or more of this add-on. Traveler will be
                                     able to select one of the option.
                                 </subdued>
                             </div>

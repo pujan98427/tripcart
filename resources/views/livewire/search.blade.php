@@ -75,11 +75,11 @@
             --}}
             {{-- @endif --}}
         </div>
-        <div class="lg:max-w-[1352px] lg:px-4 lg:mx-auto">
+        <div class="lg:max-w-[1352px] lg:px-4 lg:mx-auto trip-search-container">
             <div class="mt-6 flex flex-col lg:flex-row gap-10">
-                <div class="flex-[0_0_313px] hidden min-[1201px]:block mb-8 md:mb-12">
+                <div class="flex-[0_0_313px] hidden min-[1201px]:block mb-8 md:mb-12 trip-search-filter">
                     <div
-                        class="rounded-[32px] px-6 py-8 border border-[rgb(var(--base-color-20))] shadow-6 sticky top-3">
+                        class="rounded-[32px] px-6 py-8 border border-[rgb(var(--base-color-20))] shadow-6 filter-bar">
                         <div class="flex justify-between items-center">
                             <strong class="text-tc_xl font-semibold filter-title text-[rgb(var(--base-color-100))]">
                                 {{ $translations['Sort & Filter'] }}
@@ -106,7 +106,7 @@
                             activeDuration: {{ $isDurationAvailable }},
                         }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                x-on:click="activeDuration = !activeDuration">
+                                x-on:click="activeDuration = !activeDuration; $nextTick(() => checkFilterBarHeight())">
                                 <strong
                                     class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Duration'] }}</strong>
                                 <span
@@ -154,7 +154,7 @@
 
                         <div class="filter-item" x-data="{ activeDate: {{ $isDateAvailable }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                x-on:click="activeDate = !activeDate">
+                                x-on:click="activeDate = !activeDate; $nextTick(() => checkFilterBarHeight())">
                                 <strong
                                     class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Dates'] }}</strong>
                                 <span
@@ -204,7 +204,7 @@
 
                         <div class="filter-item" x-data="{ activePrice: {{ $isPriceAvailable }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                x-on:click="activePrice = !activePrice">
+                                x-on:click="activePrice = !activePrice; $nextTick(() => checkFilterBarHeight())">
                                 <strong
                                     class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Price'] }}</strong>
                                 <span
@@ -256,7 +256,7 @@
                             activeDestination: {{ $isDestinationAvailable }},
                         }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                x-on:click="activeDestination = !activeDestination">
+                                x-on:click="activeDestination = !activeDestination; $nextTick(() => checkFilterBarHeight())">
                                 <strong
                                     class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Destination'] }}</strong>
                                 <span
@@ -336,7 +336,7 @@
                             activeActivities: {{ $isActivityAvailable }},
                         }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                x-on:click="activeActivities = !activeActivities">
+                                x-on:click="activeActivities = !activeActivities; $nextTick(() => checkFilterBarHeight())">
                                 <strong
                                     class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Activities'] }}</strong>
                                 <span
@@ -428,7 +428,7 @@
                         @endphp
                         <div class="filter-item" x-data="{ activeDifficulty: {{ $isDifficultyAvailable }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                x-on:click="activeDifficulty = !activeDifficulty">
+                                x-on:click="activeDifficulty = !activeDifficulty; $nextTick(() => checkFilterBarHeight())">
                                 <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                     {{ $translations['Difficulty Level'] }}
                                 </strong>
@@ -479,7 +479,7 @@
                         @endphp
                         <div class="filter-item" x-data="{ activeCustomFilter: {{ $isCustomFilterAvailable }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                x-on:click="activeCustomFilter = !activeCustomFilter">
+                                x-on:click="activeCustomFilter = !activeCustomFilter; $nextTick(() => checkFilterBarHeight())">
                                 <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                     {{ $customFilter['title'] }}
                                 </strong>
@@ -528,8 +528,8 @@
                     </div>
                 </div>
 
-                <div class="w-full mb-8 md:mb-12">
-                    <div class="max-[1200px]:px-4">
+                <div class="w-full mb-8 md:mb-12 trip-search-results">
+                    <div class="max-[1200px]:px-4 trip-search-results-header">
                         <div class="flex items-center gap-6 justify-between">
 
 
@@ -590,7 +590,7 @@
                                         <div
                                             class="bg-[rgb(var(--white-color))] pb-9 px-5 shadow-xl h-full small-scroll overflow-y-auto">
                                             <div
-                                                class="flex items-center pt-9 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]">
+                                                class="flex items-center pt-6 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]">
                                                 <button
                                                     class="text-[rgb(var(--base-color-50))] remove-mobile-filter hover:[rgb(var(--primary-color-100))]">
                                                     <x-svgs.CrossSvg />
@@ -620,7 +620,7 @@
                                                 activeDuration: {{ $isDurationAvailable }},
                                             }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                                    x-on:click="activeDuration = !activeDuration">
+                                                    x-on:click="activeDuration = !activeDuration; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Duration'] }}
@@ -672,7 +672,7 @@
 
                                             <div class="filter-item" x-data="{ activePrice: {{ $isPriceAvailable }} }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                                    x-on:click="activePrice = !activePrice">
+                                                    x-on:click="activePrice = !activePrice; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Price'] }}
@@ -722,7 +722,7 @@
                                                 activeDestination: {{ $isDestinationAvailable }},
                                             }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                                    x-on:click="activeDestination = !activeDestination">
+                                                    x-on:click="activeDestination = !activeDestination; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Destination'] }}
@@ -813,7 +813,7 @@
                                                 activeActivities: {{ $isActivityAvailable }},
                                             }">
                                                 <div class="flex items-center justify-between cursor-pointer"
-                                                    x-on:click="activeActivities = !activeActivities">
+                                                    x-on:click="activeActivities = !activeActivities; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Activities'] }}
@@ -869,7 +869,7 @@
                                                 activeDate: {{ $isDepartureDateAvailable }},
                                             }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                                    x-on:click="activeDate = !activeDate">
+                                                    x-on:click="activeDate = !activeDate; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Dates'] }}
@@ -913,7 +913,7 @@
                                             @endphp
                                             <div class="filter-item" x-data="{ activeDifficulty: {{ $isDifficultyAvailable }} }" x-cloak>
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                                    x-on:click="activeDifficulty = !activeDifficulty">
+                                                    x-on:click="activeDifficulty = !activeDifficulty; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Difficulty Level'] }}
@@ -963,7 +963,7 @@
                                             @endphp
                                             <div class="filter-item" x-data="{ activeCustomFilter: {{ $isCustomFilterAvailable }} }" x-cloak>
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                                    x-on:click="activeCustomFilter = !activeCustomFilter">
+                                                    x-on:click="activeCustomFilter = !activeCustomFilter; $nextTick(() => checkFilterBarHeight())">
                                                     <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $customFilter['title'] }}
                                                     </strong>
@@ -1423,6 +1423,41 @@
     (function() {
         let isInitialized = false;
         const roundOffDiscount = parseInt("{{ $roundOffDiscount }}");
+        
+        // Add function to check filter bar height
+        function checkFilterBarHeight() {
+            const filterBar = document.querySelector('.filter-bar');
+            if (filterBar) {
+                // Get the actual height including margins and padding
+                const filterBarHeight = filterBar.getBoundingClientRect().height;
+                const windowHeight = window.innerHeight;
+                
+                // Add a small buffer (20px) to prevent edge cases
+                if (filterBarHeight + 20 < windowHeight) {
+                    filterBar.classList.add('sticky', 'top-3');
+                } else {
+                    filterBar.classList.remove('sticky', 'top-3');
+                }
+            }
+        }
+
+        // Make checkFilterBarHeight available globally
+        window.checkFilterBarHeight = function() {
+            // Wait for transitions to complete (300ms is the transition duration)
+            setTimeout(checkFilterBarHeight, 300);
+        };
+
+        // Check on load and resize
+        window.addEventListener('load', () => {
+            // Wait for all content to load
+            setTimeout(checkFilterBarHeight, 500);
+        });
+        window.addEventListener('resize', () => {
+            // Debounce resize event
+            clearTimeout(window.resizeTimeout);
+            window.resizeTimeout = setTimeout(checkFilterBarHeight, 100);
+        });
+
         window.calculateSavingPercentage = function(firstPrice, SecondPrice) {
             if (firstPrice && SecondPrice) {
                 if (roundOffDiscount === 1) {
@@ -1472,47 +1507,48 @@
             document.head.appendChild(script);
         }
 
+        // Mobile filter functionality - runs immediately
+        const filter = {
+            init: function() {
+                const mobileFilterToggle = document.querySelector('.mobile-filter-toggle');
+                const removemMobileFilter = document.querySelector('.remove-mobile-filter');
+
+                if (mobileFilterToggle) {
+                    mobileFilterToggle.addEventListener('click', () => {
+                        this.showMobileFilter(mobileFilterToggle);
+                    });
+                }
+                if (removemMobileFilter) {
+                    removemMobileFilter.addEventListener('click', () => {
+                        this.removeMobileFilter(removemMobileFilter);
+                    });
+                }
+
+                // Add event listener for remove-body-overflow
+                Livewire.on('remove-body-overflow', () => {
+                    document.body.style.overflow = '';
+                });
+            },
+            showMobileFilter: function(mobileFilterToggle) {
+                const mobileFilterContent = mobileFilterToggle.nextElementSibling;
+                mobileFilterContent.classList.remove('translate-x-full');
+                mobileFilterContent.classList.add('translate-x-0');
+                document.body.style.overflow = 'hidden';
+            },
+            removeMobileFilter: function(removemMobileFilter) {
+                const mobileFilterContent = removemMobileFilter.parentElement.closest('.mobile-filter-content');
+                mobileFilterContent.classList.remove('translate-x-0');
+                mobileFilterContent.classList.add('translate-x-full');
+                document.body.style.overflow = '';
+            }
+        };
+
+        // Initialize mobile filter immediately
+        filter.init();
+
         function initializeFilterComponents() {
             // Get URL parameters if they exist
             const params = getUrlParams();
-
-            // Mobile filter functionality
-            const filter = {
-                init: function() {
-                    const mobileFilterToggle = document.querySelector('.mobile-filter-toggle');
-                    const removemMobileFilter = document.querySelector('.remove-mobile-filter');
-
-                    if (mobileFilterToggle) {
-                        mobileFilterToggle.addEventListener('click', () => {
-                            this.showMobileFilter(mobileFilterToggle);
-                        });
-                    }
-                    if (removemMobileFilter) {
-                        removemMobileFilter.addEventListener('click', () => {
-                            this.removeMobileFilter(removemMobileFilter);
-                        });
-                    }
-
-                    // Add event listener for remove-body-overflow
-                    Livewire.on('remove-body-overflow', () => {
-                        document.body.style.overflow = '';
-                    });
-                },
-                showMobileFilter: function(mobileFilterToggle) {
-                    const mobileFilterContent = mobileFilterToggle.nextElementSibling;
-                    mobileFilterContent.classList.remove('translate-x-full');
-                    mobileFilterContent.classList.add('translate-x-0');
-                    document.body.style.overflow = 'hidden';
-                },
-                removeMobileFilter: function(removemMobileFilter) {
-                    const mobileFilterContent = removemMobileFilter.parentElement.closest('.mobile-filter-content');
-                    mobileFilterContent.classList.remove('translate-x-0');
-                    mobileFilterContent.classList.add('translate-x-full');
-                    document.body.style.overflow = '';
-                }
-            };
-
-            filter.init();
 
             try {
                 // Initialize Duration Sliders
@@ -1592,8 +1628,6 @@
                 }
                 Livewire.dispatch('clear-filters');
             };
-
-
 
             // Scroll to top functionality
             Livewire.on('scroll-to-top', () => {

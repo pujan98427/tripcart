@@ -41,7 +41,7 @@ class TripCacheService extends BaseCacheService
             if ($tourDetails) {
                 try{
                     $trip = (new TripResource($tourDetails))->resolve();
-                    $this->redisService->set($tour->slug, $trip);
+                    $this->redisService->set("tours-$tour->slug", $trip);
                     $this->tripMinMaxPrice($tourDetails->agency_id);
                     $this->nextDepartures($tourDetails);
                     $this->separateRelations($tourDetails);
@@ -243,7 +243,7 @@ class TripCacheService extends BaseCacheService
             $show_review = $tour['show_review'] ?? $tour->show_review;
             $tripReviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
                 $query->where('trip_id', $trip_id);
-            })->whereIn('type', $reviewTypes)->get();
+            })->whereIn('type', $reviewTypes)->orderBy('review_time', 'desc')->get();
             $show_google_review = $review->show_google_review;
             $show_tripadvisor_review = $review->show_tripadvisor_review;
             $show_trustpilot_review = $review->show_trustpilot_review;
@@ -252,27 +252,27 @@ class TripCacheService extends BaseCacheService
                     if ((bool) $review->show_tripadvisor_review) {
                         $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
                             $query->where('trip_id', $trip_id);
-                        })->where('type', 'tripadvisor')->get();
+                        })->where('type', 'tripadvisor')->orderBy('review_time', 'desc')->get();
                     }
                     if ((bool) $review->show_google_review) {
                         $google_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
                             $query->where('trip_id', $trip_id);
-                        })->where('type', 'google')->get();
+                        })->where('type', 'google')->orderBy('review_time', 'desc')->get();
                     }
                     if ((bool) $review->show_trustpilot_review) {
                         $trustpilot_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->whereHas('trips', function ($query) use ($trip_id) {
                             $query->where('trip_id', $trip_id);
-                        })->where('type', 'trustpilot')->get();
+                        })->where('type', 'trustpilot')->orderBy('review_time', 'desc')->get();
                     }
                 }else{
                     if ((bool) $review->show_tripadvisor_review) {
-                        $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'tripadvisor')->get();
+                        $tripadvisor_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'tripadvisor')->orderBy('review_time', 'desc')->get();
                     }
                     if ((bool) $review->show_google_review) {
-                        $google_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'google')->get();
+                        $google_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'google')->orderBy('review_time', 'desc')->get();
                     }
                     if ((bool) $review->show_trustpilot_review) {
-                        $trustpilot_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'trustpilot')->get();
+                        $trustpilot_reviews = RatingReview::where('agency_id', $agency->id)->where('disable_review', false)->with('images')->where('type', 'trustpilot')->orderBy('review_time', 'desc')->get();
                     }
                 }
 
@@ -425,7 +425,7 @@ class TripCacheService extends BaseCacheService
 
     public function resetCache($tour): void
     {
-        $this->redisService->delete($tour->slug);
+        $this->redisService->delete("tours-$tour->slug");
         $this->redisService->delete("$tour->slug-seo-setting");
         $this->redisService->delete("$tour->slug-seo-social-setting");
         $this->redisService->delete("$tour->slug-faqs");

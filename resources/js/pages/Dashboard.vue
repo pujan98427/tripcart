@@ -152,7 +152,7 @@ function closeModal(){
         <main class="flex h-full relative">
             <AsideMenu />
             <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
-                <div class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[92px] mx-auto">
+                <div class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[80px] mx-auto">
                     <transition
                         enter-active-class="transition ease-out duration-100"
                         enter-from-class="transform opacity-0 scale-95"
@@ -645,12 +645,12 @@ function closeModal(){
                                                 <th
                                                     class="px-6 py-3 whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                                 >
-                                                    Lead Traveller
+                                                    Lead Traveler
                                                 </th>
                                                 <th
                                                     class="px-6 py-3 text-base-70 font-medium text-sm text-left"
                                                 >
-                                                    Trip Name
+                                                    Tour Name
                                                 </th>
                                                 <th
                                                     class="px-6 py-3 text-base-70 font-medium text-sm text-left"
@@ -660,7 +660,7 @@ function closeModal(){
                                                 <th
                                                     class="px-6 py-3 text-base-70 font-medium text-sm"
                                                 >
-                                                    Travellers
+                                                    Travelers
                                                 </th>
 
                                                 <th
@@ -836,12 +836,12 @@ function closeModal(){
                                                 <th
                                                     class="px-6 py-3 whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                                 >
-                                                    Lead Traveller
+                                                    Lead Traveler
                                                 </th>
                                                 <th
                                                     class="px-6 py-3 text-base-70 font-medium text-sm text-left"
                                                 >
-                                                    Trip Name
+                                                    Tour Name
                                                 </th>
                                                 <th
                                                     class="px-6 py-3 text-base-70 font-medium text-sm text-left"
@@ -851,7 +851,7 @@ function closeModal(){
                                                 <th
                                                     class="px-6 py-3 text-base-70 font-medium text-sm"
                                                 >
-                                                    Travellers
+                                                    Travelers
                                                 </th>
 
                                                 <th

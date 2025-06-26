@@ -413,7 +413,7 @@ function ensureArray(obj) {
             <section class=" pl-[282px] ">
                 <div class="bg-white pb-6">
                     <div class="pt-6 bg-white sticky top-[60px] z-20">
-                        <div class=" max-w-[1139px] pl-8 pr-16 laptop-md:pr-[92px] mx-auto flex items-center justify-between gap-4">
+                        <div class=" max-w-[1139px] pl-8 pr-16 laptop-md:pr-[80px] mx-auto flex items-center justify-between gap-4">
                             <div class="flex items-center">
                                 <router-link
                                     :to="{ name: 'booking-report' }"
@@ -468,7 +468,7 @@ function ensureArray(obj) {
                             class="border-t border-base-30 mb-8 mt-6 "
                         ></div>
                     </div>
-                    <div class="max-w-[1139px] mx-auto  pl-8 pr-16 laptop-md:pr-[92px]">
+                    <div class="max-w-[1139px] mx-auto  pl-8 pr-16 laptop-md:pr-[80px]">
                         <div class="flex flex-wrap  gap-8">
                             <div class="flex-1">
                                 <h3 class="text-xl mb-6">
@@ -573,7 +573,7 @@ function ensureArray(obj) {
                                             <label
                                                 for="name"
                                                 class="text-base-90 text-sm font-medium"
-                                            >No. of Travellers</label
+                                            >No. of Travelers</label
                                             >
                                             <div class="relative mt-1.5">
                                                 <Input
@@ -582,7 +582,7 @@ function ensureArray(obj) {
                                                     v-model="
                                                         booking.travelers.total
                                                     "
-                                                    placeholder="No. of Travellers"
+                                                    placeholder="No. of Travelers"
                                                     readonly
                                                 />
                                                 <span
@@ -595,7 +595,7 @@ function ensureArray(obj) {
                                             <label
                                                 for="name"
                                                 class="text-base-90 text-sm font-medium"
-                                            >Price Per Traveller</label
+                                            >Price Per Traveler</label
                                             >
                                             <div class="flex mt-1.5">
                                                 <div
@@ -623,7 +623,7 @@ function ensureArray(obj) {
                                 <!-- Traveller(s) Details -->
 
                                 <div class="mt-12" v-if="isDynamicTraveller">
-                                    <h3 class="text-xl">Traveller(s) Details</h3>
+                                    <h3 class="text-xl">Traveler(s) Details</h3>
                                     <div class="border-b border-base-30 mt-4 mb-6"></div>
                                     <div class="space-y-6">
                                        
@@ -631,22 +631,22 @@ function ensureArray(obj) {
                                             
                                             <div class="space-y-6">
                                                 <h4 class="mt-6 text-lg">
-                                                    Traveller {{ index + 1 }}
+                                                    Traveler {{ index + 1 }}
                                                     <template v-if="!traveller.is_newly_added">
-                                                        {{ index === 0 ? "(Lead Traveller)" : (traveller.category ? `(${traveller.category})` : '') }}
+                                                        {{ index === 0 ? "(Lead Traveler)" : (traveller.category ? `(${traveller.category})` : '') }}
                                                     </template>
                                                 </h4>
                                                 <div class="space-y-6">
                                                     <template v-for="(row, rowIndex) in traveller.additional_info" :key="`traveller-row-${index}-${rowIndex}`">
                                                        <div class="">
                                                            <div v-if="row.groupLabel" >
-                                                               <label class="font-semibold">
+                                                               <label class="font-semibold block mb-3">
                                                                    {{ row.groupLabel }} <span class="text-alert-red">*</span>
                                                                </label>
                                                            </div>
                                                            <div class="flex gap-4 items-center ">
                                                                <template v-for="(column, columnIndex) in row.columns" :key="`traveller-column-${index}-${rowIndex}-${columnIndex}`">
-                                                                   <div v-for="(field, fieldIndex) in column.fields" :key="fieldIndex" :class="field.class || 'flex-1'">
+                                                                   <div v-for="(field, fieldIndex) in column.fields" :key="fieldIndex" class="flex-1" :class="field.class">
                                                                        <label class="font-semibold block mb-3" v-if="field.label">
                                                                            {{ field.label }} <span  v-if="field.required" class="text-alert-red">*</span>
                                                                        </label>
@@ -660,11 +660,27 @@ function ensureArray(obj) {
                                                                                :label="field.options.label"
                                                                                :reduce="option => option.value"
                                                                                :disabled="!editable"
+                                                                               :clearable="false"
                                                                            >
                                                                                <template #no-options>
                                                                                    <span>{{ field.placeholder }}</span>
                                                                                </template>
                                                                            </v-select>
+                                                                       </template>
+                                                                       <template v-else-if="field.type === 'paragraph' ">
+                                                                        <div class="paragraph-wrapper">
+                                                                            <component :is="'style'">
+                                                                                .paragraph-wrapper {
+                                                                                    --paragraphFontSize:{{ field.fontSize }}px;
+                                                                                    --paragraphtextColor:{{field.textColor}};
+                                                                                }
+                                                                                
+                                                                            </component>
+                                                                            <p :style="{
+                                                                                fontSize: field.fontSize,
+                                                                                color: field.textColor
+                                                                            }" class="text-[--paragraphtextColor] [font-size:var(--paragraphFontSize)]">{{ field.description }}</p>
+                                                                        </div>
                                                                        </template>
            
                                                                        <!-- Text Field -->
@@ -843,7 +859,7 @@ function ensureArray(obj) {
                                     </div>
                                 </div>
                                 <div class="mt-12" v-else>
-                                    <h3 class="text-xl">Traveller(s) Details</h3>
+                                    <h3 class="text-xl">Traveler(s) Details</h3>
                                     <div
                                         class="border-b border-base-30 mt-4 mb-6"
                                     ></div>
@@ -853,10 +869,10 @@ function ensureArray(obj) {
                                                 .travelers.list"
                                         >
                                             <h4 class="mt-6 text-lg">
-                                                Traveller {{ index + 1 }}
+                                                Traveler {{ index + 1 }}
                                                 <template
                                                     v-if="!traveller.is_newly_added"
-                                                >{{ index == 0 ? "(Lead Traveller)" : (traveller.category ? `(${traveller.category})` : '') }}</template>
+                                                >{{ index == 0 ? "(Lead Traveler)" : (traveller.category ? `(${traveller.category})` : '') }}</template>
                                             </h4>
                                             <div class="">
                                                 <label class="font-semibold">
@@ -1337,14 +1353,15 @@ function ensureArray(obj) {
                                         <AlertBox v-if="booking.travelers.price_per_traveller && booking.date.booked" class="mt-4">
                                             This booking was manually added on <span class="font-semibold">{{ booking.date.booked}}</span>.
                                         </AlertBox>
-                                        <AlertBox v-else-if="booking.manually_completed" class="mt-4">
+                                        
+                                        <AlertBox v-else-if="booking.is_status_updated && booking.status_updated_at && booking.status_updated_by_user" class="mt-4">
+                                            This booking was marked as <strong class="lowercase">{{ booking.status }}</strong> by <span class="font-semibold">{{ booking.status_updated_by_user}}</span> on <span class="font-semibold">{{ booking.status_updated_at}}</span>.
+                                        </AlertBox>
+                                        
+                                        <AlertBox v-else-if="booking.manually_completed && booking.manually_completed_at && booking.manually_completed_by_user" class="mt-4">
                                             This booking was marked as <strong class="font-semibold">complete</strong> by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>.
                                         </AlertBox>
                                          
-                                        <AlertBox v-if="booking.is_status_updated && booking.status_updated_at && booking.status_updated_by_user" class="mt-4">
-                                            This booking was marked as <strong class="lowercase">{{ booking.status }}</strong> by <span class="font-semibold">{{ booking.status_updated_by_user}}</span> on <span class="font-semibold">{{ booking.status_updated_at}}</span>.
-                                        </AlertBox>
-
                                         <div class="space-y-4 mt-12" v-if="booking.customer_note">
                                             <label class="font-semibold text-xl"
                                             >Special Requests/Comments
@@ -1453,7 +1470,7 @@ function ensureArray(obj) {
                                                     class="flex text-sm justify-between gap-3"
                                                 >
                                                     <label class="basis-[135px] text-base-70">
-                                                        No. of Travellers:
+                                                        No. of Travelers:
                                                     </label>
                                                     <strong class="flex-1 text-right">
                                                         {{
@@ -1497,7 +1514,7 @@ function ensureArray(obj) {
                                                     class="flex text-sm justify-between gap-3"
                                                 >
                                                     <label class="basis-[135px] text-base-70"
-                                                    >No. of Travellers:</label
+                                                    >No. of Travelers:</label
                                                     >
                                                     <strong class="flex-1 text-right">
                                                         {{
@@ -1518,7 +1535,7 @@ function ensureArray(obj) {
                                             <div>
                                                 <p class="text-base-100">
                                                     <label class="text-sm block font-semibold">
-                                                        Traveller(s):
+                                                        Traveler(s):
                                                     </label>
                                                     <div
                                                         v-if="booking.travelers.price_per_traveller"

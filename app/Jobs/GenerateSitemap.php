@@ -188,7 +188,11 @@ class GenerateSitemap implements ShouldQueue
             'robots',
             'generate-thumbnail',
             'generate-missing-thumbnail',
-            'cron'
+            'cron',
+            'webhook',
+            'stripe',
+            'horizon',
+            'test'
         ];
 
         if (!in_array('GET', $methods)) {

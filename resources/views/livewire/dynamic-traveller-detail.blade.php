@@ -58,10 +58,10 @@
 
                 <div class="space-y-4 md:space-y-6" wire:key="traveller-{{ $traveller_index }}">
                     <h4 class="text-tc_lg traveller-title inline-flex items-center gap-2">
-                        {{ $translations["Traveller"] }} {{ $loop->iteration }}
+                        {{ $translations["Traveler"] }} {{ $loop->iteration }}
                         <span>
                             @if ($traveller_index === 0)
-                                ({{ $translations["Lead Traveller"] }})
+                                ({{ $translations["Lead Traveler"] }})
                             @else
                                 ({{ $traveller == "Adult" ? $translations["Adult"] : ($traveller == "Child" ? $translations["Child"] : $traveller) }})
                             @endif
@@ -122,10 +122,19 @@
                                              @if ($field["type"]=="tel")
                                                 @php
                                                     $fieldName = "person[{$traveller_index}][" . (array_key_exists("name", $field) ? $field["name"] : 'text') . "]";
+                                                    $phoneNumber = $oldData["person"][$traveller_index][array_key_exists("name", $field) ? $field["name"] : 'text'] ?? "";
+                                                    $phoneNumberExp = explode(" ", $phoneNumber);
+                                                    if (count($phoneNumberExp) == 1) {
+                                                        $countryCode = "";
+                                                        $phoneNumber = $phoneNumberExp[0];
+                                                    } else {
+                                                        $countryCode = $phoneNumberExp[0] ?? "";
+                                                        $phoneNumber = $phoneNumberExp[1] ?? "";
+                                                    }
                                                 @endphp
                                                 <div class="flex items-center ">
-                                                    <input type="text" id="country-code-{{ $fieldName }}" class="rounded-l border-r-0 shadow-1 max-w-[80px]  h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] focus:border-r-2 remove-spin-button transition-all duration-300 placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4 {{ $field["class"] ?? "" }}" placeholder="+1" field-name="{{ $fieldName }}" oninput="phoneNumberChange(this)"/>
-                                                    <input type="number" id="phone-number-{{ $fieldName }}" class="rounded-r shadow-1 input-field-{{ $field["type"] }} h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] remove-spin-button placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4 {{ $field["class"] ?? "" }}" 
+                                                    <input type="text" value="{{ $countryCode }}" id="country-code-{{ $fieldName }}" class="rounded-l border-r-0 shadow-1 max-w-[80px]  h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] focus:border-r-2 remove-spin-button transition-all duration-300 placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4 {{ $field["class"] ?? "" }}" placeholder="+1" field-name="{{ $fieldName }}" oninput="phoneNumberChange(this)"/>
+                                                    <input type="number" value="{{ $phoneNumber }}" id="phone-number-{{ $fieldName }}" class="rounded-r shadow-1 input-field-{{ $field["type"] }} h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] remove-spin-button placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4 {{ $field["class"] ?? "" }}" 
                                                     placeholder="1234567890"
                                                     field-name="{{ $fieldName }}" oninput="phoneNumberChange(this)"/>
                                                     <input

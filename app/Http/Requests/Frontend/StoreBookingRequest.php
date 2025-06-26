@@ -211,7 +211,7 @@ class StoreBookingRequest extends FormRequest
 
             $type = $tripRoomSettings?->first()?->trip->type;
             if (is_null(request('trip_rooms')) && count($tripRoomSettings) > 0 && $type != "single day") {
-                $validator->after(fn($validator) => $validator->errors()->add('accommodation', 'Please select accommodations for all the travellers.'));
+                $validator->after(fn($validator) => $validator->errors()->add('accommodation', 'Please select accommodations for all the travelers.'));
                 return;
             }
 
@@ -227,7 +227,7 @@ class StoreBookingRequest extends FormRequest
 
                 $validator->after(function ($validator) use ($totalTravellers, $roomSelectedTraveller) {
                     if ($totalTravellers != $roomSelectedTraveller) {
-                        $validator->errors()->add('accommodation', 'Please select room for all the travellers.');
+                        $validator->errors()->add('accommodation', 'Please select room for all the travelers.');
                     }
                 });
             }

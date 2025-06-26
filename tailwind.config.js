@@ -107,6 +107,7 @@ module.exports = {
             },
 
             screens: {
+                "xs-md": "480px",
                 "md": "769px",
                 "tablet-md": "992px",
                 "tablet-lg": "1200px",

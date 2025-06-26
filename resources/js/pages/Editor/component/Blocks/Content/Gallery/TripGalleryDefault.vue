@@ -21,7 +21,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                     <p
                         class="mt-2 md:mt-4 text-center md:text-left lg:text-xl font-medium text-base-60"
                     >
-                        Photos by the amazing travellers
+                        Photos by the amazing travelers
                     </p>
                 </div>
 

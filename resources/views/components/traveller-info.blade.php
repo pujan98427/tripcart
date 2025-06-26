@@ -8,11 +8,11 @@
     <h2
         class="text-tc_lg my-6 px-4 py-2.5 rounded-lg bg-[rgb(var(--base-color-10))]"
     >
-        {{ $translations["Traveller"] }}
+        {{ $translations["Traveler"] }}
         {{ $index + 1 }}
 
         @if (isset($traveller->email) || $index === 0)
-            ({{ $translations["Lead Traveller"] }})
+            ({{ $translations["Lead Traveler"] }})
         @elseif (isset($traveller->category) && isset($traveller->category->label))
             ({{ $traveller->category->label == "Adult" ? $translations["Adult"] : ($traveller->category->label == "Child" ? $translations["Child"] : $traveller->category->label) }})
         @endif

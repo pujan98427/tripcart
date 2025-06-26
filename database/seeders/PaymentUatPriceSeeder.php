@@ -5,33 +5,36 @@ namespace Database\Seeders;
 use App\Models\PaymentPlan;
 use Illuminate\Database\Seeder;
 
-class PaymentNewPriceSeeder extends Seeder
+class PaymentUatPriceSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
+        //Publishable key pk_test_a4JbwryRs4YgNcczBonog7ql005CaYESkm
+        //Secret key sk_test_lCAJZLg1E4V0z53wBx9PmwCA00ls8043zo
+        // webhooks we_1RdnFDHa43Vx8a4kfYqvE1Q3
         $plans =
             [
                 [
                     'title' => 'Growth',
-                    'monthly_price_key' => 'price_1R2SlAKxjqwIuBDwMT8C99tz',
-                    'annual_price_key' => 'price_1R2SmaKxjqwIuBDw6I7Wmmnp',
+                    'monthly_price_key' => 'price_1RdmSzHa43Vx8a4k4U4DD9d3',
+                    'annual_price_key' => 'price_1RdmTDHa43Vx8a4kUQWxzTSM',
                     'monthly_charge' => '39',
                     'annual_charge' => '29'
                 ],
                 [
                     'title' => 'Accelerate',
-                    'monthly_price_key' => 'price_1R2SlvKxjqwIuBDwdQLCuIie',
-                    'annual_price_key' => 'price_1R2SodKxjqwIuBDwjhbngnTb',
+                    'monthly_price_key' => 'price_1RdmSFHa43Vx8a4kx9kkwhJi',
+                    'annual_price_key' => 'price_1RdmSVHa43Vx8a4k6jADmJZi',
                     'monthly_charge' => '79',
                     'annual_charge' => '59'
                 ],
                 [
                     'title' => 'Scale',
-                    'monthly_price_key' => 'price_1R2Sm9KxjqwIuBDwXOGfDgqz',
-                    'annual_price_key' => 'price_1R2SpxKxjqwIuBDwLVQJzRqP',
+                    'monthly_price_key' => 'price_1RdmRfHa43Vx8a4kigaOmAn2',
+                    'annual_price_key' => 'price_1RdmRxHa43Vx8a4kjamfzIeM',
                     'monthly_charge' => '99',
                     'annual_charge' => '79'
                 ],

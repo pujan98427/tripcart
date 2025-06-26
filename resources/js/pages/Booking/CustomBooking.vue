@@ -27,6 +27,7 @@ const statusList = [
     { name: "All Status", value: "all_status" },
     { name: "Completed", value: "completed" },
     { name: "Pending", value: "pending" },
+    { name: "Processing", value: "processing" },
 ];
 const checkedBookings = ref([]);
 const showDeleteModal = ref(false);
@@ -164,7 +165,7 @@ const toggleDeleteModal = (id) => {
         <main>
             <AsideMenu />
             <section class="pl-[282px]">
-                <div class="max-w-[1139px] p-8  pr-16 laptop-md:pr-[92px]bg-white mx-auto">
+                <div class="max-w-[1139px] p-8  pr-16 laptop-md:pr-[80px]bg-white mx-auto">
                     <div class=" mb-6">
                         <h1 class="text-3xl">Booking Reports</h1>
                         <div class="border-b border-base-30 my-6"></div>
@@ -243,19 +244,19 @@ const toggleDeleteModal = (id) => {
                                         <th
                                             class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                         >
-                                            Lead Traveller Name
+                                            Lead Traveler Name
                                         </th>
 
                                         <th
                                             class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                         >
-                                            Trip Name
+                                            Tour Name
                                         </th>
 
                                         <th
                                             class="px-6 py-3 text-base-70 font-medium text-sm text-center"
                                         >
-                                            Travellers
+                                            Travelers
                                         </th>
                                         <th
                                             class="px-6 py-3 text-base-70 font-medium text-sm"
@@ -369,16 +370,15 @@ const toggleDeleteModal = (id) => {
                                                 >
                                                     {{ item.created_at }}
                                                 </td>
-                                                <td
-                                                    class="px-6 py-4 text-center text-sm"
-                                                >
+                                                <td class="px-6 py-4 text-center text-sm">
                                                     <span
                                                         class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
-                                                        :class="{
-                                                            'text-alert-green bg-[#E6F5EE]': item.status.toLowerCase() === 'completed',
-                                                            'text-alert-red bg-alert-red/10': item.status.toLowerCase() === 'pending',
-                                                            'text-alert-yellow bg-alert-yellow/10': item.status.toLowerCase() === 'started'
-                                                        }"
+                                                        :class="
+                                                            item.status.toLowerCase() ===
+                                                            'completed'
+                                                                ? 'text-alert-green bg-[#E6F5EE]'
+                                                                : (item.status.toLowerCase() === 'pending' ? 'text-alert-red bg-alert-red/10' : 'text-alert-yellow bg-[#FEEFEE]')
+                                                        "
                                                     >
                                                         {{ item.status }}
                                                     </span>
@@ -486,16 +486,15 @@ const toggleDeleteModal = (id) => {
                                                 >
                                                     {{ item.created_at }}
                                                 </td>
-                                                <td
-                                                    class="px-6 py-4 text-center text-sm"
-                                                >
-                                                <span
+                                                <td class="px-6 py-4 text-center text-sm">
+                                                    <span
                                                         class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
-                                                        :class="{
-                                                            'text-alert-green bg-[#E6F5EE]': item.status.toLowerCase() === 'completed',
-                                                            'text-alert-red bg-alert-red/10': item.status.toLowerCase() === 'pending',
-                                                            'text-alert-yellow bg-alert-yellow/10': item.status.toLowerCase() === 'started'
-                                                        }"
+                                                        :class="
+                                                            item.status.toLowerCase() ===
+                                                            'completed'
+                                                                ? 'text-alert-green bg-[#E6F5EE]'
+                                                                : (item.status.toLowerCase() === 'pending' ? 'text-alert-red bg-alert-red/10' : 'text-alert-yellow bg-[#FEEFEE]')
+                                                        "
                                                     >
                                                         {{ item.status }}
                                                     </span>

@@ -81,6 +81,12 @@ const saveIntegrationData = async () => {
             integration_data: selectedIntegrationData.value
         });
         emitEvent("smtp-setup");
+        emailSettingsValidationErrors.value = {
+            sender_name : [],
+            sender_email : [],
+            integration_data : [],
+        };
+        integrationValidationErrors.value = {};
         toast.success("Saved Successfully");
     }catch (error) {
         emailSettingsValidationErrors.value = error.response.data.errors;

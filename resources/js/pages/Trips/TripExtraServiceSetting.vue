@@ -720,7 +720,7 @@ const arrangeItemServices = async (event: any): void => {
             >
                 <form @submit.prevent="createExtraService">
                     <p class="text-base-70 mt-1 text-sm">
-                        Add one or more of this add-on. Traveller will be able
+                        Add one or more of this add-on. Traveler will be able
                         to select one of the option.
                     </p>
                     <div class="border-t border-base-20 my-6"></div>

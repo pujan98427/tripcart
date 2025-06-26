@@ -129,7 +129,7 @@
                                                         <strong
                                                             class="font-medium traveller-count"
                                                         >
-                                                            {{ $translations["No. of Travellers"] }}
+                                                            {{ $translations["No. of Travelers"] }}
                                                         </strong>
                                                         <strong
                                                             class="font-medium price-per-person"

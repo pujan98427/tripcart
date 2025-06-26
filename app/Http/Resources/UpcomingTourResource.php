@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Enums\PaymentStatusType;
 use App\Models\Booking;
 use App\Models\BookingDate;
 use App\Services\GalleryService;
@@ -43,8 +44,11 @@ class UpcomingTourResource extends JsonResource
         ->pluck('booking_id')
         ->toArray();
         $booking_data = Booking::whereIn('id', $bookingIds)
-            ->with(['leadTraveller'])
-            ->withCount('travellers')->get();
+            ->with(['leadTraveller', 'completedPayment'])
+            ->withCount('travellers')
+            ->whereHas('completedPayment', function ($q) {
+                $q->where('status', PaymentStatusType::COMPLETED->value);
+            })->get();
 
         foreach ($booking_data as $value) {
             $totalTravellers[] = count($value->travellers);

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, computed, watch } from "vue";
+import { ref, onMounted, computed } from "vue";
 import Button from "@/components/Button.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
@@ -13,9 +13,7 @@ import { useAuthStore } from "@/store/useAuthStore";
 import {
     cancelSubscription,
     getPlan,
-    updateSubscriptionPlan,
 } from "@/services/invoice";
-import { useRoute, useRouter } from "vue-router";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
@@ -28,9 +26,9 @@ let plans = ref([]);
 const isYearlyPlan = ref(true);
 const cancellationModalToggle = ref(false);
 const changePlan = ref("");
-const router = useRouter();
 const subscriptionModalToggle = ref(false);
 const subscriptionProcessing = ref(false);
+const loadingPlan = ref(null);
 onMounted(async () => await getPlans());
 
 async function getPlans() {
@@ -51,33 +49,39 @@ const upgradablePlans = computed(() => {
 });
 const useAuth = useAuthStore();
 
-const CheckoutTo = (url) => {
-    const plan_info = plans.value.find(
-        (plan) =>
-            plan.annual_string === url.split("/")[1] ||
-            plan.monthly_string === url.split("/")[1],
-    );
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-        event: "begin_checkout",
-        ecommerce: {
-            items: [
-                {
-                    item_id: useAuth.user._agency_key,
-                    item_name:
-                        plan_info.name +
-                        " - " +
-                        (isYearlyPlan.value ? "Yearly" : "Monthly"),
-                    currency: "USD",
-                    price: isYearlyPlan.value
-                        ? parseFloat(plan_info.annual_charge)
-                        : parseFloat(plan_info.monthly_charge),
-                    quantity: 1,
-                },
-            ],
-        },
-    });
-    window.location.href = url;
+const CheckoutTo = async (url, planIndex) => {
+    try {
+        loadingPlan.value = planIndex;
+        const plan_info = plans.value.find(
+            (plan) =>
+                plan.annual_string === url.split("/")[1] ||
+                plan.monthly_string === url.split("/")[1],
+        );
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            event: "begin_checkout",
+            ecommerce: {
+                items: [
+                    {
+                        item_id: useAuth.user._agency_key,
+                        item_name:
+                            plan_info.name +
+                            " - " +
+                            (isYearlyPlan.value ? "Yearly" : "Monthly"),
+                        currency: "USD",
+                        price: isYearlyPlan.value
+                            ? parseFloat(plan_info.annual_charge)
+                            : parseFloat(plan_info.monthly_charge),
+                        quantity: 1,
+                    },
+                ],
+            },
+        });
+        window.location.href = url;
+    } catch (error) {
+        loadingPlan.value = null;
+        toast.error("Something went wrong. Please try again.");
+    }
 };
 const cancelLoading = ref(false);
 const cancelSubscriptionPlan = async (payload) => {
@@ -101,7 +105,7 @@ function changeSubscriptionPlan() {
     subscriptionModalToggle.value = true;
 }
 async function updateSubscription() {
-    CheckoutTo(`/${changePlan.value.value}/stripe/checkout`);
+    CheckoutTo(`/${changePlan.value.value}/stripe/checkout`, null);
     // subscriptionProcessing.value = true;
     // const payload = changePlan.value;
     // const response = await updateSubscriptionPlan(payload);
@@ -160,7 +164,7 @@ const closeSubscriptionModal = () => {
                     Your {{useAuth.user?.has_subscription ? 'Subscription Plan' : 'Free Trial'}} Has Expired
                 </h2>
                 <p class="text-base text-base-100 leading-6">
-                    Your {{useAuth.user?.has_subscription ? 'subscription' : 'trial period'}} has ended. To continue enjoying Tripcart’s features, subscribe to one of our plans today. Upgrade now to keep your travel business running smoothly!
+                    Your {{useAuth.user?.has_subscription ? 'subscription' : 'trial period'}} has ended. To continue enjoying Tripcart's features, subscribe to one of our plans today. Upgrade now to keep your travel business running smoothly!
                 </p>
             </div>
         </div>
@@ -341,13 +345,14 @@ const closeSubscriptionModal = () => {
                                 class="rounded block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold px-6 py-2.5 text-center pointer-events-none"
                                 disabled="true"
                             >
-                                Your Current Plan
+                                Your Current Plan 
                             </a>
                             <Button
-                                class="w-full"
+                                class="w-full flex items-center justify-center"
+                              
                                 @click="
                                     CheckoutTo(
-                                        `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
+                                        `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`, index
                                     )
                                 "
                                 v-else
@@ -356,7 +361,8 @@ const closeSubscriptionModal = () => {
                                         ? '  !bg-white !text-primary-100 hover:!bg-primary-100 hover:!border-white hover:!text-white'
                                         : ''
                                 "
-                                >Get Started</Button
+                                 :loading="loadingPlan === index"
+                                >Get Started </Button
                             >
                         </div>
                         <div class="mt-6">
@@ -429,10 +435,11 @@ const closeSubscriptionModal = () => {
                         Your Current Plan
                     </a>
                     <Button
-                        class="w-full"
+                        class="w-full flex items-center justify-center"
                         @click="
                             CheckoutTo(
                                 `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
+                                index
                             )
                         "
                         v-else
@@ -441,6 +448,7 @@ const closeSubscriptionModal = () => {
                                 ? 'mt-6 w-full !bg-white !text-primary-100 hover:!bg-primary-100 hover:!border-white hover:!text-white'
                                 : ''
                         "
+                        :loading="loadingPlan === index"
                         >Get Started</Button
                     >
                 </div>
@@ -492,7 +500,7 @@ const closeSubscriptionModal = () => {
         </div>
 
         <p class="max-w-[742px] mx-auto mt-8 text-center text-base-70">
-            All plans auto-renew. You’re free to upgrade, downgrade, or cancel
+            All plans auto-renew. You're free to upgrade, downgrade, or cancel
             your subscription anytime.
         </p>
         <h2
