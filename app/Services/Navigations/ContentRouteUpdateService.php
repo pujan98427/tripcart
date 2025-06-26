@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class ContentRouteUpdateService
 {
-    public static function handle(Model $model, array $validatedData, string $initialSlug, string $seoType): void
+    public static function handle(Model $model, array $validatedData, string $initialSlug, string|null $seoType = null): void
     {
         if (
             !$model->initial_factory &&
@@ -23,7 +23,7 @@ class ContentRouteUpdateService
         }
     }
 
-    protected static function handleSlugRedirection(Model $model, string $newSlug, string $seoType): void
+    protected static function handleSlugRedirection(Model $model, string $newSlug, string|null $seoType): void
     {
         if ($model->slug !== $newSlug) {
             $seo = userAgency()->seo;
