@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class ContentRouteUpdateService
 {
-    public static function handle(Model $model, array $validatedData, string $initialSlug, string|null $seoType = null): void
+    public static function handle(Model $model, array $validatedData, string|null $initialSlug = null, string|null $seoType = null): void
     {
         if (
             !$model->initial_factory &&
@@ -31,7 +31,7 @@ class ContentRouteUpdateService
         }
     }
 
-    protected static function updateNavigationMenus(Model $model, string $newSlug, string $newName, string $initialSlug): void
+    protected static function updateNavigationMenus(Model $model, string $newSlug, string $newName, string|null $initialSlug = null): void
     {
         $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
 
@@ -39,9 +39,11 @@ class ContentRouteUpdateService
             ->where('initial_slug', 'like', "%{$model->slug}%")
             ->get();
 
+        $menuInitialSlug = $initialSlug ? ("/{$initialSlug}/" . $newSlug) : "/{$newSlug}";
+
         foreach ($menus as $menu) {
             $menu->update([
-                'initial_slug' => "/{$initialSlug}/" . $newSlug,
+                'initial_slug' => $menuInitialSlug,
                 'name' => $newName,
             ]);
         }
