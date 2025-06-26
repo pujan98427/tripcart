@@ -13,6 +13,7 @@ use App\Repositories\ActivityRepository;
 use App\Response\ApiResponse;
 use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\GalleryService;
+use App\Services\Navigations\ContentRouteUpdateService;
 use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -99,17 +100,8 @@ class ActivityController extends Controller
         }
 
         // Create redirection if the slug is changed
-        if ($activity && $activity->slug != $validatedData['slug']) {
-            $seo = userAgency()->seo;
-
-            BulkImportRedirectionService::addNewRediretcion($activity->slug, $validatedData['slug'], $seo->activity);
-            //check in menu table if the menu is using the old slug and update it
-            $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
-            $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug','like' ,"%$activity->slug%")->get();
-            foreach ($navigationMenu as $menu) {
-                $menu->initial_slug = "/activities".'/'.$validatedData['slug'];
-                $menu->save();
-            }
+        if ($activity && ($activity->slug !== $validatedData['slug'] || $activity->name !== $validatedData['name'])) {
+            ContentRouteUpdateService::handle($activity, $validatedData, 'activities', 'activity');
         }
 
         $validatedData['is_active'] = $request->is_active ? 1 : 0;

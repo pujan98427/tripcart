@@ -32,6 +32,7 @@ use App\Services\BrevoService;
 use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
+use App\Services\Navigations\ContentRouteUpdateService;
 use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -108,18 +109,9 @@ class TripController extends Controller
 
         $validatedData = $request->validated();
 
-        // Create redirection if the slug is changed
-        if ($trip && !$trip->initial_factory && $trip->slug != $validatedData['slug']) {
-            $seo = userAgency()->seo;
-
-            BulkImportRedirectionService::addNewRediretcion($trip->slug, $validatedData['slug'], $seo->trip);
-            //check in menu table if the menu is using the old slug and update it
-            $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
-            $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug','like' ,"%$trip->slug%")->get();
-            foreach ($navigationMenu as $menu) {
-                $menu->initial_slug = "/tour".'/'.$validatedData['slug'];
-                $menu->save();
-            }
+        // Create redirection if the slug is changed and update menu if slug or menu is changed
+        if ($trip && !$trip->initial_factory && ($trip->slug !== $validatedData['slug'] || $trip->name !== $validatedData['name'])) {
+            ContentRouteUpdateService::handle($trip, $validatedData, 'tour', 'trip');
         }
         try {
             //            if ($request->filled('slug')) {
