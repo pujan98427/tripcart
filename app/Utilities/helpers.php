@@ -967,7 +967,11 @@ if (!function_exists('updatePublishedOn')) {
 if (!function_exists('setGeoLocation')) {
     function setGeoLocation()
     {
-        $response = Http::get('https://api.country.is/');
+        $ip = request()->ip();
+        if($ip == '127.0.0.1' || $ip == '::1'){
+            $ip = '';
+        }
+        $response = Http::get('https://api.country.is/' . $ip);
         if ($response->successful()) {
             $currencyInfo = null;
             $data = $response->json();
