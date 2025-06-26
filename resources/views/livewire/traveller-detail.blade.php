@@ -138,7 +138,7 @@
                         <div class="space-y-3 flex-1">
                             <label class="font-semibold text-tc_sm">{{ $translations['Phone Number'] }} <span
                                     class="text-alert-red">*</span></label>
-                            <input id="phone-{{ $traveller_index }}" placeholder="1234567890" type="number"
+                            <input id="phone-{{ $traveller_index }}" placeholder="1234567890" type="text"
                                 name="person[{{ $loop->index }}][phone]" form="checkout-form" required
                                 value="{{ $oldData['person'][$loop->index]['phone'] ?? '' }}"
                                 class="rounded  remove-spin-button shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
