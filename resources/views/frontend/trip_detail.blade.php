@@ -88,40 +88,13 @@
             $tripDescription !== "null";
     @endphp
 
-    <div id="sticky-marker" class="h-0"></div>
+    <div id="sticky-marker" class="relative h-0"></div>
 
     <div
-        class="fixed left-0 right-0 -top-[1px] z-[9999999] hidden shadow-8 bg-[rgb(var(--white-color))] pt-2 main-sticky-nav"
-        x-data="{ isSticky: false }"
-        x-init="
-            const marker = document.getElementById('sticky-marker')
-            const observer = new IntersectionObserver(
-                ([entry]) => {
-                    isSticky = ! entry.isIntersecting
-                    // Toggle class on body element
-                    if (isSticky) {
-                        document.body.classList.add('sticky-nav-enabled')
-                    } else {
-                        document.body.classList.remove('sticky-nav-enabled')
-                    }
-                },
-                {
-                    threshold: 1,
-                    rootMargin: '1px 0px 0px 0px',
-                },
-            )
-            observer.observe(marker)
-        "
-        :class="{ 'opacity-100 visible block': isSticky, 'opacity-0 invisible hidden': !isSticky }"
-        x-transition:enter="transition-all duration-300 ease-in-out"
-        x-transition:enter-start="opacity-0 transform translate-y-full"
-        x-transition:enter-end="opacity-100 transform translate-y-0"
-        x-transition:leave="transition-all duration-300 ease-in-out"
-        x-transition:leave-start="opacity-100 transform translate-y-0"
-        x-transition:leave-end="opacity-0 transform translate-y-full"
-        x-cloak
+        id="sticky-nav"
+        class="fixed left-0 right-0 -top-[1px] z-[9999999] shadow-8 bg-[rgb(var(--white-color))] pt-2 main-sticky-nav opacity-0 invisible"
     >
-        <div class="container-1320 mx-auto overflow-hidden">
+        <div class="container-1320 mx-auto overflow-hidden sticky-nav-content">
             <livewire:trip-detail-nav
                 :trip="[
                        'tripType' => $tripType,
@@ -141,6 +114,7 @@
             />
         </div>
     </div>
+    
 
     <div
         x-data="{
@@ -1414,6 +1388,64 @@
 
 @push("scripts")
     <script>
+        // Sticky Navigation JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const stickyNav = document.getElementById('sticky-nav');
+            const marker = document.getElementById('sticky-marker');
+            let hasScrolled = false;
+            let isSticky = false;
+
+            // Function to show sticky nav
+            function showStickyNav() {
+                if (!isSticky) {
+                    isSticky = true;
+                    stickyNav.classList.remove('opacity-0', 'invisible');
+                    stickyNav.classList.add('opacity-100', 'visible');
+                    document.body.classList.add('sticky-nav-enabled');
+                }
+            }
+
+            // Function to hide sticky nav
+            function hideStickyNav() {
+                if (isSticky) {
+                    isSticky = false;
+                    stickyNav.classList.remove('opacity-100', 'visible');
+                    stickyNav.classList.add('opacity-0', 'invisible');
+                    document.body.classList.remove('sticky-nav-enabled');
+                }
+            }
+
+            // Scroll event listener
+            window.addEventListener('scroll', function() {
+                const scrollY = window.scrollY;
+                hasScrolled = scrollY > 10;
+                
+                // Get marker position
+                const markerRect = marker.getBoundingClientRect();
+                const isMarkerVisible = markerRect.bottom > 0;
+                
+                // Show sticky nav only if user has scrolled AND marker is not visible
+                if (hasScrolled && !isMarkerVisible) {
+                    showStickyNav();
+                } else {
+                    hideStickyNav();
+                }
+            });
+
+            // Initial check
+            setTimeout(function() {
+                const scrollY = window.scrollY;
+                hasScrolled = scrollY > 10;
+                
+                const markerRect = marker.getBoundingClientRect();
+                const isMarkerVisible = markerRect.bottom > 0;
+                
+                if (hasScrolled && !isMarkerVisible) {
+                    showStickyNav();
+                }
+            }, 100);
+        });
+
         let recaptchaLoaded = false;
 
         function loadRecaptcha() {
