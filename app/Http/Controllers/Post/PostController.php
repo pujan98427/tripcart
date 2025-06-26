@@ -15,6 +15,7 @@ use App\Response\ApiResponse;
 use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
+use App\Services\Navigations\ContentRouteUpdateService;
 use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -94,16 +95,10 @@ class PostController extends Controller
         $post = Post::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
         $validatedData = $request->validated();
         $validatedData["is_sticky"] = $request->is_sticky ?? false;
-        // Create redirection if the slug is changed
-        if ($post && $post->slug != $validatedData['slug']) {
-            BulkImportRedirectionService::addNewRediretcion($post->slug, $validatedData['slug']);
-            //check in menu table if the menu is using the old slug and update it
-            $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
-            $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug','like' ,"%$post->slug%")->get();
-            foreach ($navigationMenu as $menu) {
-                $menu->initial_slug = "/blog".'/'.$validatedData['slug'];
-                $menu->save();
-            }
+        // Create redirection if the slug is changed and update menu if slug or title is changed
+        if ($post && ($post->slug != $validatedData['slug'] || $post->title != $validatedData['title'])) {
+            $validatedData['name'] = $validatedData['title'];
+            ContentRouteUpdateService::handle($post, $validatedData, 'blog');
         }
         if ($request->has("post_category_id")) {
             $post->postCategories()->sync($request["post_category_id"]);
