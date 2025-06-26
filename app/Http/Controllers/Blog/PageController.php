@@ -88,6 +88,7 @@ class PageController extends Controller
         $validatedData["agency_id"] = userAgency('id');
         // Create redirection if the slug is changed and update menu if slug or title is changed
         if ($blogPage && ($blogPage->slug != $validatedData['slug'] || $blogPage->title != $validatedData['title'])) {
+            // Kept the service uniform for updating menu across sections 
             $validatedData['name'] = $validatedData['title'];
             ContentRouteUpdateService::handle($blogPage, $validatedData);
         }

@@ -97,6 +97,7 @@ class PostController extends Controller
         $validatedData["is_sticky"] = $request->is_sticky ?? false;
         // Create redirection if the slug is changed and update menu if slug or title is changed
         if ($post && ($post->slug != $validatedData['slug'] || $post->title != $validatedData['title'])) {
+            // Kept the service uniform for updating menu across sections 
             $validatedData['name'] = $validatedData['title'];
             ContentRouteUpdateService::handle($post, $validatedData, 'blog');
         }
