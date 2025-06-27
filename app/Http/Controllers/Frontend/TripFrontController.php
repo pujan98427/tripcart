@@ -346,7 +346,7 @@ class TripFrontController extends Controller
                         "inquiryButtonLinkNewTab"    => $inquiryButtonLinkNewTab,
                         "buttonLink"                 => $buttonLink,
                         "customCategory"             => $trip['customCategory'] ?? [],
-                       
+                        "isSocialSharingEnabled" => isSocialSharingEnabled(),
                     ]);
                 }
             }
