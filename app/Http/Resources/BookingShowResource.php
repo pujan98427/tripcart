@@ -51,7 +51,7 @@ class BookingShowResource extends JsonResource
             'date'                       => [
                 'booked' => $this->created_at->format('d M, Y'),
                 'start'  => $this->starts_at->format('d M, Y'),
-                'end'    => $this->provisionEndDate(
+                'end'    => $this->ends_at ? $this->ends_at->format('d M, Y') : $this->provisionEndDate(
                     $this->starts_at,
                     $this->trip->duration_value_day,
                     $this->trip->duration_type
@@ -149,14 +149,15 @@ class BookingShowResource extends JsonResource
         if (!$payment) {
             return [];
         }
+        $totalAmount = $this->subtotal - $this->discount;
 
         return [
             'id'         => $payment->id,
             'status'     => $payment->status ? ucfirst($payment->status->value) : 'Unpaid',
             'vendor'     => $payment->paymentGateway ? $payment->paymentGateway->name : 'Unknown',
-            'total'      => (int) $this->amount,
+            'total'      => (int) $totalAmount,
             'paid'       => (int) $this->paid_amount,
-            'due_amount' => (int) $this->amount - (int) $this->paid_amount,
+            'due_amount' => (int) $totalAmount - (int) $this->paid_amount,
             'updated'    => $payment->updated_at->format('d M, Y'),
         ];
     }
