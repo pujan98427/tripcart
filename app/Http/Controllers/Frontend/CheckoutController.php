@@ -166,6 +166,7 @@ class CheckoutController extends Controller
                 'age_group',
                 'description',
                 'localized',
+                'accommodation',
                 DB::raw(
                     $caseStatement
                         ? "CASE $caseStatement ELSE 0 END AS counter"

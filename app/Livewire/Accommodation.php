@@ -20,6 +20,8 @@ class Accommodation extends Component
     public int $nomadTraveller = 1;
     public mixed $selectedRoomIndex = null;
     public bool $showAccommodationDetail = true;
+    public $categories;
+
     /**
      * Mount the component with initial data.
      *
@@ -30,6 +32,7 @@ class Accommodation extends Component
      */
     public function mount(Collection $tripRooms, string $currency, $oldData, Collection $categories): void
     {
+        $this->categories = $categories;
         $oldTripRooms = collect($oldData['trip_rooms'] ?? []);
         $redisService = new RedisService();
         $translations = $redisService->get('translations');
@@ -75,7 +78,8 @@ class Accommodation extends Component
             $this->nomadTraveller = 0;
         }else{
             $this->travellerCount = 0;
-            $categories->each(fn($category) => $this->travellerCount += $category->counter);
+            $categoriesRequiringAccommodation = $categories->where('accommodation', true);
+            $categoriesRequiringAccommodation->each(fn($category) => $this->travellerCount += $category->counter);
             $this->nomadTraveller = $this->travellerCount;
         }
 
@@ -111,6 +115,10 @@ class Accommodation extends Component
     #[On('update-traveller-count')]
     public function updateTravellerCount(string $type, mixed $id = null): void
     {
+        $category = $this->categories->where('id', $id)->first();
+        if (!$category->accommodation) {
+            return;
+        }
         $redisService = new RedisService();
         $translations = $redisService->get('translations');
         if (empty($translations)) {
