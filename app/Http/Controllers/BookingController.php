@@ -760,14 +760,4 @@ class BookingController extends Controller
             return null;
         }
     }
-
-    public function getFormattedDate($date)
-    {
-        // dd($date);
-        // $a = Carbon::hasFormat($date, 'Y-m-d') ? Carbon::createFromFormat('Y-m-d', $date)->format('Y-m-d H:i:s') : Carbon::createFromFormat('Y-m-d', $date)->format('Y-m-d H:i:s');
-        \Log::info($date);
-        $d =  Carbon::hasFormat($date, 'Y-m-d') ? Carbon::createFromFormat('Y-m-d', $date)->format('Y-m-d H:i:s') : $date;
-        \Log::info($d);
-        return $d;
-    }
 }
