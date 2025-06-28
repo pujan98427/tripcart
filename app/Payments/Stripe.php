@@ -28,40 +28,7 @@ class Stripe extends Payment
             $orderAmount = $this->getPaymentAmount();
             $currency = BookingService::getCurrencyCode($this->booking, false);
 
-            $desiredMethods = [
-                'card', 'ideal', 'sepa_debit', 'link', 'cashapp', 'amazon_pay', 'us_bank_account'
-            ];
-
-            $enabledMethods = [];
-            $isLive = env('PAYMENT_MODE') === 'live';
-
-            if ($isLive) {
-                try {
-                    $account = \Stripe\Account::retrieve();
-                    $capabilities = $account->capabilities ?? [];
-
-                    // Card and link do not have explicit capabilities
-                    foreach ($desiredMethods as $type) {
-                        if ($type === 'card' && !empty($account->charges_enabled)) {
-                            $enabledMethods[] = 'card';
-                        } elseif ($type === 'link' && !empty($account->settings->link->enabled)) {
-                            $enabledMethods[] = 'link';
-                        } elseif (isset($capabilities[$type]) && $capabilities[$type] === 'active') {
-                            $enabledMethods[] = $type;
-                        }
-                    }
-
-                    if (empty($enabledMethods)) {
-                        $enabledMethods = ['card', 'link'];
-                    }
-                } catch (\Exception $e) {
-                    Log::warning('Could not validate Stripe payment methods: ' . $e->getMessage());
-                    $enabledMethods = ['card', 'link'];
-                }
-            } else {
-                $enabledMethods = ['card', 'link'];
-            }
-
+            $enabledMethods = $this->getActivePaymentMethodTypes($currency);
             $session = Session::create([
                 'payment_method_types' => $enabledMethods,
                 'payment_method_options' => [
@@ -176,5 +143,32 @@ class Stripe extends Payment
         }
 
         return false;
+    }
+    public function getActivePaymentMethodTypes(string $currency = 'usd'): array
+    {
+        $paymentMethodCurrencyMap = [
+            'card' => ['*'],
+            'link' => ['*'],
+            'ideal' => ['eur'],
+            'sepa_debit' => ['eur'],
+            'cashapp' => ['usd'],
+            'amazon_pay' => ['usd'],
+            'us_bank_account' => ['usd'],
+        ];
+
+        $currencyLower = strtolower($currency);
+
+        $enabledTypes = [];
+        foreach ($paymentMethodCurrencyMap as $type => $currencies) {
+            if (in_array('*', $currencies) || in_array($currencyLower, $currencies)) {
+                $enabledTypes[] = $type;
+            }
+        }
+
+        if (empty($enabledTypes)) {
+            $enabledTypes = ['card', 'link'];
+        }
+
+        return $enabledTypes;
     }
 }
