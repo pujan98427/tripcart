@@ -25,8 +25,47 @@ class Stripe extends Payment
 
             $payment = $this->createPayment(PaymentStatusType::STARTED);
             $currency  = BookingService::getCurrencyCode($this->booking, false);
+
+            // Define all desired payment method types
+            $desiredPaymentMethodTypes = [
+                'card', 'ideal', 'sepa_debit', 'link', 'cashapp', 'amazon_pay', 'us_bank_account'
+            ];
+
+            // Validate enabled payment methods from Stripe account
+            $enabledPaymentMethodTypes = [];
+            try {
+                // List enabled payment methods for the account and currency
+                $paymentMethods = \Stripe\PaymentMethod::all([
+                    'customer' => null, // null for account-level methods
+                    'type' => 'card', // We'll check all types below
+                ]);
+                // Stripe does not provide a direct API to list all enabled payment method types for Checkout,
+                // so we use the Account API to check capabilities
+                $account = \Stripe\Account::retrieve();
+                $capabilities = $account->capabilities ?? [];
+                foreach ($desiredPaymentMethodTypes as $type) {
+                    // For most types, Stripe enables a capability with the same name
+                    // Some types may not have a direct capability, so we check for 'active' or fallback
+                    if (
+                        (isset($capabilities[$type]) && $capabilities[$type] === 'active') ||
+                        // fallback for card, link, etc. which may not be in capabilities
+                        ($type === 'card' && isset($account->charges_enabled) && $account->charges_enabled)
+                    ) {
+                        $enabledPaymentMethodTypes[] = $type;
+                    }
+                }
+                // If none are enabled, fallback to 'card'
+                if (empty($enabledPaymentMethodTypes)) {
+                    $enabledPaymentMethodTypes = ['card'];
+                }
+            } catch (\Exception $e) {
+                // If Stripe API fails, fallback to 'card'
+                Log::warning('Could not validate enabled Stripe payment methods: ' . $e->getMessage());
+                $enabledPaymentMethodTypes = ['card'];
+            }
+
             $session = Session::create([
-                'payment_method_types' => ['card', 'ideal', 'sepa_debit', 'link', 'cashapp', 'amazon_pay', 'us_bank_account'],
+                'payment_method_types' => $enabledPaymentMethodTypes,
                 'payment_method_options' => [
                     'card' => [
                         'request_three_d_secure' => 'automatic',
