@@ -56,12 +56,12 @@ class Stripe extends Payment
                 }
                 // If none are enabled, fallback to 'card'
                 if (empty($enabledPaymentMethodTypes)) {
-                    $enabledPaymentMethodTypes = ['card'];
+                    $enabledPaymentMethodTypes = ['card','link'];
                 }
             } catch (\Exception $e) {
                 // If Stripe API fails, fallback to 'card'
                 Log::warning('Could not validate enabled Stripe payment methods: ' . $e->getMessage());
-                $enabledPaymentMethodTypes = ['card'];
+                $enabledPaymentMethodTypes = ['card','link'];
             }
 
             $session = Session::create([
