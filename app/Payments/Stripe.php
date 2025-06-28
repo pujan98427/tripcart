@@ -18,7 +18,7 @@ use Stripe\PaymentMethod;
 
 class Stripe extends Payment
 {
-    public function processPayment(): string | int
+    public function processPayment(): string|int
     {
         try {
             $this->setConfig();
@@ -26,49 +26,44 @@ class Stripe extends Payment
 
             $payment = $this->createPayment(PaymentStatusType::STARTED);
             $orderAmount = $this->getPaymentAmount();
+            $currency = BookingService::getCurrencyCode($this->booking, false);
 
-            $currency  = BookingService::getCurrencyCode($this->booking, false);
-
-            // Define all desired payment method types
-            $desiredPaymentMethodTypes = [
+            $desiredMethods = [
                 'card', 'ideal', 'sepa_debit', 'link', 'cashapp', 'amazon_pay', 'us_bank_account'
             ];
 
-            // Validate enabled payment methods from Stripe account
-            $enabledPaymentMethodTypes = [];
-            try {
-                // List enabled payment methods for the account and currency
-                $paymentMethods = \Stripe\PaymentMethod::all([
-                    'customer' => null, // null for account-level methods
-                    'type' => 'card', // We'll check all types below
-                ]);
-                // Stripe does not provide a direct API to list all enabled payment method types for Checkout,
-                // so we use the Account API to check capabilities
-                $account = \Stripe\Account::retrieve();
-                $capabilities = $account->capabilities ?? [];
-                foreach ($desiredPaymentMethodTypes as $type) {
-                    // For most types, Stripe enables a capability with the same name
-                    // Some types may not have a direct capability, so we check for 'active' or fallback
-                    if (
-                        (isset($capabilities[$type]) && $capabilities[$type] === 'active') ||
-                        // fallback for card, link, etc. which may not be in capabilities
-                        ($type === 'card' && isset($account->charges_enabled) && $account->charges_enabled)
-                    ) {
-                        $enabledPaymentMethodTypes[] = $type;
+            $enabledMethods = [];
+            $isLive = env('PAYMENT_MODE') === 'live';
+
+            if ($isLive) {
+                try {
+                    $account = \Stripe\Account::retrieve();
+                    $capabilities = $account->capabilities ?? [];
+
+                    // Card and link do not have explicit capabilities
+                    foreach ($desiredMethods as $type) {
+                        if ($type === 'card' && !empty($account->charges_enabled)) {
+                            $enabledMethods[] = 'card';
+                        } elseif ($type === 'link' && !empty($account->settings->link->enabled)) {
+                            $enabledMethods[] = 'link';
+                        } elseif (isset($capabilities[$type]) && $capabilities[$type] === 'active') {
+                            $enabledMethods[] = $type;
+                        }
                     }
+
+                    if (empty($enabledMethods)) {
+                        $enabledMethods = ['card', 'link'];
+                    }
+                } catch (\Exception $e) {
+                    Log::warning('Could not validate Stripe payment methods: ' . $e->getMessage());
+                    $enabledMethods = ['card', 'link'];
                 }
-                // If none are enabled, fallback to 'card'
-                if (empty($enabledPaymentMethodTypes)) {
-                    $enabledPaymentMethodTypes = ['card','link'];
-                }
-            } catch (\Exception $e) {
-                // If Stripe API fails, fallback to 'card'
-                Log::warning('Could not validate enabled Stripe payment methods: ' . $e->getMessage());
-                $enabledPaymentMethodTypes = ['card','link'];
+            } else {
+                $enabledMethods = ['card', 'link'];
             }
 
             $session = Session::create([
-                'payment_method_types' => $enabledPaymentMethodTypes,
+                'payment_method_types' => $enabledMethods,
                 'payment_method_options' => [
                     'card' => [
                         'request_three_d_secure' => 'automatic',
@@ -104,6 +99,7 @@ class Stripe extends Payment
 
             $this->paymentRepository->updateTokenById($payment->id, $session->id, $this->booking->user_id);
             $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, $this->booking->user_id);
+
             return $session->url;
         } catch (Exception $exception) {
             Log::error($exception->getMessage());
