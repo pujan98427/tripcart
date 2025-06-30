@@ -32,6 +32,7 @@ import EditorContentAside from "./EditorContentAside.vue";
 import EditorFooterAside from "./EditorFooterAside.vue";
 import IconList from "@/components/IconList.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
+import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
 import { ColorPicker } from "vue-color-kit";
 import "vue-color-kit/dist/vue-color-kit.css";
 import Modal from "@/components/Modal.vue";
@@ -138,7 +139,7 @@ onMounted(() => {
     getNavigations();
 });
 
-const getTrips = async (): void => {
+const getTrips = async () => {
     try {
         const response = await getAllTrips();
         if (response) {
@@ -156,7 +157,7 @@ const getTrips = async (): void => {
         console.log(error);
     }
 };
-const getReviewPlatforms = async (): void => {
+const getReviewPlatforms = async () => {
     try {
         const response = await getAllReviewPlatforms();
         if (response) {
@@ -166,7 +167,7 @@ const getReviewPlatforms = async (): void => {
         console.log(error);
     }
 };
-const getPosts = async (): void => {
+const getPosts = async () => {
     try {
         const response = await getAllPosts();
         if (response) {
@@ -176,7 +177,7 @@ const getPosts = async (): void => {
         console.log(error);
     }
 };
-const getDestinations = async (): void => {
+const getDestinations = async () => {
     try {
         const response = await getAllDestinations();
         if (response) {
@@ -186,7 +187,7 @@ const getDestinations = async (): void => {
         console.log(error);
     }
 };
-const getActivities = async (): void => {
+const getActivities = async () => {
     try {
         const response = await getAllActivities();
         if (response) {
@@ -197,7 +198,7 @@ const getActivities = async (): void => {
     }
 };
 
-const getNavigations = async (): void => {
+const getNavigations = async () => {
     try {
         const response = await getAllNavigations();
         if (response.data.data.length) {
@@ -253,7 +254,7 @@ const travelColorPicker = (newColor) => {
         }
     });
 };
-function updateAgeRange(count: number): void {
+function updateAgeRange(count) {
     const newValue = parseInt(count);
     if (!isNaN(newValue)) {
         builderStore.activeTab.layout_settings.forEach((block) => {
@@ -437,11 +438,7 @@ const repeaterLabel = (block_name, feature) => {
 }
 
 //image upload logic
-interface validationErrorInterface {
-    image: Array<string>;
-}
-
-const validationError = ref<validationErrorInterface>({
+const validationError = ref({
     image: [],
 });
 function toggleGallery(index = 0) {
@@ -635,40 +632,20 @@ const checkValidation = (block,max) => {
                                 class="px-6"
                                 v-if="block.type == 'selection_option'"
                             >
-                                <label class="inline-block font-medium">
+                                <label class="text-sm inline-block font-medium">
                                     {{ block.text }}
                                 </label>
-                                <div
-                                    class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1"
+                                <RadioButtonGroup
                                     v-if="Object.keys(block.options).length > 1"
-                                >
-                                    <span
-                                        v-for="(option, index) in block.options"
-                                        :key="index"
-                                        class="block flex-1"
-                                    >
-                                        <input
-                                            :id="index"
-                                            v-model="block.value"
-                                            :name="block.name"
-                                            :value="index"
-                                            class="hidden peer"
-                                            type="radio"
-                                            :checked="
-                                                block.value == index
-                                                    ? true
-                                                    : false
-                                            "
-                                        />
-                                        <label
-                                            :for="index"
-                                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                        >
-                                            {{ option.text }}
-                                        </label>
-                                    </span>
-                                </div>
-
+                                    :options="Object.keys(block.options).map((key, index) => ({
+                                        id: `${block.name}_${key}`,
+                                        value: key,
+                                        label: block.options[key].text
+                                    }))"
+                                    :name="block.name"
+                                    v-model="block.value"
+                                    class="mt-4"
+                                />
                                 <div
                                     class="space-y-6 mt-6"
                                     v-if="block.value == 'image'"
@@ -1530,10 +1507,7 @@ const checkValidation = (block,max) => {
                                                                         "Features"
                                                                             ? feature[2]
                                                                                   .value
-                                                                                ? feature[2]
-                                                                                      .value
-                                                                                : "Feature"
-                                                                            : feature[1]
+                                                                                : feature[1]
                                                                                     .value
                                                                               ? feature[1]
                                                                                     .value
@@ -1852,9 +1826,7 @@ const checkValidation = (block,max) => {
                                                                             'description'
                                                                         "
                                                                     >
-                                                                        <div
-                                                                            class=""
-                                                                        >
+                                                                        <div class="">
                                                                             <label
                                                                                 class="inline-block text-sm font-semibold text-base-500 mb-1.5"
                                                                                 >{{
@@ -2104,35 +2076,17 @@ const checkValidation = (block,max) => {
                                 <label class="text-sm inline-block font-medium">
                                     {{ block.text }}
                                 </label>
-                                <fieldset
-                                    class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1"
-                                >
-                                    <span
-                                        v-for="(option, index) in block.options"
-                                        :key="index"
-                                        class="block flex-1"
-                                    >
-                                        <input
-                                            :id="index"
-                                            v-model="block.value"
-                                            :name="block.name"
-                                            :value="index"
-                                            class="hidden peer"
-                                            type="radio"
-                                            :checked="
-                                                block.value == index
-                                                    ? true
-                                                    : false
-                                            "
-                                        />
-                                        <label
-                                            :for="index"
-                                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                        >
-                                            {{ option.text }}
-                                        </label>
-                                    </span>
-                                </fieldset>
+                                <RadioButtonGroup
+                                    v-if="Object.keys(block.options).length > 1"
+                                    :options="Object.keys(block.options).map((key, index) => ({
+                                        id: `${block.name}_${key}`,
+                                        value: key,
+                                        label: block.options[key].text
+                                    }))"
+                                    :name="block.name"
+                                    v-model="block.value"
+                                     class="mt-2"
+                                />
                             </div>
                             <div class="px-6" v-if="block.type == 'slider'">
                                 <p class="font-medium">
