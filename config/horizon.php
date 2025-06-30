@@ -182,7 +182,7 @@ return [
     'defaults' => [
         'supervisor-default' => [
             'connection' => 'redis', // Redis connection
-            'queue' => ['default', 'emails', 'notifications'], // Queues to process
+            'queue' => ['default', 'emails', 'notifications', 'sitemap'], // Queues to process
             'balance' => 'auto', // Auto balancing of processes
             'processes' => 3, // Number of workers for this supervisor
             'tries' => 1, // Number of retries per job

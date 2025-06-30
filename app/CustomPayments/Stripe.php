@@ -25,8 +25,10 @@ class Stripe extends Payment
 
             $payment = $this->createPayment(PaymentStatusType::STARTED);
             $currency  = BookingService::getCurrencyCode($this->booking, false);
+
+            $enabledMethods = $this->getActivePaymentMethodTypes($currency);
             $session = Session::create([
-                'payment_method_types' => ['card', 'ideal', 'sepa_debit', 'link', 'cashapp', 'amazon_pay', 'us_bank_account'],
+                'payment_method_types' => $enabledMethods,
                 'payment_method_options' => [
                     'card' => [
                         'request_three_d_secure' => 'automatic',
@@ -121,5 +123,32 @@ class Stripe extends Payment
             return $payment->refresh();
         }
         return null;
+    }
+    public function getActivePaymentMethodTypes(string $currency = 'usd'): array
+    {
+        $paymentMethodCurrencyMap = [
+            'card' => ['*'],
+            'link' => ['*'],
+            'ideal' => ['eur'],
+            'sepa_debit' => ['eur'],
+            'cashapp' => ['usd'],
+            'amazon_pay' => ['usd'],
+            'us_bank_account' => ['usd'],
+        ];
+
+        $currencyLower = strtolower($currency);
+
+        $enabledTypes = [];
+        foreach ($paymentMethodCurrencyMap as $type => $currencies) {
+            if (in_array('*', $currencies) || in_array($currencyLower, $currencies)) {
+                $enabledTypes[] = $type;
+            }
+        }
+
+        if (empty($enabledTypes)) {
+            $enabledTypes = ['card', 'link'];
+        }
+
+        return $enabledTypes;
     }
 }
