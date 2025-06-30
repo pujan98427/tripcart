@@ -22,7 +22,10 @@ class PaymentGatewayController extends Controller
     public function index(): JsonResponse
     {
         return ApiResponse::success(
-            PaymentGatewayResource::collection($this->paymentGatewayService->findAll())->resolve()
+            [
+                'payment_gateways'=>PaymentGatewayResource::collection($this->paymentGatewayService->findAll())->resolve(),
+                'stripe_methods'=>$this->paymentGatewayService->findAllWithStripeMethods()
+            ]
         );
     }
 

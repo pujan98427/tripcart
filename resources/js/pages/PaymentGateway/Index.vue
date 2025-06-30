@@ -89,7 +89,8 @@ const fetchPaymentGateways = async (): void => {
     loading.value = true;
     try {
         const response = await getPaymentGateways();
-        paymentGateways.value = response?.data?.data;
+        paymentGateways.value = response?.data?.data?.payment_gateways??[];
+        selectedPaymentMethods.value = response?.data?.data?.stripe_methods??[];
         // Update the credential_fields to the correct order of retrieving the credentials of Himalayan Bank
         const orderedArray = [
             "officeId",
