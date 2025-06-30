@@ -162,10 +162,10 @@ const toggleExpanded = (index: number) => {
         </div>
         <div
             v-if="features.length"
-            class="w-[min(100%-32px,1118px)] mx-auto mt-8 md:mt-14 flex flex-col gap-2"
+            class="w-[min(100%-32px,1118px)] mx-auto mt-8 md:mt-14 flex flex-col"
         >
         <div
-            class="faq-item"
+            class="faq-item first:border-t border-b border-[rgb(var(--base-color-20))]"
             :class="[
             styles.cardAnimation !== 'none'
                 ? `${styles.cardAnimation}-animation animation-duration-${styles.animationSpeed}`
@@ -184,13 +184,12 @@ const toggleExpanded = (index: number) => {
             :key="index"
         >
             <div
-            class="overflow-hidden rounded-lg transition-all duration-300 ease-in-out p-6"
-            :class="{ 'bg-base-10': expandedItems[index] }"
+            class="overflow-hidden rounded-lg transition-all duration-300 ease-in-out"
             >
             <button
                 :id="`controlsAccordionItem-${index}`"
                 type="button"
-                class="faq-title flex w-full items-center justify-between leading-8 text-left font-semibold text-tc_lg md:[font-size:var(--questionFontSize,24px)] group hover:text-[rgb(var(--primary-color-100))] focus-visible:text-[rgb(var(--primary-color-100))] focus-visible:outline-none"
+                class="faq-title py-4 flex w-full items-center justify-between leading-7 text-left font-semibold text-tc_lg md:[font-size:var(--questionFontSize,24px)] group hover:text-[rgb(var(--primary-color-100))] focus-visible:text-[rgb(var(--primary-color-100))] focus-visible:outline-none"
                 :aria-controls="`accordionItem-${index}`"
                 :aria-expanded="expandedItems[index] ? 'true' : 'false'"
                 @click="toggleExpanded(index)"
@@ -215,7 +214,7 @@ const toggleExpanded = (index: number) => {
                 :aria-labelledby="`controlsAccordionItem-${index}`"
                 >
                 <div
-                    class="faq-content text-tc_sm md:[font-size:var(--answerFontSize,18px)] text-pretty pt-3"
+                    class="faq-content text-tc_sm md:[font-size:var(--answerFontSize,18px)] text-pretty pb-4 leading-7"
                 >
                     {{ getPropValue(feature, 'answer') }}
                 </div>

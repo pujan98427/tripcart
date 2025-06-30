@@ -38,25 +38,25 @@
     @endif
     @if ($layoutSettings && $layoutSettings->faqs)
         <div
-            class="w-[min(100%-32px,1118px)] mx-auto mt-8 md:mt-14 flex flex-col gap-2"
+            class="w-[min(100%-32px,1118px)] mx-auto mt-8 md:mt-14 flex flex-col"
         >
             @foreach ($layoutSettings->faqs as $faq)
                 <div 
-                    class="faq-item {{ $cardAnimation == 'none' ? '' : $cardAnimation . '-animation' }} {{ $cardAnimation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
+                    class="faq-item first:border-t border-b border-[rgb(var(--base-color-20))] {{ $cardAnimation == 'none' ? '' : $cardAnimation . '-animation' }} {{ $cardAnimation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
                     @if ($cardAnimation != 'none') style="--animation-delay: {{ $animationDelay * ($loop->index+2) }}ms;" @endif
                 >
-                    <div x-data="{ isExpanded: false }" class="overflow-hidden rounded-lg transition-all duration-300 ease-in-out p-6" x-bind:class="isExpanded ? 'bg-[rgb(var(--base-color-10))]' : ''">
-                        <button id="controlsAccordionItem-{{ $loop->index }}" type="button" class="faq-title flex w-full items-center justify-between leading-8 text-left font-semibold text-tc_lg md:[font-size:var(--questionFontSize,24px)] group hover:text-[rgb(var(--primary-color-100))] focus-visible:text-[rgb(var(--primary-color-100))] focus-visible:outline-none" aria-controls="accordionItem-{{ $loop->index }}" x-on:click="isExpanded = ! isExpanded" x-bind:class="isExpanded ? 'text-[rgb(var(--primary-color-100))]'  : 'text-[rgb(var(--base-color-100))]'" x-bind:aria-expanded="isExpanded ? 'true' : 'false'">
+                    <div x-data="{ isExpanded: false }" class="overflow-hidden rounded-lg transition-all duration-300 ease-in-out">
+                        <button id="controlsAccordionItem-{{ $loop->index }}" type="button" class="faq-title py-4 flex w-full items-center justify-between text-left font-semibold leading-7 text-tc_lg md:[font-size:var(--questionFontSize,24px)] group hover:text-[rgb(var(--primary-color-100))] focus-visible:text-[rgb(var(--primary-color-100))] focus-visible:outline-none" aria-controls="accordionItem-{{ $loop->index }}" x-on:click="isExpanded = ! isExpanded" x-bind:class="isExpanded ? 'text-[rgb(var(--primary-color-100))]'  : 'text-[rgb(var(--base-color-100))]'" x-bind:aria-expanded="isExpanded ? 'true' : 'false'">
                             {{ collect($faq)->firstWhere('name', 'question')?->value }}
                             <span
                                 class="transition-all duration-300 ease-in-out group-hover:text-[rgb(var(--primary-color-100))] group-focus-visible:text-[rgb(var(--primary-color-100))]"
-                                :class="{ 'rotate-0 text-[rgb(var(--primary-color-100))]': isExpanded, 'rotate-180 text-[rgb(var(--base-color-50))]': !isExpanded }"
+                                :class="{ 'rotate-0 text-[rgb(var(--primary-color-100))]': isExpanded, 'rotate-180 text-[rgb(var(--base-color-100))]': !isExpanded }"
                             >
                                 <x-svgs.ChevronDownSvg />
                             </span>
                         </button>
                         <div x-cloak x-show="isExpanded" id="accordionItem-{{ $loop->index }}" role="region" aria-labelledby="controlsAccordionItem-{{ $loop->index }}"  x-collapse>
-                            <div class="faq-content text-tc_sm md:[font-size:var(--answerFontSize,18px)] text-pretty pt-3">
+                            <div class="faq-content text-tc_sm md:[font-size:var(--answerFontSize,18px)] text-pretty pb-4 leading-7">
                                 {!! nl2br(e(collect($faq)->firstWhere('name', 'answer')?->value)) !!}
                             </div>
                         </div>
