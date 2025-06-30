@@ -15,7 +15,18 @@
     $animationDelay = $styleSettings && $styleSettings->animationDelay ? $styleSettings->animationDelay : "0";
     $cardAnimation = $styleSettings && $styleSettings->cardAnimation ? $styleSettings->cardAnimation : "none";
 @endphp
-<div id="userBlockLayout-{{ $componentIndex }}" class="mt-10 md:mt-24 relative faqs-section">
+<div id="userBlockLayout-{{ $componentIndex }}" class="mt-10 md:mt-24 relative faqs-section"
+     x-data="{
+        faqs: @js($layoutSettings && $layoutSettings->faqs ? $layoutSettings->faqs : []),
+        init() {
+            window.editors = window.editors || [];
+            this.faqs.forEach((faq, index) => {
+                window.editors.push(
+                    { editorId: 'faq-editor-' + '{{ $componentIndex }}' + '-' + index, blocksId: 'faq-blocks-' + '{{ $componentIndex }}' + '-' + index }
+                );
+            });
+        }
+     }">
     @if ($layoutSettings && $layoutSettings->title || $layoutSettings->description)
         <div class="container-1320 mx-auto">
             @if ($layoutSettings && $layoutSettings->title)
@@ -46,7 +57,7 @@
                     @if ($cardAnimation != 'none') style="--animation-delay: {{ $animationDelay * ($loop->index+2) }}ms;" @endif
                 >
                     <div x-data="{ isExpanded: false }" class="overflow-hidden rounded-lg transition-all duration-300 ease-in-out">
-                        <button id="controlsAccordionItem-{{ $loop->index }}" type="button" class="faq-title py-4 flex w-full items-center justify-between text-left font-semibold leading-7 text-tc_lg md:[font-size:var(--questionFontSize,24px)] group hover:text-[rgb(var(--primary-color-100))] focus-visible:text-[rgb(var(--primary-color-100))] focus-visible:outline-none" aria-controls="accordionItem-{{ $loop->index }}" x-on:click="isExpanded = ! isExpanded" x-bind:class="isExpanded ? 'text-[rgb(var(--primary-color-100))]'  : 'text-[rgb(var(--base-color-100))]'" x-bind:aria-expanded="isExpanded ? 'true' : 'false'">
+                        <button id="controlsAccordionItem-{{ $componentIndex }}-{{ $loop->index }}" type="button" class="faq-title py-4 flex w-full items-center justify-between text-left font-semibold leading-7 text-tc_lg md:[font-size:var(--questionFontSize,24px)] group hover:text-[rgb(var(--primary-color-100))] focus-visible:text-[rgb(var(--primary-color-100))] focus-visible:outline-none" aria-controls="accordionItem-{{ $componentIndex }}-{{ $loop->index }}" x-on:click="isExpanded = ! isExpanded" x-bind:class="isExpanded ? 'text-[rgb(var(--primary-color-100))]'  : 'text-[rgb(var(--base-color-100))]'" x-bind:aria-expanded="isExpanded ? 'true' : 'false'">
                             {{ collect($faq)->firstWhere('name', 'question')?->value }}
                             <span
                                 class="transition-all duration-300 ease-in-out ml-auto group-hover:text-[rgb(var(--primary-color-100))] group-focus-visible:text-[rgb(var(--primary-color-100))]"
@@ -55,14 +66,14 @@
                                 <x-svgs.ChevronDownSvg />
                             </span>
                         </button>
-                        <div x-cloak x-show="isExpanded" id="accordionItem-{{ $loop->index }}" role="region" aria-labelledby="controlsAccordionItem-{{ $loop->index }}"  x-collapse>
+                        <div x-cloak x-show="isExpanded" id="accordionItem-{{ $componentIndex }}-{{ $loop->index }}" role="region" aria-labelledby="controlsAccordionItem-{{ $componentIndex }}-{{ $loop->index }}"  x-collapse>
                             <div class="faq-content editor-content text-tc_sm md:[font-size:var(--answerFontSize,18px)] text-pretty pb-4 leading-7">
                                 @php
                                     $answerField = collect($faq)->firstWhere('type', 'editor_js');
                                 @endphp
                                 @if ($answerField && $answerField->value && isset($answerField->value->blocks))
-                                    <div id="faq-editor-{{$loop->index}}"></div>
-                                    <textarea type="hidden" id="faq-blocks-{{$loop->index}}" class="hidden" name="blocks"
+                                    <div id="faq-editor-{{$componentIndex}}-{{$loop->index}}"></div>
+                                    <textarea type="hidden" id="faq-blocks-{{$componentIndex}}-{{$loop->index}}" class="hidden" name="blocks"
                                         hidden>{{ json_encode($answerField->value) }}</textarea>
                                 @endif
                             </div>
@@ -70,18 +81,7 @@
                     </div>
                 </div>
             @endforeach
-        </iv>
+        </div>
     @endif
 </div>
-<script>
-    window.editors = window.editors || [];
-
-    const faqs = @json($layoutSettings && $layoutSettings->faqs ? $layoutSettings->faqs : []);
-
-    faqs.forEach((faq, index) => {
-        window.editors.push(
-            { editorId: "faq-editor-" + index, blocksId: "faq-blocks-" + index }
-        );
-    });
-</script>
 
