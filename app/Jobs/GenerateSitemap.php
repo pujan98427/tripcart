@@ -28,8 +28,22 @@ class GenerateSitemap implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
+    public function __construct(public ?int $agencyId = null)
+    {
+        // $this->onQueue('sitemap');
+    }
+
     public function handle()
     {
+        // If agency ID is provided, process only that agency.
+        if ($this->agencyId) {
+            $agency = Agency::find($this->agencyId);
+            if ($agency) {
+                $this->processAgencySitemap($agency);
+            }
+            return;
+        }
+
         // Initialize the starting point for the ID of the agencies to process.
         $lastProcessedAgencyId = $this->getLastProcessedAgencyId();
 
