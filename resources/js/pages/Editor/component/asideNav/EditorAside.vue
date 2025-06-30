@@ -2419,4 +2419,9 @@ const saveNote = (name, note, featureIndex = null) => {
 .editor-aside-editor-js .codex-editor--narrow .codex-editor__redactor{
     margin-right: 0 !important;
 }
+.editor-aside-editor-js .ce-toolbar__actions.ce-toolbar__actions--opened {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
 </style>
