@@ -41,6 +41,8 @@ interface TripInfoInterface {
     order?: number;
     icon?: string;
     status?: boolean;
+    show_in_trip_list?: boolean;
+
 }
 onMounted(() => {
     fetchTripInfos();
@@ -91,6 +93,7 @@ const addTripInfo = (): void => {
         slug: "",
         icon: "",
         status: 1,
+        show_in_trip_list: 0,
     });
     setTimeout(() => {
         const tripInfoTitle = document.querySelectorAll(".tripInfoTitle");
@@ -155,6 +158,11 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-[14px] text-right"
                                         >
                                             Action
+                                        </th>
+                                        <th
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-[14px] text-right"
+                                        >
+                                            Show in Tour Search
                                         </th>
                                     </tr>
                                 </thead>
@@ -269,6 +277,24 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                             </span>
                                                         </span>
                                                     </span>
+                                                </td>
+                                                <td
+                                                    class="px-6 py-4 text-right whitespace-nowrap"
+                                                >
+                                                    <span
+                                                        class="space-x-6"
+                                                       
+                                                    >
+                                                        <SwitchToggle
+                                                            v-model="
+                                                                info.show_in_trip_list
+                                                            "
+                                                            :disabled=" globalInfos.indexOf(
+                                                                info.slug,
+                                                            ) !== -1"
+                                                        />
+                                                    </span>
+                                                   
                                                 </td>
                                             </tr>
                                         </transition-group>

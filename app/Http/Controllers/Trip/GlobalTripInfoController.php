@@ -48,7 +48,8 @@ class GlobalTripInfoController extends Controller
                 'order' => $key,
                 'icon' => $info['icon'],
                 'status' => $info['status'],
-                'user_id' => $userID
+                'user_id' => $userID,
+                'show_in_trip_list' => $info['show_in_trip_list'] ?? false
             ]);
             // Adding the trip info in the existing trips as well
             foreach ($agencyTripIds as $tripId) {
