@@ -401,16 +401,9 @@ const addField = (block_name, blockindex = null, fieldindex = null) => {
                             classes: "my-2",
                         },
                         {
-                            type: "description",
-                            name: "answer",
-                            text: "Answer",
-                            value: null,
-                            classes: "my-2",
-                        },
-                        {
                             type: "editor_js",
                             name: `editor_js_${featureIndex}`,
-                            tools: ['nestedList'],
+                            tools: ['nestedList', 'header'],
                             text: "Answer",
                             value: null,
                             classes: "my-2",
@@ -2419,5 +2412,11 @@ const saveNote = (name, note, featureIndex = null) => {
 <style>
 .editor-aside-editor-js .ce-popover__container{
     --popover-left: 36px !important;
+}
+.editor-aside-editor-js .codex-editor__redactor{
+    padding-bottom: 20px !important;
+}
+.editor-aside-editor-js .codex-editor--narrow .codex-editor__redactor{
+    margin-right: 0 !important;
 }
 </style>

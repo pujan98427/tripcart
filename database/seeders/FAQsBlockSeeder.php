@@ -137,7 +137,7 @@ class FAQsBlockSeeder extends Seeder
                                 [
                                     'type' => 'editor_js',
                                     'name' => 'editor_js_0',
-                                    'tools' => ['nestedList'],
+                                    'tools' => ['nestedList', 'header'],
                                     'text' => 'Answer',
                                     'value' => [
                                         'time' => time() * 1000,
@@ -164,7 +164,7 @@ class FAQsBlockSeeder extends Seeder
                                 [
                                     'type' => 'editor_js',
                                     'name' => 'editor_js_1',
-                                    'tools' => ['nestedList'],
+                                    'tools' => ['nestedList', 'header'],
                                     'text' => 'Answer',
                                     'value' => [
                                         'time' => time() * 1000,
