@@ -20,10 +20,10 @@ class CurrencySwitcher extends Component
     {
         $this->selectedCurrencyKey = sessionID()."-selected-currency";
         $agency = userAgency() ?? agency();
-        $agencyCurrency = AgencyCurrencySetting::where('agency_id', $agency->id)->first();
-        $this->displayCurrencySwitcher = $agencyCurrency->display_currency_switcher ?? false;
-        $this->displayStickyCurrencySwitcher = $agencyCurrency->sticky_switcher ?? false;
-        $this->exchangeCurrency = $agencyCurrency->exchange_rate ?? null;
+        $currencySetting = $agency ? $agency->currencySetting : null;
+        $this->displayCurrencySwitcher = $currencySetting->display_currency_switcher ?? false;
+        $this->displayStickyCurrencySwitcher = $currencySetting->sticky_switcher ?? false;
+        $this->exchangeCurrency = $currencySetting->exchange_rate ?? null;
 
         // Initialize currencies as an empty collection
         $this->currencies = collect();
@@ -57,7 +57,10 @@ class CurrencySwitcher extends Component
         //     $this->currencies = Currency::all()->take(1);
         // }
         $redisService = new ClientRedisService();
-        $this->selectedCurrency = $redisService->get($this->selectedCurrencyKey) ?? $agencyCurrency->currency;
+        if ($currencySetting && $currencySetting->display_currency_switcher && $currencySetting->geolocation && blank($redisService->get($this->selectedCurrencyKey))) {
+            setGeoLocation();
+        }
+        $this->selectedCurrency = $redisService->get($this->selectedCurrencyKey) ?? $currencySetting->currency;
     }
 
     public function render()
