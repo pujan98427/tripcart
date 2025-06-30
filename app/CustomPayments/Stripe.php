@@ -8,6 +8,7 @@ use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
 use App\Exceptions\UserPaymentCredentialNotFoundException;
 use App\Models\CustomPayment\CustomPayment as PaymentModel;
+use App\Models\Payment\StripeMethods;
 use App\Services\CustomBooking\BookingService;
 use Exception;
 use Illuminate\Support\Facades\Log;
@@ -139,16 +140,20 @@ class Stripe extends Payment
         $currencyLower = strtolower($currency);
 
         $enabledTypes = [];
+        $stripeMethods = StripeMethods::where('agency_id', agency('id'))->first()?->types??[];
+        if(empty($stripeMethods)){
+            $stripeMethods = ['card', 'link'];
+        }else{
+            $stripeMethods = array_unique(array_merge(['card', 'link'], $stripeMethods));
+        }
         foreach ($paymentMethodCurrencyMap as $type => $currencies) {
-            if (in_array('*', $currencies) || in_array($currencyLower, $currencies)) {
+            if ((in_array('*', $currencies) || in_array($currencyLower, $currencies)) && in_array($type, $stripeMethods)) {
                 $enabledTypes[] = $type;
             }
         }
-
         if (empty($enabledTypes)) {
-            $enabledTypes = ['card', 'link'];
+            $enabledTypes = $stripeMethods;
         }
-
         return $enabledTypes;
     }
 }
