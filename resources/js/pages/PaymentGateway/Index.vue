@@ -44,11 +44,11 @@ const currentIntegration = ref({
     key: "payment-gateways",
 });
 const paymentMethods = ref([
-    { id: "amazonPay", name: "Amazon Pay" },
-    { id: "cashAppPay", name: "Cash App Pay" },
-    { id: "ideal", name: " iDEAL " },
-    { id: "sepaDirectDebit", name: "SEPA Direct Debit" },
-    { id: "bankTransfer", name: "Bank Transfer" },
+    { type: "amazon_pay", name: "Amazon Pay" },
+    { type: "cashapp", name: "Cash App Pay" },
+    { type: "ideal", name: " iDEAL " },
+    { type: "sepa_debit", name: "SEPA Direct Debit" },
+    { type: "us_bank_account", name: "Bank Transfer" },
 ]);
 
 const selectedPaymentMethods = ref([]);
@@ -234,6 +234,7 @@ const saveGateway = async () => {
         const response = await savePaymentConfiguration(gateway.value.type, {
             ...payload,
             paymentLabel: paymentLabel.value,
+            payment_methods: selectedPaymentMethods.value,
         });
         toast.success(response.data?.message);
         fetchPaymentGateways();
@@ -734,28 +735,19 @@ function selectThisImage(image, socialType = null) {
                                                         <input
                                                             class="hidden simple-checkbox"
                                                             type="checkbox"
-                                                            :id="
-                                                                'payment-method-' +
-                                                                method.id
-                                                            "
-                                                            :value="method.id"
+                                                            :id="method.type"
+                                                            :value="method.type"
                                                             v-model="
                                                                 selectedPaymentMethods
                                                             "
                                                         />
                                                         <label
-                                                            :for="
-                                                                'payment-method-' +
-                                                                method.id
-                                                            "
+                                                            :for="method.type"
                                                             class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                         ></label>
                                                     </span>
                                                     <label
-                                                        :for="
-                                                            'payment-method-' +
-                                                            method.id
-                                                        "
+                                                        :for="method.type"
                                                         class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
                                                     >
                                                         {{ method.name }}
