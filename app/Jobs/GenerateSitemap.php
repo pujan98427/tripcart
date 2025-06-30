@@ -233,7 +233,7 @@ class GenerateSitemap implements ShouldQueue
         $this->addPostCategoriesToSitemap($sitemap, $agency, $seoCategory, $domain);
         $this->addPostsToSitemap($sitemap, $agency, $domain);
         $this->addBlogPagesToSitemap($sitemap, $agency, $domain);
-        $this->addUsersToSitemap($sitemap, $agency, $domain);
+        $this->addAuthorToSitemap($sitemap, $agency, $domain);
     }
 
     private function addPostsToSitemap(Sitemap $sitemap, Agency $agency, string $domain): void
@@ -250,9 +250,11 @@ class GenerateSitemap implements ShouldQueue
         }
     }
 
-    private function addUsersToSitemap(Sitemap $sitemap, Agency $agency, string $domain): void
+    private function addAuthorToSitemap(Sitemap $sitemap, Agency $agency, string $domain): void
     {
-        $users = User::where(['agency_id' => $agency->id, 'is_active' => true])->get(['slug']);
+        $users = User::where(['agency_id' => $agency->id, 'is_active' => true])->whereHas('posts', function ($query) {
+            $query->where('published', true);
+        })->get(['slug']);
 
         foreach ($users as $user) {
             $url = $this->formatUrl($domain, "/author/{$user->slug}");
