@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, nextTick } from "vue";
+import { ref, onMounted, nextTick, watch } from "vue";
 
 const props = defineProps({
     modelValue: {
@@ -22,9 +22,6 @@ const props = defineProps({
 
 const emit = defineEmits(["update:modelValue"]);
 
-// Track hover state
-const hoveredIndex = ref(-1);
-
 // Template refs for measuring
 const containerRef = ref(null);
 const optionRefs = ref([]);
@@ -33,8 +30,27 @@ const optionRefs = ref([]);
 const optionWidth = ref(0);
 const containerWidth = ref(0);
 
+// Animation state
+const isAnimating = ref(false);
+const slideDirection = ref(""); // "left" or "right"
+
 const updateValue = (value) => {
+    // Determine slide direction
+    const currentIndex = props.options.findIndex(option => option.value === props.modelValue);
+    const newIndex = props.options.findIndex(option => option.value === value);
+    
+    if (newIndex > currentIndex) {
+        slideDirection.value = "right";
+    } else if (newIndex < currentIndex) {
+        slideDirection.value = "left";
+    }
+    
     emit("update:modelValue", value);
+    // Trigger bounce animation
+    isAnimating.value = true;
+    setTimeout(() => {
+        isAnimating.value = false;
+    }, 300);
 };
 
 // Calculate dimensions after component mounts
@@ -53,14 +69,12 @@ const calculateDimensions = async () => {
 // Calculate the position and width of the sliding indicator
 const getSliderStyle = () => {
     // Use hovered index if hovering, otherwise use selected index
-    const targetIndex = hoveredIndex.value !== -1 ? hoveredIndex.value : 
-        props.options.findIndex(option => option.value === props.modelValue);
-    
-    if (targetIndex === -1 || optionWidth.value === 0) return {};
+    const selectedIndex = props.options.findIndex(option => option.value === props.modelValue);
+    if (selectedIndex === -1) return {};
     
     // Calculate position including gaps and container padding
 
-    const left = targetIndex * optionWidth.value ;
+    const left = selectedIndex * optionWidth.value ;
     
     return {
         width: `${optionWidth.value}px`,
@@ -69,13 +83,23 @@ const getSliderStyle = () => {
     };
 };
 
-const handleMouseEnter = (index) => {
-    hoveredIndex.value = index;
-};
-
-const handleMouseLeave = () => {
-    hoveredIndex.value = -1;
-};
+// Watch for modelValue changes to trigger animation
+watch(() => props.modelValue, (newValue, oldValue) => {
+    // Determine slide direction
+    const oldIndex = props.options.findIndex(option => option.value === oldValue);
+    const newIndex = props.options.findIndex(option => option.value === newValue);
+    
+    if (newIndex > oldIndex) {
+        slideDirection.value = "right";
+    } else if (newIndex < oldIndex) {
+        slideDirection.value = "left";
+    }
+    
+    isAnimating.value = true;
+    setTimeout(() => {
+        isAnimating.value = false;
+    }, 300);
+});
 
 // Initialize dimensions on mount
 onMounted(() => {
@@ -105,6 +129,10 @@ if (typeof window !== "undefined") {
         <!-- Sliding background indicator -->
         <div
             class="absolute top-1 bottom-1 bg-white rounded shadow-17 transition-all duration-300 ease-in-out z-0"
+            :class="{ 
+                'animate-bounce-left': isAnimating && slideDirection === 'left',
+                'animate-bounce-right': isAnimating && slideDirection === 'right'
+            }"
             :style="getSliderStyle()"
         ></div>
         
@@ -129,7 +157,7 @@ if (typeof window !== "undefined") {
                 class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium transition-all duration-300 w-full text-center ease-in-out px-4 relative z-10"
                 :class="{
                     'text-primary-100 font-semibold': props.modelValue === option.value,
-                    'text-gray-600 hover:text-gray-800': props.modelValue !== option.value
+                    'text-base-100 hover:text-primary-100': props.modelValue !== option.value,
                 }"
             >
                 {{ option.label }}
@@ -137,3 +165,45 @@ if (typeof window !== "undefined") {
         </span>
     </fieldset>
 </template>
+
+<style scoped>
+
+@keyframes bounce-left {
+    0%, 100% {
+        transform: translateX(4px) scale(1);
+    }
+    25% {
+        transform: translateX(-2px) scale(1.05);
+    }
+    50% {
+        transform: translateX(-6px) scale(0.95);
+    }
+    75% {
+        transform: translateX(-3px) scale(1.02);
+    }
+}
+
+@keyframes bounce-right {
+    0%, 100% {
+        transform: translateX(4px) scale(1);
+    }
+    25% {
+        transform: translateX(10px) scale(1.05);
+    }
+    50% {
+        transform: translateX(14px) scale(0.95);
+    }
+    75% {
+        transform: translateX(11px) scale(1.02);
+    }
+}
+
+.animate-bounce-left {
+    animation: bounce-left 0.4s ease-in-out;
+}
+
+.animate-bounce-right {
+    animation: bounce-right 0.4s ease-in-out;
+}
+
+</style>
