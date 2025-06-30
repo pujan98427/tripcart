@@ -51,6 +51,7 @@ const paymentMethods = ref([
     { type: "us_bank_account", name: "Bank Transfer" },
 ]);
 
+const stripeMethods = ref<Array<any>>([]);
 const selectedPaymentMethods = ref([]);
 
 interface RequestPaymentGatewayInterface {
@@ -90,7 +91,7 @@ const fetchPaymentGateways = async (): void => {
     try {
         const response = await getPaymentGateways();
         paymentGateways.value = response?.data?.data?.payment_gateways??[];
-        selectedPaymentMethods.value = response?.data?.data?.stripe_methods??[];
+        stripeMethods.value = response?.data?.data?.stripe_methods??[];
         // Update the credential_fields to the correct order of retrieving the credentials of Himalayan Bank
         const orderedArray = [
             "officeId",
@@ -218,6 +219,9 @@ const handleGatewayConfiguration = (gatewayDetail) => {
     gatewayModal.value.isOpen = true;
     gateway.value = { ...gatewayDetail, input_type: "password" };
     paymentLabel.value = gatewayDetail?.payment_label;
+    if(gatewayDetail.type == "stripe"){
+        selectedPaymentMethods.value = stripeMethods.value;
+    }
 };
 
 const closeGatewayModal = () => {
