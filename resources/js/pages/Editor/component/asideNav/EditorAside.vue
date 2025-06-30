@@ -411,7 +411,7 @@ const addField = (block_name, blockindex = null, fieldindex = null) => {
                             type: "editor_js",
                             name: `editor_js_${featureIndex}`,
                             tools: ['nestedList'],
-                            text: "Editor",
+                            text: "Answer",
                             value: null,
                             classes: "my-2",
                         }
@@ -568,6 +568,7 @@ const checkValidation = (block,max) => {
 }
 
 const saveNote = (name, note, featureIndex = null) => {
+    console.log(note);
     
     // Handle regular block fields (non-repeater)
     builderStore.activeTab.layout_settings.forEach((block) => {
@@ -1500,18 +1501,20 @@ const saveNote = (name, note, featureIndex = null) => {
                                                                 'editor_js'
                                                             "
                                                         >
-                                                            <div class="">
+                                                            <div class="editor-aside-editor-js">
                                                                 <label
                                                                     class="text-sm inline-block font-semibold text-base-500 mb-1.5"
                                                                     >{{
                                                                         field.text
                                                                     }}</label
                                                                 >
-                                                                <Editor 
-                                                                    :note="field.value"
-                                                                    :tools="getSelectedTools(field.tools)"
-                                                                    @save-note="saveNote(field.name, $event, featureindex)"
-                                                                />
+                                                                <fieldset class="mt-1.5 text-sm">
+                                                                    <Editor
+                                                                        :note="field.value"
+                                                                        :tools="getSelectedTools(field.tools)"
+                                                                        @save-note="saveNote(field.name, $event, featureindex)"
+                                                                    />
+                                                                </fieldset>
                                                             </div>
                                                         </template>
                                                     </template>
@@ -1953,16 +1956,18 @@ const saveNote = (name, note, featureIndex = null) => {
                                                                             'editor_js'
                                                                         "
                                                                     >
-                                                                        <label class="text-sm inline-block font-medium">
-                                                                            {{ fieldset.text }}
-                                                                        </label>
-                                                                        <fieldset class="mt-1.5">
-                                                                            <Editor 
-                                                                                :note="fieldset.value" 
-                                                                                :tools="getSelectedTools(fieldset.tools)"
-                                                                                @save-note="saveNote(fieldset.name, $event, featureindex)"
-                                                                            />
-                                                                        </fieldset>
+                                                                        <div class="editor-aside-editor-js">
+                                                                            <label class="text-sm inline-block font-medium">
+                                                                                {{ fieldset.text }}
+                                                                            </label>
+                                                                            <fieldset class="mt-1.5 text-sm">
+                                                                                <Editor
+                                                                                    :note="fieldset.value"
+                                                                                    :tools="getSelectedTools(fieldset.tools)"
+                                                                                    @save-note="saveNote(fieldset.name, $event, featureindex)"
+                                                                                />
+                                                                            </fieldset>
+                                                                        </div>
                                                                     </template>
                                                                 </template>
                                                             </fieldset>
@@ -2170,11 +2175,11 @@ const saveNote = (name, note, featureIndex = null) => {
                                 </div>
                             </div>
                             <template v-if="block.type == 'editor_js'">
-                                <div class="px-6">
+                                <div class="px-6 editor-aside-editor-js">
                                     <label class="text-sm inline-block font-medium">
                                         {{ block.text }}
                                     </label>
-                                    <fieldset class="mt-1.5">
+                                    <fieldset class="mt-1.5 text-sm">
                                         <Editor 
                                             :note="block.value" 
                                             :tools="getSelectedTools(block.tools)"
@@ -2409,5 +2414,10 @@ const saveNote = (name, note, featureIndex = null) => {
 .sliderInput::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
+}
+</style>
+<style>
+.editor-aside-editor-js .ce-popover__container{
+    --popover-left: 36px !important;
 }
 </style>

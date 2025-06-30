@@ -56,8 +56,15 @@
                             </span>
                         </button>
                         <div x-cloak x-show="isExpanded" id="accordionItem-{{ $loop->index }}" role="region" aria-labelledby="controlsAccordionItem-{{ $loop->index }}"  x-collapse>
-                            <div class="faq-content text-tc_sm md:[font-size:var(--answerFontSize,18px)] text-pretty pb-4 leading-7">
-                                {!! nl2br(e(collect($faq)->firstWhere('name', 'answer')?->value)) !!}
+                            <div class="faq-content editor-content text-tc_sm md:[font-size:var(--answerFontSize,18px)] text-pretty pb-4 leading-7">
+                                @php
+                                    $answerField = collect($faq)->firstWhere('type', 'editor_js');
+                                @endphp
+                                @if ($answerField && $answerField->value && isset($answerField->value->blocks))
+                                    <div id="faq-editor-{{$loop->index}}"></div>
+                                    <textarea type="hidden" id="faq-blocks-{{$loop->index}}" class="hidden" name="blocks"
+                                        hidden>{{ json_encode($answerField->value) }}</textarea>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -66,3 +73,15 @@
         </iv>
     @endif
 </div>
+<script>
+    window.editors = window.editors || [];
+
+    const faqs = @json($layoutSettings && $layoutSettings->faqs ? $layoutSettings->faqs : []);
+
+    faqs.forEach((faq, index) => {
+        window.editors.push(
+            { editorId: "faq-editor-" + index, blocksId: "faq-blocks-" + index }
+        );
+    });
+</script>
+

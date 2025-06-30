@@ -216,7 +216,7 @@ const toggleExpanded = (index: number) => {
                 <div
                     class="faq-content text-tc_sm md:[font-size:var(--answerFontSize,18px)] text-pretty pb-4 leading-7"
                 >
-                    {{ getPropValue(feature, 'answer') }}
+                    <!-- {{ getPropValue(feature, 'answer') }} -->
                 </div>
                 </div>
             </transition>

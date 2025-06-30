@@ -135,18 +135,21 @@ class FAQsBlockSeeder extends Seeder
                                     'classes' => 'my-2',
                                 ],
                                 [
-                                    'type' => 'description',
-                                    'name' => 'answer',
-                                    'text' => 'Answer',
-                                    'value' => 'Tripcart is a powerful platform built for tour operators, travel agencies, and developers to create SEO-optimized, customizable booking websites with ease.',
-                                    'classes' => 'my-2',
-                                ],
-                                [
                                     'type' => 'editor_js',
                                     'name' => 'editor_js_0',
                                     'tools' => ['nestedList'],
-                                    'text' => 'Editor',
-                                    'value' => null,
+                                    'text' => 'Answer',
+                                    'value' => [
+                                        'time' => time() * 1000,
+                                        'blocks' => [
+                                            [
+                                                'type' => 'paragraph',
+                                                'data' => [
+                                                    'text' => 'Tripcart is a powerful platform built for tour operators, travel agencies, and developers to create SEO-optimized, customizable booking websites with ease.'
+                                                ]
+                                            ]
+                                        ]
+                                    ],
                                     'classes' => 'my-2',
                                 ],
                             ],
@@ -159,18 +162,21 @@ class FAQsBlockSeeder extends Seeder
                                     'classes' => 'my-2',
                                 ],
                                 [
-                                    'type' => 'description',
-                                    'name' => 'answer',
-                                    'text' => 'Answer',
-                                    'value' => "No, you don't need any coding knowledge to use Tripcart. It's a no-code platform with simple, user-friendly tools.",
-                                    'classes' => 'my-2',
-                                ],
-                                [
                                     'type' => 'editor_js',
                                     'name' => 'editor_js_1',
                                     'tools' => ['nestedList'],
-                                    'text' => 'Editor',
-                                    'value' => null,
+                                    'text' => 'Answer',
+                                    'value' => [
+                                        'time' => time() * 1000,
+                                        'blocks' => [
+                                            [
+                                                'type' => 'paragraph',
+                                                'data' => [
+                                                    'text' => "No, you don't need any coding knowledge to use Tripcart. It's a no-code platform with simple, user-friendly tools."
+                                                ]
+                                            ]
+                                        ]
+                                    ],
                                     'classes' => 'my-2',
                                 ],
                             ]
