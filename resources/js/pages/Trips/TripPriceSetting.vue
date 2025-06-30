@@ -3,6 +3,7 @@ import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import TripSinglePackage from "./TripSinglePackage.vue";
 import TripMultiPackage from "./TripMultiPackage.vue";
+import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
 import { usePackageStore } from "@/store/usePackageStore";
 import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import { useEventBus } from "@/eventBus";
@@ -260,42 +261,14 @@ onBeforeUnmount(() => {
                 </span>
             </div>
             <div class="basis-[399px]">
-                <fieldset
-                    class="p-1 rounded flex items-center bg-base-20 space-x-1"
-                >
-                    <span class="block flex-1">
-                        <input
-                            id="package_type_single"
-                            v-model="packageStore.packageType"
-                            name="package_type"
-                            class="hidden peer"
-                            type="radio"
-                            value="single"
-                        />
-                        <label
-                            for="package_type_single"
-                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                        >
-                            Single
-                        </label>
-                    </span>
-                    <span class="block flex-1">
-                        <input
-                            id="package_type_multiple"
-                            v-model="packageStore.packageType"
-                            name="package_type"
-                            class="hidden peer"
-                            type="radio"
-                            value="multiple"
-                        />
-                        <label
-                            for="package_type_multiple"
-                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                        >
-                            Multiple
-                        </label>
-                    </span>
-                </fieldset>
+                <RadioButtonGroup
+                    v-model="packageStore.packageType"
+                    :options="[
+                        { id: 'package_type_single', value: 'single', label: 'Single' },
+                        { id: 'package_type_multiple', value: 'multiple', label: 'Multiple' }
+                    ]"
+                    name="package_type"
+                />
             </div>
         </div>
 

@@ -26,7 +26,7 @@ class TripBookingWidget extends Component
     public $selectedInquiryButton;
     public $inquiryButtonLinkNewTab;
     public $buttonLink;
-
+    public $packages;
     public $isChooseDateButtonEnabled = false;
 
     public function mount(
@@ -49,7 +49,8 @@ class TripBookingWidget extends Component
         $booking_button_label = null,
         $selectedInquiryButton = null,
         $inquiryButtonLinkNewTab = null,
-        $buttonLink = null
+        $buttonLink = null,
+        $packages = null
     ): void {
         $this->isChooseDateButtonEnabled      = $isChooseDateButtonEnabled;
         $this->tripType                       = $tripType;
@@ -69,7 +70,7 @@ class TripBookingWidget extends Component
         $this->selectedInquiryButton          = $selectedInquiryButton;
         $this->inquiryButtonLinkNewTab        = $inquiryButtonLinkNewTab;
         $this->buttonLink                     = $buttonLink;
-
+        $this->packages                       = $packages;
         if (($this->pricing['starting_price']) ?? false) {
             $this->pricing['discount_percentage'] = roundOff(($this->pricing['starting_price'] - $this->pricing['discount_price']) / $this->pricing['starting_price'] * 100);
         }

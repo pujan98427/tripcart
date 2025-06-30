@@ -348,6 +348,7 @@
                         :selectedInquiryButton="$selectedInquiryButton"
                         :inquiryButtonLinkNewTab="$inquiryButtonLinkNewTab"
                         :buttonLink="$buttonLink"
+                        :packages="$packages && count($packages) && $tripType != 'single day' ? true : false"
                     />
                 </div>
             </div>

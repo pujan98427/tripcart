@@ -7,7 +7,7 @@
         @livewire("header", ["navigations" => $navigations])
     </div>
 
-    <div class="my-10 md:my-20">
+    <div class="my-10 md:my-20" x-data="{ showPassword: false }">
         <div class="max-w-[547px] w-full px-4 rounded-lg mx-auto">
             <h1 class="text-tc_2xl">{{ $page_title }}</h1>
             <p class="text-tc_sm mt-2">{{ $page_description }}</p>
@@ -43,7 +43,7 @@
                             class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-20))] rounded px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
                             name="password"
                             placeholder="Password"
-                            type="password"
+                            :type="showPassword ? 'text' : 'password'"
                             id="password"
                             required
                         />
@@ -52,9 +52,22 @@
                         >
                             Password
                         </label>
+                        <span
+                        class="pw-icon absolute text-base-50 right-4 top-1/2 -translate-y-1/2 cursor-pointer"
+                        @click="showPassword = !showPassword"
+                    >
+                        <span x-show="!showPassword" x-cloak>
+                            <x-svgs.EyeSvg 
+                                class="stroke-base-50 w-5"
+                            />
+                        </span>
+                        <span x-show="showPassword" x-cloak>   
+                            <x-svgs.EyeOffSvg class="stroke-base-50 w-5"  />
+                        </span>
+                    </span>
                     </div>
                     <div class="inputField inline-flex items-center">
-                        <span class="inline-flex items-center">
+                        <span class="inline-flex items-center relative">
                             <input
                                 class="hidden simple-checkbox"
                                 type="checkbox"
@@ -66,6 +79,7 @@
                                 for="remember-me"
                                 class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-20))] cursor-pointer w-5 h-5"
                             ></label>
+                          
                         </span>
                         <label
                             for="remember-me"

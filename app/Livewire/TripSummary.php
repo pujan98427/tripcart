@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Enums\DepositType;
+use App\Enums\IntegrationType;
 use App\Http\Resources\Coupon\CouponResource;
 use App\Models\BookingFee;
 use App\Models\Coupon;
@@ -68,6 +69,7 @@ class TripSummary extends Component
     public $fullPaymentDiscountApplied = false;
     public $trip_package_id = null;
     public $paymentGateway = null;
+    public int $nomadTraveller = 0;
 
     public function mount(
         Trip $trip,
@@ -236,10 +238,11 @@ class TripSummary extends Component
         $this->applyDiscountCoupon();
     }
 
-    #[On('update-total-rooms')] public function updateTripRoomPrice(array $trip_rooms): void
+    #[On('update-total-rooms')] public function updateTripRoomPrice(array $trip_rooms, int $nomadTraveller = 0): void
     {
         $this->tripRoomsSummary   = [];
         $this->tripRoomPriceTotal = 0;
+        $this->nomadTraveller = $nomadTraveller;
         foreach ($trip_rooms as $trip_room) {
             if ($trip_room['quantity'] > 0) {
                 $room["room_type"]                = $trip_room['global_room_setting']['room_type'];
@@ -563,7 +566,7 @@ class TripSummary extends Component
                     $this->couponAlertMessage = null;
 
                     $this->dispatch('coupon-applied', [
-                        'coupon_code' => $this->couponCode, 
+                        'coupon_code' => $this->couponCode,
                         'coupon_discount' => $this->couponDiscount
                     ]);
                 } else {
