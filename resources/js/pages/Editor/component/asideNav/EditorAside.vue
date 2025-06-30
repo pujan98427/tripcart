@@ -2420,6 +2420,7 @@ const saveNote = (name, note, featureIndex = null) => {
     margin-right: 0 !important;
 }
 .editor-aside-editor-js .ce-toolbar__actions.ce-toolbar__actions--opened {
+    background-color: #fff;
     flex-direction: column;
     align-items: center;
     justify-content: center;
