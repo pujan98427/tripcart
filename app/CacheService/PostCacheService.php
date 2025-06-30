@@ -8,7 +8,6 @@ use App\Services\GalleryService;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\Redis\PostService;
 use App\Traits\ValidatesClassName;
-use Illuminate\Support\Facades\Artisan;
 
 class PostCacheService extends BaseCacheService
 {
@@ -33,8 +32,7 @@ class PostCacheService extends BaseCacheService
      */
     public function updateCache($post): void
     {
-        if($post){
-            Artisan::call('app:generate-sitemap',['agencyId'=>$post->agency_id]);
+        if($post){            
             $this->resetCache($post);
             $this->cacheSinglePost($post);
             $this->cacheAllPosts($post->agency_id);
