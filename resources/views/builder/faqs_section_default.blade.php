@@ -49,7 +49,7 @@
                         <button id="controlsAccordionItem-{{ $loop->index }}" type="button" class="faq-title py-4 flex w-full items-center justify-between text-left font-semibold leading-7 text-tc_lg md:[font-size:var(--questionFontSize,24px)] group hover:text-[rgb(var(--primary-color-100))] focus-visible:text-[rgb(var(--primary-color-100))] focus-visible:outline-none" aria-controls="accordionItem-{{ $loop->index }}" x-on:click="isExpanded = ! isExpanded" x-bind:class="isExpanded ? 'text-[rgb(var(--primary-color-100))]'  : 'text-[rgb(var(--base-color-100))]'" x-bind:aria-expanded="isExpanded ? 'true' : 'false'">
                             {{ collect($faq)->firstWhere('name', 'question')?->value }}
                             <span
-                                class="transition-all duration-300 ease-in-out group-hover:text-[rgb(var(--primary-color-100))] group-focus-visible:text-[rgb(var(--primary-color-100))]"
+                                class="transition-all duration-300 ease-in-out ml-auto group-hover:text-[rgb(var(--primary-color-100))] group-focus-visible:text-[rgb(var(--primary-color-100))]"
                                 :class="{ 'rotate-0 text-[rgb(var(--primary-color-100))]': isExpanded, 'rotate-180 text-[rgb(var(--base-color-100))]': !isExpanded }"
                             >
                                 <x-svgs.ChevronDownSvg />

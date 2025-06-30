@@ -141,6 +141,14 @@ class FAQsBlockSeeder extends Seeder
                                     'value' => 'Tripcart is a powerful platform built for tour operators, travel agencies, and developers to create SEO-optimized, customizable booking websites with ease.',
                                     'classes' => 'my-2',
                                 ],
+                                [
+                                    'type' => 'editor_js',
+                                    'name' => 'editor_js_0',
+                                    'tools' => ['nestedList'],
+                                    'text' => 'Editor',
+                                    'value' => null,
+                                    'classes' => 'my-2',
+                                ],
                             ],
                             [
                                 [
@@ -155,6 +163,14 @@ class FAQsBlockSeeder extends Seeder
                                     'name' => 'answer',
                                     'text' => 'Answer',
                                     'value' => "No, you don't need any coding knowledge to use Tripcart. It's a no-code platform with simple, user-friendly tools.",
+                                    'classes' => 'my-2',
+                                ],
+                                [
+                                    'type' => 'editor_js',
+                                    'name' => 'editor_js_1',
+                                    'tools' => ['nestedList'],
+                                    'text' => 'Editor',
+                                    'value' => null,
                                     'classes' => 'my-2',
                                 ],
                             ]

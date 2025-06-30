@@ -35,6 +35,8 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import { ColorPicker } from "vue-color-kit";
 import "vue-color-kit/dist/vue-color-kit.css";
 import Modal from "@/components/Modal.vue";
+import Editor from "@/components/Editor.vue";
+import { getSelectedTools } from "@/editorjs/editorTools.ts";
 import { createToaster } from "@/toast";
 import {
     getAllTrips,
@@ -279,6 +281,7 @@ const showHideRepeater = (feature_block) => {
 
 const addField = (block_name, blockindex = null, fieldindex = null) => {
     if (fieldindex && blockindex) {
+        const featureIndex = builderStore.activeTab.layout_settings[blockindex].fields[fieldindex].features.length;
         builderStore.activeTab.layout_settings[blockindex].fields[
             fieldindex
         ].features.push([
@@ -388,6 +391,7 @@ const addField = (block_name, blockindex = null, fieldindex = null) => {
                         },
                     ]);
                 } else if (block_name == "FAQs") {
+                    const featureIndex = block.features.length;
                     block.features.push([
                         {
                             type: "text",
@@ -403,6 +407,14 @@ const addField = (block_name, blockindex = null, fieldindex = null) => {
                             value: null,
                             classes: "my-2",
                         },
+                        {
+                            type: "editor_js",
+                            name: `editor_js_${featureIndex}`,
+                            tools: ['nestedList'],
+                            text: "Editor",
+                            value: null,
+                            classes: "my-2",
+                        }
                     ]);
                 } else {
                     console.log('No matching condition for block_name:', block_name);
@@ -553,6 +565,46 @@ const checkValidation = (block,max) => {
             document.querySelector(`input[value="${block.value}"]`)?.dispatchEvent(event);
         }, 0);
     }
+}
+
+const saveNote = (name, note, featureIndex = null) => {
+    
+    // Handle regular block fields (non-repeater)
+    builderStore.activeTab.layout_settings.forEach((block) => {
+        if (block.name == name) {
+            block.value = note;
+        }
+        
+        // Handle repeater fields
+        if (block.name == "repeator" && featureIndex !== null) {
+            block.features.forEach((feature, index) => {
+                if (index === featureIndex) {
+                    feature.forEach((field) => {
+                        if (field.name === name || field.name === `editor_js_${featureIndex}`) {
+                            field.value = note;
+                        }
+                    });
+                }
+            });
+        }
+        
+        // Handle field_group repeater fields  
+        if (block.type == "field_group") {
+            block.fields.forEach((field) => {
+                if (field.type == "repeater" && featureIndex !== null) {
+                    field.features.forEach((feature, index) => {
+                        if (index === featureIndex) {
+                            feature.forEach((fieldset) => {
+                                if (fieldset.name === name) {
+                                    fieldset.value = note;
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+        }
+    });
 }
 
 </script>
@@ -1442,6 +1494,26 @@ const checkValidation = (block,max) => {
                                                                 ></textarea>
                                                             </div>
                                                         </template>
+                                                        <template
+                                                            v-if="
+                                                                field.type ==
+                                                                'editor_js'
+                                                            "
+                                                        >
+                                                            <div class="">
+                                                                <label
+                                                                    class="text-sm inline-block font-semibold text-base-500 mb-1.5"
+                                                                    >{{
+                                                                        field.text
+                                                                    }}</label
+                                                                >
+                                                                <Editor 
+                                                                    :note="field.value"
+                                                                    :tools="getSelectedTools(field.tools)"
+                                                                    @save-note="saveNote(field.name, $event, featureindex)"
+                                                                />
+                                                            </div>
+                                                        </template>
                                                     </template>
                                                 </fieldset>
                                             </form>
@@ -1875,6 +1947,23 @@ const checkValidation = (block,max) => {
                                                                             ></textarea>
                                                                         </div>
                                                                     </template>
+                                                                    <template
+                                                                        v-if="
+                                                                            fieldset.type ==
+                                                                            'editor_js'
+                                                                        "
+                                                                    >
+                                                                        <label class="text-sm inline-block font-medium">
+                                                                            {{ fieldset.text }}
+                                                                        </label>
+                                                                        <fieldset class="mt-1.5">
+                                                                            <Editor 
+                                                                                :note="fieldset.value" 
+                                                                                :tools="getSelectedTools(fieldset.tools)"
+                                                                                @save-note="saveNote(fieldset.name, $event, featureindex)"
+                                                                            />
+                                                                        </fieldset>
+                                                                    </template>
                                                                 </template>
                                                             </fieldset>
                                                         </form>
@@ -2080,6 +2169,20 @@ const checkValidation = (block,max) => {
                                     </fieldset>
                                 </div>
                             </div>
+                            <template v-if="block.type == 'editor_js'">
+                                <div class="px-6">
+                                    <label class="text-sm inline-block font-medium">
+                                        {{ block.text }}
+                                    </label>
+                                    <fieldset class="mt-1.5">
+                                        <Editor 
+                                            :note="block.value" 
+                                            :tools="getSelectedTools(block.tools)"
+                                            @save-note="saveNote(block.name, $event)"
+                                        />
+                                    </fieldset>
+                                </div>
+                            </template>
                             <div
                                 class="border-base-20"
                                 :class="block.classes ? block.classes : ''"
