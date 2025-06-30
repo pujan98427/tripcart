@@ -162,7 +162,7 @@
                     @endif
                 @endif
             @else
-            <x-button link="true" href="#availability"
+            <x-button link="true" href="{{ $packages ? '#packages' : '#availability' }}"
                 class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
                     {{ $booking_button_label ?? $translations['Choose your date'] }}
             </x-button>
