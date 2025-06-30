@@ -11,6 +11,8 @@ import Button from "@/components/Button.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { createToaster } from "@/toast";
 import { fetchAltitudeChartConfig, storeAltitudeChartConfig } from "@/services/altitude-chart";
+import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
+
 const toast = createToaster();
 const altitudeChart = ref({
     title: "Altitude Chart",
@@ -24,13 +26,13 @@ const altitudeChart = ref({
 const saveLoading = ref(false);
 
 const positionOptions = [
-    { name: "Above Itinerary", value: "above-itinerary" },
-    { name: "Below Itinerary", value: "below-itinerary" },
+    { id: "above-itinerary", value: "above-itinerary", label: "Above Itinerary" },
+    { id: "below-itinerary", value: "below-itinerary", label: "Below Itinerary" },
 ];
 
 const unitOptions = [
-    { name: "Meter", value: "meter" },
-    { name: "Feet", value: "feet" },
+    { id: "meter", value: "meter", label: "Meter" },
+    { id: "feet", value: "feet", label: "Feet" },
 ];
 
 const defaultColors = [
@@ -65,14 +67,14 @@ onMounted(async () => {
     window.addEventListener("click", emitAfterClickOutside, false);
     try {
         const response = await fetchAltitudeChartConfig();
-        if (response.data.status=='success') {
+        if (response.data.status == "success") {
             const data = response.data.data[0];
             Object.keys(data).forEach(key => {
                 altitudeChart.value[key] = data[key]??altitudeChart.value[key];
             });
         }
     } catch (error) {
-        console.error('Failed to fetch altitude chart config:', error);
+        console.error("Failed to fetch altitude chart config:", error);
     }
 });
 
@@ -89,7 +91,7 @@ async function storeAltitudeChart() {
     saveLoading.value = true;
     try {
         const response = await storeAltitudeChartConfig(altitudeChart.value);
-        if (response.data.status=='success') {
+        if (response.data.status == "success") {
             toast.success(response.data.message);
         } else {
             toast.error(response.data.message);
@@ -142,30 +144,11 @@ async function storeAltitudeChart() {
                                 >
                             </div>
                             <div class="flex-1 max-w-[350px]">
-                                <fieldset
-                                    class="p-1 rounded flex items-center bg-base-20 space-x-1"
-                                >
-                                    <span
-                                        v-for="option in positionOptions"
-                                        :key="option.value"
-                                        class="block flex-1"
-                                    >
-                                        <input
-                                            :id="option.value"
-                                            v-model="altitudeChart.position"
-                                            name="position"
-                                            class="sr-only peer"
-                                            type="radio"
-                                            :value="option.value"
-                                        />
-                                        <label
-                                            :for="option.value"
-                                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                        >
-                                            {{ option.name }}
-                                        </label>
-                                    </span>
-                                </fieldset>
+                                <RadioButtonGroup
+                                    :options="positionOptions"
+                                    v-model="altitudeChart.position"
+                                    name="position"
+                                />
                             </div>
                         </div>
                         <div
@@ -179,30 +162,11 @@ async function storeAltitudeChart() {
                                 >
                             </div>
                             <div class="flex-1 max-w-[350px]">
-                                <fieldset
-                                    class="p-1 rounded flex items-center bg-base-20 space-x-1"
-                                >
-                                    <span
-                                        v-for="option in unitOptions"
-                                        :key="option.value"
-                                        class="block flex-1"
-                                    >
-                                        <input
-                                            :id="option.value"
-                                            v-model="altitudeChart.altitude_unit"
-                                            name="unit"
-                                            class="sr-only peer"
-                                            type="radio"
-                                            :value="option.value"
-                                        />
-                                        <label
-                                            :for="option.value"
-                                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                        >
-                                            {{ option.name }}
-                                        </label>
-                                    </span>
-                                </fieldset>
+                                <RadioButtonGroup
+                                    :options="unitOptions"
+                                    v-model="altitudeChart.altitude_unit"
+                                    name="altitude_unit"
+                                />
                             </div>
                         </div>
                         <div

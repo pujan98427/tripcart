@@ -57,6 +57,7 @@ import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import DragSvg from "@/svgs/DragSvg.vue";
 import PreviewLink from "@/components/PreviewLink.vue";
+import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
@@ -677,6 +678,11 @@ function updateAgeRange(count: string, index: number): void {
 
 const selectedEditorTools = getAllTools(["nestedList"]);
 
+// Tour type options for RadioButtonGroup
+const tourTypeOptions = [
+    { id: "tour_type_single", value: "single day", label: "Activity/Single-Day" },
+    { id: "tour_type_multi", value: "multi day", label: "Multi Day" }
+];
 
 </script>
 
@@ -787,41 +793,11 @@ const selectedEditorTools = getAllTools(["nestedList"]);
                             >
                         </div>
                         <div class="flex-1">
-                            <fieldset class="mt-4 p-1 rounded flex items-center bg-base-20 space-x-1">
-                                <span class="block flex-1">
-                                    <input
-                                        id="tour_type_single"
-                                        name="tour_type"
-                                        class="hidden peer"
-                                        type="radio"
-                                        value="single day"
-                                        v-model="generalTrip.type"
-                                    />
-                                    <label
-                                        for="tour_type_single"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Activity/Single-Day
-                                    </label>
-                                </span>
-                                <span class="block flex-1">
-                                    <input
-                                        id="tour_type_multi"
-                                        name="tour_type"
-                                        class="hidden peer"
-                                        type="radio"
-                                        value="multi day"
-                                        v-model="generalTrip.type"
-                                    />
-                                    <label
-                                        for="tour_type_multi"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Multi Day
-                                    </label>
-                                </span>
-                            </fieldset>
-
+                            <RadioButtonGroup
+                                v-model="generalTrip.type"
+                                :options="tourTypeOptions"
+                                name="tour_type"
+                            />
                         </div>
                     </div>
                     <!-- field  -->
