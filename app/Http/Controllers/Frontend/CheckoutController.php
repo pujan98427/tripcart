@@ -153,7 +153,7 @@ class CheckoutController extends Controller
                 return "WHEN REPLACE(label, ' ', '') = '$normalizedLabel' THEN " . intval($value);
             })->implode(' ')
             : null;
-        $priceCategories = TripPriceCategory::whereIn('id', $date->prices->where('selling_price', '>', 0)->pluck('trip_price_category_id'))
+        $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
             ->where('status', 1)
             ->where('agency_id', $agency->id)
             ->with(['tripPrice' => function ($query) use ($trip) {
@@ -166,6 +166,7 @@ class CheckoutController extends Controller
                 'age_group',
                 'description',
                 'localized',
+                'accommodation',
                 DB::raw(
                     $caseStatement
                         ? "CASE $caseStatement ELSE 0 END AS counter"

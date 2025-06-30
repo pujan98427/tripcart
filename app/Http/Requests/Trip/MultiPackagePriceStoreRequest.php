@@ -47,7 +47,7 @@ class MultiPackagePriceStoreRequest extends FormRequest
                             if (isset($category['key']) && $category['key'] === $defaultPriceCategory->slug ?? '') {
                                 $hasDefaultCategory = true;
                                 // Check if selling price is set and valid for default category
-                                if (!isset($category['selling_price']) || !is_numeric($category['selling_price']) || $category['selling_price'] <= 0) {
+                                if (!isset($category['selling_price']) || !is_numeric($category['selling_price']) || $category['selling_price'] < 0) {
                                     $name = $defaultPriceCategory->label ?? 'default';
                                     $fail("A valid selling price greater than 0 is required for the {$name} price category.");
                                 }
@@ -74,7 +74,7 @@ class MultiPackagePriceStoreRequest extends FormRequest
                 'numeric',
                 'min:0',
                 function ($attribute, $value, $fail) {
-                    if ($value !== null && $value <= 0) {
+                    if ($value !== null && $value < 0) {
                         $fail("The selling price must be greater than 0.");
                     }
                 }

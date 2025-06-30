@@ -149,6 +149,7 @@ class PriceCategoryController extends Controller
             $category->localized = $cat['name'] ?? $category->localized;
             $category->age_group = $cat['age_group'] ?? $category->age_group;
             $category->description = $cat['description'] ?? $category->description;
+            $category->accommodation = $cat['accommodation'] ?? $category->accommodation;
             $category->save();
         }
         return ApiResponse::success([], 'Batch update completed', 200);
