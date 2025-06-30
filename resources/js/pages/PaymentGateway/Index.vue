@@ -707,9 +707,7 @@ function selectThisImage(image, socialType = null) {
                             />
                         </div>
                     </div>
-                    <AlertBox class="mb-6" v-if="gateway.name == 'Stripe'">
-                    You can offer customers multiple ways to pay by enabling additional payment methods in your Stripe dashboard. To manage your available payment methods, please visit the <a href="https://dashboard.stripe.com/test/settings/payment_methods" target="_blank" class="text-primary-100">Stripe payment methods settings</a> page.
-                </AlertBox>
+                    
                     <template v-if="gateway.name == 'Stripe'">
                         <div class="flex items-start flex-col tablet-md:flex-row gap-4">
                             <div
@@ -764,6 +762,9 @@ function selectThisImage(image, socialType = null) {
                             </div>
                         </div>
                     </template>
+                    <AlertBox class="mb-6" v-if="gateway.name == 'Stripe'">
+                        After enabling your preferred payment methods here, you will also need to enable them from your Stripe Dashboard. To enable them, please visit the <a href="https://dashboard.stripe.com/test/settings/payment_methods" target="_blank" class="text-primary-100">Stripe payment settings page</a>.
+                    </AlertBox>
                     <div class="border-b border-base-30"></div>
                     <div class="flex gap-4 pt-2">
                         <Button class="px-6 py-[11px]" type="submit">
