@@ -37,7 +37,7 @@ class UserPaymentGatewayCredentialController extends Controller
         $this->userPaymentGatewayCredentialService->storeCredentials($paymentGatewayType, $credentials);
         $this->userPaymentGatewayCredentialService->updatePaymentLabel($paymentGatewayType, $request->paymentLabel);
         if($paymentGatewayType=="stripe"){
-            $this->userPaymentGatewayCredentialService->updateStripeMethods($request->payment_methods);
+            $this->userPaymentGatewayCredentialService->updateStripeMethods($request->payment_methods??[]);
         }
         return ApiResponse::created("Payment gateway configuration saved successfully", 200);
     }
