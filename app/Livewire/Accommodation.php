@@ -166,7 +166,7 @@ class Accommodation extends Component
 
         $this->nomadTraveller = $this->travellerCount;
 
-        $this->dispatch('update-total-rooms', $this->tripRooms);
+        $this->dispatch('update-total-rooms', $this->tripRooms, $this->nomadTraveller);
     }
 
     /**
@@ -228,7 +228,7 @@ class Accommodation extends Component
 
         $this->tripRoomQuantities[$index]      = $roomCount;
         $this->tripTravellerQuantities[$index] = $travellerCount;
-        $this->dispatch('update-total-rooms', $this->tripRooms);
+        $this->dispatch('update-total-rooms', $this->tripRooms, $this->nomadTraveller);
     }
 
     /**
