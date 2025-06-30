@@ -30,6 +30,7 @@ import Editor from "@/components/Editor.vue";
 import List from "@editorjs/list";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
+import AlertBox from "@/components/AlertBox.vue";
 
 const useGateway = useGatewayStore();
 const { gateway, gatewayModal } = storeToRefs(useGateway);
@@ -42,6 +43,16 @@ const currentIntegration = ref({
     label: "Payment Gateways",
     key: "payment-gateways",
 });
+const paymentMethods = ref([
+    { type: "amazon_pay", name: "Amazon Pay" },
+    { type: "cashapp", name: "Cash App Pay" },
+    { type: "ideal", name: " iDEAL " },
+    { type: "sepa_debit", name: "SEPA Direct Debit" },
+    { type: "us_bank_account", name: "Bank Transfer" },
+]);
+
+const stripeMethods = ref<Array<any>>([]);
+const selectedPaymentMethods = ref([]);
 
 interface RequestPaymentGatewayInterface {
     name: string | null;
@@ -79,20 +90,25 @@ const fetchPaymentGateways = async (): void => {
     loading.value = true;
     try {
         const response = await getPaymentGateways();
-        paymentGateways.value = response?.data?.data;
+        paymentGateways.value = response?.data?.data?.payment_gateways??[];
+        stripeMethods.value = response?.data?.data?.stripe_methods??[];
         // Update the credential_fields to the correct order of retrieving the credentials of Himalayan Bank
         const orderedArray = [
-            'officeId',
-            'pacoSigningPublicKey',
-            'pacoEncryptionPublicKey',
-            'encryptionKeyId',
-            'merchantSigningPrivateKey',
-            'merchantDecryptionPrivateKey',
-            'apikey'
+            "officeId",
+            "pacoSigningPublicKey",
+            "pacoEncryptionPublicKey",
+            "encryptionKeyId",
+            "merchantSigningPrivateKey",
+            "merchantDecryptionPrivateKey",
+            "apikey",
         ];
         paymentGateways.value.map((gateway) => {
-            if(gateway.type == 'himalayan_bank'){
-                gateway.credential_fields = orderedArray.map(fieldName => gateway.credential_fields.find(field => field.field_name === fieldName))
+            if (gateway.type == "himalayan_bank") {
+                gateway.credential_fields = orderedArray.map((fieldName) =>
+                    gateway.credential_fields.find(
+                        (field) => field.field_name === fieldName,
+                    ),
+                );
             }
         });
     } catch (error) {
@@ -137,31 +153,36 @@ const navigation = ref([
 
 // link for documentation of payment gateways
 const documentationLinks = ref({
-    "paypal": "paypal-payment-gateway",
-    "stripe": "stripe-payment-gateway",
-    "cybersource": "cybersource-payment-gateway",
-    "nabil_bank": "nabil-bank",
-    "authorize_net": "authorize-net",
-    "xendit": "xendit-payment-gateway/",
-    "himalayan_bank": "hbl-payment-gateway",
-    "custom_booking_link": "custom-booking-link-for-your-tours",
-    "book_now_and_pay_later": "book-now-and-pay-later",
-    "global_ime": "global-ime-payment-gateway/",
-    "razor_pay": "razorpay-payment-gateway/",
-    "revolut": "revolut-payment-gateway/",
-    "midtrans": "midtrans-payment-gateway/",
-    "getnet": "getnet-payment-gateway/",
+    paypal: "paypal-payment-gateway",
+    stripe: "stripe-payment-gateway",
+    cybersource: "cybersource-payment-gateway",
+    nabil_bank: "nabil-bank",
+    authorize_net: "authorize-net",
+    xendit: "xendit-payment-gateway/",
+    himalayan_bank: "hbl-payment-gateway",
+    custom_booking_link: "custom-booking-link-for-your-tours",
+    book_now_and_pay_later: "book-now-and-pay-later",
+    global_ime: "global-ime-payment-gateway/",
+    razor_pay: "razorpay-payment-gateway/",
+    revolut: "revolut-payment-gateway/",
+    midtrans: "midtrans-payment-gateway/",
+    getnet: "getnet-payment-gateway/",
 });
 
 // Tooltips for the credential fields of Himalayan Bank
 const credentialFieldTooltips = ref({
     officeId: "Office ID will be provided to you by Himalayan Bank.",
-    pacoSigningPublicKey: "Paco Signing Public Key will be provided to you by Himalayan Bank.",
-    pacoEncryptionPublicKey: "Paco Encryption Public Key will be provided to you by Himalayan Bank.",
+    pacoSigningPublicKey:
+        "Paco Signing Public Key will be provided to you by Himalayan Bank.",
+    pacoEncryptionPublicKey:
+        "Paco Encryption Public Key will be provided to you by Himalayan Bank.",
     apikey: "Himalayan Bank will provide you with the API Key once you submit the Merchant Signing Public Key and Merchant Encryption Public Key.",
-    merchantSigningPrivateKey: "Copy the Merchant Signing Private Key from the site where you generated the RSA key pairs and paste here.",
-    merchantDecryptionPrivateKey: "Copy the Merchant Decryption Private Key from the site where you generated the RSA key pair and paste here.",
-    encryptionKeyId: "Encryption Key ID will be provided to you by Himalayan Bank.",
+    merchantSigningPrivateKey:
+        "Copy the Merchant Signing Private Key from the site where you generated the RSA key pairs and paste here.",
+    merchantDecryptionPrivateKey:
+        "Copy the Merchant Decryption Private Key from the site where you generated the RSA key pair and paste here.",
+    encryptionKeyId:
+        "Encryption Key ID will be provided to you by Himalayan Bank.",
 });
 
 const requestPaymentGateway = ref(false);
@@ -173,10 +194,13 @@ function closeModal() {
 
 const handleGatewayToggleChange = async (index, status) => {
     try {
-        const response = await updatePaymentGatewayStatus(paymentGateways.value[index].type, {
-            is_active: status,
-        });
-        
+        const response = await updatePaymentGatewayStatus(
+            paymentGateways.value[index].type,
+            {
+                is_active: status,
+            },
+        );
+
         if (response.data?.status == "success") {
             await authStore.fetchUser();
             toast.success(
@@ -195,6 +219,9 @@ const handleGatewayConfiguration = (gatewayDetail) => {
     gatewayModal.value.isOpen = true;
     gateway.value = { ...gatewayDetail, input_type: "password" };
     paymentLabel.value = gatewayDetail?.payment_label;
+    if(gatewayDetail.type == "stripe"){
+        selectedPaymentMethods.value = stripeMethods.value;
+    }
 };
 
 const closeGatewayModal = () => {
@@ -212,6 +239,7 @@ const saveGateway = async () => {
         const response = await savePaymentConfiguration(gateway.value.type, {
             ...payload,
             paymentLabel: paymentLabel.value,
+            payment_methods: selectedPaymentMethods.value,
         });
         toast.success(response.data?.message);
         fetchPaymentGateways();
@@ -260,7 +288,7 @@ function selectThisImage(image, socialType = null) {
             <AsideMenu />
             <section class="pl-[282px]">
                 <div
-                    class="max-w-[1139px] p-8  pr-16 laptop-md:pr-[80px] pb-[220px] relative bg-white mx-auto"
+                    class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[80px] pb-[220px] relative bg-white mx-auto"
                 >
                     <div class="flex justify-between items-center mb-6">
                         <!-- <h1 class="text-3xl">{{ currentIntegration.label }}</h1> -->
@@ -375,7 +403,11 @@ function selectThisImage(image, socialType = null) {
 
                             <div
                                 class="absolute inset-0 top-2.5 bg-white/60 z-[9997]"
-                                v-if="!authStore.user.plansAndUsages.deposit_payment && paymentGateway.type == 'custom_booking_link'"
+                                v-if="
+                                    !authStore.user.plansAndUsages
+                                        .deposit_payment &&
+                                    paymentGateway.type == 'custom_booking_link'
+                                "
                             >
                                 <div class="max-w-[636px] ml-auto">
                                     <div
@@ -385,7 +417,7 @@ function selectThisImage(image, socialType = null) {
                                         Booking Link feature.
                                         <router-link
                                             :to="{ name: 'plans' }"
-                                            class="basis-[133px] ml-2 align-middle underline underline-offset-4 hover:underline-offset-[6px] hover:opacity-90 text-alert-yellow  rounded font-semibold"
+                                            class="basis-[133px] ml-2 align-middle underline underline-offset-4 hover:underline-offset-[6px] hover:opacity-90 text-alert-yellow rounded font-semibold"
                                         >
                                             Select a Plan
                                         </router-link>
@@ -534,6 +566,7 @@ function selectThisImage(image, socialType = null) {
                         : `Connect ${gateway.name}`
                 "
                 @closeModal="closeGatewayModal"
+             
             >
                 <p
                     v-if="gateway.name == 'Bank Transfer'"
@@ -545,7 +578,13 @@ function selectThisImage(image, socialType = null) {
                 <p class="mt-1 text-base-70 text-sm" v-else>
                     You can
                     <a
-                        :href="documentationLinks.hasOwnProperty(gateway.type) && documentationLinks[gateway.type] ? ('https://docs.tripcart.com/article/' + documentationLinks[gateway.type]) : 'https://docs.tripcart.com/docs-category/payment-gateways/'"
+                        :href="
+                            documentationLinks.hasOwnProperty(gateway.type) &&
+                            documentationLinks[gateway.type]
+                                ? 'https://docs.tripcart.com/article/' +
+                                  documentationLinks[gateway.type]
+                                : 'https://docs.tripcart.com/docs-category/payment-gateways/'
+                        "
                         class="text-primary-100"
                         target="_blank"
                         rel="noopener noreferrer nofollow"
@@ -555,6 +594,10 @@ function selectThisImage(image, socialType = null) {
                     to obtain the necessary keys.
                 </p>
                 <div class="border-b border-base-30 my-6"></div>
+                <AlertBox class="mb-6" v-if="gateway.name == 'Stripe'">
+                    Set up multiple payment methods so customers can pay with
+                    their preferred method.
+                </AlertBox>
                 <form class="space-y-6" @submit.prevent="saveGateway">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
@@ -618,10 +661,17 @@ function selectThisImage(image, socialType = null) {
                                 for="email_address"
                                 >{{ credential.label }}</label
                             >
-                            <span v-if="gateway.type == 'himalayan_bank'" class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2">
+                            <span
+                                v-if="gateway.type == 'himalayan_bank'"
+                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                            >
                                 <HelpToolSvg />
                                 <ToolTip class="!z-[999999]" :leftMode="true">
-                                    {{ credentialFieldTooltips[credential.field_name] }}
+                                    {{
+                                        credentialFieldTooltips[
+                                            credential.field_name
+                                        ]
+                                    }}
                                 </ToolTip>
                             </span>
                         </div>
@@ -661,6 +711,60 @@ function selectThisImage(image, socialType = null) {
                             />
                         </div>
                     </div>
+                    <template v-if="gateway.name == 'Stripe'">
+                        <div class="flex items-start flex-col tablet-md:flex-row gap-4">
+                            <div
+                                class="basis-[264px] w-full inline-flex items-center gap-1.5"
+                            >
+                                <label
+                                    for="email_address"
+                                    class="text-sm font-semibold text-base-100"
+                                >
+                                    Payment Methods</label
+                                >
+                            </div>
+                            <div class="flex-1">
+                                <fieldset>
+                                    <div class="space-y-5">
+                                        <div class="grid grid-cols-2 gap-6 items-center">
+                                            <template
+                                                v-for="(
+                                                    method, keyindex
+                                                ) in paymentMethods"
+                                                :key="keyindex"
+                                            >
+                                                <span class="flex items-center">
+                                                    <span
+                                                        class="inline-flex items-center"
+                                                    >
+                                                        <input
+                                                            class="hidden simple-checkbox"
+                                                            type="checkbox"
+                                                            :id="method.type"
+                                                            :value="method.type"
+                                                            v-model="
+                                                                selectedPaymentMethods
+                                                            "
+                                                        />
+                                                        <label
+                                                            :for="method.type"
+                                                            class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                        ></label>
+                                                    </span>
+                                                    <label
+                                                        :for="method.type"
+                                                        class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
+                                                    >
+                                                        {{ method.name }}
+                                                    </label>
+                                                </span>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </template>
                     <div class="border-b border-base-30"></div>
                     <div class="flex gap-4 pt-2">
                         <Button class="px-6 py-[11px]" type="submit">
