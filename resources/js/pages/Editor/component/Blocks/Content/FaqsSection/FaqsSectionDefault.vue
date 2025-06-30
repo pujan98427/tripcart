@@ -119,7 +119,6 @@ const toggleExpanded = (index: number) => {
         {{ customStyle }}
     </component>
     <div
-        id="userBlockLayout-{{index}}"
         class="mt-10 pb-2 md:mt-24 relative faqs-section faqs-section-default"
     >
         <div class="container-1320 mx-auto" v-if="title || description">
@@ -187,10 +186,10 @@ const toggleExpanded = (index: number) => {
             class="overflow-hidden rounded-lg transition-all duration-300 ease-in-out"
             >
             <button
-                :id="`controlsAccordionItem-${index}`"
+                :id="`controlsAccordionItem-${props.index}-${index}`"
                 type="button"
                 class="faq-title py-4 flex w-full items-center justify-between leading-7 text-left font-semibold text-tc_lg md:[font-size:var(--questionFontSize,24px)] group hover:text-[rgb(var(--primary-color-100))] focus-visible:text-[rgb(var(--primary-color-100))] focus-visible:outline-none"
-                :aria-controls="`accordionItem-${index}`"
+                :aria-controls="`accordionItem-${props.index}-${index}`"
                 :aria-expanded="expandedItems[index] ? 'true' : 'false'"
                 @click="toggleExpanded(index)"
                 :class="expandedItems[index] ? 'text-[rgb(var(--primary-color-100))]' : 'text-[rgb(var(--base-color-100))]'         "
@@ -209,9 +208,9 @@ const toggleExpanded = (index: number) => {
             >
                 <div
                 v-show="expandedItems[index]"
-                :id="`accordionItem-${index}`"  
+                :id="`accordionItem-${props.index}-${index}`"  
                 role="region"
-                :aria-labelledby="`controlsAccordionItem-${index}`"
+                :aria-labelledby="`controlsAccordionItem-${props.index}-${index}`"
                 >
                 <div
                     class="faq-content text-tc_sm md:[font-size:var(--answerFontSize,18px)] text-pretty pb-4 leading-7"

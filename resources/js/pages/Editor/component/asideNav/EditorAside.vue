@@ -560,9 +560,7 @@ const checkValidation = (block,max) => {
     }
 }
 
-const saveNote = (name, note, featureIndex = null) => {
-    console.log(note);
-    
+const saveNote = (name, note, featureIndex = null) => {    
     // Handle regular block fields (non-repeater)
     builderStore.activeTab.layout_settings.forEach((block) => {
         if (block.name == name) {
