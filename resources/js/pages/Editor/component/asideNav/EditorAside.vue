@@ -2411,7 +2411,7 @@ const saveNote = (name, note, featureIndex = null) => {
 </style>
 <style>
 .editor-aside-editor-js .ce-popover__container{
-    --popover-left: 36px !important;
+    --popover-left: 10px !important;
 }
 .editor-aside-editor-js .codex-editor__redactor{
     padding-bottom: 20px !important;
