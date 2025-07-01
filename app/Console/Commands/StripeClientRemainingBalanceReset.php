@@ -27,16 +27,25 @@ class StripeClientRemainingBalanceReset extends Command
     public function handle()
     {
         try {
+            $customerId = $this->argument('customer_id');
+            if(!$customerId){
+                $this->error('Customer ID is required to reset balance.');
+                return;
+            }
             Stripe::setApiKey(env('STRIPE_SECRET'));
             $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
-            $customer = \Stripe\Customer::retrieve($this->argument('customer_id'));
+            $customer = \Stripe\Customer::retrieve($customerId);
+            if(!$customer){
+                $this->error('Customer not found. Please check the customer ID.');
+                return;
+            }
             $balance = abs($customer->balance);
             if($balance > 0){
-                $stripe->customers->update($this->argument('customer_id'), [
+                $stripe->customers->update($customerId, [
                     'balance' => 0
                 ]);
                 $this->info('Balance reset successfully');
-                $this->info($balance);
+                $this->info($customer->balance);
             }else{
                 $this->info('Balance is already 0');
             }
