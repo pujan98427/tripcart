@@ -61,9 +61,6 @@ class RepeatDateService
             $startingDate = Carbon::parse($startingDate);
         }
 
-        // dd($tripDate);
-        // \Log::info($tripDate);
-
         // Get available and booked pax for the date
         $bookingData       = BookingService::getAvailablePax($tripDate->trip, $tripDate, $startingDate->format('Y-m-d'), true, $bookedSeats);
         $availabilityCount = $bookingData['availableSeats'];
@@ -214,7 +211,6 @@ class RepeatDateService
      */
     public static function repeatedDate(TripDate $date, $dates, bool $hasGroupDiscount = false): array
     {
-        // \Log::info($date->id);
         $decodedRepeat = json_decode($date->repeats);
 
         $in   = property_exists($decodedRepeat, 'in') ? $decodedRepeat->in : null;
