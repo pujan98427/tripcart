@@ -242,9 +242,9 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                     <span
                                                         class="space-x-6"
                                                         v-if="
-                                                            globalInfos.indexOf(
-                                                                info.slug,
-                                                            ) !== -1
+                                                            globalInfos.includes(
+                                                                info.slug
+                                                            )
                                                         "
                                                     >
                                                         <SwitchToggle
@@ -289,9 +289,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                             v-model="
                                                                 info.show_in_trip_list
                                                             "
-                                                            :disabled=" globalInfos.indexOf(
-                                                                info.slug,
-                                                            ) !== -1"
+                                                            
                                                         />
                                                     </span>
                                                    
