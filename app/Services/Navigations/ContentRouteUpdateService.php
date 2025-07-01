@@ -2,6 +2,7 @@
 
 namespace App\Services\Navigations;
 
+use App\CacheService\HeaderCacheService;
 use App\Models\AgencyNavigation;
 use App\Models\AgencyNavigationMenu;
 use App\Services\Feature\BulkImportRedirectionService;
@@ -20,6 +21,10 @@ class ContentRouteUpdateService
         ) {
             self::handleSlugRedirection($model, $validatedData['slug'], $seoType);
             self::updateNavigationMenus($model, $validatedData['slug'], $validatedData['name'], $initialSlug);
+
+            // clear cache of the menu as title is changed
+            $headerCacheService = new HeaderCacheService();
+            $headerCacheService->resetCache();
         }
     }
 
