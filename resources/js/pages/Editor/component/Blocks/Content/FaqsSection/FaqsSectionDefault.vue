@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 import { reactive, watch, computed, ref } from "vue";
 import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
-
+import Editor from "@/components/Editor.vue";
+import { getSelectedTools } from "@/editorjs/editorTools.ts";
 
 interface PropsInterface {
     name: string;
@@ -215,7 +216,12 @@ const toggleExpanded = (index: number) => {
                 <div
                     class="faq-content text-tc_sm md:[font-size:var(--answerFontSize,18px)] text-pretty pb-4 leading-7"
                 >
-                    <!-- {{ getPropValue(feature, 'answer') }} -->
+                    <Editor
+                        v-if="getPropValue(feature, `editor_js_${index}`) !== null"
+                        :key="`editor-${props.userBlockId}-${index}`"
+                        :note="getPropValue(feature, `editor_js_${index}`) || ''"
+                        :readOnly="true"
+                    />
                 </div>
                 </div>
             </transition>
