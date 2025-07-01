@@ -51,7 +51,7 @@ class BookingShowResource extends JsonResource
             'date'                       => [
                 'booked' => $this->created_at->format('d M, Y'),
                 'start'  => $this->starts_at->format('d M, Y'),
-                'end'    => $this->provisionEndDate(
+                'end'    => $this->ends_at ? $this->ends_at->format('d M, Y') : $this->provisionEndDate(
                     $this->starts_at,
                     $this->trip->duration_value_day,
                     $this->trip->duration_type
