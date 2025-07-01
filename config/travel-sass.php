@@ -131,6 +131,8 @@ return [
         'alok.codewing@gmail.com',
         'bibek.jaiswal.codewing@gmail.com',
         'krishna.codewing@gmail.com',
+        'pujan.codewing@gmail.com',
+        'pragati.codewing@gmail.com'
     ],
     /**
      * Cybersource Checkout URL
