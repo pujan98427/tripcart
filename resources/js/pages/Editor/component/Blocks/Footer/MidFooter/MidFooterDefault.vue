@@ -581,22 +581,22 @@ watch(
                                 builderStore.userBlockLayouts[0]
                                     .layout_settings &&
                                 builderStore.userBlockLayouts[0]
-                                    .layout_settings[10] &&
+                                    .layout_settings[12] &&
                                 builderStore.userBlockLayouts[0]
-                                    .layout_settings[10].value
+                                    .layout_settings[12].value
                                     ? builderStore.userBlockLayouts[0]
-                                          .layout_settings[10].value
+                                          .layout_settings[12].value
                                     : null
                             "
                             :urls="
                                 builderStore.userBlockLayouts[0]
                                     .layout_settings &&
                                 builderStore.userBlockLayouts[0]
-                                    .layout_settings[10] &&
+                                    .layout_settings[12] &&
                                 builderStore.userBlockLayouts[0]
-                                    .layout_settings[10].url
+                                    .layout_settings[12].url
                                     ? builderStore.userBlockLayouts[0]
-                                          .layout_settings[10].url
+                                          .layout_settings[12].url
                                     : null
                             "
                         />
