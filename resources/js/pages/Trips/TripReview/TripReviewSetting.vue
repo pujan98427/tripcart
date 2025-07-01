@@ -57,6 +57,7 @@ async function storeReviews(payload:any){
         form.append("show_review", reviews.value.show_review ? "true" : "false");
         form.append("selected_reviews", reviews.value.selected_reviews);
         form.append("published_on", generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'');
+        form.append("is_published", tripCheckerStack.value.is_published ? "true" : "false");
         const response = await storeTripReviews(tripSlug, form);
         const showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
