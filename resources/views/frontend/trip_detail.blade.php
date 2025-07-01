@@ -173,7 +173,7 @@
                     </div>
 
                     <div
-                        class="relative page-container {{ isSocialSharingEnabled() ? "lg:pl-10 laptop-xl:pl-0" : "" }}"
+                        class="relative page-container {{ $isSocialSharingEnabled ? "lg:pl-10 laptop-xl:pl-0" : "" }}"
                     >
                         @foreach ($tourTabs as $tourTab)
                             @if ($tourTab["id"] == "overview")
@@ -352,7 +352,7 @@
                     />
                 </div>
             </div>
-            @if (isSocialSharingEnabled())
+            @if ($isSocialSharingEnabled)
                 <livewire:social-media-mobile
                     :data="[
                     'type' => 'trip',
