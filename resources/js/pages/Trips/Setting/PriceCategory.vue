@@ -43,6 +43,7 @@ interface CategoryInterface {
     isDefault: boolean;
     status: boolean;
     canDelete: boolean;
+    accommodation: boolean;
 }
 
 const categories = ref<Array<CategoryInterface>>([]);
@@ -99,12 +100,14 @@ interface NewCategoryInterface {
     name: string;
     age_group: string;
     description: string;
+    accommodation: boolean;
 }
 
 const category = ref<NewCategoryInterface>({
     name: "Adult",
     age_group: "",
     description: "",
+    accommodation: true,
 });
 
 interface CategoryErrorInterface {
@@ -136,6 +139,7 @@ function removeCategory(): void {
         name: "Adult",
         age_group: "",
         description: "",
+        accommodation: true,
     };
 }
 
@@ -204,6 +208,7 @@ async function saveAllCategories() {
                 name: cat.name,
                 age_group: cat.age_group,
                 description: cat.description,
+                accommodation: cat.accommodation,
             })),
         };
         await batchUpdatePriceCategories(payload);
@@ -271,6 +276,11 @@ async function saveAllCategories() {
                                     class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-[14px] text-center"
                                 >
                                     Action
+                                </th>
+                                <th
+                                    class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-[14px] text-center"
+                                >
+                                    Accommodation
                                 </th>
                             </tr>
                         </thead>
@@ -364,6 +374,13 @@ async function saveAllCategories() {
                                             v-else
                                         />
                                     </td>
+                                    <td
+                                        class="px-6 py-4 text-center w-16 text-alert-red hover:text-alert-red/90"
+                                    >
+                                        <switch-toggle
+                                            v-model="pCategory.accommodation"
+                                        />
+                                    </td>
                                 </tr>
                             </transition-group>
                             <transition name="slide-up">
@@ -419,6 +436,7 @@ async function saveAllCategories() {
                                             Delete
                                         </button-outline-primary>
                                     </td>
+
                                 </tr>
                             </transition>
                         </tbody>
