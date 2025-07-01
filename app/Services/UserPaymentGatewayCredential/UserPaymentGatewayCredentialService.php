@@ -5,6 +5,7 @@ declare(strict_types = 1);
 namespace App\Services\UserPaymentGatewayCredential;
 
 use App\Models\GatewayMethodConset;
+use App\Models\Payment\StripeMethods;
 use App\Models\PaymentGateway;
 use App\Models\PaymentLabel;
 use App\Repositories\AgencyRepository;
@@ -79,6 +80,14 @@ class UserPaymentGatewayCredentialService
                 ['payment_label'=>$paymentLabel]
             );
         }
+    }
+
+    public function updateStripeMethods(array $paymentMethods=[]): void
+    {
+        StripeMethods::updateOrCreate(
+            ['agency_id'=>userAgency('id')],
+            ['types'=>$paymentMethods]
+        );
     }
 
     public function deleteCredentials(string $paymentGatewayType): void
