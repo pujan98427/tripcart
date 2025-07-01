@@ -4,12 +4,13 @@
             --footerBgColor: {{ $footerBgColor }};
             --logoMaxWidth: {{ $logoMaxWidth }};
             --footerMenuFontSize: {{ $footerMenuFontSize }};
+            --socialIconColor: {{ $socialIconColor }};
         }
 </style>
 
-@if ($style_settings && $style_settings[3] && $style_settings[3]->value)
+@if ($style_settings && $style_settings[4] && $style_settings[4]->value)
     <style>
-        {{ $style_settings[3]->value }}
+        {{ $style_settings[4]->value }}
     </style>
 @endif
 @if (($showLogo && $siteLogo) || ($layout_settings && $layout_settings[3] && $layout_settings[3]->value) ||

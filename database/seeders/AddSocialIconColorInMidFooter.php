@@ -14,6 +14,31 @@ class AddSocialIconColorInMidFooter extends Seeder
      */
     public function run(): void
     {
-        //
+        $block = Block::where('identifier', 'mid_footer')->first();
+        $decoded_style_settings = (json_decode($block->style_settings));
+
+        $social_icon_color = (object) array(
+            'type'=>'color_picker',
+            'name'=>'social_icon_color',
+            'value'=>'#ffffff',
+            'text'=>'Social Icon Color',
+            'default'=>'#ffffff',
+            'classes'=>'border-b my-4',
+        );
+
+        array_splice($decoded_style_settings, 2, 0, array($social_icon_color));
+        $final_data = json_encode($decoded_style_settings);
+        $block->style_settings = $final_data;
+        $block->save();
+
+        $user_page_blocks = UserPageBlock::where('block_layout_id', [13, 29, 30])->get();
+        foreach($user_page_blocks as $user_page_block){
+            $settings = json_decode($user_page_block->settings);
+            $style_settings = $settings['1']->style_settings;
+            array_splice($style_settings, 2, 0, array($social_icon_color));
+            $settings['1']->style_settings = $style_settings;
+            $user_page_block->settings = json_encode($settings);
+            $user_page_block->save();
+        }
     }
 }
