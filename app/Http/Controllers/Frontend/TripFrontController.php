@@ -152,6 +152,7 @@ class TripFrontController extends Controller
                     }
                     $related_trips = $this->redisService->get("$slug-related-tours");
                     $packages = $this->redisService->get("$slug-packages");
+                    $defaultPackage = null;
                     $packageWisePriceCategories = [];
                     if ($packages && $packages->count()){
                         $packageWisePriceCategories = $packages->mapWithKeys(function ($package) use ($trip) {
@@ -173,8 +174,8 @@ class TripFrontController extends Controller
                             ];
                         })->toArray();
 
+                        $defaultPackage = $packages->where('is_default', 1)->first();
                     }
-                    $defaultPackage = $packages->where('is_default', 1)->first();
                     // Get the data for the inquiry form and sold out form
                     $inquiryFormData         = $this->redisService->get("trip-inquiry-form") ?? $this->tripInquiryForm();
                     $soldOutFormData         = $this->redisService->get("trip-sold-out-form") ?? $this->soldOutForm();

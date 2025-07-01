@@ -132,23 +132,29 @@ class RatingReviewController extends Controller
         $request->validate([
             'show_review' => 'required',
         ]);
-        $trip = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first();
-        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
-        $trip->show_review = $request->show_review == 'true' ? true : false;
-        $trip->save();
-        $selected_reviews = explode(',', $request->selected_reviews);
-        $trip->ratingReviews()->detach();
-        $this->redisService->flushAll("$trip->slug-review");
-        $this->redisService->flushAll("$trip->slug");
-        foreach ($selected_reviews as $review) {
-            if ($review != '') {
-                $trip->ratingReviews()->syncWithoutDetaching($review);
+        try {
+            $trip = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first();            
+            $selected_reviews = explode(',', $request->selected_reviews);
+            $trip->ratingReviews()->detach();
+            foreach ($selected_reviews as $review) {
+                if ($review != '') {
+                    $trip->ratingReviews()->syncWithoutDetaching($review);
+                }
             }
+            $trip->update([
+                'show_review'=>$request->show_review == 'true' ? true : false,
+                'published_on' => $request->published_on??$trip->published_on,
+                'is_published' => booleanValToNum($request->is_published),
+            ]);
+            $this->redisService->delete('homepage-review-list');
+            return response()->json([
+                'message' => 'Reviews stored successfully'
+            ]);
+        }catch(\Exception $e){
+            return response()->json([
+                'message' => 'Error storing reviews: ' . $e->getMessage()
+            ], 500);
         }
-        $this->redisService->flushAll('homepage-review-list');
-        return response()->json([
-            'message' => 'Reviews stored successfully'
-        ]);
     }
 
     public function deleteTripReview($tripSlug, $id)

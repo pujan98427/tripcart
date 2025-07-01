@@ -92,7 +92,7 @@
 
     <div
         id="sticky-nav"
-        class="fixed left-0 right-0 -top-[1px] z-[9999999] shadow-8 bg-[rgb(var(--white-color))] pt-2 main-sticky-nav opacity-0 invisible"
+        class="fixed left-0 right-0 -top-[1px] z-50 shadow-8 bg-[rgb(var(--white-color))] pt-2 main-sticky-nav opacity-0 invisible"
     >
         <div class="container-1320 mx-auto overflow-hidden sticky-nav-content">
             <livewire:trip-detail-nav
@@ -348,6 +348,7 @@
                         :selectedInquiryButton="$selectedInquiryButton"
                         :inquiryButtonLinkNewTab="$inquiryButtonLinkNewTab"
                         :buttonLink="$buttonLink"
+                        :packages="$packages && count($packages) && $tripType != 'single day' ? true : false"
                     />
                 </div>
             </div>
