@@ -383,7 +383,9 @@ class Search extends Component
                         "difficulty",
                     ]);
                 });
-            }, 'userTripInfos.infoable'])
+            }, 'userTripInfos.infoable', 'prices' => function ($query) {
+                $query->with(['groupDiscounts', 'tripPackage:id,slug', 'TripPriceCategory:id,label,slug']);
+            }])
             ->where('agency_id', agency('id'))
             ->where('is_published', true)
             ->where('initial_factory', false)

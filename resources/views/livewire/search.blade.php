@@ -1264,15 +1264,20 @@
                                                                 </span>
                                                             </div>
                                                         @endif
-                                                        
-                                                        @if (in_array('group-size', $activeTourInfoIn) && $show_group_size_info)
+                                                        @php
+                                                            $groupSize = $trip->prices && count($trip->prices) ? [
+                                                                $trip->prices->first()->min_pax,
+                                                                $trip->prices->first()->max_pax ?: $translations['Unlimited']
+                                                            ] : null;
+                                                        @endphp
+                                                        @if (in_array('group-size', $activeTourInfoIn) && $show_group_size_info && $groupSize)
                                                             <div
                                                                 class="flex max-[991px]:justify-between age-range-wrapper text-tc_xs">
                                                                 <strong class="font-semibold title flex-[0_0_110px]">
                                                                     {{ $translations['Group Size'] }}:
                                                                 </strong>
                                                                 <span class="age-range">
-                                                                    {{ $trip->group_size }}
+                                                                    {{ is_array($groupSize) ? implode('-', $groupSize) : $groupSize }}
                                                                 </span>
                                                             </div>
                                                         @endif
