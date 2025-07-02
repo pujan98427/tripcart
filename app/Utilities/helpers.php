@@ -1485,3 +1485,19 @@ if (!function_exists('sessionID')) {
         return session()->getId();
     }
 }
+
+if (!function_exists('getClientCacheValue')) {
+    function getClientCacheValue($key = '')
+    {
+        $redisService = new ClientRedisService();
+        return $key ? $redisService->get($key) : null;
+    }
+}
+
+if (!function_exists('getAgencyCacheValue')) {
+    function getAgencyCacheValue($key = '')
+    {
+        $redisService = new AgencyRedisService();
+        return $key ? $redisService->get($key) : null;
+    }
+}
