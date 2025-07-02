@@ -85,6 +85,9 @@ class AuthorController extends Controller
             return $post;
         });
 
-        return view('livewire.author_posts', compact('breadcrumb_settings', 'breadcrumbs', 'author', 'posts', 'paginated_posts'));
+        if ($posts && $posts->count() > 0) {
+            return view('livewire.author_posts', compact('breadcrumb_settings', 'breadcrumbs', 'author', 'posts', 'paginated_posts'));
+        }
+        return redirect($home_page_url);
     }
 }

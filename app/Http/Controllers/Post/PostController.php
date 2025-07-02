@@ -21,6 +21,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
@@ -60,6 +61,7 @@ class PostController extends Controller
             }
             DB::commit();
             $this->redisService->flushAll('homepage-post-list');
+            Artisan::call('app:generate-sitemap',['agencyId'=>$post->agency_id]);
             return ApiResponse::success([
                 'id'    => $post->id,
                 'label' => $post->title,
@@ -111,7 +113,7 @@ class PostController extends Controller
         }
         $post->update($validatedData);
         $this->redisService->flushAll('homepage-post-list');
-
+        Artisan::call('app:generate-sitemap',['agencyId'=>$post->agency_id]);
         return ApiResponse::success(['post' => new PostResource($post)], 'Post updated successfully', Response::HTTP_OK);
     }
 
