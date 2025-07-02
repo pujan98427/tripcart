@@ -373,8 +373,8 @@ class Search extends Component
     {
         $query = Trip::query()
             ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'galleries', 'userTripInfos' => function($query) {
-                $query->whereHasMorph('infoable', [\App\Models\CustomTripInfo::class], function ($q) {
-                    $q->where('show_in_trip_list', true)->whereNotIn('slug', [
+                $query->whereNotNull('value')->whereHasMorph('infoable', [\App\Models\CustomTripInfo::class], function ($q) {
+                    $q->where(['show_in_trip_list'=> true, 'status'=>true])->whereNotIn('slug', [
                         "duration",
                         "age-range",
                         "destination",
