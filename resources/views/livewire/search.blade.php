@@ -1264,6 +1264,18 @@
                                                                 </span>
                                                             </div>
                                                         @endif
+                                                        
+                                                        @if (in_array('group-size', $activeTourInfoIn) && $show_group_size_info)
+                                                            <div
+                                                                class="flex max-[991px]:justify-between age-range-wrapper text-tc_xs">
+                                                                <strong class="font-semibold title flex-[0_0_110px]">
+                                                                    {{ $translations['Group Size'] }}:
+                                                                </strong>
+                                                                <span class="age-range">
+                                                                    {{ $trip->group_size }}
+                                                                </span>
+                                                            </div>
+                                                        @endif
                                                         @if ($trip->userTripInfos)
                                                             @foreach ($trip->userTripInfos as $tripInfo)
                                                             <div
