@@ -8,6 +8,7 @@ use App\Enums\PaymentGatewayType;
 use App\Mail\RequestPaymentGateway;
 use App\Models\Agency;
 use App\Models\GatewayMethodConset;
+use App\Models\Payment\StripeMethods;
 use App\Models\PaymentGateway;
 use App\Models\PaymentLabel;
 use App\Repositories\PaymentGatewayRepository;
@@ -24,6 +25,11 @@ class PaymentGatewayService
     public function findAll(): Collection
     {
         return $this->paymentGatewayRepository->findAll();
+    }
+
+    public function findAllWithStripeMethods()
+    {
+        return StripeMethods::where('agency_id', userAgency('id'))->first()?->types??[];
     }
 
     public function sendRequestPaymentGatewayMail(array $request): bool

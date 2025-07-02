@@ -255,19 +255,7 @@
                     "priceCurrency": "{{ $currency_code }}",
                     "price": "{{ $pricing['discount_price'] ?? '0.00' }}",
                     "priceValidUntil": "{{ $priceValidUntil }}",
-                    "availability": "https://schema.org/InStock",
-                    "shippingDetails": {
-                        "@type": "OfferShippingDetails",
-                        "shippingRate": {
-                            "@type": "MonetaryAmount",
-                            "currency": "{{ $currency_code }}",
-                            "value": "{{ $pricing['discount_price'] ?? '0.00' }}"
-                        }
-                    },
-                    "hasMerchantReturnPolicy": {
-                        "@type": "MerchantReturnPolicy",
-                        "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
-                    }
+                    "availability": "https://schema.org/InStock"
                 },
                 @if(isset($rating_schemas))
                 "reviews": @json($rating_schemas)
