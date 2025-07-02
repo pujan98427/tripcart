@@ -6,6 +6,7 @@ use App\Http\Resources\DefaultSeoMapper;
 use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
 use App\Models\CustomTourCategory;
+use App\Models\CustomTripInfo;
 use App\Models\DifficultyLevel;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
@@ -64,7 +65,7 @@ class Search extends Component
     public $show_destination_info = true;
     public $show_activity_info = true;
     public $show_age_range_info = true;
-
+    public $show_group_size_info = true;
     #[Session]
     public $account;
 
@@ -82,6 +83,7 @@ class Search extends Component
     public $params = [];
     public int|float $exchangeRate = 1;
     public $tourCustomFilters=[];
+    public $activeTourInfoIn=[];
     public function mount(): void
     {
         $redisService = new RedisService();
@@ -89,6 +91,11 @@ class Search extends Component
             $this->filterDates = request()->get('date');
         }
         $agency = agency();
+        $this->activeTourInfoIn = $redisService->get('active-tour-infos-search-page');
+        if(!$this->activeTourInfoIn){
+            $this->activeTourInfoIn = CustomTripInfo::where(['agency_id' => $agency->id, 'show_in_trip_list' => true])->pluck('slug')->toArray();
+            $redisService->set('active-tour-infos-search-page', $this->activeTourInfoIn);
+        }
         $this->roundOffDiscount = roundOffDiscount();
         $prices = $redisService->get('trip-prices');
         if (!$prices) {
@@ -115,6 +122,7 @@ class Search extends Component
         $this->show_destination_info = $agency->custom_trip_infos->where('slug', 'destination')->first()?->status;
         $this->show_activity_info = $agency->custom_trip_infos->where('slug', 'activities')->first()?->status;
         $this->show_age_range_info = $agency->custom_trip_infos->where('slug', 'age-range')->first()?->status;
+        $this->show_group_size_info = $agency->custom_trip_infos->where('slug', 'group-size')->first()?->status;
         /*
          * Set values for filters
          */
@@ -364,7 +372,20 @@ class Search extends Component
     private function applySearch()
     {
         $query = Trip::query()
-            ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'galleries'])
+            ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'galleries', 'userTripInfos' => function($query) {
+                $query->whereNotNull('value')->whereHasMorph('infoable', [\App\Models\CustomTripInfo::class], function ($q) {
+                    $q->where(['show_in_trip_list'=> true, 'status'=>true])->whereNotIn('slug', [
+                        "duration",
+                        "age-range",
+                        "destination",
+                        "group-size",
+                        "activities",
+                        "difficulty",
+                    ]);
+                });
+            }, 'userTripInfos.infoable', 'prices' => function ($query) {
+                $query->with(['groupDiscounts', 'tripPackage:id,slug', 'TripPriceCategory:id,label,slug']);
+            }])
             ->where('agency_id', agency('id'))
             ->where('is_published', true)
             ->where('initial_factory', false)
