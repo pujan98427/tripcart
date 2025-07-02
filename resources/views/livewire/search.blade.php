@@ -1266,7 +1266,7 @@
                                                         @endif
                                                         @php
                                                             $groupSize = $trip->prices && count($trip->prices) ? [
-                                                                $trip->prices->first()->min_pax,
+                                                                $trip->prices->first()->min_pax??0,
                                                                 $trip->prices->first()->max_pax ?: $translations['Unlimited']
                                                             ] : null;
                                                         @endphp

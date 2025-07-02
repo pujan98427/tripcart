@@ -215,7 +215,7 @@ class TourService
             case $type == 'Group Size' || $type_slug == 'group-size':
                 $prices = $this->redisService->get("$trip[slug]-prices");
                 return count($prices) ? [
-                    $prices->first()->min_pax,
+                    $prices->first()->min_pax??0,
                     $prices->first()->max_pax ?: translation('Unlimited')
                 ] : null;
                 break;
