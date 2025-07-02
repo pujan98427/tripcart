@@ -6,6 +6,7 @@ use App\Http\Resources\DefaultSeoMapper;
 use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
 use App\Models\CustomTourCategory;
+use App\Models\CustomTripInfo;
 use App\Models\DifficultyLevel;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
@@ -82,6 +83,7 @@ class Search extends Component
     public $params = [];
     public int|float $exchangeRate = 1;
     public $tourCustomFilters=[];
+    public $activeTourInfoIn=[];
     public function mount(): void
     {
         $redisService = new RedisService();
@@ -89,6 +91,11 @@ class Search extends Component
             $this->filterDates = request()->get('date');
         }
         $agency = agency();
+        $this->activeTourInfoIn = $redisService->get('active-tour-infos-search-page');
+        if(!$this->activeTourInfoIn){
+            $this->activeTourInfoIn = CustomTripInfo::where(['agency_id' => $agency->id, 'show_in_trip_list' => true])->pluck('slug')->toArray();
+            $redisService->set('active-tour-infos-search-page', $this->activeTourInfoIn);
+        }
         $this->roundOffDiscount = roundOffDiscount();
         $prices = $redisService->get('trip-prices');
         if (!$prices) {
