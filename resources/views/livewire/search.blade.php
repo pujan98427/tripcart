@@ -572,7 +572,7 @@
                         <div class="flex gap-4 min-[1200px]:hidden items-center justify-between py-4">
                             <div class="">
                                 <button
-                                    class="py-[11px] mobile-filter-toggle text-center hover:border-[rgb(var(--primary-color-100))]  group hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] rounded-lg border border-[rgb(var(--base-color-30))] gap-2 inline-flex items-center  px-6 text-tc_xs">
+                                    class="py-4 mobile-filter-toggle text-center hover:border-[rgb(var(--primary-color-100))]  group hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] rounded-lg border border-[rgb(var(--base-color-30))] gap-2 inline-flex items-center  px-6 text-tc_xs">
                                     <span class="space-y-0.5 text-center">
                                         {{-- <x-svgs.FilterSvg /> --}}
                                         <span
