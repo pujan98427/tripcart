@@ -1264,7 +1264,19 @@
                                                                 </span>
                                                             </div>
                                                         @endif
-
+                                                        @if ($trip->userTripInfos)
+                                                            @foreach ($trip->userTripInfos as $tripInfo)
+                                                            <div
+                                                                class="flex max-[991px]:justify-between age-range-wrapper text-tc_xs">
+                                                                <strong class="font-semibold title flex-[0_0_110px]">
+                                                                    {{ $tripInfo->infoable->name }}:
+                                                                </strong>
+                                                                <span class="age-range">
+                                                                    {{ $tripInfo->value }}
+                                                                </span>
+                                                            </div>
+                                                            @endforeach
+                                                        @endif
                                                         @if ($trip->customCategory && $trip->customCategory->count() > 0)
                                                             
                                                             <x-custom-tour-category :categories="$trip->customCategory"  :tripId="$trip->id"  />
