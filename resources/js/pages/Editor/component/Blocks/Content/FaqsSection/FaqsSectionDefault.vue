@@ -3,8 +3,9 @@ import { reactive, watch, computed, ref } from "vue";
 import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 import Editor from "@/components/Editor.vue";
 import { getSelectedTools } from "@/editorjs/editorTools.ts";
+import IframeEditor from "@/components/IframeEditor.vue";
 
-interface PropsInterface {
+type PropsInterface = {
     name: string;
     index: string | number;
     userBlockId: number;
@@ -20,9 +21,9 @@ interface PropsInterface {
         options?: Record<string, { value: any }>;
         features?: any[];
     }>;
-}
+};
 
-interface Styles {
+type Styles = {
     questionFontSize: string;
     answerFontSize: string;
     animation: string;
@@ -31,7 +32,7 @@ interface Styles {
     cardAnimation: string;
 }
 
-interface FeatureItem {
+type FeatureItem = {
     name: string;
     value: string;
 }
@@ -110,6 +111,26 @@ watch(features, (newFeatures) => {
 
 const toggleExpanded = (index: number) => {
     expandedItems.value[index] = !expandedItems.value[index];
+};
+
+// Helper function to create stable keys for editor content
+const getEditorKey = (feature: any, index: number) => {
+    const editorContent = getPropValue(feature, `editor_js_${index}`);
+    if (!editorContent || !editorContent.blocks || editorContent.blocks.length === 0) {
+        return `editor-${props.userBlockId}-${index}-empty`;
+    }
+    
+    // Only recreate component when:
+    // 1. Number of blocks changes
+    // 2. Block types change
+    // 3. Significant content length changes (every 50 characters)
+    const blockSignature = editorContent.blocks.map((block: any) => {
+        const textLength = block.data?.text?.length || 0;
+        const lengthBucket = Math.floor(textLength / 50) * 50; // Group by 50 chars
+        return `${block.type}-${lengthBucket}`;
+    }).join('|');
+    
+    return `editor-${props.userBlockId}-${index}-${blockSignature}`;
 };
 </script>
 
@@ -216,12 +237,17 @@ const toggleExpanded = (index: number) => {
                 <div
                     class="faq-content text-tc_sm md:[font-size:var(--answerFontSize,18px)] text-pretty pb-4 leading-7"
                 >
-                    <Editor
-                        v-if="getPropValue(feature, `editor_js_${index}`) !== null"
-                        :key="`editor-${props.userBlockId}-${index}`"
-                        :note="getPropValue(feature, `editor_js_${index}`) || ''"
-                        :readOnly="true"
-                    />
+                    <div class="editor-content" v-if="getPropValue(feature, `editor_js_${index}`)">
+                        <IframeEditor
+                            :key="getEditorKey(feature, index)"
+                            :note="getPropValue(feature, `editor_js_${index}`) || {}"
+                            :tools="getSelectedTools(['nestedList', 'header'])"
+                            :readonly="true"
+                        />
+                    </div>
+                    <div v-else class="text-gray-500 italic p-4">
+                        No content available
+                    </div>
                 </div>
                 </div>
             </transition>
