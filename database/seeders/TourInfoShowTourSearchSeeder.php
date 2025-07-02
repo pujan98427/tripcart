@@ -17,7 +17,7 @@ class TourInfoShowTourSearchSeeder extends Seeder
             "duration" => true,
             "age-range" => true,
             "destination" => true,
-            "group-size" => true,
+            "group-size" => false,
             "activities" => true,
             "difficulty" => true,
         ];
