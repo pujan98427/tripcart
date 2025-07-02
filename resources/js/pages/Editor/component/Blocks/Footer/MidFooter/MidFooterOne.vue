@@ -19,6 +19,7 @@ interface PropsInterface {
 interface Styles {
     backgroundColor: string;
     textColor: string;
+    socialIconColor: string;
     footerMenuFontSize: string;
 }
 
@@ -70,20 +71,26 @@ const styles = reactive<Styles>({
         props.style_settings[1].value
             ? hexToRgb(props.style_settings[1].value)
             : "rgb(255,255,255)",
-    footerMenuFontSize:
+    socialIconColor:
         props.style_settings &&
         props.style_settings[2] &&
-        props.style_settings[2].options
-            ? props.style_settings[2].options["menu"].value + "px"
+        props.style_settings[2].value
+            ? hexToRgb(props.style_settings[2].value)
+            : "rgb(255,255,255)",
+    footerMenuFontSize:
+        props.style_settings &&
+        props.style_settings[3] &&
+        props.style_settings[3].options
+            ? props.style_settings[3].options["menu"].value + "px"
             : "16px",
 });
 
 watch(props, () => {
     styles.footerMenuFontSize =
         props.style_settings &&
-        props.style_settings[2] &&
-        props.style_settings[2].options
-            ? props.style_settings[2].options["menu"].value + "px"
+        props.style_settings[3] &&
+        props.style_settings[3].options
+            ? props.style_settings[3].options["menu"].value + "px"
             : "16px";
     styles.backgroundColor =
         props.style_settings &&
@@ -91,6 +98,12 @@ watch(props, () => {
         props.style_settings[0].value
             ? hexToRgb(props.style_settings[0].value)
             : "rgb(16,31,55)";
+    styles.socialIconColor =
+        props.style_settings &&
+        props.style_settings[2] &&
+        props.style_settings[2].value
+            ? hexToRgb(props.style_settings[2].value)
+            : "rgb(255,255,255)";
     styles.textColor =
         props.style_settings &&
         props.style_settings[1] &&
@@ -101,7 +114,10 @@ watch(props, () => {
 </script>
 <template>
     <component :is="'style'">
-        {{ props.style_settings[3] ? props.style_settings[3].value : "" }}
+        #userBlockLayout-{{index}} {
+            --socialIconColor: {{ styles.socialIconColor }};
+        }
+        {{ props.style_settings[4] ? props.style_settings[4].value : "" }}
         .mid-footer{ --footerTextColor: {{ styles.textColor }}; --footerBgColor:
         {{ styles.backgroundColor }}; --logoMaxWidth:
         {{
@@ -295,21 +311,21 @@ watch(props, () => {
                         :social_icons="
                             builderStore.userBlockLayouts[0].layout_settings &&
                             builderStore.userBlockLayouts[0]
-                                .layout_settings[10] &&
-                            builderStore.userBlockLayouts[0].layout_settings[10]
+                                .layout_settings[12] &&
+                            builderStore.userBlockLayouts[0].layout_settings[12]
                                 .value
                                 ? builderStore.userBlockLayouts[0]
-                                      .layout_settings[10].value
+                                      .layout_settings[12].value
                                 : null
                         "
                         :urls="
                             builderStore.userBlockLayouts[0].layout_settings &&
                             builderStore.userBlockLayouts[0]
-                                .layout_settings[10] &&
-                            builderStore.userBlockLayouts[0].layout_settings[10]
+                                .layout_settings[12] &&
+                            builderStore.userBlockLayouts[0].layout_settings[12]
                                 .url
                                 ? builderStore.userBlockLayouts[0]
-                                      .layout_settings[10].url
+                                      .layout_settings[12].url
                                 : null
                         "
                     />
