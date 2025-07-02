@@ -92,7 +92,7 @@
 
     <div
         id="sticky-nav"
-        class="fixed left-0 right-0 -top-[1px] z-[9999999] shadow-8 bg-[rgb(var(--white-color))] pt-2 main-sticky-nav opacity-0 invisible"
+        class="fixed left-0 right-0 -top-[1px] z-50 shadow-8 bg-[rgb(var(--white-color))] pt-2 main-sticky-nav opacity-0 invisible"
     >
         <div class="container-1320 mx-auto overflow-hidden sticky-nav-content">
             <livewire:trip-detail-nav
@@ -173,7 +173,7 @@
                     </div>
 
                     <div
-                        class="relative page-container {{ isSocialSharingEnabled() ? "lg:pl-10 laptop-xl:pl-0" : "" }}"
+                        class="relative page-container {{ $isSocialSharingEnabled ? "lg:pl-10 laptop-xl:pl-0" : "" }}"
                     >
                         @foreach ($tourTabs as $tourTab)
                             @if ($tourTab["id"] == "overview")
@@ -352,7 +352,7 @@
                     />
                 </div>
             </div>
-            @if (isSocialSharingEnabled())
+            @if ($isSocialSharingEnabled)
                 <livewire:social-media-mobile
                     :data="[
                     'type' => 'trip',

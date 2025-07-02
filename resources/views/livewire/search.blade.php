@@ -572,7 +572,7 @@
                         <div class="flex gap-4 min-[1200px]:hidden items-center justify-between py-4">
                             <div class="">
                                 <button
-                                    class="py-[11px] mobile-filter-toggle text-center hover:border-[rgb(var(--primary-color-100))]  group hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] rounded-lg border border-[rgb(var(--base-color-30))] gap-2 inline-flex items-center  px-6 text-tc_xs">
+                                    class="py-4 mobile-filter-toggle text-center hover:border-[rgb(var(--primary-color-100))]  group hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] rounded-lg border border-[rgb(var(--base-color-30))] gap-2 inline-flex items-center  px-6 text-tc_xs">
                                     <span class="space-y-0.5 text-center">
                                         {{-- <x-svgs.FilterSvg /> --}}
                                         <span
@@ -1061,14 +1061,14 @@
                         </p>
                         @if ($trips->total() > 0)
                             <div
-                                class="mt-4 space-y-6 shadow-2 tour-list-wrapper bg-[rgb(var(--white-color))] py-6 rounded-3xl">
+                                class="mt-4 space-y-6 shadow-2 tour-list-wrapper bg-[rgb(var(--white-color))] md:py-6 py-4 rounded-3xl">
                                 @foreach ($trips as $index => $trip)
                                     <div class="bg-[rgb(var(--white-color))] tour-list-item ">
-                                        <div class="px-6">
+                                        <div class="md:px-6 px-4">
                                             <div class="flex tablet-md:flex-row flex-col gap-6">
                                                 <div class="relative tablet-md:max-w-[321px] w-full">
                                                     @if ($trip->tour_label)
-                                                        <div class="absolute top-2 right-2 bg-[#FF754C] px-2.5 py-[5px] rounded-full tour-label z-10 max-w-[calc(100%-120px)]">
+                                                        <div class="absolute top-2 right-2 bg-[#FF754C] px-2.5 py-[5px] rounded-full tour-label z-[2] max-w-[calc(100%-120px)]">
                                                             <div
                                                                 class="flex items-center gap-1.5 text-center text-[12px] font-semibold text-[rgb(var(--white-color))] leading-3 "
                                                                 >
@@ -1239,9 +1239,9 @@
                                                                             class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
                                                                             <x-svgs.TooltipSvg />
                                                                             <span
-                                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] max-md:right-[-20px] md:left-1/2 md:-translate-x-1/2 w-max max-w-[280px] sm:max-w-[490px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] bottom-[calc(100%_+_20px)] rounded-lg block custom-transition">
+                                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] max-tablet-md:right-[-12px] tablet-md:left-1/2 tablet-md:-translate-x-1/2 w-max max-w-[280px] sm:max-w-[490px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] bottom-[calc(100%_+_20px)] rounded-lg block custom-transition">
                                                                                 <span
-                                                                                    class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute max-md:right-[8%] md:left-1/2 md:-translate-x-1/2 border-transparent border-t-base-90"></span>
+                                                                                    class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute max-tablet-md:right-[2%] tablet-md:left-1/2 tablet-md:-translate-x-1/2 border-transparent border-t-base-90"></span>
                                                                                 <span>
                                                                                     {{ $trip->difficultyLevel->description }}
                                                                                 </span>
