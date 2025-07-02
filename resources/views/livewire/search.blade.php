@@ -1061,10 +1061,10 @@
                         </p>
                         @if ($trips->total() > 0)
                             <div
-                                class="mt-4 space-y-6 shadow-2 tour-list-wrapper bg-[rgb(var(--white-color))] py-6 rounded-3xl">
+                                class="mt-4 space-y-6 shadow-2 tour-list-wrapper bg-[rgb(var(--white-color))] md:py-6 py-4 rounded-3xl">
                                 @foreach ($trips as $index => $trip)
                                     <div class="bg-[rgb(var(--white-color))] tour-list-item ">
-                                        <div class="px-6">
+                                        <div class="md:px-6 px-4">
                                             <div class="flex tablet-md:flex-row flex-col gap-6">
                                                 <div class="relative tablet-md:max-w-[321px] w-full">
                                                     @if ($trip->tour_label)
