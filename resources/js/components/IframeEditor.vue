@@ -390,17 +390,17 @@ const initializeEditor = () => {
                     editorInstance.value = editor;
                     
                     // Add focus/blur listeners for editable editors to control autosave
-                    if (!props.readonly) {
-                        const editorElement = editorInstance.value.holder;
-                        if (editorElement) {
-                            editorElement.addEventListener('focusin', handleEditorFocus);
-                            editorElement.addEventListener('focusout', handleEditorBlur);
-                        }
-                    }
+                    // if (!props.readonly) {
+                    //     const editorElement = editorInstance.value.holder;
+                    //     if (editorElement) {
+                    //         editorElement.addEventListener('focusin', handleEditorFocus);
+                    //         editorElement.addEventListener('focusout', handleEditorBlur);
+                    //     }
+                    // }
                 },
-                onChange: () => {
-                    autoSave();
-                },
+                // onChange: () => {
+                //     autoSave();
+                // },
             });
             return;
         } catch (error) {
