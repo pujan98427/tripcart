@@ -59,10 +59,24 @@ const calculateDimensions = async () => {
     if (containerRef.value && optionRefs.value.length > 0) {
         // Use getBoundingClientRect for more accurate measurements
         const rect = containerRef.value.getBoundingClientRect();
-        containerWidth.value = rect.width;
-        // Calculate option width (accounting for gaps)
-        const totalGapWidth = (props.options.length - 1) * 4; // 4px gap between options
-        optionWidth.value = (containerWidth.value - totalGapWidth - 5) / props.options.length; // Subtract container padding (4px on each side)
+        
+        // If the element is hidden (width is 0), try alternative methods
+        if (rect.width === 0) {
+            // Try using offsetWidth as fallback
+            const offsetWidth = containerRef.value.offsetWidth;
+            if (offsetWidth > 0) {
+                containerWidth.value = offsetWidth;
+            } else {
+                // If still 0, schedule a retry
+                setTimeout(calculateDimensions, 100);
+                return;
+            }
+        } else {
+            containerWidth.value = rect.width;
+        }
+        
+        // Calculate option width (no gaps since space-x-1 was removed)
+        optionWidth.value = (containerWidth.value - 8) / props.options.length; // Subtract container padding (4px on each side = 8px total)
     }
 };
 
@@ -73,7 +87,6 @@ const getSliderStyle = () => {
     if (selectedIndex === -1) return {};
     
     // Calculate position including gaps and container padding
-
     const left = selectedIndex * optionWidth.value ;
     
     return {
@@ -112,6 +125,64 @@ onMounted(() => {
         });
         resizeObserver.observe(containerRef.value);
     }
+    
+    // Use Intersection Observer to detect when component becomes visible
+    if (typeof IntersectionObserver !== "undefined" && containerRef.value) {
+        const intersectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Component became visible, recalculate dimensions
+                    setTimeout(calculateDimensions, 50);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        intersectionObserver.observe(containerRef.value);
+    }
+    
+    // Use Mutation Observer to detect DOM changes (like tab switching)
+    if (typeof MutationObserver !== "undefined" && containerRef.value) {
+        const mutationObserver = new MutationObserver((mutations) => {
+            let shouldRecalculate = false;
+            mutations.forEach(mutation => {
+                if (mutation.type === "attributes" && 
+                    (mutation.attributeName === "style" || mutation.attributeName === "class")) {
+                    shouldRecalculate = true;
+                }
+                if (mutation.type === "childList") {
+                    shouldRecalculate = true;
+                }
+            });
+            
+            if (shouldRecalculate) {
+                setTimeout(calculateDimensions, 100);
+            }
+        });
+        
+        // Observe the parent element and its ancestors for changes
+        let parent = containerRef.value.parentElement;
+        while (parent && parent !== document.body) {
+            mutationObserver.observe(parent, {
+                attributes: true,
+                childList: true,
+                subtree: false
+            });
+            parent = parent.parentElement;
+        }
+    }
+    
+    // Initial retry mechanism for hidden elements
+    let retryCount = 0;
+    const maxRetries = 10;
+    const retryInterval = setInterval(() => {
+        if (containerWidth.value > 0 || retryCount >= maxRetries) {
+            clearInterval(retryInterval);
+        } else {
+            retryCount++;
+            calculateDimensions();
+        }
+    }, 200);
 });
 
 // Recalculate on window resize
@@ -123,7 +194,7 @@ if (typeof window !== "undefined") {
 <template>
     <fieldset
         ref="containerRef"
-        :class="['p-1 rounded flex items-center bg-base-20 space-x-1 relative', props.class]"
+        :class="['p-1 rounded flex items-center bg-base-20  relative', props.class]"
         @mouseleave="handleMouseLeave"
     >
         <!-- Sliding background indicator -->
@@ -154,7 +225,7 @@ if (typeof window !== "undefined") {
             />
             <label
                 :for="option.id"
-                class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium transition-all duration-300 w-full text-center ease-in-out px-4 relative z-10"
+                class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium transition-all duration-300 w-full text-center ease-in-out  relative z-10"
                 :class="{
                     'text-primary-100 font-semibold': props.modelValue === option.value,
                     'text-base-100 hover:text-primary-100': props.modelValue !== option.value,
