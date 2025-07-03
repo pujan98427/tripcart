@@ -22,9 +22,8 @@ const props = defineProps({
 
 const emit = defineEmits(["update:modelValue"]);
 
-// Template refs for measuring
+// Template refs
 const containerRef = ref(null);
-const optionRefs = ref([]);
 
 // Calculated dimensions
 const optionWidth = ref(0);
@@ -32,135 +31,96 @@ const containerWidth = ref(0);
 
 // Animation state
 const isAnimating = ref(false);
-const slideDirection = ref(""); // "left" or "right"
+const slideDirection = ref("");
 
 const updateValue = (value) => {
-    // Determine slide direction
     const currentIndex = props.options.findIndex(option => option.value === props.modelValue);
     const newIndex = props.options.findIndex(option => option.value === value);
     
-    if (newIndex > currentIndex) {
-        slideDirection.value = "right";
-    } else if (newIndex < currentIndex) {
-        slideDirection.value = "left";
-    }
-    
+    slideDirection.value = newIndex > currentIndex ? "right" : "left";
     emit("update:modelValue", value);
-    // Trigger bounce animation
+    
     isAnimating.value = true;
     setTimeout(() => {
         isAnimating.value = false;
     }, 300);
 };
 
-// Calculate dimensions after component mounts
 const calculateDimensions = async () => {
     await nextTick();
-    if (containerRef.value && optionRefs.value.length > 0) {
-        // Use getBoundingClientRect for more accurate measurements
-        const rect = containerRef.value.getBoundingClientRect();
-        
-        // If the element is hidden (width is 0), try alternative methods
-        if (rect.width === 0) {
-            // Try using offsetWidth as fallback
-            const offsetWidth = containerRef.value.offsetWidth;
-            if (offsetWidth > 0) {
-                containerWidth.value = offsetWidth;
-            } else {
-                // If still 0, schedule a retry
-                setTimeout(calculateDimensions, 100);
-                return;
-            }
-        } else {
-            containerWidth.value = rect.width;
-        }
-        
-        // Calculate option width (no gaps since space-x-1 was removed)
-        optionWidth.value = (containerWidth.value - 8) / props.options.length; // Subtract container padding (4px on each side = 8px total)
+    if (!containerRef.value) return;
+    
+    const rect = containerRef.value.getBoundingClientRect();
+    const width = rect.width || containerRef.value.offsetWidth;
+    
+    if (width > 0) {
+        containerWidth.value = width;
+        optionWidth.value = (width - 8) / props.options.length;
+    } else {
+        // Retry if element is hidden
+        setTimeout(calculateDimensions, 100);
     }
 };
 
-// Calculate the position and width of the sliding indicator
 const getSliderStyle = () => {
-    // Use hovered index if hovering, otherwise use selected index
     const selectedIndex = props.options.findIndex(option => option.value === props.modelValue);
     if (selectedIndex === -1) return {};
     
-    // Calculate position including gaps and container padding
-    const left = selectedIndex * optionWidth.value ;
-    
     return {
         width: `${optionWidth.value}px`,
-        left: `${left}px`,
+        left: `${selectedIndex * optionWidth.value}px`,
         transform: "translateX(4px)",
     };
 };
 
-// Watch for modelValue changes to trigger animation
+// Watch for modelValue changes
 watch(() => props.modelValue, (newValue, oldValue) => {
-    // Determine slide direction
     const oldIndex = props.options.findIndex(option => option.value === oldValue);
     const newIndex = props.options.findIndex(option => option.value === newValue);
     
-    if (newIndex > oldIndex) {
-        slideDirection.value = "right";
-    } else if (newIndex < oldIndex) {
-        slideDirection.value = "left";
-    }
-    
+    slideDirection.value = newIndex > oldIndex ? "right" : "left";
     isAnimating.value = true;
     setTimeout(() => {
         isAnimating.value = false;
     }, 300);
 });
 
-// Initialize dimensions on mount
 onMounted(() => {
     calculateDimensions();
     
-    // Use ResizeObserver for better performance and accuracy
+    // ResizeObserver for responsive behavior
     if (typeof ResizeObserver !== "undefined" && containerRef.value) {
-        const resizeObserver = new ResizeObserver(() => {
-            calculateDimensions();
-        });
+        const resizeObserver = new ResizeObserver(calculateDimensions);
         resizeObserver.observe(containerRef.value);
     }
     
-    // Use Intersection Observer to detect when component becomes visible
+    // IntersectionObserver for visibility detection
     if (typeof IntersectionObserver !== "undefined" && containerRef.value) {
         const intersectionObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    // Component became visible, recalculate dimensions
                     setTimeout(calculateDimensions, 50);
                 }
             });
-        }, {
-            threshold: 0.1
-        });
+        }, { threshold: 0.1 });
         intersectionObserver.observe(containerRef.value);
     }
     
-    // Use Mutation Observer to detect DOM changes (like tab switching)
+    // MutationObserver for DOM changes
     if (typeof MutationObserver !== "undefined" && containerRef.value) {
         const mutationObserver = new MutationObserver((mutations) => {
-            let shouldRecalculate = false;
-            mutations.forEach(mutation => {
-                if (mutation.type === "attributes" && 
-                    (mutation.attributeName === "style" || mutation.attributeName === "class")) {
-                    shouldRecalculate = true;
-                }
-                if (mutation.type === "childList") {
-                    shouldRecalculate = true;
-                }
-            });
+            const hasRelevantChanges = mutations.some(mutation => 
+                mutation.type === "attributes" && 
+                (mutation.attributeName === "style" || mutation.attributeName === "class") ||
+                mutation.type === "childList"
+            );
             
-            if (shouldRecalculate) {
+            if (hasRelevantChanges) {
                 setTimeout(calculateDimensions, 100);
             }
         });
         
-        // Observe the parent element and its ancestors for changes
+        // Observe parent elements
         let parent = containerRef.value.parentElement;
         while (parent && parent !== document.body) {
             mutationObserver.observe(parent, {
@@ -172,7 +132,7 @@ onMounted(() => {
         }
     }
     
-    // Initial retry mechanism for hidden elements
+    // Initial retry for hidden elements
     let retryCount = 0;
     const maxRetries = 10;
     const retryInterval = setInterval(() => {
@@ -185,7 +145,7 @@ onMounted(() => {
     }, 200);
 });
 
-// Recalculate on window resize
+// Window resize listener
 if (typeof window !== "undefined") {
     window.addEventListener("resize", calculateDimensions);
 }
@@ -194,8 +154,7 @@ if (typeof window !== "undefined") {
 <template>
     <fieldset
         ref="containerRef"
-        :class="['p-1 rounded flex items-center bg-base-20  relative', props.class]"
-        @mouseleave="handleMouseLeave"
+        :class="['p-1 rounded flex items-center bg-base-20 relative', props.class]"
     >
         <!-- Sliding background indicator -->
         <div
@@ -208,11 +167,9 @@ if (typeof window !== "undefined") {
         ></div>
         
         <span 
-            v-for="(option, index) in props.options" 
+            v-for="option in props.options" 
             :key="option.id"
-            :ref="el => optionRefs[index] = el"
             class="block flex-1 relative z-10"
-            @mouseenter="handleMouseEnter(index)"
         >
             <input
                 :id="option.id"
@@ -225,7 +182,7 @@ if (typeof window !== "undefined") {
             />
             <label
                 :for="option.id"
-                class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium transition-all duration-300 w-full text-center ease-in-out  relative z-10"
+                class="py-2 inline-block rounded cursor-pointer text-sm font-medium transition-all duration-300 w-full text-center ease-in-out relative z-10"
                 :class="{
                     'text-primary-100 font-semibold': props.modelValue === option.value,
                     'text-base-100 hover:text-primary-100': props.modelValue !== option.value,
@@ -238,7 +195,6 @@ if (typeof window !== "undefined") {
 </template>
 
 <style scoped>
-
 @keyframes bounce-left {
     0%, 100% {
         transform: translateX(4px) scale(1);
@@ -276,5 +232,4 @@ if (typeof window !== "undefined") {
 .animate-bounce-right {
     animation: bounce-right 0.4s ease-in-out;
 }
-
 </style>
