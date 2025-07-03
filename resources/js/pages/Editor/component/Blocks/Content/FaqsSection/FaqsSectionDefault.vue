@@ -256,3 +256,11 @@ const getEditorKey = (feature: any, index: number) => {
         </div>
     </div>
 </template>
+<style>
+.faq-content .editor-content > *{
+    pointer-events: none;
+}
+.faq-content .codex-editor__redactor {
+    padding-bottom: 0 !important;
+}
+</style>

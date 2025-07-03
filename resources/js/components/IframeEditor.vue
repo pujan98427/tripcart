@@ -247,12 +247,11 @@ onMounted(async () => {
             initializeEditor();
         } else {
             console.warn(`Editor ref not found. Retrying in 100ms...`);
-            setTimeout(initEditor, 100);
         }
     };
     
     // Start initialization with a small delay for iframe content
-    setTimeout(initEditor, 100);
+    initEditor();
 
     // Fetch advanced feature data
     if (props.customForm) {
@@ -294,20 +293,21 @@ onMounted(async () => {
 
 // Watch for changes in the note prop and update editor content
 watch(() => props.note, (newNote, oldNote) => {
-    if (editorInstance.value && newNote && oldNote) {
-        // Only update if the time has changed (indicating new content)
-        if (newNote.time !== oldNote.time ) {
-            console.log('Note prop changed, updating editor content...');
+    // Only update readonly editors when content actually changes
+    if (editorInstance.value && newNote && oldNote && props.readonly) {
+        // Only update if the time has changed and we're not currently typing
+        if (newNote.time !== oldNote.time && !isTyping) {
+            console.log('Note prop changed for readonly editor, updating content...');
             try {
-                // Use blocks.render method to update content without losing focus
+                // For readonly editors, just re-render the blocks
                 editorInstance.value.blocks.render(newNote).then(() => {
-                    console.log('Editor content updated successfully');
+                    console.log('Readonly editor content updated successfully');
                     notes.value = newNote;
                 }).catch((error) => {
-                    console.error('Failed to update editor content:', error);
+                    console.error('Failed to update readonly editor content:', error);
                 });
             } catch (error) {
-                console.error('Error updating editor content:', error);
+                console.error('Error updating readonly editor content:', error);
             }
         }
     }
@@ -336,6 +336,15 @@ const initializeEditor = () => {
                     console.log('EditorJS is ready!');
                     isLoading.value = false;
                     editorInstance.value = editor;
+
+                    // Add focus/blur listeners for editable editors to control autosave
+                    if (!props.readonly) {
+                        const editorElement = editorInstance.value.holder;
+                        if (editorElement) {
+                            editorElement.addEventListener('focusin', handleEditorFocus);
+                            editorElement.addEventListener('focusout', handleEditorBlur);
+                        }
+                    }
 
                     // Add paste event listener
                     if (props.pasteWithoutFormatting) {
@@ -379,6 +388,15 @@ const initializeEditor = () => {
                     console.log('EditorJS is ready!');
                     isLoading.value = false;
                     editorInstance.value = editor;
+                    
+                    // Add focus/blur listeners for editable editors to control autosave
+                    if (!props.readonly) {
+                        const editorElement = editorInstance.value.holder;
+                        if (editorElement) {
+                            editorElement.addEventListener('focusin', handleEditorFocus);
+                            editorElement.addEventListener('focusout', handleEditorBlur);
+                        }
+                    }
                 },
                 onChange: () => {
                     autoSave();
@@ -408,16 +426,33 @@ const getTrimmedText = (text) => {
     return text.trim();
 };
 let autoSaveTimeout = null;
+let isTyping = false;
+let lastActivity = Date.now();
+
 function autoSave(): void {
-    if (!editorInstance.value) return;
+    if (!editorInstance.value || props.readonly) return;
+    
+    // Update activity timestamp
+    lastActivity = Date.now();
+    isTyping = true;
     
     // Clear previous timeout to prevent excessive saves
     if (autoSaveTimeout) {
         clearTimeout(autoSaveTimeout);
     }
     
-    // Debounce the save operation
+    // Only save after user stops typing for 1 second
     autoSaveTimeout = setTimeout(() => {
+        // Check if user is still actively typing
+        if (Date.now() - lastActivity < 1000) {
+            // Still typing, wait more
+            autoSave();
+            return;
+        }
+        
+        isTyping = false;
+        console.log('Autosaving content...');
+        
         editorInstance.value.save().then((savedData) => {
         savedData.blocks = savedData.blocks
             .map((block) => {
@@ -455,7 +490,23 @@ function autoSave(): void {
             notes.value = savedData;
             emit("saveNote", notes.value);
         });
-    }, 300);  // 300ms delay to prevent excessive saves
+    }, 1000);  // 1 second delay to prevent excessive saves
+}
+
+// Stop autosaving when user focuses out
+function handleEditorBlur() {
+    console.log('Editor lost focus, stopping autosave');
+    isTyping = false;
+    if (autoSaveTimeout) {
+        clearTimeout(autoSaveTimeout);
+        autoSaveTimeout = null;
+    }
+}
+
+// Resume autosaving when user focuses back
+function handleEditorFocus() {
+    console.log('Editor gained focus');
+    lastActivity = Date.now();
 }
 let editorImage = ref(null);
 const imageModal = ref(null);
