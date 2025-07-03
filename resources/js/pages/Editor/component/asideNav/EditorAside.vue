@@ -35,7 +35,6 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import { ColorPicker } from "vue-color-kit";
 import "vue-color-kit/dist/vue-color-kit.css";
 import Modal from "@/components/Modal.vue";
-import Editor from "@/components/Editor.vue";
 import { getSelectedTools } from "@/editorjs/editorTools.ts";
 import { createToaster } from "@/toast";
 import {
@@ -47,6 +46,7 @@ import {
     getAllReviewPlatforms,
 } from "@/services/editor";
 import SeoSettingAside from "@/pages/Editor/component/asideNav/SeoSettingAside.vue";
+import IframeEditor from "@/components/IframeEditor.vue";
 
 //image derivatives
 const imageId = ref(null);
@@ -1500,7 +1500,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                                                     }}</label
                                                                 >
                                                                 <fieldset class="mt-1.5 text-sm">
-                                                                    <Editor
+                                                                    <IframeEditor
                                                                         :note="field.value"
                                                                         :tools="getSelectedTools(field.tools)"
                                                                         @save-note="saveNote(field.name, $event, featureindex)"
@@ -1952,7 +1952,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                                                                 {{ fieldset.text }}
                                                                             </label>
                                                                             <fieldset class="mt-1.5 text-sm">
-                                                                                <Editor
+                                                                                <IframeEditor
                                                                                     :note="fieldset.value"
                                                                                     :tools="getSelectedTools(fieldset.tools)"
                                                                                     @save-note="saveNote(fieldset.name, $event, featureindex)"
@@ -2171,7 +2171,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                         {{ block.text }}
                                     </label>
                                     <fieldset class="mt-1.5 text-sm">
-                                        <Editor 
+                                        <IframeEditor 
                                             :note="block.value" 
                                             :tools="getSelectedTools(block.tools)"
                                             @save-note="saveNote(block.name, $event)"

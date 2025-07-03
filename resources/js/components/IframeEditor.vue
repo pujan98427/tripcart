@@ -21,6 +21,8 @@ import "vue-select/dist/vue-select.css";
 const isLoading = ref(true); // Loading state
 const editorInstance = ref(null);
 const editorRef = ref<HTMLDivElement | null>(null);
+const hasUnsavedChanges = ref(false);
+const isSaving = ref(false);
 
 const props = withDefaults(defineProps<{
     note?: OutputData;
@@ -232,18 +234,9 @@ onMounted(async () => {
     // Wait for next tick to ensure DOM is rendered
     await nextTick();
     
-    // Debug: Log the current context
-    console.log('Editor mounted, editorId:', editorId);
-    console.log('Is in iframe context:', window !== window.top);
-    
     // Use a more reliable approach with template ref
     const initEditor = () => {
-        console.log('Attempting to initialize editor...');
-        console.log('editorRef.value:', editorRef.value);
-        console.log('DOM element by ID:', document.getElementById("editorjs" + editorId));
-        
         if (editorRef.value) {
-            console.log('Editor ref found, initializing...');
             initializeEditor();
         } else {
             console.warn(`Editor ref not found. Retrying in 100ms...`);
@@ -295,13 +288,11 @@ onMounted(async () => {
 watch(() => props.note, (newNote, oldNote) => {
     // Only update readonly editors when content actually changes
     if (editorInstance.value && newNote && oldNote && props.readonly) {
-        // Only update if the time has changed and we're not currently typing
-        if (newNote.time !== oldNote.time && !isTyping) {
-            console.log('Note prop changed for readonly editor, updating content...');
+        // Only update if the time has changed
+        if (newNote.time !== oldNote.time) {
             try {
                 // For readonly editors, just re-render the blocks
                 editorInstance.value.blocks.render(newNote).then(() => {
-                    console.log('Readonly editor content updated successfully');
                     notes.value = newNote;
                 }).catch((error) => {
                     console.error('Failed to update readonly editor content:', error);
@@ -314,15 +305,10 @@ watch(() => props.note, (newNote, oldNote) => {
 }, { deep: true });
 
 const initializeEditor = () => {
-    console.log('Attempting to initialize editor...');
-    console.log('editorRef.value:', editorRef.value);
-    console.log('DOM element by ID:', document.getElementById("editorjs" + editorId));
-    
     // Try ID-based approach first since it's more reliable
     const editorElement = document.getElementById("editorjs" + editorId);
     
     if (editorElement) {
-        console.log('Using ID-based initialization');
         try {
             const editor = new EditorJS({
                 holder: "editorjs" + editorId,
@@ -333,18 +319,13 @@ const initializeEditor = () => {
                 autofocus: props.autofocus,
                 readOnly: props.readonly,
                 onReady: () => {
-                    console.log('EditorJS is ready!');
                     isLoading.value = false;
                     editorInstance.value = editor;
+                    
+                    // Reset unsaved changes flag when editor is ready
+                    hasUnsavedChanges.value = false;
 
-                    // Add focus/blur listeners for editable editors to control autosave
-                    if (!props.readonly) {
-                        const editorElement = editorInstance.value.holder;
-                        if (editorElement) {
-                            editorElement.addEventListener('focusin', handleEditorFocus);
-                            editorElement.addEventListener('focusout', handleEditorBlur);
-                        }
-                    }
+                    // Focus/blur listeners removed since we no longer auto-save
 
                     // Add paste event listener
                     if (props.pasteWithoutFormatting) {
@@ -363,7 +344,8 @@ const initializeEditor = () => {
                             editorInstance.value.blocks.delete(blocks - 1);
                         }
                     }
-                    autoSave();
+                    // Mark as having unsaved changes instead of auto-saving
+                    hasUnsavedChanges.value = true;
                 },
             });
             return;
@@ -374,7 +356,6 @@ const initializeEditor = () => {
     
     // Fallback to ref-based approach
     if (editorRef.value) {
-        console.log('Using ref-based initialization');
         try {
             const editor = new EditorJS({
                 holder: editorRef.value,
@@ -385,22 +366,16 @@ const initializeEditor = () => {
                 autofocus: props.autofocus,
                 readOnly: props.readonly,
                 onReady: () => {
-                    console.log('EditorJS is ready!');
                     isLoading.value = false;
                     editorInstance.value = editor;
                     
-                    // Add focus/blur listeners for editable editors to control autosave
-                    // if (!props.readonly) {
-                    //     const editorElement = editorInstance.value.holder;
-                    //     if (editorElement) {
-                    //         editorElement.addEventListener('focusin', handleEditorFocus);
-                    //         editorElement.addEventListener('focusout', handleEditorBlur);
-                    //     }
-                    // }
+                    // Reset unsaved changes flag when editor is ready
+                    hasUnsavedChanges.value = false;
                 },
-                // onChange: () => {
-                //     autoSave();
-                // },
+                onChange: () => {
+                    // Mark as having unsaved changes instead of auto-saving
+                    hasUnsavedChanges.value = true;
+                },
             });
             return;
         } catch (error) {
@@ -425,35 +400,13 @@ const getTrimmedText = (text) => {
     // text = text.replace(/&nbsp;/g, "");
     return text.trim();
 };
-let autoSaveTimeout = null;
-let isTyping = false;
-let lastActivity = Date.now();
 
-function autoSave(): void {
-    if (!editorInstance.value || props.readonly) return;
+function manualSave(): void {
+    if (!editorInstance.value || props.readonly || !hasUnsavedChanges.value) return;
     
-    // Update activity timestamp
-    lastActivity = Date.now();
-    isTyping = true;
+    isSaving.value = true;
     
-    // Clear previous timeout to prevent excessive saves
-    if (autoSaveTimeout) {
-        clearTimeout(autoSaveTimeout);
-    }
-    
-    // Only save after user stops typing for 1 second
-    autoSaveTimeout = setTimeout(() => {
-        // Check if user is still actively typing
-        if (Date.now() - lastActivity < 1000) {
-            // Still typing, wait more
-            autoSave();
-            return;
-        }
-        
-        isTyping = false;
-        console.log('Autosaving content...');
-        
-        editorInstance.value.save().then((savedData) => {
+    editorInstance.value.save().then((savedData) => {
         savedData.blocks = savedData.blocks
             .map((block) => {
                 if (typeof block.data === "string") {
@@ -488,26 +441,15 @@ function autoSave(): void {
                 return true;
             });
             notes.value = savedData;
+            hasUnsavedChanges.value = false;
+            isSaving.value = false;
             emit("saveNote", notes.value);
-        });
-    }, 1000);  // 1 second delay to prevent excessive saves
+    }).catch((error) => {
+        console.error('Error saving content:', error);
+        isSaving.value = false;
+    });
 }
 
-// Stop autosaving when user focuses out
-function handleEditorBlur() {
-    console.log('Editor lost focus, stopping autosave');
-    isTyping = false;
-    if (autoSaveTimeout) {
-        clearTimeout(autoSaveTimeout);
-        autoSaveTimeout = null;
-    }
-}
-
-// Resume autosaving when user focuses back
-function handleEditorFocus() {
-    console.log('Editor gained focus');
-    lastActivity = Date.now();
-}
 let editorImage = ref(null);
 const imageModal = ref(null);
 const toggleImageModal = (args = null): void => {
@@ -625,6 +567,19 @@ function processNestedItems(obj) {
 <template>
     <div v-if="editorId" class="editorx_body">
         <div ref="editorRef" :id="'editorjs' + editorId" class />
+        <div v-if="!props.readonly" class="editor-controls mt-2">
+            <Button 
+                @click="manualSave" 
+                :disabled="!hasUnsavedChanges || isSaving"
+                :loading="isSaving"
+                size="sm"
+                outline
+                type="button"
+                classes="w-full"
+            >
+                {{ isSaving ? 'Saving...' : 'Save' }}
+            </Button>
+        </div>
     </div>
     <Teleport to="body">
         <select-file ref="imageModal" @file-selected="selectThisImage" />
