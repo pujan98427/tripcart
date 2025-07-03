@@ -438,6 +438,8 @@ const repeaterLabel = (block_name, feature) => {
         return feature[1].value ? feature[1].value : "Brand";
     } else if (block_name == "FAQs") {
         return feature[0].value ? feature[0].value : "FAQ";
+    } else if (block_name == "Contact Info") {
+        return feature[1].value ? feature[1].value : "Info";
     }
 }
 
