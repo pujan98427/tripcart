@@ -17,6 +17,7 @@ class StripeWebhookController extends Controller
         Log::info('Received Stripe webhook request', [
             'headers' => $request->headers->all(),
             'body' => $request->getContent(),
+            'all' => $request->all()
         ]);
 
         $payload = $request->getContent();
