@@ -443,6 +443,10 @@ function manualSave(): void {
                 }
                 return true;
             });
+            
+            // Clean paragraph blocks from newlines
+            savedData.blocks = cleanParagraphText(savedData.blocks);
+            
             notes.value = savedData;
             hasUnsavedChanges.value = false;
             isSaving.value = false;
