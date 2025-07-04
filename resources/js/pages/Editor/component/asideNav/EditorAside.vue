@@ -36,6 +36,7 @@ import { ColorPicker } from "vue-color-kit";
 import "vue-color-kit/dist/vue-color-kit.css";
 import Modal from "@/components/Modal.vue";
 import { getSelectedTools } from "@/editorjs/editorTools.ts";
+import { getAllTools } from "@/editorjs/editorTools.ts";
 import { createToaster } from "@/toast";
 import {
     getAllTrips,
@@ -1504,7 +1505,8 @@ const saveNote = (name, note, featureIndex = null) => {
                                                                 <fieldset class="mt-1.5 text-sm">
                                                                     <IframeEditor
                                                                         :note="field.value"
-                                                                        :tools="getSelectedTools(field.tools)"
+                                                                        :tools="field.tools ? getSelectedTools(field.tools) : getAllTools()"
+                                                                        :reusable-block="field.reusable_block"
                                                                         @save-note="saveNote(field.name, $event, featureindex)"
                                                                     />
                                                                 </fieldset>
@@ -1956,7 +1958,8 @@ const saveNote = (name, note, featureIndex = null) => {
                                                                             <fieldset class="mt-1.5 text-sm">
                                                                                 <IframeEditor
                                                                                     :note="fieldset.value"
-                                                                                    :tools="getSelectedTools(fieldset.tools)"
+                                                                                    :tools="fieldset.tools ? getSelectedTools(fieldset.tools) : getAllTools()"
+                                                                                    :reusable-block="fieldset.reusable_block"
                                                                                     @save-note="saveNote(fieldset.name, $event, featureindex)"
                                                                                 />
                                                                             </fieldset>
@@ -2175,7 +2178,8 @@ const saveNote = (name, note, featureIndex = null) => {
                                     <fieldset class="mt-1.5 text-sm">
                                         <IframeEditor 
                                             :note="block.value" 
-                                            :tools="getSelectedTools(block.tools)"
+                                            :tools="block.tools ? getSelectedTools(block.tools) : getAllTools()"
+                                            :reusable-block="block.reusable_block"
                                             @save-note="saveNote(block.name, $event)"
                                         />
                                     </fieldset>
