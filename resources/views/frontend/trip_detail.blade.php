@@ -114,6 +114,7 @@
             />
         </div>
     </div>
+    
 
 
     <div
@@ -1449,7 +1450,7 @@
                 // Get marker position
                 const markerRect = marker.getBoundingClientRect();
                 const isMarkerVisible = markerRect.bottom > 0;
-
+                
                 // Show sticky nav only if user has scrolled AND marker is not visible
                 if (hasScrolled && !isMarkerVisible) {
                     showStickyNav();
