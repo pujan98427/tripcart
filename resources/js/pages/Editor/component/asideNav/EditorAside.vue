@@ -680,7 +680,7 @@ const saveNote = (name, note, featureIndex = null) => {
                             :key="index"
                         >
                             <div
-                                class="px-6"
+                                class="px-3"
                                 v-if="block.type == 'selection_option'"
                             >
                                 <label class="inline-block font-medium">
@@ -880,7 +880,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                     </div>
                                 </div>
                             </div>
-                            <div class="px-6" v-if="block.type == 'text'">
+                            <div class="px-3" v-if="block.type == 'text'">
                                 <label class="text-sm inline-block font-medium">
                                     {{ block.text }}
                                 </label>
@@ -893,7 +893,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                     />
                                 </fieldset>
                             </div>
-                            <div class="px-6" v-if="block.type == 'url'">
+                            <div class="px-3" v-if="block.type == 'url'">
                                 <label class="text-sm inline-block font-medium">
                                     {{ block.text }}
                                 </label>
@@ -907,7 +907,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                 </fieldset>
                             </div>
                             <div
-                                class="px-6"
+                                class="px-3"
                                 v-if="block.type == 'description'"
                             >
                                 <div class="inline-flex items-center gap-1">
@@ -937,7 +937,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                     ></textarea>
                                 </fieldset>
                             </div>
-                            <div class="px-6" v-if="block.type == 'select'">
+                            <div class="px-3" v-if="block.type == 'select'">
                                 <label class="text-sm inline-block font-medium">
                                     {{ block.text }}
                                 </label>
@@ -1085,7 +1085,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                 </fieldset>
                             </div>
                             <div
-                                class="px-6 flex items-center justify-between"
+                                class="px-3 flex items-center justify-between"
                                 v-if="block.type == 'switch_toggle'"
                             >
                                 <div class="inline-flex items-center gap-1">
@@ -1112,7 +1112,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                 </div>
                             </div>
                             <div
-                                class="px-6 mt-6"
+                                class="px-3 mt-6"
                                 v-if="block.type == 'slider'"
                             >
                                 <span class="text-sm inline-block font-medium">
@@ -1145,14 +1145,14 @@ const saveNote = (name, note, featureIndex = null) => {
                             </div>
 
                             <div class="mt-6" v-if="block.type == 'repeater'">
-                                <Accordion class="px-6" :is-active="true">
+                                <Accordion class="px-3" :is-active="true">
                                     <template #AccodionTitle>
                                         <strong class="text-sm font-semibold">{{
                                             block.text
                                         }}</strong>
                                     </template>
 
-                                    <div class="mt-4 space-y-3 px-6 ">
+                                    <div class="mt-4 space-y-3 px-3">
                                         <div
                                             :class="
                                                 showRepeater ==
@@ -1537,7 +1537,7 @@ const saveNote = (name, note, featureIndex = null) => {
                             </div>
                             <!--title input field: contact information , header button-->
                             <div
-                                class="px-6"
+                                class="px-3"
                                 v-if="block.type == 'field_group'"
                             >
                                 <div class="">
@@ -1569,7 +1569,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                                 </template>
 
                                                 <div
-                                                    class="mt-4 space-y-3 px-4 -mx-4"
+                                                    class="mt-4 space-y-3 px-3 -mx-3"
                                                 >
                                                     <div
                                                         :class="
@@ -2079,7 +2079,7 @@ const saveNote = (name, note, featureIndex = null) => {
                             </div>
                             <!-- social_network -->
                             <div
-                                class="px-6"
+                                class="px-3"
                                 v-if="block.type == 'social_network'"
                             >
                                 <div class="">
@@ -2141,7 +2141,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                 </div>
                             </div>
                             <div
-                                class="px-6"
+                                class="px-3"
                                 v-if="block.type == 'review_platforms'"
                             >
                                 <div class="">
@@ -2176,7 +2176,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                 </div>
                             </div>
                             <template v-if="block.type == 'editor_js'">
-                                <div class="px-6 editor-aside-editor-js">
+                                <div class="px-3 editor-aside-editor-js">
                                     <label class="text-sm inline-block font-medium">
                                         {{ block.text }}
                                     </label>
@@ -2208,7 +2208,7 @@ const saveNote = (name, note, featureIndex = null) => {
                             :key="index"
                         >
                             <div
-                                class="px-6"
+                                class="px-3"
                                 v-if="block.type == 'selection_option'"
                             >
                                 <label class="text-sm inline-block font-medium">
@@ -2244,7 +2244,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                     </span>
                                 </fieldset>
                             </div>
-                            <div class="px-6" v-if="block.type == 'slider'">
+                            <div class="px-3" v-if="block.type == 'slider'">
                                 <p class="font-medium">
                                     {{ block.text }}
                                 </p>
@@ -2288,7 +2288,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                     </div>
                                 </fieldset>
                             </div>
-                            <div class="px-6" v-if="block.type == 'select'">
+                            <div class="px-3" v-if="block.type == 'select'">
                                 <label class="text-sm inline-block font-medium">
                                     {{ block.text }}
                                 </label>
@@ -2322,7 +2322,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                 </fieldset>
                             </div>
                             <div
-                                class="px-6 flex items-center justify-between"
+                                class="px-3 flex items-center justify-between"
                                 v-if="block.type == 'color_picker' && block.text !=='Main Bar Text'"
                             >
                                 <label class="text-sm inline-block font-medium">
@@ -2359,7 +2359,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                     </div>
                                 </fieldset>
                             </div>
-                            <div class="px-6" v-if="block.type == 'custom_css'">
+                            <div class="px-3" v-if="block.type == 'custom_css'">
                                 <label class="text-sm inline-block font-medium">
                                     {{ block.text }}
                                 </label>
