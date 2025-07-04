@@ -1541,6 +1541,7 @@
 
         function initializeData(priceCategories) {
             return {
+                showDateMaxPaxWarning: false,
                 selectedDate: '',
                 dateMaxPax:'',
                 pCategories: {},
@@ -1584,7 +1585,10 @@
                         ).reduce((sum, count) => sum + count, 0);
                         totalTravellers+=1;
                         if(totalTravellers > this.dateMaxPax && type === 'increase') {
+                            this.showDateMaxPaxWarning = true;
                             return;
+                        }else{
+                            this.showDateMaxPaxWarning = false;
                         }
                     }
 
