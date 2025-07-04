@@ -63,9 +63,8 @@ class StripeWebhookController extends Controller
                 break;
             default:
                 Log::info('Unhandled Stripe webhook event type received', [
-                    'headers' => $request->headers->all(),
-                    'body' => $request->getContent(),
                     'event_type' => $type,
+                    'body' => $request->all()
                 ]);
                 break;
         }
