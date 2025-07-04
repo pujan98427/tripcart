@@ -1,5 +1,16 @@
 <div>
-    <form wire:submit.prevent="updateDetails" class="space-y-6">
+    <form wire:submit.prevent="updateDetails" class="space-y-6" 
+    x-data="{ 
+        passwordStates: {
+            current: false,
+            new: false,
+            confirm: false
+        },
+        togglePassword(field) {
+            this.passwordStates[field] = !this.passwordStates[field];
+        }
+    }"
+    >
         @csrf
 
         <!-- First Name -->
@@ -94,13 +105,28 @@
                 </label>
             </div>
             <div class="sm:flex-1">
+                <div class="relative">
                 <input
-                    type="password"
+                    :type="passwordStates.current ? 'text' : 'password'"
                     id="current_password"
                     wire:model="current_password"
                     placeholder="********"
                     class="rounded shadow-1 h-14 border border-[rgb(var(--base-color-20))] text-[rgb(var(--base-color-100))] placeholder-[rgb(var(--base-color-50))] text-sm py-2.5 px-4 w-full"
                 />
+                <span
+                class="pw-icon absolute text-base-50 right-4 top-1/2 -translate-y-1/2 cursor-pointer"
+                @click="togglePassword('current')"
+                    >
+                        <span x-show="!passwordStates.current" x-cloak>
+                            <x-svgs.EyeSvg 
+                                class="stroke-base-50 w-5"
+                            />
+                        </span>
+                        <span x-show="passwordStates.current" x-cloak>   
+                            <x-svgs.EyeOffSvg class="stroke-base-50 w-5"  />
+                        </span>
+                    </span>
+                </div>
                 <x-validationErrorMessage props="current_password" />
             </div>
         </div>
@@ -116,13 +142,28 @@
                 </label>
             </div>
             <div class="sm:flex-1">
+                <div class="relative">
                 <input
-                    type="password"
+                    :type="passwordStates.new ? 'text' : 'password'"
                     id="new_password"
                     wire:model="new_password"
                     placeholder="********"
                     class="rounded shadow-1 h-14 border border-[rgb(var(--base-color-20))] text-[rgb(var(--base-color-100))] placeholder-[rgb(var(--base-color-50))] text-sm py-2.5 px-4 w-full"
                 />
+                <span
+                class="pw-icon absolute text-base-50 right-4 top-1/2 -translate-y-1/2 cursor-pointer"
+                @click="togglePassword('new')"
+                    >
+                        <span x-show="!passwordStates.new" x-cloak>
+                            <x-svgs.EyeSvg 
+                                class="stroke-base-50 w-5"
+                            />
+                        </span>
+                        <span x-show="passwordStates.new" x-cloak>   
+                            <x-svgs.EyeOffSvg class="stroke-base-50 w-5"  />
+                        </span>
+                    </span>
+                </div>
                 <x-validationErrorMessage props="new_password" />
             </div>
         </div>
@@ -138,13 +179,28 @@
                 </label>
             </div>
             <div class="sm:flex-1">
+                <div class="relative">
                 <input
-                    type="password"
+                    :type="passwordStates.confirm ? 'text' : 'password'"
                     id="new_password_confirmation"
                     wire:model="new_password_confirmation"
                     placeholder="********"
                     class="rounded shadow-1 h-14 border border-[rgb(var(--base-color-20))] text-[rgb(var(--base-color-100))] placeholder-[rgb(var(--base-color-50))] text-sm py-2.5 px-4 w-full"
                 />
+                <span
+                class="pw-icon absolute text-base-50 right-4 top-1/2 -translate-y-1/2 cursor-pointer"
+                @click="togglePassword('confirm')"
+                    >
+                        <span x-show="!passwordStates.confirm" x-cloak>
+                            <x-svgs.EyeSvg 
+                                class="stroke-base-50 w-5"
+                            />
+                        </span>
+                        <span x-show="passwordStates.confirm" x-cloak>   
+                            <x-svgs.EyeOffSvg class="stroke-base-50 w-5"  />
+                        </span>
+                    </span>
+                </div>
                 <x-validationErrorMessage props="new_password_confirmation" />
             </div>
         </div>

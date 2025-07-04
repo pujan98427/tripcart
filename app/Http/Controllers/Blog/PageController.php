@@ -13,6 +13,7 @@ use App\Response\ApiResponse;
 use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
+use App\Services\Navigations\ContentRouteUpdateService;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\ReusableBlockService;
 use Illuminate\Http\JsonResponse;
@@ -85,16 +86,11 @@ class PageController extends Controller
         $blogPage                   = BlogPage::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
         $validatedData              = $request->validated();
         $validatedData["agency_id"] = userAgency('id');
-        // Create redirection if the slug is changed
-        if ($blogPage && $blogPage->slug != $validatedData['slug']) {
-            BulkImportRedirectionService::addNewRediretcion($blogPage->slug, $validatedData['slug']);
-            //check in menu table if the menu is using the old slug and update it
-            $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
-            $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug', '/'.$blogPage->slug)->get();
-            foreach ($navigationMenu as $menu) {
-                $menu->initial_slug = '/'.$validatedData['slug'];
-                $menu->save();
-            }
+        // Create redirection if the slug is changed and update menu if slug or title is changed
+        if ($blogPage && ($blogPage->slug != $validatedData['slug'] || $blogPage->title != $validatedData['title'])) {
+            // Kept the service uniform for updating menu across sections 
+            $validatedData['name'] = $validatedData['title'];
+            ContentRouteUpdateService::handle($blogPage, $validatedData);
         }
         $blogPage->update($validatedData);
 

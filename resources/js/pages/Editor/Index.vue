@@ -1006,7 +1006,7 @@ const setupIframeObserver = () => {
             >
                 <div
                     v-if="toggleCustomizer"
-                    class="pb-6 h-full overflow-y-auto small-scroll"
+                    class="pb-6 h-full overflow-y-scroll small-scroll"
                     ref="scrollableDiv"
                 >
                     <EditorAside

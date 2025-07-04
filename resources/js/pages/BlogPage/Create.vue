@@ -2,8 +2,8 @@
 import Header from "./Header.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import layout from "@/layouts/Layout.vue";
-import CheckedSvg from "@/svgs/CheckedSvg.vue";
-import CrossSvg from "@/svgs/CrossSvg.vue";
+import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
+import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { debounce } from "lodash";
@@ -457,16 +457,16 @@ const removeSeoSelectedImage = (socialType) => {
                                                 class="cursor-pointer"
                                                 @click="editTitle = !editTitle"
                                             >
-                                                <CheckedSvg
-                                                    class="w-4 h-4 text-alert-green hover:text-alert-green/90"
+                                                <CheckedCircleSvg
+                                                    class="text-alert-green hover:text-alert-green/90"
                                                 />
                                             </span>
                                             <span
                                                 class="cursor-pointer"
                                                 @click="editTitle = !editTitle"
                                             >
-                                                <CrossSvg
-                                                    class="w-4 h-4 text-alert-red hover:text-alert-red/90"
+                                                <CancelCircleSvg
+                                                    class="text-alert-red hover:text-alert-red/90"
                                                 />
                                             </span>
                                         </span>

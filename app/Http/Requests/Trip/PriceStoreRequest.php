@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests\Trip;
 
-use App\Enums\DepositType;
 use App\Enums\GroupDiscountType;
 use App\Enums\SellingType;
 use App\Models\TripPriceCategory;
@@ -81,7 +80,7 @@ class PriceStoreRequest extends FormRequest
                         $index = $parts[1];
                         $discountIndex = $parts[3];
                         $minValue = $this->input("pricing.{$index}.discounts.{$discountIndex}.min");
-                        
+
                         if ($value < $minValue) {
                             $fail('The maximum number of person must be greater than or equal to the minimum number of person.');
                         }

@@ -45,6 +45,7 @@ class GlobalInfoRequest extends FormRequest
             'infos.*.slug' => ['nullable', 'string', 'max:255', 'min:2'],
             'infos.*.icon' => ['nullable', 'string', 'max:255', 'min:1'],
             'infos.*.status' => ['nullable', 'boolean'],
+            'infos.*.show_in_trip_list' => ['nullable', 'boolean'],
         ];
     }
 
@@ -55,6 +56,7 @@ class GlobalInfoRequest extends FormRequest
             'infos.*.slug' => 'link',
             'infos.*.icon' => 'icon',
             'infos.*.status' => 'status',
+            'infos.*.show_in_trip_list' => 'show in trip list',
         ];
     }
 }

@@ -115,10 +115,6 @@ export async function getMeals() {
     return await Api().get("/trip/get-meal-list");
 }
 
-export async function updateItineraryTitle(tripSlug, formData) {
-    return await Api().post(`/trip/${tripSlug}/update-itinerary-title`, formData);
-}
-
 export async function updateItinerary(tripSlug, formData) {
     return await Api().post(`/trip/${tripSlug}/itineraries`, formData);
 }
@@ -169,10 +165,6 @@ export async function deleteTripMap(tripSlug, formData) {
 
 export async function updateTripOtherInfo(tripSlug, formData) {
     return await Api().post(`/trips/${tripSlug}/store_other_info`, formData);
-}
-
-export async function updateAltitudeChartDescription(tripSlug, formData) {
-    return await Api().post(`/trip/${tripSlug}/update-altitude-chart-description`, formData);
 }
 
 // DESTINATION
