@@ -955,6 +955,8 @@
                         class="border-b border-[rgb(var(--base-color-30))] mb-4"
                     ></div>
 
+                    
+
                     @if ($packages && count($packages) && $tripType == "single day")
                         <div class="">
                             <label
@@ -1015,7 +1017,9 @@
                         ></div>
                     @endif
 
-                    <div class="px-8 space-y-2">
+                    
+
+                    <div class="px-8 space-y-2 ">
                         <template
                             x-for="(category, index) in categories"
                             :key="index"
@@ -1199,6 +1203,28 @@
                             </div>
                         </template>
                     </div>
+                    <div 
+                        class="px-8 mt-2" 
+                        x-show="showDateMaxPaxWarning"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform scale-95 translate-y-2"
+                        x-transition:enter-end="opacity-100 transform scale-100 translate-y-0"
+                        x-transition:leave="transition ease-in duration-200"
+                        x-transition:leave-start="opacity-100 transform scale-100 translate-y-0"
+                        x-transition:leave-end="opacity-0 transform scale-95 translate-y-2"
+                    >
+                        <div class="bg-[#ffebeb] border border-[#df3f3f] py-2 px-4 rounded-md shadow-sm" >
+                            <div class="space-y-1 text-center">
+                                <label class="text-sm font-medium text-[#df3f3f] pl-9 relative">
+                                    <span class="inline-block mr-4 align-text-bottom absolute left-0 -top-[3px]">
+                                        <WarningSvg />
+                                    </span>
+                                    You can select maximum <span class="font-semibold" x-text="dateMaxPax"></span> travelers for this.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                   
                     <div class="px-8">
                         <span
                             class="text-alert-red error-element text-[14px] font-normal items-start my-2 scroll-mt-12 hidden"
@@ -1586,6 +1612,10 @@
                         totalTravellers+=1;
                         if(totalTravellers > this.dateMaxPax && type === 'increase') {
                             this.showDateMaxPaxWarning = true;
+                            // Auto-close warning after 4 seconds
+                            setTimeout(() => {
+                                this.showDateMaxPaxWarning = false;
+                            }, 4000);
                             return;
                         }else{
                             this.showDateMaxPaxWarning = false;
