@@ -339,7 +339,7 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
     }
 
     if (discountIndex === 0) {
-        priceCategory.group_discounts[discountIndex].min_person = 1;
+        priceCategory.group_discounts[discountIndex].min_person = priceCategory.min_pax ?? 1;
         if (priceCategory.group_discounts.length === 1) {
             priceCategory.group_discounts.push({
                 min_person: currentMaxValue + 1,
