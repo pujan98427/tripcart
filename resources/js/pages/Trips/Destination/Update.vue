@@ -32,12 +32,14 @@ import Marker from "@editorjs/marker";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import { useEventBus } from "@/eventBus";
 import PreviewLink from "@/components/PreviewLink.vue";
+import { getAllTools } from "@/editorjs/editorTools.ts";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
 const toast = createToaster();
 const route = useRoute();
 const accountStore = useAccountStore();
+const selectedEditorTools = getAllTools(["nestedList"]);
 
 const parentSlug = ref("");
 const routeSlug = ref(null);
@@ -402,6 +404,8 @@ const saveNote = (note) => {
                                         >
                                             <Editor
                                                 :note="formData.description"
+                                                :tools="selectedEditorTools"
+                                                :galleryImageTool="true"
                                                 @save-note="saveNote"
                                             />
                                         </div>
@@ -409,7 +413,7 @@ const saveNote = (note) => {
 
                                     <div class="border-b border-base-20"></div>
 
-                             
+
                                 </div>
                                 <div class="max-w-[352px] w-full">
                                     <div class="">
@@ -512,7 +516,7 @@ const saveNote = (note) => {
                         @openSeoGallery="toggleSeoImageDialog"
                         @selectSeoImage="selectThisImage"
                     />
-                  
+
                 </div>
             </section>
         </main>
