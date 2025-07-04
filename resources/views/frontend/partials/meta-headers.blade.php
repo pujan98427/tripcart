@@ -239,7 +239,12 @@
                 "@context": "https://schema.org/",
                 "@type": "Product",
                 "name": "{{ $tripName }}",
-                "image": @json($galleryImages),
+                "url": "{{ trailSlash(secureURL($canonical_url)) }}",
+                "image": [
+                    @foreach($galleryImages as $img)
+                        "{{ $img }}"@if(!$loop->last),@endif
+                    @endforeach
+                ],
                 "description": "{{ $tripExcerpt }}",
                 "brand": {
                     "@type": "Brand",

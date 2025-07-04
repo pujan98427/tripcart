@@ -261,7 +261,7 @@
         </div>
     </div>
     @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
-        <div class="-mt-[46px] px-4 relative trip-search">
+        <div class="-mt-[46px] px-4 relative trip-search z-10">
             <div
                 class="shadow-15 bg-white max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl {{ $animation == 'none' ? '' : $animation . '-animation' }} {{ $animation == 'none' ? '' : 'animation-duration-' . $animationSpeed }}"
                 @if ($animation != 'none') style="--animation-delay: {{ $animationDelay*3 }}ms;" @endif
