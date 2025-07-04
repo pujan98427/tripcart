@@ -546,6 +546,10 @@
                     document.getElementById('total-traveller').innerHTML,
                     10,
                 );
+                const nomadTravellers = parseInt(
+                    document.getElementById('nomad-traveller').innerHTML,
+                    10,
+                );
                 let totalGuests = 0;
 
                 roomCapacityInputs.forEach((input) => {
@@ -553,7 +557,7 @@
                     totalGuests += selectedGuests;
                 });
                 let element = document.getElementById('accommodation_0');
-                if (totalGuests !== totalTravellers) {
+                if (nomadTravellers) {
                     hasErrors = true;
                     handleError(
                         element,

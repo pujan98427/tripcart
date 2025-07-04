@@ -33,6 +33,7 @@ class MidFooter extends Component
     public $social_icon_urls;
     public $shouldApplyGridClass = false;
     public $footerMenuFontSize;
+    public $socialIconColor;
 
     public function mount()
     {
@@ -73,7 +74,8 @@ class MidFooter extends Component
         if ($this->style_settings) {
             $this->footerTextColor= $this->style_settings[1] && $this->style_settings[1]->value ?$this->hexToRgb($this->style_settings[1]->value):'255,255,255';
             $this->footerBgColor= $this->style_settings[0] && $this->style_settings[0]->value ?$this->hexToRgb($this->style_settings[0]->value):'16, 16, 17';
-            $this->footerMenuFontSize = $this->style_settings && $this->style_settings[2] && $this->style_settings[2]->options?$this->style_settings[2]->options->menu->value.'px':'16px';
+            $this->footerMenuFontSize = $this->style_settings && $this->style_settings[3] && $this->style_settings[3]->options?$this->style_settings[3]->options->menu->value.'px':'16px';
+            $this->socialIconColor = $this->style_settings && $this->style_settings[2] && $this->style_settings[2]->value ?$this->hexToRgb($this->style_settings[2]->value):'255,255,255';
         }
         if ($this->layout_settings) {
             $this->logoMaxWidth = $this->layout_settings && $this->layout_settings[2] && $this->layout_settings[2]->value?$this->layout_settings[2]->value.'px':'120px';
@@ -166,6 +168,7 @@ class MidFooter extends Component
             'social_icon_urls'=>$this->social_icon_urls,
             'shouldApplyGridClass'=>$this->shouldApplyGridClass,
             'footerMenuFontSize'=>$this->footerMenuFontSize,
+            'socialIconColor'=>$this->socialIconColor,
         ]);
     }
     private function hexToRgb($hex): string

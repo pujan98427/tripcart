@@ -54,14 +54,15 @@ class RepeatDateService
         Carbon|string $startingDate,
         TripDate $tripDate,
         Collection $tripDates,
-        ?bool $hasGroupDiscount
+        ?bool $hasGroupDiscount,
+        $bookedSeats
     ): array {
         if (!$startingDate instanceof Carbon) {
             $startingDate = Carbon::parse($startingDate);
         }
 
         // Get available and booked pax for the date
-        $bookingData       = BookingService::getAvailablePax($tripDate->trip, $tripDate, $startingDate->format('Y-m-d'), true);
+        $bookingData       = BookingService::getAvailablePax($tripDate->trip, $tripDate, $startingDate->format('Y-m-d'), true, $bookedSeats);
         $availabilityCount = $bookingData['availableSeats'];
         $bookingsCount     = $bookingData['bookedSeats'];
 
@@ -243,9 +244,19 @@ class RepeatDateService
         $repeatingDates = $recurrence->getOccurrences();
         $producedDates = [];
 
+        $bookedSeats = DB::table('trip_booking_status')
+            ->where('trip_date_id', $date->id)
+            ->get(['booking_count', 'starts_at'])
+            ->keyBy('starts_at')
+            ->map(function ($item) {
+                return [
+                    'booking_count' => $item->booking_count,
+                ];
+            })
+            ->toArray();
 
         foreach ($repeatingDates as $da) {
-            $producedDates[] = static::straightDate($da, $date, $dates, $hasGroupDiscount);
+            $producedDates[] = static::straightDate($da, $date, $dates, $hasGroupDiscount, $bookedSeats);
         }
 
         return $producedDates;

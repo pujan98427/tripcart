@@ -13,8 +13,7 @@ use App\Services\RRule\Recurrence;
 use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
 use Carbon\Carbon;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
 
 class NextDepartureRepeatDateService
 {
@@ -41,7 +40,7 @@ class NextDepartureRepeatDateService
      * @param TripDate $tripDate
      * @return array
      */
-    public static function straightDate(Carbon|string $startingDate, TripDate $tripDate, $trip): array
+    public static function straightDate(Carbon|string $startingDate, TripDate $tripDate, $trip, $bookedSeats = []): array
     {
         if (!$startingDate instanceof Carbon) {
             $startingDate = Carbon::parse($startingDate);
@@ -49,7 +48,7 @@ class NextDepartureRepeatDateService
 
 
         // Get available pax for the date
-        $availabilityCount = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'));
+        $availabilityCount = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'), false , $bookedSeats);
 
         return [
             'start' => [
@@ -113,8 +112,21 @@ class NextDepartureRepeatDateService
 
         $producedDates = [];
 
+        
+        $bookedSeats = DB::table('trip_booking_status')
+            ->where('trip_date_id', $date->id)
+            ->get(['booking_count', 'starts_at'])
+            ->keyBy('starts_at')
+            ->map(function ($item) {
+                return [
+                    'booking_count' => $item->booking_count,
+                ];
+            })
+            ->toArray();
+
+
         foreach ($repeatingDates as $da) {
-            $producedDates[] = static::straightDate($da, $date, $trip);
+            $producedDates[] = static::straightDate($da, $date, $trip, $bookedSeats);
         }
 
         return $producedDates;

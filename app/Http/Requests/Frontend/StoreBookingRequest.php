@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Frontend;
 
 use App\Models\Builder\CheckoutFormTraveler;
+use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
@@ -193,11 +194,15 @@ class StoreBookingRequest extends FormRequest
         $agency = agency();
         $agencyUsages = agencyUsages($agency->id);
         $accommodation = $agencyUsages['accommodation'] ?? false;
+        $categoriesRequiringAccommodation = TripPriceCategory::where('accommodation', 1)
+            ->where('agency_id', agency()->id)
+            ->where('status', 1)
+            ->pluck("id");
 
         if ($accommodation) {
-            $totalTravellers = array_sum(array_map(function ($category) {
-                return $category['quantity'];
-            }, request("category")));
+            $totalTravellers = collect(request('category'))
+                ->whereIn('category', $categoriesRequiringAccommodation->toArray())
+                ->sum('quantity');
 
             $tripRoomSettings = TripRoomSetting::query()
                 ->withWhereHas('trip', function ($query) {

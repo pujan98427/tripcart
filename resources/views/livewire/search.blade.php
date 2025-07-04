@@ -572,7 +572,7 @@
                         <div class="flex gap-4 min-[1200px]:hidden items-center justify-between py-4">
                             <div class="">
                                 <button
-                                    class="py-[11px] mobile-filter-toggle text-center hover:border-[rgb(var(--primary-color-100))]  group hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] rounded-lg border border-[rgb(var(--base-color-30))] gap-2 inline-flex items-center  px-6 text-tc_xs">
+                                    class="py-4 mobile-filter-toggle text-center hover:border-[rgb(var(--primary-color-100))]  group hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] rounded-lg border border-[rgb(var(--base-color-30))] gap-2 inline-flex items-center  px-6 text-tc_xs">
                                     <span class="space-y-0.5 text-center">
                                         {{-- <x-svgs.FilterSvg /> --}}
                                         <span
@@ -1061,10 +1061,10 @@
                         </p>
                         @if ($trips->total() > 0)
                             <div
-                                class="mt-4 space-y-6 shadow-2 tour-list-wrapper bg-[rgb(var(--white-color))] py-6 rounded-3xl">
+                                class="mt-4 space-y-6 shadow-2 tour-list-wrapper bg-[rgb(var(--white-color))] md:py-6 py-4 rounded-3xl">
                                 @foreach ($trips as $index => $trip)
                                     <div class="bg-[rgb(var(--white-color))] tour-list-item ">
-                                        <div class="px-6">
+                                        <div class="md:px-6 px-4">
                                             <div class="flex tablet-md:flex-row flex-col gap-6">
                                                 <div class="relative tablet-md:max-w-[321px] w-full">
                                                     @if ($trip->tour_label)
@@ -1211,19 +1211,19 @@
                                                         @endif
                                                     </div>
                                                     <div class="space-y-2 mt-4 trip-meta">
-                                                        @if ($trip->destinations && $trip->destinations->count() > 0 && $show_destination_info)
+                                                        @if (in_array('destination', $activeTourInfoIn) && $trip->destinations && $trip->destinations->count() > 0 && $show_destination_info)
                                                             <x-destinations-comma-separated :showLabel="true"
                                                                 :destinations="$trip->destinations" :$seoDestinationSlug :tripId="$trip->id"
                                                                 :showMore="false" :class="'text-tc_xs'" :key="'destinations-' . $trip->id" />
                                                         @endif
 
-                                                        @if ($trip->activities && $trip->activities->count() > 0 && $show_activity_info)
+                                                        @if (in_array('activities', $activeTourInfoIn) && $trip->activities && $trip->activities->count() > 0 && $show_activity_info)
                                                             <x-activities-comma-separated :activities="$trip->activities"
                                                                 :seoActivitySlug="$seoActivitySlug" :tripId="$trip->id" :showMore="false"
                                                                 :key="'activities-' . $trip->id" />
                                                         @endif
 
-                                                        @if ($trip->difficultyLevel && $show_difficulty_level)
+                                                        @if (in_array('difficulty', $activeTourInfoIn) && $trip->difficultyLevel && $show_difficulty_level)
                                                             <div
                                                                 class="flex max-[991px]:justify-between difficulty-wrapper">
                                                                 <strong
@@ -1235,24 +1235,24 @@
                                                                     class="inline-flex difficulty-level gap-2 text-tc_xs">
                                                                         {{ $trip->difficultyLevel->title }}
                                                                     @if ($trip->difficultyLevel->description)
-                                                                    <span
-                                                                        class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
-                                                                        <x-svgs.TooltipSvg />
                                                                         <span
-                                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] max-tablet-md:right-[-12px] tablet-md:left-1/2 tablet-md:-translate-x-1/2 w-max max-w-[280px] sm:max-w-[490px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] bottom-[calc(100%_+_20px)] rounded-lg block custom-transition">
+                                                                            class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
+                                                                            <x-svgs.TooltipSvg />
                                                                             <span
-                                                                                class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute max-tablet-md:right-[2%] tablet-md:left-1/2 tablet-md:-translate-x-1/2 border-transparent border-t-base-90"></span>
-                                                                            <span>
-                                                                                {{ $trip->difficultyLevel->description }}
+                                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] max-tablet-md:right-[-12px] tablet-md:left-1/2 tablet-md:-translate-x-1/2 w-max max-w-[280px] sm:max-w-[490px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] bottom-[calc(100%_+_20px)] rounded-lg block custom-transition">
+                                                                                <span
+                                                                                    class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute max-tablet-md:right-[2%] tablet-md:left-1/2 tablet-md:-translate-x-1/2 border-transparent border-t-base-90"></span>
+                                                                                <span>
+                                                                                    {{ $trip->difficultyLevel->description }}
+                                                                                </span>
                                                                             </span>
                                                                         </span>
-                                                                    </span>
                                                                     @endif
                                                                 </span>
                                                             </div>
                                                         @endif
 
-                                                        @if ($trip->age_range && $show_age_range_info)
+                                                        @if (in_array('age-range', $activeTourInfoIn) && $trip->age_range && $show_age_range_info)
                                                             <div
                                                                 class="flex max-[991px]:justify-between age-range-wrapper text-tc_xs">
                                                                 <strong class="font-semibold title flex-[0_0_110px]">
@@ -1264,7 +1264,36 @@
                                                                 </span>
                                                             </div>
                                                         @endif
-
+                                                        @php
+                                                            $groupSize = $trip->prices && count($trip->prices) ? [
+                                                                $trip->prices->first()->min_pax??0,
+                                                                $trip->prices->first()->max_pax ?: $translations['Unlimited']
+                                                            ] : null;
+                                                        @endphp
+                                                        @if (in_array('group-size', $activeTourInfoIn) && $show_group_size_info && $groupSize)
+                                                            <div
+                                                                class="flex max-[991px]:justify-between age-range-wrapper text-tc_xs">
+                                                                <strong class="font-semibold title flex-[0_0_110px]">
+                                                                    {{ $translations['Group Size'] }}:
+                                                                </strong>
+                                                                <span class="age-range">
+                                                                    {{ is_array($groupSize) ? implode('-', $groupSize) : $groupSize }}
+                                                                </span>
+                                                            </div>
+                                                        @endif
+                                                        @if ($trip->userTripInfos)
+                                                            @foreach ($trip->userTripInfos as $tripInfo)
+                                                            <div
+                                                                class="flex max-[991px]:justify-between age-range-wrapper text-tc_xs">
+                                                                <strong class="font-semibold title flex-[0_0_110px]">
+                                                                    {{ $tripInfo->infoable->name }}:
+                                                                </strong>
+                                                                <span class="age-range">
+                                                                    {{ $tripInfo->value }}
+                                                                </span>
+                                                            </div>
+                                                            @endforeach
+                                                        @endif
                                                         @if ($trip->customCategory && $trip->customCategory->count() > 0)
                                                             
                                                             <x-custom-tour-category :categories="$trip->customCategory"  :tripId="$trip->id"  />

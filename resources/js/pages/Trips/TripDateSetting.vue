@@ -655,9 +655,8 @@ function calculatePriceDiscount(discountIndex: string | number): void {
     if (currentMaxValue === 0) {
         return;
     }
-    let priceMaxPax = Number(dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].maxPax);
+    let priceMaxPax = Number(dates.value[selectedDateIndex.value].totalPax);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
-
     const maxInput = document.querySelector(`input[data-discount-max="${selectedDateIndex.value}-${selectedPriceIndex.value}-${discountIndex}"]`) as HTMLInputElement;
     if (maxInput) {
         maxInput.min = discountIndex === 0 ? "1" : String(currentMinValue);
@@ -693,7 +692,7 @@ function calculatePriceDiscount(discountIndex: string | number): void {
             selectedPriceIndex.value
         ].discounts.push({
             min: currentMaxValue + 1,
-            max: dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].maxPax ?? null,
+            max: dates.value[selectedDateIndex.value].totalPax ?? null,
             amount: dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].sellingPrice ?? null,
         });
     };
