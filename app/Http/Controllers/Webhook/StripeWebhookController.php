@@ -62,9 +62,8 @@ class StripeWebhookController extends Controller
                 $this->handleRefundUpdated($object);
                 break;
             default:
-                Log::info('Unhandled Stripe webhook event type received', [
-                    'event_type' => $type,
-                    'body' => $request->all()
+                Log::info("Unhandled Stripe webhook event type received : $type", [
+                    'request body' => $request->all()
                 ]);
                 break;
         }
