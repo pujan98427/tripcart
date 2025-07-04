@@ -242,12 +242,12 @@ const getEditorKey = (feature: any, index: number) => {
                         <IframeEditor
                             :key="getEditorKey(feature, index)"
                             :note="getPropValue(feature, `editor_js_${index}`) || {}"
-                            :tools="getSelectedTools(['nestedList', 'list', 'header', 'delimiter'])"
+                            :tools="feature[1].tools ? getSelectedTools(feature[1].tools) : getAllTools(['nestedList'])"
                             :reusable-block="true"
                             :readonly="true"
                         />
                     </div>
-                    <div v-else class="text-gray-500 italic p-4 text-base">
+                    <div v-else class="text-gray-500 italic p-4 text-sm">
                         No content available
                     </div>
                 </div>

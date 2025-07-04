@@ -590,9 +590,8 @@ function cleanParagraphText(blocks) {
                 :disabled="!hasUnsavedChanges || isSaving"
                 :loading="isSaving"
                 size="sm"
-                outline
                 type="button"
-                classes="w-full"
+                :classes="`w-full hover:!bg-primary-100 hover:!text-white hover:brightness-125 transition-all duration-300 ease-in-out`"
             >
                 {{ isSaving ? 'Saving...' : 'Save' }}
             </Button>

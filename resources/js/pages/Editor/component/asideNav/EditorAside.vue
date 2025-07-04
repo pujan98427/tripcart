@@ -1152,23 +1152,23 @@ const saveNote = (name, note, featureIndex = null) => {
                                         }}</strong>
                                     </template>
 
-                                    <div class="mt-4 space-y-6 px-6 ">
+                                    <div class="mt-4 space-y-3 px-6 ">
                                         <div
                                             :class="
                                                 showRepeater ==
                                                 'feature_' + featureindex
-                                                    ? 'p-3'
-                                                    : 'p-2'
+                                                    ? 'p-3 bg-primary-10 border-primary-10'
+                                                    : 'p-2 border-base-20'
                                             "
                                             v-for="(
                                                 feature, featureindex
                                             ) in block.features"
                                             :key="featureindex"
-                                            class="border border-base-20 rounded-lg transition-all ease-in-out"
+                                            class="border rounded-lg transition-all ease-in-out"
                                         >
-                                            <div class="relative">
+                                            <div class="relative flex items-center w-full">
                                                 <div
-                                                    class="w-full cursor-pointer"
+                                                    class="flex-1 min-w-0 cursor-pointer"
                                                     @click="
                                                         showHideRepeater(
                                                             'feature_' +
@@ -1177,14 +1177,14 @@ const saveNote = (name, note, featureIndex = null) => {
                                                     "
                                                 >
                                                     <label
-                                                        class="text-sm font-medium cursor-pointer"
+                                                        class="text-sm font-medium cursor-pointer truncate block"
                                                         >{{
                                                             repeaterLabel(block.text, feature)
                                                         }}</label
                                                     >
                                                 </div>
-                                                <span
-                                                    class="absolute top-0.5 right-0 flex items-center gap-4 bg-white pl-2"
+                                                <div
+                                                    class="flex-shrink-0 flex items-center gap-4 bg-transparent pl-2"
                                                 >
                                                     <button
                                                         class="inline-block text-base-70 hover:text-primary-100 cursor-pointer"
@@ -1209,7 +1209,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                                     >
                                                         <DeleteSvg />
                                                     </button>
-                                                </span>
+                                                </div>
                                             </div>
                                             <form
                                                 v-if="
@@ -1358,16 +1358,18 @@ const saveNote = (name, note, featureIndex = null) => {
                                                                         field.text
                                                                     }}</label
                                                                 >
-                                                                <IconList
-                                                                    class="six-cols text-sm"
-                                                                    style="
-                                                                        --vs-border-radius: 8px;
-                                                                    "
-                                                                    v-model="
-                                                                        field.value
-                                                                    "
-                                                                    :showText='false'
-                                                                />
+                                                                <fieldset class="bg-white">
+                                                                    <IconList
+                                                                        class="six-cols text-sm"
+                                                                        style="
+                                                                            --vs-border-radius: 8px;
+                                                                        "
+                                                                        v-model="
+                                                                            field.value
+                                                                        "
+                                                                        :showText='false'
+                                                                    />
+                                                                </fieldset>
                                                             </div>
                                                         </template>
                                                         <template
@@ -1380,7 +1382,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                                                 class="flex items-center justify-between"
                                                             >
                                                                 <label
-                                                                    class="text-sm inline-block"
+                                                                    class="text-sm inline-block font-semibold text-base-500 mb-1.5"
                                                                 >
                                                                     {{
                                                                         field.text
@@ -1503,7 +1505,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                                                         field.text
                                                                     }}</label
                                                                 >
-                                                                <fieldset class="mt-1.5 text-sm">
+                                                                <fieldset class="text-sm bg-white border border-base-30 rounded px-2.5 pb-2.5">
                                                                     <IframeEditor
                                                                         :note="field.value"
                                                                         :tools="field.tools ? getSelectedTools(field.tools) : getAllTools(['nestedList'])"
@@ -1567,26 +1569,26 @@ const saveNote = (name, note, featureIndex = null) => {
                                                 </template>
 
                                                 <div
-                                                    class="mt-4 space-y-6 px-4 -mx-4"
+                                                    class="mt-4 space-y-3 px-4 -mx-4"
                                                 >
                                                     <div
                                                         :class="
                                                             showRepeater ==
                                                             'feature_' +
                                                                 featureindex
-                                                                ? 'p-3'
-                                                                : 'p-2'
+                                                                ? 'p-3 bg-primary-10 border-primary-10'
+                                                                : 'p-2 border-base-20'
                                                         "
                                                         v-for="(
                                                             feature,
                                                             featureindex
                                                         ) in field.features"
                                                         :key="featureindex"
-                                                        class="border border-base-20 rounded-lg transition-all ease-in-out"
+                                                        class="border rounded-lg transition-all ease-in-out"
                                                     >
-                                                        <div class="relative">
+                                                        <div class="relative flex items-center w-full">
                                                             <div
-                                                                class="w-full cursor-pointer"
+                                                                class="flex-1 min-w-0 cursor-pointer"
                                                                 @click="
                                                                     showHideRepeater(
                                                                         'feature_' +
@@ -1595,7 +1597,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                                                 "
                                                             >
                                                                 <label
-                                                                    class="text-sm font-medium cursor-pointer"
+                                                                    class="text-sm font-medium cursor-pointer truncate block"
                                                                     >{{
                                                                         field.text ==
                                                                         "Features"
@@ -1613,7 +1615,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                                                 >
                                                             </div>
                                                             <span
-                                                                class="absolute top-1 right-0 flex items-center gap-4"
+                                                                class="flex-shrink-0 flex items-center gap-4 bg-transparent pl-2"
                                                             >
                                                                 <button
                                                                     class="inline-block text-base-70 hover:text-primary-100 cursor-pointer"
@@ -1810,16 +1812,18 @@ const saveNote = (name, note, featureIndex = null) => {
                                                                                     fieldset.text
                                                                                 }}</label
                                                                             >
-                                                                            <IconList
-                                                                                class="six-cols"
-                                                                                style="
-                                                                                    --vs-border-radius: 8px;
-                                                                                "
-                                                                                v-model="
-                                                                                    fieldset.value
-                                                                                "
-                                                                                  :showText='false'
-                                                                            />
+                                                                            <fieldset class="bg-white">
+                                                                                <IconList
+                                                                                    class="six-cols"
+                                                                                    style="
+                                                                                        --vs-border-radius: 8px;
+                                                                                    "
+                                                                                    v-model="
+                                                                                        fieldset.value
+                                                                                    "
+                                                                                      :showText='false'
+                                                                                />
+                                                                            </fieldset>
                                                                         </div>
                                                                     </template>
                                                                     <template
@@ -1832,7 +1836,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                                                             class="flex items-center justify-between"
                                                                         >
                                                                             <label
-                                                                                class="text-sm inline-block"
+                                                                                class="text-sm inline-block font-semibold text-base-500 mb-1.5"
                                                                             >
                                                                                 {{
                                                                                     fieldset.text
