@@ -190,9 +190,12 @@ class ReusableBlock {
             const nestedHolder = document.createElement("div");
             nestedHolder.id = `nested-editor-${Date.now()}`;
             this.wrapper.appendChild(nestedHolder);
+            let block = JSON.parse(reUsableblock.content);
+
+            block.blocks = cleanParagraphText(block.blocks);
             new EditorJS({
-                holder: nestedHolder.id,
-                data: JSON.parse(reUsableblock.content) || { blocks: [] },
+                holder: nestedHolder,
+                data: block || { blocks: [] },
                 tools: mergedTools.value,
                 readOnly: reUsableblock.sync_content,
             });
@@ -562,6 +565,16 @@ function processNestedItems(obj) {
         }
     }
     return obj;
+}
+
+// --- Utility to clean paragraph text ---
+function cleanParagraphText(blocks) {
+    return blocks.map(b => {
+        if (b.type === "paragraph" && b.data && b.data.text) {
+            b.data.text = b.data.text.replace(/\n/g, " "); // Replace newlines with spaces
+        }
+        return b;
+    });
 }
 </script>
 <template>

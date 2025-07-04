@@ -242,7 +242,7 @@ const getEditorKey = (feature: any, index: number) => {
                         <IframeEditor
                             :key="getEditorKey(feature, index)"
                             :note="getPropValue(feature, `editor_js_${index}`) || {}"
-                            :tools="getAllTools()"
+                            :tools="getAllTools(['nestedList'])"
                             :reusable-block="true"
                             :readonly="true"
                         />
@@ -278,7 +278,9 @@ const getEditorKey = (feature: any, index: number) => {
         }
     }
 
-
+    .cdx-block {
+        padding: .4em 0;
+    }
     .tc-table {
         font-size: inherit !important;
         border-left: 1px solid var(--color-border);
