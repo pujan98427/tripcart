@@ -48,6 +48,24 @@ class StripeWebhookController extends Controller
             case 'checkout.session.completed':
                 $this->handleCheckoutSession($object);
                 break;
+            case 'customer.subscription.updated':
+                $this->handleSubscriptionUpdated($object);
+                break;
+            case 'customer.subscription.deleted':
+                $this->handleSubscriptionDeleted($object);
+                break;
+            case 'customer.subscription.paused':
+                $this->handleSubscriptionPaused($object);
+                break;
+            case 'customer.subscription.resumed':
+                $this->handleSubscriptionResumed($object);
+                break;
+            case 'customer.subscription.canceled':
+                $this->handleSubscriptionCanceled($object);
+                break;
+            case 'refund.updated':
+                $this->handleRefundUpdated($object);
+                break;
             default:
                 Log::info('Unhandled Stripe webhook event type received', [
                     'event_type' => $type,
@@ -150,5 +168,35 @@ class StripeWebhookController extends Controller
             $customPayment->status = $status;
             $customPayment->save();
         }
+    }
+
+    protected function handleSubscriptionUpdated($subscription)
+    {
+        Log::info('Subscription updated', ['subscription' => $subscription]);
+    }
+
+    protected function handleSubscriptionDeleted($subscription)
+    {
+        Log::info('Subscription deleted', ['subscription' => $subscription]);
+    }
+
+    protected function handleSubscriptionPaused($subscription)
+    {
+        Log::info('Subscription paused', ['subscription' => $subscription]);
+    }
+
+    protected function handleSubscriptionResumed($subscription)
+    {
+        Log::info('Subscription resumed', ['subscription' => $subscription]);
+    }
+
+    protected function handleSubscriptionCanceled($subscription)
+    {
+        Log::info('Subscription canceled', ['subscription' => $subscription]);
+    }
+
+    protected function handleRefundUpdated($refund)
+    {
+        Log::info('Refund updated', ['refund' => $refund]);
     }
 }
