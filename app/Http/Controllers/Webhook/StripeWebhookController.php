@@ -13,12 +13,7 @@ use Stripe\Webhook;
 class StripeWebhookController extends Controller
 {
     public function handle(Request $request)
-    {
-        Log::info('Received Stripe webhook request', [
-            'headers' => $request->headers->all(),
-            'body' => $request->getContent(),
-        ]);
-
+    {   
         $payload = $request->getContent();
         $sigHeader = $request->header('Stripe-Signature');
         $secret = config('services.stripe.webhook_secret');
@@ -72,8 +67,9 @@ class StripeWebhookController extends Controller
                 ]);
                 break;
         }
-
-        Log::info('Stripe webhook processed successfully', [
+        Log::info('Received Stripe webhook request', [
+            'headers' => $request->headers->all(),
+            'body' => $request->getContent(),
             'event_type' => $type,
         ]);
         return response('Webhook received', 200);
