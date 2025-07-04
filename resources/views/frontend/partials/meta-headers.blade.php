@@ -234,7 +234,7 @@
                 "@context": "https://schema.org/",
                 "@type": "Product",
                 "name": "{{ $tripName }}",
-                "url": "{{ trailSlash(secureURL(hostOrigin())) }}",
+                "url": "{{ trailSlash(secureURL($canonical_url)) }}",
                 "image": @json($galleryImages),
                 "description": "{{ $tripExcerpt }}",
                 "brand": {
