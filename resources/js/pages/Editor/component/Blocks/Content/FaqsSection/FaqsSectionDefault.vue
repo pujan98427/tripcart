@@ -242,7 +242,7 @@ const getEditorKey = (feature: any, index: number) => {
                         <IframeEditor
                             :key="getEditorKey(feature, index)"
                             :note="getPropValue(feature, `editor_js_${index}`) || {}"
-                            :tools="getAllTools(['nestedList'])"
+                            :tools="getSelectedTools(['nestedList', 'list', 'header', 'delimiter'])"
                             :reusable-block="true"
                             :readonly="true"
                         />
