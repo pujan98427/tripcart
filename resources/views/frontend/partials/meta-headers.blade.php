@@ -235,7 +235,11 @@
                 "@type": "Product",
                 "name": "{{ $tripName }}",
                 "url": "{{ trailSlash(secureURL($canonical_url)) }}",
-                "image": @json($galleryImages),
+                "image": [
+                    @foreach($galleryImages as $img)
+                        "{{ $img }}"@if(!$loop->last),@endif
+                    @endforeach
+                ],
                 "description": "{{ $tripExcerpt }}",
                 "brand": {
                     "@type": "Brand",
