@@ -8,6 +8,7 @@ use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
 use App\Exceptions\UserPaymentCredentialNotFoundException;
 use App\Models\CustomPayment\CustomPayment as PaymentModel;
+use App\Models\Payment\StripeMethods;
 use App\Services\CustomBooking\BookingService;
 use Exception;
 use Illuminate\Support\Facades\Log;
@@ -25,8 +26,10 @@ class Stripe extends Payment
 
             $payment = $this->createPayment(PaymentStatusType::STARTED);
             $currency  = BookingService::getCurrencyCode($this->booking, false);
+
+            $enabledMethods = $this->getActivePaymentMethodTypes($currency);
             $session = Session::create([
-                'payment_method_types' => ['card', 'ideal', 'sepa_debit', 'link', 'cashapp', 'amazon_pay', 'us_bank_account'],
+                'payment_method_types' => $enabledMethods,
                 'payment_method_options' => [
                     'card' => [
                         'request_three_d_secure' => 'automatic',
@@ -121,5 +124,36 @@ class Stripe extends Payment
             return $payment->refresh();
         }
         return null;
+    }
+    public function getActivePaymentMethodTypes(string $currency = 'usd'): array
+    {
+        $paymentMethodCurrencyMap = [
+            'card' => ['*'],
+            'link' => ['*'],
+            'ideal' => ['eur'],
+            'sepa_debit' => ['eur'],
+            'cashapp' => ['usd'],
+            'amazon_pay' => ['usd'],
+            'us_bank_account' => ['usd'],
+        ];
+
+        $currencyLower = strtolower($currency);
+
+        $enabledTypes = [];
+        $stripeMethods = StripeMethods::where('agency_id', agency('id'))->first()?->types??[];
+        if(empty($stripeMethods)){
+            $stripeMethods = ['card', 'link'];
+        }else{
+            $stripeMethods = array_unique(array_merge(['card', 'link'], $stripeMethods));
+        }
+        foreach ($paymentMethodCurrencyMap as $type => $currencies) {
+            if ((in_array('*', $currencies) || in_array($currencyLower, $currencies)) && in_array($type, $stripeMethods)) {
+                $enabledTypes[] = $type;
+            }
+        }
+        if (empty($enabledTypes)) {
+            $enabledTypes = $stripeMethods;
+        }
+        return $enabledTypes;
     }
 }
