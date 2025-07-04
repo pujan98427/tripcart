@@ -404,8 +404,8 @@ const addField = (block_name, blockindex = null, fieldindex = null) => {
                         {
                             type: "editor_js",
                             name: `editor_js_${featureIndex}`,
-                            tools: ['list', 'header', 'delimiter'], // Specify allowed EditorJS tools (list, header, paragraph, delimiter, etc.) or pass null to enable all available tools
-                            reusable_block: true,
+                            tools: ['list', 'header'], // Specify allowed EditorJS tools (list, header, paragraph, delimiter, etc.) or pass null to enable all available tools
+                            reusable_block: false,
                             text: "Answer",
                             value: null,
                             classes: "my-2",
