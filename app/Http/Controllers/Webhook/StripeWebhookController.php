@@ -15,7 +15,7 @@ use Stripe\Webhook;
 class StripeWebhookController extends Controller
 {
     public function handle(Request $request)
-    {   
+    {
         $payload = $request->getContent();
         $sigHeader = $request->header('Stripe-Signature');
         $secret = config('services.stripe.webhook_secret');
@@ -32,52 +32,34 @@ class StripeWebhookController extends Controller
         $type = $event->type ?? null;
         $object = $event->data->object ?? null;
 
-        switch ($type) {
-            case 'payment_intent.succeeded':
-                $this->handleSucceeded($object);
-                break;
-            case 'payment_intent.processing':
-                $this->handleProcessing($object);
-                break;
-            case 'payment_intent.payment_failed':
-                $this->handleFailed($object);
-                break;
-            case 'payment_intent.canceled':
-                $this->handleFailed($object);
-                break;
-            case 'checkout.session.completed':
-                $this->handleCheckoutSession($object);
-                break;
-            case 'customer.subscription.updated':
-                $this->handleSubscriptionUpdated($object);
-                break;
-            case 'customer.subscription.deleted':
-                $this->handleSubscriptionDeleted($object);
-                break;
-            case 'customer.subscription.paused':
-                $this->handleSubscriptionPaused($object);
-                break;
-            case 'customer.subscription.resumed':
-                $this->handleSubscriptionResumed($object);
-                break;
-            case 'subscription_schedule.canceled':
-                $this->handleSubscriptionScheduleCanceled($object);
-                break;
-            case 'refund.updated':
-                $this->handleRefundUpdated($object);
-                break;
-            default:
-                Log::info("Unhandled Stripe webhook event type received : $type", [
-                    'request body' => $request->all()
-                ]);
-                break;
+        $handlers = [
+            'payment_intent.succeeded'           => 'handleSucceeded',
+            'payment_intent.processing'          => 'handleProcessing',
+            'payment_intent.payment_failed'      => 'handleFailed',
+            'payment_intent.canceled'            => 'handleFailed',
+            'checkout.session.completed'         => 'handleCheckoutSession',
+            'customer.subscription.updated'      => 'handleSubscriptionUpdated',
+            'customer.subscription.deleted'      => 'handleSubscriptionDeleted',
+            'customer.subscription.paused'       => 'handleSubscriptionPaused',
+            'customer.subscription.resumed'      => 'handleSubscriptionResumed',
+            'subscription_schedule.canceled'     => 'handleSubscriptionScheduleCanceled',
+            'refund.updated'                     => 'handleRefundUpdated',
+        ];
+
+        if (isset($handlers[$type])) {
+            $this->{$handlers[$type]}($object);
+        } else {
+            Log::info("Unhandled Stripe webhook event type received: $type", [
+                'request_body' => $request->all()
+            ]);
         }
+
         return response('Webhook received', 200);
     }
 
     protected function handleSucceeded($intent)
     {
-        if (!$intent || !isset($intent->id)) {
+        if (empty($intent?->id)) {
             Log::warning('handleSucceeded called with invalid intent', ['intent' => $intent]);
             return;
         }
@@ -88,7 +70,7 @@ class StripeWebhookController extends Controller
 
     protected function handleProcessing($intent)
     {
-        if (!$intent || !isset($intent->id)) {
+        if (empty($intent?->id)) {
             Log::warning('handleProcessing called with invalid intent', ['intent' => $intent]);
             return;
         }
@@ -99,7 +81,7 @@ class StripeWebhookController extends Controller
 
     protected function handleFailed($intent)
     {
-        if (!$intent || !isset($intent->id)) {
+        if (empty($intent?->id)) {
             Log::warning('handleFailed called with invalid intent', ['intent' => $intent]);
             return;
         }
@@ -110,7 +92,7 @@ class StripeWebhookController extends Controller
 
     protected function handleCheckoutSession($session)
     {
-        if (!$session) {
+        if (empty($session)) {
             Log::warning('handleCheckoutSession called with invalid session', ['session' => $session]);
             return;
         }
@@ -172,7 +154,7 @@ class StripeWebhookController extends Controller
     protected function handleSubscriptionUpdated($subscription)
     {
         try {
-            if (!$subscription || !isset($subscription->id, $subscription->latest_invoice, $subscription->current_period_end)) {
+            if (empty($subscription?->id) || empty($subscription?->latest_invoice) || empty($subscription?->current_period_end)) {
                 Log::warning('handleSubscriptionUpdated: Missing subscription data', ['subscription' => $subscription]);
                 return;
             }
@@ -181,26 +163,20 @@ class StripeWebhookController extends Controller
                 'expires_at' => Carbon::createFromTimestamp($subscription->current_period_end),
             ];
 
-            // Optionally update status if provided by Stripe
             if (isset($subscription->status)) {
-                switch ($subscription->status) {
-                    case 'active':
-                        $updateData['status'] = PaymentStatusType::COMPLETED;
-                        break;
-                    case 'past_due':
-                    case 'unpaid':
-                        $updateData['status'] = PaymentStatusType::PENDING;
-                        break;
-                    case 'canceled':
-                        $updateData['status'] = PaymentStatusType::CANCELED;
-                        $updateData['is_canceled'] = true;
-                        break;
-                    case 'paused':
-                        $updateData['status'] = PaymentStatusType::PAUSED;
-                        break;
-                    case 'incomplete':
-                        $updateData['status'] = PaymentStatusType::PENDING;
-                        break;
+                $statusMap = [
+                    'active'      => PaymentStatusType::COMPLETED,
+                    'past_due'    => PaymentStatusType::PENDING,
+                    'unpaid'      => PaymentStatusType::PENDING,
+                    'canceled'    => PaymentStatusType::CANCELED,
+                    'paused'      => PaymentStatusType::PAUSED,
+                    'incomplete'  => PaymentStatusType::PENDING,
+                ];
+                if (isset($statusMap[$subscription->status])) {
+                    $updateData['status'] = $statusMap[$subscription->status];
+                }
+                if ($subscription->status === 'canceled') {
+                    $updateData['is_canceled'] = true;
                 }
             }
 
@@ -223,7 +199,7 @@ class StripeWebhookController extends Controller
     protected function handleSubscriptionDeleted($subscription)
     {
         try {
-            if (!$subscription || !isset($subscription->id, $subscription->latest_invoice, $subscription->current_period_end)) {
+            if (empty($subscription?->id) || empty($subscription?->latest_invoice) || empty($subscription?->current_period_end)) {
                 Log::warning('handleSubscriptionDeleted: Missing subscription data', ['subscription' => $subscription]);
                 return;
             }
@@ -250,7 +226,7 @@ class StripeWebhookController extends Controller
     protected function handleSubscriptionPaused($subscription)
     {
         try {
-            if (!$subscription || !isset($subscription->id, $subscription->latest_invoice, $subscription->current_period_end)) {
+            if (empty($subscription?->id) || empty($subscription?->latest_invoice) || empty($subscription?->current_period_end)) {
                 Log::warning('handleSubscriptionPaused: Missing subscription data', ['subscription' => $subscription]);
                 return;
             }
@@ -276,7 +252,7 @@ class StripeWebhookController extends Controller
     protected function handleSubscriptionResumed($subscription)
     {
         try {
-            if (!$subscription || !isset($subscription->id, $subscription->latest_invoice, $subscription->current_period_end)) {
+            if (empty($subscription?->id) || empty($subscription?->latest_invoice) || empty($subscription?->current_period_end)) {
                 Log::warning('handleSubscriptionResumed: Missing subscription data', ['subscription' => $subscription]);
                 return;
             }
@@ -302,7 +278,7 @@ class StripeWebhookController extends Controller
     protected function handleSubscriptionScheduleCanceled($subscription)
     {
         try {
-            if (!$subscription || !isset($subscription->id, $subscription->latest_invoice, $subscription->cancel_at)) {
+            if (empty($subscription?->id) || empty($subscription?->latest_invoice) || empty($subscription?->cancel_at)) {
                 Log::warning('handleSubscriptionScheduleCanceled: Missing subscription data', ['subscription' => $subscription]);
                 return;
             }
@@ -329,7 +305,7 @@ class StripeWebhookController extends Controller
     protected function handleRefundUpdated($refund)
     {
         try {
-            if (!$refund || !isset($refund->id, $refund->latest_invoice, $refund->created)) {
+            if (empty($refund?->id) || empty($refund?->latest_invoice) || empty($refund?->created)) {
                 Log::warning('handleRefundUpdated: Missing refund data', ['refund' => $refund]);
                 return;
             }
