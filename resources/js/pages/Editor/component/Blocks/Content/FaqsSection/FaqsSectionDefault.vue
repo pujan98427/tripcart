@@ -186,21 +186,23 @@ const toggleExpanded = (index: number) => {
             <div
             class="overflow-hidden rounded-lg transition-all duration-300 ease-in-out"
             >
-            <button
-                :id="`controlsAccordionItem-${props.index}-${index}`"
-                type="button"
-                class="faq-title py-4 flex w-full items-center justify-between leading-7 text-left font-semibold text-tc_lg md:[font-size:var(--questionFontSize,24px)] group hover:text-[rgb(var(--primary-color-100))] focus-visible:text-[rgb(var(--primary-color-100))] focus-visible:outline-none"
-                :aria-controls="`accordionItem-${props.index}-${index}`"
-                :aria-expanded="expandedItems[index] ? 'true' : 'false'"
-                @click="toggleExpanded(index)"
-                :class="expandedItems[index] ? 'text-[rgb(var(--primary-color-100))]' : 'text-[rgb(var(--base-color-100))]'         "
-            >
-                {{ getPropValue(feature, "question") }}
-                    <span class="transition-all duration-300 ease-in-out ml-auto group-hover:text-[rgb(var(--primary-color-100))] group-focus-visible:text-[rgb(var(--primary-color-100))]"
-                        :class="expandedItems[index] ? 'rotate-0 text-[rgb(var(--primary-color-100))]' : 'rotate-180 text-[rgb(var(--base-color-100))]'">
-                        <ChevronDownSvg />
-                    </span>
-            </button>
+            <h3>
+                <button
+                    :id="`controlsAccordionItem-${props.index}-${index}`"
+                    type="button"
+                    class="faq-title py-4 flex w-full items-center justify-between leading-7 text-left font-semibold text-tc_lg md:[font-size:var(--questionFontSize,24px)] group hover:text-[rgb(var(--primary-color-100))] focus-visible:text-[rgb(var(--primary-color-100))] focus-visible:outline-none"
+                    :aria-controls="`accordionItem-${props.index}-${index}`"
+                    :aria-expanded="expandedItems[index] ? 'true' : 'false'"
+                    @click="toggleExpanded(index)"
+                    :class="expandedItems[index] ? 'text-[rgb(var(--primary-color-100))]' : 'text-[rgb(var(--base-color-100))]'         "
+                >
+                    {{ getPropValue(feature, "question") }}
+                        <span class="transition-all duration-300 ease-in-out ml-auto group-hover:text-[rgb(var(--primary-color-100))] group-focus-visible:text-[rgb(var(--primary-color-100))]"
+                            :class="expandedItems[index] ? 'rotate-0 text-[rgb(var(--primary-color-100))]' : 'rotate-180 text-[rgb(var(--base-color-100))]'">
+                            <ChevronDownSvg />
+                        </span>
+                </button>
+            </h3>
             <transition
                 enter-active-class="transition-all duration-300 ease-in-out"
                 leave-active-class="transition-all duration-300 ease-in-out"
