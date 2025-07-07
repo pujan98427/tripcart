@@ -41,7 +41,7 @@ class StripeWebhookController extends Controller
                 $this->handleFailed($object);
                 break;
             case 'payment_intent.canceled':
-                $this->handleCanceled($object);
+                $this->handleFailed($object);
                 break;
             case 'checkout.session.completed':
                 $this->handleCheckoutSession($object);
@@ -104,14 +104,6 @@ class StripeWebhookController extends Controller
 
         $this->updatePaymentStatus($intent->id, PaymentStatusType::CANCELED);
         $this->updateCustomPaymentStatus($intent->id, PaymentStatusType::CANCELED);
-    }
-
-    protected function handleCanceled($intent)
-    {
-        if (!$intent || !isset($intent->id)) {
-            Log::warning('handleCanceled called with invalid intent', ['intent' => $intent]);
-            return;
-        }
     }
 
     protected function handleCheckoutSession($session)
