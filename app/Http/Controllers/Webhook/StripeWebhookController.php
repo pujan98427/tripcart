@@ -209,7 +209,7 @@ class StripeWebhookController extends Controller
             ])->update([
                 'status' => PaymentStatusType::DELETED,
                 'is_canceled' => true,
-                'expires_at' => Carbon::createFromTimestamp($subscription->current_period_end),
+                'expires_at' => now(),
             ]);
         } catch (\Exception $e) {
             Log::error('Subscription deleted error', [
