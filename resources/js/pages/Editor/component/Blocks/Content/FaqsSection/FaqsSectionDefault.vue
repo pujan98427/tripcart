@@ -111,26 +111,6 @@ watch(features, (newFeatures) => {
 const toggleExpanded = (index: number) => {
     expandedItems.value[index] = !expandedItems.value[index];
 };
-
-// Helper function to create stable keys for editor content
-const getEditorKey = (feature: any, index: number) => {
-    const editorContent = getPropValue(feature, `editor_js_${index}`);
-    if (!editorContent || !editorContent.blocks || editorContent.blocks.length === 0) {
-        return `editor-${props.userBlockId}-${index}-empty`;
-    }
-    
-    // Only recreate component when:
-    // 1. Number of blocks changes
-    // 2. Block types change
-    // 3. Significant content length changes (every 50 characters)
-    const blockSignature = editorContent.blocks.map((block: any) => {
-        const textLength = block.data?.text?.length || 0;
-        const lengthBucket = Math.floor(textLength / 50) * 50; // Group by 50 chars
-        return `${block.type}-${lengthBucket}`;
-    }).join('|');
-    
-    return `editor-${props.userBlockId}-${index}-${blockSignature}`;
-};
 </script>
 
 <template>
@@ -238,7 +218,6 @@ const getEditorKey = (feature: any, index: number) => {
                 >
                     <div class="editor-content" v-if="getPropValue(feature, `editor_js_${index}`)">
                         <IframeEditor
-                            :key="getEditorKey(feature, index)"
                             :note="getPropValue(feature, `editor_js_${index}`) || {}"
                             :tools="feature[1].tools ? getSelectedTools(feature[1].tools) : getAllTools(['nestedList'])"
                             :reusable-block="true"
