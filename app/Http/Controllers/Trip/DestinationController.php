@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\CacheService\TripDestinationCacheService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\DestinationRequest;
 use App\Http\Resources\Trip\DestinationResource;
@@ -44,6 +45,7 @@ class DestinationController extends Controller
 
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $destination->id, TripDestination::class);
+            app(TripDestinationCacheService::class)->updateCache($destination);
         }
         $this->redisService->flushAll('homepage-destination-list');
         return ApiResponse::success([
@@ -94,8 +96,10 @@ class DestinationController extends Controller
             GalleryService::removeAllGalleryAssociations($destination->id, TripDestination::class);
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $destination->id, 'galleryable_type' => TripDestination::class]);
         }
-
         $destination->update($validatedData);
+        if (!$destination->wasChanged()){
+            app(TripDestinationCacheService::class)->updateCache($destination);
+        }
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 

@@ -10,7 +10,7 @@ import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
 import { debounce } from "lodash";
 import { onMounted, onUnmounted, ref, watch } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
@@ -33,11 +33,13 @@ import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import { useEventBus } from "@/eventBus";
 import PreviewLink from "@/components/PreviewLink.vue";
 import { getAllTools } from "@/editorjs/editorTools.ts";
+import { routes } from "vue-router/auto-routes";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
 const toast = createToaster();
 const route = useRoute();
+const router = useRouter();
 const accountStore = useAccountStore();
 const selectedEditorTools = getAllTools(["nestedList"]);
 
@@ -56,6 +58,7 @@ const formData = ref<FormDataInterface>({
     id: null,
     name: "",
     slug: "",
+    old_slug: "",
     is_active: true,
     parent_id: null,
     description: null,
@@ -67,6 +70,7 @@ interface FormDataInterface {
     id: number;
     name: string;
     slug: string;
+    old_slug?: string;
     is_active: boolean;
     parent_id?: string | number | null;
     description: string;
@@ -159,6 +163,7 @@ const updateDestination = async () => {
         const form = new FormData();
         form.append("_method", "PUT");
         form.append("name", formData.value.name);
+        form.append("old_slug", formData.value.old_slug);
         form.append("slug", formData.value.slug);
         form.append("description", JSON.stringify(formData.value.description));
         form.append("is_active", isDestinationDraft.value ? "0" : "1");
@@ -172,7 +177,7 @@ const updateDestination = async () => {
             form.append("previous_image_id", originalImageId.value ?? "");
         }
 
-        const response = await patchDestination(routeSlug.value, form);
+        const response = await patchDestination(formData.value.old_slug, form);
         validationErrors.value = {
             name: [],
             is_active: [],
@@ -181,6 +186,13 @@ const updateDestination = async () => {
             images: [],
             parent_id: [],
         };
+        if (response.status == 200){
+        //update route slug in the route
+            router.replace({
+                name: 'update-destination',
+                params: { slug: formData.value.slug }
+            })
+        }
         toast.success("Updated successfully");
     } catch (error) {
         validationErrors.value = error.response?.data?.errors;
