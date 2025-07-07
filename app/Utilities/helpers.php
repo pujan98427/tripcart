@@ -969,32 +969,45 @@ if (!function_exists('setGeoLocation')) {
     function setGeoLocation()
     {
         $ip = request()->ip();
-        if($ip == '127.0.0.1' || $ip == '::1'){
-            $ip = '';
+
+        // fallback for localhost
+        if ($ip == '127.0.0.1' || $ip == '::1') {
+            $ip = '8.8.8.8'; // fallback IP for testing
         }
-        Log::info("IP: " . $ip);
-        $response = Http::get('https://api.country.is/' . $ip);
+
+        $response = Http::get('https://ipwhois.app/json/' . $ip);
+
         if ($response->successful()) {
             $currencyInfo = null;
             $data = $response->json();
             $redisService = new ClientRedisService;
-            if (isset($data['country'])) {
+
+            if (isset($data['country_code'])) {
                 $currencies = $redisService->get('currencies');
+
                 if (!$currencies) {
                     $currencyCacheService = new CurrencyCacheService;
                     $currencyCacheService->updateCache('Currency');
                     $currencies = $redisService->get('currencies');
                 }
-                $country = Country::where('iso2', $data['country'])->first();
-                $currencyInfo = collect($currencies)->firstWhere('code', $country->currency);
+
+                $country = Country::where('iso2', $data['country_code'])->first();
+
+                if ($country) {
+                    $currencyInfo = collect($currencies)->firstWhere('code', $country->currency);
+                }
             }
-            $selectedCurrencyKey = sessionID()."-selected-currency";
+
+            $selectedCurrencyKey = sessionID() . "-selected-currency";
             $redisService->set($selectedCurrencyKey, $currencyInfo);
+
             return true;
         }
+
         return false;
     }
 }
+
 
 /**
  * Format the given amount according to the agency's currency settings.
