@@ -59,6 +59,14 @@
         .noUi-handle .noUi-active {
             cursor: grabbing;
         }
+
+        .carousel-indicator {
+            transform: scale(0.75);
+        }
+
+        .carousel-indicator[aria-current="true"] {
+            transform: scale(1);
+        }
     </style>
     @stack('styles')
 @endassets
@@ -1084,26 +1092,28 @@
                                                             class="relative slider-wrapper group z-[1] overflow-hidden"
                                                             data-te-carousel-init data-te-ride="false">
                                                             <!--Carousel indicators-->
-                                                            @if ($trip->galleries->count() > 1)
-                                                                <div class="absolute bottom-0 left-0 right-0 z-[2] mx-[15%] mb-4 flex list-none justify-center flex-wrap p-0"
-                                                                    data-te-carousel-indicators>
-                                                                    @foreach ($trip->galleries as $image)
-                                                                        <button type="button"
-                                                                            data-te-target="#carouselExampleCaptions{{ $trip->id }}"
-                                                                            data-te-slide-to="{{ $loop->index }}"
-                                                                            data-te-carousel-active
-                                                                            class="carousel-indicator m-[3px] box-content rounded-full h-3 w-3 flex-initial cursor-pointer bg-[#ffffff] hover:opacity-100 opacity-60 bg-clip-padding p-0 -indent-[999px] transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none"
-                                                                            aria-current="{{ $loop->index < 1 ? 'true' : 'false' }}"
-                                                                            aria-label="Slide {{ $loop->index + 1 }}"></button>
-                                                                    @endforeach
-                                                                </div>
-                                                            @endif
+                                                            <div class="absolute bottom-0 left-0 right-0 z-[2] mb-4 overflow-clip mx-auto" style="max-width: {{ $trip->galleries->count() < 5 ? $trip->galleries->count() * 18 : 90 }}px;">
+                                                                @if ($trip->galleries->count() > 1)
+                                                                    <div class="flex list-none justify-start p-0 flex-nowrap transition-transform duration-300 ease-in-out"
+                                                                        data-te-carousel-indicators>
+                                                                        @foreach ($trip->galleries as $image)
+                                                                            <button type="button"
+                                                                                data-te-target="#carouselExampleCaptions{{ $trip->id }}"
+                                                                                data-te-slide-to="{{ $loop->index }}"
+                                                                                data-te-carousel-active
+                                                                                class="carousel-indicator m-[3px] flex-shrink-0 box-content rounded-full h-3 w-3 cursor-pointer bg-[#ffffff] hover:opacity-100 opacity-60 bg-clip-padding p-0 -indent-[999px] transition-all duration-300 ease-in motion-reduce:transition-none"
+                                                                                aria-current="{{ $loop->index < 1 ? 'true' : 'false' }}"
+                                                                                aria-label="Slide {{ $loop->index + 1 }}"></button>
+                                                                        @endforeach
+                                                                    </div>
+                                                                @endif
+                                                            </div>
 
                                                             <!--Carousel items-->
                                                             <div
                                                                 class="gallery-carousel relative w-full overflow-hidden after:clear-both after:block after:content-['']">
                                                                 @foreach ($trip->galleries as $image)
-                                                                    <div class="relative rounded-2xl float-left -mr-[100%] w-full !transform-none {{ $loop->index > 0 ? 'opacity-0' : '' }} transition-opacity duration-[600ms] ease-in-out motion-reduce:transition-none"
+                                                                    <div class="relative rounded-2xl float-left -mr-[100%] w-full !transform-none {{ $loop->index > 0 ? 'opacity-0' : '' }} transition-opacity duration-300 ease-in-out motion-reduce:transition-none"
                                                                         {{ $loop->index < 1 ? 'data-te-carousel-active' : '' }}
                                                                         data-te-carousel-fade data-te-carousel-item>
                                                                         <figure
@@ -1417,78 +1427,6 @@
     </div>
 </div>
 @push('scripts')
-
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const indicatorsPerGroup = 5;
-
-        // For each carousel-wrapper on the page
-        document.querySelectorAll('.slider-wrapper').forEach(wrapper => {
-            const carouselId = wrapper.getAttribute('id');
-            const carousel = document.getElementById(carouselId);
-            const indicators = wrapper.querySelectorAll('.carousel-indicator');
-            
-            let currentActiveIndex = 0;
-
-            function updateIndicators(activeIndex) {
-                const currentGroup = Math.floor(activeIndex / indicatorsPerGroup);
-                const groupStart = currentGroup * indicatorsPerGroup;
-                const groupEnd = Math.min(groupStart + indicatorsPerGroup, indicators.length);
-
-                indicators.forEach((indicator, index) => {
-                    indicator.style.display = (index >= groupStart && index < groupEnd) ? 'inline-block' : 'none';
-                });
-                
-                console.log(`Active: ${activeIndex}, Group: ${currentGroup}, Showing: ${groupStart}-${groupEnd-1}`);
-            }
-
-            // Initial call
-            updateIndicators(0);
-
-            // Listen for indicator clicks to track active slide
-            indicators.forEach((indicator, index) => {
-                indicator.addEventListener('click', () => {
-                    currentActiveIndex = index;
-                    updateIndicators(currentActiveIndex);
-                });
-            });
-
-            // Hook into carousel slide events
-            carousel.addEventListener('slid.tw.carousel', (e) => {
-                if (e.detail && e.detail.to !== undefined) {
-                    currentActiveIndex = e.detail.to;
-                    updateIndicators(currentActiveIndex);
-                }
-            });
-
-            // Also listen for slide.tw.carousel (before slide)
-            carousel.addEventListener('slide.tw.carousel', (e) => {
-                if (e.detail && e.detail.to !== undefined) {
-                    currentActiveIndex = e.detail.to;
-                    updateIndicators(currentActiveIndex);
-                }
-            });
-
-            // Listen for prev/next button clicks
-            const prevBtn = wrapper.querySelector('.btn-prev');
-            const nextBtn = wrapper.querySelector('.btn-next');
-            
-            if (prevBtn) {
-                prevBtn.addEventListener('click', () => {
-                    currentActiveIndex = Math.max(0, currentActiveIndex - 1);
-                    updateIndicators(currentActiveIndex);
-                });
-            }
-            
-            if (nextBtn) {
-                nextBtn.addEventListener('click', () => {
-                    currentActiveIndex = Math.min(indicators.length - 1, currentActiveIndex + 1);
-                    updateIndicators(currentActiveIndex);
-                });
-            }
-        });
-    });
-</script>
 <script>
     (function() {
         let isInitialized = false;
@@ -1726,6 +1664,62 @@
                 document.addEventListener(event, handleInteraction, { once: true });
             });
         }
+
+        // Slider indicators
+        function initializeSliderIndicators() {
+            const wrappers = document.querySelectorAll('.slider-wrapper');
+            wrappers.forEach(wrapper => {
+                updateSliderIndicators(wrapper);
+            });
+        }
+
+        function updateSliderIndicators(wrapper) {
+            const indicatorsToShow = 4;
+            const indicatorWidth = 18; // 12px width + 6px margin (3px on each side)
+
+            const indicatorsContainer = wrapper.querySelector('[data-te-carousel-indicators]');
+            const indicators = wrapper.querySelectorAll('.carousel-indicator');
+            if (!indicatorsContainer || indicators.length <= indicatorsToShow) return;
+
+            let currentActiveIndex = 0;
+
+            function updateIndicatorsPosition(activeIndex) {
+                let translateX = 0;
+                if (activeIndex == 0) {
+                    translateX = 0;
+                }
+                else if(activeIndex >= Math.floor(indicatorsToShow / 2)) {
+                    const centerPosition = Math.floor(indicatorsToShow / 2);
+                    const maxTranslate = (indicators.length - indicatorsToShow) * indicatorWidth;
+
+                    if (activeIndex <= indicators.length - Math.ceil(indicatorsToShow / 2)) {
+                        translateX = (activeIndex - centerPosition) * indicatorWidth;
+                    } else {
+                        translateX = maxTranslate;
+                    }
+                }
+                indicatorsContainer.style.transform = `translateX(-${translateX}px)`;
+            }
+
+            updateIndicatorsPosition(currentActiveIndex);
+
+            // Listen for carousel slide event (Tailwind Elements events)
+            wrapper.addEventListener('slide.te.carousel', (e) => {
+                if (e && typeof e.to !== 'undefined') {
+                    currentActiveIndex = e.to;
+                    updateIndicatorsPosition(currentActiveIndex);
+                }
+            });
+
+            wrapper.addEventListener('slide.te.carousel', (e) => {
+                if (e && typeof e.to !== 'undefined') {
+                    currentActiveIndex = e.to;
+                    updateIndicatorsPosition(currentActiveIndex);
+                }
+            });
+        }
+
+        initializeSliderIndicators();
     })();
-    </script>
+</script>
 @endpush
