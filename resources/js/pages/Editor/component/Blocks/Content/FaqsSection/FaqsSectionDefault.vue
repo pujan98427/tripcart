@@ -1,9 +1,7 @@
 <script lang="ts" setup>
 import { reactive, watch, computed, ref } from "vue";
 import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
-import Editor from "@/components/Editor.vue";
-import { getSelectedTools } from "@/editorjs/editorTools.ts";
-import { getAllTools } from "@/editorjs/editorTools.ts";
+import { getSelectedTools, getAllTools } from "@/editorjs/editorTools.ts";
 import IframeEditor from "@/components/IframeEditor.vue";
 
 type PropsInterface = {

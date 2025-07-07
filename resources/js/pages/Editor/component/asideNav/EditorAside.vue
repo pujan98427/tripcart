@@ -35,8 +35,7 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import { ColorPicker } from "vue-color-kit";
 import "vue-color-kit/dist/vue-color-kit.css";
 import Modal from "@/components/Modal.vue";
-import { getSelectedTools } from "@/editorjs/editorTools.ts";
-import { getAllTools } from "@/editorjs/editorTools.ts";
+import { getSelectedTools, getAllTools } from "@/editorjs/editorTools.ts";
 import { createToaster } from "@/toast";
 import {
     getAllTrips,
@@ -404,7 +403,7 @@ const addField = (block_name, blockindex = null, fieldindex = null) => {
                         {
                             type: "editor_js",
                             name: `editor_js_${featureIndex}`,
-                            tools: ['list', 'header', 'underline'], // Specify allowed EditorJS tools (list, header, paragraph, delimiter, etc.) or pass null to enable all available tools
+                            tools: ['nestedList', 'header', 'underline'], // Specify allowed EditorJS tools (list, header, paragraph, delimiter, etc.) or pass null to enable all available tools
                             reusable_block: false,
                             text: "Answer",
                             value: null,

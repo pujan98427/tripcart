@@ -137,7 +137,7 @@ class FAQsBlockSeeder extends Seeder
                                 [
                                     'type' => 'editor_js',
                                     'name' => 'editor_js_0',
-                                    'tools' => ['list', 'header', 'underline'], // Specify allowed EditorJS tools (list, header, paragraph, delimiter, etc.) or pass null to enable all available tools
+                                    'tools' => ['nestedList', 'header', 'underline'], // Specify allowed EditorJS tools (list, header, paragraph, delimiter, etc.) or pass null to enable all available tools
                                     'reusable_block' => false,
                                     'text' => 'Answer',
                                     'value' => [
@@ -165,7 +165,7 @@ class FAQsBlockSeeder extends Seeder
                                 [
                                     'type' => 'editor_js',
                                     'name' => 'editor_js_1',
-                                    'tools' => ['list', 'header', 'underline'], // Specify allowed EditorJS tools (list, header, paragraph, delimiter, etc.) or pass null to enable all available tools
+                                    'tools' => ['nestedList', 'header', 'underline'], // Specify allowed EditorJS tools (list, header, paragraph, delimiter, etc.) or pass null to enable all available tools
                                     'reusable_block' => false,
                                     'text' => 'Answer',
                                     'value' => [
