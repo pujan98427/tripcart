@@ -4,7 +4,7 @@ import { useElementSize } from "@vueuse/core";
 import { iframeProps } from "./helper/iframe";
 
 const props = defineProps(iframeProps);
-const iframeRef = ref<HTMLIFrameElement>();
+const iframeRef = ref<HTMLIFrameElement | null>(null);
 const hasLoad = ref(false);
 const iframeBody = ref();
 const { height: bodyHeight } = useElementSize(iframeBody);
@@ -61,23 +61,23 @@ const insertStyle = (iframe: HTMLIFrameElement, style: string) => {
 
 const insertImportFile = (iframe: HTMLIFrameElement, file: string) => {
     const fileType = file.split(".").pop();
-    let fileEl: HTMLElement | null = null;
 
     if (fileType === "css") {
-        fileEl = document.createElement("link");
-        fileEl.rel = "stylesheet";
-        fileEl.href = file;
-    } else if (fileType === "js") {
-        fileEl = document.createElement("script");
-        fileEl.src = file;
-        fileEl.type = "text/javascript";
-    }
-
-    if (fileEl) {
+        const linkEl = document.createElement("link");
+        linkEl.rel = "stylesheet";
+        linkEl.href = file;
         iframe?.contentWindow?.document
             .getElementsByTagName("head")
             .item(0)
-            ?.appendChild(fileEl);
+            ?.appendChild(linkEl);
+    } else if (fileType === "js") {
+        const scriptEl = document.createElement("script");
+        scriptEl.src = file;
+        scriptEl.type = "text/javascript";
+        iframe?.contentWindow?.document
+            .getElementsByTagName("head")
+            .item(0)
+            ?.appendChild(scriptEl);
     }
 };
 
