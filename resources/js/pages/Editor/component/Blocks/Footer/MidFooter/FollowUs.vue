@@ -46,7 +46,7 @@ const getComponent = (icon: string) => {
             :key="index"
         >
             <a
-                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgba(var(--white-color),0.6)] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] social-icons"
+                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--socialIconColor))] text-[rgb(var(--socialIconColor))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] social-icons"
                 :href="
                     props.urls[icon]
                         ? props.urls[icon].value

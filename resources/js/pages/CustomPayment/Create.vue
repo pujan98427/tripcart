@@ -12,14 +12,13 @@ import "@vuepic/vue-datepicker/dist/main.css";
 import SelectField from "@/components/SelectField.vue";
 import Button from "@/components/Button.vue";
 import PreviewLink from "@/components/PreviewLink.vue";
-import { ref, onBeforeMount, onMounted } from "vue";
+import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
+import { ref, onBeforeMount } from "vue";
 import { CheckIcon } from "@heroicons/vue/20/solid";
 import { customPayment } from "@/store/customPayment";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import ValidationError from "@/components/ValidationError.vue";
-import TableLoader from "@/components/TableLoader.vue";
-import EmptyCase from "@/components/EmptyCase.vue";
 
 const customPaymentService = customPayment();
 const isCopied = ref(false);
@@ -36,7 +35,7 @@ onBeforeMount(async () => {
 
 function copyToClipboard() {
     const inputText = document.getElementById("custom_payment_link");
-    if (inputText) {
+    if (inputText && inputText instanceof HTMLInputElement) {
         inputText.select();
         inputText.setSelectionRange(0, inputText.value.length);
         try {
@@ -52,7 +51,7 @@ function copyToClipboard() {
             isCopied.value = false;
         }, 3000);
     } else {
-        console.error('Element with ID "custom_payment_link" not found.');
+        console.error("Element with ID \"custom_payment_link\" not found.");
     }
 }
 </script>
@@ -91,34 +90,15 @@ function copyToClipboard() {
                                     </label>
                                 </div>
                                 <div class="max-w-[320px] w-full">
-                                    <fieldset
-                                        class="p-1 rounded flex items-center bg-base-20 space-x-1"
-                                    >
-                                        <span
-                                            class="block flex-1"
-                                            v-for="(
-                                                tab, tabIndex
-                                            ) in customPaymentService.paymentTabs"
-                                            :key="tabIndex"
-                                        >
-                                            <input
-                                                :id="tab.slug"
-                                                name="payment_type"
-                                                class="hidden peer"
-                                                type="radio"
-                                                :value="tab.slug"
-                                                v-model="
-                                                    customPaymentService.currentTab
-                                                "
-                                            />
-                                            <label
-                                                :for="tab.slug"
-                                                class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                            >
-                                                {{ tab.title }}
-                                            </label>
-                                        </span>
-                                    </fieldset>
+                                    <RadioButtonGroup
+                                        v-model="customPaymentService.currentTab"
+                                        :options="customPaymentService.paymentTabs.map(tab => ({
+                                            id: tab.slug,
+                                            value: tab.slug,
+                                            label: tab.title
+                                        }))"
+                                        name="payment_type"
+                                    />
                                 </div>
                             </div>
                             <AlertBox
@@ -455,43 +435,22 @@ function copyToClipboard() {
 
                                 <div class="w-full flex-1">
                                     <div class="max-w-[350px]">
-                                        <fieldset
-                                            class="p-1 rounded flex items-center bg-base-20 space-x-1"
-                                        >
-                                            <span
-                                                class="block flex-1"
-                                                v-for="(
-                                                    preference, preferenceIndex
-                                                ) in customPaymentService.paymentPreferences"
-                                                :key="preferenceIndex"
-                                            >
-                                                <input
-                                                    v-model="
-                                                        customPaymentService
-                                                            .formField
-                                                            .payment_type
-                                                    "
-                                                    :id="preference.slug"
-                                                    name="payment_preference"
-                                                    class="hidden peer"
-                                                    type="radio"
-                                                    :value="preference.value"
-                                                />
-                                                <label
-                                                    :for="preference.slug"
-                                                    class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                                >
-                                                    {{ preference.title }}
-                                                </label>
-                                            </span>
-                                            <ValidationError
-                                                :errors="
-                                                    customPaymentService
-                                                        .validationErrors
-                                                        ?.payment_type
-                                                "
-                                            />
-                                        </fieldset>
+                                        <RadioButtonGroup
+                                            v-model="customPaymentService.formField.payment_type"
+                                            :options="customPaymentService.paymentPreferences.map(preference => ({
+                                                id: preference.slug,
+                                                value: preference.value,
+                                                label: preference.title
+                                            }))"
+                                            name="payment_preference"
+                                        />
+                                        <ValidationError
+                                            :errors="
+                                                customPaymentService
+                                                    .validationErrors
+                                                    ?.payment_type
+                                            "
+                                        />
                                     </div>
 
                                     <span

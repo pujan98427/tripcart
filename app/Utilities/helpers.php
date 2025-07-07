@@ -442,11 +442,13 @@ if (!function_exists('planUsagesMapper')) {
             $storage_used_unit = 'Bytes';
         }
         $bookingLink = false;
-        if (PaymentGateway::with('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->exists()) {
-            $gatewayStatus = PaymentGateway::with('label')->whereHas('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->first();
-            if ($gatewayStatus) {
-                $bookingLink = (bool) $gatewayStatus->label->is_active && (bool)$customBookingLink;
-            }
+        $gatewayStatus = PaymentGateway::with('label')
+            ->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)
+            ->whereHas('label')
+            ->first();
+            
+        if ($gatewayStatus) {
+            $bookingLink = (bool) $gatewayStatus->label->is_active && (bool)$customBookingLink;
         }
         return [
             'storage_space' => $storage_space,
@@ -632,7 +634,7 @@ if (!function_exists('agency')) {
             if (!$agency) {
                 $agency = Agency::filterByDomain()->first();
                 if ($agency) {
-                    $cacheService->updateCache(Agency::filterByDomain()->first());
+                    $cacheService->updateCache($agency);
                     $agency = $redisService->get('agency');
                 }
             }
@@ -1483,5 +1485,21 @@ if (!function_exists('sessionID')) {
     function sessionID()
     {
         return session()->getId();
+    }
+}
+
+if (!function_exists('getClientCacheValue')) {
+    function getClientCacheValue($key = '')
+    {
+        $redisService = new ClientRedisService();
+        return $key ? $redisService->get($key) : null;
+    }
+}
+
+if (!function_exists('getAgencyCacheValue')) {
+    function getAgencyCacheValue($key = '')
+    {
+        $redisService = new AgencyRedisService();
+        return $key ? $redisService->get($key) : null;
     }
 }

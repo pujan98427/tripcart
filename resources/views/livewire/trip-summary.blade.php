@@ -122,6 +122,9 @@
                     <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]" id="total-traveller">
                         {{ $this->totalTraveller }}
                     </span>
+                    <span class="hidden" id="nomad-traveller">
+                        {{ $this->nomadTraveller }}
+                    </span>
                 </div>
             </div>
 
@@ -135,7 +138,7 @@
             this.divHeight = this.$refs.tripDetails.offsetHeight;
             this.isSticky = this.divHeight + 100 < this.windowHeight;
         },
-    
+
     }" x-init="updateSticky()" x-resize.window="updateSticky()" x-ref="tripDetails"
         :class="{
             ' sticky top-8 ': isSticky && tripType === 'desktop',

@@ -32,9 +32,11 @@ import EditorContentAside from "./EditorContentAside.vue";
 import EditorFooterAside from "./EditorFooterAside.vue";
 import IconList from "@/components/IconList.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
+import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
 import { ColorPicker } from "vue-color-kit";
 import "vue-color-kit/dist/vue-color-kit.css";
 import Modal from "@/components/Modal.vue";
+import { getSelectedTools, getAllTools } from "@/editorjs/editorTools.ts";
 import { createToaster } from "@/toast";
 import {
     getAllTrips,
@@ -45,6 +47,7 @@ import {
     getAllReviewPlatforms,
 } from "@/services/editor";
 import SeoSettingAside from "@/pages/Editor/component/asideNav/SeoSettingAside.vue";
+import IframeEditor from "@/components/IframeEditor.vue";
 
 //image derivatives
 const imageId = ref(null);
@@ -138,7 +141,7 @@ onMounted(() => {
     getNavigations();
 });
 
-const getTrips = async (): void => {
+const getTrips = async () => {
     try {
         const response = await getAllTrips();
         if (response) {
@@ -156,7 +159,7 @@ const getTrips = async (): void => {
         console.log(error);
     }
 };
-const getReviewPlatforms = async (): void => {
+const getReviewPlatforms = async () => {
     try {
         const response = await getAllReviewPlatforms();
         if (response) {
@@ -166,7 +169,7 @@ const getReviewPlatforms = async (): void => {
         console.log(error);
     }
 };
-const getPosts = async (): void => {
+const getPosts = async () => {
     try {
         const response = await getAllPosts();
         if (response) {
@@ -176,7 +179,7 @@ const getPosts = async (): void => {
         console.log(error);
     }
 };
-const getDestinations = async (): void => {
+const getDestinations = async () => {
     try {
         const response = await getAllDestinations();
         if (response) {
@@ -186,7 +189,7 @@ const getDestinations = async (): void => {
         console.log(error);
     }
 };
-const getActivities = async (): void => {
+const getActivities = async () => {
     try {
         const response = await getAllActivities();
         if (response) {
@@ -197,7 +200,7 @@ const getActivities = async (): void => {
     }
 };
 
-const getNavigations = async (): void => {
+const getNavigations = async () => {
     try {
         const response = await getAllNavigations();
         if (response.data.data.length) {
@@ -253,7 +256,7 @@ const travelColorPicker = (newColor) => {
         }
     });
 };
-function updateAgeRange(count: number): void {
+function updateAgeRange(count) {
     const newValue = parseInt(count);
     if (!isNaN(newValue)) {
         builderStore.activeTab.layout_settings.forEach((block) => {
@@ -279,6 +282,7 @@ const showHideRepeater = (feature_block) => {
 
 const addField = (block_name, blockindex = null, fieldindex = null) => {
     if (fieldindex && blockindex) {
+        const featureIndex = builderStore.activeTab.layout_settings[blockindex].fields[fieldindex].features.length;
         builderStore.activeTab.layout_settings[blockindex].fields[
             fieldindex
         ].features.push([
@@ -388,6 +392,7 @@ const addField = (block_name, blockindex = null, fieldindex = null) => {
                         },
                     ]);
                 } else if (block_name == "FAQs") {
+                    const featureIndex = block.features.length;
                     block.features.push([
                         {
                             type: "text",
@@ -397,12 +402,14 @@ const addField = (block_name, blockindex = null, fieldindex = null) => {
                             classes: "my-2",
                         },
                         {
-                            type: "description",
-                            name: "answer",
+                            type: "editor_js",
+                            name: `editor_js_${featureIndex}`,
+                            tools: ['nestedList', 'header', 'underline'], // Specify allowed EditorJS tools (list, header, paragraph, delimiter, etc.) or pass null to enable all available tools
+                            reusable_block: false,
                             text: "Answer",
                             value: null,
                             classes: "my-2",
-                        },
+                        }
                     ]);
                 } else {
                     console.log('No matching condition for block_name:', block_name);
@@ -433,15 +440,13 @@ const repeaterLabel = (block_name, feature) => {
         return feature[1].value ? feature[1].value : "Brand";
     } else if (block_name == "FAQs") {
         return feature[0].value ? feature[0].value : "FAQ";
+    } else if (block_name == "Contact Info") {
+        return feature[1].value ? feature[1].value : "Info";
     }
 }
 
 //image upload logic
-interface validationErrorInterface {
-    image: Array<string>;
-}
-
-const validationError = ref<validationErrorInterface>({
+const validationError = ref({
     image: [],
 });
 function toggleGallery(index = 0) {
@@ -555,6 +560,45 @@ const checkValidation = (block,max) => {
     }
 }
 
+const saveNote = (name, note, featureIndex = null) => {
+    // Handle regular block fields (non-repeater)
+    builderStore.activeTab.layout_settings.forEach((block) => {
+        if (block.name == name) {
+            block.value = note;
+        }
+
+        // Handle repeater fields
+        if (block.name == "repeator" && featureIndex !== null) {
+            block.features.forEach((feature, index) => {
+                if (index === featureIndex) {
+                    feature.forEach((field) => {
+                        if (field.name === name || field.name === `editor_js_${featureIndex}`) {
+                            field.value = note;
+                        }
+                    });
+                }
+            });
+        }
+
+        // Handle field_group repeater fields
+        if (block.type == "field_group") {
+            block.fields.forEach((field) => {
+                if (field.type == "repeater" && featureIndex !== null) {
+                    field.features.forEach((feature, index) => {
+                        if (index === featureIndex) {
+                            feature.forEach((fieldset) => {
+                                if (fieldset.name === name) {
+                                    fieldset.value = note;
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+        }
+    });
+}
+
 </script>
 
 <template>
@@ -632,43 +676,23 @@ const checkValidation = (block,max) => {
                             :key="index"
                         >
                             <div
-                                class="px-6"
+                                class="px-3"
                                 v-if="block.type == 'selection_option'"
                             >
-                                <label class="inline-block font-medium">
+                                <label class="text-sm inline-block font-medium">
                                     {{ block.text }}
                                 </label>
-                                <div
-                                    class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1"
+                                <RadioButtonGroup
                                     v-if="Object.keys(block.options).length > 1"
-                                >
-                                    <span
-                                        v-for="(option, index) in block.options"
-                                        :key="index"
-                                        class="block flex-1"
-                                    >
-                                        <input
-                                            :id="index"
-                                            v-model="block.value"
-                                            :name="block.name"
-                                            :value="index"
-                                            class="hidden peer"
-                                            type="radio"
-                                            :checked="
-                                                block.value == index
-                                                    ? true
-                                                    : false
-                                            "
-                                        />
-                                        <label
-                                            :for="index"
-                                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                        >
-                                            {{ option.text }}
-                                        </label>
-                                    </span>
-                                </div>
-
+                                    :options="Object.keys(block.options).map((key, index) => ({
+                                        id: `${block.name}_${key}`,
+                                        value: key,
+                                        label: block.options[key].text
+                                    }))"
+                                    :name="block.name"
+                                    v-model="block.value"
+                                    class="mt-4"
+                                />
                                 <div
                                     class="space-y-6 mt-6"
                                     v-if="block.value == 'image'"
@@ -832,7 +856,7 @@ const checkValidation = (block,max) => {
                                     </div>
                                 </div>
                             </div>
-                            <div class="px-6" v-if="block.type == 'text'">
+                            <div class="px-3" v-if="block.type == 'text'">
                                 <label class="text-sm inline-block font-medium">
                                     {{ block.text }}
                                 </label>
@@ -845,7 +869,7 @@ const checkValidation = (block,max) => {
                                     />
                                 </fieldset>
                             </div>
-                            <div class="px-6" v-if="block.type == 'url'">
+                            <div class="px-3" v-if="block.type == 'url'">
                                 <label class="text-sm inline-block font-medium">
                                     {{ block.text }}
                                 </label>
@@ -859,7 +883,7 @@ const checkValidation = (block,max) => {
                                 </fieldset>
                             </div>
                             <div
-                                class="px-6"
+                                class="px-3"
                                 v-if="block.type == 'description'"
                             >
                                 <div class="inline-flex items-center gap-1">
@@ -889,7 +913,7 @@ const checkValidation = (block,max) => {
                                     ></textarea>
                                 </fieldset>
                             </div>
-                            <div class="px-6" v-if="block.type == 'select'">
+                            <div class="px-3" v-if="block.type == 'select'">
                                 <label class="text-sm inline-block font-medium">
                                     {{ block.text }}
                                 </label>
@@ -1037,7 +1061,7 @@ const checkValidation = (block,max) => {
                                 </fieldset>
                             </div>
                             <div
-                                class="px-6 flex items-center justify-between"
+                                class="px-3 flex items-center justify-between"
                                 v-if="block.type == 'switch_toggle'"
                             >
                                 <div class="inline-flex items-center gap-1">
@@ -1064,7 +1088,7 @@ const checkValidation = (block,max) => {
                                 </div>
                             </div>
                             <div
-                                class="px-6 mt-6"
+                                class="px-3 mt-6"
                                 v-if="block.type == 'slider'"
                             >
                                 <span class="text-sm inline-block font-medium">
@@ -1097,30 +1121,30 @@ const checkValidation = (block,max) => {
                             </div>
 
                             <div class="mt-6" v-if="block.type == 'repeater'">
-                                <Accordion class="px-6" :is-active="true">
+                                <Accordion class="px-3" :is-active="true">
                                     <template #AccodionTitle>
                                         <strong class="text-sm font-semibold">{{
                                             block.text
                                         }}</strong>
                                     </template>
 
-                                    <div class="mt-4 space-y-6 px-6 ">
+                                    <div class="mt-4 space-y-3 px-3">
                                         <div
                                             :class="
                                                 showRepeater ==
                                                 'feature_' + featureindex
-                                                    ? 'p-3'
-                                                    : 'p-2'
+                                                    ? 'p-3 bg-primary-10 border-primary-10'
+                                                    : 'p-2 border-base-20'
                                             "
                                             v-for="(
                                                 feature, featureindex
                                             ) in block.features"
                                             :key="featureindex"
-                                            class="border border-base-20 rounded-lg transition-all ease-in-out"
+                                            class="border rounded-lg transition-all ease-in-out"
                                         >
-                                            <div class="relative">
+                                            <div class="relative flex items-center w-full">
                                                 <div
-                                                    class="w-full cursor-pointer"
+                                                    class="flex-1 min-w-0 cursor-pointer"
                                                     @click="
                                                         showHideRepeater(
                                                             'feature_' +
@@ -1129,14 +1153,14 @@ const checkValidation = (block,max) => {
                                                     "
                                                 >
                                                     <label
-                                                        class="text-sm font-medium cursor-pointer"
+                                                        class="text-sm font-medium cursor-pointer truncate block"
                                                         >{{
                                                             repeaterLabel(block.text, feature)
                                                         }}</label
                                                     >
                                                 </div>
-                                                <span
-                                                    class="absolute top-0.5 right-0 flex items-center gap-4 bg-white pl-2"
+                                                <div
+                                                    class="flex-shrink-0 flex items-center gap-4 bg-transparent pl-2"
                                                 >
                                                     <button
                                                         class="inline-block text-base-70 hover:text-primary-100 cursor-pointer"
@@ -1161,7 +1185,7 @@ const checkValidation = (block,max) => {
                                                     >
                                                         <DeleteSvg />
                                                     </button>
-                                                </span>
+                                                </div>
                                             </div>
                                             <form
                                                 v-if="
@@ -1310,16 +1334,18 @@ const checkValidation = (block,max) => {
                                                                         field.text
                                                                     }}</label
                                                                 >
-                                                                <IconList
-                                                                    class="six-cols text-sm"
-                                                                    style="
-                                                                        --vs-border-radius: 8px;
-                                                                    "
-                                                                    v-model="
-                                                                        field.value
-                                                                    "
-                                                                    :showText='false'
-                                                                />
+                                                                <fieldset class="bg-white">
+                                                                    <IconList
+                                                                        class="six-cols text-sm"
+                                                                        style="
+                                                                            --vs-border-radius: 8px;
+                                                                        "
+                                                                        v-model="
+                                                                            field.value
+                                                                        "
+                                                                        :showText='false'
+                                                                    />
+                                                                </fieldset>
                                                             </div>
                                                         </template>
                                                         <template
@@ -1332,7 +1358,7 @@ const checkValidation = (block,max) => {
                                                                 class="flex items-center justify-between"
                                                             >
                                                                 <label
-                                                                    class="text-sm inline-block"
+                                                                    class="text-sm inline-block font-semibold text-base-500 mb-1.5"
                                                                 >
                                                                     {{
                                                                         field.text
@@ -1442,6 +1468,29 @@ const checkValidation = (block,max) => {
                                                                 ></textarea>
                                                             </div>
                                                         </template>
+                                                        <template
+                                                            v-if="
+                                                                field.type ==
+                                                                'editor_js'
+                                                            "
+                                                        >
+                                                            <div class="editor-aside-editor-js">
+                                                                <label
+                                                                    class="text-sm inline-block font-semibold text-base-500 mb-1.5"
+                                                                    >{{
+                                                                        field.text
+                                                                    }}</label
+                                                                >
+                                                                <fieldset class="text-sm bg-white border border-base-30 rounded px-2.5 pb-2.5">
+                                                                    <IframeEditor
+                                                                        :note="field.value"
+                                                                        :tools="field.tools ? getSelectedTools(field.tools) : getAllTools(['nestedList'])"
+                                                                        :reusable-block="field.reusable_block"
+                                                                        @save-note="saveNote(field.name, $event, featureindex)"
+                                                                    />
+                                                                </fieldset>
+                                                            </div>
+                                                        </template>
                                                     </template>
                                                 </fieldset>
                                             </form>
@@ -1464,7 +1513,7 @@ const checkValidation = (block,max) => {
                             </div>
                             <!--title input field: contact information , header button-->
                             <div
-                                class="px-6"
+                                class="px-3"
                                 v-if="block.type == 'field_group'"
                             >
                                 <div class="">
@@ -1496,26 +1545,26 @@ const checkValidation = (block,max) => {
                                                 </template>
 
                                                 <div
-                                                    class="mt-4 space-y-6 px-4 -mx-4"
+                                                    class="mt-4 space-y-3 px-3 -mx-3"
                                                 >
                                                     <div
                                                         :class="
                                                             showRepeater ==
                                                             'feature_' +
                                                                 featureindex
-                                                                ? 'p-3'
-                                                                : 'p-2'
+                                                                ? 'p-3 bg-primary-10 border-primary-10'
+                                                                : 'p-2 border-base-20'
                                                         "
                                                         v-for="(
                                                             feature,
                                                             featureindex
                                                         ) in field.features"
                                                         :key="featureindex"
-                                                        class="border border-base-20 rounded-lg transition-all ease-in-out"
+                                                        class="border rounded-lg transition-all ease-in-out"
                                                     >
-                                                        <div class="relative">
+                                                        <div class="relative flex items-center w-full">
                                                             <div
-                                                                class="w-full cursor-pointer"
+                                                                class="flex-1 min-w-0 cursor-pointer"
                                                                 @click="
                                                                     showHideRepeater(
                                                                         'feature_' +
@@ -1524,16 +1573,13 @@ const checkValidation = (block,max) => {
                                                                 "
                                                             >
                                                                 <label
-                                                                    class="text-sm font-medium cursor-pointer"
+                                                                    class="text-sm font-medium cursor-pointer truncate block"
                                                                     >{{
                                                                         field.text ==
                                                                         "Features"
                                                                             ? feature[2]
                                                                                   .value
-                                                                                ? feature[2]
-                                                                                      .value
-                                                                                : "Feature"
-                                                                            : feature[1]
+                                                                                : feature[1]
                                                                                     .value
                                                                               ? feature[1]
                                                                                     .value
@@ -1542,7 +1588,7 @@ const checkValidation = (block,max) => {
                                                                 >
                                                             </div>
                                                             <span
-                                                                class="absolute top-1 right-0 flex items-center gap-4"
+                                                                class="flex-shrink-0 flex items-center gap-4 bg-transparent pl-2"
                                                             >
                                                                 <button
                                                                     class="inline-block text-base-70 hover:text-primary-100 cursor-pointer"
@@ -1739,16 +1785,18 @@ const checkValidation = (block,max) => {
                                                                                     fieldset.text
                                                                                 }}</label
                                                                             >
-                                                                            <IconList
-                                                                                class="six-cols"
-                                                                                style="
-                                                                                    --vs-border-radius: 8px;
-                                                                                "
-                                                                                v-model="
-                                                                                    fieldset.value
-                                                                                "
-                                                                                  :showText='false'
-                                                                            />
+                                                                            <fieldset class="bg-white">
+                                                                                <IconList
+                                                                                    class="six-cols"
+                                                                                    style="
+                                                                                        --vs-border-radius: 8px;
+                                                                                    "
+                                                                                    v-model="
+                                                                                        fieldset.value
+                                                                                    "
+                                                                                      :showText='false'
+                                                                                />
+                                                                            </fieldset>
                                                                         </div>
                                                                     </template>
                                                                     <template
@@ -1761,7 +1809,7 @@ const checkValidation = (block,max) => {
                                                                             class="flex items-center justify-between"
                                                                         >
                                                                             <label
-                                                                                class="text-sm inline-block"
+                                                                                class="text-sm inline-block font-semibold text-base-500 mb-1.5"
                                                                             >
                                                                                 {{
                                                                                     fieldset.text
@@ -1852,9 +1900,7 @@ const checkValidation = (block,max) => {
                                                                             'description'
                                                                         "
                                                                     >
-                                                                        <div
-                                                                            class=""
-                                                                        >
+                                                                        <div class="">
                                                                             <label
                                                                                 class="inline-block text-sm font-semibold text-base-500 mb-1.5"
                                                                                 >{{
@@ -1873,6 +1919,26 @@ const checkValidation = (block,max) => {
                                                                                 "
                                                                                 v-autoResize
                                                                             ></textarea>
+                                                                        </div>
+                                                                    </template>
+                                                                    <template
+                                                                        v-if="
+                                                                            fieldset.type ==
+                                                                            'editor_js'
+                                                                        "
+                                                                    >
+                                                                        <div class="editor-aside-editor-js">
+                                                                            <label class="text-sm inline-block font-medium">
+                                                                                {{ fieldset.text }}
+                                                                            </label>
+                                                                            <fieldset class="mt-1.5 text-sm">
+                                                                                <IframeEditor
+                                                                                    :note="fieldset.value"
+                                                                                    :tools="fieldset.tools ? getSelectedTools(fieldset.tools) : getAllTools(['nestedList'])"
+                                                                                    :reusable-block="fieldset.reusable_block"
+                                                                                    @save-note="saveNote(fieldset.name, $event, featureindex)"
+                                                                                />
+                                                                            </fieldset>
                                                                         </div>
                                                                     </template>
                                                                 </template>
@@ -1961,7 +2027,7 @@ const checkValidation = (block,max) => {
                                             v-if="field.type == 'url'"
                                         >
                                             <template v-if="block.fields[fieldindex-1].type=='switch_toggle' && block.fields[fieldindex-1].name=='show_link_logo' && ! block.fields[fieldindex-1].value">
-                                                
+
                                             </template>
                                             <template v-else>
                                                 <label
@@ -1984,7 +2050,7 @@ const checkValidation = (block,max) => {
                             </div>
                             <!-- social_network -->
                             <div
-                                class="px-6"
+                                class="px-3"
                                 v-if="block.type == 'social_network'"
                             >
                                 <div class="">
@@ -2046,7 +2112,7 @@ const checkValidation = (block,max) => {
                                 </div>
                             </div>
                             <div
-                                class="px-6"
+                                class="px-3"
                                 v-if="block.type == 'review_platforms'"
                             >
                                 <div class="">
@@ -2080,6 +2146,21 @@ const checkValidation = (block,max) => {
                                     </fieldset>
                                 </div>
                             </div>
+                            <template v-if="block.type == 'editor_js'">
+                                <div class="px-3 editor-aside-editor-js">
+                                    <label class="text-sm inline-block font-medium">
+                                        {{ block.text }}
+                                    </label>
+                                    <fieldset class="mt-1.5 text-sm">
+                                        <IframeEditor
+                                            :note="block.value"
+                                            :tools="block.tools ? getSelectedTools(block.tools) : getAllTools(['nestedList'])"
+                                            :reusable-block="block.reusable_block"
+                                            @save-note="saveNote(block.name, $event)"
+                                        />
+                                    </fieldset>
+                                </div>
+                            </template>
                             <div
                                 class="border-base-20"
                                 :class="block.classes ? block.classes : ''"
@@ -2098,43 +2179,25 @@ const checkValidation = (block,max) => {
                             :key="index"
                         >
                             <div
-                                class="px-6"
+                                class="px-3"
                                 v-if="block.type == 'selection_option'"
                             >
                                 <label class="text-sm inline-block font-medium">
                                     {{ block.text }}
                                 </label>
-                                <fieldset
-                                    class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1"
-                                >
-                                    <span
-                                        v-for="(option, index) in block.options"
-                                        :key="index"
-                                        class="block flex-1"
-                                    >
-                                        <input
-                                            :id="index"
-                                            v-model="block.value"
-                                            :name="block.name"
-                                            :value="index"
-                                            class="hidden peer"
-                                            type="radio"
-                                            :checked="
-                                                block.value == index
-                                                    ? true
-                                                    : false
-                                            "
-                                        />
-                                        <label
-                                            :for="index"
-                                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                        >
-                                            {{ option.text }}
-                                        </label>
-                                    </span>
-                                </fieldset>
+                                <RadioButtonGroup
+                                    v-if="Object.keys(block.options).length > 1"
+                                    :options="Object.keys(block.options).map((key, index) => ({
+                                        id: `${block.name}_${key}`,
+                                        value: key,
+                                        label: block.options[key].text
+                                    }))"
+                                    :name="block.name"
+                                    v-model="block.value"
+                                     class="mt-2"
+                                />
                             </div>
-                            <div class="px-6" v-if="block.type == 'slider'">
+                            <div class="px-3" v-if="block.type == 'slider'">
                                 <p class="font-medium">
                                     {{ block.text }}
                                 </p>
@@ -2178,7 +2241,7 @@ const checkValidation = (block,max) => {
                                     </div>
                                 </fieldset>
                             </div>
-                            <div class="px-6" v-if="block.type == 'select'">
+                            <div class="px-3" v-if="block.type == 'select'">
                                 <label class="text-sm inline-block font-medium">
                                     {{ block.text }}
                                 </label>
@@ -2212,7 +2275,7 @@ const checkValidation = (block,max) => {
                                 </fieldset>
                             </div>
                             <div
-                                class="px-6 flex items-center justify-between"
+                                class="px-3 flex items-center justify-between"
                                 v-if="block.type == 'color_picker' && block.text !=='Main Bar Text'"
                             >
                                 <label class="text-sm inline-block font-medium">
@@ -2249,7 +2312,7 @@ const checkValidation = (block,max) => {
                                     </div>
                                 </fieldset>
                             </div>
-                            <div class="px-6" v-if="block.type == 'custom_css'">
+                            <div class="px-3" v-if="block.type == 'custom_css'">
                                 <label class="text-sm inline-block font-medium">
                                     {{ block.text }}
                                 </label>
@@ -2306,5 +2369,22 @@ const checkValidation = (block,max) => {
 .sliderInput::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
+}
+</style>
+<style>
+.editor-aside-editor-js .ce-popover__container{
+    --popover-left: 10px !important;
+}
+.editor-aside-editor-js .codex-editor__redactor{
+    padding-bottom: 20px !important;
+}
+.editor-aside-editor-js .codex-editor--narrow .codex-editor__redactor{
+    margin-right: 0 !important;
+}
+.editor-aside-editor-js .ce-toolbar__actions.ce-toolbar__actions--opened {
+    background-color: #fff;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 </style>

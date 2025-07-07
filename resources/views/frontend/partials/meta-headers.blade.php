@@ -10,19 +10,24 @@
         $generator = env("APP_NAME", "Tripcart");
         // Determine robots meta tag
         $robots = "";
-        if (isset($seoMataHeaders)) {
-            $robots .= issetVal($seoMataHeaders, "index") == true ? "index, " : "";
-            $robots .= issetVal($seoMataHeaders, "no_index") == true ? "noindex, " : "";
-            $robots .= issetVal($seoMataHeaders, "no_follow") == true ? "nofollow, " : "";
-            $robots .= issetVal($seoMataHeaders, "no_image_index") == true ? "noimageindex, " : "";
-            $robots .= issetVal($seoMataHeaders, "no_archive") == true ? "noarchive, " : "";
-            $robots .= issetVal($seoMataHeaders, "no_snippet") == true ? "nosnippet" : "";
-            $robots = rtrim($robots, ", ");
-        } else {
-            $robots = "follow, index";
-        }
-        if ($robots == "index" || $robots == "noindex") {
-            $robots = "follow, $robots";
+        $isRedirected = str_contains(request()->headers->get('referer'), 'author') && \Route::currentRouteName()=="agency.home";
+        if($isRedirected){
+            $robots = "noindex, nofollow";
+        }else{
+            if (isset($seoMataHeaders)) {
+                $robots .= issetVal($seoMataHeaders, "index") == true ? "index, " : "";
+                $robots .= issetVal($seoMataHeaders, "no_index") == true ? "noindex, " : "";
+                $robots .= issetVal($seoMataHeaders, "no_follow") == true ? "nofollow, " : "";
+                $robots .= issetVal($seoMataHeaders, "no_image_index") == true ? "noimageindex, " : "";
+                $robots .= issetVal($seoMataHeaders, "no_archive") == true ? "noarchive, " : "";
+                $robots .= issetVal($seoMataHeaders, "no_snippet") == true ? "nosnippet" : "";
+                $robots = rtrim($robots, ", ");
+            } else {
+                $robots = "follow, index";
+            }
+            if ($robots == "index" || $robots == "noindex") {
+                $robots = "follow, $robots";
+            }
         }
         // SEO meta tags
         $type = issetVal($seoMataHeaders["type"] ?? "Trip");
@@ -234,7 +239,12 @@
                 "@context": "https://schema.org/",
                 "@type": "Product",
                 "name": "{{ $tripName }}",
-                "image": @json($galleryImages),
+                "url": "{{ trailSlash(secureURL($canonical_url)) }}",
+                "image": [
+                    @foreach($galleryImages as $img)
+                        "{{ $img }}"@if(!$loop->last),@endif
+                    @endforeach
+                ],
                 "description": "{{ $tripExcerpt }}",
                 "brand": {
                     "@type": "Brand",
@@ -255,19 +265,7 @@
                     "priceCurrency": "{{ $currency_code }}",
                     "price": "{{ $pricing['discount_price'] ?? '0.00' }}",
                     "priceValidUntil": "{{ $priceValidUntil }}",
-                    "availability": "https://schema.org/InStock",
-                    "shippingDetails": {
-                        "@type": "OfferShippingDetails",
-                        "shippingRate": {
-                            "@type": "MonetaryAmount",
-                            "currency": "{{ $currency_code }}",
-                            "value": "{{ $pricing['discount_price'] ?? '0.00' }}"
-                        }
-                    },
-                    "hasMerchantReturnPolicy": {
-                        "@type": "MerchantReturnPolicy",
-                        "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
-                    }
+                    "availability": "https://schema.org/InStock"
                 },
                 @if(isset($rating_schemas))
                 "reviews": @json($rating_schemas)
@@ -358,7 +356,6 @@
     @if (request()->route()->getName() === "page.show" && isset($post))
         @php
             $postDescription = $post->description ? strip_tags(json_decode($post->description, true)["blocks"][0]["data"]["text"] ?? "") : $description;
-            $authorURL = route("author.index", $post->author->slug);
             $postImage = $ogImage ?? $twitterImage;
             $postImageHeight = $ogImageHeight ?? $twitterImageHeight;
             $postImageWidth = $ogImageWidth ?? $twitterImageWidth;
@@ -384,8 +381,8 @@
                     @if($post->author)
                     "author": {
                         "@type": "Person",
-                        "name": "{{ $post->author->name }}",
-                        "url": "{{ trailSlash(secureURL($authorURL)) }}"
+                        "name": "{{ $post->author->full_name }}",
+                        "url": "{{ trailSlash(secureURL(route("author.index", $post->author->slug))) }}"
                     },
                     @endif
                     "publisher": {
@@ -442,9 +439,9 @@
     <meta name="keywords" content="{{ $keywords }}" />
 
     <!-- Meta Author -->
-    @if (request()->route()->getName() === "page.show" && isset($post))
-        <meta name="author" content="{{ $post->author->name }}" />
-        <meta name="article:author" content="{{ $post->author->name }}" />
+    @if (request()->route()->getName() === "page.show" && isset($post) && $post->author)
+        <meta name="author" content="{{ $post->author->full_name }}" />
+        <meta name="article:author" content="{{ $post->author->full_name }}" />
     @endif
 
     <!-- Robots Meta Tag -->
