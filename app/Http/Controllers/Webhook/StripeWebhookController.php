@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Webhook;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use App\Enums\PaymentStatusType;
+use App\Models\AgencySubscription;
 use App\Models\CustomPayment\CustomPayment;
 use App\Models\Payment;
+use App\Enums\PaymentStatusType;
+use Carbon\Carbon;
 use Stripe\Webhook;
 
 class StripeWebhookController extends Controller
@@ -164,33 +166,187 @@ class StripeWebhookController extends Controller
         }
     }
 
+    /**
+     * Update AgencySubscription when a Stripe subscription is updated.
+     */
     protected function handleSubscriptionUpdated($subscription)
     {
-        Log::info('Subscription updated', ['subscription' => $subscription]);
+        try {
+            if (!$subscription || !isset($subscription->id, $subscription->latest_invoice, $subscription->current_period_end)) {
+                Log::warning('handleSubscriptionUpdated: Missing subscription data', ['subscription' => $subscription]);
+                return;
+            }
+
+            $updateData = [
+                'expires_at' => Carbon::createFromTimestamp($subscription->current_period_end),
+            ];
+
+            // Optionally update status if provided by Stripe
+            if (isset($subscription->status)) {
+                switch ($subscription->status) {
+                    case 'active':
+                        $updateData['status'] = PaymentStatusType::COMPLETED;
+                        break;
+                    case 'past_due':
+                    case 'unpaid':
+                        $updateData['status'] = PaymentStatusType::PENDING;
+                        break;
+                    case 'canceled':
+                        $updateData['status'] = PaymentStatusType::CANCELED;
+                        $updateData['is_canceled'] = true;
+                        break;
+                    case 'paused':
+                        $updateData['status'] = PaymentStatusType::PAUSED;
+                        break;
+                    case 'incomplete':
+                        $updateData['status'] = PaymentStatusType::PENDING;
+                        break;
+                }
+            }
+
+            AgencySubscription::where([
+                'subscription_id' => $subscription->id,
+                'invoice' => $subscription->latest_invoice
+            ])->update($updateData);
+
+        } catch (\Exception $e) {
+            Log::error('Subscription updated error', [
+                'error' => $e->getMessage(),
+                'subscription' => $subscription
+            ]);
+        }
     }
 
+    /**
+     * Mark AgencySubscription as expired and canceled when a Stripe subscription is deleted.
+     */
     protected function handleSubscriptionDeleted($subscription)
     {
-        Log::info('Subscription deleted', ['subscription' => $subscription]);
+        try {
+            if (!$subscription || !isset($subscription->id, $subscription->latest_invoice, $subscription->current_period_end)) {
+                Log::warning('handleSubscriptionDeleted: Missing subscription data', ['subscription' => $subscription]);
+                return;
+            }
+
+            AgencySubscription::where([
+                'subscription_id' => $subscription->id,
+                'invoice' => $subscription->latest_invoice
+            ])->update([
+                'status' => PaymentStatusType::EXPIRED,
+                'is_canceled' => true,
+                'expires_at' => Carbon::createFromTimestamp($subscription->current_period_end),
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Subscription deleted error', [
+                'error' => $e->getMessage(),
+                'subscription' => $subscription
+            ]);
+        }
     }
 
+    /**
+     * Mark AgencySubscription as paused.
+     */
     protected function handleSubscriptionPaused($subscription)
     {
-        Log::info('Subscription paused', ['subscription' => $subscription]);
+        try {
+            if (!$subscription || !isset($subscription->id, $subscription->latest_invoice, $subscription->current_period_end)) {
+                Log::warning('handleSubscriptionPaused: Missing subscription data', ['subscription' => $subscription]);
+                return;
+            }
+
+            AgencySubscription::where([
+                'subscription_id' => $subscription->id,
+                'invoice' => $subscription->latest_invoice
+            ])->update([
+                'status' => PaymentStatusType::PAUSED,
+                'expires_at' => Carbon::createFromTimestamp($subscription->current_period_end),
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Subscription paused error', [
+                'error' => $e->getMessage(),
+                'subscription' => $subscription
+            ]);
+        }
     }
 
+    /**
+     * Mark AgencySubscription as resumed.
+     */
     protected function handleSubscriptionResumed($subscription)
     {
-        Log::info('Subscription resumed', ['subscription' => $subscription]);
+        try {
+            if (!$subscription || !isset($subscription->id, $subscription->latest_invoice, $subscription->current_period_end)) {
+                Log::warning('handleSubscriptionResumed: Missing subscription data', ['subscription' => $subscription]);
+                return;
+            }
+
+            AgencySubscription::where([
+                'subscription_id' => $subscription->id,
+                'invoice' => $subscription->latest_invoice
+            ])->update([
+                'status' => PaymentStatusType::RESUMED,
+                'expires_at' => Carbon::createFromTimestamp($subscription->current_period_end),
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Subscription resumed error', [
+                'error' => $e->getMessage(),
+                'subscription' => $subscription
+            ]);
+        }
     }
 
+    /**
+     * Mark AgencySubscription as canceled when a Stripe subscription schedule is canceled.
+     */
     protected function handleSubscriptionScheduleCanceled($subscription)
     {
-        Log::info('Subscription canceled', ['subscription' => $subscription]);
+        try {
+            if (!$subscription || !isset($subscription->id, $subscription->latest_invoice, $subscription->cancel_at)) {
+                Log::warning('handleSubscriptionScheduleCanceled: Missing subscription data', ['subscription' => $subscription]);
+                return;
+            }
+
+            AgencySubscription::where([
+                'subscription_id' => $subscription->id,
+                'invoice' => $subscription->latest_invoice
+            ])->update([
+                'status' => PaymentStatusType::CANCELED,
+                'is_canceled' => true,
+                'expires_at' => Carbon::createFromTimestamp($subscription->cancel_at),
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Subscription schedule canceled error', [
+                'error' => $e->getMessage(),
+                'subscription' => $subscription
+            ]);
+        }
     }
 
+    /**
+     * Mark AgencySubscription as refunded.
+     */
     protected function handleRefundUpdated($refund)
     {
-        Log::info('Refund updated', ['refund' => $refund]);
+        try {
+            if (!$refund || !isset($refund->id, $refund->latest_invoice, $refund->created)) {
+                Log::warning('handleRefundUpdated: Missing refund data', ['refund' => $refund]);
+                return;
+            }
+
+            AgencySubscription::where([
+                'subscription_id' => $refund->id,
+                'invoice' => $refund->latest_invoice
+            ])->update([
+                'status' => PaymentStatusType::REFUNDED,
+                'is_canceled' => true,
+                'expires_at' => Carbon::createFromTimestamp($refund->created),
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Refund updated error', [
+                'error' => $e->getMessage(),
+                'refund' => $refund
+            ]);
+        }
     }
 }
