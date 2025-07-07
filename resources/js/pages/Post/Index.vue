@@ -56,6 +56,7 @@ const debounceFn = useDebounceFn(() => {
 }, 500);
 const fetchPosts = async () => {
     try {
+        loading.value = true;
         const response = await getAllPosts({ params: filters.value });
         posts.value = response.data;
 
@@ -128,7 +129,7 @@ const clonePost = async (slug): void => {
     try {
         await copyPost({ slug });
         await fetchPosts();
-        toast.success("Cloned successfully");
+        toast.success("Post Duplicated Successfully.");
     } catch (e) {
         toast.error("Can not clone contact system admin");
     }
