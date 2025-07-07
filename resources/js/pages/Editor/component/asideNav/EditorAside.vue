@@ -404,7 +404,7 @@ const addField = (block_name, blockindex = null, fieldindex = null) => {
                         {
                             type: "editor_js",
                             name: `editor_js_${featureIndex}`,
-                            tools: ['list', 'header'], // Specify allowed EditorJS tools (list, header, paragraph, delimiter, etc.) or pass null to enable all available tools
+                            tools: ['list', 'header', 'underline'], // Specify allowed EditorJS tools (list, header, paragraph, delimiter, etc.) or pass null to enable all available tools
                             reusable_block: false,
                             text: "Answer",
                             value: null,
@@ -564,13 +564,13 @@ const checkValidation = (block,max) => {
     }
 }
 
-const saveNote = (name, note, featureIndex = null) => {    
+const saveNote = (name, note, featureIndex = null) => {
     // Handle regular block fields (non-repeater)
     builderStore.activeTab.layout_settings.forEach((block) => {
         if (block.name == name) {
             block.value = note;
         }
-        
+
         // Handle repeater fields
         if (block.name == "repeator" && featureIndex !== null) {
             block.features.forEach((feature, index) => {
@@ -583,8 +583,8 @@ const saveNote = (name, note, featureIndex = null) => {
                 }
             });
         }
-        
-        // Handle field_group repeater fields  
+
+        // Handle field_group repeater fields
         if (block.type == "field_group") {
             block.fields.forEach((field) => {
                 if (field.type == "repeater" && featureIndex !== null) {
@@ -2056,7 +2056,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                             v-if="field.type == 'url'"
                                         >
                                             <template v-if="block.fields[fieldindex-1].type=='switch_toggle' && block.fields[fieldindex-1].name=='show_link_logo' && ! block.fields[fieldindex-1].value">
-                                                
+
                                             </template>
                                             <template v-else>
                                                 <label
@@ -2181,8 +2181,8 @@ const saveNote = (name, note, featureIndex = null) => {
                                         {{ block.text }}
                                     </label>
                                     <fieldset class="mt-1.5 text-sm">
-                                        <IframeEditor 
-                                            :note="block.value" 
+                                        <IframeEditor
+                                            :note="block.value"
                                             :tools="block.tools ? getSelectedTools(block.tools) : getAllTools(['nestedList'])"
                                             :reusable-block="block.reusable_block"
                                             @save-note="saveNote(block.name, $event)"
