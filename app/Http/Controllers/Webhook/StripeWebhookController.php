@@ -208,7 +208,7 @@ class StripeWebhookController extends Controller
                 'subscription_id' => $subscription->id,
                 'invoice' => $subscription->latest_invoice
             ])->update([
-                'status' => PaymentStatusType::EXPIRED,
+                'status' => PaymentStatusType::DELETED,
                 'is_canceled' => true,
                 'expires_at' => Carbon::createFromTimestamp($subscription->current_period_end),
             ]);

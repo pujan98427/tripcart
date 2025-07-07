@@ -16,4 +16,7 @@ enum PaymentStatusType: string
     case REFUNDED = 'refunded';
     case PARTIALLY_REFUNDED = 'partially_refunded';
     case PARTIALLY_PAID = 'partially_paid';
+    case FAILED = 'failed';
+    case INCOMPLETE = 'incomplete';
+    case DELETED = 'deleted';
 }
