@@ -40,6 +40,9 @@ class StripeWebhookController extends Controller
             case 'payment_intent.payment_failed':
                 $this->handleFailed($object);
                 break;
+            case 'payment_intent.canceled':
+                $this->handleCanceled($object);
+                break;
             case 'checkout.session.completed':
                 $this->handleCheckoutSession($object);
                 break;
@@ -55,8 +58,8 @@ class StripeWebhookController extends Controller
             case 'customer.subscription.resumed':
                 $this->handleSubscriptionResumed($object);
                 break;
-            case 'customer.subscription.canceled':
-                $this->handleSubscriptionCanceled($object);
+            case 'subscription_schedule.canceled':
+                $this->handleSubscriptionScheduleCanceled($object);
                 break;
             case 'refund.updated':
                 $this->handleRefundUpdated($object);
@@ -101,6 +104,14 @@ class StripeWebhookController extends Controller
 
         $this->updatePaymentStatus($intent->id, PaymentStatusType::CANCELED);
         $this->updateCustomPaymentStatus($intent->id, PaymentStatusType::CANCELED);
+    }
+
+    protected function handleCanceled($intent)
+    {
+        if (!$intent || !isset($intent->id)) {
+            Log::warning('handleCanceled called with invalid intent', ['intent' => $intent]);
+            return;
+        }
     }
 
     protected function handleCheckoutSession($session)
@@ -181,7 +192,7 @@ class StripeWebhookController extends Controller
         Log::info('Subscription resumed', ['subscription' => $subscription]);
     }
 
-    protected function handleSubscriptionCanceled($subscription)
+    protected function handleSubscriptionScheduleCanceled($subscription)
     {
         Log::info('Subscription canceled', ['subscription' => $subscription]);
     }
