@@ -992,7 +992,7 @@ if (!function_exists('setGeoLocation')) {
                 }
 
                 $country = Country::where('iso2', $data['country_code'])->first();
-                Log::info($country);
+                Log::info($country, $data);
 
                 if ($country) {
                     $currencyInfo = collect($currencies)->firstWhere('code', $country->currency);
