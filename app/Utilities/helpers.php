@@ -967,8 +967,15 @@ if (!function_exists('updatePublishedOn')) {
 
 if (!function_exists('setGeoLocation')) {
     function setGeoLocation()
-    {   
-        $response = Http::get('https://ipwhois.app/json/');
+    {
+        $ip = request()->ip();
+
+        // fallback for localhost
+        if ($ip == '127.0.0.1' || $ip == '::1') {
+            $ip = '8.8.8.8'; // fallback IP for testing
+        }
+
+        $response = Http::get('https://ipwhois.app/json/' . $ip);
 
         if ($response->successful()) {
             $currencyInfo = null;
@@ -985,7 +992,6 @@ if (!function_exists('setGeoLocation')) {
                 }
 
                 $country = Country::where('iso2', $data['country_code'])->first();
-                Log::info($data);
 
                 if ($country) {
                     $currencyInfo = collect($currencies)->firstWhere('code', $country->currency);
