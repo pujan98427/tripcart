@@ -33,6 +33,7 @@ use App\Services\Redis\Agency\RedisService as AgencyRedisService;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Generate the throttle key.
@@ -971,6 +972,7 @@ if (!function_exists('setGeoLocation')) {
         if($ip == '127.0.0.1' || $ip == '::1'){
             $ip = '';
         }
+        Log::info("IP: " . $ip);
         $response = Http::get('https://api.country.is/' . $ip);
         if ($response->successful()) {
             $currencyInfo = null;
