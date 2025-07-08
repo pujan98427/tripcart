@@ -192,16 +192,24 @@ class StripeCheckoutController extends Controller
             'plan_id' => sha1(auth()->user()->agency_id),
             'plan_name' => $plan->title . ' - ' . (str_contains($customer->metadata->stripe_string, 'monthly') ? 'Monthly' : 'Annual'),
         ];
-        if ($request->has('subscription_id')) {
-            $subscription = Subscription::retrieve($request->get('subscription_id'));
-            $expires_at = $subscription->current_period_end ? Carbon::createFromTimestamp($subscription->current_period_end) : ($request->get('billing_cycle_anchor')?Carbon::createFromTimestamp($request->get('billing_cycle_anchor')):null);
-        } else {
-            $subscription = Subscription::retrieve($checkoutSession->subscription);
-            $expires_at = $subscription->current_period_end ? Carbon::createFromTimestamp($subscription->current_period_end) : ($request->get('billing_cycle_anchor')?Carbon::createFromTimestamp($request->get('billing_cycle_anchor')):null);
+        // Refined subscription and expiration retrieval logic
+        $subscriptionId = $request->get('subscription_id') ?? $checkoutSession->subscription;
+        $subscription = Subscription::retrieve($subscriptionId);
+
+        // Try to get expires_at from current_period_end, fallback to billing_cycle_anchor if provided
+        $expires_at = null;
+        if (!empty($subscription->current_period_end)) {
+            $expires_at = Carbon::createFromTimestamp($subscription->current_period_end);
+        } elseif ($request->filled('billing_cycle_anchor')) {
+            $expires_at = Carbon::createFromTimestamp($request->get('billing_cycle_anchor'));
         }
-        if(!$expires_at){
-            $subscriptionData = isset($subscription->items->data)?collect($subscription->items->data)->first():null;
-            $expires_at = $subscriptionData->current_period_end ? Carbon::createFromTimestamp($subscriptionData->current_period_end) : null;
+
+        // As a last resort, try to get from the first subscription item if available
+        if (!$expires_at && !empty($subscription->items->data)) {
+            $firstItem = collect($subscription->items->data)->first();
+            if (!empty($firstItem->current_period_end)) {
+                $expires_at = Carbon::createFromTimestamp($firstItem->current_period_end);
+            }
         }
         // Store the subscription data in your database
         $subscriptionData = [
