@@ -135,7 +135,7 @@ const closeSubscriptionModal = () => {
         <!-- <pre>{{ plans }}</pre> -->
         <div
             class="flex justify-between items-center gap-4 mt-8 border border-primary-100 rounded-lg py-4 px-6"
-            v-if="activePlan?.is_canceled && !useAuth.user?.is_subscribed"
+            v-if="activePlan?.is_canceled && useAuth.user?.is_subscribed"
         >
             <div class="flex-1">
                 <h4 class="text-lg font-semibold">Subscription Canceled</h4>
