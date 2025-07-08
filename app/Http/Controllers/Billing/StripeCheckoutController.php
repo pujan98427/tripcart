@@ -199,6 +199,9 @@ class StripeCheckoutController extends Controller
             $subscription = Subscription::retrieve($checkoutSession->subscription);
             $expires_at = $subscription->current_period_end ? Carbon::createFromTimestamp($subscription->current_period_end) : Carbon::createFromTimestamp($request->get('billing_cycle_anchor'));
         }
+        if(!$expires_at){
+            Log::info($subscription);
+        }
         // Store the subscription data in your database
         $subscriptionData = [
             'user_id' => auth()->user()->id,
