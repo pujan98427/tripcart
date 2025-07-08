@@ -11,6 +11,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use Stripe\Subscription;
@@ -167,7 +168,7 @@ class StripeCheckoutController extends Controller
                 'proration_behavior' => 'create_prorations',
                 'billing_cycle_anchor' => $billingCycleAnchor,
             ],
-            'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
+            'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}&billing_cycle_anchor=' . $billingCycleAnchor,
             'cancel_url' => route('stripe-checkout-error', $encodedPlan) . '?session_id={CHECKOUT_SESSION_ID}',
         ]);
 
@@ -193,12 +194,12 @@ class StripeCheckoutController extends Controller
         ];
         if ($request->has('subscription_id')) {
             $subscription = Subscription::retrieve($request->get('subscription_id'));
-            $expires_at = Carbon::createFromTimestamp($subscription->current_period_end);
+            $expires_at = $subscription->current_period_end ? Carbon::createFromTimestamp($subscription->current_period_end) : Carbon::createFromTimestamp($request->get('billing_cycle_anchor'));
         } else {
             $subscription = Subscription::retrieve($checkoutSession->subscription);
-            $expires_at = Carbon::createFromTimestamp($subscription->current_period_end);
+            $expires_at = $subscription->current_period_end ? Carbon::createFromTimestamp($subscription->current_period_end) : Carbon::createFromTimestamp($request->get('billing_cycle_anchor'));
         }
-
+        Log::info("Expires at : " . $expires_at);
         // Store the subscription data in your database
         $subscriptionData = [
             'user_id' => auth()->user()->id,
