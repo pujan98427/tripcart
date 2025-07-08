@@ -19,9 +19,11 @@ import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import Editor from "@/components/Editor.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import { getAllTools } from "@/editorjs/editorTools.ts";
 
 const toast = createToaster();
 const router = useRouter();
+const selectedEditorTools = getAllTools(["nestedList"]);
 
 const selectedImage = ref(null);
 let submitting = ref(false);
@@ -217,6 +219,8 @@ const saveNote = (note) => {
                                       <div class="border-t destination-editor border-base-20 mt-4 pt-6 ">
                                         <Editor
                                           :note="formData.description"
+                                          :tools="selectedEditorTools"
+                                          :galleryImageTool="true"
                                           @save-note="saveNote"
                                         />
                                       </div>
@@ -224,7 +228,7 @@ const saveNote = (note) => {
 
                                     <div class="border-b border-base-20"></div>
 
-                                    
+
                                 </div>
                                 <div class="max-w-[352px] w-full">
                                     <div class="">

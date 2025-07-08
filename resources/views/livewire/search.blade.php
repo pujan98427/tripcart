@@ -542,9 +542,9 @@
 
 
                             <div class="relative flex-1">
-                                <input type="text" 
-                                    wire:model.live.debounce.800ms="searchQuery" 
-                                    placeholder="{{$translations["Search"]}}..." 
+                                <input type="text"
+                                    wire:model.live.debounce.800ms="searchQuery"
+                                    placeholder="{{$translations["Search"]}}..."
                                     class="rounded-full bg-[rgb(var(--base-color-20))] text-tc_xs border border-transparent placeholder:text-[rgb(var(--base-color-50))] pr-3.5 pl-[42px] py-3 w-full">
                                 <button aria-label="Search"
                                     type="button"
@@ -573,8 +573,9 @@
                             {{ $title }}
                         </h1>
                         <div class="mt-4 description editor-content">
-                            {{--                            <x-single-editor-description :content="$description" /> --}}
-                            <x-editor-description :content="$description" />
+                            <div id="editorjs"></div>
+                            <textarea type="hidden" id="blocks" class="hidden" name="blocks"
+                                      hidden>{{ $description ?? '' }}</textarea>
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-20))] mt-6"></div>
                         <div class="flex gap-4 min-[1200px]:hidden items-center justify-between py-4">
@@ -693,7 +694,7 @@
                                                 </div>
                                                 <div class="overflow-hidden transition-all duration-300 filter-content ease-[cubic-bezier (0.5,0,0,1.25)]"
                                                     x-show="activePrice" x-cloak
-                                                   
+
                                                     >
                                                     <div class="price-section mt-4">
                                                         <div class="pr-[18px] pl-[7px]">
@@ -743,7 +744,7 @@
                                                 </div>
                                                 <div class="overflow-hidden transition-all duration-300 filter-content ease-[cubic-bezier(0.5,0,0,1.25)]"
                                                     x-show="activeDestination" x-cloak
-                                                   
+
                                                     >
                                                     <div class="mt-4 space-y-6 destination-list">
                                                         @if (is_countable($destinations) && count($destinations))
@@ -834,7 +835,7 @@
                                                 </div>
                                                 <div class="overflow-hidden transition-all filter-content "
                                                     x-show="activeActivities" x-cloak
-                                                   
+
                                                     >
                                                     <div class="mt-4 space-y-6 activities-list">
                                                         @foreach ($activities as $activity)
@@ -890,7 +891,7 @@
                                                 </div>
                                                 <div class="overflow-hidden transition-all text-tc_sm filter-content "
                                                     x-show="activeDate" x-cloak
-                                                   
+
                                                     >
                                                     <ul class="mt-4 space-y-6 date-list">
                                                         @foreach ($monthLists as $key => $month)
@@ -934,7 +935,7 @@
                                                 </div>
                                                 <div class="overflow-hidden transition-all filter-content "
                                                     x-show="activeDifficulty" x-cloak
-                                                   
+
                                                     >
                                                     <div class="mt-4 space-y-6 difficulty-list">
                                                         @foreach ($difficultyLevels as $difficultyLevel)
@@ -1305,7 +1306,7 @@
                                                             @endforeach
                                                         @endif
                                                         @if ($trip->customCategory && $trip->customCategory->count() > 0)
-                                                            
+
                                                             <x-custom-tour-category :categories="$trip->customCategory"  :tripId="$trip->id"  />
                                                         @endif
                                                     </div>
@@ -1456,11 +1457,19 @@
     </div>
 </div>
 @push('scripts')
+
+@vite('resources/js/editor.js')
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        window.reInitializeEditor();
+    });
+</script>
+
 <script>
     (function() {
         let isInitialized = false;
         const roundOffDiscount = parseInt("{{ $roundOffDiscount }}");
-        
+
         // Add function to check filter bar height
         function checkFilterBarHeight() {
             const filterBar = document.querySelector('.filter-bar');
@@ -1468,7 +1477,7 @@
                 // Get the actual height including margins and padding
                 const filterBarHeight = filterBar.getBoundingClientRect().height;
                 const windowHeight = window.innerHeight;
-                
+
                 // Add a small buffer (20px) to prevent edge cases
                 if (filterBarHeight + 20 < windowHeight) {
                     filterBar.classList.add('sticky', 'top-3');
