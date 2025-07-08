@@ -44,6 +44,8 @@ const currentIntegration = ref({
     key: "payment-gateways",
 });
 const paymentMethods = ref([
+    { type: "card", name: "Card" },
+    { type: "link", name: "Link" },
     { type: "amazon_pay", name: "Amazon Pay" },
     { type: "cashapp", name: "Cash App Pay" },
     { type: "ideal", name: " iDEAL " },
