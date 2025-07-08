@@ -3,7 +3,7 @@ import { storeToRefs } from "pinia";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Layout from "@/layouts/Layout.vue";
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import Button from "@/components/Button.vue";
@@ -31,10 +31,13 @@ import List from "@editorjs/list";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 import AlertBox from "@/components/AlertBox.vue";
+import CheckedSvg from "@/svgs/CheckedSvg.vue";
 
 const useGateway = useGatewayStore();
 const { gateway, gatewayModal } = storeToRefs(useGateway);
 
+const webhooksSigningSecret = ref("");
+const webhooksVisibility = ref(false);
 const toast = createToaster();
 const paymentGateways = ref<Array<any>>([]);
 const loading = ref(true);
@@ -44,15 +47,29 @@ const currentIntegration = ref({
     key: "payment-gateways",
 });
 const paymentMethods = ref([
-    { type: "amazon_pay", name: "Amazon Pay" },
-    { type: "cashapp", name: "Cash App Pay" },
-    { type: "ideal", name: " iDEAL " },
-    { type: "sepa_debit", name: "SEPA Direct Debit" },
-    { type: "us_bank_account", name: "Bank Transfer" },
+    { type: "card", name: "Card",isDefault:true },
+    { type: "link", name: "Link",isDefault:false },
+    { type: "amazon_pay", name: "Amazon Pay",isDefault:false },
+    { type: "cashapp", name: "Cash App Pay",isDefault:false },
+    { type: "ideal", name: " iDEAL ",isDefault:false },
+    { type: "sepa_debit", name: "SEPA Direct Debit",isDefault:false },
+    { type: "us_bank_account", name: "Bank Transfer",isDefault:false },
 ]);
+const webhooksEndpointUrl = computed(() => {
+    const domain = authStore.user?.agency_domain?.replace(/\/$/, "");
+    return `${domain}/webhooks/stripe/handle`;
+});
 
+const isCopied = ref(false);
 const stripeMethods = ref<Array<any>>([]);
 const selectedPaymentMethods = ref([]);
+
+// Initialize selectedPaymentMethods with default values
+const initializeSelectedPaymentMethods = () => {
+    selectedPaymentMethods.value = paymentMethods.value
+        .filter(method => method.isDefault)
+        .map(method => method.type);
+};
 
 interface RequestPaymentGatewayInterface {
     name: string | null;
@@ -85,13 +102,14 @@ const authStore = useAuthStore();
 
 onMounted(() => {
     fetchPaymentGateways();
+    initializeSelectedPaymentMethods();
 });
 const fetchPaymentGateways = async (): void => {
     loading.value = true;
     try {
         const response = await getPaymentGateways();
-        paymentGateways.value = response?.data?.data?.payment_gateways??[];
-        stripeMethods.value = response?.data?.data?.stripe_methods??[];
+        paymentGateways.value = response?.data?.data?.payment_gateways ?? [];
+        stripeMethods.value = response?.data?.data?.stripe_methods ?? [];
         // Update the credential_fields to the correct order of retrieving the credentials of Himalayan Bank
         const orderedArray = [
             "officeId",
@@ -219,13 +237,18 @@ const handleGatewayConfiguration = (gatewayDetail) => {
     gatewayModal.value.isOpen = true;
     gateway.value = { ...gatewayDetail, input_type: "password" };
     paymentLabel.value = gatewayDetail?.payment_label;
-    if(gatewayDetail.type == "stripe"){
-        selectedPaymentMethods.value = stripeMethods.value;
+    if (gatewayDetail.type == "stripe") {
+        // Use existing stripe methods if available, otherwise initialize with defaults
+        selectedPaymentMethods.value = stripeMethods.value.length > 0 
+            ? stripeMethods.value 
+            : paymentMethods.value.filter(method => method.isDefault).map(method => method.type);
     }
 };
 
 const closeGatewayModal = () => {
     gatewayModal.value.isOpen = false;
+    // Reset selected payment methods to defaults when closing modal
+    initializeSelectedPaymentMethods();
 };
 
 const saveGateway = async () => {
@@ -279,6 +302,29 @@ const toggleImageModalCart = (args = null): void => {
 function selectThisImage(image, socialType = null) {
     editorImage.showImage(image);
 }
+
+const copyToClipboard = async (text: string): Promise<void> => {
+    try {
+        if (navigator.clipboard) {
+            await navigator.clipboard.writeText(text);
+        } else {
+            // Fallback for older browsers
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+        }
+        isCopied.value = true;
+        setTimeout(() => {
+            isCopied.value = false;
+        }, 2000);
+    } catch (err) {
+        console.error("Failed to copy text: ", err);
+        // Could show a toast notification here
+    }
+};
 </script>
 
 <template>
@@ -566,7 +612,6 @@ function selectThisImage(image, socialType = null) {
                         : `Connect ${gateway.name}`
                 "
                 @closeModal="closeGatewayModal"
-             
             >
                 <p
                     v-if="gateway.name == 'Bank Transfer'"
@@ -593,7 +638,7 @@ function selectThisImage(image, socialType = null) {
                     >
                     to obtain the necessary keys.
                 </p>
-                <div class="border-b border-base-30 my-6"></div>                
+                <div class="border-b border-base-30 my-6"></div>
                 <form class="space-y-6" @submit.prevent="saveGateway">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
@@ -670,6 +715,17 @@ function selectThisImage(image, socialType = null) {
                                     }}
                                 </ToolTip>
                             </span>
+                            <span
+                                v-else-if="credential.description"
+                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                            >
+                                <HelpToolSvg />
+                                <ToolTip class="!z-[999999]" :leftMode="true">
+                                    {{
+                                        credential.description
+                                    }}
+                                </ToolTip>
+                            </span>
                         </div>
                         <div class="flex-1">
                             <div class="relative">
@@ -707,9 +763,45 @@ function selectThisImage(image, socialType = null) {
                             />
                         </div>
                     </div>
-                    
                     <template v-if="gateway.name == 'Stripe'">
-                        <div class="flex items-start flex-col tablet-md:flex-row gap-4">
+                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div
+                                class="basis-[264px] inline-flex items-center gap-1.5"
+                            >
+                                <label
+                                    class="text-sm font-semibold text-base-100"
+                                    for="email_address"
+                                    >Webhooks Endpoint URL</label
+                                >
+                            </div>
+                            <div class="flex-1">
+                                <div class="relative flex gap-2">
+                                    <Input class="w-full flex-1 pr-10" :value="webhooksEndpointUrl" readonly />
+                                    <Button class="relative" primaryOutline="true" @click="copyToClipboard(webhooksEndpointUrl)">
+                                        <CheckedSvg
+                                            class="w-4 h-4 inline-block "
+                                            v-if="isCopied"
+                                        />
+                                        <span
+                                            class="ml-0 transition-[margin] duration-200 ease-in-out"
+                                            :class="{ 'ml-1': isCopied }"
+                                        >
+                                            {{
+                                                isCopied
+                                                    ? "Copied to clipboard"
+                                                    : "Click to Copy"
+                                            }}
+                                        </span>
+
+                                    </Button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <template v-if="gateway.name == 'Stripe'">
+                        <div
+                            class="flex items-start flex-col tablet-md:flex-row gap-4"
+                        >
                             <div
                                 class="basis-[264px] w-full inline-flex items-center gap-1.5"
                             >
@@ -723,7 +815,9 @@ function selectThisImage(image, socialType = null) {
                             <div class="flex-1">
                                 <fieldset>
                                     <div class="space-y-5">
-                                        <div class="grid grid-cols-2 gap-6 items-center">
+                                        <div
+                                            class="grid grid-cols-2 gap-6 items-center"
+                                        >
                                             <template
                                                 v-for="(
                                                     method, keyindex
@@ -763,7 +857,15 @@ function selectThisImage(image, socialType = null) {
                         </div>
                     </template>
                     <AlertBox class="mb-6" v-if="gateway.name == 'Stripe'">
-                        After enabling your preferred payment methods here, you will also need to enable them from your Stripe Dashboard. To enable them, please visit the <a href="https://dashboard.stripe.com/test/settings/payment_methods" target="_blank" class="text-primary-100">Stripe payment settings page</a>.
+                        After enabling your preferred payment methods here, you
+                        will also need to enable them from your Stripe
+                        Dashboard. To enable them, please visit the
+                        <a
+                            href="https://dashboard.stripe.com/test/settings/payment_methods"
+                            target="_blank"
+                            class="text-primary-100"
+                            >Stripe payment settings page</a
+                        >.
                     </AlertBox>
                     <div class="border-b border-base-30"></div>
                     <div class="flex gap-4 pt-2">
