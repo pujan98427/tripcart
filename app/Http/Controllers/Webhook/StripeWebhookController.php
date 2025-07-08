@@ -16,6 +16,7 @@ class StripeWebhookController extends Controller
 {
     public function handle(Request $request)
     {
+        $webhookUrl = parse_url($request->fullUrl(), PHP_URL_HOST);
         $payload = $request->getContent();
         $sigHeader = $request->header('Stripe-Signature');
         $secret = config('services.stripe.webhook_secret');
@@ -47,17 +48,15 @@ class StripeWebhookController extends Controller
         ];
 
         if (isset($handlers[$type])) {
-            $webhookUrl = $request->fullUrl();
             Log::info("Stripe webhook event type received: $type, processing...", [
-                'event' => $request->all(),
-                'webhook_url' => $webhookUrl
+                'webhook_url' => $webhookUrl,
+                'event' => $object
             ]);
             $this->{$handlers[$type]}($object);
         } else {
-            $webhookUrl = $request->fullUrl();
             Log::info("Unhandled Stripe webhook event type received: $type, skipping...", [
-                'event' => $request->all(),
-                'webhook_url' => $webhookUrl
+                'webhook_url' => $webhookUrl,
+                'event' => $object
             ]);
         }
 
