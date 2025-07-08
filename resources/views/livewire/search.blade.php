@@ -67,6 +67,29 @@
         .carousel-indicator[aria-current="true"] {
             transform: scale(1);
         }
+        .description.editor-content h1 {
+            font-size: clamp(1.556em, 1vw + 1.25em, 1.778em) !important;
+        }
+
+        .description.editor-content h2 {
+            font-size: clamp(1.333em, 1vw + 1em, 1.556em) !important;
+        }
+
+        .description.editor-content h3 {
+            font-size: clamp(1.222em, 1vw + 0.75em, 1.333em) !important;
+        }
+
+        .description.editor-content h4 {
+            font-size: clamp(1.12em, 1vw + 0.75em, 1.223em) !important;
+        }
+
+        .description.editor-content h5 {
+            font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
+        }
+
+        .description.editor-content h6 {
+            font-size: 1em !important;
+        }
     </style>
     @stack('styles')
 @endassets
