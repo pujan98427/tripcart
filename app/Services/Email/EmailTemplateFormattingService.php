@@ -211,20 +211,20 @@ class EmailTemplateFormattingService
 
     private static function fireFormattedEmail($formattedEmailContent, $user, $agency, $client, $entry, $emailSequenceGlobal): void
     {
-        $finalModifiedBody = preg_replace_callback('/(<a[^>]*href=["\'])(https?:\/\/[^\s<>\[\]"\']+)([^>]*>.*?<\/a>|\s*["\']>)|https?:\/\/[^\s<>\[\]"\']+/i', function ($matches) use ($entry) {
-            if (str_starts_with($matches[0], '<a')) {
-                // If it's already wrapped in an <a> tag, extract href and inner HTML
-                $href = $matches[2];
-                $innerHTML = strip_tags($matches[0]);
-            } else {
-                // If it's plain link, use the entire URL as both href and inner HTML
-                $href = $matches[0];
-                $innerHTML = htmlspecialchars($matches[0]);
-            }
-
-            return $innerHTML;
-        }, $formattedEmailContent['formattedBody']);
-
+//        $finalModifiedBody = preg_replace_callback('/(<a[^>]*href=["\'])(https?:\/\/[^\s<>\[\]"\']+)([^>]*>.*?<\/a>|\s*["\']>)|https?:\/\/[^\s<>\[\]"\']+/i', function ($matches) use ($entry) {
+//            if (str_starts_with($matches[0], '<a')) {
+//                // If it's already wrapped in an <a> tag, extract href and inner HTML
+//                $href = $matches[2];
+//                $innerHTML = strip_tags($matches[0]);
+//            } else {
+//                // If it's plain link, use the entire URL as both href and inner HTML
+//                $href = $matches[0];
+//                $innerHTML = htmlspecialchars($matches[0]);
+//            }
+//
+//            return $innerHTML;
+//        }, $formattedEmailContent['formattedBody']);
+        $finalModifiedBody = $formattedEmailContent['formattedBody'];
         $basic_info = [
             'subject' => $formattedEmailContent['formattedSubject'],
             'body' => $finalModifiedBody,
@@ -279,7 +279,7 @@ class EmailTemplateFormattingService
                     $port,
                     $isSsl
                 );
-                
+
                 $smtpTransport->setUsername($smtpConfig->username);
                 $smtpTransport->setPassword($smtpConfig->password);
             }else{
@@ -296,7 +296,7 @@ class EmailTemplateFormattingService
                     $port,
                     $isSsl
                 );
-                
+
                 $smtpTransport->setUsername($mail_config['username']);
                 $smtpTransport->setPassword($mail_config['password']);
             }
