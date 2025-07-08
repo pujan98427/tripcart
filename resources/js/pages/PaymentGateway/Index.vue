@@ -3,7 +3,7 @@ import { storeToRefs } from "pinia";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Layout from "@/layouts/Layout.vue";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, computed } from "vue";
 import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import Button from "@/components/Button.vue";
@@ -64,6 +64,71 @@ const formData = ref<RequestPaymentGatewayInterface>({
     name: null,
     website: null,
     message: null,
+});
+
+
+// Combine country info into a single ref object for each gateway
+const supportedCountries = ref({
+  stripe: {
+    countries: ['United States', 'United Kingdom', 'France', 'Germany', 'Australia', 'Canada', 'Italy'],
+    total: 47,
+    link: 'https://stripe.com/docs/global',
+  },
+  paypal: {
+    countries: ['United States', 'Germany', 'United Kingdom', 'Italy', 'France', 'Canada', 'Australia'],
+    total: 207,
+    link: 'https://www.paypal.com/global',
+  },
+  cybersource: {
+    countries: ['United States', 'United Kingdom', 'Australia', 'New Zealand', 'Canada', 'Singapore', 'India'],
+    total: 7,
+    link: 'https://www.cybersource.com/en-us/solutions/global-payments.html',
+  },
+  authorize_net: {
+    countries: ['United States', 'Canada', 'United Kingdom', 'Australia'],
+    total: 4,
+    link: 'https://www.authorize.net/our-company/global/',
+  },
+  nabil_bank: {
+    countries: ['Nepal'],
+    total: 1,
+    link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
+  },
+  razor_pay: {
+    countries: ['India'],
+    total: 1,
+    link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
+  },
+  himalayan_bank: {
+    countries: ['Nepal'],
+    total: 1,
+    link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
+  },
+  xendit: {
+    countries: ['Indonesia', 'Philippines', 'Malaysia', 'Thailand', 'Vietnam', 'Singapore'],
+    total: 6,
+    link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
+  },
+  revolut: {
+    countries: ['United Kingdom', 'Germany', 'France', 'Ireland', 'Spain', 'Italy', 'Portugal'],
+    total: 7,
+    link: 'https://www.revolut.com/en-US/help/contact-us/where-is-revolut-available',
+  },
+  global_ime: {
+    countries: ['Nepal'],
+    total: 1,
+    link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
+  },
+  midtrans: {
+    countries: ['Indonesia'],
+    total: 1,
+    link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
+  },
+  getnet: {
+    countries: ['Brazil', 'Argentina', 'Chile', 'Mexico', 'Colombia', 'Uruguay', 'Paraguay'],
+    total: 7,
+    link: 'https://www.getnet.com.br/en/solutions/merchants/',
+  },
 });
 
 interface ValidationErrorsInterface {
@@ -168,6 +233,8 @@ const documentationLinks = ref({
     midtrans: "midtrans-payment-gateway/",
     getnet: "getnet-payment-gateway/",
 });
+
+
 
 // Tooltips for the credential fields of Himalayan Bank
 const credentialFieldTooltips = ref({
@@ -322,7 +389,8 @@ function selectThisImage(image, socialType = null) {
                             v-for="(paymentGateway, index) in paymentGateways"
                             :key="index"
                         >
-                            <div class="flex items-center py-4">
+                        <div class=" py-4">
+                            <div class="flex items-center">
                                 <div class="flex gap-4 items-center flex-1">
                                     <figure>
                                         <img
@@ -395,6 +463,25 @@ function selectThisImage(image, socialType = null) {
                                     </Button>
                                 </div>
                             </div>
+                            <div class="bg-primary-10 px-6 py-2.5 rounded mt-2  " v-if="supportedCountries[paymentGateway.type]">
+                                <template v-for="country in supportedCountries[paymentGateway.type]">
+
+                                    <span v-if="country.length > 1">
+                                        <template  v-for="country in country">{{ country }}
+                                     
+                                        </template>
+                                        <template v-if="supportedCountries[paymentGateway.type] - 1"> , </template>
+                                        
+                                    </span> 
+                                    
+                                
+                                <p class="ml-3 inline-block" v-if="country.link"><a  :href="country.link" target="_blank" class="text-primary-100" >
+                                    See all countries
+                                </a></p>
+                                </template>
+
+                            </div>
+                        </div>
                             <div
                                 v-if="index !== paymentGateways.length - 1"
                                 class="border-t border-base-30"
