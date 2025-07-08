@@ -363,7 +363,7 @@ function updateDiscounts(
 
     // Handle first discount case
     if (discountIndex === 0) {
-        pricing.value[pricingIndex].discounts[discountIndex].min = 1;
+        pricing.value[pricingIndex].discounts[discountIndex].min = (pricing.value[pricingIndex].minPax ?? 1);
 
         if (pricing.value[pricingIndex].discounts.length === 1) {
             addNewDiscount();

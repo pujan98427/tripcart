@@ -11,6 +11,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use Stripe\Subscription;
@@ -89,7 +90,7 @@ class StripeCheckoutController extends Controller
             try {
                 $stripeSub = \Stripe\Subscription::retrieve($subscribed->subscription_id);
                 if($stripeSub->status === 'active' && $stripeSub->items->data[0]->price->id == $priceKey){
-                    $subscribed->update(['expires_at' => Carbon::createFromTimestamp($stripeSub->current_period_end)]);
+                    $subscribed->update(['expires_at' => date('Y-m-d H:i:s', $stripeSub->current_period_end)]);
                     return redirect(route('stripe-checkout-success') . '?subscription_id=' . $stripeSub->id);
                 }
                 // Check if the subscription is active and the price is different
@@ -106,7 +107,7 @@ class StripeCheckoutController extends Controller
                     ]);
 
                     // Update the subscription expiration date with the new period end
-                    $subscribed->update(['expires_at' => Carbon::createFromTimestamp($updatedStripeSub->current_period_end)]);
+                    $subscribed->update(['expires_at' => date('Y-m-d H:i:s', $updatedStripeSub->current_period_end)]);
 
                     // Redirect to the success route
                     return redirect(route('stripe-checkout-success') . '?subscription_id=' . $updatedStripeSub->id);
@@ -120,7 +121,7 @@ class StripeCheckoutController extends Controller
             try {
                 $stripeSub = \Stripe\Subscription::retrieve($subscribed->subscription_id);
                 if ($stripeSub->status === 'active' && $stripeSub->items->data[0]->price->id == $priceKey) {
-                    $subscribed->update(['expires_at' => Carbon::createFromTimestamp($stripeSub->current_period_end)]);
+                    $subscribed->update(['expires_at' => date('Y-m-d H:i:s', $stripeSub->current_period_end)]);
                     return redirect(route('stripe-checkout-success') . '?subscription_id=' . $stripeSub->id);
                 }
                 // Check if the subscription is active and the price is different
@@ -137,7 +138,7 @@ class StripeCheckoutController extends Controller
                     ]);
 
                     // Update the subscription expiration date with the new period end
-                    $subscribed->update(['expires_at' => Carbon::createFromTimestamp($updatedStripeSub->current_period_end)]);
+                    $subscribed->update(['expires_at' => date('Y-m-d H:i:s', $updatedStripeSub->current_period_end)]);
 
                     // Redirect to the success route
                     return redirect(route('stripe-checkout-success') . '?subscription_id=' . $updatedStripeSub->id);
@@ -167,7 +168,7 @@ class StripeCheckoutController extends Controller
                 'proration_behavior' => 'create_prorations',
                 'billing_cycle_anchor' => $billingCycleAnchor,
             ],
-            'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
+            'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}&billing_cycle_anchor=' . $billingCycleAnchor,
             'cancel_url' => route('stripe-checkout-error', $encodedPlan) . '?session_id={CHECKOUT_SESSION_ID}',
         ]);
 
@@ -191,14 +192,25 @@ class StripeCheckoutController extends Controller
             'plan_id' => sha1(auth()->user()->agency_id),
             'plan_name' => $plan->title . ' - ' . (str_contains($customer->metadata->stripe_string, 'monthly') ? 'Monthly' : 'Annual'),
         ];
-        if ($request->has('subscription_id')) {
-            $subscription = Subscription::retrieve($request->get('subscription_id'));
+        // Refined subscription and expiration retrieval logic
+        $subscriptionId = $request->get('subscription_id') ?? $checkoutSession->subscription;
+        $subscription = Subscription::retrieve($subscriptionId);
+
+        // Try to get expires_at from current_period_end, fallback to billing_cycle_anchor if provided
+        $expires_at = null;
+        if (!empty($subscription->current_period_end)) {
             $expires_at = Carbon::createFromTimestamp($subscription->current_period_end);
-        } else {
-            $subscription = Subscription::retrieve($checkoutSession->subscription);
-            $expires_at = Carbon::createFromTimestamp($subscription->current_period_end);
+        } elseif ($request->filled('billing_cycle_anchor')) {
+            $expires_at = Carbon::createFromTimestamp($request->get('billing_cycle_anchor'));
         }
 
+        // As a last resort, try to get from the first subscription item if available
+        if (!$expires_at && !empty($subscription->items->data)) {
+            $firstItem = collect($subscription->items->data)->first();
+            if (!empty($firstItem->current_period_end)) {
+                $expires_at = Carbon::createFromTimestamp($firstItem->current_period_end);
+            }
+        }
         // Store the subscription data in your database
         $subscriptionData = [
             'user_id' => auth()->user()->id,
