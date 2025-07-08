@@ -14,6 +14,7 @@ use App\Repositories\DestinationRepository;
 use App\Response\ApiResponse;
 use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\GalleryService;
+use App\Services\Navigations\ContentRouteUpdateService;
 use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -78,18 +79,9 @@ class DestinationController extends Controller
         $validatedData['agency_id'] = $agency->id;
         $destination                = TripDestination::whereSlug($slug)->where('agency_id', $agency->id)->first();
 
-        // Create redirection if the slug is changed
-        if ($destination && $destination->slug != $validatedData['slug']) {
-            $seo = userAgency()->seo;
-
-            BulkImportRedirectionService::addNewRediretcion($destination->slug, $validatedData['slug'], $seo->destination);
-            //check in menu table if the menu is using the old slug and update it
-            $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
-            $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug','like' ,"%$destination->slug%")->get();
-            foreach ($navigationMenu as $menu) {
-                $menu->initial_slug = "/destination".'/'.$validatedData['slug'];
-                $menu->save();
-            }
+        // Create redirection if the slug is changed and update menu if slug or name is changed
+        if ($destination && ($destination->slug !== $validatedData['slug'] || $destination->name !== $validatedData['name'])) {
+            ContentRouteUpdateService::handle($destination, $validatedData, 'destination', 'destination');
         }
 
         if ($request->filled('gallery_id') && ($request->gallery_id != $destination->galleries->first()?->id)) {

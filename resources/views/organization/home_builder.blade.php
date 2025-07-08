@@ -116,4 +116,5 @@
         scrollTrigger(animationClasses);
     });
 </script>
+@vite("resources/js/multi_editor.js")
 @endpush

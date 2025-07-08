@@ -95,7 +95,7 @@ async function clonePage(slug: string) {
     try {
         const response = await cloneBlogPage(slug);
         await fetchPages();
-        toast.success("Cloned successfully");
+        toast.success("Page Duplicated Successfully.");
     } catch (e) {
         toast.error("Can not clone contact system admin");
     }
@@ -185,6 +185,8 @@ async function fetchSeo() {
 }
 async function fetchPages() {
     try {
+        loading.value = true;
+
         const response = await getBlogPages(filters.value);
         pages.value = response.data;
         if (
