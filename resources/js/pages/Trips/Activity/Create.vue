@@ -24,6 +24,7 @@ import Editor from "@/components/Editor.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import { useEventBus } from "@/eventBus";
 import PreviewLink from "@/components/PreviewLink.vue";
+import { getAllTools } from "@/editorjs/editorTools.ts";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
@@ -31,6 +32,7 @@ const toast = createToaster();
 const route = useRoute();
 const router = useRouter();
 const accountStore = useAccountStore();
+const selectedEditorTools = getAllTools(["nestedList"]);
 
 const slug = ref(null);
 const seoData = ref<Array<any>>([]);
@@ -356,6 +358,8 @@ const saveNote = (note) => {
                                   <div class="border-t activities-editor border-base-20 mt-4 pt-6 ">
                                     <Editor
                                       :note="formData.description"
+                                      :tools="selectedEditorTools"
+                                      :galleryImageTool="true"
                                       @save-note="saveNote"
                                     />
                                   </div>
@@ -438,7 +442,7 @@ const saveNote = (note) => {
                     @openSeoGallery="(socialType) => $refs.socialImage.openDialog(socialType)"
                     @selectSeoImage="selectThisImage"
                 />
-              
+
             </section>
         </main>
 
