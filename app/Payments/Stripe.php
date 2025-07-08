@@ -151,7 +151,7 @@ class Stripe extends Payment
             'card' => ['*'],
             'link' => ['*'],
             'ideal' => ['eur'],
-            'sepa_debit' => ['eur'],
+            // 'sepa_debit' => ['eur'],
             'cashapp' => ['usd'],
             'amazon_pay' => ['usd'],
             'us_bank_account' => ['usd'],
