@@ -36,6 +36,8 @@ import CheckedSvg from "@/svgs/CheckedSvg.vue";
 const useGateway = useGatewayStore();
 const { gateway, gatewayModal } = storeToRefs(useGateway);
 
+const webhooksSigningSecret = ref("");
+const webhooksVisibility = ref(false);
 const toast = createToaster();
 const paymentGateways = ref<Array<any>>([]);
 const loading = ref(true);
@@ -811,22 +813,25 @@ const copyToClipboard = async (text: string): Promise<void> => {
                             <div class="relative">
                                 <Input
                                     class="w-full flex-1 pr-10"
-                                    type="password"
+                                    v-model="webhooksSigningSecret"
+                                    :type="webhooksVisibility ? 'text' : 'password'"
                                 />
                                 <span
                                     class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
+                                    v-if="!webhooksVisibility"
                                 >
                                     <EyeSvg
                                         class="stroke-base-50 w-5"
-                                       
+                                        @click.prevent="webhooksVisibility = !webhooksVisibility"
                                     />
                                 </span>
                                 <span
-                                    
+                                    v-if="webhooksVisibility"
                                     class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
                                 >
                                     <EyeOffSvg
                                         class="stroke-base-50 w-5"
+                                        @click.prevent="webhooksVisibility = !webhooksVisibility"
                                     />
                                 </span>
                             </div>
