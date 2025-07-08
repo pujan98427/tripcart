@@ -3,7 +3,7 @@ import { storeToRefs } from "pinia";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Layout from "@/layouts/Layout.vue";
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import Button from "@/components/Button.vue";
@@ -55,13 +55,11 @@ const paymentMethods = ref([
     { type: "sepa_debit", name: "SEPA Direct Debit",isDefault:false },
     { type: "us_bank_account", name: "Bank Transfer",isDefault:false },
 ]);
-const webhooksEndpointUrl = ref("");
+const webhooksEndpointUrl = computed(() => {
+    const domain = authStore.user?.agency_domain?.replace(/\/$/, "");
+    return `${domain}/webhooks/stripe/handle`;
+});
 
-// Initialize webhook endpoint URL
-const initializeWebhookUrl = () => {
-    const currentDomain = window.location.origin;
-    webhooksEndpointUrl.value = `${currentDomain}/webhooks/stripe/handle`;
-};
 const isCopied = ref(false);
 const stripeMethods = ref<Array<any>>([]);
 const selectedPaymentMethods = ref([]);
@@ -105,7 +103,6 @@ const authStore = useAuthStore();
 onMounted(() => {
     fetchPaymentGateways();
     initializeSelectedPaymentMethods();
-    initializeWebhookUrl();
 });
 const fetchPaymentGateways = async (): void => {
     loading.value = true;
