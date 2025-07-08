@@ -201,7 +201,7 @@ class StripeCheckoutController extends Controller
         }
         // if(!$expires_at){
             Log::info("Expires at: " . $expires_at);
-            Log::info($subscription);
+            Log::info($subscription->items);
         // }
         // Store the subscription data in your database
         $subscriptionData = [
