@@ -715,6 +715,17 @@ const copyToClipboard = async (text: string): Promise<void> => {
                                     }}
                                 </ToolTip>
                             </span>
+                            <span
+                                v-else-if="credential.description"
+                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                            >
+                                <HelpToolSvg />
+                                <ToolTip class="!z-[999999]" :leftMode="true">
+                                    {{
+                                        credential.description
+                                    }}
+                                </ToolTip>
+                            </span>
                         </div>
                         <div class="flex-1">
                             <div class="relative">
@@ -786,55 +797,6 @@ const copyToClipboard = async (text: string): Promise<void> => {
                                 </div>
                             </div>
                         </div>
-                        <div
-                        class="flex flex-col tablet-md:flex-row gap-4"
-                    >
-                        <div
-                            class="basis-[264px] inline-flex items-center gap-1.5"
-                        >
-                            <label
-                                class="text-sm font-semibold text-base-100"
-                                for="email_address"
-                                >Webhooks Signing secret</label
-                            >
-                            <span
-                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
-                            >
-                                <HelpToolSvg />
-                                <ToolTip class="!z-[999999]" :leftMode="true">
-                                    Use this secret to verify that events come from Stripe.
-                                </ToolTip>
-                            </span>
-                        </div>
-                        <div class="flex-1">
-                            <div class="relative">
-                                <Input
-                                    class="w-full flex-1 pr-10"
-                                    v-model="webhooksSigningSecret"
-                                    :type="webhooksVisibility ? 'text' : 'password'"
-                                />
-                                <span
-                                    class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
-                                    v-if="!webhooksVisibility"
-                                >
-                                    <EyeSvg
-                                        class="stroke-base-50 w-5"
-                                        @click.prevent="webhooksVisibility = !webhooksVisibility"
-                                    />
-                                </span>
-                                <span
-                                    v-if="webhooksVisibility"
-                                    class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
-                                >
-                                    <EyeOffSvg
-                                        class="stroke-base-50 w-5"
-                                        @click.prevent="webhooksVisibility = !webhooksVisibility"
-                                    />
-                                </span>
-                            </div>
-                          
-                        </div>
-                    </div>
                     </template>
                     <template v-if="gateway.name == 'Stripe'">
                         <div
