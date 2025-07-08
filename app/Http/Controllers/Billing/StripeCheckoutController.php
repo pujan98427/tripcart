@@ -186,6 +186,12 @@ class StripeCheckoutController extends Controller
         // Get the customer's latest invoice
         $invoices = $this->stripe->invoices->all(['customer' => $customerID, 'limit' => 1]);
         $latestInvoice = $invoices->data[0];
+        $session = [
+            'date' => Carbon::createFromTimestamp($checkoutSession->created),
+            'amount' => Cashier::formatAmount($latestInvoice->amount_paid, $latestInvoice->currency),
+            'plan_id' => sha1(auth()->user()->agency_id),
+            'plan_name' => $plan->title . ' - ' . (str_contains($customer->metadata->stripe_string, 'monthly') ? 'Monthly' : 'Annual'),
+        ];
         if ($request->has('subscription_id')) {
             $subscription = Subscription::retrieve($request->get('subscription_id'));
             $expires_at = $subscription->current_period_end ? Carbon::createFromTimestamp($subscription->current_period_end) : ($request->get('billing_cycle_anchor')?Carbon::createFromTimestamp($request->get('billing_cycle_anchor')):null);
