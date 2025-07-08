@@ -47,10 +47,10 @@ class StripeWebhookController extends Controller
         ];
 
         if (isset($handlers[$type])) {
-            Log::info("Stripe webhook event type received: $type, processing...", ['event' => $event]);
+            Log::info("Stripe webhook event type received: $type, processing...", ['event' => $request->all()]);
             $this->{$handlers[$type]}($object);
         } else {
-            Log::info("Unhandled Stripe webhook event type received: $type, skipping...", ['event' => $event]);
+            Log::info("Unhandled Stripe webhook event type received: $type, skipping...", ['event' => $request->all()]);
         }
 
         return response('Webhook received', 200);
