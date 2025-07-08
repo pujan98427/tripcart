@@ -194,10 +194,10 @@ class StripeCheckoutController extends Controller
         ];
         if ($request->has('subscription_id')) {
             $subscription = Subscription::retrieve($request->get('subscription_id'));
-            $expires_at = $subscription->current_period_end ? Carbon::createFromTimestamp($subscription->current_period_end) : Carbon::createFromTimestamp($request->get('billing_cycle_anchor'));
+            $expires_at = $subscription->current_period_end ? Carbon::createFromTimestamp($subscription->current_period_end) : ($request->get('billing_cycle_anchor')?Carbon::createFromTimestamp($request->get('billing_cycle_anchor')):null);
         } else {
             $subscription = Subscription::retrieve($checkoutSession->subscription);
-            $expires_at = $subscription->current_period_end ? Carbon::createFromTimestamp($subscription->current_period_end) : Carbon::createFromTimestamp($request->get('billing_cycle_anchor'));
+            $expires_at = $subscription->current_period_end ? Carbon::createFromTimestamp($subscription->current_period_end) : ($request->get('billing_cycle_anchor')?Carbon::createFromTimestamp($request->get('billing_cycle_anchor')):null);
         }
         // if(!$expires_at){
             Log::info("Expires at: " . $expires_at);
