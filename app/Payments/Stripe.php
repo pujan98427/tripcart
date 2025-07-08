@@ -149,12 +149,12 @@ class Stripe extends Payment
     {
         $paymentMethodCurrencyMap = [
             'card' => ['*'],
-            'link' => ['*'],
-            'ideal' => ['eur'],
-            'sepa_debit' => ['eur'],
-            'cashapp' => ['usd'],
-            'amazon_pay' => ['usd'],
-            'us_bank_account' => ['usd'],
+            // 'link' => ['*'],
+            // 'ideal' => ['eur'],
+            // 'sepa_debit' => ['eur'],
+            // 'cashapp' => ['usd'],
+            // 'amazon_pay' => ['usd'],
+            // 'us_bank_account' => ['usd'],
         ];
 
         $currencyLower = strtolower($currency);
