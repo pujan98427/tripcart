@@ -92,8 +92,8 @@ const supportedCountries = {
     link: 'https://help.revolut.com/en-US/business/help/setting-up-an-account/is-my-business-eli[…]of-residence-is-eligible-to-open-a-revolut-business-account/',
   },
   xendit: {
-    countries: ['Indonesia', 'Philippines', 'Malaysia', 'Thailand', 'Vietnam'],
-    total: 5,
+    countries: ['Indonesia', 'Philippines', 'Malaysia', 'Thailand', 'Vietnam','Singapore'],
+    total: 6,
     link: 'https://docs.xendit.co/docs/available-payment-channels',
   },
    
