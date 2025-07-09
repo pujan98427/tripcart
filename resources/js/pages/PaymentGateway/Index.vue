@@ -31,6 +31,7 @@ import List from "@editorjs/list";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 import AlertBox from "@/components/AlertBox.vue";
+import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 
 const useGateway = useGatewayStore();
 const { gateway, gatewayModal } = storeToRefs(useGateway);
@@ -43,6 +44,7 @@ const currentIntegration = ref({
     label: "Payment Gateways",
     key: "payment-gateways",
 });
+
 const paymentMethods = ref([
     { type: "amazon_pay", name: "Amazon Pay" },
     { type: "cashapp", name: "Cash App Pay" },
@@ -68,24 +70,24 @@ const formData = ref<RequestPaymentGatewayInterface>({
 
 
 // Combine country info into a single ref object for each gateway
-const supportedCountries = ref({
+const supportedCountries = {
   stripe: {
-    countries: ['United States', 'United Kingdom', 'France', 'Germany', 'Australia', 'Canada', 'Italy'],
+    countries: ['United States', 'United Kingdom', 'France', 'Germany', 'Australia', 'Canada', 'Italy and 40+ Countries'],
     total: 47,
     link: 'https://stripe.com/docs/global',
   },
   paypal: {
-    countries: ['United States', 'Germany', 'United Kingdom', 'Italy', 'France', 'Canada', 'Australia'],
+    countries: ['United States', 'Germany', 'United Kingdom', 'Italy', 'France', 'Canada', 'Australia and 200+ Countries'],
     total: 207,
     link: 'https://www.paypal.com/global',
   },
   cybersource: {
-    countries: ['United States', 'United Kingdom', 'Australia', 'New Zealand', 'Canada', 'Singapore', 'India'],
-    total: 7,
-    link: 'https://www.cybersource.com/en-us/solutions/global-payments.html',
+    countries: ['United States', 'United Kingdom', 'Australia', 'New Zealand', 'Canada', 'Singapore', 'India and 18+ Countries'],
+    total: 25,
+    link: 'https://developer.cybersource.com/library/documentation/dev_guides/VCO_Getting_Started/html/Topics/Supported_Countries.htm',
   },
   authorize_net: {
-    countries: ['United States', 'Canada', 'United Kingdom', 'Australia'],
+    countries: ['United States', 'Canada', 'Australia'],
     total: 4,
     link: 'https://www.authorize.net/our-company/global/',
   },
@@ -105,8 +107,8 @@ const supportedCountries = ref({
     link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
   },
   xendit: {
-    countries: ['Indonesia', 'Philippines', 'Malaysia', 'Thailand', 'Vietnam', 'Singapore'],
-    total: 6,
+    countries: ['Indonesia', 'Philippines', 'Malaysia', 'Thailand', 'Vietnam'],
+    total: 5,
     link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
   },
   revolut: {
@@ -124,13 +126,16 @@ const supportedCountries = ref({
     total: 1,
     link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
   },
-  getnet: {
-    countries: ['Brazil', 'Argentina', 'Chile', 'Mexico', 'Colombia', 'Uruguay', 'Paraguay'],
-    total: 7,
-    link: 'https://www.getnet.com.br/en/solutions/merchants/',
-  },
-});
-
+//   getnet: {
+//     countries: ['Chile', ],
+//     total: 7,
+//     link: 'https://www.getnet.com.br/en/solutions/merchants/',
+//   },
+};
+const showSupportedCountries = ref({});
+const toggleSupportedCountries = (type) => {
+    showSupportedCountries.value[type] = !showSupportedCountries.value[type];
+}
 interface ValidationErrorsInterface {
     name: Array<string>;
     website: Array<string>;
@@ -422,9 +427,21 @@ function selectThisImage(image, socialType = null) {
                                                     unpaid booking.
                                                 </ToolTip>
                                             </span>
+                                            <span v-if="supportedCountries[paymentGateway.type] && supportedCountries[paymentGateway.type].countries.length == 1">
+                                                ({{ supportedCountries[paymentGateway.type].countries[0] }})
+                                            </span>
                                         </h3>
-                                        <p class="mt-0.5 text-sm">
+                                        <p class="mt-0.5 text-sm ">
                                             {{ paymentGateway.description }}
+
+                                            <button class="bg-base-20 py-1 px-3  font-medium text-[12px] inline-flex items-center group hover:text-white hover:bg-primary-100 rounded-2xl" v-if="supportedCountries[paymentGateway.type] && supportedCountries[paymentGateway.type].countries.length > 1" @click="toggleSupportedCountries(paymentGateway.type)">
+                                                View Supported Countries
+                                                <span class="ml-1 inline-flex items-center justify-center transition-all duration-300 w-4 h-4"
+                                                :class="showSupportedCountries[paymentGateway.type] ? 'rotate-0' : 'rotate-180'"
+                                                >
+                                                    <ChevronDownSvg />
+                                                </span>
+                                            </button>
                                         </p>
                                     </div>
                                 </div>
@@ -463,24 +480,20 @@ function selectThisImage(image, socialType = null) {
                                     </Button>
                                 </div>
                             </div>
-                            <div class="bg-primary-10 px-6 py-2.5 rounded mt-2  " v-if="supportedCountries[paymentGateway.type]">
-                                <template v-for="country in supportedCountries[paymentGateway.type]">
+                            <transition name="slide-left" mode="out-in">
+                                <div class="bg-primary-10 px-6 py-2.5 rounded mt-2 text-sm" v-if="showSupportedCountries[paymentGateway.type] && supportedCountries[paymentGateway.type] && supportedCountries[paymentGateway.type].countries.length > 1">
 
-                                    <span v-if="country.length > 1">
-                                        <template  v-for="country in country">{{ country }}
-                                     
-                                        </template>
-                                        <template v-if="supportedCountries[paymentGateway.type] - 1"> , </template>
-                                        
-                                    </span> 
-                                    
-                                
-                                <p class="ml-3 inline-block" v-if="country.link"><a  :href="country.link" target="_blank" class="text-primary-100" >
-                                    See all countries
-                                </a></p>
+                                <template v-for="country in supportedCountries[paymentGateway.type].countries">
+                                    {{ country }} 
+                                    <template v-if="country !== supportedCountries[paymentGateway.type].countries[supportedCountries[paymentGateway.type].countries.length - 1]"> , </template>
+
                                 </template>
 
-                            </div>
+                                <p class="ml-2 inline-block" v-if="supportedCountries[paymentGateway.type].total > 7"><a  :href="supportedCountries[paymentGateway.type].link" target="_blank" class="text-primary-100" >
+                                    See all countries
+                                </a></p>
+                                </div>
+                            </transition>
                         </div>
                             <div
                                 v-if="index !== paymentGateways.length - 1"
