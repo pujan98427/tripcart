@@ -94,17 +94,17 @@ const supportedCountries = {
   stripe: {
     countries: ['United States', 'United Kingdom', 'France', 'Germany', 'Australia', 'Canada', 'Italy and 40+ Countries'],
     total: 47,
-    link: 'https://stripe.com/docs/global',
+    link: 'https://stripe.com/global',
   },
   paypal: {
     countries: ['United States', 'Germany', 'United Kingdom', 'Italy', 'France', 'Canada', 'Australia and 200+ Countries'],
     total: 207,
-    link: 'https://www.paypal.com/global',
+    link: 'https://www.paypal.com/us/webapps/mpp/country-worldwide',
   },
   authorize_net: {
     countries: ['United States', 'Canada', 'Australia'],
     total: 3,
-    link: 'https://www.authorize.net/our-company/global/',
+    link: 'https://www.zoho.com/checkout/faq/payment-gateways/countries-authorizenet.html',
   },
   revolut: {
     countries: ['United Kingdom','United States', 'Netherlands', ' New Zealand', 'Norway', 'Poland', 'Portugal', 'Romania and 20+ Countries'],
@@ -114,7 +114,7 @@ const supportedCountries = {
   xendit: {
     countries: ['Indonesia', 'Philippines', 'Malaysia', 'Thailand', 'Vietnam','Singapore'],
     total: 6,
-    link: 'https://docs.xendit.co/docs/available-payment-channels',
+    link: 'https://www.xendit.co/en/',
   },
    
   midtrans: {
