@@ -37,6 +37,7 @@ class PaymentGatewayResource extends JsonResource
                     'key_type' => $credentialField->key_type,
                     'label' => $credentialField->label,
                     'credential' => $credentialValue,
+                    'description' => $credentialField->description,
                 ];
             })
         ];
