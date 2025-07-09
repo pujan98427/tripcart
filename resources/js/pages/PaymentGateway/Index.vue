@@ -3,7 +3,9 @@ import { storeToRefs } from "pinia";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Layout from "@/layouts/Layout.vue";
-import { computed, onMounted, ref } from "vue";
+
+import { onMounted, ref, computed } from "vue";
+
 import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import Button from "@/components/Button.vue";
@@ -31,7 +33,9 @@ import List from "@editorjs/list";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 import AlertBox from "@/components/AlertBox.vue";
+import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
+
 
 const useGateway = useGatewayStore();
 const { gateway, gatewayModal } = storeToRefs(useGateway);
@@ -46,6 +50,7 @@ const currentIntegration = ref({
     label: "Payment Gateways",
     key: "payment-gateways",
 });
+
 const paymentMethods = ref([
     { type: "card", name: "Card",isDefault:true },
     { type: "link", name: "Link",isDefault:false },
@@ -83,6 +88,75 @@ const formData = ref<RequestPaymentGatewayInterface>({
     message: null,
 });
 
+
+// Combine country info into a single ref object for each gateway
+const supportedCountries = {
+  stripe: {
+    countries: ['United States', 'United Kingdom', 'France', 'Germany', 'Australia', 'Canada', 'Italy and 40+ Countries'],
+    total: 47,
+    link: 'https://stripe.com/docs/global',
+  },
+  paypal: {
+    countries: ['United States', 'Germany', 'United Kingdom', 'Italy', 'France', 'Canada', 'Australia and 200+ Countries'],
+    total: 207,
+    link: 'https://www.paypal.com/global',
+  },
+  authorize_net: {
+    countries: ['United States', 'Canada', 'Australia'],
+    total: 3,
+    link: 'https://www.authorize.net/our-company/global/',
+  },
+  revolut: {
+    countries: ['United Kingdom','United States', 'Netherlands', ' New Zealand', 'Norway', 'Poland', 'Portugal', 'Romania and 20+ Countries'],
+    total: 7,
+    link: 'https://help.revolut.com/en-US/business/help/setting-up-an-account/is-my-business-eli[…]of-residence-is-eligible-to-open-a-revolut-business-account/',
+  },
+  xendit: {
+    countries: ['Indonesia', 'Philippines', 'Malaysia', 'Thailand', 'Vietnam','Singapore'],
+    total: 6,
+    link: 'https://docs.xendit.co/docs/available-payment-channels',
+  },
+   
+  midtrans: {
+    countries: ['Indonesia'],
+    total: 1,
+    link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
+  },
+  himalayan_bank: {
+    countries: ['Nepal'],
+    total: 1,
+    link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
+  },
+  nabil_bank: {
+    countries: ['Nepal'],
+    total: 1,
+    link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
+  },
+  global_ime: {
+    countries: ['Nepal'],
+    total: 1,
+    link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
+  },
+  cybersource: {
+    countries: ['United States', 'United Kingdom', 'Australia', 'New Zealand', 'Canada', 'Singapore', 'India and 18+ Countries'],
+    total: 25,
+    link: 'https://developer.cybersource.com/library/documentation/dev_guides/VCO_Getting_Started/html/Topics/Supported_Countries.htm',
+  },
+  razor_pay: {
+    countries: ['India'],
+    total: 1,
+    link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
+  },
+//   getnet: {
+//     countries: ['Chile', ],
+//     total: 7,
+//     link: 'https://www.getnet.com.br/en/solutions/merchants/',
+//   },
+};
+const showSupportedCountries = ref({});
+const toggleSupportedCountries = (type) => {
+    showSupportedCountries.value[type] = !showSupportedCountries.value[type];
+}
 interface ValidationErrorsInterface {
     name: Array<string>;
     website: Array<string>;
@@ -186,6 +260,8 @@ const documentationLinks = ref({
     midtrans: "midtrans-payment-gateway/",
     getnet: "getnet-payment-gateway/",
 });
+
+
 
 // Tooltips for the credential fields of Himalayan Bank
 const credentialFieldTooltips = ref({
@@ -368,7 +444,8 @@ const copyToClipboard = async (text: string): Promise<void> => {
                             v-for="(paymentGateway, index) in paymentGateways"
                             :key="index"
                         >
-                            <div class="flex items-center py-4">
+                        <div class=" py-4">
+                            <div class="flex items-center">
                                 <div class="flex gap-4 items-center flex-1">
                                     <figure>
                                         <img
@@ -400,9 +477,21 @@ const copyToClipboard = async (text: string): Promise<void> => {
                                                     unpaid booking.
                                                 </ToolTip>
                                             </span>
+                                            <span v-if="supportedCountries[paymentGateway.type] && supportedCountries[paymentGateway.type].countries.length == 1">
+                                                ({{ supportedCountries[paymentGateway.type].countries[0] }})
+                                            </span>
                                         </h3>
-                                        <p class="mt-0.5 text-sm">
+                                        <p class="mt-0.5 text-sm ">
                                             {{ paymentGateway.description }}
+
+                                            <button class="bg-base-20 py-1 px-3  font-medium text-[12px] inline-flex items-center group hover:text-white hover:bg-primary-100 rounded-2xl" v-if="supportedCountries[paymentGateway.type] && supportedCountries[paymentGateway.type].countries.length > 1" @click="toggleSupportedCountries(paymentGateway.type)">
+                                                View Supported Countries
+                                                <span class="ml-1 inline-flex items-center justify-center transition-all duration-300 w-4 h-4"
+                                                :class="showSupportedCountries[paymentGateway.type] ? 'rotate-0' : 'rotate-180'"
+                                                >
+                                                    <ChevronDownSvg />
+                                                </span>
+                                            </button>
                                         </p>
                                     </div>
                                 </div>
@@ -441,6 +530,21 @@ const copyToClipboard = async (text: string): Promise<void> => {
                                     </Button>
                                 </div>
                             </div>
+                            <transition name="slide-left" mode="out-in">
+                                <div class="bg-primary-10 px-6 py-2.5 rounded mt-2 text-sm" v-if="showSupportedCountries[paymentGateway.type] && supportedCountries[paymentGateway.type] && supportedCountries[paymentGateway.type].countries.length > 1">
+
+                                <template v-for="country in supportedCountries[paymentGateway.type].countries">
+                                    {{ country }} 
+                                    <template v-if="country !== supportedCountries[paymentGateway.type].countries[supportedCountries[paymentGateway.type].countries.length - 1]"> , </template>
+
+                                </template>
+
+                                <p class="ml-2 inline-block" v-if="supportedCountries[paymentGateway.type].total > 7"><a  :href="supportedCountries[paymentGateway.type].link" target="_blank" class="text-primary-100" >
+                                    See all countries
+                                </a></p>
+                                </div>
+                            </transition>
+                        </div>
                             <div
                                 v-if="index !== paymentGateways.length - 1"
                                 class="border-t border-base-30"
