@@ -81,23 +81,24 @@ const supportedCountries = {
     total: 207,
     link: 'https://www.paypal.com/global',
   },
-  cybersource: {
-    countries: ['United States', 'United Kingdom', 'Australia', 'New Zealand', 'Canada', 'Singapore', 'India and 18+ Countries'],
-    total: 25,
-    link: 'https://developer.cybersource.com/library/documentation/dev_guides/VCO_Getting_Started/html/Topics/Supported_Countries.htm',
-  },
   authorize_net: {
     countries: ['United States', 'Canada', 'Australia'],
     total: 3,
     link: 'https://www.authorize.net/our-company/global/',
   },
-  nabil_bank: {
-    countries: ['Nepal'],
-    total: 1,
-    link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
+  revolut: {
+    countries: ['United Kingdom','United States', 'Netherlands', ' New Zealand', 'Norway', 'Poland', 'Portugal', 'Romania and 20+ Countries'],
+    total: 7,
+    link: 'https://help.revolut.com/en-US/business/help/setting-up-an-account/is-my-business-eli[…]of-residence-is-eligible-to-open-a-revolut-business-account/',
   },
-  razor_pay: {
-    countries: ['India'],
+  xendit: {
+    countries: ['Indonesia', 'Philippines', 'Malaysia', 'Thailand', 'Vietnam'],
+    total: 5,
+    link: 'https://docs.xendit.co/docs/available-payment-channels',
+  },
+   
+  midtrans: {
+    countries: ['Indonesia'],
     total: 1,
     link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
   },
@@ -106,23 +107,23 @@ const supportedCountries = {
     total: 1,
     link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
   },
-  xendit: {
-    countries: ['Indonesia', 'Philippines', 'Malaysia', 'Thailand', 'Vietnam'],
-    total: 5,
+  nabil_bank: {
+    countries: ['Nepal'],
+    total: 1,
     link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
-  },
-  revolut: {
-    countries: ['United Kingdom', 'Germany', 'France', 'Ireland', 'Spain', 'Italy', 'Portugal'],
-    total: 7,
-    link: 'https://www.revolut.com/en-US/help/contact-us/where-is-revolut-available',
   },
   global_ime: {
     countries: ['Nepal'],
     total: 1,
     link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
   },
-  midtrans: {
-    countries: ['Indonesia'],
+  cybersource: {
+    countries: ['United States', 'United Kingdom', 'Australia', 'New Zealand', 'Canada', 'Singapore', 'India and 18+ Countries'],
+    total: 25,
+    link: 'https://developer.cybersource.com/library/documentation/dev_guides/VCO_Getting_Started/html/Topics/Supported_Countries.htm',
+  },
+  razor_pay: {
+    countries: ['India'],
     total: 1,
     link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
   },
