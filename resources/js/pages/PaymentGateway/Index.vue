@@ -88,7 +88,7 @@ const supportedCountries = {
   },
   authorize_net: {
     countries: ['United States', 'Canada', 'Australia'],
-    total: 4,
+    total: 3,
     link: 'https://www.authorize.net/our-company/global/',
   },
   nabil_bank: {
