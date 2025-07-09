@@ -211,6 +211,25 @@ class StripeWebhookController extends Controller
     }
 
     /**
+     * Helper to get the latest AgencySubscription record by subscription_id and invoice.
+     */
+    /**
+     * Retrieve the most recent AgencySubscription by Stripe subscription object or ID.
+     *
+     * @param  mixed  $subscription  Stripe subscription object or string ID
+     * @return AgencySubscription|null
+     */
+    protected function getLatestAgencySubscription($subscription)
+    {
+        if($subscription?->id){
+            return AgencySubscription::where('subscription_id', $subscription->id)
+                ->orderByDesc('id')
+                ->first();
+        }
+        return null;
+    }
+
+    /**
      * Update AgencySubscription when a Stripe subscription is updated.
      */
     protected function handleSubscriptionUpdated($subscription)
@@ -242,10 +261,10 @@ class StripeWebhookController extends Controller
                 }
             }
 
-            AgencySubscription::where([
-                'subscription_id' => $subscription->id,
-                'invoice' => $subscription->latest_invoice
-            ])->update($updateData);
+            $agencySubscription = $this->getLatestAgencySubscription($subscription);
+            if ($agencySubscription) {
+                $agencySubscription->update($updateData);
+            }
 
         } catch (\Exception $e) {
             Log::error('Subscription updated error', [
@@ -266,14 +285,14 @@ class StripeWebhookController extends Controller
                 return;
             }
 
-            AgencySubscription::where([
-                'subscription_id' => $subscription->id,
-                'invoice' => $subscription->latest_invoice
-            ])->update([
-                'status' => PaymentStatusType::DELETED,
-                'is_canceled' => true,
-                'expires_at' => now(),
-            ]);
+            $agencySubscription = $this->getLatestAgencySubscription($subscription);
+            if ($agencySubscription) {
+                $agencySubscription->update([
+                    'status' => PaymentStatusType::DELETED,
+                    'is_canceled' => true,
+                    'expires_at' => now(),
+                ]);
+            }
         } catch (\Exception $e) {
             Log::error('Subscription deleted error', [
                 'error' => $e->getMessage(),
@@ -293,13 +312,13 @@ class StripeWebhookController extends Controller
                 return;
             }
 
-            AgencySubscription::where([
-                'subscription_id' => $subscription->id,
-                'invoice' => $subscription->latest_invoice
-            ])->update([
-                'status' => PaymentStatusType::PAUSED,
-                'expires_at' => Carbon::createFromTimestamp($subscription->current_period_end),
-            ]);
+            $agencySubscription = $this->getLatestAgencySubscription($subscription);
+            if ($agencySubscription) {
+                $agencySubscription->update([
+                    'status' => PaymentStatusType::PAUSED,
+                    'expires_at' => Carbon::createFromTimestamp($subscription->current_period_end),
+                ]);
+            }
         } catch (\Exception $e) {
             Log::error('Subscription paused error', [
                 'error' => $e->getMessage(),
@@ -319,13 +338,13 @@ class StripeWebhookController extends Controller
                 return;
             }
 
-            AgencySubscription::where([
-                'subscription_id' => $subscription->id,
-                'invoice' => $subscription->latest_invoice
-            ])->update([
-                'status' => PaymentStatusType::RESUMED,
-                'expires_at' => Carbon::createFromTimestamp($subscription->current_period_end),
-            ]);
+            $agencySubscription = $this->getLatestAgencySubscription($subscription);
+            if ($agencySubscription) {
+                $agencySubscription->update([
+                    'status' => PaymentStatusType::RESUMED,
+                    'expires_at' => Carbon::createFromTimestamp($subscription->current_period_end),
+                ]);
+            }
         } catch (\Exception $e) {
             Log::error('Subscription resumed error', [
                 'error' => $e->getMessage(),
@@ -345,14 +364,14 @@ class StripeWebhookController extends Controller
                 return;
             }
 
-            AgencySubscription::where([
-                'subscription_id' => $subscription->id,
-                'invoice' => $subscription->latest_invoice
-            ])->update([
-                'status' => PaymentStatusType::CANCELED,
-                'is_canceled' => true,
-                'expires_at' => Carbon::createFromTimestamp($subscription->cancel_at),
-            ]);
+            $agencySubscription = $this->getLatestAgencySubscription($subscription);
+            if ($agencySubscription) {
+                $agencySubscription->update([
+                    'status' => PaymentStatusType::CANCELED,
+                    'is_canceled' => true,
+                    'expires_at' => Carbon::createFromTimestamp($subscription->cancel_at),
+                ]);
+            }
         } catch (\Exception $e) {
             Log::error('Subscription schedule canceled error', [
                 'error' => $e->getMessage(),
@@ -372,14 +391,14 @@ class StripeWebhookController extends Controller
                 return;
             }
 
-            AgencySubscription::where([
-                'subscription_id' => $refund->id,
-                'invoice' => $refund->latest_invoice
-            ])->update([
-                'status' => PaymentStatusType::REFUNDED,
-                'is_canceled' => true,
-                'expires_at' => Carbon::createFromTimestamp($refund->created),
-            ]);
+            $agencySubscription = $this->getLatestAgencySubscription($refund);
+            if ($agencySubscription) {
+                $agencySubscription->update([
+                    'status' => PaymentStatusType::REFUNDED,
+                    'is_canceled' => true,
+                    'expires_at' => Carbon::createFromTimestamp($refund->created),
+                ]);
+            }
         } catch (\Exception $e) {
             Log::error('Refund updated error', [
                 'error' => $e->getMessage(),
