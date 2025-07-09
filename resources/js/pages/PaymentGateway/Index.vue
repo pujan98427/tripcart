@@ -109,7 +109,7 @@ const supportedCountries = {
   revolut: {
     countries: ['United Kingdom','United States', 'Netherlands', ' New Zealand', 'Norway', 'Poland', 'Portugal', 'Romania and 20+ Countries'],
     total: 27,
-    link: 'https://help.revolut.com/en-US/business/help/setting-up-an-account/is-my-business-eli[…]of-residence-is-eligible-to-open-a-revolut-business-account/',
+    link: 'https://help.revolut.com/en-US/business/help/setting-up-an-account/is-my-business-eligible/what-country-of-residence-is-eligible-to-open-a-revolut-business-account/',
   },
   xendit: {
     countries: ['Indonesia', 'Philippines', 'Malaysia', 'Thailand', 'Vietnam','Singapore'],
