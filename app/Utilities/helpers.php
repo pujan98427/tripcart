@@ -33,6 +33,7 @@ use App\Services\Redis\Agency\RedisService as AgencyRedisService;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Generate the throttle key.
@@ -442,11 +443,13 @@ if (!function_exists('planUsagesMapper')) {
             $storage_used_unit = 'Bytes';
         }
         $bookingLink = false;
-        if (PaymentGateway::with('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->exists()) {
-            $gatewayStatus = PaymentGateway::with('label')->whereHas('label')->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)->first();
-            if ($gatewayStatus) {
-                $bookingLink = (bool) $gatewayStatus->label->is_active && (bool)$customBookingLink;
-            }
+        $gatewayStatus = PaymentGateway::with('label')
+            ->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)
+            ->whereHas('label')
+            ->first();
+            
+        if ($gatewayStatus) {
+            $bookingLink = (bool) $gatewayStatus->label->is_active && (bool)$customBookingLink;
         }
         return [
             'storage_space' => $storage_space,
@@ -632,7 +635,7 @@ if (!function_exists('agency')) {
             if (!$agency) {
                 $agency = Agency::filterByDomain()->first();
                 if ($agency) {
-                    $cacheService->updateCache(Agency::filterByDomain()->first());
+                    $cacheService->updateCache($agency);
                     $agency = $redisService->get('agency');
                 }
             }
@@ -968,31 +971,45 @@ if (!function_exists('setGeoLocation')) {
     function setGeoLocation()
     {
         $ip = request()->ip();
-        if($ip == '127.0.0.1' || $ip == '::1'){
-            $ip = '';
+
+        // fallback for localhost
+        if ($ip == '127.0.0.1' || $ip == '::1') {
+            $ip = '8.8.8.8'; // fallback IP for testing
         }
-        $response = Http::get('https://api.country.is/' . $ip);
+
+        $response = Http::get('https://ipwhois.app/json/' . $ip);
+
         if ($response->successful()) {
             $currencyInfo = null;
             $data = $response->json();
             $redisService = new ClientRedisService;
-            if (isset($data['country'])) {
+
+            if (isset($data['country_code'])) {
                 $currencies = $redisService->get('currencies');
+
                 if (!$currencies) {
                     $currencyCacheService = new CurrencyCacheService;
                     $currencyCacheService->updateCache('Currency');
                     $currencies = $redisService->get('currencies');
                 }
-                $country = Country::where('iso2', $data['country'])->first();
-                $currencyInfo = collect($currencies)->firstWhere('code', $country->currency);
+
+                $country = Country::where('iso2', $data['country_code'])->first();
+
+                if ($country) {
+                    $currencyInfo = collect($currencies)->firstWhere('code', $country->currency);
+                }
             }
-            $selectedCurrencyKey = sessionID()."-selected-currency";
+
+            $selectedCurrencyKey = sessionID() . "-selected-currency";
             $redisService->set($selectedCurrencyKey, $currencyInfo);
+
             return true;
         }
+
         return false;
     }
 }
+
 
 /**
  * Format the given amount according to the agency's currency settings.
@@ -1483,5 +1500,21 @@ if (!function_exists('sessionID')) {
     function sessionID()
     {
         return session()->getId();
+    }
+}
+
+if (!function_exists('getClientCacheValue')) {
+    function getClientCacheValue($key = '')
+    {
+        $redisService = new ClientRedisService();
+        return $key ? $redisService->get($key) : null;
+    }
+}
+
+if (!function_exists('getAgencyCacheValue')) {
+    function getAgencyCacheValue($key = '')
+    {
+        $redisService = new AgencyRedisService();
+        return $key ? $redisService->get($key) : null;
     }
 }

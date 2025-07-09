@@ -124,7 +124,8 @@ class TestEmailFormatService
         $headerText = null;
         $redirectionLink = 'https://tripcart.com';
         $user_name = $user?->first_name . ' ' . $user?->last_name;
-        $agency = Agency::where('user_id', $user->id)->first();
+//        $agency = Agency::where('user_id', $user->id)->first();
+        $agency = userAgency();
         $headerText = $agency->title;
         $redirectionLink = domainToFullURL($agency->custom_domain ?? $agency->sub_domain);
         $sender_information = [
@@ -139,11 +140,11 @@ class TestEmailFormatService
             'header_text' => $headerText,
             'redirection_link' => $redirectionLink,
         ];
-        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
+        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('agency_id', $agency->id)->first();
         if ($userIntegration && $userIntegration->integration_type == 'other') {
             $smtpConfig = $user->smtp;
             $sender_information['sender_address'] = $userIntegration->sender_email;
-            
+
             $encryption = strtolower($smtpConfig->encryption ?? '');
             $isSsl = $encryption === 'ssl';
             $port = isset($smtpConfig->port) ? intval($smtpConfig->port) : ($isSsl ? 465 : 587);
@@ -155,7 +156,6 @@ class TestEmailFormatService
             $smtpTransport->setUsername($smtpConfig->username);
             $smtpTransport->setPassword($smtpConfig->password);
         }else{
-            // throw new \Exception("Other smtp integration not found");
             $mail_config = config('travel-sass.secondary_smtp_config');
             $sender_information['sender_address'] = $mail_config['from_address'];
             $encryption = strtolower($mail_config['encryption'] ?? '');

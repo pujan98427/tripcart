@@ -21,6 +21,7 @@ class GlobalTripInfoResource extends JsonResource
             'order' => $this->order,
             'icon' => $this->icon,
             'status' => $this->status ? true : false,
+            'show_in_trip_list' => $this->show_in_trip_list,
         ];
     }
 }

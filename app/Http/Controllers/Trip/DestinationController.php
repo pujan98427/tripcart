@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\CacheService\TripDestinationCacheService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\DestinationRequest;
 use App\Http\Resources\Trip\DestinationResource;
@@ -13,6 +14,7 @@ use App\Repositories\DestinationRepository;
 use App\Response\ApiResponse;
 use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\GalleryService;
+use App\Services\Navigations\ContentRouteUpdateService;
 use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -44,6 +46,7 @@ class DestinationController extends Controller
 
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $destination->id, TripDestination::class);
+            app(TripDestinationCacheService::class)->updateCache($destination);
         }
         $this->redisService->flushAll('homepage-destination-list');
         return ApiResponse::success([
@@ -76,26 +79,19 @@ class DestinationController extends Controller
         $validatedData['agency_id'] = $agency->id;
         $destination                = TripDestination::whereSlug($slug)->where('agency_id', $agency->id)->first();
 
-        // Create redirection if the slug is changed
-        if ($destination && $destination->slug != $validatedData['slug']) {
-            $seo = userAgency()->seo;
-
-            BulkImportRedirectionService::addNewRediretcion($destination->slug, $validatedData['slug'], $seo->destination);
-            //check in menu table if the menu is using the old slug and update it
-            $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
-            $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug','like' ,"%$destination->slug%")->get();
-            foreach ($navigationMenu as $menu) {
-                $menu->initial_slug = "/destination".'/'.$validatedData['slug'];
-                $menu->save();
-            }
+        // Create redirection if the slug is changed and update menu if slug or name is changed
+        if ($destination && ($destination->slug !== $validatedData['slug'] || $destination->name !== $validatedData['name'])) {
+            ContentRouteUpdateService::handle($destination, $validatedData, 'destination', 'destination');
         }
 
         if ($request->filled('gallery_id') && ($request->gallery_id != $destination->galleries->first()?->id)) {
             GalleryService::removeAllGalleryAssociations($destination->id, TripDestination::class);
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $destination->id, 'galleryable_type' => TripDestination::class]);
         }
-
         $destination->update($validatedData);
+        if (!$destination->wasChanged()){
+            app(TripDestinationCacheService::class)->updateCache($destination);
+        }
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 

@@ -201,8 +201,13 @@ class BookingController extends Controller
             if(!$isStatusChanged){
                 $booking->amount     = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
             }
-            $booking->starts_at  = Carbon::parse($request["booking"]["date"]["start"]);
-            $booking->ends_at    = Carbon::parse($request["booking"]["date"]["end"]);
+            // update date only if its changed
+            if(Carbon::hasFormat($request["booking"]["date"]["start"], 'Y-m-d')){
+                $booking->starts_at  = Carbon::createFromFormat('Y-m-d', $request["booking"]["date"]["start"])->format('Y-m-d H:i:s');
+            }
+            if(Carbon::hasFormat($request["booking"]["date"]["end"], 'Y-m-d')){
+                $booking->ends_at    = Carbon::createFromFormat('Y-m-d', $request["booking"]["date"]["end"])->format('Y-m-d H:i:s');
+            }
             $booking->note       = $request["booking"]["note"] ?? "";
             $booking->save();
 

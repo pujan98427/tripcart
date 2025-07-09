@@ -2,6 +2,7 @@
 import Input from "@/components/Input.vue";
 import Subdued from "@/components/Subdued.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
+import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
 import { ref, onMounted, onUnmounted } from 'vue';
 import { getCustomBookingLink, updateCustomBookingLink } from '@/services/trip';
 import { useRoute } from 'vue-router';
@@ -25,6 +26,13 @@ const openInNewTab = ref(true);
 const htmlCode = ref('');
 const loading = ref(true);
 const authStore = useAuthStore();
+
+// Define options for radio button group
+const bookingLinkTypeOptions = [
+    { id: 'external_link', value: 'external_link', label: 'External Link' },
+    { id: 'custom_html', value: 'custom_html', label: 'Custom HTML' }
+];
+
 // Fetch existing data
 const fetchBookingLink = async () => {
     try {
@@ -96,12 +104,12 @@ onUnmounted(() => {
 });
 
 // Watch for changes and emit events
-// const handleInputChange = () => {
-//     emitEvent('tripChangeEventHandler', {
-//         component: 'CustomBookingLink',
-//         is_updated: true
-//     });
-// };
+const handleInputChange = () => {
+    emitEvent('tripChangeEventHandler', {
+        component: 'CustomBookingLink',
+        is_updated: true
+    });
+};
 </script>
 <template>
     <div class="relative">
@@ -148,42 +156,11 @@ onUnmounted(() => {
                     >
                 </div>
                 <div class="flex-1 max-w-[500px]">
-                    <fieldset
-                        class="mt-4 p-1 rounded flex items-center bg-base-20 space-x-1"
-                    >
-                        <span class="block flex-1">
-                            <input
-                            id="external_link"
-                            v-model="bookingLinkType"
-                            class="hidden peer"
-                                type="radio"
-                                name="booking_link_type"
-                                value="external_link"
-                            />
-                            <label
-                            for="external_link"
-                                class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                            >
-                                External Link
-                            </label>
-                        </span>
-                        <span class="block flex-1">
-                            <input
-                            id="custom_html"
-                            v-model="bookingLinkType"
-                            class="hidden peer"
-                                type="radio"
-                                name="booking_link_type"
-                                value="custom_html"
-                            />
-                            <label
-                            for="custom_html"
-                                class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                            >
-                                Custom HTML
-                            </label>
-                        </span>
-                    </fieldset>
+                    <RadioButtonGroup 
+                        v-model="bookingLinkType" 
+                        :options="bookingLinkTypeOptions" 
+                        name="booking_link_type"
+                    />
                 </div>
                 </div>
              

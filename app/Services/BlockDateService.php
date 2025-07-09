@@ -22,21 +22,18 @@ class BlockDateService
 
         $tripDuration = $trip->duration_value_day;
 
-        // Fetch global block dates for the current agency
-        $globalBlockDates = BlockDate::select(['start_date', 'end_date', 'repeat_every_year'])
-            ->where('agency_id', $agency->id)
-            ->where('is_global', true)
-            ->get();
+        // Fetch block dates for the current agency and trip
 
-        // Fetch trip-specific block dates for the current agency and trip
-        $tripBlockDates = BlockDate::select(['start_date', 'end_date', 'repeat_every_year'])
+        $blockDates = BlockDate::select(['start_date', 'end_date', 'repeat_every_year'])
             ->where('agency_id', $agency->id)
-            ->where('trip_id', $trip->id)
-            ->where('is_global', false)
+            ->where(function ($query) use ($trip) {
+                $query->where('is_global', true)
+                    ->orWhere(function ($q) use ($trip) {
+                        $q->where('is_global', false)
+                            ->where('trip_id', $trip->id);
+                    });
+            })
             ->get();
-
-        // Combine global and trip-specific block dates into a single collection
-        $blockDates = collect($globalBlockDates)->merge($tripBlockDates);
 
         // Iterate over each expanded date and filter out dates that fall within the block dates
         foreach ($expandedDates as $expandedDate) {

@@ -19,6 +19,7 @@ import { usePackageStore } from "@/store/usePackageStore.js";
 import AddSvg from "@/svgs/AddSvg.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import { debounce } from "lodash";
+import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
 
 const toast = createToaster();
 const packageStore = usePackageStore();
@@ -362,7 +363,7 @@ function updateDiscounts(
 
     // Handle first discount case
     if (discountIndex === 0) {
-        pricing.value[pricingIndex].discounts[discountIndex].min = 1;
+        pricing.value[pricingIndex].discounts[discountIndex].min = (pricing.value[pricingIndex].minPax ?? 1);
 
         if (pricing.value[pricingIndex].discounts.length === 1) {
             addNewDiscount();
@@ -674,7 +675,7 @@ defineExpose({
                                                     >Set the minimum and maximum
                                                     number of participants
                                                     required to book this tour.
-                                                    If there’s no minimum
+                                                    If there's no minimum
                                                     needed, just leave the
                                                     fields blank or enter
                                                     0.</ToolTip
@@ -774,7 +775,7 @@ defineExpose({
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                        class="basis-[280px] w-full inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             class="text-sm font-semibold text-base-100"
@@ -782,57 +783,25 @@ defineExpose({
                                             >Group Options</label
                                         >
                                     </div>
-                                    <div class="flex-1 max-w-[500px]">
-                                        <fieldset
-                                            class="mt-4 p-1 rounded flex items-center bg-base-20 space-x-1"
-                                        >
-                                            <span class="block flex-1">
-                                                <input
-                                                    :id="`group_discount_type_${price.for}_group_range_discount`"
-                                                    :name="`group_discount_type_${price.for}`"
-                                                    class="hidden peer"
-                                                    type="radio"
-                                                    value="group_range_discount"
-                                                    v-model="
-                                                        price.groupDiscountType
-                                                    "
-                                                    @update:model-value="
-                                                        populateDiscountField(
-                                                            index,
-                                                        )
-                                                    "
-                                                />
-                                                <label
-                                                    :for="`group_discount_type_${price.for}_group_range_discount`"
-                                                    class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                                >
-                                                    Group Discount
-                                                </label>
-                                            </span>
-                                            <span class="block flex-1">
-                                                <input
-                                                    :id="`group_discount_type_${price.for}_group_size_discount`"
-                                                    :name="`group_discount_type_${price.for}`"
-                                                    class="hidden peer"
-                                                    type="radio"
-                                                    value="group_size_discount"
-                                                    v-model="
-                                                        price.groupDiscountType
-                                                    "
-                                                    @update:model-value="
-                                                        populateDiscountField(
-                                                            index,
-                                                        )
-                                                    "
-                                                />
-                                                <label
-                                                    :for="`group_discount_type_${price.for}_group_size_discount`"
-                                                    class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                                >
-                                                    Group Size
-                                                </label>
-                                            </span>
-                                        </fieldset>
+                                    <div class="flex-1 max-w-[332px]">
+                                        <RadioButtonGroup
+                                            v-model="price.groupDiscountType"
+                                            :options="[
+                                                { 
+                                                    id: `group_discount_type_${price.for}_group_range_discount`,
+                                                    value: 'group_range_discount',
+                                                    label: 'Group Discount'
+                                                },
+                                                { 
+                                                    id: `group_discount_type_${price.for}_group_size_discount`,
+                                                    value: 'group_size_discount',
+                                                    label: 'Group Size'
+                                                }
+                                            ]"
+                                            :name="`group_discount_type_${price.for}`"
+                                            class="mt-4"
+                                            @update:model-value="populateDiscountField(index)"
+                                        />
                                     </div>
                                 </div>
                                 <!-- field  -->

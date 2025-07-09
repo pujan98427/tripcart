@@ -9,7 +9,7 @@ import Marker from "@editorjs/marker";
 import Alert from "editorjs-alert";
 import Iframe from "@hammaadhrasheedh/editorjs-iframe";
 import EditorJsCustomList from "../editorjs/CustomEditorList";
-
+import Underline from '@editorjs/underline';
 export const editorTools = {
     header: {
         class: Header,
@@ -73,6 +73,7 @@ export const editorTools = {
         },
     },
     iframe: Iframe,
+    underline: Underline
 };
 
 export const getAllTools = (filterArr = ["list"]) => {

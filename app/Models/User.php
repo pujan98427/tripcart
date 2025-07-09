@@ -232,4 +232,9 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(UserAgency::class);
     }
+
+    public function posts(): HasMany
+    {
+        return $this->hasMany(Post::class, 'author_id', 'id');
+    }
 }

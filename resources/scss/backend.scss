@@ -1,8 +1,12 @@
 @use "./font/font";
 @use "./country-flag";
+html{
+    overflow-y:scroll;
+}
 body {
     @apply bg-white font-normal text-base-100;
     font-family: var(--tripCart-fontFamily, "Inter", "sans-serif");
+    scrollbar-gutter: stable;
 }
 .break-word {
     word-break: break-word;

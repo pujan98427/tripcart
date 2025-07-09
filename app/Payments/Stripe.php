@@ -162,9 +162,7 @@ class Stripe extends Payment
         $enabledTypes = [];
         $stripeMethods = StripeMethods::where('agency_id', agency('id'))->first()?->types??[];
         if(empty($stripeMethods)){
-            $stripeMethods = ['card', 'link'];
-        }else{
-            $stripeMethods = array_unique(array_merge(['card', 'link'], $stripeMethods));
+            $stripeMethods = ['card'];
         }
         foreach ($paymentMethodCurrencyMap as $type => $currencies) {
             if ((in_array('*', $currencies) || in_array($currencyLower, $currencies)) && in_array($type, $stripeMethods)) {

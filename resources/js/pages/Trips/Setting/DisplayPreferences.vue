@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from "vue";
 import { getDisplayPreferences, saveDisplayPreferences } from "@/services/trip";
+import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
 
 const submitting = ref(false);
 
@@ -22,6 +23,17 @@ const emit = defineEmits(["update:roundOffDiscount", "update:itineraryToggle"]);
 // Initialize with the prop values or defaults
 const roundOffDiscount = ref(props.roundOffDiscount !== undefined ? Number(props.roundOffDiscount) : 1);
 const itineraryToggle = ref(props.itineraryToggle !== undefined ? Number(props.itineraryToggle) : 0);
+
+// Define options for radio button groups
+const discountOptions = [
+    { id: "roundoff_discount_true", value: 1, label: "Roundoff" },
+    { id: "roundoff_discount_false", value: 0, label: "Without RoundOff" }
+];
+
+const itineraryOptions = [
+    { id: "itinerary_collapsed", value: 0, label: "Collapsed" },
+    { id: "itinerary_expanded", value: 1, label: "Expanded" }
+];
 
 // Update local values when props change
 watch(() => props.roundOffDiscount, (newValue) => {
@@ -147,42 +159,11 @@ defineExpose({
                 </label>
             </div>
             <div class="basis-1/2">
-                <fieldset
-                    class="p-1 rounded flex items-center bg-base-20 space-x-1"
-                >
-                    <span class="block flex-1">
-                        <input
-                            id="roundoff_discount_true"
-                            v-model="roundOffDiscount"
-                            name="roundoff_discount"
-                            class="hidden peer"
-                            type="radio"
-                            :value="1"
-                        />
-                        <label
-                            for="roundoff_discount_true"
-                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                        >
-                            Roundoff
-                        </label>
-                    </span>
-                    <span class="block flex-1">
-                        <input
-                            id="roundoff_discount_false"
-                            v-model="roundOffDiscount"
-                            name="roundoff_discount"
-                            class="hidden peer"
-                            type="radio"
-                            :value="0"
-                        />
-                        <label
-                            for="roundoff_discount_false"
-                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                        >
-                            Without RoundOff
-                        </label>
-                    </span>
-                </fieldset>
+                <RadioButtonGroup
+                    v-model="roundOffDiscount"
+                    :options="discountOptions"
+                    name="roundoff_discount"
+                />
             </div>
         </div>
         <div class="flex md:items-center flex-col tablet-md:flex-row gap-4">
@@ -195,50 +176,12 @@ defineExpose({
                 </label>
             </div>
             <div class="basis-1/2">
-                <fieldset
-                    class="p-1 rounded flex items-center bg-base-20 space-x-1"
-                >
-                    <span class="block flex-1">
-                        <input
-                            id="itinerary_collapsed"
-                            v-model="itineraryToggle"
-                            name="itinerary-toggle"
-                            class="hidden peer"
-                            type="radio"
-                            :value="0"
-                        />
-                        <label
-                            for="itinerary_collapsed"
-                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                        >
-                            Collapsed
-                        </label>
-                    </span>
-                    <span class="block flex-1">
-                        <input
-                            id="itinerary_expanded"
-                            v-model="itineraryToggle"
-                            name="itinerary-toggle"
-                            class="hidden peer"
-                            type="radio"
-                            :value="1"
-                        />
-                        <label
-                            for="itinerary_expanded"
-                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                        >
-                            Expanded
-                        </label>
-                    </span>
-                </fieldset>
+                <RadioButtonGroup
+                    v-model="itineraryToggle"
+                    :options="itineraryOptions"
+                    name="itinerary-toggle"
+                />
             </div>
         </div>
     </div>
-    <!-- <div class="border-t border-base-30"></div>
-    <Button type="submit" classes="py-[11px] px-6" @click="saveDisplayPreferences">
-        <spinner-svg1
-            v-if="submitting"
-            class="inline-block mr-2 mb-1"
-        />Save
-    </Button> -->
 </template>

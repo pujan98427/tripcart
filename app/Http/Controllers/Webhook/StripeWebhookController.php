@@ -5,23 +5,90 @@ namespace App\Http\Controllers\Webhook;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use App\Enums\PaymentStatusType;
+use App\Models\AgencySubscription;
 use App\Models\CustomPayment\CustomPayment;
 use App\Models\Payment;
+use App\Enums\PaymentStatusType;
+use App\Models\Agency;
+use App\Models\UserPaymentGatewayCredential;
+use Carbon\Carbon;
 use Stripe\Webhook;
+use Illuminate\Support\Facades\Crypt;
 
 class StripeWebhookController extends Controller
 {
     public function handle(Request $request)
     {
-        Log::info('Received Stripe webhook request', [
-            'headers' => $request->headers->all(),
-            'body' => $request->getContent(),
-        ]);
-
         $payload = $request->getContent();
         $sigHeader = $request->header('Stripe-Signature');
-        $secret = config('services.stripe.webhook_secret');
+        $webhookUrl = parse_url($request->fullUrl(), PHP_URL_HOST);
+        $appUrl = parse_url(config('app.url'), PHP_URL_HOST);
+        $decodedPayload = json_decode($payload, true);
+        $eventType = $decodedPayload['type'] ?? null;
+
+        $handlers = [
+            'payment_intent.succeeded'           => 'handleSucceeded',
+            'payment_intent.processing'          => 'handleProcessing',
+            'payment_intent.payment_failed'      => 'handleFailed',
+            'payment_intent.canceled'            => 'handleFailed',
+            'checkout.session.completed'         => 'handleCheckoutSession',
+            'customer.subscription.updated'      => 'handleSubscriptionUpdated',
+            'customer.subscription.deleted'      => 'handleSubscriptionDeleted',
+            'customer.subscription.paused'       => 'handleSubscriptionPaused',
+            'customer.subscription.resumed'      => 'handleSubscriptionResumed',
+            'subscription_schedule.canceled'     => 'handleSubscriptionScheduleCanceled',
+            'refund.updated'                     => 'handleRefundUpdated',
+        ];
+
+        if (!isset($handlers[$eventType])) {
+            Log::error("Unsupported Stripe event type: $eventType", ['payload' => $payload]);
+            return response("This Stripe event ($eventType) type is not supported.", 400);
+        }
+
+        $subscriptionEvents = [
+            'customer.subscription.updated',
+            'customer.subscription.deleted',
+            'customer.subscription.paused',
+            'customer.subscription.resumed',
+            'subscription_schedule.canceled',
+            'refund.updated'
+        ];
+
+        if (in_array($eventType, $subscriptionEvents)) {
+            $secret = config('services.stripe.webhook_secret');
+        } else {
+            $secret = null;
+            if ($webhookUrl !== $appUrl) {
+                $parts = explode('.', $webhookUrl);
+                $agency = null;
+                if (count($parts) >= 2) {
+                    $agency = Agency::where('domain', $parts[0])->first();
+                } else {
+                    $agency = Agency::where('custom_domain', 'like', "%$webhookUrl%")->first();
+                }
+                if ($agency) {
+                    $userPaymentGatewayCredential = UserPaymentGatewayCredential::where('agency_id', $agency->id)
+                        ->whereHas('paymentGatewayCredentialField', function ($query) {
+                            $query->where('field_name', 'webhooksSigningSecret');
+                        })->first();
+                    if ($userPaymentGatewayCredential && $userPaymentGatewayCredential->value) {
+                        $secret = Crypt::decryptString($userPaymentGatewayCredential->value);
+                    } else {
+                        Log::error('Stripe webhook signature is not configured', [
+                            'agency' => $agency->title,
+                            'webhook_url' => $webhookUrl,
+                        ]);
+                        return response('Stripe webhook signature is not configured', 400);
+                    }
+                } else {
+                    Log::error('Stripe webhook signature verification failed', [
+                        'webhook_url' => $webhookUrl,
+                        'error' => 'Agency not found'
+                    ]);
+                    return response('Stripe webhook signature verification failed', 400);
+                }
+            }
+        }
 
         try {
             $event = Webhook::constructEvent($payload, $sigHeader, $secret);
@@ -35,35 +102,26 @@ class StripeWebhookController extends Controller
         $type = $event->type ?? null;
         $object = $event->data->object ?? null;
 
-        switch ($type) {
-            case 'payment_intent.succeeded':
-                $this->handleSucceeded($object);
-                break;
-            case 'payment_intent.processing':
-                $this->handleProcessing($object);
-                break;
-            case 'payment_intent.payment_failed':
-                $this->handleFailed($object);
-                break;
-            case 'checkout.session.completed':
-                $this->handleCheckoutSession($object);
-                break;
-            default:
-                Log::info('Unhandled Stripe webhook event type received', [
-                    'event_type' => $type,
-                ]);
-                break;
+        if (isset($handlers[$type])) {
+            Log::info("Stripe webhook event type received: $type, processing...", [
+                'webhook_url' => $webhookUrl,
+                'event' => $object
+            ]);
+            $this->{$handlers[$type]}($object);
+            Log::info("Stripe webhook event type received: $type, processed successfully");
+        } else {
+            Log::info("Unhandled Stripe webhook event type received: $type, skipping...", [
+                'webhook_url' => $webhookUrl,
+                'event' => $object
+            ]);
         }
 
-        Log::info('Stripe webhook processed successfully', [
-            'event_type' => $type,
-        ]);
         return response('Webhook received', 200);
     }
 
     protected function handleSucceeded($intent)
     {
-        if (!$intent || !isset($intent->id)) {
+        if (empty($intent?->id)) {
             Log::warning('handleSucceeded called with invalid intent', ['intent' => $intent]);
             return;
         }
@@ -74,7 +132,7 @@ class StripeWebhookController extends Controller
 
     protected function handleProcessing($intent)
     {
-        if (!$intent || !isset($intent->id)) {
+        if (empty($intent?->id)) {
             Log::warning('handleProcessing called with invalid intent', ['intent' => $intent]);
             return;
         }
@@ -85,7 +143,7 @@ class StripeWebhookController extends Controller
 
     protected function handleFailed($intent)
     {
-        if (!$intent || !isset($intent->id)) {
+        if (empty($intent?->id)) {
             Log::warning('handleFailed called with invalid intent', ['intent' => $intent]);
             return;
         }
@@ -96,7 +154,7 @@ class StripeWebhookController extends Controller
 
     protected function handleCheckoutSession($session)
     {
-        if (!$session) {
+        if (empty($session)) {
             Log::warning('handleCheckoutSession called with invalid session', ['session' => $session]);
             return;
         }
@@ -149,6 +207,184 @@ class StripeWebhookController extends Controller
         if ($customPayment) {
             $customPayment->status = $status;
             $customPayment->save();
+        }
+    }
+
+    /**
+     * Update AgencySubscription when a Stripe subscription is updated.
+     */
+    protected function handleSubscriptionUpdated($subscription)
+    {
+        try {
+            if (empty($subscription?->id) || empty($subscription?->latest_invoice) || empty($subscription?->current_period_end)) {
+                Log::warning('handleSubscriptionUpdated: Missing subscription data', ['subscription' => $subscription]);
+                return;
+            }
+
+            $updateData = [
+                'expires_at' => Carbon::createFromTimestamp($subscription->current_period_end),
+            ];
+
+            if (isset($subscription->status)) {
+                $statusMap = [
+                    'active'      => PaymentStatusType::COMPLETED,
+                    'past_due'    => PaymentStatusType::PENDING,
+                    'unpaid'      => PaymentStatusType::PENDING,
+                    'canceled'    => PaymentStatusType::CANCELED,
+                    'paused'      => PaymentStatusType::PAUSED,
+                    'incomplete'  => PaymentStatusType::PENDING,
+                ];
+                if (isset($statusMap[$subscription->status])) {
+                    $updateData['status'] = $statusMap[$subscription->status];
+                }
+                if ($subscription->status === 'canceled') {
+                    $updateData['is_canceled'] = true;
+                }
+            }
+
+            AgencySubscription::where([
+                'subscription_id' => $subscription->id,
+                'invoice' => $subscription->latest_invoice
+            ])->update($updateData);
+
+        } catch (\Exception $e) {
+            Log::error('Subscription updated error', [
+                'error' => $e->getMessage(),
+                'subscription' => $subscription
+            ]);
+        }
+    }
+
+    /**
+     * Mark AgencySubscription as expired and canceled when a Stripe subscription is deleted.
+     */
+    protected function handleSubscriptionDeleted($subscription)
+    {
+        try {
+            if (empty($subscription?->id) || empty($subscription?->latest_invoice) || empty($subscription?->current_period_end)) {
+                Log::warning('handleSubscriptionDeleted: Missing subscription data', ['subscription' => $subscription]);
+                return;
+            }
+
+            AgencySubscription::where([
+                'subscription_id' => $subscription->id,
+                'invoice' => $subscription->latest_invoice
+            ])->update([
+                'status' => PaymentStatusType::DELETED,
+                'is_canceled' => true,
+                'expires_at' => now(),
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Subscription deleted error', [
+                'error' => $e->getMessage(),
+                'subscription' => $subscription
+            ]);
+        }
+    }
+
+    /**
+     * Mark AgencySubscription as paused.
+     */
+    protected function handleSubscriptionPaused($subscription)
+    {
+        try {
+            if (empty($subscription?->id) || empty($subscription?->latest_invoice) || empty($subscription?->current_period_end)) {
+                Log::warning('handleSubscriptionPaused: Missing subscription data', ['subscription' => $subscription]);
+                return;
+            }
+
+            AgencySubscription::where([
+                'subscription_id' => $subscription->id,
+                'invoice' => $subscription->latest_invoice
+            ])->update([
+                'status' => PaymentStatusType::PAUSED,
+                'expires_at' => Carbon::createFromTimestamp($subscription->current_period_end),
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Subscription paused error', [
+                'error' => $e->getMessage(),
+                'subscription' => $subscription
+            ]);
+        }
+    }
+
+    /**
+     * Mark AgencySubscription as resumed.
+     */
+    protected function handleSubscriptionResumed($subscription)
+    {
+        try {
+            if (empty($subscription?->id) || empty($subscription?->latest_invoice) || empty($subscription?->current_period_end)) {
+                Log::warning('handleSubscriptionResumed: Missing subscription data', ['subscription' => $subscription]);
+                return;
+            }
+
+            AgencySubscription::where([
+                'subscription_id' => $subscription->id,
+                'invoice' => $subscription->latest_invoice
+            ])->update([
+                'status' => PaymentStatusType::RESUMED,
+                'expires_at' => Carbon::createFromTimestamp($subscription->current_period_end),
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Subscription resumed error', [
+                'error' => $e->getMessage(),
+                'subscription' => $subscription
+            ]);
+        }
+    }
+
+    /**
+     * Mark AgencySubscription as canceled when a Stripe subscription schedule is canceled.
+     */
+    protected function handleSubscriptionScheduleCanceled($subscription)
+    {
+        try {
+            if (empty($subscription?->id) || empty($subscription?->latest_invoice) || empty($subscription?->cancel_at)) {
+                Log::warning('handleSubscriptionScheduleCanceled: Missing subscription data', ['subscription' => $subscription]);
+                return;
+            }
+
+            AgencySubscription::where([
+                'subscription_id' => $subscription->id,
+                'invoice' => $subscription->latest_invoice
+            ])->update([
+                'status' => PaymentStatusType::CANCELED,
+                'is_canceled' => true,
+                'expires_at' => Carbon::createFromTimestamp($subscription->cancel_at),
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Subscription schedule canceled error', [
+                'error' => $e->getMessage(),
+                'subscription' => $subscription
+            ]);
+        }
+    }
+
+    /**
+     * Mark AgencySubscription as refunded.
+     */
+    protected function handleRefundUpdated($refund)
+    {
+        try {
+            if (empty($refund?->id) || empty($refund?->latest_invoice) || empty($refund?->created)) {
+                Log::warning('handleRefundUpdated: Missing refund data', ['refund' => $refund]);
+                return;
+            }
+
+            AgencySubscription::where([
+                'subscription_id' => $refund->id,
+                'invoice' => $refund->latest_invoice
+            ])->update([
+                'status' => PaymentStatusType::REFUNDED,
+                'is_canceled' => true,
+                'expires_at' => Carbon::createFromTimestamp($refund->created),
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Refund updated error', [
+                'error' => $e->getMessage(),
+                'refund' => $refund
+            ]);
         }
     }
 }
