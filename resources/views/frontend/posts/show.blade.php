@@ -279,7 +279,7 @@
                                             src="{{ $post->featured_image }}"
                                         @endif
                                         width="100%"
-                                        class="rounded-t-2xl w-full h-full object-cover"
+                                        class="rounded-t-2xl size-full object-cover"
                                         alt="{{count($post->galleries) > 0 && $post->galleries[0] && $post->galleries[0]->alt_text ? $post->galleries[0]->alt_text : 'Related Posts Image'}}"
                                         srcset=""
                                     />
@@ -288,7 +288,7 @@
                                         loading="lazy"
                                         src="/images/blocks/blog/blog-2.jpg"
                                         alt="blog fallback image"
-                                        class="rounded-t-2xl fallback-img w-full h-full object-cover"
+                                        class="rounded-t-2xl fallback-img size-full object-cover"
                                     />
                                 @endif
                             </a>

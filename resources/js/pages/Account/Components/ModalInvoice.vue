@@ -47,7 +47,7 @@ async function getInvoice() {
 <template>
     <div class="fixed z-[9999] top-0 left-0 bottom-0 right-0">
         <div
-            class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-primary-900 opacity-30"
+            class="overlay absolute z-0 inset-0 bg-primary-900 opacity-30"
                @click="$emit('close')"
         ></div>
         <div

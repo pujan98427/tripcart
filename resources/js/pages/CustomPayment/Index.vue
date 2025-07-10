@@ -161,7 +161,7 @@ watch(
                         </div>
                         <div class="flex gap-2">
                             <SearchField
-                                class="max-w-[280px] w-full h-full"
+                                class="max-w-[280px] size-full"
                                 v-model="filters.searchKey"
                             />
                             <Button

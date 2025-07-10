@@ -172,7 +172,7 @@
                                     <div class="relative rounded-2xl float-left -mr-[100%] w-full !transform-none {{ $loop->index > 0 ? 'opacity-0' : '' }} transition-opacity duration-[600ms] ease-in-out motion-reduce:transition-none after:content-[''] after:absolute after:w-full after:bg-gradient-to-t after:from-black/40 to-transparent after:rounded-b-2xl after:h-[68px] after:bottom-0"
                                         {{ $loop->index < 1 ? 'data-te-carousel-active' : '' }} data-te-carousel-fade
                                         data-te-carousel-item>
-                                        <figure class="rounded-2xl pt-[100%] w-full h-full img-wrapper">
+                                        <figure class="rounded-2xl pt-[100%] size-full img-wrapper">
 
                                             @if ((\Agent::isMobile() && $loop->index > 0) || (\Agent::isDesktop() && $loop->index > 1))
                                                 <img loading="lazy" src="{{ $gallery['image'] }}"
@@ -255,7 +255,7 @@
                                                 data-te-slide-to="{{ $loop->index }}" data-te-carousel-active
                                                 aria-current="{{ $loop->index < 1 ? 'true' : 'false' }}"
                                                 aria-label="Slide {{ $loop->index + 1 }}">
-                                                <img loading="lazy" class="object-cover w-full h-full aspect-square"
+                                                <img loading="lazy" class="object-cover size-full aspect-square"
                                                     src="{{ $gallery['image'] }}"
                                                     alt="{{ $gallery['image_title'] ?? '' }}"
                                                     width="{{ $gallery['image_width'] }}"

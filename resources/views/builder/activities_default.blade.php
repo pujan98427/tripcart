@@ -48,7 +48,7 @@
                                 alt="{{ $activity->defaultImage->image->alt_text }}"
                                 width="{{ $activity->defaultImage->image->width }}"
                                 height="{{ $activity->defaultImage->image->height }}"
-                                class=" absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
+                                class=" absolute top-0 left-0 rounded-[150px] object-cover mx-auto size-full"
 
                             />
 

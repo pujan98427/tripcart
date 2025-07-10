@@ -492,7 +492,7 @@ watch(gallery_search, () => debounceFn(), { deep: true });
                                         />
                                         <label
                                             :for="image.id + '-' + key"
-                                            class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0"
+                                            class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute inset-0"
                                         ></label>
                                     </div>
                                     <div
@@ -508,7 +508,7 @@ watch(gallery_search, () => debounceFn(), { deep: true });
                                             class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden"
                                         >
                                             <div
-                                                class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
+                                                class="absolute top-0 left-0 size-full translate-x-2/4 rounded-lg translate-y-2/4"
                                             >
                                                 <img
                                                     :alt="image.alt_text"
