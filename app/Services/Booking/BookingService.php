@@ -40,6 +40,7 @@ class BookingService extends SetterService
         $verification->startProcess();
 
         [$generatedSubtotal, $generatedDiscount] = $verification->get();
+        dd($discount, $generatedDiscount, (float)$total - (float)$booking_fee, $generatedSubtotal);
         if ((float)$discount !== $generatedDiscount) {
             return false;
         }
@@ -224,7 +225,7 @@ class BookingService extends SetterService
                     'trip_price_category_id' => $tripPriceCategory->id ?? null
                 ]);
             }
-        }        
+        }
     }
 
     private static function duePaymentReminder(Booking $booking): void

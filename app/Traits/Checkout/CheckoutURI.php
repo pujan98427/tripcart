@@ -14,14 +14,21 @@ trait CheckoutURI
      * @param string $referrer
      * @return string
      */
-    public static function checkoutURIUsingStatic(string $url, string $tripSlug, string $dateSlug, string $on, string $referrer = 'self'): string
+    public static function checkoutURIUsingStatic(string $url, string $tripSlug, string $dateSlug, string $on, string $referrer = 'self', $counters = null, $pkg = null): string
     {
-        return $url . '/checkout?' . http_build_query([
-            'trip' => $tripSlug,
-            'reference' => $dateSlug,
-            'on' => $on,
-            'utm_referrer' => $referrer
-        ]);
+        $query = [
+                'trip' => $tripSlug,
+                'reference' => $dateSlug,
+                'on' => $on,
+                'utm_referrer' => $referrer,
+            ];
+            if ($counters !== null) {
+                $query['counters'] = $counters;
+            }
+            if ($pkg !== null) {
+                $query['pkg'] = $pkg;
+            }
+            return $url . '/checkout?' . http_build_query($query);
     }
 
     /**
@@ -39,8 +46,10 @@ trait CheckoutURI
         string $tripSlug,
         string $dateSlug,
         string $on,
-        string $referrer = 'self'
+        string $referrer = 'self',
+        string $counters = null,
+        string $pkg = null
     ): string {
-        return static::checkoutURIUsingStatic($url, $tripSlug, $dateSlug, $on, $referrer);
+        return static::checkoutURIUsingStatic($url, $tripSlug, $dateSlug, $on, $referrer, $counters, $pkg);
     }
 }
