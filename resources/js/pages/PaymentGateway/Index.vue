@@ -880,7 +880,7 @@ const copyToClipboard = async (text: string): Promise<void> => {
                             </div>
                             <div class="flex-1">
                                 <div class="relative flex gap-2">
-                                    <Input class="w-full flex-1 pr-10" :value="webhooksEndpointUrl" readonly />
+                                    <Input class="w-full flex-1 pr-10 text-base-40 bg-base-10" :value="webhooksEndpointUrl" readonly />
                                     <Button class="relative" primaryOutline="true" @click="copyToClipboard(webhooksEndpointUrl)">
                                         <CheckedSvg
                                             class="w-4 h-4 inline-block "
@@ -899,6 +899,7 @@ const copyToClipboard = async (text: string): Promise<void> => {
 
                                     </Button>
                                 </div>
+                                <p class="text-base-70 text-xs mt-2">View how to obtain   <a href="https://docs.tripcart.com/article/stripe-payment-gateway/#webhooks-signing-secret" target="_blank" class="text-primary-100">Webhooks Signing Secret </a> from Stripe.</p>
                             </div>
                         </div>
                     </template>
