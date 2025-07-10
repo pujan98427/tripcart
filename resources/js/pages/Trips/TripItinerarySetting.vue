@@ -613,7 +613,7 @@ const editorTools = getSelectedTools(["header", "list"]);
                                                 class="w-[82px] group h-[58px] mx-auto relative"
                                             >
                                                 <img
-                                                    class="rounded-md w-full h-full object-cover"
+                                                    class="rounded-md size-full object-cover"
                                                     :src="
                                                         selectedImage.thumbnail
                                                     "

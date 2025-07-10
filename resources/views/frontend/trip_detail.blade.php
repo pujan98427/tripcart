@@ -501,7 +501,7 @@
                     class="flex justify-center relative z-1 items-center h-full w-full"
                 >
                     <div
-                        class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
+                        class="overlay absolute z-0 inset-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
                         x-on:click="
                             modal = ! modal
                             removeOverflowHidden()
@@ -585,7 +585,7 @@
                     class="flex justify-center relative z-1 items-center h-full w-full p-4"
                 >
                     <div
-                        class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
+                        class="overlay absolute z-0 inset-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
                         x-on:click="
                             soldOutModal = ! soldOutModal
                             removeOverflowHidden()
@@ -668,7 +668,7 @@
                     class="flex justify-center relative z-1 items-center h-full w-full p-4"
                 >
                     <div
-                        class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
+                        class="overlay absolute z-0 inset-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
                         x-on:click="togglePackageDetail = !togglePackageDetail"
                     ></div>
 
@@ -722,7 +722,7 @@
                                                             data-te-carousel-item
                                                         >
                                                             <figure
-                                                                class="rounded-2xl pt-[100%] w-full h-full img-wrapper"
+                                                                class="rounded-2xl pt-[100%] size-full img-wrapper"
                                                             >
                                                                 @if ((\Agent::isMobile() && $loop->index > 0) || (\Agent::isDesktop() && $loop->index > 1))
                                                                     <img
@@ -840,7 +840,7 @@
                                                                 >
                                                                     <img
                                                                         loading="lazy"
-                                                                        class="object-cover w-full h-full aspect-square"
+                                                                        class="object-cover size-full aspect-square"
                                                                         src="{{ $gallery["image"] }}"
                                                                         alt="{{ $gallery["image_title"] ?? "" }}"
                                                                         width="{{ $gallery["image_width"] }}"

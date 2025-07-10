@@ -219,7 +219,7 @@ const handleStickyChange = (value) => {
                                     >
                                         <img
                                             :src="props.selectedImage.path"
-                                            class="rounded-lg w-full h-full object-cover"
+                                            class="rounded-lg size-full object-cover"
                                         />
                                     </div>
                                     <div

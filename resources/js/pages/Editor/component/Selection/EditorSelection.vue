@@ -83,7 +83,7 @@ const deleteHandler = (index, id) => {
 <template>
     <div class="">
         <div
-            class="outline-option hidden group-focus-visible:block group-hover:block group-focus-within:block group-target:block absolute top-0 left-0 right-0 bottom-0 after:content-[''] after:absolute after:left-0.5 after:right-0.5 after:top-0.5 after:bottom-0.5 after:outline after:outline-[3px] after:outline-primary-1003 after:outline-primary-100 after:animate-[customizer-pointer_0.75s]"
+            class="outline-option hidden group-focus-visible:block group-hover:block group-focus-within:block group-target:block absolute inset-0 after:content-[''] after:absolute after:left-0.5 after:right-0.5 after:top-0.5 after:bottom-0.5 after:outline after:outline-[3px] after:outline-primary-1003 after:outline-primary-100 after:animate-[customizer-pointer_0.75s]"
         >
             <span
                 class="bg-primary-100 py-1.5 text-sm px-3  z-[1] text-white absolute -top-0"
@@ -92,7 +92,7 @@ const deleteHandler = (index, id) => {
             </span>
         </div>
         <div
-            class="outline-option hidden group-hover:block absolute top-0 left-0 right-0 bottom-0"
+            class="outline-option hidden group-hover:block absolute inset-0"
         >
             <span
                 v-if="props.userBlockType === 'content'"

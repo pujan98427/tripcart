@@ -81,7 +81,7 @@
                 @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
                     <img
                         loading="lazy"
-                        class="max-h-[450px] w-full h-full object-cover rounded-3xl primary"
+                        class="max-h-[450px] size-full object-cover rounded-3xl primary"
                         src="{{ $layout_settings[0]->options->image->value->path }}"
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
                         width="{{ $layout_settings[0]->options->image->value->width }}"

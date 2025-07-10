@@ -249,7 +249,7 @@ const saveNote = (note) => {
 
                                         <div class="mt-2">
                                             <div v-if="selectedImage" class="group mx-auto relative h-[198px] rounded-md overflow-hidden">
-                                                <img :src="selectedImage.path" class="rounded-lg w-full h-full object-cover object-center" />
+                                                <img :src="selectedImage.path" class="rounded-lg size-full object-cover object-center" />
                                             </div>
                                             <div class="mt-4 flex items-center justify-center gap-4" v-if="selectedImage">
                                                 <Button @click="$refs.featuredImage.openDialog()">

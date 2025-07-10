@@ -236,7 +236,7 @@ const updatePublishedOn = (date: string) => {
                                     >
                                         <img
                                             :src="props.selectedImage.path"
-                                            class="rounded-md w-full h-full object-cover"
+                                            class="rounded-md size-full object-cover"
                                         />
                                     </div>
                                     <div

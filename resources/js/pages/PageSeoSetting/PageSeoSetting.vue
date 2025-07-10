@@ -918,7 +918,7 @@ const generalDescriptionPercentage = computed(() =>
                                                    "
                                                >
                                                    <img
-                                                       class="w-full h-full object-cover"
+                                                       class="size-full object-cover"
                                                        :src="
                                                            props.seoSelectedImage
                                                                .facebook.path
@@ -1000,7 +1000,7 @@ const generalDescriptionPercentage = computed(() =>
                                                         props.seoSelectedImage
                                                             .facebook.path
                                                     "
-                                                    class="rounded-md w-full h-full object-cover"
+                                                    class="rounded-md size-full object-cover"
                                                 />
                                             </div>
                                             <div
@@ -1229,7 +1229,7 @@ const generalDescriptionPercentage = computed(() =>
                                                         props.seoSelectedImage
                                                             .twitter.path
                                                     "
-                                                    class="rounded-lg w-full h-full object-cover"
+                                                    class="rounded-lg size-full object-cover"
                                                 />
                                             </div>
                                             <div

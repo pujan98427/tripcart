@@ -55,7 +55,7 @@
                                                 loading="lazy"
                                                 src="{{ $post && $post->galleries && count($post->galleries) > 0 && $post->galleries->first() && $post->galleries->first()->mobile_thumbnail ? asset($post->galleries->first()->mobile_thumbnail) : $post->featured_image }}"
                                                 width="100%"
-                                                class="rounded-t-2xl w-full h-full object-cover"
+                                                class="rounded-t-2xl size-full object-cover"
                                                 alt="{{ $post->defaultImage->image->alt_text }}"
                                                 width="425"
                                                 height="319"
@@ -64,7 +64,7 @@
                                             <img
                                                 src="{{ $post && $post->galleries && count($post->galleries) > 0 && $post->galleries->first() && $post->galleries->first()->mobile_thumbnail ? asset($post->galleries->first()->mobile_thumbnail) : $post->featured_image }}"
                                                 width="100%"
-                                                class="rounded-t-2xl w-full h-full object-cover"
+                                                class="rounded-t-2xl size-full object-cover"
                                                 alt="{{ $post->defaultImage->image->alt_text }}"
                                                 width="425"
                                                 height="319"
@@ -76,7 +76,7 @@
                                                 loading="lazy"
                                                 src="/images/blocks/blog/blog-2.jpg"
                                                 alt="blog fallback image"
-                                                class="rounded-t-2xl w-full h-full fallback-img"
+                                                class="rounded-t-2xl size-full fallback-img"
                                                 width="425"
                                                 height="319"
                                             />
@@ -84,7 +84,7 @@
                                             <img
                                                 src="/images/blocks/blog/blog-2.jpg"
                                                 alt="blog fallback image"
-                                                class="rounded-t-2xl w-full h-full fallback-img"
+                                                class="rounded-t-2xl size-full fallback-img"
                                                 width="425"
                                                 height="319"
                                             />

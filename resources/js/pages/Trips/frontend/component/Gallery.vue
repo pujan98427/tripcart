@@ -19,7 +19,7 @@ const toggler = ref(false);
                     v-for="items in 5"
                 >
                     <img
-                        class="w-full h-full object-cover cursor-pointer"
+                        class="size-full object-cover cursor-pointer"
                         srcset="
                             https://fakeimg.pl/600x400 480w,
                             https://fakeimg.pl/600x400 800w
@@ -88,7 +88,7 @@ const toggler = ref(false);
             >
                 <swiper-slide
                     ><img
-                        class="w-full h-full object-cover cursor-pointer"
+                        class="size-full object-cover cursor-pointer"
                         srcset="
                             https://fakeimg.pl/600x400 480w,
                             https://fakeimg.pl/600x400 800w
@@ -100,7 +100,7 @@ const toggler = ref(false);
                 /></swiper-slide>
                 <swiper-slide
                     ><img
-                        class="w-full h-full object-cover cursor-pointer"
+                        class="size-full object-cover cursor-pointer"
                         srcset="
                             https://fakeimg.pl/600x400 480w,
                             https://fakeimg.pl/600x400 800w
@@ -112,7 +112,7 @@ const toggler = ref(false);
                 /></swiper-slide>
                 <swiper-slide
                     ><img
-                        class="w-full h-full object-cover cursor-pointer"
+                        class="size-full object-cover cursor-pointer"
                         srcset="
                             https://fakeimg.pl/600x400 480w,
                             https://fakeimg.pl/600x400 800w
