@@ -145,7 +145,7 @@
                                     <img
                                         loading="lazy"
                                         src="{{ $post->featured_image }}"
-                                        class="rounded-t-2xl w-full h-full object-cover"
+                                        class="rounded-t-2xl size-full object-cover"
                                         alt="{{ $post->defaultImage->image->alt_text }}"
                                         width="{{ $post->defaultImage->image->width }}"
                                         height="{{ $post->defaultImage->image->height }}"
@@ -155,7 +155,7 @@
                                         loading="lazy"
                                         src="/images/blocks/destination/destination-0.jpg"
                                         alt="post fallback image"
-                                        class="rounded-t-2xl w-full h-full object-cover"
+                                        class="rounded-t-2xl size-full object-cover"
                                         width="420"
                                         height="319"
                                     />

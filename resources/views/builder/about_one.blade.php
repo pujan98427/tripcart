@@ -49,7 +49,7 @@
                 >
                     <img
                         loading="lazy"
-                        class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover object-center rounded-lg md:rounded-full primary"
+                        class="md:max-h-[672px] max-w-[426px] size-full object-cover object-center rounded-lg md:rounded-full primary"
                         src="{{ $layout_settings[0]->options->image->value->path }}"
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
                         width="{{ $layout_settings[0]->options->image->value->width }}"
@@ -73,7 +73,7 @@
                 @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->options->image->value)
                     <img
                         loading="lazy"
-                        class="w-full h-full object-cover rounded-full secondary"
+                        class="size-full object-cover rounded-full secondary"
                         src="{{ $layout_settings[1]->options->image->value->path }}"
                         alt="{{ $layout_settings[1]->options->image->value->alt_text }}"
                         width="{{ $layout_settings[1]->options->image->value->width }}"

@@ -55,7 +55,7 @@
                                     @else
                                         src="{{ $post->featured_image }}"
                                     @endif
-                                    class="rounded-t-2xl object-cover w-full h-full"
+                                    class="rounded-t-2xl object-cover size-full"
                                     alt="{{ $post->defaultImage->image->alt_text }}"
                                     width="{{ $post->defaultImage->image->width }}"
                                     height="{{ $post->defaultImage->image->height }}"
@@ -65,7 +65,7 @@
                                     loading="lazy"
                                     src="{{ "/images/blocks/blog/blog-" . strval($index) . ".jpg" }}"
                                     alt="blog fallback image"
-                                    class="rounded-t-lg fallback-img w-full h-full"
+                                    class="rounded-t-lg fallback-img size-full"
                                     width="402"
                                     height="301"
                                 />

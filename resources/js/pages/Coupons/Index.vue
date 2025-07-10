@@ -189,7 +189,7 @@ function paginationData(pagination_param, page_no) {
 
                             <SearchField
                                 v-model="filter.search"
-                                class="max-w-[280px] w-full h-full"
+                                class="max-w-[280px] size-full"
                             />
                             <Button
                                 classes="py-[11px] gap-2 inline-flex items-center px-6  text-sm"

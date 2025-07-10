@@ -80,7 +80,7 @@
             >
                 @for ($i = 0; $i < 6; $i++)
                     <div>
-                        <figure class="w-full h-full fallback-img">
+                        <figure class="size-full fallback-img">
                             <div
                                 class="rounded-lg w-full bg-[rgba(var(--primary-color-100),0.2)] h-full md:aspect-square"
                             ></div>

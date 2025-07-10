@@ -239,7 +239,7 @@
                             @if((\Agent::isMobile() && $index > 4) || (\Agent::isDesktop() && $index > 2))
                                 <img
                                     loading="lazy"
-                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
+                                    class="absolute inset-0 rounded-lg size-full object-cover"
                                     src="{{ $destination["image"] }}"
                                     alt="{{ $destination["image_title"] }}"
                                     width="{{ $destination["image_width"] }}"
@@ -247,7 +247,7 @@
                                 />
                             @else
                                 <img
-                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
+                                    class="absolute inset-0 rounded-lg size-full object-cover"
                                     src="{{ $destination["image"] }}"
                                     alt="{{ $destination["image_title"] }}"
                                     width="{{ $destination["image_width"] }}"
@@ -262,7 +262,7 @@
                                     alt="destination fallback image"
                                     width="427"
                                     height="512"
-                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
+                                    class="absolute inset-0 rounded-lg size-full object-cover"
                                 />
                             @else
                                 <img
@@ -270,7 +270,7 @@
                                     alt="destination fallback image"
                                     width="427"
                                     height="512"
-                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
+                                    class="absolute inset-0 rounded-lg size-full object-cover"
                                 />
                             @endif
                         @endif

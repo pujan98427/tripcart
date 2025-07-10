@@ -68,7 +68,7 @@
                                     loading="lazy"
                                     src="/images/blocks/blog/blog-2.jpg"
                                     alt="tour fallback image"
-                                    class="rounded-t-lg w-full h-full object-cover"
+                                    class="rounded-t-lg size-full object-cover"
                                     width="403"
                                     height="302"
                                 />

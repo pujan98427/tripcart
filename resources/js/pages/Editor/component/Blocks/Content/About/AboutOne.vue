@@ -85,7 +85,7 @@ watch(props, () => {
         >
             <figure class="md:max-w-[572px] flex-1 thumbnail-wrapper">
                 <img
-                    class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-lg md:rounded-full primary"
+                    class="md:max-h-[672px] max-w-[426px] size-full object-cover rounded-lg md:rounded-full primary"
                     :class="[styles.imageAnimation !== 'none' ? `${styles.imageAnimation}-animation animation-duration-${styles.animationSpeed}` : '', ]"
                     :style="styles.imageAnimation !== 'none' ? {
                         '--animation-delay': `${parseFloat(styles.animationDelay)*0}ms`
@@ -111,7 +111,7 @@ watch(props, () => {
                 } : {}"
                 >
                     <img
-                        class="w-full h-full object-cover rounded-full secondary"
+                        class="size-full object-cover rounded-full secondary"
                         :src="secondaryImage?.path"
                         :alt="secondaryImage?.alt_text"
                         v-if="secondaryImage"

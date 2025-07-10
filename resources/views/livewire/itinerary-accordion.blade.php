@@ -75,7 +75,7 @@
                                         >
                                             <img
                                                 loading="lazy"
-                                                class="w-full h-full object-cover cursor-pointer rounded-2xl"
+                                                class="size-full object-cover cursor-pointer rounded-2xl"
                                                 src="{{ $image["image"] }}"
                                                 alt="{{ $image["image_title"] }}"
                                                 title="{{ $image["image_caption"] }}"

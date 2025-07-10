@@ -257,7 +257,7 @@
                                     <div class="image-wrapper mt-3 grid grid-cols-4 md:grid-cols-6 gap-2">
                                         @foreach ($google_review["images"] as $image)
                                             <figure>
-                                                <img loading="lazy" src="{{ $image["image_path"] }}" alt="image" class="w-full h-full rounded object-cover aspect-square"  width="550"
+                                                <img loading="lazy" src="{{ $image["image_path"] }}" alt="image" class="size-full rounded object-cover aspect-square"  width="550"
                                                 height="414"> 
                                             </figure>
                                         @endforeach

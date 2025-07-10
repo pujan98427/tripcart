@@ -136,7 +136,7 @@ watch(props, () => {
                     } : {}"
                 >
                     <img
-                        class="max-h-[450px] w-full h-full object-cover rounded-3xl primary"
+                        class="max-h-[450px] size-full object-cover rounded-3xl primary"
                         :src="primaryImage?.path"
                         :alt="primaryImage?.alt_text"
                         v-if="primaryImage"

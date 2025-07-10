@@ -194,7 +194,7 @@ const galleryDirective = reactive({
                             >
                                 <img
                                     :src="selectedImage.path"
-                                    class="rounded-lg w-full h-full object-cover"
+                                    class="rounded-lg size-full object-cover"
                                 />
                             </div>
                             <div class="mt-4 flex items-center justify-center gap-4" v-if="selectedImage">

@@ -133,7 +133,7 @@
                             <div class="mt-3 grid grid-cols-2 md:grid-cols-4 gap-1">
                                 @foreach ($review["images"] as $image)
                                 <figure>
-                                    <img src="{{ $image["image_path"] }}" alt="image" class="w-full h-full rounded object-cover aspect-square" width="550" height="414" loading="lazy">
+                                    <img src="{{ $image["image_path"] }}" alt="image" class="size-full rounded object-cover aspect-square" width="550" height="414" loading="lazy">
                                 </figure>
                                 @endforeach
                             </div>

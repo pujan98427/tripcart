@@ -64,7 +64,7 @@
                 @if ($cardAnimation != 'none') style="--animation-delay: {{ $animationDelay * ($loop->index+2) }}ms;" @endif
             >
                 <figure
-                    class="w-full h-full thumbnail {{ $destination->defaultImage ? "" : "rounded-3xl " }}"
+                    class="size-full thumbnail {{ $destination->defaultImage ? "" : "rounded-3xl " }}"
                 >
                     @if ($destination->defaultImage)
                         <a href="{{ $url }}" aria-label="link">
@@ -74,7 +74,7 @@
                                 alt="{{ $destination->defaultImage->image->alt_text }}"
                                 width="{{ $destination->defaultImage->image->width }}"
                                 height="{{ $destination->defaultImage->image->height }}"
-                                class="rounded-lg w-full h-full object-cover"
+                                class="rounded-lg size-full object-cover"
                             />
                         </a>
                     @else
@@ -84,7 +84,7 @@
                             alt="destination fallback image"
                             width="{{ $destination->defaultImage ? "403" : "828" }}"
                             height="450"
-                            class="rounded-lg w-full h-full object-cover"
+                            class="rounded-lg size-full object-cover"
                         />
                     @endif
                 </figure>
