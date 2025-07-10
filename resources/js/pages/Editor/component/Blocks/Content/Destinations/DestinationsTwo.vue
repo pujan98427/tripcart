@@ -350,12 +350,12 @@ const getImageIndexes = () => {
                             '--animation-delay': `${parseFloat(styles.animationDelay)*(index+2)}ms`
                         } : {}"
                     >
-                        <figure class=" thumbnail w-full h-full">
+                        <figure class=" thumbnail size-full">
                             <img
                                 :src="destination.image"
                                 alt=""
                                 v-if="destination.image"
-                                class="rounded-lg  object-cover w-full h-full"
+                                class="rounded-lg  object-cover size-full"
                             />
                             <img
                             v-else

@@ -18,7 +18,7 @@
                                         class="relative rounded-2xl w-full overflow-hidden"
                                     >
                                         <figure
-                                            class="overflow-hidden rounded-2xl pt-[78%] w-full h-full"
+                                            class="overflow-hidden rounded-2xl pt-[78%] size-full"
                                         >
                                         <template x-if="booking.image">
                                             <img

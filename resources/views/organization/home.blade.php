@@ -239,7 +239,7 @@
 <div class=" mt-10 md:mt-24">
     <div class="container-1320 mx-auto flex items-center flex-col md:flex-row  gap-10 md:gap-24">
         <figure class="md:basis-[572px]">
-            <img class="md:max-h-[672px] w-full h-full object-cover rounded-3xl"
+            <img class="md:max-h-[672px] size-full object-cover rounded-3xl"
                 src="https://img.freepik.com/free-photo/full-shot-people-jumping_23-2149153254.jpg?t=st=1709097673~exp=1709101273~hmac=4ff12c5c63e4221d94b54ff8cec40144c862ba8c179f6310418dc97a3b88fd0b&w=740"
                 alt="about us image">
         </figure>
@@ -271,7 +271,7 @@
         @for ($i=0; $i < 3; $i++)
             
             <div class="relative group overflow-hidden">
-                <figure class="w-full h-full min-h-[426px]">
+                <figure class="size-full min-h-[426px]">
                     <img class="rounded-lg w-full object-cover h-full" srcset="https://img.freepik.com/free-photo/light-view-nature-blue-health_1203-4895.jpg?t=st=1709098857~exp=1709102457~hmac=36c7f2e83f44dbf89f16efbfe0f58182a1684655e413d424a562312260c0a381&w=1380 428w" sizes="(max-width: 767px) 428px,
                         427px" src="https://img.freepik.com/free-photo/light-view-nature-blue-health_1203-4895.jpg?t=st=1709098857~exp=1709102457~hmac=36c7f2e83f44dbf89f16efbfe0f58182a1684655e413d424a562312260c0a381&w=1380" alt="" />
                     
@@ -398,7 +398,7 @@
             <div class=" text-center">
                 <figure >
                     <img src="https://img.freepik.com/free-photo/hiker-standing-rock_23-2148106678.jpg?t=st=1709106013~exp=1709109613~hmac=96bd1fb0ce7b22a6d1f434da79b11b1506e1f93fd1bbce65d0546cd806632dc7&w=740"
-                        class="rounded-full max-w-[202px] max-h-[280px] mx-auto w-full h-full" alt="" srcset="">
+                        class="rounded-full max-w-[202px] max-h-[280px] mx-auto size-full" alt="" srcset="">
                 </figure>
                 <div class=" pt-6 ">
                     
@@ -430,7 +430,7 @@
                 class=" inline-block group rounded-lg  mt-8 text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">Plan Your Trip</a>
         </div>
         <figure class="md:basis-[561px]">
-            <img class="max-h-[450px] w-full h-full object-cover rounded-3xl"
+            <img class="max-h-[450px] size-full object-cover rounded-3xl"
                 src="https://img.freepik.com/free-photo/paraglider-tandem-flying-sea-shore-with-blue-water-sky-horison-view-paraglider-blue-lagoon-turkey_158595-6947.jpg?t=st=1709106446~exp=1709110046~hmac=e3c7d343317aeaf99c1e2235513db52e652e138143333312454c8c8fddbd8b02&w=1380"
                 alt="">
         </figure>
@@ -529,7 +529,7 @@
             <div class=" ">
                 <figure class="">
                     <img src="https://img.freepik.com/free-vector/gradient-quill-pen-logo-template_23-2149840303.jpg?w=826&t=st=1709111687~exp=1709112287~hmac=bfe21b2c660b684897e34eba5cbe9d97ae93b01db5ea5866b844c08ed1a33eac"
-                        class="rounded-full max-w-[202px] max-h-[280px] w-full h-full" alt="" srcset="">
+                        class="rounded-full max-w-[202px] max-h-[280px] size-full" alt="" srcset="">
                 </figure>
             </div>
         @endfor
@@ -545,7 +545,7 @@
             <div class=" ">
                 <figure class="">
                     <img src="https://img.freepik.com/free-vector/gradient-quill-pen-logo-template_23-2149840303.jpg?w=826&t=st=1709111687~exp=1709112287~hmac=bfe21b2c660b684897e34eba5cbe9d97ae93b01db5ea5866b844c08ed1a33eac"
-                        class="rounded-full max-w-[202px] max-h-[280px] w-full h-full" alt="" srcset="">
+                        class="rounded-full max-w-[202px] max-h-[280px] size-full" alt="" srcset="">
                 </figure>
             </div>
         @endfor

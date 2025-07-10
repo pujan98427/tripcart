@@ -118,7 +118,7 @@
             class="flex justify-center relative z-1 items-center h-full w-full p-4"
         >
             <div
-                class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 h-full"
+                class="overlay absolute z-0 inset-0 bg-base-100 opacity-30 h-full"
                 x-on:click="accommodationDetailToggle=!accommodationDetailToggle;$wire.dispatch('clearDescription');"
             ></div>
 

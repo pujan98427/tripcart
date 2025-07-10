@@ -70,7 +70,7 @@ function createTrip() {
                         <input
                             id="tour_type_multiple"
                             name="tour_type"
-                            class="opacity-0 w-full h-full z-10 cursor-pointer peer absolute"
+                            class="opacity-0 size-full z-10 cursor-pointer peer absolute"
                             type="radio"
                             value="multi day"
                             v-model="generalTrip.type"

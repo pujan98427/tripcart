@@ -113,7 +113,7 @@
                     <div
                         class="relative aspect-[5/6] rounded-lg group overflow-hidden"
                     >
-                        <figure class="w-full h-full act-thumbnail">
+                        <figure class="size-full act-thumbnail">
                             @if ($activity && $activity->galleries && $activity->galleries->first())
                                 @if((\Agent::isMobile() && $index > 4) || (\Agent::isDesktop() && $index > 2))
                                     <img
@@ -216,7 +216,7 @@
                                 @if((\Agent::isMobile() && $index > 4) || (\Agent::isDesktop() && $index > 2))
                                     <img
                                         loading="lazy"
-                                        class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover transition-all duration-300 ease-in-out"
+                                        class="absolute inset-0 rounded-lg size-full object-cover transition-all duration-300 ease-in-out"
                                         srcset="{{ asset($activity->galleries->first()->full_path) }} 428w"
                                         sizes="(max-width: 767px) 428px,
                                                 427px"
@@ -227,7 +227,7 @@
                                     />
                                 @else
                                     <img
-                                        class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover transition-all duration-300 ease-in-out"
+                                        class="absolute inset-0 rounded-lg size-full object-cover transition-all duration-300 ease-in-out"
                                         srcset="{{ asset($activity->galleries->first()->full_path) }} 428w"
                                         sizes="(max-width: 767px) 428px,
                                                 427px"
@@ -245,7 +245,7 @@
                                         alt="destination fallback image"
                                         width="427"
                                         height="512"
-                                        class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover transition-all duration-300 ease-in-out"
+                                        class="absolute inset-0 rounded-lg size-full object-cover transition-all duration-300 ease-in-out"
                                     />
                                 @else
                                     <img
@@ -253,7 +253,7 @@
                                         alt="destination fallback image"
                                         width="427"
                                         height="512"
-                                        class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover transition-all duration-300 ease-in-out"
+                                        class="absolute inset-0 rounded-lg size-full object-cover transition-all duration-300 ease-in-out"
                                     />
                                 @endif
                             @endif

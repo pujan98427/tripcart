@@ -770,7 +770,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                                             block.text ==
                                                             'Site Logo'
                                                                 ? ''
-                                                                : 'w-full h-full'
+                                                                : 'size-full'
                                                         "
                                                     />
                                                 </div>
@@ -1246,7 +1246,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                                                                     .value
                                                                                     .path
                                                                             "
-                                                                            class="rounded-lg w-full h-full object-cover"
+                                                                            class="rounded-lg size-full object-cover"
                                                                         />
                                                                     </div>
                                                                     <div
@@ -1692,7 +1692,7 @@ const saveNote = (name, note, featureIndex = null) => {
                                                                                             fieldset.text ==
                                                                                                 'Recommendation Logo'
                                                                                                 ? ''
-                                                                                                : 'w-full h-full'
+                                                                                                : 'size-full'
                                                                                         "
                                                                                     />
                                                                                 </div>

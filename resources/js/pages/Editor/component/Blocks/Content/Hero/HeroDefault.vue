@@ -162,7 +162,7 @@ const overlayComputed = computed(() => {
                         v-else
                         src="/images/static/hero_bg.jpg"
                         alt="tripcart static hero banner image"
-                        class="object-cover w-full h-full mx-auto hero-image-wrapper"
+                        class="object-cover size-full mx-auto hero-image-wrapper"
                     />
                 </template>
                 <template v-else-if="layoutType === 'image'">
@@ -170,18 +170,18 @@ const overlayComputed = computed(() => {
                         :src="imageContent?.path"
                         :alt="imageContent?.alt_text"
                         v-if="imageContent"
-                        class="object-cover w-full h-full mx-auto hero-image-wrapper"
+                        class="object-cover size-full mx-auto hero-image-wrapper"
                     />
 
                     <img
                         v-else
                         src="/images/static/hero_bg.jpg"
                         alt="tripcart static hero banner image"
-                        class="object-cover w-full h-full mx-auto hero-image-wrapper"
+                        class="object-cover size-full mx-auto hero-image-wrapper"
                     />
                 </template>
                 <div
-                    class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"
+                    class="bg-[rgba(var(--primary-color-90),1)] size-full"
                     v-else
                 ></div>
             </div>

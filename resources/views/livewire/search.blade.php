@@ -1141,7 +1141,7 @@
                                                                         {{ $loop->index < 1 ? 'data-te-carousel-active' : '' }}
                                                                         data-te-carousel-fade data-te-carousel-item>
                                                                         <figure
-                                                                            class=" rounded-2xl pt-[81%] w-full h-full img-wrapper">
+                                                                            class=" rounded-2xl pt-[81%] size-full img-wrapper">
                                                                             @if ((\Agent::isMobile() && $index > 0) || (\Agent::isDesktop() && $index > 1))
                                                                                 <img loading="lazy"
                                                                                     src="{{ $image->mobile_thumbnail ? DIRECTORY_SEPARATOR . $image->mobile_thumbnail : DIRECTORY_SEPARATOR . $image->full_path }}"

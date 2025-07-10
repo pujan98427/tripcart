@@ -158,7 +158,7 @@
                         <img
                             src="{{ $thumbnail }}"
                             alt="hero banner image"
-                            class="object-cover w-full h-full mx-auto hero-banner-img"
+                            class="object-cover size-full mx-auto hero-banner-img"
                             srcset=""
                             width="1920"
                             height="802"
@@ -170,7 +170,7 @@
                     <img
                         src="{{ $thumbnail }}"
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
-                        class="object-cover w-full h-full mx-auto"
+                        class="object-cover size-full mx-auto"
                         width="{{ $layout_settings[0]->options->image->value->width }}"
                         height="{{ $layout_settings[0]->options->image->value->height }}"
                     />
@@ -178,7 +178,7 @@
                     <img
                         src="{{ $thumbnail }}"
                         alt="hero banner image"
-                        class="object-cover w-full h-full mx-auto hero-banner-img"
+                        class="object-cover size-full mx-auto hero-banner-img"
                         width="1920"
                         height="802"
                     />
@@ -187,7 +187,7 @@
                 <img
                     src="{{ $thumbnail }}"
                     alt="hero banner image"
-                    class="object-cover w-full h-full mx-auto hero-banner-img"
+                    class="object-cover size-full mx-auto hero-banner-img"
                     srcset=""
                     width="1920"
                     height="802"

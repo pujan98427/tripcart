@@ -60,7 +60,7 @@ function onImgLoad(index) {
         >
             <div class="relative z-1 h-full w-full p-16">
                 <div
-                    class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-80 transition-all duration-300 ease-in-out"
+                    class="overlay absolute z-0 inset-0 bg-base-100 opacity-80 transition-all duration-300 ease-in-out"
                     @click.prevent="closeModal"
                 ></div>
                 <div
@@ -210,13 +210,13 @@ function onImgLoad(index) {
                                                     v-show="
                                                         blockLayout.isLoaded
                                                     "
-                                                    class="rounded-lg w-full h-full object-cover"
+                                                    class="rounded-lg size-full object-cover"
                                                     :src="`/images/blocks/${blockLayout.identifier}.jpg`"
                                                     @load="onImgLoad(index)"
                                                 />
                                                 
                                                 <div class="relative" v-if="!blockLayout.isLoaded">
-                                                    <PlaceHolderBlockSvg class="w-full h-full object-cover"/>
+                                                    <PlaceHolderBlockSvg class="size-full object-cover"/>
 
                                                     <span class="absolute text-sm font-semibold text-primary-100 top-3 w-full left-0">{{ blockLayout.name }} </span>
                                                 </div>

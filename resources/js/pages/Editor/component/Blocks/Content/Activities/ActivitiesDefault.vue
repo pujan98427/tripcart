@@ -291,7 +291,7 @@ const getActivitiesData = async () => {
                     } : {}"
                 >
                     <figure class="pt-[139%] relative">
-                        <!-- <div class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full fallback-img"></div> -->
+                        <!-- <div class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  size-full fallback-img"></div> -->
 
                         <img
                             :src="`/images/blocks/activities/activities-4.jpg`"
@@ -326,7 +326,7 @@ const getActivitiesData = async () => {
                             :src="activity.image"
                             alt=""
                             v-if="activity.image"
-                            class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
+                            class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto size-full"
                         />
                         <img
                             v-else
@@ -334,7 +334,7 @@ const getActivitiesData = async () => {
                             alt="destination fallback image"
                             class="absolute top-0 left-0 rounded-[150px]"
                         />
-                        <!-- <div v-else class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full fallback-img"></div> -->
+                        <!-- <div v-else class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  size-full fallback-img"></div> -->
                     </figure>
                     <div class="pt-6">
                         <h3 class="text-tc_xl act-title">

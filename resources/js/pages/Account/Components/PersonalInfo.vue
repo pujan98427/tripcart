@@ -162,7 +162,7 @@ watch(
             v-if="showDeleteModal"
         >
             <div
-                class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-90 opacity-50"
+                class="overlay absolute z-0 inset-0 bg-base-90 opacity-50"
                 @click.prevent="toggleDeleteModal"
             ></div>
             <div class="flex justify-center items-center h-full w-full p-4">

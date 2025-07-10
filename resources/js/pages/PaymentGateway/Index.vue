@@ -92,27 +92,27 @@ const formData = ref<RequestPaymentGatewayInterface>({
 // Combine country info into a single ref object for each gateway
 const supportedCountries = {
   stripe: {
-    countries: ['United States', 'United Kingdom', 'France', 'Germany', 'Australia', 'Canada', 'Italy and 40+ Countries'],
+    countries: ['United States', 'United Kingdom', 'France', 'Germany', 'Australia', 'Canada', 'Italy and 40+ Countries.'],
     total: 47,
     link: 'https://stripe.com/global',
   },
   paypal: {
-    countries: ['United States', 'Germany', 'United Kingdom', 'Italy', 'France', 'Canada', 'Australia and 200+ Countries'],
+    countries: ['United States', 'Germany', 'United Kingdom', 'Italy', 'France', 'Canada', 'Australia and 200+ Countries.'],
     total: 207,
     link: 'https://www.paypal.com/us/webapps/mpp/country-worldwide',
   },
   authorize_net: {
-    countries: ['United States', 'Canada', 'Australia'],
+    countries: ['United States', 'Canada', 'Australia.'],
     total: 3,
     link: 'https://www.zoho.com/checkout/faq/payment-gateways/countries-authorizenet.html',
   },
   revolut: {
-    countries: ['United Kingdom','United States', 'Netherlands', ' New Zealand', 'Norway', 'Poland', 'Portugal', 'Romania and 20+ Countries'],
+    countries: ['United Kingdom','United States', 'Netherlands', ' New Zealand', 'Norway', 'Poland', 'Portugal', 'Romania and 20+ Countries.'],
     total: 27,
-    link: 'https://help.revolut.com/en-US/business/help/setting-up-an-account/is-my-business-eli[…]of-residence-is-eligible-to-open-a-revolut-business-account/',
+    link: 'https://help.revolut.com/en-US/business/help/setting-up-an-account/is-my-business-eligible/what-country-of-residence-is-eligible-to-open-a-revolut-business-account/',
   },
   xendit: {
-    countries: ['Indonesia', 'Philippines', 'Malaysia', 'Thailand', 'Vietnam','Singapore'],
+    countries: ['Indonesia', 'Philippines', 'Malaysia', 'Thailand', 'Vietnam','Singapore.'],
     total: 6,
     link: 'https://www.xendit.co/en/',
   },
@@ -138,7 +138,7 @@ const supportedCountries = {
     link: 'https://docs.tripcart.com/docs-category/payment-gateways/',
   },
   cybersource: {
-    countries: ['United States', 'United Kingdom', 'Australia', 'New Zealand', 'Canada', 'Singapore', 'India and 18+ Countries'],
+    countries: ['United States', 'United Kingdom', 'Australia', 'New Zealand', 'Canada', 'Singapore', 'India and 18+ Countries.'],
     total: 25,
     link: 'https://developer.cybersource.com/library/documentation/dev_guides/VCO_Getting_Started/html/Topics/Supported_Countries.htm',
   },
@@ -880,7 +880,7 @@ const copyToClipboard = async (text: string): Promise<void> => {
                             </div>
                             <div class="flex-1">
                                 <div class="relative flex gap-2">
-                                    <Input class="w-full flex-1 pr-10" :value="webhooksEndpointUrl" readonly />
+                                    <Input class="w-full flex-1 pr-10 text-base-40 bg-base-10" :value="webhooksEndpointUrl" readonly />
                                     <Button class="relative" primaryOutline="true" @click="copyToClipboard(webhooksEndpointUrl)">
                                         <CheckedSvg
                                             class="w-4 h-4 inline-block "
@@ -899,6 +899,7 @@ const copyToClipboard = async (text: string): Promise<void> => {
 
                                     </Button>
                                 </div>
+                                <p class="text-base-70 text-xs mt-2">View how to obtain   <a href="https://docs.tripcart.com/article/stripe-payment-gateway/#webhooks-signing-secret" target="_blank" class="text-primary-100">Webhooks Signing Secret </a> from Stripe.</p>
                             </div>
                         </div>
                     </template>

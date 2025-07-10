@@ -20,7 +20,7 @@ const props = defineProps({
             :value="progress"
             max="100"
             aria-label="Progress"
-            class="absolute top-0 left-0 w-full h-full opacity-0"
+            class="absolute top-0 left-0 size-full opacity-0"
         ></progress>
     </div>
 </template>

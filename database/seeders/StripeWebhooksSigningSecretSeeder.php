@@ -24,7 +24,7 @@ class StripeWebhooksSigningSecretSeeder extends Seeder
         $fieldData = [
             'label' => 'Webhooks Signing Secret',
             'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET,
-            'description' => 'This secret is used to confirm that incoming webhooks are genuinely sent by Stripe. It ensures the authenticity and security of Stripe webhook events.',
+            'description' => 'This secret is to confirm that Stripe really sent the webhook. It keeps Stripe webhook events safe and trustworthy.',
         ];
 
         PaymentGatewayCredentialField::updateOrCreate(

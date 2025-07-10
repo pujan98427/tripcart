@@ -125,7 +125,7 @@
                                         @else
                                             src="{{ $post->featured_image }}"
                                         @endif
-                                        class="rounded-2xl w-full h-full object-cover"
+                                        class="rounded-2xl size-full object-cover"
                                         alt="{{ $post->title }}"
                                         width="{{$post->galleries->first()->width}}"
                                         height="{{$post->galleries->first()->height}}"
