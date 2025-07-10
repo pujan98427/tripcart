@@ -40,20 +40,63 @@
             border-radius: var(--range-radius);
         }
 
-        .noUi-target .noUi-handle:after,
+        /* .noUi-target .noUi-handle:after,
         .noUi-handle:before {
             display: none;
-        }
+        } */
 
         .noUi-handle {
             cursor: grab;
             background: var(--slider-handle-bg, #fff) !important;
-            border: var(--slider-handle-border, 0) !important;
+            border: 0px !important;
             border-radius: 9999px;
             height: var(--slider-handle-height, 16px) !important;
+            transition: outline 0.2s ease-in-out ;
             /* right: calc(var(--slider-handle-width, 16px)/2*-1);
                                                     top: calc((var(--slider-handle-height, 16px) - var(--slider-height, 6px))/2*-1 + -1px); */
             width: var(--slider-handle-width, 16px) !important;
+        }
+        .noUi-handle::before {
+            all: unset;
+            content: "" !important;
+            position: absolute;
+            inset: 0;
+            width:0px;
+            height:0px;
+            outline:1px solid rgba(var(--primary-color-100),1);
+            height: var(--slider-handle-width, 16px) ;
+            width: var(--slider-handle-width, 16px);
+            transition: box-shadow 0.2s ease;
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+
+        }
+        .noUi-handle::after {
+            all: unset;
+            content: "" !important;
+            position: absolute;
+            inset: 0;
+            width:0px;
+            height:0px;
+            box-shadow:0 0 0 0 rgba(var(--primary-color-100),0.2);
+            height: var(--slider-handle-width, 16px) ;
+            width: var(--slider-handle-width, 16px);
+            transition: box-shadow 0.2s ease;
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+
+        }
+        .noUi-handle:hover::before {
+           outline-width:2px !important;
+           outline-color:rgb(var(--primary-color-90)) !important;
+        }
+        .noUi-handle:hover::after {
+            box-shadow: 0 0 0 7px rgba(var(--primary-color-100),0.2);
         }
 
         .noUi-handle .noUi-active {
