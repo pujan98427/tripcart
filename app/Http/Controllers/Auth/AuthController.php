@@ -239,7 +239,7 @@ class AuthController extends Controller
             if ($isEmailChanged) {
                 Mail::to($authUser->new_user_email)->send(new NewUserEmailVerification($authUser));
             }
-            return ApiResponse::success([], 'Profile uploaded successfully.', 200);
+            return ApiResponse::success([], 'Profile updated successfully.', 200);
         } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 200);
