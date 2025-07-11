@@ -224,7 +224,7 @@ class BookingService extends SetterService
                     'trip_price_category_id' => $tripPriceCategory->id ?? null
                 ]);
             }
-        }        
+        }
     }
 
     private static function duePaymentReminder(Booking $booking): void

@@ -300,7 +300,9 @@ class CheckoutController extends Controller
             $request->query('trip'),
             $request->query('reference'),
             $request->query('on'),
-            'self_checkout'
+            'self_checkout',
+            $request->query('counters', null),
+            $request->query('pkg', null)
         );
         $paymentType = $request->get('payment_type');
         if ($paymentType === null || $request->get('amount') === null) {
@@ -439,8 +441,6 @@ class CheckoutController extends Controller
                 'home' => $this->useAgencyHomePage($agency)
             ]);
         }
-
-
 
         $booking = BookingService::save(
             $amount,
