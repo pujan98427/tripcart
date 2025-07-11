@@ -17,7 +17,7 @@ class AddIndexesToTablesCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'app:add-indexes-to-tables';
+    protected $signature = 'app:db-index';
 
     /**
      * The console command description.
