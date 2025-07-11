@@ -71,7 +71,7 @@
                             @if ($traveller_index === 0)
                                 ({{ $translations["Lead Traveler"] }})
                             @else
-                                ({{ $traveller == "Adult" ? $translations["Adult"] : ($traveller == "Child" ? $translations["Child"] : $traveller) }})
+                                {{-- ({{ $traveller == "Adult" ? $translations["Adult"] : ($traveller == "Child" ? $translations["Child"] : $traveller) }}) --}}
                             @endif
                         </span>
                     </h4>
