@@ -16,10 +16,27 @@ class DefaultSeoMapper
      */
     public function toArray($object): array
     {
-        if ($object->description !== "" && $object->description !== '""' && $object->description !== null && $object->description !== 'null' && count(json_decode($object->description)->blocks ?? []) > 0) {
-            $decodedDescription = (json_decode($object->description)->blocks[0]->data->text) ?? null;
-        }else{
-            $decodedDescription = $object->description;
+        $decodedDescription = $object->description;
+
+        // Only attempt to decode if $object->description is a non-empty string and not a JSON null
+        if (
+            is_string($object->description) &&
+            trim($object->description) !== '' &&
+            trim($object->description) !== 'null' &&
+            trim($object->description) !== '""'
+        ) {
+            $decoded = json_decode($object->description);
+
+            if (
+                is_object($decoded) &&
+                isset($decoded->blocks) &&
+                is_array($decoded->blocks) &&
+                count($decoded->blocks) > 0 &&
+                isset($decoded->blocks[0]->data) &&
+                isset($decoded->blocks[0]->data->text)
+            ) {
+                $decodedDescription = $decoded->blocks[0]->data->text;
+            }
         }
         $data = [
             "type"              => 'TRIP',
