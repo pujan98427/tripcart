@@ -1364,7 +1364,7 @@ const tourTypeOptions = [
 
         <div
             v-if="showDescription"
-            class="border-t  border-base-20 mt-4 p-6 general-editor relative z-[100]"
+            class="border-t  border-base-20 mt-4 pl-0 p-6 general-editor relative z-[100]"
         >
             <Editor
                 :note="generalTrip.description"
@@ -1613,5 +1613,9 @@ const tourTypeOptions = [
 .general-editor .codex-editor__redactor{
     padding-bottom: 50px !important;
 }
+.general-editor .ce-toolbar__actions.ce-toolbar__actions--opened{
+    display: flex;
+    flex-direction: column;
+ }
 </style>
 

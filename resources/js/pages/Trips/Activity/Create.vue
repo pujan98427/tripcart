@@ -513,5 +513,9 @@ const saveNote = (note) => {
 .activities-editor .codex-editor__redactor{
     padding-bottom: 50px !important;
 }
+ .activities-editor .ce-toolbar__actions.ce-toolbar__actions--opened{
+    display: flex;
+    flex-direction: column;
+ }
 </style>
 
