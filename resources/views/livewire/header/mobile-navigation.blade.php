@@ -1,7 +1,7 @@
 <div class="" x-data="manageMobileNavigation" x-init="init" @click.outside="closeNav">
-    <div class="flex items-center justify-between lg:hidden">
+    <div class="flex items-center justify-between lg:hidden gap-4">
         @if ($siteLogo || $siteTitle || $siteTagline)
-            <livewire:site-branding :sticky_menu="true" :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline"
+            <livewire:site-branding :sticky_menu="false" :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline"
                 :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" :show_link_logo="$showLinkLogo" :link_logo_url="$linkLogoUrl" />
         @endif
 
