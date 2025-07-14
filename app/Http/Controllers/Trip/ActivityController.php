@@ -114,6 +114,7 @@ class ActivityController extends Controller
         $this->redisService->flushAll('homepage-activities-list');
         $this->redisService->flushAll('activities_listing');
 //        $this->redisService->flushAll('trip-activity');
+        $this->redisService->delete("trip-activity-$activity->slug");
         return ApiResponse::created('Activity updated successfully', Response::HTTP_OK);
     }
 
