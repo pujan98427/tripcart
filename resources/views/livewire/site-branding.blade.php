@@ -14,7 +14,7 @@
             @if ($site_logo)
                 <a
                     aria-label="brand-logo"
-                    class="inline-block flex-shrink-0 {{ $sticky_menu ? "" : "max-w-[var(--logoMaxWidth)]" }}"
+                    class="inline-block md:flex-shrink-0 {{ $sticky_menu ? "" : "max-w-[var(--logoMaxWidth)]" }}"
                     href="{{ $show_link_logo ? $link_logo_url : $location }}"
                     target="{{ $show_link_logo && $link_logo_url ? '_blank' : '_self' }}"
                     {{ $show_link_logo ? 'rel="noopener noreferrer nofollow"' : '' }}
