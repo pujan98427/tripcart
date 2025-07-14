@@ -20,9 +20,11 @@
             @endswitch
         @else
             @if ($tripInfo["icon"] || $tripInfo["icon"] === "0")
-                <svg width="18" height="18" viewBox="{{ $tripInfo["viewBox"] }}" fill="currentcolor">
-                    <path d="{{ $tripInfo["path"] }}" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                </svg>
+                @if (isset($tripInfo["viewBox"]) && isset($tripInfo["path"]))
+                    <svg width="18" height="18" viewBox="{{ $tripInfo["viewBox"] }}" fill="currentcolor">
+                        <path d="{{ $tripInfo["path"] }}" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                @endif
             @endif
         @endif
     </div>
