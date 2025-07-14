@@ -16,10 +16,28 @@ class DefaultSeoMapper
      */
     public function toArray($object): array
     {
-        if ($object->description !== "" && $object->description !== '""' && $object->description !== null && $object->description !== 'null' && count(json_decode($object->description)->blocks ?? []) > 0) {
-            $decodedDescription = (json_decode($object->description)->blocks[0]->data->text) ?? null;
-        }else{
-            $decodedDescription = $object->description;
+        // Refined description extraction with type checks and error handling
+        $decodedDescription = null;
+        $desc = $object->description ?? null;
+
+        if (is_string($desc) && trim($desc) !== "" && strtolower(trim($desc)) !== 'null') {
+            $json = json_decode($desc);
+            if (
+                is_object($json) &&
+                isset($json->blocks) &&
+                is_array($json->blocks) &&
+                count($json->blocks) > 0 &&
+                isset($json->blocks[0]->data->text)
+            ) {
+                $decodedDescription = $json->blocks[0]->data->text;
+            } else {
+                $decodedDescription = $desc;
+            }
+        } elseif (is_array($desc)) {
+            // If somehow an array is passed, fallback to empty string or handle as needed
+            $decodedDescription = '';
+        } else {
+            $decodedDescription = $desc;
         }
         $data = [
             "type"              => 'TRIP',
