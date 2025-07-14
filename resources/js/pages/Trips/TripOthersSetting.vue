@@ -94,7 +94,7 @@ watch(
 const selectedEditorTools = getAllTools(["nestedList"]);
 </script>
 <template>
-    <div>
+    <div class="general-editor">
         <Editor
           :note="generalTrip.other_info"
           class=""
@@ -109,3 +109,4 @@ const selectedEditorTools = getAllTools(["nestedList"]);
         </Button> -->
     </div>
 </template>
+
