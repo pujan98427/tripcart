@@ -743,7 +743,7 @@ const copyToClipboard = async (text: string): Promise<void> => {
                     to obtain the necessary keys.
                 </p>
                 <div class="border-b border-base-30 my-6"></div>
-                <form class="space-y-6" @submit.prevent="saveGateway">
+                <form class="space-y-6 " @submit.prevent="saveGateway">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
                             class="basis-[264px] inline-flex items-center gap-1.5"
@@ -795,79 +795,65 @@ const copyToClipboard = async (text: string): Promise<void> => {
                             credential, credentialIndex
                         ) in gateway.credential_fields"
                         v-else
-                        class="flex flex-col tablet-md:flex-row gap-4"
+                        class=""
+                        :class="(gateway.name == 'Stripe' && credential.field_name == 'webhooksSigningSecret') ? 'space-y-6' : ''"
                         :key="`credential-${credentialIndex}`"
                     >
-                        <div
-                            class="basis-[264px] inline-flex items-center gap-1.5"
-                        >
-                            <label
-                                class="text-sm font-semibold text-base-100"
-                                for="email_address"
-                                >{{ credential.label }}</label
-                            >
-                            <span
-                                v-if="gateway.type == 'himalayan_bank'"
-                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
-                            >
-                                <HelpToolSvg />
-                                <ToolTip class="!z-[999999]" :leftMode="true">
-                                    {{
-                                        credentialFieldTooltips[
-                                            credential.field_name
-                                        ]
-                                    }}
-                                </ToolTip>
-                            </span>
-                            <span
-                                v-else-if="credential.description"
-                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
-                            >
-                                <HelpToolSvg />
-                                <ToolTip class="!z-[999999]" :leftMode="true">
-                                    {{
-                                        credential.description
-                                    }}
-                                </ToolTip>
-                            </span>
-                        </div>
-                        <div class="flex-1">
-                            <div class="relative">
-                                <Input
-                                    v-model="credential.credential"
-                                    class="w-full flex-1 pr-10"
-                                    :placeholder="credential.label"
-                                    :type="credential.input_type ?? 'password'"
-                                />
-                                <span
-                                    v-if="credential.input_type == 'text'"
-                                    class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
-                                >
-                                    <EyeSvg
-                                        class="stroke-base-50 w-5"
-                                        @click.prevent="
-                                            credential.input_type = 'password'
-                                        "
-                                    />
-                                </span>
-                                <span
-                                    v-else
-                                    class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
-                                >
-                                    <EyeOffSvg
-                                        class="stroke-base-50 w-5"
-                                        @click.prevent="
-                                            credential.input_type = 'text'
-                                        "
-                                    />
-                                </span>
+                        <!-- Static Webhooks Endpoint URL field for Stripe -->
+                        <template v-if="gateway.name == 'Stripe' && credential.field_name == 'webhooksSigningSecret'">
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                <div class="basis-[264px] inline-flex items-center gap-1.5">
+                                    <label
+                                        class="text-sm font-semibold text-base-100"
+                                        for="webhooks_endpoint_url"
+                                    >
+                                        Webhooks Endpoint URL
+                                    </label>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="relative flex gap-2">
+                                        <Input 
+                                            class="w-full flex-1 pr-10 text-base-40 bg-base-10" 
+                                            :value="webhooksEndpointUrl" 
+                                            readonly 
+                                        />
+                                        <Button 
+                                            class="relative" 
+                                            :primaryOutline="true" 
+                                            @click="copyToClipboard(webhooksEndpointUrl)"
+                                        >
+                                            <CheckedSvg
+                                                class="w-4 h-4 inline-block"
+                                                v-if="isCopied"
+                                            />
+                                            <span
+                                                class="ml-0 transition-[margin] duration-200 ease-in-out"
+                                                :class="{ 'ml-1': isCopied }"
+                                            >
+                                                {{
+                                                    isCopied
+                                                        ? "Copied to clipboard"
+                                                        : "Click to Copy"
+                                                }}
+                                            </span>
+                                        </Button>
+                                    </div>
+                                    <p class="text-base-70 text-xs mt-2">
+                                        View how to obtain 
+                                        <a 
+                                            href="https://docs.tripcart.com/article/stripe-payment-gateway/#webhooks-signing-secret" 
+                                            target="_blank" 
+                                            class="text-primary-100"
+                                        >
+                                            Webhooks Signing Secret
+                                        </a> 
+                                        from Stripe.
+                                    </p>
+                                </div>
+
                             </div>
-                            <ValidationError
-                                :errors="GatewayErrors[credential.field_name]"
-                            />
-                        </div>
-                    </div>
-                    <template v-if="gateway.name == 'Stripe'">
+                        </template>
+
                         <div class="flex flex-col tablet-md:flex-row gap-4">
                             <div
                                 class="basis-[264px] inline-flex items-center gap-1.5"
@@ -875,34 +861,72 @@ const copyToClipboard = async (text: string): Promise<void> => {
                                 <label
                                     class="text-sm font-semibold text-base-100"
                                     for="email_address"
-                                    >Webhooks Endpoint URL</label
+                                    >{{ credential.label }}</label
                                 >
+                                <span
+                                    v-if="gateway.type == 'himalayan_bank'"
+                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                >
+                                    <HelpToolSvg />
+                                    <ToolTip class="!z-[999999]" :leftMode="true">
+                                        {{
+                                            credentialFieldTooltips[
+                                                credential.field_name
+                                            ]
+                                        }}
+                                    </ToolTip>
+                                </span>
+                                <span
+                                    v-else-if="credential.description"
+                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                >
+                                    <HelpToolSvg />
+                                    <ToolTip class="!z-[999999]" :leftMode="true">
+                                        {{
+                                            credential.description
+                                        }}
+                                    </ToolTip>
+                                </span>
                             </div>
                             <div class="flex-1">
-                                <div class="relative flex gap-2">
-                                    <Input class="w-full flex-1 pr-10 text-base-40 bg-base-10" :value="webhooksEndpointUrl" readonly />
-                                    <Button class="relative" primaryOutline="true" @click="copyToClipboard(webhooksEndpointUrl)">
-                                        <CheckedSvg
-                                            class="w-4 h-4 inline-block "
-                                            v-if="isCopied"
+                                <div class="relative">
+                                    <Input
+                                        v-model="credential.credential"
+                                        class="w-full flex-1 pr-10"
+                                        :placeholder="credential.label"
+                                        :type="credential.input_type ?? 'password'"
+                                    />
+                                    <span
+                                        v-if="credential.input_type == 'text'"
+                                        class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
+                                    >
+                                        <EyeSvg
+                                            class="stroke-base-50 w-5"
+                                            @click.prevent="
+                                                credential.input_type = 'password'
+                                            "
                                         />
-                                        <span
-                                            class="ml-0 transition-[margin] duration-200 ease-in-out"
-                                            :class="{ 'ml-1': isCopied }"
-                                        >
-                                            {{
-                                                isCopied
-                                                    ? "Copied to clipboard"
-                                                    : "Click to Copy"
-                                            }}
-                                        </span>
-
-                                    </Button>
+                                    </span>
+                                    <span
+                                        v-else
+                                        class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
+                                    >
+                                        <EyeOffSvg
+                                            class="stroke-base-50 w-5"
+                                            @click.prevent="
+                                                credential.input_type = 'text'
+                                            "
+                                        />
+                                    </span>
                                 </div>
-                                <p class="text-base-70 text-xs mt-2">View how to obtain   <a href="https://docs.tripcart.com/article/stripe-payment-gateway/#webhooks-signing-secret" target="_blank" class="text-primary-100">Webhooks Signing Secret </a> from Stripe.</p>
+                                <ValidationError
+                                    :errors="GatewayErrors[credential.field_name]"
+                                />
                             </div>
+
                         </div>
-                    </template>
+                    </div>
+
                     <template v-if="gateway.name == 'Stripe'">
                         <div
                             class="flex items-start flex-col tablet-md:flex-row gap-4"
