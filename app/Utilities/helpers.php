@@ -633,7 +633,7 @@ if (!function_exists('agency')) {
             $cacheService = new AgencyCacheService;
             $agency = $redisService->get('agency');
             if (!$agency) {
-                $agency = Agency::with(["currencySetting", 'countryDetails', 'agencyValues', "defaultOfManyMenu" => fn($q) => $q->with([
+                $agency = Agency::with(["currencySetting.currency", 'countryDetails', 'agencyValues', "defaultOfManyMenu" => fn($q) => $q->with([
                     'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
                 ]), "seo", "feature"])->filterByDomain()->first();
                 if ($agency) {
