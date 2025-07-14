@@ -55,7 +55,7 @@ class RepeatDateService
         TripDate $tripDate,
         Collection $tripDates,
         ?bool $hasGroupDiscount,
-        $bookedSeats
+        $bookedSeats = []
     ): array {
         if (!$startingDate instanceof Carbon) {
             $startingDate = Carbon::parse($startingDate);
