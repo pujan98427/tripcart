@@ -29,7 +29,8 @@ class TripInfo extends Component
                     !empty($info['slug']) &&
                     (!empty($info['icon']) || $info['icon'] === "0") &&
                     !empty($info['value']) &&
-                    $info['slug'] !== 'difficulty' 
+                    $info['slug'] !== 'difficulty' &&
+                    isset($icons[$info['icon']])
                 ) {
                     $info['path'] = $icons[$info['icon']]['path'];
                     $info['viewBox'] = $icons[$info['icon']]['viewBox'];
