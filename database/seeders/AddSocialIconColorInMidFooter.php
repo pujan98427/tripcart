@@ -37,7 +37,7 @@ class AddSocialIconColorInMidFooter extends Seeder
         $block->style_settings = $final_data;
         $block->save();
 
-        $user_page_blocks = UserPageBlock::whereIn('block_layout_id', [29, 30])->get();
+        $user_page_blocks = UserPageBlock::whereIn('block_layout_id', [13, 29, 30])->get();
         foreach($user_page_blocks as $user_page_block){
             $settings = json_decode($user_page_block->settings);
             $style_settings = $settings['1']->style_settings;
