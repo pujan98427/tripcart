@@ -75,7 +75,7 @@
                                         loading="lazy"
                                         src="{{ $post->featured_image }}"
                                         width="100%"
-                                        class="rounded-t-2xl w-full h-full object-cover"
+                                        class="rounded-t-2xl size-full object-cover"
                                         alt="{{ $post->defaultImage->image->alt_text }}"
                                         srcset=""
                                         width="{{ $post->defaultImage->image->width }}"
@@ -88,7 +88,7 @@
                                         alt="blog fallback image"
                                         width="425"
                                         height="319"
-                                        class="rounded-t-2xl fallback-img w-full h-full object-cover"
+                                        class="rounded-t-2xl fallback-img size-full object-cover"
                                     />
                                 @endif
                             </a>

@@ -81,14 +81,14 @@
 @endassets
 <div>
     <figure
-        class="overflow-hidden rounded-2xl  pt-[75%] w-full h-full ">
+        class="overflow-hidden rounded-2xl  pt-[75%] size-full ">
         @if ($galleries->isNotEmpty())
             <div
                 id="glider-{{ $tripId }}"
-                class="slider  absolute top-0  overflow-hidden rounded-2xl  w-full h-full">
+                class="slider  absolute top-0  overflow-hidden rounded-2xl  size-full">
                 @foreach ($galleries as $image)
                     <img
-                        class="rounded-2xl  align-top w-full h-full object-cover"
+                        class="rounded-2xl  align-top size-full object-cover"
                         loading="lazy"
                         src="{{ DIRECTORY_SEPARATOR . $image->full_path }}"
                         width="321" height="250" alt="gallery image">
@@ -96,7 +96,7 @@
             </div>
         @else
             <div
-                class="absolute top-0  overflow-hidden rounded-2xl  w-full h-full">
+                class="absolute top-0  overflow-hidden rounded-2xl  size-full">
                 <img
                     loading="lazy"
                     class="rounded-2xl"

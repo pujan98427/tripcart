@@ -251,8 +251,6 @@
                 <strong class="text-base">Traveler {{ $loop->iteration }}
                     @if ($traveller->email || $loop->index === 0)
                         <span>(Lead Traveler)</span>
-                    @elseif($traveller->category && $traveller->category->label)
-                        <span>({{ $traveller->category->label }})</span>
                     @endif
                 </strong>
                 </td>

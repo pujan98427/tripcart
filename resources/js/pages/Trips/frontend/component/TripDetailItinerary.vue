@@ -59,7 +59,7 @@ v-for="items in 3"
                                             class=" relative hoverElementCenter   max-h-[150px] " @click="toggler = !toggler">
 
                                             <img
-class="w-full h-full object-cover cursor-pointer rounded-2xl "
+class="size-full object-cover cursor-pointer rounded-2xl "
                                                 srcset="https://fakeimg.pl/600x400 480w, https://fakeimg.pl/600x400 800w"
                                                 sizes="(max-width: 600px) 480px,
                                             800px" src="https://fakeimg.pl/600x400" alt="Elva dressed as a fairy" />

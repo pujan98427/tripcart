@@ -1,5 +1,7 @@
+@props(['activities', 'seoActivitySlug', 'tripId', 'showMore' => true, 'translations' => []])
+
 <div class="flex max-[991px]:justify-between activities text-tc_xs">
-    <strong class="font-semibold title  flex-[0_0_110px] ">{{ $translations['Activities'] }}:</strong>
+    <strong class="font-semibold title  flex-[0_0_110px] ">{{ $translations['Activities'] ?? 'Activities' }}:</strong>
     <span class="act-list-wrapper" id="activities-show-less-{{$tripId}}">
             @foreach ($activities->slice(0,2) as $activity)
             <a href='{{ "/$seoActivitySlug/$activity->slug/" }}' aria-label="link" class="animate-item visible hover:text-[rgba(var(--primary-color-100),0.9)]">
@@ -13,7 +15,7 @@
             <button
                 class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"
                 onclick="showMoreActivities({{$tripId}})">
-                    +{{ $remainingCount }} {{ $translations['more'] }}
+                    +{{ $remainingCount }} {{ $translations['more'] ?? 'more' }}
                 </button>
         @endif
     </span>
@@ -26,7 +28,7 @@
             <button
                 class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"
                 onclick="showLessActivities({{$tripId}})">
-                {{ $translations['show less'] }}
+                {{ $translations['show less'] ?? 'show less' }}
             </button>
     </span>
 

@@ -38,7 +38,9 @@ abstract class Payment
         if($this->paymentGateway){
             $credentials = [];
             foreach($this->paymentGateway->credentialFields as $credentialField){
-                $credentials[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
+                if (!empty($credentialField->agencyCredential)){
+                    $credentials[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
+                }
             }
             return $credentials;
         }

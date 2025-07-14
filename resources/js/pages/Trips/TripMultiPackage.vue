@@ -339,7 +339,7 @@ function updateDiscounts(packageIndex: number, categoryIndex: number, discountIn
     }
 
     if (discountIndex === 0) {
-        priceCategory.group_discounts[discountIndex].min_person = 1;
+        priceCategory.group_discounts[discountIndex].min_person = priceCategory.min_pax ?? 1;
         if (priceCategory.group_discounts.length === 1) {
             priceCategory.group_discounts.push({
                 min_person: currentMaxValue + 1,
@@ -990,7 +990,7 @@ defineExpose({
                                                         <img
                                                             :alt="image.alt_text"
                                                             v-lazy="{ src: image.thumbnail }"
-                                                            class="rounded-lg w-full h-full object-cover"
+                                                            class="rounded-lg size-full object-cover"
                                                         />
                                                         <button
                                                             class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"

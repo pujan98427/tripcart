@@ -12,21 +12,27 @@ class GenerateSitemapCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'app:generate-sitemap';
+    protected $signature = 'app:generate-sitemap {agencyId? : The ID of the agency to generate sitemap for (optional)}';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Command description';
+    protected $description = 'Dispatch the sitemap generation job, optionally for a specific agency';
 
     /**
      * Execute the console command.
      */
     public function handle()
     {
-        GenerateSitemap::dispatch();
-        $this->info('Sitemap generation job dispatched.');
+        $agencyId = $this->argument('agencyId');
+        if ($agencyId) {
+            GenerateSitemap::dispatch($agencyId);
+            $this->info("Sitemap generation job dispatched for agency ID: {$agencyId}.");
+        } else {
+            GenerateSitemap::dispatch();
+            $this->info('Sitemap generation job dispatched for all agencies.');
+        }
     }
 }

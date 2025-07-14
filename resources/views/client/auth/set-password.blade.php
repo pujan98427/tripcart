@@ -3,11 +3,21 @@
     <div class="shadow-11">
         @livewire("header", ["navigations" => $navigations])
     </div>
-    <div class="my-10 md:my-20">
+    <div class="my-10 md:my-20"
+    x-data="{ 
+        passwordStates: { 
+            new: false,
+            confirm: false
+        },
+        togglePassword(field) {
+            this.passwordStates[field] = !this.passwordStates[field];
+        }
+    }"
+    >
         <div class="max-w-[547px] w-full px-4 rounded-lg mx-auto">
             <h2 class="text-tc_2xl">
                 {{-- Welcome {{ explode(" ", $client->name)[0] }}, --}}
-                Let's create your Password
+                Let's create your Password 
             </h2>
             <div class="border-t border-[rgb(var(--base-color-20))] mt-4 mb-6"></div>
             <form class="" id="createPassword">
@@ -32,7 +42,7 @@
                             class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-20))] rounded px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
                             name="password"
                             placeholder="New Password"
-                            type="password"
+                            :type="passwordStates.new ? 'text' : 'password'"
                             required
                         />
                         <label
@@ -47,6 +57,19 @@
                             </svg>    </span>
                             <span id="error-title">These credentials do not match our records.</span>
                         </span>
+                        <span
+                        class="pw-icon absolute text-base-50 right-4 top-1/2 -translate-y-1/2 cursor-pointer"
+                        @click="togglePassword('new')"
+                    >
+                        <span x-show="!passwordStates.new" x-cloak>
+                            <x-svgs.EyeSvg 
+                                class="stroke-base-50 w-5"
+                            />
+                        </span>
+                        <span x-show="passwordStates.new" x-cloak>   
+                            <x-svgs.EyeOffSvg class="stroke-base-50 w-5"  />
+                        </span>
+                    </span>
                     </div>
 
                     <div class="mb-4 relative">
@@ -54,7 +77,7 @@
                             class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-20))] rounded px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
                             name="password_confirmation"
                             placeholder="Confirm Password"
-                            type="password"
+                            :type="passwordStates.confirm ? 'text' : 'password'"
                             required
                         />
                         <label
@@ -62,6 +85,19 @@
                         >
                             Confirm Password
                         </label>
+                        <span
+                        class="pw-icon absolute text-base-50 right-4 top-1/2 -translate-y-1/2 cursor-pointer"
+                        @click="togglePassword('confirm')"
+                    >
+                        <span x-show="!passwordStates.confirm" x-cloak>
+                            <x-svgs.EyeSvg 
+                                class="stroke-base-50 w-5"
+                            />
+                        </span>
+                        <span x-show="passwordStates.confirm" x-cloak>   
+                            <x-svgs.EyeOffSvg class="stroke-base-50 w-5"  />
+                        </span>
+                    </span>
                     </div>
 
                     <x-button type="submit" class="py-2.5 w-full px-4">

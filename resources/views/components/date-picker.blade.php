@@ -308,6 +308,7 @@
                 }
                 this.$dispatch('date-selected', {
                     date: this.datepickerValue,
+                    dateMaxPax: matchedDate?.available ?? null,
                     price: priceDispatch,
                     timeSlots: timeSlots,
                     booking: booking,

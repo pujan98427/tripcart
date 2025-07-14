@@ -13,8 +13,8 @@
 
         @if (isset($traveller->email) || $index === 0)
             ({{ $translations["Lead Traveler"] }})
-        @elseif (isset($traveller->category) && isset($traveller->category->label))
-            ({{ $traveller->category->label == "Adult" ? $translations["Adult"] : ($traveller->category->label == "Child" ? $translations["Child"] : $traveller->category->label) }})
+        {{-- @elseif (isset($traveller->category) && isset($traveller->category->label)) --}}
+            {{-- ({{ $traveller->category->label == "Adult" ? $translations["Adult"] : ($traveller->category->label == "Child" ? $translations["Child"] : $traveller->category->label) }}) --}}
         @endif
     </h2>
 

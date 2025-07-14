@@ -24,7 +24,7 @@
                             <img
                                 loading="lazy"
                                 src="{{ DIRECTORY_SEPARATOR . $trip->defaultImage->image->full_path }}"
-                                class="rounded-t-2xl w-full h-full object-cover"
+                                class="rounded-t-2xl size-full object-cover"
                                 alt="{{ $trip->defaultImage->image->alt_text }}"
                                 width="{{ $trip->defaultImage->image->width }}"
                                 height="{{ $trip->defaultImage->image->height }}"
@@ -35,7 +35,7 @@
                             loading="lazy"
                             src="/images/blocks/blog/blog-5.jpg"
                             alt="tour fallback-image"
-                            class="rounded-t-2xl w-full h-full"
+                            class="rounded-t-2xl size-full"
                         />
                     @endif
                     <div
@@ -75,6 +75,7 @@
                         :tripId="$trip->id"
                         :showMore="false"
                         :class="'text-tc_sm'"
+                        :translations="$translations"
                         :key="'destinations-' . $trip->destinations"
                     />
                 </div>

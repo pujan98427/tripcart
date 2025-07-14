@@ -22,7 +22,7 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
 <template>
     <div class="fixed z-[9999] top-0 left-0 bottom-0 right-0">
         <div
-            class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30"
+            class="overlay absolute z-0 inset-0 bg-base-100 opacity-30"
             @click="emits('cancelDelete')"
         ></div>
         <div

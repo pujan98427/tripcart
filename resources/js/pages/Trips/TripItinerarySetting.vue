@@ -20,8 +20,6 @@ import {
     getMeals,
     getTripItinerary,
     updateItinerary,
-    updateItineraryTitle,
-    updateAltitudeChartDescription
 } from "@/services/trip";
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
@@ -147,7 +145,7 @@ onMounted(async () => {
     itineraryTitle.focus();
     onEvent("tripChangeEventHandler", (data) => {
         if (data.component == "TripItinerarySetting") {
-            saveItineraries({ ...data, is_toster: true });
+            saveItineraries({ ...data, is_toster: true, fetch_itineraries: true });
         }
     });
 });
@@ -218,6 +216,7 @@ const saveItineraries = async (payload: any): void => {
     try {
         let is_published = tripCheckerStack.value.is_published;
         let is_updated = false;
+        let fetch_itineraries = false;
         if (typeof payload == "object") {
             const objectKeys = Object.keys(payload);
             showToast = objectKeys.includes("is_toster")
@@ -229,25 +228,25 @@ const saveItineraries = async (payload: any): void => {
             is_updated = objectKeys.includes("is_updated")
                 ? payload.is_updated
                 : is_updated;
+            fetch_itineraries = objectKeys.includes("fetch_itineraries")
+                ? payload.fetch_itineraries
+                : false;
         }
-        await updateItineraryTitle(tripSlug, {
-            itinerary_title: generalTrip.value.itinerary_title,
-            is_published: is_published,
-        });
 
         await updateItinerary(tripSlug, {
             itineraries_title: generalTrip.value.itinerary_title,
             itineraries: itinerariesList.value,
+            itinerary_title: generalTrip.value.itinerary_title,
+            altitude_chart_desc: generalTrip.value.altitude_chart_desc,
             is_published: is_published,
             published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
         });
 
-        await updateAltitudeChartDescription(tripSlug, {
-            altitude_chart_desc: generalTrip.value.altitude_chart_desc,
-            is_published: is_published,
-        });
         if (!is_updated) {
             checkIfTripExists(generalTrip.value?.slug ?? "");
+        }
+        if (fetch_itineraries) {
+            await fetchTripItineraries();
         }
     } catch (error) {
         isCatchError=true;
@@ -614,7 +613,7 @@ const editorTools = getSelectedTools(["header", "list"]);
                                                 class="w-[82px] group h-[58px] mx-auto relative"
                                             >
                                                 <img
-                                                    class="rounded-md w-full h-full object-cover"
+                                                    class="rounded-md size-full object-cover"
                                                     :src="
                                                         selectedImage.thumbnail
                                                     "

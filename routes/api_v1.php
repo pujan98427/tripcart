@@ -175,7 +175,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::get('get-customization-data', [AgencyController::class, 'getCustomizationData']);
     Route::post('save-miscellaneous', [AgencyController::class, 'storeMiscellaneous']);
     Route::get('get-trip-highlight', [AgencyController::class, 'getTripHighlight']);
-    
+
     // New separate endpoints for WhatsApp, FormSettings, and TravelerLogin
     Route::get('whatsapp-settings', [AgencyController::class, 'getWhatsAppSettings']);
     Route::post('whatsapp-settings', [AgencyController::class, 'saveWhatsAppSettings']);
@@ -187,7 +187,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::post('display-preferences', [AgencyController::class, 'saveDisplayPreferences']);
     Route::get('tour-highlights', [AgencyController::class, 'getTourHighlights']);
     Route::post('tour-highlights', [AgencyController::class, 'saveTourHighlights']);
-    
+
     Route::post('save-gallery-layout', [AgencyController::class, 'saveGalleryLayout']);
     Route::get('domain', [AgencyController::class, 'getDomain']);
     Route::post('check-connection', [AgencyController::class, 'checkConnection']);
@@ -270,8 +270,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::post('publish', [TripController::class, 'publish']);
         Route::post('draft', [TripController::class, 'draft']);
         Route::post('create-global-faq', [FaqController::class, 'createGlobalFaq']);
-        
-        Route::post('update-itinerary-title', [ItineraryController::class, 'updateItineraryTitle']);
+
         Route::get('get-trip-itineraries', [ItineraryController::class, 'getTripItineraries']);
         Route::apiResource('itineraries', ItineraryController::class)->except('show');
 
@@ -294,7 +293,6 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('packages', [PriceController::class, 'getPackages']);
         Route::get('get-packages', [TripDateController::class, 'getPackages']);
         Route::get('get-trip-price-other-info', [PriceController::class, 'getTripPriceOtherInfo']);
-        Route::post('update-altitude-chart-description', [ItineraryController::class, 'updateAltitudeChartDescription']);
         Route::post('sync-global-faq/{faqId}', [FaqController::class, 'syncGlobalFaq']);
     });
 
@@ -520,7 +518,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         });
         Route::get('/notifications', [EmailNotificationController::class, 'index']);
         Route::post('/notifications', [EmailNotificationController::class, 'store']);
-        Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail'])->middleware('throttle:2,5');
+        Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail']);
         Route::delete('/notifications/{notification_id}', [EmailNotificationController::class, 'destroy']);
         Route::get('/logs', [EmailLogController::class, 'index']);
         Route::get('/logs/{email_log_id}/resend', [EmailLogController::class, 'resendEmail']);

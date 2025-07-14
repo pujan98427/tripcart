@@ -116,6 +116,7 @@
     </div>
     
 
+
     <div
         x-data="{
             modal: @json($errors->any()),
@@ -173,7 +174,7 @@
                     </div>
 
                     <div
-                        class="relative page-container {{ isSocialSharingEnabled() ? "lg:pl-10 laptop-xl:pl-0" : "" }}"
+                        class="relative page-container {{ $isSocialSharingEnabled ? "lg:pl-10 laptop-xl:pl-0" : "" }}"
                     >
                         @foreach ($tourTabs as $tourTab)
                             @if ($tourTab["id"] == "overview")
@@ -348,10 +349,11 @@
                         :selectedInquiryButton="$selectedInquiryButton"
                         :inquiryButtonLinkNewTab="$inquiryButtonLinkNewTab"
                         :buttonLink="$buttonLink"
+                        :packages="$packages && count($packages) && $tripType != 'single day' ? true : false"
                     />
                 </div>
             </div>
-            @if (isSocialSharingEnabled())
+            @if ($isSocialSharingEnabled)
                 <livewire:social-media-mobile
                     :data="[
                     'type' => 'trip',
@@ -499,7 +501,7 @@
                     class="flex justify-center relative z-1 items-center h-full w-full"
                 >
                     <div
-                        class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
+                        class="overlay absolute z-0 inset-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
                         x-on:click="
                             modal = ! modal
                             removeOverflowHidden()
@@ -583,7 +585,7 @@
                     class="flex justify-center relative z-1 items-center h-full w-full p-4"
                 >
                     <div
-                        class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
+                        class="overlay absolute z-0 inset-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
                         x-on:click="
                             soldOutModal = ! soldOutModal
                             removeOverflowHidden()
@@ -666,7 +668,7 @@
                     class="flex justify-center relative z-1 items-center h-full w-full p-4"
                 >
                     <div
-                        class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
+                        class="overlay absolute z-0 inset-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
                         x-on:click="togglePackageDetail = !togglePackageDetail"
                     ></div>
 
@@ -720,7 +722,7 @@
                                                             data-te-carousel-item
                                                         >
                                                             <figure
-                                                                class="rounded-2xl pt-[100%] w-full h-full img-wrapper"
+                                                                class="rounded-2xl pt-[100%] size-full img-wrapper"
                                                             >
                                                                 @if ((\Agent::isMobile() && $loop->index > 0) || (\Agent::isDesktop() && $loop->index > 1))
                                                                     <img
@@ -838,7 +840,7 @@
                                                                 >
                                                                     <img
                                                                         loading="lazy"
-                                                                        class="object-cover w-full h-full aspect-square"
+                                                                        class="object-cover size-full aspect-square"
                                                                         src="{{ $gallery["image"] }}"
                                                                         alt="{{ $gallery["image_title"] ?? "" }}"
                                                                         width="{{ $gallery["image_width"] }}"
@@ -928,7 +930,7 @@
                 <div
                     x-data="initializeData({{ json_encode($priceCategories) }})"
                     @counter-event-changed.window="validateAvailability($event.detail)"
-                    @date-selected.window="(e) => { selectedDate = e.detail.date; pCategories = e.detail.priceCategories; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; bookingTime='Time'; }"
+                    @date-selected.window="(e) => {dateMaxPax = e.detail.dateMaxPax; selectedDate = e.detail.date; pCategories = e.detail.priceCategories; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; bookingTime='Time'; }"
                     @package-changed.window="(e) => {categories = e.detail.categories; counterEvent= mapCounterEvent(e.detail.categories)}"
                     class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto"
                 >
@@ -954,6 +956,8 @@
                     <div
                         class="border-b border-[rgb(var(--base-color-30))] mb-4"
                     ></div>
+
+                    
 
                     @if ($packages && count($packages) && $tripType == "single day")
                         <div class="">
@@ -1015,7 +1019,9 @@
                         ></div>
                     @endif
 
-                    <div class="px-8 space-y-2">
+                    
+
+                    <div class="px-8 space-y-2 ">
                         <template
                             x-for="(category, index) in categories"
                             :key="index"
@@ -1063,7 +1069,7 @@
                                             >
                                                 <x-svgs.TooltipSvg />
                                                 <span
-                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-[-20px] w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-[-20px] w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[14px] md:text-[16px] top-[calc(100%_+_20px)] rounded-lg block custom-transition"
                                                 >
                                                     <span
                                                         class="border-[12px] -top-6 inline-block drop-shadow-1 absolute max-md:right-[8%] border-transparent border-b-base-90"
@@ -1166,7 +1172,7 @@
                                         <!-- Decrease Button -->
                                         <button
                                             class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] font-semibold hover:border-[rgb(var(--primary-color-100))]"
-                                            @click="changeCounter(category.label, Math.max(0, counterEvent[category.label.replaceAll(' ', '')] - 1), category.min_pax, category.max_pax)"
+                                            @click="changeCounter('decrease', category.label, Math.max(0, counterEvent[category.label.replaceAll(' ', '')] - 1), category.min_pax, category.max_pax)"
                                             :disabled="counterEvent[category.label.replaceAll(' ', '')] <= 0"
                                             :class="{ 'opacity-50 cursor-not-allowed': counterEvent[
                                                     category.label.replaceAll(' ', '')] ===
@@ -1186,7 +1192,7 @@
                                         <!-- Increase Button -->
                                         <button
                                             class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                                            @click="changeCounter(category.label, counterEvent[category.label.replaceAll(' ', '')] + 1, category.min_pax, category.max_pax)"
+                                            @click="changeCounter('increase', category.label, counterEvent[category.label.replaceAll(' ', '')] + 1, category.min_pax, category.max_pax)"
                                         >
                                             <span
                                                 class="w-4 h-4 inline-flex items-center justify-center"
@@ -1199,6 +1205,28 @@
                             </div>
                         </template>
                     </div>
+                    <div 
+                        class="px-8 mt-2" 
+                        x-show="showDateMaxPaxWarning"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform scale-95 translate-y-2"
+                        x-transition:enter-end="opacity-100 transform scale-100 translate-y-0"
+                        x-transition:leave="transition ease-in duration-200"
+                        x-transition:leave-start="opacity-100 transform scale-100 translate-y-0"
+                        x-transition:leave-end="opacity-0 transform scale-95 translate-y-2"
+                    >
+                        <div class="bg-[#ffebeb] border border-[#df3f3f] py-2 px-4 rounded-md shadow-sm" >
+                            <div class="space-y-1 text-center">
+                                <label class="text-sm font-medium text-[#df3f3f] pl-9 relative">
+                                    <span class="inline-block mr-4 align-text-bottom absolute left-0 -top-[3px]">
+                                        <WarningSvg />
+                                    </span>
+                                    You can select maximum <span class="font-semibold" x-text="dateMaxPax"></span> travelers for this.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                   
                     <div class="px-8">
                         <span
                             class="text-alert-red error-element text-[14px] font-normal items-start my-2 scroll-mt-12 hidden"
@@ -1419,7 +1447,7 @@
             window.addEventListener('scroll', function() {
                 const scrollY = window.scrollY;
                 hasScrolled = scrollY > 10;
-                
+
                 // Get marker position
                 const markerRect = marker.getBoundingClientRect();
                 const isMarkerVisible = markerRect.bottom > 0;
@@ -1436,10 +1464,10 @@
             setTimeout(function() {
                 const scrollY = window.scrollY;
                 hasScrolled = scrollY > 10;
-                
+
                 const markerRect = marker.getBoundingClientRect();
                 const isMarkerVisible = markerRect.bottom > 0;
-                
+
                 if (hasScrolled && !isMarkerVisible) {
                     showStickyNav();
                 }
@@ -1541,7 +1569,9 @@
 
         function initializeData(priceCategories) {
             return {
+                showDateMaxPaxWarning: false,
                 selectedDate: '',
+                dateMaxPax:'',
                 pCategories: {},
                 selectedPrice: '',
                 timeSlots: [],
@@ -1575,7 +1605,25 @@
                         );
                     }, 300);
                 },
-                changeCounter(label, value, min_pax, max_pax) {
+                changeCounter(type, label, value, min_pax, max_pax) {
+                    // if date has max pax set
+                    if (this.dateMaxPax){
+                        let totalTravellers = Object.values(
+                            this.counterEvent,
+                        ).reduce((sum, count) => sum + count, 0);
+                        totalTravellers+=1;
+                        if(totalTravellers > this.dateMaxPax && type === 'increase') {
+                            this.showDateMaxPaxWarning = true;
+                            // Auto-close warning after 4 seconds
+                            setTimeout(() => {
+                                this.showDateMaxPaxWarning = false;
+                            }, 4000);
+                            return;
+                        }else{
+                            this.showDateMaxPaxWarning = false;
+                        }
+                    }
+
                     const normalizedLabel = label.replaceAll(' ', '');
                     if (this.counterEvent[normalizedLabel] !== undefined) {
                         this.counterEvent[normalizedLabel] = value;
@@ -1589,6 +1637,7 @@
                         setTimeout(() => {
                             this.animating = false;
                         }, 300);
+
                         this.$dispatch(
                             'counter-event-updated',
                             this.counterEvent,

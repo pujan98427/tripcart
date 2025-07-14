@@ -24,7 +24,7 @@ import SettingSvg from "@/svgs/SettingSvg.vue";
 import ShareSvg from "@/svgs/ShareSvg.vue";
 import RocketSvg from "@/svgs/RocketSvg.vue";
 import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
-
+import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
 const accountStore = useAccountStore();
 const { emitEvent } = useEventBus();
 let pageDescription = "";
@@ -172,6 +172,11 @@ const generalDescriptionCount = computed<integer>(() => {
         ? formData.value.description.length
         : 0;
 });
+
+const socialOptions = [
+    { id: "facebook_toggle", value: "Facebook", label: "Facebook" },
+    { id: "twitter_toggle", value: "Twitter", label: "Twitter" },
+];
 
 const generalSeoDetails= ref({
     title: "",
@@ -483,8 +488,8 @@ function openSeoGallery() {
 
 const selectedOption: Ref<UnwrapRef<string>> = ref("Facebook");
 
-function handleOptionChange(event) {
-    selectedOption.value = event.target.value;
+function handleOptionChange(value: string) {
+    selectedOption.value = value;
     fetchSocialSeoSetting();
 }
 
@@ -855,50 +860,14 @@ const generalDescriptionPercentage = computed(() =>
 
                         <!-- social -->
                         <div v-if="item.label === 'Social'" class="">
-                            <div
-                                class="mt-2 p-1 rounded-lg inline-block bg-[#F9FAFB] space-x-1"
-                            >
-                                <span class="inline-block">
-                                    <input
-                                        id="facebook_toggle"
-                                        v-model="selectedOption"
-                                        class="hidden peer"
-                                        name=""
-                                        type="radio"
-                                        value="Facebook"
-                                        @change="handleOptionChange"
-                                    />
-                                    <label
-                                        class="inline-flex gap-2 py-2 rounded-md cursor-pointer text-sm font-semibold peer-checked:bg-white peer-checked:text-primary-100 peer-checked:shadow-8 hover:text-primary-100 hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out px-12"
-                                        for="facebook_toggle"
-                                    >
-                                        <span>
-                                            <FacebookSvg />
-                                        </span>
-                                        Facebook
-                                    </label>
-                                </span>
-                                <span class="inline-block">
-                                    <input
-                                        id="twitter_toggle"
-                                        v-model="selectedOption"
-                                        class="hidden peer"
-                                        name=""
-                                        type="radio"
-                                        value="Twitter"
-                                        @change="handleOptionChange"
-                                    />
-                                    <label
-                                        class="inline-flex gap-2 py-2 rounded-md cursor-pointer text-sm font-semibold peer-checked:bg-white peer-checked:text-primary-100 peer-checked:shadow-8 hover:text-primary-100 hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out px-12"
-                                        for="twitter_toggle"
-                                    >
-                                        <span>
-                                            <TwitterSvg />
-                                        </span>
-                                        Twitter
-                                    </label>
-                                </span>
+                            <div class="mt-2 max-w-[361px]">
+                                <RadioButtonGroup
+                                    v-model="selectedOption"
+                                    :options="socialOptions"
+                                    name="social"
+                                />
                             </div>
+                          
                             <!-- facebook -->
                             <transition
                                 enter-active-class="transition ease-out duration-100"
@@ -949,7 +918,7 @@ const generalDescriptionPercentage = computed(() =>
                                                    "
                                                >
                                                    <img
-                                                       class="w-full h-full object-cover"
+                                                       class="size-full object-cover"
                                                        :src="
                                                            props.seoSelectedImage
                                                                .facebook.path
@@ -1031,7 +1000,7 @@ const generalDescriptionPercentage = computed(() =>
                                                         props.seoSelectedImage
                                                             .facebook.path
                                                     "
-                                                    class="rounded-md w-full h-full object-cover"
+                                                    class="rounded-md size-full object-cover"
                                                 />
                                             </div>
                                             <div
@@ -1260,7 +1229,7 @@ const generalDescriptionPercentage = computed(() =>
                                                         props.seoSelectedImage
                                                             .twitter.path
                                                     "
-                                                    class="rounded-lg w-full h-full object-cover"
+                                                    class="rounded-lg size-full object-cover"
                                                 />
                                             </div>
                                             <div

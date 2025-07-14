@@ -632,8 +632,9 @@ function ensureArray(obj) {
                                             <div class="space-y-6">
                                                 <h4 class="mt-6 text-lg">
                                                     Traveler {{ index + 1 }}
-                                                    <template v-if="!traveller.is_newly_added">
-                                                        {{ index === 0 ? "(Lead Traveler)" : (traveller.category ? `(${traveller.category})` : '') }}
+                                                    <template v-if="!traveller.is_newly_added && index == 0">
+                                                        (Lead Traveler)
+                                                        <!-- {{ index === 0 ? "(Lead Traveler)" : (traveller.category ? `(${traveller.category})` : '') }} -->
                                                     </template>
                                                 </h4>
                                                 <div class="space-y-6">
@@ -871,8 +872,10 @@ function ensureArray(obj) {
                                             <h4 class="mt-6 text-lg">
                                                 Traveler {{ index + 1 }}
                                                 <template
-                                                    v-if="!traveller.is_newly_added"
-                                                >{{ index == 0 ? "(Lead Traveler)" : (traveller.category ? `(${traveller.category})` : '') }}</template>
+                                                    v-if="!traveller.is_newly_added && index == 0"
+                                                > (Lead Traveler) 
+                                                <!-- {{ index == 0 ? "(Lead Traveler)" : (traveller.category ? `(${traveller.category})` : '') }} -->
+                                            </template>
                                             </h4>
                                             <div class="">
                                                 <label class="font-semibold">

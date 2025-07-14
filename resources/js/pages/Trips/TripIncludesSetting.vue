@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
+import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
 import { storeToRefs } from "pinia";
 import { useTripStore } from "@/store/useTripStore";
 import ValidationError from "@/components/ValidationError.vue";
@@ -298,46 +299,15 @@ const showLessExcludes = () => {
                             >
                         </div>
                         <div class="flex-1">
-                            <fieldset
-                                class="p-1 rounded flex items-center bg-base-20 space-x-1 max-w-md"
-                            >
-                                <span class="block flex-1">
-                                    <input
-                                        id="include_type_custom"
-                                        name="include_type"
-                                        class="hidden peer"
-                                        type="radio"
-                                        :value="'custom'"
-                                        v-model="
-                                            includesExcludes.inclusion_type
-                                        "
-                                    />
-                                    <label
-                                        for="include_type_custom"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Add Your Own
-                                    </label>
-                                </span>
-                                <span class="block flex-1">
-                                    <input
-                                        id="include_type_predefined"
-                                        name="include_type"
-                                        class="hidden peer"
-                                        type="radio"
-                                        :value="'predefined'"
-                                        v-model="
-                                            includesExcludes.inclusion_type
-                                        "
-                                    />
-                                    <label
-                                        for="include_type_predefined"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Predefined Includes
-                                    </label>
-                                </span>
-                            </fieldset>
+                            <RadioButtonGroup
+                                :options="[
+                                    { id: 'include_type_custom', label: 'Add Your Own', value: 'custom' },
+                                    { id: 'include_type_predefined', label: 'Predefined Includes', value: 'predefined' },
+                                ]"
+                                name="include_type"
+                                v-model="includesExcludes.inclusion_type"
+                                class="max-w-md"
+                            />
                             <div
                                 class="mt-4 -ml-4"
                                 v-if="
@@ -467,42 +437,15 @@ const showLessExcludes = () => {
                             >
                         </div>
                         <div class="flex-1">
-                            <fieldset
-                                class="p-1 rounded flex items-center bg-base-20 space-x-1 max-w-md"
-                            >
-                                <span class="block flex-1">
-                                    <input
-                                        id="exclude_type_custom"
-                                        name="exclude_type"
-                                        class="hidden peer"
-                                        type="radio"
-                                        value="custom"
-                                        v-model="includesExcludes.exclude_type"
-                                    />
-                                    <label
-                                        for="exclude_type_custom"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Add Your Own
-                                    </label>
-                                </span>
-                                <span class="block flex-1">
-                                    <input
-                                        id="exclude_type_predefined"
-                                        name="exclude_type"
-                                        class="hidden peer"
-                                        type="radio"
-                                        value="predefined"
-                                        v-model="includesExcludes.exclude_type"
-                                    />
-                                    <label
-                                        for="exclude_type_predefined"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Predefined Excludes
-                                    </label>
-                                </span>
-                            </fieldset>
+                            <RadioButtonGroup
+                                :options="[
+                                    { id: 'exclude_type_custom', label: 'Add Your Own', value: 'custom' },
+                                    { id: 'exclude_type_predefined', label: 'Predefined Excludes', value: 'predefined' },
+                                ]"
+                                name="exclude_type"
+                                v-model="includesExcludes.exclude_type"
+                                class="max-w-md"
+                            />
                             <div
                                 class="mt-4 -ml-4"
                                 v-if="

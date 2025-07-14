@@ -17,18 +17,18 @@ class DestinationIndexCollection extends ResourceCollection
     {
         return $this->collection->map(function ($destination) {
             return [
-                'id' => $destination->id,
-                'name' => $destination->name,
-                'slug' => $destination->slug,
-                'user_id' => $destination->user_id,
-                'parent_destination' => $destination->parent_destination,
-                'parent_destination_slug' => $destination->parent_destination_slug,
-                'trips_count' => $destination->trips_count,
-                'image' => $destination->image ? GalleryService::getFullStorageImagePath($destination->image_full_path) : null,
-                'image_title' => $destination->image_title,
-                'image_caption' => $destination->image_caption,
-                'image_width' => $destination->image_width?:'427',
-                'image_height' => $destination->image_height?:'512'
+                'id'                      => $destination->id,
+                'name'                    => $destination->name,
+                'slug'                    => $destination->slug,
+                'user_id'                 => $destination->user_id,
+                'parent_destination'      => $destination->parentDestination?->name ?? null,
+                'parent_destination_slug' => $destination->parentDestination?->slug ?? null,
+                'trips_count'             => $destination->trips_count,
+                'image'                   => $destination->defaultImage?->image ? GalleryService::getFullStorageImagePath($destination->defaultImage->image->full_path) : null,
+                'image_title'             => $destination->defaultImage?->title,
+                'image_caption'           => $destination->defaultImage?->caption,
+                'image_width'             => $destination->defaultImage?->width ?: '427',
+                'image_height'            => $destination->defaultImage?->height ?: '512'
             ];
         });
     }

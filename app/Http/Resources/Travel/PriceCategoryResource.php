@@ -15,13 +15,14 @@ class PriceCategoryResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'name' => $this->label,
-            'slug' => $this->slug,
-            'age_group' => $this->age_group,
-            'description' => $this->description,
-            'isDefault' => $this->is_default,
-            'status' => $this->status,
-            'canDelete' => !$this->is_system_populated
+            'name'          => $this->label,
+            'slug'          => $this->slug,
+            'age_group'     => $this->age_group,
+            'description'   => $this->description,
+            'isDefault'     => $this->is_default,
+            'status'        => $this->status,
+            'accommodation' => $this->accommodation,
+            'canDelete'     => !$this->is_system_populated
         ];
     }
 }

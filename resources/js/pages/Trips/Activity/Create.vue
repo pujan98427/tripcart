@@ -24,6 +24,7 @@ import Editor from "@/components/Editor.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import { useEventBus } from "@/eventBus";
 import PreviewLink from "@/components/PreviewLink.vue";
+import { getAllTools } from "@/editorjs/editorTools.ts";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
@@ -31,6 +32,7 @@ const toast = createToaster();
 const route = useRoute();
 const router = useRouter();
 const accountStore = useAccountStore();
+const selectedEditorTools = getAllTools(["nestedList"]);
 
 const slug = ref(null);
 const seoData = ref<Array<any>>([]);
@@ -356,6 +358,8 @@ const saveNote = (note) => {
                                   <div class="border-t activities-editor border-base-20 mt-4 pt-6 ">
                                     <Editor
                                       :note="formData.description"
+                                      :tools="selectedEditorTools"
+                                      :galleryImageTool="true"
                                       @save-note="saveNote"
                                     />
                                   </div>
@@ -395,7 +399,7 @@ const saveNote = (note) => {
 
                                             <div class="mt-2">
                                                 <div v-if="selectedImage" class="group mx-auto relative h-[198px] rounded-md overflow-hidden">
-                                                    <img :src="selectedImage.path" class="rounded-lg w-full h-full object-cover" />
+                                                    <img :src="selectedImage.path" class="rounded-lg size-full object-cover" />
                                                 </div>
                                                 <div class="mt-4 flex items-center justify-center gap-4" v-if="selectedImage">
                                                     <Button @click="$refs.featuredImage.openDialog()">
@@ -438,7 +442,7 @@ const saveNote = (note) => {
                     @openSeoGallery="(socialType) => $refs.socialImage.openDialog(socialType)"
                     @selectSeoImage="selectThisImage"
                 />
-              
+
             </section>
         </main>
 
@@ -509,5 +513,9 @@ const saveNote = (note) => {
 .activities-editor .codex-editor__redactor{
     padding-bottom: 50px !important;
 }
+ .activities-editor .ce-toolbar__actions.ce-toolbar__actions--opened{
+    display: flex;
+    flex-direction: column;
+ }
 </style>
 

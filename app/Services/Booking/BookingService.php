@@ -300,24 +300,14 @@ class BookingService extends SetterService
             ->value('booking_count') ?? 0;
     }
 
-    public static function getAvailablePax($trip, $tripDate, $startingDate, $getBookedCount = false)
+    public static function getAvailablePax($trip, $tripDate, $startingDate, $getBookedCount = false, $bookedSeats = [])
     {
 //        $bookingsCount = self::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate);
         $startAt       = $startingDate." 00:00:00";
-        $cacheKey = sha1("$tripDate:$startAt");
-
-        if (!isset(self::$dateAvailableBookingCount[$cacheKey])) {
-            self::$dateAvailableBookingCount[$cacheKey] = DB::table('trip_booking_status')
-                ->where([
-                    'trip_id' => $tripDate->trip_id,
-                    'trip_date_id' => $tripDate->id,
-                ])
-                ->get();
-        }
-        $bookingsCount = self::$dateAvailableBookingCount[$cacheKey]
-            ->where('starts_at', $startAt)
-            ->first()
-            ->booking_count ?? 0;
+        $bookingsCount = isset($bookedSeats[$startAt]) && isset($bookedSeats[$startAt]['booking_count']) 
+            ? $bookedSeats[$startAt]['booking_count'] 
+            : 0;
+        
         $totalPax      = $tripDate->total_pax;
 
         // Setting the max pax of primary category if max pax of date is not set

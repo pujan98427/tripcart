@@ -13,6 +13,7 @@ use App\Repositories\ActivityRepository;
 use App\Response\ApiResponse;
 use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\GalleryService;
+use App\Services\Navigations\ContentRouteUpdateService;
 use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -98,18 +99,9 @@ class ActivityController extends Controller
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple activities']]], 422);
         }
 
-        // Create redirection if the slug is changed
-        if ($activity && $activity->slug != $validatedData['slug']) {
-            $seo = userAgency()->seo;
-
-            BulkImportRedirectionService::addNewRediretcion($activity->slug, $validatedData['slug'], $seo->activity);
-            //check in menu table if the menu is using the old slug and update it
-            $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
-            $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug','like' ,"%$activity->slug%")->get();
-            foreach ($navigationMenu as $menu) {
-                $menu->initial_slug = "/activities".'/'.$validatedData['slug'];
-                $menu->save();
-            }
+        // Create redirection if the slug is changed and update menu if slug or name is changed
+        if ($activity && ($activity->slug !== $validatedData['slug'] || $activity->name !== $validatedData['name'])) {
+            ContentRouteUpdateService::handle($activity, $validatedData, 'activities', 'activity');
         }
 
         $validatedData['is_active'] = $request->is_active ? 1 : 0;
@@ -121,7 +113,7 @@ class ActivityController extends Controller
         }
         $this->redisService->flushAll('homepage-activities-list');
         $this->redisService->flushAll('activities_listing');
-        $this->redisService->flushAll('trip-activity');
+//        $this->redisService->flushAll('trip-activity');
         return ApiResponse::created('Activity updated successfully', Response::HTTP_OK);
     }
 

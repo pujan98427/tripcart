@@ -791,7 +791,7 @@ const arrangeItemServices = async (event: any): void => {
                                                 v-if="service?.image"
                                             >
                                                 <img
-                                                    class="w-full h-full"
+                                                    class="size-full"
                                                     :src="service.image"
                                                     alt=""
                                                     srcset=""
@@ -1003,7 +1003,7 @@ const arrangeItemServices = async (event: any): void => {
                                                 v-if="service?.image"
                                             >
                                                 <img
-                                                    class="w-full h-full"
+                                                    class="size-full"
                                                     :src="service.image"
                                                     alt=""
                                                     srcset=""
