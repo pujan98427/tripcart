@@ -19,7 +19,8 @@ class LogAbusiveAccess
 
         $response = $next($request);
 
-        if ($request->method() === 'POST') {
+        // Do for all methods except GET
+        if (strtoupper($request->method()) !== 'GET') {
             $path = '/' . ltrim($request->path(), '/');
             $ip = $request->ip();
             $userAgent = $request->header('User-Agent');
