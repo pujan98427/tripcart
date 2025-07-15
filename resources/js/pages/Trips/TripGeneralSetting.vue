@@ -1613,9 +1613,6 @@ const tourTypeOptions = [
 .general-editor .codex-editor__redactor{
     padding-bottom: 50px !important;
 }
-.general-editor .ce-toolbar__actions.ce-toolbar__actions--opened{
-    display: flex;
-    flex-direction: column;
- }
+
 </style>
 

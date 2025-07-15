@@ -433,6 +433,7 @@ const removeSeoSelectedImage = (socialType) => {
                             >
                             </textarea>
                             <ValidationError :errors="validationErrors.title" />
+                            <p>dskjfdsklfkjl</p>
                             <span class="inline-flex items-center gap-4">
                                 <span>
                                     <PreviewLink :url="pageUrl">
