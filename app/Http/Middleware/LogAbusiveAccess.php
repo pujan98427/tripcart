@@ -19,25 +19,25 @@ class LogAbusiveAccess
 
         $response = $next($request);
 
-        // Do for all methods
+        // Path-wise count
         $path = '/' . ltrim($request->path(), '/');
         $ip = $request->ip();
         $userAgent = $request->header('User-Agent');
 
-        // 🔁 Abusive detection
-        $key = "abuse:{$ip}:{$path}";
-        $count = Cache::increment($key);
+        // Count requests per path (across all IPs)
+        $pathKey = "abuse:path:{$path}";
+        $pathCount = Cache::increment($pathKey);
 
-        if ($count === 1) {
-            Cache::put($key, 1, $this->window);
+        if ($pathCount === 1) {
+            Cache::put($pathKey, 1, $this->window);
         }
 
-        if ($count === $this->threshold + 1) {
-            $log = now()->toDateTimeString() . " | [ABUSE] IP: $ip | Hits: $count | Path: $path | Agent: $userAgent";
+        if ($pathCount === $this->threshold + 1) {
+            $log = now()->toDateTimeString() . " | [ABUSE-PATH] Path: $path | Hits: $pathCount | Agent: $userAgent";
             Log::channel('abuse')->warning($log);
         }
 
-        // 🐢 Slow request detection
+        // 🐢 Slow request detection (still per IP+path)
         $duration = microtime(true) - $startTime;
 
         if ($duration >= $this->slowThreshold) {
