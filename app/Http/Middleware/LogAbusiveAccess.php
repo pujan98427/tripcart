@@ -38,7 +38,7 @@ class LogAbusiveAccess
         }
 
         if ($pathCount === $this->threshold) {
-            $log = now()->toDateTimeString() . " | [ABUSE-PATH] Path: $path | Hits: $pathCount | Agent: $userAgent";
+            $log = now()->toDateTimeString() . " | [ABUSE-PATH] Path: $path | Hits: $pathCount | IP: $ip | Agent: $userAgent";
             Log::channel('abuse')->warning($log);
         }
 
