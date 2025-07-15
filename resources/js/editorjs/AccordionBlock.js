@@ -160,6 +160,7 @@ export default class AccordionBlock {
     render() {
         this.wrapper = document.createElement("div");
         this.wrapper.classList.add("accordion-block");
+        this.wrapper.classList.add("p-4", "border", "border-gray-300", "rounded-md");
 
         // Only show add button if not in read-only mode
         if (!this.readOnly) {
@@ -194,8 +195,7 @@ export default class AccordionBlock {
             const removeBtn = document.createElement("button");
             removeBtn.innerText = "❌ Remove";
             removeBtn.addEventListener("click", () => {
-                this.subEditors.splice(index, 1);
-                itemWrapper.remove();
+                this.removeItem(index, itemWrapper);
             });
             titleHolder.appendChild(removeBtn);
         }
@@ -206,28 +206,54 @@ export default class AccordionBlock {
         this.wrapper.appendChild(itemWrapper);
 
         // Get tools lazily to avoid circular dependency
+        let titleEditor, contentEditor;
+        
+        try {
+            const blockTools = await this.getBlockTools();
 
-        const blockTools = await this.getBlockTools();
+            titleEditor = new EditorJS({
+                holder: titleHolder,
+                tools: blockTools,
+                data: itemData.title || { blocks: []},
+                minHeight: 32,
+                readOnly: this.readOnly,
+                placeholder: "Enter title",
+            });
 
-        const titleEditor = new EditorJS({
-            holder: titleHolder,
-            tools: blockTools,
-            data: itemData.title || { blocks: []},
-            minHeight: 32,
-            readOnly: this.readOnly,
-            placeholder: "Enter title",
-        });
+            contentEditor = new EditorJS({
+                holder: contentHolder,
+                tools: blockTools,
+                data: itemData.content || { blocks: []},
+                minHeight: 32,
+                readOnly: this.readOnly,
+                placeholder: "Enter content",
+            });
 
-        const contentEditor = new EditorJS({
-            holder: contentHolder,
-            tools: blockTools,
-            data: itemData.content || { blocks: []},
-            minHeight: 32,
-            readOnly: this.readOnly,
-            placeholder: "Enter content",
-        });
+            // Wait for editors to be ready before adding to subEditors
+            if (titleEditor.isReady) {
+                await titleEditor.isReady;
+            }
+            if (contentEditor.isReady) {
+                await contentEditor.isReady;
+            }
 
-        this.subEditors.push({ titleEditor, contentEditor });
+            this.subEditors.push({ titleEditor, contentEditor });
+            
+        } catch (error) {
+            console.error("Error creating EditorJS instances:", error);
+            
+            // Clean up on error
+            if (titleEditor && typeof titleEditor.destroy === "function") {
+                titleEditor.destroy();
+            }
+            if (contentEditor && typeof contentEditor.destroy === "function") {
+                contentEditor.destroy();
+            }
+            
+            // Remove the created DOM elements
+            itemWrapper.remove();
+            throw error;
+        }
 
         // Create a new DetailsSummary instance
         new AccordionBlock.DetailsSummary(itemWrapper);
@@ -238,17 +264,153 @@ export default class AccordionBlock {
         // }
     }
 
+    removeItem(index, itemWrapper) {
+        try {
+            // Find the editor pair at the specified index
+            const editorPair = this.subEditors[index];
+            
+            if (editorPair) {
+                // Destroy title editor
+                if (editorPair.titleEditor && typeof editorPair.titleEditor.destroy === "function") {
+                    editorPair.titleEditor.destroy();
+                }
+                
+                // Destroy content editor
+                if (editorPair.contentEditor && typeof editorPair.contentEditor.destroy === "function") {
+                    editorPair.contentEditor.destroy();
+                }
+            }
+            
+            // Remove from editors array
+            this.subEditors.splice(index, 1);
+            
+            // Remove DOM element
+            itemWrapper.remove();
+            
+        } catch (error) {
+            console.error("Error removing accordion item:", error);
+            // Still try to remove the DOM element even if cleanup failed
+            itemWrapper.remove();
+        }
+    }
+
+    /**
+     * Validates the state of all editors and logs diagnostic information
+     * Useful for debugging editor initialization issues
+     * @returns {Object} Validation report
+     */
+    validateEditors() {
+        const report = {
+            totalEditors: this.subEditors.length,
+            validEditors: 0,
+            invalidEditors: [],
+            details: []
+        };
+
+        this.subEditors.forEach((editorPair, index) => {
+            const editorStatus = {
+                index,
+                titleEditor: {
+                    exists: !!editorPair.titleEditor,
+                    hasSave: editorPair.titleEditor && typeof editorPair.titleEditor.save === "function",
+                    isReady: editorPair.titleEditor && editorPair.titleEditor.isReady
+                },
+                contentEditor: {
+                    exists: !!editorPair.contentEditor,
+                    hasSave: editorPair.contentEditor && typeof editorPair.contentEditor.save === "function",
+                    isReady: editorPair.contentEditor && editorPair.contentEditor.isReady
+                }
+            };
+
+            if (editorStatus.titleEditor.hasSave && editorStatus.contentEditor.hasSave) {
+                report.validEditors++;
+            } else {
+                report.invalidEditors.push(index);
+            }
+
+            report.details.push(editorStatus);
+        });
+
+        console.log("Accordion Editor Validation Report:", report);
+        return report;
+    }
+
+    /**
+     * Saves all accordion items with comprehensive error handling
+     * Handles cases where editors may not be initialized or ready
+     * @returns {Object} Object containing accordion items data
+     */
     async save() {
         const items = [];
 
-        for (let { titleEditor, contentEditor } of this.subEditors) {
-            const title = await titleEditor.save();
-            const content = await contentEditor.save();
+        for (let i = 0; i < this.subEditors.length; i++) {
+            const { titleEditor, contentEditor } = this.subEditors[i];
+            
+            try {
+                // Check if editors exist and have save method
+                if (!titleEditor || typeof titleEditor.save !== "function") {
+                    console.error(`Title editor at index ${i} is not properly initialized or missing save method`);
+                    continue;
+                }
+                
+                if (!contentEditor || typeof contentEditor.save !== "function") {
+                    console.error(`Content editor at index ${i} is not properly initialized or missing save method`);
+                    continue;
+                }
 
-            items.push({ title, content });
+                // Wait for editors to be ready if they have isReady property
+                if (titleEditor.isReady) {
+                    await titleEditor.isReady;
+                }
+                if (contentEditor.isReady) {
+                    await contentEditor.isReady;
+                }
+
+                const title = await titleEditor.save();
+                const content = await contentEditor.save();
+
+                items.push({ title, content });
+                
+            } catch (error) {
+                console.error(`Error saving accordion item ${i}:`, error);
+                // Add empty item to maintain structure
+                items.push({ 
+                    title: { blocks: [] }, 
+                    content: { blocks: [] } 
+                });
+            }
         }
 
         return { items };
+    }
+
+    destroy() {
+        try {
+            // Clean up all sub editors
+            this.subEditors.forEach((editorPair, index) => {
+                try {
+                    if (editorPair.titleEditor && typeof editorPair.titleEditor.destroy === "function") {
+                        editorPair.titleEditor.destroy();
+                    }
+                    if (editorPair.contentEditor && typeof editorPair.contentEditor.destroy === "function") {
+                        editorPair.contentEditor.destroy();
+                    }
+                } catch (error) {
+                    console.error(`Error destroying editor pair at index ${index}:`, error);
+                }
+            });
+
+            // Clear the editors array
+            this.subEditors = [];
+            
+            // Clean up the wrapper
+            if (this.wrapper && this.wrapper.parentNode) {
+                this.wrapper.parentNode.removeChild(this.wrapper);
+            }
+            
+        } catch (error) {
+            console.error("Error destroying AccordionBlock:", error);
+        }
     }
 
 }
