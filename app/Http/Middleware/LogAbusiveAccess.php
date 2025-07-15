@@ -19,6 +19,7 @@ class LogAbusiveAccess
 
         $response = $next($request);
 
+        $fullPath = $request->fullUrl();
         $path = '/' . ltrim($request->path(), '/');
         $ip = $request->ip();
         $userAgent = $request->header('User-Agent');
@@ -38,7 +39,7 @@ class LogAbusiveAccess
         }
 
         if ($pathCount === $this->threshold) {
-            $log = now()->toDateTimeString() . " | [ABUSE-PATH] Path: $path | Hits: $pathCount | IP: $ip | Agent: $userAgent";
+            $log = now()->toDateTimeString() . " | [ABUSE-PATH] Path: $fullPath | Hits: $pathCount | IP: $ip | Agent: $userAgent";
             Log::channel('abuse')->warning($log);
         }
 
@@ -46,7 +47,7 @@ class LogAbusiveAccess
         $duration = microtime(true) - $startTime;
 
         if ($duration >= $this->slowThreshold) {
-            $log = now()->toDateTimeString() . " | [SLOW] IP: $ip | Time: " . number_format($duration, 2) . "s | Path: $path | Agent: $userAgent";
+            $log = now()->toDateTimeString() . " | [SLOW] IP: $ip | Time: " . number_format($duration, 2) . "s | Path: $fullPath | Agent: $userAgent";
             Log::channel('abuse')->warning($log);
         }
 
