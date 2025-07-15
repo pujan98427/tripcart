@@ -90,6 +90,13 @@ class PageController extends Controller
         if(BlogPage::where('parent_id', $blogPage->id)->exists()){
             BulkImportRedirectionService::addRedirectionForNewHost($blogPage->slug, $validatedData['slug']);
         }
+
+        // Create redirection if the slug is changed and update menu if slug or title is changed
+        if ($blogPage && ($blogPage->slug != $validatedData['slug'] || $blogPage->title != $validatedData['title'])) {
+            // Kept the service uniform for updating menu across sections 
+            $validatedData['name'] = $validatedData['title'];
+            ContentRouteUpdateService::handle($blogPage, $validatedData);
+        }
         
         // Update redirection if the parent is changed
         $oldParentSlug = null;
@@ -105,24 +112,7 @@ class PageController extends Controller
             $parentChanged = (is_null($blogPage->parent_id) && !is_null($request->parent_id)) || ((!is_null($blogPage->parent_id) && $blogPage->parent_id != $request->parent_id));
             BulkImportRedirectionService::addRedirectionForPageWithParent($blogPage->slug, $validatedData['slug'], $parentSlug, $parentChanged, $oldParentSlug);
         }
-        // // Create redirection if the slug is changed
-        // if ($blogPage && $blogPage->slug != $validatedData['slug']) {
-        //     BulkImportRedirectionService::addNewRedirection($blogPage->slug, $validatedData['slug']);
-        //     //check in menu table if the menu is using the old slug and update it
-        //     $menuIds = AgencyNavigation::whereAgencyId(userAgency('id'))->pluck('id');
-        //     $navigationMenu = AgencyNavigationMenu::whereIn('agency_navigation_id', $menuIds)->where('initial_slug', '/'.$blogPage->slug)->get();
-        //     foreach ($navigationMenu as $menu) {
-        //         $menu->initial_slug = '/'.$validatedData['slug'];
-        //         $menu->save();
-        //     }
-        // }
-        // Create redirection if the slug is changed and update menu if slug or title is changed
-        if ($blogPage && ($blogPage->slug != $validatedData['slug'] || $blogPage->title != $validatedData['title'])) {
-            BulkImportRedirectionService::addNewRedirection($blogPage->slug, $validatedData['slug']);
-            // Kept the service uniform for updating menu across sections 
-            $validatedData['name'] = $validatedData['title'];
-            ContentRouteUpdateService::handle($blogPage, $validatedData);
-        }
+
         $blogPage->update($validatedData);
 
         $blogPage->parentSlug = $blogPage->parent?->slug;
