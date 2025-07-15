@@ -10,6 +10,7 @@ import Alert from "editorjs-alert";
 import Iframe from "@hammaadhrasheedh/editorjs-iframe";
 import EditorJsCustomList from "../editorjs/CustomEditorList";
 import Underline from '@editorjs/underline';
+import AccordionBlock from "./AccordionBlock";
 export const editorTools = {
     header: {
         class: Header,
@@ -73,7 +74,11 @@ export const editorTools = {
         },
     },
     iframe: Iframe,
-    underline: Underline
+    underline: Underline,
+    accordionBlock: {
+        class: AccordionBlock,
+        inlineToolbar: true,
+    },
 };
 
 export const getAllTools = (filterArr = ["list"]) => {
