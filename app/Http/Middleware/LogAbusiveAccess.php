@@ -19,25 +19,30 @@ class LogAbusiveAccess
 
         $response = $next($request);
 
-        // Path-wise count
         $path = '/' . ltrim($request->path(), '/');
         $ip = $request->ip();
         $userAgent = $request->header('User-Agent');
 
         // Count requests per path (across all IPs)
         $pathKey = "abuse:path:{$path}";
+
+        // Fix: Ensure the cache key is initialized with 0 if not present
+        if (!Cache::has($pathKey)) {
+            Cache::put($pathKey, 0, $this->window);
+        }
         $pathCount = Cache::increment($pathKey);
 
+        // Fix: Only set the expiration if this is the first request in the window
         if ($pathCount === 1) {
             Cache::put($pathKey, 1, $this->window);
         }
 
-        if ($pathCount === $this->threshold + 1) {
+        if ($pathCount === $this->threshold) {
             $log = now()->toDateTimeString() . " | [ABUSE-PATH] Path: $path | Hits: $pathCount | Agent: $userAgent";
             Log::channel('abuse')->warning($log);
         }
 
-        // 🐢 Slow request detection (still per IP+path)
+        // 🐢 Slow request detection (per IP+path)
         $duration = microtime(true) - $startTime;
 
         if ($duration >= $this->slowThreshold) {
