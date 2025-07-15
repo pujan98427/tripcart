@@ -248,10 +248,15 @@ const saveItineraries = async (payload: any): void => {
         if (fetch_itineraries) {
             await fetchTripItineraries();
         }
+        validationErrors.value = [];
+        validationTitleErrors.value = [];
+        validationAltitudeDescErrors.value = [];
     } catch (error) {
         isCatchError=true;
         toast.error("Unable to save itineraries");
         validationErrors.value = error.response.data.errors;
+        validationTitleErrors.value.itinerary_title = validationErrors.value.itinerary_title ?? [];
+        validationAltitudeDescErrors.value.altitude_chart_desc = validationErrors.value.altitude_chart_desc ?? [];
     } finally {
         tripStore.$resetLoading()
         if (showToast && !isCatchError) {
@@ -358,34 +363,37 @@ const editorTools = getSelectedTools(["header", "list"]);
                     :key="itinerary.key"
                 >
                     <div class="flex items-start">
-                        <div
-                            class="flex flex-col tablet-md:flex-row gap-4 max-w-[181px]"
-                        >
-                            <div class="inline-flex items-center gap-1.5">
-                                <label
-                                    for="email_address"
-                                    class="text-sm font-semibold text-base-100"
-                                >
-                                    {{ generalTrip.type=='single day' ? 'Time' : generalTrip.duration_type }}
-                                </label>
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <div class="border-b border-base-20 pb-4"></div>
-                                <div class="">
+                        <div class="max-w-[181px]">
+                            <div
+                                class="flex flex-col tablet-md:flex-row gap-4 "
+                            >
+                                <div class="inline-flex items-center gap-1.5">
+                                    <label
+                                        for="email_address"
+                                        class="text-sm font-semibold text-base-100"
+                                    >
+                                        {{ generalTrip.type=='single day' ? 'Time' : generalTrip.duration_type }}
+                                    </label>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <div class="border-b border-base-20 pb-4"></div>
                                     <div class="">
-                                        <Input
-                                            type="text"
-                                            class="max-w-[100px]"
-                                            v-model="itinerary.day"
-                                            :placeholder="`${index + 1}`"
-                                        />
-                                        <ValidationError
-                                            :errors="getError(index, 'day')"
-                                            field="day"
-                                        />
+                                        <div class="">
+                                            <Input
+                                                type="text"
+                                                class="max-w-[100px]"
+                                                v-model="itinerary.day"
+                                                :placeholder="`${index + 1}`"
+                                            />
+                                           
+                                        </div>
                                     </div>
+                                
                                 </div>
                             </div>
+                            <ValidationError
+                                :errors="getError(index, 'day')"
+                            />
                         </div>
                         <div
                             class="flex-1 tablet-md:border-l border-base-20 pl-4 ml-4"
@@ -399,7 +407,6 @@ const editorTools = getSelectedTools(["header", "list"]);
                                     />
                                     <ValidationError
                                         :errors="getError(index, 'title')"
-                                        field="title"
                                     />
                                 </div>
 
@@ -456,7 +463,6 @@ const editorTools = getSelectedTools(["header", "list"]);
                                             :errors="
                                                 getError(index, 'accommodation')
                                             "
-                                            field="accommodation"
                                         />
                                     </div>
                                 </div>
@@ -541,7 +547,6 @@ const editorTools = getSelectedTools(["header", "list"]);
                                                                 'meals',
                                                             )
                                                         "
-                                                        field="meals"
                                                     />
 
                                                     <ButtonOutline
