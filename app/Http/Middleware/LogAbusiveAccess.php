@@ -27,28 +27,46 @@ class LogAbusiveAccess
         // Count requests per path (across all IPs)
         $pathKey = "abuse:path:{$path}";
 
-        // Fix: Ensure the cache key is initialized with 0 if not present
-        if (!Cache::has($pathKey)) {
-            Cache::put($pathKey, 0, $this->window);
-        }
-        $pathCount = Cache::increment($pathKey);
+        try {
+            // Fix: Ensure the cache key is initialized with 0 if not present
+            if (!Cache::has($pathKey)) {
+                Cache::put($pathKey, 0, $this->window);
+            }
+            $pathCount = Cache::increment($pathKey);
 
-        // Fix: Only set the expiration if this is the first request in the window
-        if ($pathCount === 1) {
-            Cache::put($pathKey, 1, $this->window);
-        }
+            // Fix: Only set the expiration if this is the first request in the window
+            if ($pathCount === 1) {
+                Cache::put($pathKey, 1, $this->window);
+            }
 
-        if ($pathCount === $this->threshold) {
-            $log = now()->toDateTimeString() . " | [ABUSE-PATH] Path: $fullPath | Hits: $pathCount | IP: $ip | Agent: $userAgent";
-            Log::channel('abuse')->warning($log);
+            if ($pathCount === $this->threshold) {
+                $log = now()->toDateTimeString() . " | [ABUSE-PATH] Path: $fullPath | Hits: $pathCount | IP: $ip | Agent: $userAgent";
+                Log::channel('abuse')->warning($log);
+            }
+        } catch (\Throwable $e) {
+            Log::channel('abuse')->error('Error in LogAbusiveAccess (path counting): ' . $e->getMessage(), [
+                'exception' => $e,
+                'path' => $path,
+                'ip' => $ip,
+                'user_agent' => $userAgent,
+            ]);
         }
 
         // 🐢 Slow request detection (per IP+path)
         $duration = microtime(true) - $startTime;
 
-        if ($duration >= $this->slowThreshold) {
-            $log = now()->toDateTimeString() . " | [SLOW] IP: $ip | Time: " . number_format($duration, 2) . "s | Path: $fullPath | Agent: $userAgent";
-            Log::channel('abuse')->warning($log);
+        try {
+            if ($duration >= $this->slowThreshold) {
+                $log = now()->toDateTimeString() . " | [SLOW] IP: $ip | Time: " . number_format($duration, 2) . "s | Path: $fullPath | Agent: $userAgent";
+                Log::channel('abuse')->warning($log);
+            }
+        } catch (\Throwable $e) {
+            Log::channel('abuse')->error('Error in LogAbusiveAccess (slow detection): ' . $e->getMessage(), [
+                'exception' => $e,
+                'path' => $path,
+                'ip' => $ip,
+                'user_agent' => $userAgent,
+            ]);
         }
 
         return $response;
