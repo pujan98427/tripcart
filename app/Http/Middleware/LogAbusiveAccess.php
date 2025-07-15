@@ -19,32 +19,30 @@ class LogAbusiveAccess
 
         $response = $next($request);
 
-        // Do for all methods except GET
-        if (strtoupper($request->method()) !== 'GET') {
-            $path = '/' . ltrim($request->path(), '/');
-            $ip = $request->ip();
-            $userAgent = $request->header('User-Agent');
+        // Do for all methods
+        $path = '/' . ltrim($request->path(), '/');
+        $ip = $request->ip();
+        $userAgent = $request->header('User-Agent');
 
-            // 🔁 Abusive detection
-            $key = "abuse:{$ip}:{$path}";
-            $count = Cache::increment($key);
+        // 🔁 Abusive detection
+        $key = "abuse:{$ip}:{$path}";
+        $count = Cache::increment($key);
 
-            if ($count === 1) {
-                Cache::put($key, 1, $this->window);
-            }
+        if ($count === 1) {
+            Cache::put($key, 1, $this->window);
+        }
 
-            if ($count === $this->threshold + 1) {
-                $log = now()->toDateTimeString() . " | [ABUSE] IP: $ip | Hits: $count | Path: $path | Agent: $userAgent";
-                Log::channel('abuse')->warning($log);
-            }
+        if ($count === $this->threshold + 1) {
+            $log = now()->toDateTimeString() . " | [ABUSE] IP: $ip | Hits: $count | Path: $path | Agent: $userAgent";
+            Log::channel('abuse')->warning($log);
+        }
 
-            // 🐢 Slow request detection
-            $duration = microtime(true) - $startTime;
+        // 🐢 Slow request detection
+        $duration = microtime(true) - $startTime;
 
-            if ($duration >= $this->slowThreshold) {
-                $log = now()->toDateTimeString() . " | [SLOW] IP: $ip | Time: " . number_format($duration, 2) . "s | Path: $path | Agent: $userAgent";
-                Log::channel('abuse')->warning($log);
-            }
+        if ($duration >= $this->slowThreshold) {
+            $log = now()->toDateTimeString() . " | [SLOW] IP: $ip | Time: " . number_format($duration, 2) . "s | Path: $path | Agent: $userAgent";
+            Log::channel('abuse')->warning($log);
         }
 
         return $response;
