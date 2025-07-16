@@ -66,8 +66,7 @@ class LogAbusiveAccess
 
         // Ignore debugbar files
         $filteredNewFiles = array_values(array_filter($newFiles, function ($file) {
-            return strpos($file, '/vendor/barryvdh/laravel-debugbar') === false &&
-                   strpos($file, '/vendor/php-debugbar') === false;
+            return strpos($file, "/vendor") === false;
         }));
 
         if ($totalDuration >= $this->slowThreshold) {
