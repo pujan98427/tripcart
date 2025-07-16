@@ -143,53 +143,25 @@ class BulkImportRedirectionService
         $newUrl = self::getFullUrl($seoSlug, $newSlug);
 
         // Create the redirection array
-        $redirection = [
-            'from' => $oldUrl,
-            'to' => $newUrl,
-            'type' => [
-                'name'=> "301 - Permanent Redirect",
-                'value'=> "301" 
-            ]
-        ];
+        $redirection = self::buildRedirection($oldUrl, $newUrl);
 
         // Create the redirection
         self::handleRedirectionCreation($redirection);
     }
 
-    public static function addRedirectionForPageWithParent($oldSlug, $newSlug, $newParentSlug, $newParent = true, $oldParentSlug = null)
+    public static function addRedirectionForParentOrSlugChange($oldSlug, $newSlug, $newParentSlug, $isParentChanged = true, $oldParentSlug = null)
     {
         // If the parent is changed, and there was an old parent, set oldUrl using oldParentSlug
-        if ($oldParentSlug) {
-            $oldUrl = self::getFullUrl($oldParentSlug, $oldSlug);
-            $newUrl = self::getFullUrl($newParent ? $newParentSlug : null, $newSlug);
-        } else {
-            // If there was no old parent, use the old slug only
-            $oldUrl = self::getFullUrl(null, $oldSlug);
-            $newUrl = self::getFullUrl($newParent ? $newParentSlug : null, $newSlug);
-        }
+        $oldUrl = self::getFullUrl($oldParentSlug, $oldSlug);
+        $newUrl = self::getFullUrl($isParentChanged ? $newParentSlug : null, $newSlug);
 
-        $redirection = [
-            'from' => $oldUrl,
-            'to' => $newUrl,
-            'type' => [
-                'name' => "301 - Permanent Redirect",
-                'value' => "301"
-            ]
-        ];
-        self::handleRedirectionCreation($redirection);
+        self::handleRedirectionCreation(self::buildRedirection($oldUrl, $newUrl));
 
         // Check if any redirection with just slug update exists, then update the redirection urls
         $tempToUrl = self::getFullUrl(null, $newSlug);
-        $redirection = [
-            'from' => $tempToUrl,
-            'to' => $newUrl,
-            'type' => [
-                'name' => "301 - Permanent Redirect",
-                'value' => "301"
-            ]
-        ];
-
-        self::handleRedirectionCreation($redirection);
+        if ($tempToUrl !== $newUrl) {
+            self::handleRedirectionCreation(self::buildRedirection($tempToUrl, $newUrl));
+        }
     }
 
     public static function addRedirectionForNewHost($oldHost, $newHost)
@@ -229,6 +201,21 @@ class BulkImportRedirectionService
         }
     }
 
+    /**
+     * Helper Functions
+     */
+    private static function buildRedirection(string $from, string $to): array
+    {
+        return [
+            'from' => $from,
+            'to' => $to,
+            'type' => [
+                'name' => "301 - Permanent Redirect",
+                'value' => "301"
+            ]
+        ];
+    }
+    
     /**
      * This function handles the redirection creation.
      * It validates the redirection, removes conflicting redirections, and creates a new redirection.

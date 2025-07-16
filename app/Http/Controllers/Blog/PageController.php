@@ -243,7 +243,7 @@ class PageController extends Controller
     {
         if($isSameParent){
             $parentSlug = $blogPage->parent->slug;
-            BulkImportRedirectionService::addRedirectionForPageWithParent($blogPage->slug, $validatedData['slug'], $parentSlug, true, $parentSlug);
+            BulkImportRedirectionService::addRedirectionForParentOrSlugChange($blogPage->slug, $validatedData['slug'], $parentSlug, true, $parentSlug);
         }else {
             if ($request->parent_id) {
                 $parent = BlogPage::find($request->parent_id);
@@ -253,7 +253,7 @@ class PageController extends Controller
                 $oldParentSlug = $blogPage->parent->slug;
             }
             $parentChanged = (is_null($blogPage->parent_id) && !is_null($request->parent_id)) || ((!is_null($blogPage->parent_id) && $blogPage->parent_id != $request->parent_id));
-            BulkImportRedirectionService::addRedirectionForPageWithParent($blogPage->slug, $validatedData['slug'], $parentSlug, $parentChanged, $oldParentSlug);
+            BulkImportRedirectionService::addRedirectionForParentOrSlugChange($blogPage->slug, $validatedData['slug'], $parentSlug, $parentChanged, $oldParentSlug);
         }
     }
 }
