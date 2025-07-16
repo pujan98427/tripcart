@@ -922,7 +922,7 @@
         @endif
 
         <div
-            class="pointer-events-none fixed inset-y-0 single-activity-booking-widget right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-200"
+            class="pointer-events-none fixed inset-y-0 single-activity-booking-widget right-0 flex max-w-full z-40 transition-all ease-in-out duration-200"
             x-cloak
             :class="toggleDate ? '' : 'translate-x-full'"
         >
