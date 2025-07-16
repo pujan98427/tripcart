@@ -9,9 +9,9 @@ use Illuminate\Support\Facades\Log;
 
 class LogAbusiveAccess
 {
-    protected int $threshold = 10; // number of requests to same path within window
-    protected int $window = 60;    // in seconds
-    protected float $slowThreshold = 3.0; // threshold for slow requests (in seconds)
+    protected int $threshold = 10; // abuse threshold
+    protected int $window = 60;    // seconds
+    protected float $slowThreshold = 3.0; // seconds
 
     public function handle(Request $request, Closure $next)
     {
@@ -22,62 +22,74 @@ class LogAbusiveAccess
         $fullPath = $request->fullUrl();
         $userAgent = $request->header('User-Agent');
 
-        // Cache abuse path hits
+        // Count abusive hits to path
         $this->trackAbuse($path, $ip, $fullPath, $userAgent);
 
-        // Pre-request memory and files
+        // Pre-measurement
         $initialMemory = memory_get_usage(true);
         $initialFiles = get_included_files();
         $initialFileCount = count($initialFiles);
 
-        // Enable DB query logging (for debug only, low performance overhead if small queries)
+        // Enable DB logging
         if (app()->bound('db')) {
             app('db')->flushQueryLog();
             app('db')->enableQueryLog();
         }
 
-        // Start controller timer
+        // Controller timer
         $controllerStart = microtime(true);
         $response = $next($request);
         $controllerEnd = microtime(true);
 
-        $totalDuration = microtime(true) - $startTime;
+        // Post-measurement
+        $endTime = microtime(true);
+        $totalDuration = $endTime - $startTime;
         $controllerDuration = $controllerEnd - $controllerStart;
 
-        // Analyze after-response
-        $queries = app('db')->getQueryLog();
-        $queryCount = count($queries);
-        $queryTime = collect($queries)->sum('time') / 1000; // ms to seconds
+        // DB Metrics
+        $queryCount = 0;
+        $queryTime = 0.0;
+        if (app()->bound('db')) {
+            $queries = app('db')->getQueryLog();
+            $queryCount = count($queries);
+            $queryTime = collect($queries)->sum('time') / 1000; // ms to sec
+        }
 
         $finalMemory = memory_get_usage(true);
-        $memoryDiff = ($finalMemory - $initialMemory) / 1024; // in KB
+        $memoryDiff = ($finalMemory - $initialMemory) / 1024;
 
         $finalFiles = get_included_files();
-        $fileDiff = count($finalFiles) - $initialFileCount;
+        $includedFileCount = count($finalFiles);
+        $includedFileDiff = $includedFileCount - $initialFileCount;
+
         $newFiles = array_diff($finalFiles, $initialFiles);
 
-        // Only log if slow
+        // Ignore debugbar files
+        $filteredNewFiles = array_values(array_filter($newFiles, function ($file) {
+            return strpos($file, '/vendor/barryvdh/laravel-debugbar') === false &&
+                   strpos($file, '/vendor/php-debugbar') === false;
+        }));
+
         if ($totalDuration >= $this->slowThreshold) {
-            $log = [
-                'timestamp'     => now()->toDateTimeString(),
-                'label'         => '[SLOW]',
-                'ip'            => $ip,
-                'duration'      => number_format($totalDuration, 3) . 's',
-                'controller'    => number_format($controllerDuration, 3) . 's',
-                'db_queries'    => $queryCount,
-                'db_time'       => number_format($queryTime, 3) . 's',
-                'memory_change' => number_format($memoryDiff, 2) . ' KB',
-                'included_files'=> "+$fileDiff",
-                'path'          => $fullPath,
-                'agent'         => $userAgent,
+            $context = [
+                'timestamp'       => now()->toDateTimeString(),
+                'label'           => '[SLOW]',
+                'ip'              => $ip,
+                'duration'        => number_format($totalDuration, 3) . 's',
+                'controller'      => number_format($controllerDuration, 3) . 's',
+                'db_queries'      => $queryCount,
+                'db_time'         => number_format($queryTime, 3) . 's',
+                'memory_change'   => number_format($memoryDiff, 2) . ' KB',
+                'included_files'  => "+$includedFileDiff",
+                'path'            => $fullPath,
+                'agent'           => $userAgent,
             ];
 
-            // Log top 3 new files (optional, limit log size)
-            if ($fileDiff > 0) {
-                $log['new_files'] = array_slice(array_values($newFiles), 0, 3);
+            if (count($filteredNewFiles) > 0) {
+                $context['new_files'] = array_slice($filteredNewFiles, 0, 3);
             }
 
-            Log::channel('abuse')->warning(json_encode($log, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+            Log::channel('abuse')->warning('Context:', $context);
         }
 
         return $response;
@@ -86,14 +98,14 @@ class LogAbusiveAccess
     protected function trackAbuse(string $path, string $ip, string $fullPath, string $userAgent): void
     {
         try {
-            $cacheKey = "abuse:path:$path";
-            if (!Cache::has($cacheKey)) {
-                Cache::put($cacheKey, 0, $this->window);
+            $key = "abuse:path:$path";
+            if (!Cache::has($key)) {
+                Cache::put($key, 0, $this->window);
             }
-            $count = Cache::increment($cacheKey);
+            $count = Cache::increment($key);
 
             if ($count === 1) {
-                Cache::put($cacheKey, 1, $this->window);
+                Cache::put($key, 1, $this->window);
             }
 
             if ($count === $this->threshold) {
