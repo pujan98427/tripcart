@@ -124,21 +124,9 @@ class LogAbusiveAccess
                 Log::channel('abuse')->warning(
                     now()->toDateTimeString() . " | [SLOW] IP: $ip | Time: " . number_format($duration, 2) . "s | Path: $fullPath | Agent: $userAgent" . $reasonString
                 );
-
-                // Also log to the default log file for debugging if needed
-                Log::warning(
-                    "[SLOW] IP: $ip | Time: " . number_format($duration, 2) . "s | Path: $fullPath | Agent: $userAgent" . $reasonString
-                );
             }
         } catch (\Throwable $e) {
             Log::channel('abuse')->error('Error in LogAbusiveAccess (slow detection): ' . $e->getMessage(), [
-                'exception' => $e,
-                'path' => $path,
-                'ip' => $ip,
-                'user_agent' => $userAgent,
-            ]);
-            // Also log to the default log for debugging
-            Log::error('Error in LogAbusiveAccess (slow detection): ' . $e->getMessage(), [
                 'exception' => $e,
                 'path' => $path,
                 'ip' => $ip,
