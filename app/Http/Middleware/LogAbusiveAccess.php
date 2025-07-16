@@ -80,7 +80,6 @@ class LogAbusiveAccess
                 'db_time'         => number_format($queryTime, 3) . 's',
                 'memory_change'   => number_format($memoryDiff, 2) . ' KB',
                 'included_files'  => "+$includedFileDiff",
-                'path'            => $fullPath,
                 'agent'           => $userAgent,
             ];
 
@@ -88,7 +87,7 @@ class LogAbusiveAccess
                 $context['new_files'] = array_slice($filteredNewFiles, 0, 3);
             }
 
-            Log::channel('abuse')->warning('Context:', $context);
+            Log::channel('abuse')->warning("Context: $fullPath", $context);
         }
 
         return $response;
