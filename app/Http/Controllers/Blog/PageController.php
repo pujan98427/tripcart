@@ -91,16 +91,12 @@ class PageController extends Controller
             BulkImportRedirectionService::addRedirectionForNewHost($blogPage->slug, $validatedData['slug']);
         }
 
-        $isSameParent = false;
+        $isSameParent = $request->parent_id && $blogPage->parent_id && $request->parent_id === $blogPage->parent_id;
         // Create redirection if the slug is changed and update menu if slug or title is changed
         if ($blogPage && ($blogPage->slug != $validatedData['slug'] || $blogPage->title != $validatedData['title'])) {
             // Kept the service uniform for updating menu across sections 
             $validatedData['name'] = $validatedData['title'];
-            $parentSlug = null;
-            if($request->parent_id && $blogPage->parent_id && $request->parent_id === $blogPage->parent_id){
-                $parentSlug = $blogPage->parent->slug;
-                $isSameParent = true;
-            } else {
+            if(!$isSameParent){
                 ContentRouteUpdateService::handle($blogPage, $validatedData);
             }
         }
@@ -245,13 +241,10 @@ class PageController extends Controller
      */
     public function handleRedirectionForParentChange(Request $request, BlogPage $blogPage, $validatedData, $isSameParent = false)
     {
-        // $oldParentSlug = null;
-        // $parentSlug = null;
         if($isSameParent){
             $parentSlug = $blogPage->parent->slug;
             BulkImportRedirectionService::addRedirectionForPageWithParent($blogPage->slug, $validatedData['slug'], $parentSlug, true, $parentSlug);
         }else {
-            \Log::info('Adding redirection for parent change');
             if ($request->parent_id) {
                 $parent = BlogPage::find($request->parent_id);
                 $parentSlug = $parent?->slug;
