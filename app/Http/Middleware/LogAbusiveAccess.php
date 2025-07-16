@@ -20,6 +20,8 @@ class LogAbusiveAccess
         // Optionally, capture some context before handling the request
         $dbQueriesBefore = null;
         $memoryBefore = null;
+        $includedFilesBefore = null;
+        $includedFilesCountBefore = null;
         if (function_exists('app') && app()->bound('db')) {
             // Enable query log if not already enabled
             $db = app('db');
@@ -30,6 +32,11 @@ class LogAbusiveAccess
         }
         if (function_exists('memory_get_usage')) {
             $memoryBefore = memory_get_usage();
+        }
+        // Track included files before request
+        if (function_exists('get_included_files')) {
+            $includedFilesBefore = get_included_files();
+            $includedFilesCountBefore = count($includedFilesBefore);
         }
 
         $response = $next($request);
@@ -85,12 +92,29 @@ class LogAbusiveAccess
                 $memoryAfter = function_exists('memory_get_usage') ? memory_get_usage() : null;
                 $memoryDiff = ($memoryBefore !== null && $memoryAfter !== null) ? ($memoryAfter - $memoryBefore) : null;
 
+                // Track included files after request
+                $includedFilesAfter = function_exists('get_included_files') ? get_included_files() : null;
+                $includedFilesCountAfter = is_array($includedFilesAfter) ? count($includedFilesAfter) : null;
+                $includedFilesDiff = null;
+                $newIncludedFiles = [];
+                if ($includedFilesBefore !== null && $includedFilesAfter !== null) {
+                    $includedFilesDiff = $includedFilesCountAfter - $includedFilesCountBefore;
+                    $newIncludedFiles = array_diff($includedFilesAfter, $includedFilesBefore);
+                }
+
                 $reasonDetails = [];
                 if ($dbQueryCount !== null) {
                     $reasonDetails[] = "DB Queries: $dbQueryCount";
                 }
                 if ($memoryDiff !== null) {
                     $reasonDetails[] = "Memory Change: " . number_format($memoryDiff / 1024, 2) . " KB";
+                }
+                if ($includedFilesDiff !== null && $includedFilesDiff > 0) {
+                    $reasonDetails[] = "Included Files: +$includedFilesDiff";
+                    // Optionally, log the actual new files (limit to 5 for brevity)
+                    if (!empty($newIncludedFiles)) {
+                        $reasonDetails[] = "New Files: " . implode(', ', array_slice($newIncludedFiles, 0, 5)) . (count($newIncludedFiles) > 5 ? ', ...' : '');
+                    }
                 }
                 // You can add more diagnostics here as needed
 
