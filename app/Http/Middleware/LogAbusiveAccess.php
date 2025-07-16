@@ -9,131 +9,103 @@ use Illuminate\Support\Facades\Log;
 
 class LogAbusiveAccess
 {
-    protected int $threshold = 10; // request count
-    protected int $window = 60;    // seconds
-    protected float $slowThreshold = 3.0; // in seconds
+    protected int $threshold = 10; // number of requests to same path within window
+    protected int $window = 60;    // in seconds
+    protected float $slowThreshold = 3.0; // threshold for slow requests (in seconds)
 
     public function handle(Request $request, Closure $next)
     {
         $startTime = microtime(true);
 
-        // Optionally, capture some context before handling the request
-        $dbQueriesBefore = null;
-        $memoryBefore = null;
-        $includedFilesBefore = null;
-        $includedFilesCountBefore = null;
-        if (function_exists('app') && app()->bound('db')) {
-            // Enable query log if not already enabled
-            $db = app('db');
-            if (method_exists($db, 'enableQueryLog')) {
-                $db->enableQueryLog();
-            }
-            $dbQueriesBefore = count($db->getQueryLog() ?? []);
-        }
-        if (function_exists('memory_get_usage')) {
-            $memoryBefore = memory_get_usage();
-        }
-        // Track included files before request
-        if (function_exists('get_included_files')) {
-            $includedFilesBefore = get_included_files();
-            $includedFilesCountBefore = count($includedFilesBefore);
-        }
-
-        $response = $next($request);
-
-        $fullPath = $request->fullUrl();
-        $path = '/' . ltrim($request->path(), '/');
         $ip = $request->ip();
+        $path = '/' . ltrim($request->path(), '/');
+        $fullPath = $request->fullUrl();
         $userAgent = $request->header('User-Agent');
 
-        // Count requests per path (across all IPs)
-        $pathKey = "abuse:path:{$path}";
+        // Cache abuse path hits
+        $this->trackAbuse($path, $ip, $fullPath, $userAgent);
 
-        try {
-            // Fix: Ensure the cache key is initialized with 0 if not present
-            if (!Cache::has($pathKey)) {
-                Cache::put($pathKey, 0, $this->window);
-            }
-            $pathCount = Cache::increment($pathKey);
+        // Pre-request memory and files
+        $initialMemory = memory_get_usage(true);
+        $initialFiles = get_included_files();
+        $initialFileCount = count($initialFiles);
 
-            // Fix: Only set the expiration if this is the first request in the window
-            if ($pathCount === 1) {
-                Cache::put($pathKey, 1, $this->window);
-            }
-
-            if ($pathCount === $this->threshold) {
-                $log = now()->toDateTimeString() . " | [ABUSE-PATH] Path: $fullPath | Hits: $pathCount | IP: $ip | Agent: $userAgent";
-                Log::channel('abuse')->warning($log);
-            }
-        } catch (\Throwable $e) {
-            Log::channel('abuse')->error('Error in LogAbusiveAccess (path counting): ' . $e->getMessage(), [
-                'exception' => $e,
-                'path' => $path,
-                'ip' => $ip,
-                'user_agent' => $userAgent,
-            ]);
+        // Enable DB query logging (for debug only, low performance overhead if small queries)
+        if (app()->bound('db')) {
+            app('db')->flushQueryLog();
+            app('db')->enableQueryLog();
         }
 
-        // 🐢 Slow request detection (per IP+path)
-        $duration = microtime(true) - $startTime;
+        // Start controller timer
+        $controllerStart = microtime(true);
+        $response = $next($request);
+        $controllerEnd = microtime(true);
 
-        try {
-            if ($duration >= $this->slowThreshold) {
-                // Try to gather more info about the reason for slowness
-                $dbQueriesAfter = null;
-                $dbQueryCount = null;
-                if (function_exists('app') && app()->bound('db')) {
-                    $db = app('db');
-                    $dbQueriesAfter = count($db->getQueryLog() ?? []);
-                    if ($dbQueriesBefore !== null && $dbQueriesAfter !== null) {
-                        $dbQueryCount = $dbQueriesAfter - $dbQueriesBefore;
-                    }
-                }
-                $memoryAfter = function_exists('memory_get_usage') ? memory_get_usage() : null;
-                $memoryDiff = ($memoryBefore !== null && $memoryAfter !== null) ? ($memoryAfter - $memoryBefore) : null;
+        $totalDuration = microtime(true) - $startTime;
+        $controllerDuration = $controllerEnd - $controllerStart;
 
-                // Track included files after request
-                $includedFilesAfter = function_exists('get_included_files') ? get_included_files() : null;
-                $includedFilesCountAfter = is_array($includedFilesAfter) ? count($includedFilesAfter) : null;
-                $includedFilesDiff = null;
-                $newIncludedFiles = [];
-                if ($includedFilesBefore !== null && $includedFilesAfter !== null) {
-                    $includedFilesDiff = $includedFilesCountAfter - $includedFilesCountBefore;
-                    $newIncludedFiles = array_diff($includedFilesAfter, $includedFilesBefore);
-                }
+        // Analyze after-response
+        $queries = app('db')->getQueryLog();
+        $queryCount = count($queries);
+        $queryTime = collect($queries)->sum('time') / 1000; // ms to seconds
 
-                $reasonDetails = [];
-                if ($dbQueryCount !== null) {
-                    $reasonDetails[] = "DB Queries: $dbQueryCount";
-                }
-                if ($memoryDiff !== null) {
-                    $reasonDetails[] = "Memory Change: " . number_format($memoryDiff / 1024, 2) . " KB";
-                }
-                if ($includedFilesDiff !== null && $includedFilesDiff > 0) {
-                    $reasonDetails[] = "Included Files: +$includedFilesDiff";
-                    // Optionally, log the actual new files (limit to 5 for brevity)
-                    if (!empty($newIncludedFiles)) {
-                        $reasonDetails[] = "New Files: " . implode(', ', array_slice($newIncludedFiles, 0, 5)) . (count($newIncludedFiles) > 5 ? ', ...' : '');
-                    }
-                }
-                // You can add more diagnostics here as needed
+        $finalMemory = memory_get_usage(true);
+        $memoryDiff = ($finalMemory - $initialMemory) / 1024; // in KB
 
-                $reasonString = count($reasonDetails) ? ' | Details: ' . implode(', ', $reasonDetails) : '';
+        $finalFiles = get_included_files();
+        $fileDiff = count($finalFiles) - $initialFileCount;
+        $newFiles = array_diff($finalFiles, $initialFiles);
 
-                // Force log to be written to the abuse log file
-                Log::channel('abuse')->warning(
-                    now()->toDateTimeString() . " | [SLOW] IP: $ip | Time: " . number_format($duration, 2) . "s | Path: $fullPath | Agent: $userAgent" . $reasonString
-                );
+        // Only log if slow
+        if ($totalDuration >= $this->slowThreshold) {
+            $log = [
+                'timestamp'     => now()->toDateTimeString(),
+                'label'         => '[SLOW]',
+                'ip'            => $ip,
+                'duration'      => number_format($totalDuration, 3) . 's',
+                'controller'    => number_format($controllerDuration, 3) . 's',
+                'db_queries'    => $queryCount,
+                'db_time'       => number_format($queryTime, 3) . 's',
+                'memory_change' => number_format($memoryDiff, 2) . ' KB',
+                'included_files'=> "+$fileDiff",
+                'path'          => $fullPath,
+                'agent'         => $userAgent,
+            ];
+
+            // Log top 3 new files (optional, limit log size)
+            if ($fileDiff > 0) {
+                $log['new_files'] = array_slice(array_values($newFiles), 0, 3);
             }
-        } catch (\Throwable $e) {
-            Log::channel('abuse')->error('Error in LogAbusiveAccess (slow detection): ' . $e->getMessage(), [
-                'exception' => $e,
-                'path' => $path,
-                'ip' => $ip,
-                'user_agent' => $userAgent,
-            ]);
+
+            Log::channel('abuse')->warning(json_encode($log, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
         }
 
         return $response;
+    }
+
+    protected function trackAbuse(string $path, string $ip, string $fullPath, string $userAgent): void
+    {
+        try {
+            $cacheKey = "abuse:path:$path";
+            if (!Cache::has($cacheKey)) {
+                Cache::put($cacheKey, 0, $this->window);
+            }
+            $count = Cache::increment($cacheKey);
+
+            if ($count === 1) {
+                Cache::put($cacheKey, 1, $this->window);
+            }
+
+            if ($count === $this->threshold) {
+                Log::channel('abuse')->warning(now()->toDateTimeString() . " | [ABUSE-PATH] Path: $fullPath | Hits: $count | IP: $ip | Agent: $userAgent");
+            }
+        } catch (\Throwable $e) {
+            Log::channel('abuse')->error('Error tracking abuse', [
+                'exception' => $e->getMessage(),
+                'path' => $path,
+                'ip' => $ip,
+                'agent' => $userAgent
+            ]);
+        }
     }
 }
