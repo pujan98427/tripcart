@@ -179,7 +179,7 @@ class BulkImportRedirectionService
 
 
         // Check if any redirection with just slug update exists
-        $tempToUrl = self::getFullUrl(null, $newSlug) . '/';
+        $tempToUrl = self::getFullUrl(null, $newSlug);
         $redirection = [
             'from' => $tempToUrl,
             'to' => $newUrl,
