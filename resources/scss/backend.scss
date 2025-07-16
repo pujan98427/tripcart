@@ -333,11 +333,14 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     padding: 4px 11px 0 3px !important;
 }
 .codex-editor {
+    z-index: 0;
     a {
         @apply text-primary-100 underline hover:no-underline;
     }
 }
-
+.codex-editor--toolbox-opened, .codex-editor:has(.ce-popover--opened) {
+    z-index: 2;
+}
 .ce-toolbar__content {
     max-width: 100%;
 }

@@ -182,10 +182,10 @@ export default class AccordionBlock {
         itemData = { title: null, content: null },
         index = this.subEditors.length,
     ) {
-        const itemWrapper = document.createElement("details");
+        const itemWrapper = !this.readOnly ? document.createElement("div") : document.createElement("details");
         itemWrapper.classList.add("accordion-item");
 
-        const titleHolder = document.createElement("summary");
+        const titleHolder = !this.readOnly ? document.createElement("div") : document.createElement("summary");
         titleHolder.classList.add("accordion-title", "text-blue-500", "hover:underline", "font-bold");
         const contentHolder = document.createElement("div");
         contentHolder.classList.add("accordion-content");
@@ -256,7 +256,9 @@ export default class AccordionBlock {
         }
 
         // Create a new DetailsSummary instance
-        new AccordionBlock.DetailsSummary(itemWrapper);
+        if (this.readOnly) {
+            new AccordionBlock.DetailsSummary(itemWrapper);
+        }
 
         // If the item is the first one, open it
         // if (index === 0) {
