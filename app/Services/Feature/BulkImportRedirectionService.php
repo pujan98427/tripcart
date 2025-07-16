@@ -176,9 +176,9 @@ class BulkImportRedirectionService
                 'value' => "301"
             ]
         ];
+        self::handleRedirectionCreation($redirection);
 
-
-        // Check if any redirection with just slug update exists
+        // Check if any redirection with just slug update exists, then update the redirection urls
         $tempToUrl = self::getFullUrl(null, $newSlug);
         $redirection = [
             'from' => $tempToUrl,
