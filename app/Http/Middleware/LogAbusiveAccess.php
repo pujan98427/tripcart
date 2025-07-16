@@ -17,6 +17,16 @@ class LogAbusiveAccess
     {
         $startTime = microtime(true);
 
+        // Optionally, capture some context before handling the request
+        $dbQueriesBefore = null;
+        $memoryBefore = null;
+        if (function_exists('app') && app()->bound('db')) {
+            $dbQueriesBefore = count(app('db')->getQueryLog() ?? []);
+        }
+        if (function_exists('memory_get_usage')) {
+            $memoryBefore = memory_get_usage();
+        }
+
         $response = $next($request);
 
         $fullPath = $request->fullUrl();
@@ -57,7 +67,30 @@ class LogAbusiveAccess
 
         try {
             if ($duration >= $this->slowThreshold) {
-                $log = now()->toDateTimeString() . " | [SLOW] IP: $ip | Time: " . number_format($duration, 2) . "s | Path: $fullPath | Agent: $userAgent";
+                // Try to gather more info about the reason for slowness
+                $dbQueriesAfter = null;
+                $dbQueryCount = null;
+                if (function_exists('app') && app()->bound('db')) {
+                    $dbQueriesAfter = count(app('db')->getQueryLog() ?? []);
+                    if ($dbQueriesBefore !== null && $dbQueriesAfter !== null) {
+                        $dbQueryCount = $dbQueriesAfter - $dbQueriesBefore;
+                    }
+                }
+                $memoryAfter = function_exists('memory_get_usage') ? memory_get_usage() : null;
+                $memoryDiff = ($memoryBefore !== null && $memoryAfter !== null) ? ($memoryAfter - $memoryBefore) : null;
+
+                $reasonDetails = [];
+                if ($dbQueryCount !== null) {
+                    $reasonDetails[] = "DB Queries: $dbQueryCount";
+                }
+                if ($memoryDiff !== null) {
+                    $reasonDetails[] = "Memory Change: " . number_format($memoryDiff / 1024, 2) . " KB";
+                }
+                // You can add more diagnostics here as needed
+
+                $reasonString = count($reasonDetails) ? ' | Details: ' . implode(', ', $reasonDetails) : '';
+
+                $log = now()->toDateTimeString() . " | [SLOW] IP: $ip | Time: " . number_format($duration, 2) . "s | Path: $fullPath | Agent: $userAgent" . $reasonString;
                 Log::channel('abuse')->warning($log);
             }
         } catch (\Throwable $e) {
