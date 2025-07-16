@@ -21,7 +21,12 @@ class LogAbusiveAccess
         $dbQueriesBefore = null;
         $memoryBefore = null;
         if (function_exists('app') && app()->bound('db')) {
-            $dbQueriesBefore = count(app('db')->getQueryLog() ?? []);
+            // Enable query log if not already enabled
+            $db = app('db');
+            if (method_exists($db, 'enableQueryLog')) {
+                $db->enableQueryLog();
+            }
+            $dbQueriesBefore = count($db->getQueryLog() ?? []);
         }
         if (function_exists('memory_get_usage')) {
             $memoryBefore = memory_get_usage();
@@ -71,7 +76,8 @@ class LogAbusiveAccess
                 $dbQueriesAfter = null;
                 $dbQueryCount = null;
                 if (function_exists('app') && app()->bound('db')) {
-                    $dbQueriesAfter = count(app('db')->getQueryLog() ?? []);
+                    $db = app('db');
+                    $dbQueriesAfter = count($db->getQueryLog() ?? []);
                     if ($dbQueriesBefore !== null && $dbQueriesAfter !== null) {
                         $dbQueryCount = $dbQueriesAfter - $dbQueriesBefore;
                     }
@@ -90,11 +96,25 @@ class LogAbusiveAccess
 
                 $reasonString = count($reasonDetails) ? ' | Details: ' . implode(', ', $reasonDetails) : '';
 
-                $log = now()->toDateTimeString() . " | [SLOW] IP: $ip | Time: " . number_format($duration, 2) . "s | Path: $fullPath | Agent: $userAgent" . $reasonString;
-                Log::channel('abuse')->warning($log);
+                // Force log to be written to the abuse log file
+                Log::channel('abuse')->warning(
+                    now()->toDateTimeString() . " | [SLOW] IP: $ip | Time: " . number_format($duration, 2) . "s | Path: $fullPath | Agent: $userAgent" . $reasonString
+                );
+
+                // Also log to the default log file for debugging if needed
+                Log::warning(
+                    "[SLOW] IP: $ip | Time: " . number_format($duration, 2) . "s | Path: $fullPath | Agent: $userAgent" . $reasonString
+                );
             }
         } catch (\Throwable $e) {
             Log::channel('abuse')->error('Error in LogAbusiveAccess (slow detection): ' . $e->getMessage(), [
+                'exception' => $e,
+                'path' => $path,
+                'ip' => $ip,
+                'user_agent' => $userAgent,
+            ]);
+            // Also log to the default log for debugging
+            Log::error('Error in LogAbusiveAccess (slow detection): ' . $e->getMessage(), [
                 'exception' => $e,
                 'path' => $path,
                 'ip' => $ip,
