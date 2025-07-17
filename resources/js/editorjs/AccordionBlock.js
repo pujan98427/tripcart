@@ -5,7 +5,10 @@ export default class AccordionBlock {
         this.data = data || [];
         this.wrapper = null;
         this.subEditors = [];
-        this.blockTools = null; // Will be loaded lazily
+        this.blockTools = {
+            title: null,
+            content: null,
+        }; // Will be loaded lazily
         this.readOnly = config?.readOnly || false;
     }
 
@@ -150,9 +153,10 @@ export default class AccordionBlock {
     }
 
     async getBlockTools() {
-        if (!this.blockTools) {
-            const { getAllTools } = await import("@/editorjs/editorTools.ts");
-            this.blockTools = getAllTools();
+        if (!this.blockTools.title && !this.blockTools.content) {
+            const { getSelectedTools } = await import("@/editorjs/editorTools.ts"); 
+            this.blockTools.title = getSelectedTools(["nestedList", "header", "underline"]);
+            this.blockTools.content = getSelectedTools(["header", "nestedList", "list", "RawTool", "quote", "checklist", "delimiter", "table", "embed", "Marker", "alert", "iframe"]);
         }
         return this.blockTools;
     }
@@ -213,7 +217,7 @@ export default class AccordionBlock {
 
             titleEditor = new EditorJS({
                 holder: titleHolder,
-                tools: blockTools,
+                tools: blockTools.title,
                 data: itemData.title || { blocks: []},
                 minHeight: 32,
                 readOnly: this.readOnly,
@@ -222,7 +226,7 @@ export default class AccordionBlock {
 
             contentEditor = new EditorJS({
                 holder: contentHolder,
-                tools: blockTools,
+                tools: blockTools.content,
                 data: itemData.content || { blocks: []},
                 minHeight: 32,
                 readOnly: this.readOnly,
