@@ -54,9 +54,9 @@ const { generalTrip } = storeToRefs(tripStore);
             </PaymentUpgradeAlert>
             <div class="space-y-5 px-6 pt-4 pb-6">
                 <div
-                    class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                    class="flex tablet-md:items-center flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
                 >
-                    <div class="basis-[280px]">
+                    <div class="tablet-md:basis-[280px]">
                         <label
                             class="text-sm font-medium text-base-100"
                             for="package_type"
@@ -92,10 +92,10 @@ const { generalTrip } = storeToRefs(tripStore);
                     </div>
                 </div>
                 <div
-                    class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                    class="flex flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
                     
                 >
-                    <div class="basis-[280px] inline-flex items-center gap-1.5">
+                    <div class="tablet-md:basis-[280px] inline-flex items-center gap-1.5">
                         <label
                             for="currency"
                             class="text-sm font-medium text-base-100"
@@ -110,9 +110,9 @@ const { generalTrip } = storeToRefs(tripStore);
                             ></span>
                         </label>
                     </div>
-                    <div class="flex-1 max-w-[190px]">
+                    <div class="flex-1 tablet-md:max-w-[190px]">
                         <div
-                            class="flex items-center bg-white gap-1.5 max-w-[320px] px-1 rounded border border-base-30"
+                            class="flex items-center bg-white gap-1.5 tablet-md:max-w-[320px] px-1 rounded border border-base-30"
                         >
                             <span
                                 v-if="depositType !== 'percentage' && currency.length > 0"
