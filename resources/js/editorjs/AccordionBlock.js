@@ -136,6 +136,44 @@ export default class AccordionBlock {
         }
     };
 
+    /**
+     * Creates reusable HTML templates for accordion items
+     * Most efficient approach when creating many items
+     */
+    static createTemplates() {
+        if (!AccordionBlock._templates) {
+            AccordionBlock._templates = {};
+            
+            // Edit mode template
+            const editTemplate = document.createElement("template");
+            editTemplate.innerHTML = `
+                <div class="accordion-item">
+                    <button class="accordion-remove-btn">❌ Remove</button>
+                    <label class="accordion-label">Title</label>
+                    <div class="accordion-title"></div>
+                    <label class="accordion-label">Content</label>
+                    <div class="accordion-content"></div>
+                </div>
+            `;
+            
+            // Read-only mode template
+            const readOnlyTemplate = document.createElement("template");
+            readOnlyTemplate.innerHTML = `
+                <details class="accordion-item">
+                    <summary class="accordion-title"></summary>
+                    <div class="accordion-content"></div>
+                </details>
+            `;
+            
+            AccordionBlock._templates = {
+                edit: editTemplate,
+                readOnly: readOnlyTemplate
+            };
+        }
+        
+        return AccordionBlock._templates;
+    }
+
     static get toolbox() {
         return {
             title: "Accordion",
@@ -168,7 +206,6 @@ export default class AccordionBlock {
     render() {
         this.wrapper = document.createElement("div");
         this.wrapper.classList.add("accordion-block");
-        this.wrapper.classList.add("p-4", "border", "border-gray-300", "rounded-md");
 
         // Only show add button if not in read-only mode
         if (!this.readOnly) {
@@ -190,30 +227,44 @@ export default class AccordionBlock {
         itemData = { title: null, content: null },
         index = this.subEditors.length,
     ) {
+        // Create document fragment for batch DOM operations
+        const fragment = document.createDocumentFragment();
+        
+        // Create main wrapper
         const itemWrapper = !this.readOnly ? document.createElement("div") : document.createElement("details");
         itemWrapper.classList.add("accordion-item");
 
-        const titleHolder = !this.readOnly ? document.createElement("div") : document.createElement("summary");
-        titleHolder.classList.add("accordion-title", "text-blue-500", "hover:underline", "font-bold");
-
-        const contentHolder = document.createElement("div");
-        contentHolder.classList.add("accordion-content");
-        // Only show remove button if not in read-only mode
+        // Build HTML structure more efficiently using innerHTML for static content
         if (!this.readOnly) {
-            const removeBtn = document.createElement("button");
-            removeBtn.innerText = "❌ Remove";
+            // Edit mode: use divs with labels
+            itemWrapper.innerHTML = `
+                <button class="accordion-remove-btn">❌ Remove</button>
+                <label class="accordion-label">Title</label>
+                <div class="accordion-title"></div>
+                <label class="accordion-label">Content</label>
+                <div class="accordion-content"></div>
+            `;
+            
+            // Set up remove button event listener
+            const removeBtn = itemWrapper.querySelector(".accordion-remove-btn");
             removeBtn.addEventListener("click", () => {
                 this.removeItem(index, itemWrapper);
             });
-            itemWrapper.appendChild(removeBtn);
+        } else {
+            // Read-only mode: use semantic details/summary structure
+            itemWrapper.innerHTML = `
+                <summary class="accordion-title"></summary>
+                <div class="accordion-content"></div>
+            `;
         }
-        
-        if(!this.readOnly) itemWrapper.appendChild(document.createTextNode("Title"));
-        itemWrapper.appendChild(titleHolder);
-        if (!this.readOnly) itemWrapper.appendChild(document.createTextNode("Content"));
-        itemWrapper.appendChild(contentHolder);
 
-        this.wrapper.appendChild(itemWrapper);
+        // Get references to the editor containers
+        const titleHolder = itemWrapper.querySelector(".accordion-title");
+        const contentHolder = itemWrapper.querySelector(".accordion-content");
+
+        // Append to fragment first, then to wrapper in one operation
+        fragment.appendChild(itemWrapper);
+        this.wrapper.appendChild(fragment);
 
         // Get tools lazily to avoid circular dependency
         let titleEditor, contentEditor;
