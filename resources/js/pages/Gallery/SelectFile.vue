@@ -57,16 +57,13 @@ const validImage = computed(() => {
         // Check if any selected image has width > 2600
         const hasInvalidImage = selectedImages.value.some(image => {
             const width = parseInt(image.width);
-            console.log("Checking image width:", width, "for image:", image.title);
             return width > 2600;
         });
-        console.log("Multiple selection - hasInvalidImage:", hasInvalidImage);
         return !hasInvalidImage;
     } else {
         // Check if single selected image has width > 2600
         if (!selectedImage.value) return true;
         const width = parseInt(selectedImage.value.width);
-        console.log("Single selection - image width:", width, "for image:", selectedImage.value.title);
         return width <= 2600;
     }
 });
