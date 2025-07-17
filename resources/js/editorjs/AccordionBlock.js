@@ -138,7 +138,6 @@ export default class AccordionBlock {
 
     /**
      * Creates reusable HTML templates for accordion items
-     * Most efficient approach when creating many items
      */
     static createTemplates() {
         if (!AccordionBlock._templates) {
@@ -230,32 +229,23 @@ export default class AccordionBlock {
         // Create document fragment for batch DOM operations
         const fragment = document.createDocumentFragment();
         
-        // Create main wrapper
-        const itemWrapper = !this.readOnly ? document.createElement("div") : document.createElement("details");
-        itemWrapper.classList.add("accordion-item");
-
-        // Build HTML structure more efficiently using innerHTML for static content
-        if (!this.readOnly) {
-            // Edit mode: use divs with labels
-            itemWrapper.innerHTML = `
-                <button class="accordion-remove-btn">❌ Remove</button>
-                <label class="accordion-label">Title</label>
-                <div class="accordion-title"></div>
-                <label class="accordion-label">Content</label>
-                <div class="accordion-content"></div>
-            `;
+        // Get templates
+        const templates = AccordionBlock.createTemplates();
+        
+        // Clone the appropriate template
+        const templateContent = !this.readOnly 
+            ? templates.edit.content.cloneNode(true)
+            : templates.readOnly.content.cloneNode(true);
             
-            // Set up remove button event listener
+        // Get the main wrapper element from the cloned template
+        const itemWrapper = templateContent.firstElementChild;
+
+        if (!this.readOnly) {
+            // Set up remove button event listener for edit mode
             const removeBtn = itemWrapper.querySelector(".accordion-remove-btn");
             removeBtn.addEventListener("click", () => {
                 this.removeItem(index, itemWrapper);
             });
-        } else {
-            // Read-only mode: use semantic details/summary structure
-            itemWrapper.innerHTML = `
-                <summary class="accordion-title"></summary>
-                <div class="accordion-content"></div>
-            `;
         }
 
         // Get references to the editor containers
@@ -355,47 +345,6 @@ export default class AccordionBlock {
             // Still try to remove the DOM element even if cleanup failed
             itemWrapper.remove();
         }
-    }
-
-    /**
-     * Validates the state of all editors and logs diagnostic information
-     * Useful for debugging editor initialization issues
-     * @returns {Object} Validation report
-     */
-    validateEditors() {
-        const report = {
-            totalEditors: this.subEditors.length,
-            validEditors: 0,
-            invalidEditors: [],
-            details: []
-        };
-
-        this.subEditors.forEach((editorPair, index) => {
-            const editorStatus = {
-                index,
-                titleEditor: {
-                    exists: !!editorPair.titleEditor,
-                    hasSave: editorPair.titleEditor && typeof editorPair.titleEditor.save === "function",
-                    isReady: editorPair.titleEditor && editorPair.titleEditor.isReady
-                },
-                contentEditor: {
-                    exists: !!editorPair.contentEditor,
-                    hasSave: editorPair.contentEditor && typeof editorPair.contentEditor.save === "function",
-                    isReady: editorPair.contentEditor && editorPair.contentEditor.isReady
-                }
-            };
-
-            if (editorStatus.titleEditor.hasSave && editorStatus.contentEditor.hasSave) {
-                report.validEditors++;
-            } else {
-                report.invalidEditors.push(index);
-            }
-
-            report.details.push(editorStatus);
-        });
-
-        console.log("Accordion Editor Validation Report:", report);
-        return report;
     }
 
     /**
