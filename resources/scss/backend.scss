@@ -341,6 +341,9 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 .codex-editor--toolbox-opened, .codex-editor:has(.ce-popover--opened) {
     z-index: 2;
 }
+.codex-editor--toolbox-opened .codex-editor--toolbox-opened, .codex-editor--toolbox-opened + .codex-editor--toolbox-opened {
+    z-index: 1;
+}
 .ce-toolbar__content {
     max-width: 100%;
 }
