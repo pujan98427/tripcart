@@ -1,0 +1,2 @@
+import{p as e}from"./app-b9d8dc8e-1752753684455.js";async function a(t){return await e().get(`/coupon/list?status=${t.status}&page=${t.page}&search_coupon=${t.search}`)}async function o(t){return await e().post("/coupon/save",t)}async function s(t){return await e().get(`/coupon/get/${t}`)}async function u(){return await e().get("/coupon/get-create-meta")}async function c(t){return await e().post("/coupon/delete-coupon",t)}export{u as a,a as b,c as d,s as g,o as s};
+//# sourceMappingURL=index-088e719b-1752753684455.js.map
