@@ -363,7 +363,7 @@ const editorTools = getSelectedTools(["header", "list"]);
                     :key="itinerary.key"
                 >
                     <div class="flex items-start">
-                        <div class="max-w-[181px]">
+                        <div class="max-w-[152px]">
                             <div
                                 class="flex flex-col tablet-md:flex-row gap-4 "
                             >
