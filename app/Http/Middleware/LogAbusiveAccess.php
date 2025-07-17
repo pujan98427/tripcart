@@ -20,7 +20,7 @@ class LogAbusiveAccess
         $ip = $request->ip();
         $path = '/' . ltrim($request->path(), '/');
         $fullPath = $request->fullUrl();
-        $userAgent = $request->header('User-Agent');
+        $userAgent = $request->header('User-Agent') ?? '';
 
         // Count abusive hits to path
         $this->trackAbuse($path, $ip, $fullPath, $userAgent);
@@ -95,6 +95,9 @@ class LogAbusiveAccess
 
     protected function trackAbuse(string $path, string $ip, string $fullPath, string $userAgent): void
     {
+        // Ensure $userAgent is always a string
+        $userAgent = $userAgent ?? '';
+
         try {
             $key = "abuse:path:$path";
             if (!Cache::has($key)) {
