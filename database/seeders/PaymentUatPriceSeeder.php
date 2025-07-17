@@ -14,7 +14,7 @@ class PaymentUatPriceSeeder extends Seeder
     {
         //Publishable key pk_test_a4JbwryRs4YgNcczBonog7ql005CaYESkm
         //Secret key sk_test_lCAJZLg1E4V0z53wBx9PmwCA00ls8043zo
-        // webhooks we_1RdnFDHa43Vx8a4kfYqvE1Q3
+        // webhooks whsec_IVbzo37YRmKVdsM0cZztBSRVc85Yrgaa
         $plans =
             [
                 [

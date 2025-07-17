@@ -70,7 +70,7 @@ class Stripe extends Payment
 
             return $session->url;
         } catch (Exception $exception) {
-            Log::error($exception->getMessage());
+            Log::error($exception->getMessage(), ['exception' => $exception]);
             abort(404, 'Payment failed');
         }
     }

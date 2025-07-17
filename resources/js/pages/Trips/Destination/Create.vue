@@ -342,4 +342,9 @@ const saveNote = (note) => {
 .destination-editor .codex-editor__redactor{
     padding-bottom: 50px !important;
 }
+
+ .destination-editor .ce-toolbar__actions.ce-toolbar__actions--opened{
+    display: flex;
+    flex-direction: column;
+ }
 </style>
