@@ -34,4 +34,25 @@ class ItineraryRequest extends FormRequest
 
         return $rules;
     }
+
+    public function messages(): array
+    {
+        return [
+            'itinerary_title.required' => 'The section title is required.',
+            'itinerary_title.string' => 'The section title must be a string.',
+            'itinerary_title.max' => 'The section title should not exceed 255 characters.',
+            'altitude_chart_desc.string' => 'The altitude chart description must be a string.',
+            'altitude_chart_desc.max' => 'The altitude chart description should not exceed 255 characters.',
+            'itineraries.*.day.string' => 'This field must be a string.',
+            'itineraries.*.day.max' => 'This field should not exceed 255 characters.',
+            'itineraries.*.title.string' => 'The itinerary title must be a string.',
+            'itineraries.*.title.max' => 'The itinerary title should not exceed 255 characters.',
+            'itineraries.*.accommodation.string' => 'The itinerary accommodation must be a string.',
+            'itineraries.*.meals.array' => 'The meals must be an array.',
+            'itineraries.*.selectedImages.array' => 'The selected images must be an array.',
+            'itineraries.*.info.array' => 'The info must be an array.',
+            'itineraries.*.altitude_chart.array' => 'The altitude chart must be an array.',
+            'itineraries.*.altitude_chart.locations.array' => 'The altitude chart locations must be an array.',
+        ];
+    }
 }
