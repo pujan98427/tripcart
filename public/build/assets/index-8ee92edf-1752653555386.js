@@ -1,2 +1,0 @@
-import{p as a}from"./app-1fd38c3c-1752653555386.js";async function r(t){return await a().post("/import/posts",t)}async function o(t){return await a().post("/import/pages",t)}async function p(t){return await a().post("/import/trips",t)}async function i(t){return await a().post("/fetch-data",t)}async function n(t){return await a().post("/fetch-tour-data",t)}export{n as a,o as b,p as c,i as f,r as i};
-//# sourceMappingURL=index-8ee92edf-1752653555386.js.map
