@@ -86,7 +86,7 @@ function getModuleValues(module, blockName) {
             },
         };
         break;
-    case "simpleAccordionBlock":
+    case "faqsBlock":
         values = {
             class: module.default || module,
             config: { readOnly: true },

@@ -247,10 +247,16 @@ export default class FAQsBlock {
             this.wrapper.appendChild(addButton);
         }
 
-        (this.data.items || []).forEach((item) =>
-            this.addItem(item),
-        );
-
+        const items = this.data.items || [];
+        
+        // If no items exist, add one default item
+        if (items.length === 0) {
+            this.addItem();
+        } else {
+            // Add existing items
+            items.forEach((item) => this.addItem(item));
+        }
+        
         return this.wrapper;
     }
 

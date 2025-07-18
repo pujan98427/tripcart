@@ -403,8 +403,13 @@ option[disabled]:not([value="null"]) {
 .accordion-block--edit .accordion-title {
     @apply mb-0 min-h-fit;
 }
-.accordion-block .accordion-title {
-    @apply text-base;
+
+.accordion-block--edit .accordion-title {
+    @apply font-normal text-base;
+}
+
+.accordion-block:not(.accordion-block--edit) :is(.accordion-title, .accordion-title > *) {
+    @apply text-base font-medium;
 }
 .accordion-block--edit .accordion-content {
     @apply min-h-28;
