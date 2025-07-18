@@ -49,7 +49,7 @@ const blocksUsed = {
     marker: () => import("@editorjs/marker"),
     alert: () => import("editorjs-alert"),
     iframe: () => import("@hammaadhrasheedh/editorjs-iframe"),
-    accordionBlock: () => import("./editorjs/AccordionBlock"),
+    faqsBlock: () => import("./editorjs/FAQsBlock.js"),
 };
 
 // Getting tools in formatted way
@@ -86,7 +86,7 @@ function getModuleValues(module, blockName) {
             },
         };
         break;
-    case "accordionBlock":
+    case "simpleAccordionBlock":
         values = {
             class: module.default || module,
             config: { readOnly: true },

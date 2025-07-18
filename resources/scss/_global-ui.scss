@@ -390,13 +390,34 @@ option[disabled]:not([value="null"]) {
 }
 
 .accordion-label {
-    @apply font-semibold text-sm mb-1.5 block;
+    @apply font-semibold text-xs block;
+}
+.accordion-label--content {
+    @apply mb-1.5;
 }
 
-.accordion-block--edit :where(.accordion-title, .accordion-content) {
-    @apply bg-white border border-base-30 rounded px-3 py-1;
+.accordion-block--edit :is(.accordion-title, .accordion-content) {
+    @apply bg-white rounded px-3 py-1 mb-0;
 }
 
 .accordion-block--edit .accordion-title {
+    @apply mb-0 min-h-fit;
+}
+.accordion-block .accordion-title {
+    @apply text-base;
+}
+.accordion-block--edit .accordion-content {
+    @apply min-h-28;
+}
+
+.accordion-title-wrapper {
     @apply mb-4;
+}
+
+.accordion-title-flex {
+    @apply flex justify-between items-center my-2;
+}
+
+.accordion-heading-selector {
+    @apply text-xs px-2 py-1 border border-base-30 rounded bg-white text-base-80 font-medium min-w-24;
 }
