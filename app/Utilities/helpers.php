@@ -1520,3 +1520,57 @@ if (!function_exists('getAgencyCacheValue')) {
         return $key ? $redisService->get($key) : null;
     }
 }
+
+if (!function_exists('checkEditorNodeHasValue')) {
+    /**
+     * Checks if the given Editor.js JSON description contains at least one non-empty block (ignoring whitespace and &nbsp;).
+     *
+     * @param string|array|null $description
+     * @return bool
+     */
+    function checkEditorNodeHasValue($description = null)
+    {
+        if (empty($description)) {
+            return false;
+        }
+
+        // Accept both JSON string and array input
+        if (is_string($description)) {
+            $decoded = json_decode($description, true);
+        } elseif (is_array($description)) {
+            $decoded = $description;
+        } else {
+            return false;
+        }
+
+        if (empty($decoded['blocks']) || !is_array($decoded['blocks'])) {
+            return false;
+        }
+
+        // Only check the first block for non-empty content
+        $block = $decoded['blocks'][0];
+
+        if (isset($block['data']['text'])) {
+            $text = $block['data']['text'];
+            $plain = trim(str_replace("\xc2\xa0", '', html_entity_decode(strip_tags(str_replace('&nbsp;', '', $text)))));
+            return $plain !== '';
+        } elseif (isset($block['data']['items']) && is_array($block['data']['items']) && isset($block['data']['items'][0])) {
+            $item = $block['data']['items'][0];
+            $plain = trim(str_replace("\xc2\xa0", '', html_entity_decode(strip_tags(str_replace('&nbsp;', '', $item)))));
+            return $plain !== '';
+        } else {
+            $data = $block['data'] ?? null;
+            if (is_string($data)) {
+                $plain = trim(str_replace("\xc2\xa0", '', html_entity_decode(strip_tags(str_replace('&nbsp;', '', $data)))));
+                return $plain !== '';
+            } elseif (is_array($data) && !empty($data)) {
+                $firstValue = reset($data);
+                if (is_string($firstValue)) {
+                    $plain = trim(str_replace("\xc2\xa0", '', html_entity_decode(strip_tags(str_replace('&nbsp;', '', $firstValue)))));
+                    return $plain !== '';
+                }
+            }
+        }
+        return false;
+    }
+}
