@@ -508,7 +508,7 @@ const removeSeoSelectedImage = (socialType) => {
                                 published this on
                                 <strong>{{ formData?.published_on }}.</strong>
                             </p>
-                            <div class="py-14 text-lg">
+                            <div class="py-14 text-lg ">
 <!--                                <PageEditor-->
 <!--                                    v-if="loaded"-->
 <!--                                    :note="formData.description"-->
@@ -638,4 +638,5 @@ const removeSeoSelectedImage = (socialType) => {
         </div>
     </Layout>
 </template>
+
 

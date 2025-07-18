@@ -476,9 +476,9 @@
 
     </div>
 
-    <div x-data="{ showToast: false }"
+    <div x-data="{ showToast: false, initialized: @entangle('initialized') }"
         @max-pax-reached.window="showToast = true;  setTimeout(() => { showToast = false }, 5000)" x-cloak>
-        <div x-show="showToast" x-transition:enter="transition transform ease-out duration-1000"
+        <div x-show="showToast && initialized" x-transition:enter="transition transform ease-out duration-1000"
             x-transition:enter-start="translate-x-full opacity-0" x-transition:enter-end="translate-x-0 opacity-100"
             x-transition:leave="transition transform ease-in duration-1000"
             x-transition:leave-start="translate-x-0 opacity-100" x-transition:leave-end="translate-x-full opacity-0"
