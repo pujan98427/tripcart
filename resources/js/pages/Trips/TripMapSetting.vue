@@ -171,7 +171,7 @@ watch(
                 <div class="space-y-6">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[248px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"
@@ -192,11 +192,11 @@ watch(
                     </div>
 
                     <div
-                        class="flex flex-col items-start tablet-md:flex-row gap-4"
+                        class="flex flex-col tablet-md:items-start tablet-md:flex-row gap-4"
 
                     >
                         <div
-                            class="basis-[248px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[248px]  inline-flex items-center gap-1.5"
                         >
                             <RadioToggle
                                 name="map_type"
@@ -222,11 +222,11 @@ watch(
                     <ValidationError :errors="validationError.iframe" />
                     <!-- v-else -->
                     <div
-                        class="flex flex-col items-start tablet-md:flex-row gap-4"
+                        class="flex flex-col tablet-md:items-start tablet-md:flex-row gap-4"
 
                     >
                         <div
-                            class="basis-[248px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <RadioToggle
                                 class="gap-3"

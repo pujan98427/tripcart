@@ -31,6 +31,7 @@ class CounterComponent extends Component
     public $oldCount = 0;
     public $categoryMaxPax = null;
     public $categoryMinPax = null;
+    public bool $initialized = false;
 
     public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount = 0, $counter = 0, $category = null): void
     {
@@ -130,6 +131,10 @@ class CounterComponent extends Component
 
     public function checkBtnDisability($type)
     {
+        if(!$this->initialized) {
+            $this->initialized = true;
+            $this->dispatch('initialized-successfully');
+        }
         $this->btnClickCount++;
         if ($type == 'sub') {
             $this->btnClickCount = 1;

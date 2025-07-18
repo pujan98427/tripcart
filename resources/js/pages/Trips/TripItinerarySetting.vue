@@ -335,7 +335,7 @@ const editorTools = getSelectedTools(["header", "list"]);
             <div>
                 <!-- field  -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[150px] inline-flex items-center gap-1.5">
+                    <div class="tablet-md:basis-[150px] inline-flex items-center gap-1.5">
                         <label
                             for="email_address"
                             class="text-sm font-semibold text-base-100"
@@ -441,7 +441,7 @@ const editorTools = getSelectedTools(["header", "list"]);
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                        class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             for="email_address"
@@ -471,7 +471,7 @@ const editorTools = getSelectedTools(["header", "list"]);
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                        class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             for="email_address"
@@ -571,10 +571,10 @@ const editorTools = getSelectedTools(["header", "list"]);
                                 </div>
                                 <!-- field -->
                                 <div
-                                    class="flex items-start flex-col tablet-md:flex-row gap-4"
+                                    class="flex tablet-md:items-start flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                        class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             for="email_address"
@@ -603,7 +603,7 @@ const editorTools = getSelectedTools(["header", "list"]);
                                             </p>
                                         </div>
                                         <div
-                                            class="grid tablet-md:grid-cols-6 mt-4 gap-2"
+                                            class="grid grid-cols-4 tablet-md:grid-cols-6 mt-4 gap-2"
                                             v-if="
                                                 itinerary.selectedImages &&
                                                 itinerary.selectedImages
@@ -649,7 +649,7 @@ const editorTools = getSelectedTools(["header", "list"]);
                                         class="flex items-start flex-col tablet-md:flex-row gap-4"
                                     >
                                         <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                            class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 for="email_address"

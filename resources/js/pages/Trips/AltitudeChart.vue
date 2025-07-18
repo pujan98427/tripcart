@@ -41,7 +41,7 @@ const deleteLocation = (index, locationIndex) => {
         <div class="border-b border-base-20 my-6"></div>
         <div class="px-[19px]">
             <div class="flex flex-col items-center md:flex-row">
-                <div class="max-w-[280px] w-full">
+                <div class="max-w-[200px] tablet-md:max-w-[280px] w-full">
                     <label for="short-description" class="text-sm font-semibold text-base-100">
                         Short Description
                     </label>
@@ -67,7 +67,7 @@ const deleteLocation = (index, locationIndex) => {
                 class=""
             >
                 <div class="flex flex-col md:flex-row">
-                    <div class="max-w-[280px] w-full gap-8">
+                    <div class="max-w-[200px] tablet-md:max-w-[280px] w-full gap-8">
                         <span class="text-sm text-base-100 inline-block pr-6">
                             {{ generalTrip.type=='single day'?altitudePoint.day:`Day ${altitudePoint.day}` }}
                         </span>

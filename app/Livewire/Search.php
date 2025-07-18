@@ -19,12 +19,11 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Livewire\Attributes\On;
 use Livewire\Component;
-use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
 
 class Search extends Component
 {
-    use WithPagination, WithoutUrlPagination;
+    use WithPagination;
 
     public $seoTripSlug;
     public $seoDestinationSlug;
@@ -87,6 +86,7 @@ class Search extends Component
     public function mount(): void
     {
         $redisService = new RedisService();
+        
         if (request()->has('date')) {
             $this->filterDates = request()->get('date');
         }
@@ -609,5 +609,15 @@ class Search extends Component
             $this->reset('showAllActivityFiltersText');
         }
         $this->showAllActivityFilters = !$this->showAllActivityFilters;
+    }
+
+    /**
+     * Handle pagination state updates after page change
+     */
+ 
+
+    public function getPageName()
+    {
+        return 'page';
     }
 }

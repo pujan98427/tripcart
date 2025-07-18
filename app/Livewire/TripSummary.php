@@ -70,6 +70,7 @@ class TripSummary extends Component
     public $trip_package_id = null;
     public $paymentGateway = null;
     public int $nomadTraveller = 0;
+    public bool $initialized = false;
 
     public function mount(
         Trip $trip,
@@ -153,6 +154,11 @@ class TripSummary extends Component
         if (!$this->paymentGateway) {
             $this->updateDefaultPaymentGatewayConsent();
         }
+    }
+
+    #[On('initialized-successfully')]
+    public function initializedSuccessfully() {
+        $this->initialized = true;
     }
 
     public function updateDefaultPaymentGatewayConsent()

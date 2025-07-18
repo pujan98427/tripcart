@@ -145,6 +145,11 @@ return [
             'path' => storage_path('logs/nabil/' . date('Y-m-d') . '.log'),
             'level' => 'info',
         ],
+        'abuse' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/abuse.log'),
+            'level' => 'warning',
+        ],
     ],
 
 ];
