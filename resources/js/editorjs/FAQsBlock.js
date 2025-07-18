@@ -35,16 +35,23 @@ export default class FAQsBlock {
         }
 
         onClick(e) {
-            // Stop default behaviour form the browser
-            e.preventDefault();
-            // Add an overflow on the <details> to avoid content overflowing
-            this.el.style.overflow = "hidden";
-            // Check if the element is being closed or is already closed
-            if (this.isClosing || !this.el.open) {
-                this.open();
-            // Check if the element is being opened of is already open
-            } else if (this.isExpanding || this.el.open) {
-                this.shrink();
+            // Check if the clicked element is a link or is inside a link
+            const isLinkClick = e.target.closest("a");
+            
+            // Only prevent default if it's not a link click
+            if (!isLinkClick) {
+                // Stop default behaviour form the browser
+                e.preventDefault();
+                
+                // Add an overflow on the <details> to avoid content overflowing
+                this.el.style.overflow = "hidden";
+                // Check if the element is being closed or is already closed
+                if (this.isClosing || !this.el.open) {
+                    this.open();
+                // Check if the element is being opened of is already open
+                } else if (this.isExpanding || this.el.open) {
+                    this.shrink();
+                }
             }
         }
 
@@ -170,7 +177,11 @@ export default class FAQsBlock {
             const readOnlyTemplate = document.createElement("template");
             readOnlyTemplate.innerHTML = `
                 <details class="accordion-item">
-                    <summary class="accordion-title"></summary>
+                    <summary class="accordion-title">
+                        <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11 6.5L6 1.5L1 6.5" stroke="currentcolor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </summary>
                     <div class="accordion-content"></div>
                 </details>
             `;
@@ -227,7 +238,7 @@ export default class FAQsBlock {
         this.wrapper = document.createElement("div");
         // Add classes using helper method
         this.addConditionalClasses(this.wrapper, {
-            "accordion-block": true,
+            "accordion-block--read-only": this.readOnly,
             "accordion-block--edit": !this.readOnly
         });
 
