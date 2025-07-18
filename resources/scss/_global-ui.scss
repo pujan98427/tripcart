@@ -386,7 +386,7 @@ option[disabled]:not([value="null"]) {
 }
 
 .accordion-remove-btn {
-    @apply block ml-auto;
+    @apply block ml-auto text-alert-red hover:text-alert-red/90;
 }
 
 .accordion-label {
