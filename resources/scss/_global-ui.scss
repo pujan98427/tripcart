@@ -371,4 +371,20 @@ option[disabled]:not([value="null"]) {
 }
 .custom-transition {
     transition: all 0.3s cubic-bezier(0.5, 0, 0, 1.25), opacity 0.15s ease-out;
-  }
+}
+
+.accordion-block--edit{
+    @apply border border-base-20 rounded-lg p-5 grid grid-flow-row;
+}
+
+.accordion-block--edit .accordion-item {
+    @apply border border-base-30 rounded-lg px-5 py-4 bg-[#F9FAFB] mb-4;
+}
+
+.accordion-add-btn {
+    @apply row-[9999] flex justify-center items-center gap-2 rounded p-3 text-sm border font-medium text-white border-primary-100 shadow-1 bg-primary-100 hover:bg-white hover:text-primary-100 w-full hover:!bg-primary-100 hover:!text-white hover:brightness-125 transition-all duration-300 ease-in-out;
+}
+
+.accordion-remove-btn {
+    @apply block ml-auto;
+}

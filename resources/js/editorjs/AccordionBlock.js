@@ -197,6 +197,17 @@ export default class AccordionBlock {
         return true;
     }
 
+    /**
+     * Helper method to add classes conditionally
+     * @param {HTMLElement} element - Element to add classes to
+     * @param {Object} classMap - Object with class names as keys and conditions as values
+     */
+    addConditionalClasses(element, classMap) {
+        Object.entries(classMap).forEach(([className, condition]) => {
+            element.classList.toggle(className, condition);
+        });
+    }
+
     async getBlockTools() {
         if (!this.blockTools.title && !this.blockTools.content) {
             const { getSelectedTools } = await import("@/editorjs/editorTools.ts"); 
@@ -208,12 +219,24 @@ export default class AccordionBlock {
 
     render() {
         this.wrapper = document.createElement("div");
-        this.wrapper.classList.add("accordion-block");
+        // Add classes using helper method
+        this.addConditionalClasses(this.wrapper, {
+            "accordion-block": true,
+            "accordion-block--edit": !this.readOnly
+        });
 
         // Only show add button if not in read-only mode
         if (!this.readOnly) {
             const addButton = document.createElement("button");
-            addButton.innerText = "➕ Add Accordion Item";
+            addButton.type = "button";
+            addButton.className = "accordion-add-btn";
+            addButton.setAttribute("aria-label", "Add new accordion item");
+            addButton.innerHTML = `
+                <svg width="15" height="14" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M7.49984 1.16675V12.8334M1.6665 7.00008H13.3332" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Add New Item</span>
+            `;
             addButton.addEventListener("click", () => this.addItem());
             this.wrapper.appendChild(addButton);
         }
