@@ -395,7 +395,9 @@ option[disabled]:not([value="null"]) {
 .accordion-label--content {
     @apply mb-1.5;
 }
-
+.accordion-block--edit {
+    @apply my-2
+}
 .accordion-block--edit :is(.accordion-title, .accordion-content) {
     @apply bg-white rounded px-3 py-1 mb-0;
 }
@@ -431,18 +433,18 @@ option[disabled]:not([value="null"]) {
     @apply text-base font-medium;
 }
 
-.accordion-block--read-only .accordion-item:first-child {
-    @apply border-t;
-}
-
 .accordion-block--read-only .accordion-item {
-    @apply border-b border-base-20;
+    @apply border border-base-30 rounded-lg;
+
+    & + .accordion-item {
+        @apply mt-3;
+    }
 }
 .accordion-block--read-only .accordion-content {
-    @apply pb-4;
+    @apply pb-4 px-4;
 }
 .accordion-block--read-only .accordion-title {
-    @apply cursor-pointer py-4 flex items-center justify-between gap-2 flex-row-reverse;
+    @apply cursor-pointer p-4 flex items-center justify-between gap-2 flex-row-reverse;
 
     svg {
         @apply rotate-0;

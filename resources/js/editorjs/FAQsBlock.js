@@ -236,6 +236,7 @@ export default class FAQsBlock {
 
     render() {
         this.wrapper = document.createElement("div");
+        this.wrapper.classList.add("cdx-block");
         // Add classes using helper method
         this.addConditionalClasses(this.wrapper, {
             "accordion-block--read-only": this.readOnly,
