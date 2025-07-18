@@ -54,11 +54,14 @@
         .editor-content h5 {
             font-size: clamp(1.12em, 1vw + 0.75em, 1.223em) !important;
         }
+        
 
         .editor-content h6 {
             font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
         }
-
+        .editor-content .codex-editor__redactor:first-child:has(.ce-header) .ce-header {
+            padding-top: 0;
+        }
         .trip--map__container > iframe,
         .trip--map__container > img {
             width: 100%;
@@ -922,7 +925,7 @@
         @endif
 
         <div
-            class="pointer-events-none fixed inset-y-0 single-activity-booking-widget right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-200"
+            class="pointer-events-none fixed inset-y-0 single-activity-booking-widget right-0 flex max-w-full z-40 transition-all ease-in-out duration-200"
             x-cloak
             :class="toggleDate ? '' : 'translate-x-full'"
         >

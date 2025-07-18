@@ -263,7 +263,7 @@ const showLessExcludes = () => {
                 <div class="space-y-6">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[248px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"
@@ -289,7 +289,7 @@ const showLessExcludes = () => {
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
                     >
                         <div
-                            class="basis-[248px] inline-flex items-center mt-2.5 gap-1.5"
+                            class="tablet-md:basis-[248px] inline-flex items-center mt-2.5 gap-1.5"
                         >
                             <label
                                 for="email_address"
@@ -401,7 +401,7 @@ const showLessExcludes = () => {
 
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[248px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"
@@ -427,7 +427,7 @@ const showLessExcludes = () => {
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
                     >
                         <div
-                            class="basis-[248px] inline-flex items-center mt-2.5 gap-1.5"
+                            class="tablet-md:basis-[248px] inline-flex items-center mt-2.5 gap-1.5"
                         >
                             <label
                                 for="email_address"

@@ -17,9 +17,7 @@
     @endif
     @livewire("show-master")
     @livewireStyles
-    @vite('resources/scss/app.scss')
-    @vite('resources/scss/frontend.scss')
-    @vite('resources/js/livewire.js')
+    @vite(["resources/scss/app.scss","resources/scss/frontend.scss","resources/js/livewire.js"])
     @stack('styles')
     @livewire("custom-css")
 
