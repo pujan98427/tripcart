@@ -374,17 +374,29 @@ option[disabled]:not([value="null"]) {
 }
 
 .accordion-block--edit{
-    @apply border border-base-20 rounded-lg p-5 grid grid-flow-row;
+    @apply border border-base-20 rounded-lg p-[22px] grid grid-flow-row;
 }
 
 .accordion-block--edit .accordion-item {
-    @apply border border-base-30 rounded-lg px-5 py-4 bg-[#F9FAFB] mb-4;
+    @apply border border-base-30 rounded-lg px-[22px] py-4 bg-[#F9FAFB] mb-4;
 }
 
 .accordion-add-btn {
-    @apply row-[9999] flex justify-center items-center gap-2 rounded p-3 text-sm border font-medium text-white border-primary-100 shadow-1 bg-primary-100 hover:bg-white hover:text-primary-100 w-full hover:!bg-primary-100 hover:!text-white hover:brightness-125 transition-all duration-300 ease-in-out;
+    @apply row-[9999] flex justify-center items-center gap-2 rounded p-3 text-xs border font-semibold text-white bg-primary-100 border-primary-100 shadow-1 w-full hover:brightness-110 transition-all duration-300 ease-in-out;
 }
 
 .accordion-remove-btn {
     @apply block ml-auto;
+}
+
+.accordion-label {
+    @apply font-semibold text-sm mb-1.5 block;
+}
+
+.accordion-block--edit :where(.accordion-title, .accordion-content) {
+    @apply bg-white border border-base-30 rounded px-3 py-1;
+}
+
+.accordion-block--edit .accordion-title {
+    @apply mb-4;
 }
