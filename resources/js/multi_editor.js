@@ -5,7 +5,18 @@ const blocksUsed = {
     header: () => import("@editorjs/header"),
     delimiter: () => import("@editorjs/delimiter"),
     link: () => import("@editorjs/link"),
-    RawTool: () => import("@editorjs/raw"),
+    RawTool: async () => {
+        const RawTool = await import("@editorjs/raw");
+        return {
+            default: class CustomRawTool extends RawTool.default {
+                render() {
+                    const wrapper = document.createElement("div");
+                    wrapper.innerHTML = this.data.html || this.data.text || "";
+                    return wrapper;
+                }
+            }
+        };
+    },
     quote: () => import("@editorjs/quote"),
     table: () => import("@editorjs/table"),
     checklist: () => import("@editorjs/checklist"),
