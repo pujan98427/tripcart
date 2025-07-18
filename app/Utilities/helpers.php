@@ -447,7 +447,7 @@ if (!function_exists('planUsagesMapper')) {
             ->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)
             ->whereHas('label')
             ->first();
-            
+
         if ($gatewayStatus) {
             $bookingLink = (bool) $gatewayStatus->label->is_active && (bool)$customBookingLink;
         }
@@ -1103,7 +1103,7 @@ if (!function_exists('formatCurrency')) {
             if ($currencySetting->decimal_separator && $currencySetting->thousand_separator) {
                 $decimalSeparator = $decimalSeparator ?? $currencySetting->decimal_separator;
                 $thousandSeparator = $thousandSeparator ?? $currencySetting->thousand_separator;
-                $decimal = $currencySetting->display_currency_switcher && $currencySetting->decimal ? $currencySetting->decimal : null;
+                $decimal = $currencySetting->display_currency_switcher && $currencySetting->decimal ? (min($currencySetting->decimal, 2)) : null;
 
                 // Format the number with specified separators and decimals
                 $formattedAmount = number_format(
@@ -1326,11 +1326,11 @@ if (!function_exists('getSetting')) {
         if (!$settings || !isset($settings[$index])) {
             return $default;
         }
-        
+
         if ($option && isset($settings[$index]->options->$option)) {
             return $settings[$index]->options->$option->value;
         }
-        
+
         return $settings[$index]->value ?? $default;
     }
 }
@@ -1438,7 +1438,7 @@ if (!function_exists('mapTravellerFieldInfo')) {
             return null;
         }
 
-        // The issue: $nameWithValues is defined in the parent function, but inside the closure (map), 
+        // The issue: $nameWithValues is defined in the parent function, but inside the closure (map),
         // assigning to $nameWithValues[$fieldName] = ... only affects a local variable, not the parent scope.
         // To fix this, we need to use the 'use' keyword with '&$nameWithValues' to pass by reference.
 
