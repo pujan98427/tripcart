@@ -1,2 +1,0 @@
-import{p as a}from"./app-7e923c5e-1752831828615.js";async function t(l=""){return await a().get(`/global-includes?trip-slug=${l}`)}async function n(l=""){return await a().get(`/global-excludes?trip-slug=${l}`)}async function s(l){return await a().post("/global-includes",l)}async function u(l){return await a().post("/global-excludes",l)}async function c(l){return await a().delete(`/global-includes/${l}`)}async function o(l){return await a().delete(`/global-excludes/${l}`)}export{n as a,u as b,o as c,c as d,t as g,s};
-//# sourceMappingURL=index-edce36d5-1752831828615.js.map

@@ -1,2 +1,0 @@
-import{_ as t,e as o,j as n,g as r}from"./app-7e923c5e-1752831828615.js";const s={},c={width:"12",height:"10",viewBox:"0 0 12 10",fill:"none",xmlns:"http://www.w3.org/2000/svg"};function l(a,e){return o(),n("svg",c,e[0]||(e[0]=[r("path",{d:"M4 9.4L0 5.4L1.4 4L4 6.6L10.6 0L12 1.4L4 9.4Z",fill:"currentcolor"},null,-1)]))}const _=t(s,[["render",l]]);export{_ as C};
-//# sourceMappingURL=CheckedSmallSvg-115141c6-1752831828615.js.map

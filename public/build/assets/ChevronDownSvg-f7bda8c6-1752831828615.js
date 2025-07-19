@@ -1,2 +1,0 @@
-import{_ as o,e as t,j as n,g as r}from"./app-7e923c5e-1752831828615.js";const s={},c={width:"12",height:"8",viewBox:"0 0 12 8",fill:"none",xmlns:"http://www.w3.org/2000/svg"};function i(l,e){return t(),n("svg",c,e[0]||(e[0]=[r("path",{d:"M11 6.5L6 1.5L1 6.5",stroke:"currentcolor","stroke-width":"1.66667","stroke-linecap":"round","stroke-linejoin":"round"},null,-1)]))}const d=o(s,[["render",i]]);export{d as C};
-//# sourceMappingURL=ChevronDownSvg-f7bda8c6-1752831828615.js.map
