@@ -554,13 +554,13 @@
                                 type="hidden"
                                 name="pageable_id"
                                 form="CustomForm{{ $formId }}"
-                                value="{{ $pageable["id"] }}"
+                                value="{{ $pageable['id'] ?? '' }}"
                             />
                             <input
                                 type="hidden"
                                 name="pageable_type"
                                 form="CustomForm{{ $formId }}"
-                                value="{{ $pageable["type"] }}"
+                                value="{{ $pageable['type'] ?? '' }}"
                             />
                         </div>
                     </div>
