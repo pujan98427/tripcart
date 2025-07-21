@@ -108,8 +108,10 @@ class CounterComponent extends Component
     public function addNum(): void
     {
         if (!$this->checkAddBtn || !$this->isAddAllowed) {
+            $this->dispatch('check-max-pax-reached', hasReached: true);
             return;
         }
+        $this->dispatch('check-max-pax-reached', hasReached: false);
         if (!$this->categoryMaxPax || ($this->travellerCount < $this->categoryMaxPax)) {
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
@@ -119,6 +121,7 @@ class CounterComponent extends Component
 
     public function subNum(): void
     {
+        $this->dispatch('check-max-pax-reached', hasReached: false);
         if (!$this->checkSubBtn || !$this->isSubAllowed) {
             return;
         }
