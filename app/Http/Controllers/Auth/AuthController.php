@@ -361,53 +361,51 @@ class AuthController extends Controller
 
     public function storeAgencyUser(AgencyUserRequest $request): JsonResponse
     {
+        if (!$this->canAddUser()) {
+            return ApiResponse::error([], "You have exceeded the user limit.", 422);
+        }
         DB::beginTransaction();
         try {
             /*
              * Get agency and Auth user
              */
-            $authUser = auth()->user();
-            $agency = $authUser->agency;
-            $newUser = false;
+            $agency = userAgency();
+            $newUser = $request->has('id') && $request->id ? false : true;           
 
-            /*
-             * Create or update user
-             */
-            $returnMessage = 'User updated successfully.';
-            $user = User::where('email', $request->email)->first();
-
-            if (!$user) {
-                /**
-                 * While creating new user
-                 * Return with error message if number of user exceeds subscribed plan.
-                 */
-                $newUser = true;
-                if (!$this->canAddUser()) {
-                    return ApiResponse::error([], "You have exceeded the user limit.", 422);
+            if(!$newUser){
+                $user = User::find($request->id);
+                if(!$user){
+                    return ApiResponse::error([], "Trying to update a non-existing user.", 422);
                 }
-                $user = new User();
-                $user->password = Hash::make(config('travel-sass.default_password'));
-                $user->slug = Str::slugify(User::class, $request->first_name . ' ' . $request->last_name);
-                $user->first_name = $request->first_name;
-                $user->last_name = $request->last_name;
-                $user->email = $request->email;
-                $user->agency_id = $agency->id;
-                $user->user_type = UserType::TRAVELAGENT;
-                $user->save();
-                $returnMessage = 'User added successfully.';
+                $user->update([
+                    'first_name' => $request->first_name,
+                    'last_name' => $request->last_name,
+                    'designation' => $request->designation,
+                ]);
+                $returnMessage = 'User updated successfully.';
+            }else{
+                $user = User::create([
+                    'password' => Hash::make(config('travel-sass.default_password')),
+                    'slug' => Str::slugify(User::class, $request->first_name . ' ' . $request->last_name),
+                    'first_name' => $request->first_name,
+                    'last_name' => $request->last_name,
+                    'email' => $request->email,
+                    'agency_id' => $agency->id,
+                    'user_type' => UserType::TRAVELAGENT,
+                ]);
                 event(new UserRegistered($user));
+                $returnMessage = 'User added successfully.';
             }
-
             /**
              * Add user to multi agency table (user_agencies)
              */
-            $checkUserAgency = UserAgency::where('user_id', $user->id)->where('agency_id', $agency->id)->first();
+            $checkUserAgency = UserAgency::where('user_id', $user->id)->where('agency_id', $agency->id)->exists();
             if (!$checkUserAgency) {
-                $userAgency = new UserAgency();
-                $userAgency->user_id = $user->id;
-                $userAgency->agency_id = $agency->id;
-                $userAgency->designation = $request->designation;
-                $userAgency->save();
+                UserAgency::create([
+                    'user_id' => $user->id,
+                    'agency_id' => $agency->id,
+                    'designation' => $request->designation
+                ]);
             }
 
             /*
@@ -463,6 +461,7 @@ class AuthController extends Controller
                 $reset->email = $user->email;
                 $reset->token = $token;
                 $reset->save();
+                $authUser = auth()->user();
                 $user->notify(new UserAddedNotification($authUser, $user, $agency, $url));
                 if (!$newUser) {
                     $permissions = $user->getPermissionNames()->toArray();
