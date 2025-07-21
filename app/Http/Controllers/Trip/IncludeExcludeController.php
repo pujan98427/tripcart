@@ -39,7 +39,6 @@ class IncludeExcludeController extends Controller
         if (!$trip) {
             ApiResponse::error([], 'Trip not found');
         }
-        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
         if($request->inclusion_type == 'predefined'){
             $trip->predefinedIncludes()->sync($request->predefined_includes);
             $this->tripCacheService->resetCache($trip);
@@ -56,6 +55,9 @@ class IncludeExcludeController extends Controller
             'excludes_list' => json_encode($request->excludes_list, JSON_THROW_ON_ERROR)
         ]);
         $trip->update(['is_published' => booleanValToNum($request->is_published), 'inclusion_type' => $request->inclusion_type??'custom', 'exclude_type' => $request->exclude_type??'custom']);
+        if (!$trip->wasChanged()) {
+            app(TripCacheService::class)->updateCache($trip);
+        }
         return ApiResponse::created('Created successfully');
     }
 
