@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\CacheService\TripCacheService;
 use App\Http\Requests\RatingReview\IndexRequest;
 use App\Http\Resources\RatingReviewResource;
 use App\Models\RatingReview;
@@ -147,6 +148,9 @@ class RatingReviewController extends Controller
                 'is_published' => booleanValToNum($request->is_published),
             ]);
             $this->redisService->delete('homepage-review-list');
+            if (!$trip->wasChanged()) {
+                app(TripCacheService::class)->updateCache($trip);
+            }
             return response()->json([
                 'message' => 'Reviews stored successfully'
             ]);

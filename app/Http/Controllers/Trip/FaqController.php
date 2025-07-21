@@ -49,7 +49,6 @@ class FaqController extends Controller
         if (!$trip) {
             ApiResponse::error([], 'Tour not found', Response::HTTP_NOT_FOUND);
         }
-        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
         try {
             DB::beginTransaction();
             $globalFaqIds = collect($request->faqs)->whereNotNull('id')->pluck('id')->toArray();
@@ -77,10 +76,15 @@ class FaqController extends Controller
                 ]);
             }
 
-            $trip->faq_section_title = $request->title;
-            $trip->is_published = booleanValToNum($request->is_published);
-            $trip->save();
+            $trip->fill([
+                'faq_section_title' => $request->title,
+                'is_published' => booleanValToNum($request->is_published),
+                'published_on' => $request->has('published_on') && $request->published_on ? $request->published_on : $trip->published_on
+            ])->save();
             DB::commit();
+            if (!$trip->wasChanged()) {
+                app(TripCacheService::class)->updateCache($trip);
+            }
 
             return ApiResponse::created('Created successfully');
         } catch (\Exception $e) {
