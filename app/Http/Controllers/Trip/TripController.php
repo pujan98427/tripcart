@@ -124,7 +124,7 @@ class TripController extends Controller
             //                }
             //            }
             $validatedData['slug']         = $request->slug;
-            $validatedData['is_published'] = booleanValToNum($request->is_published);
+            $validatedData['is_published'] = $request->has('is_published') ? booleanValToNum($request->is_published) : $trip->is_published;
             if ($validatedData['is_published'] == 1 && $trip->published_on == null) {
                 $validatedData['published_on'] = now();
             }
@@ -330,12 +330,18 @@ class TripController extends Controller
             if (request()->has('services')) {
                 $services = request()->services;
                 if ($trip = Trip::where(['slug' => $trip_slug, 'agency_id' => userAgency('id')])->first()) {
-                    updatePublishedOn(request()->has('published_on') ? request()->published_on : '', $trip->id);
                     DB::table('trip_extra_services')->where('trip_id', $trip->id)->delete();
                     foreach ($services as $index => $service) {
                         if ($extraService = ExtraService::where(['slug' => $service, 'agency_id' => userAgency('id')])->first()) {
                             TripExtraService::updateOrCreate(['trip_id' => $trip->id, 'extra_service_id' => $extraService->id], ['order' => $index]);
                         }
+                    }
+                    $trip->update([
+                        'is_published' => booleanValToNum(request()->is_published),
+                        'published_on' => request()->has('published_on') && request()->published_on ? request()->published_on : $trip->published_on
+                    ]);
+                    if (!$trip->wasChanged()) {
+                        app(TripCacheService::class)->updateCache($trip);
                     }
                 }
                 return ApiResponse::success([], 'Services arranged successfully');
@@ -413,9 +419,12 @@ class TripController extends Controller
         if ($trip) {
             $trip->fill([
                 'other_info'   => $request->other_info,
-                'is_published' => booleanValToNum($request->is_published),
+                'is_published' => $request->has('is_published') ? booleanValToNum($request->is_published) : $trip->is_published,
                 'published_on' => $request->has('published_on') ? $request->published_on : ''
             ])->save();
+            if (!$trip->wasChanged()) {
+                app(TripCacheService::class)->updateCache($trip);
+            }
             return ApiResponse::created('Other info stored successfully', Response::HTTP_OK);
         } else {
             return ApiResponse::error([], 'Tour not found');
@@ -542,7 +551,6 @@ class TripController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
-        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
         foreach ($request->tripRooms as $room) {
             TripRoomSetting::updateOrCreate([
                 'trip_id'                => $trip->id,
@@ -552,6 +560,13 @@ class TripController extends Controller
                 'no_of_guests' => $room['no_of_guests'],
                 'status'       => $room['status'],
             ]);
+        }
+        $trip->update([
+            'is_published' => $request->has('is_published') ? booleanValToNum($request->is_published) : $trip->is_published,
+            'published_on' => $request->has('published_on') && $request->published_on ? $request->published_on : $trip->published_on
+        ]);
+        if (!$trip->wasChanged()) {
+            app(TripCacheService::class)->updateCache($trip);
         }
     }
 
@@ -673,7 +688,13 @@ class TripController extends Controller
         ], [
             'description' => $request->custom_tour_setting
         ]);
-        app(TripCacheService::class)->updateCache($trip);
+        $trip->update([
+            'is_published' => $request->has('is_published') ? booleanValToNum($request->is_published) : $trip->is_published,
+            'published_on' => $request->has('published_on') && $request->published_on ? $request->published_on : $trip->published_on
+        ]);
+        if (!$trip->wasChanged()){
+            app(TripCacheService::class)->updateCache($trip);
+        }
         return ApiResponse::success([], 'Custom tour setting updated successfully');
     }
 }
