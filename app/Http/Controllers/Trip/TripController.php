@@ -673,7 +673,13 @@ class TripController extends Controller
         ], [
             'description' => $request->custom_tour_setting
         ]);
-        app(TripCacheService::class)->updateCache($trip);
+        $trip->update([
+            'is_published' => booleanValToNum($request->is_published),
+            'published_on' => $request->has('published_on') && $request->published_on ? $request->published_on : $trip->published_on
+        ]);
+        if (!$trip->wasChanged()){
+            app(TripCacheService::class)->updateCache($trip);
+        }
         return ApiResponse::success([], 'Custom tour setting updated successfully');
     }
 }
