@@ -61,6 +61,22 @@ function formatBytes(bytes) {
     else if(bytes < gigaBytes) return(bytes / megaBytes).toFixed(decimal) + " MB"; // return MB if less than a GB
     else return(bytes / gigaBytes).toFixed(decimal) + " GB"; // return GB if less than a TB
 }
+
+function checkImageResolution(file) {
+    return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = function() {
+            const width = img.width;
+            const height = img.height;
+            resolve({ width, height });
+        };
+        img.onerror = function() {
+            resolve({ width: 0, height: 0 });
+        };
+        img.src = URL.createObjectURL(file);
+    });
+}
+
 const uploadFilesInGallery = async () => {
     emits("uploading", true);
     uploadSubmitting.value = true;
@@ -79,24 +95,31 @@ const uploadFilesInGallery = async () => {
         else if (file.size > 2097152) {
             uploadErrors.value[index] = "File size too large. Max size is 2MB.";
         }
-        else{
-            const formData = { images: [file] };
-            let config = {
-                onUploadProgress: function(progressEvent) {
-                    progressArray.value[index] = Math.round((progressEvent.loaded * 100) / progressEvent.total);
-                },
-                headers: { "Content-Type": "multipart/form-data" },
-                cancelToken: cancelTokenSource.token
-            };
-            try {
-                const response = await store.dispatchUploadGalleryImages(formData, config);
-                if(response){
-                    uploadedImages.value.push(response.data.data);
-                    progressArray.value[index] = 100;
+        else {
+            // Check image resolution
+            const resolution = await checkImageResolution(file);
+            if (resolution && resolution.width > 2600) {
+                uploadErrors.value[index] = "Image width too large. Max width is 2600px.";
+            }
+            else {
+                const formData = { images: [file] };
+                let config = {
+                    onUploadProgress: function(progressEvent) {
+                        progressArray.value[index] = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+                    },
+                    headers: { "Content-Type": "multipart/form-data" },
+                    cancelToken: cancelTokenSource.token
+                };
+                try {
+                    const response = await store.dispatchUploadGalleryImages(formData, config);
+                    if(response){
+                        uploadedImages.value.push(response.data.data);
+                        progressArray.value[index] = 100;
+                    }
+                } catch (error) {
+                    progressArray.value[index] = 0;
+                    uploadErrors.value[index] = error.response.data.message;
                 }
-            } catch (error) {
-                progressArray.value[index] = 0;
-                uploadErrors.value[index] = error.response.data.message;
             }
         }
     });

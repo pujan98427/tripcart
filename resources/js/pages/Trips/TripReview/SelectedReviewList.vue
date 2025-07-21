@@ -56,7 +56,7 @@ const emit = defineEmits(["deleteReview"]);
     <div class="space-y-5 p-6 bg-base-10 border border-base-20 rounded-lg">
         <div class="space-y-5">
             <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[280px] inline-flex items-center gap-1.5">
+                <div class="tablet-md:basis-[280px] inline-flex items-center gap-1.5">
                     <label class="text-sm font-semibold text-base-100">
                         Choose Platform
                     </label>

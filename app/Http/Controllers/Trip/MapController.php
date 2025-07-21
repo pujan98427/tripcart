@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\CacheService\TripCacheService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\MapRequest;
 use App\Http\Resources\Trip\TripMapSingleResource;
@@ -20,7 +21,6 @@ class MapController extends Controller
         if (!$trip) {
             ApiResponse::error([], 'Trip not found');
         }
-        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
         $map = $trip->map()->updateOrCreate(['trip_id' => $trip->id], $request->validated());
 
         if ($request->has('gallery_id')) {
@@ -34,6 +34,9 @@ class MapController extends Controller
             }
         }
         $trip->update(['is_published' => booleanValToNum($request->is_published)]);
+        if (!$trip->wasChanged()){
+            app(TripCacheService::class)->updateCache($trip);
+        }
         return ApiResponse::created('Created successfully');
     }
 

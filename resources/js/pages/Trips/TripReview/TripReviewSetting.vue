@@ -124,8 +124,8 @@ async function catchDeleteReview(id:string){
             <TableLoader />
         </div>
         <div class="space-y-5" v-else>
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[280px] inline-flex items-center gap-1.5">
+            <div class="flex flex-col sm:flex-row  gap-4">
+                <div class="sm:basis-[280px] inline-flex items-center gap-1.5">
                     <label
                         class="text-sm font-semibold text-base-100"
                     >
