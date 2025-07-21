@@ -81,8 +81,6 @@ class PriceController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
-        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
-
         $success = $this->packageService->storePackages($trip, $request->all());
 
         if (!$success) {
@@ -102,7 +100,6 @@ class PriceController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
-        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
 
         try {
             DB::beginTransaction();
@@ -210,10 +207,14 @@ class PriceController extends Controller
             if($request->has('is_deposit_amount_enabled')){
                 $tripUpdateData['is_deposit_amount_enabled'] = booleanValToNum($request->is_deposit_amount_enabled);
             }
+            if($request->has('published_on') && $request->published_on){
+                $tripUpdateData['published_on'] = $request->published_on;
+            }
+
             // Update trip publication and deposit details
             $trip->update($tripUpdateData);
             DB::commit();
-            if (!$trip->wasRecentlyUpdated) {
+            if (!$trip->wasChanged()) {
                 app(TripCacheService::class)->updateCache($trip);
             }
         } catch (\Exception $e) {
