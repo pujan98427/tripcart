@@ -95,11 +95,16 @@ class PageController extends Controller
             $validatedData['name'] = $validatedData['title'];
             ContentRouteUpdateService::handle($blogPage, $validatedData);
         }
-        if($isSameParent || $blogPage->parent_id !== $request->parent_id){
+        // Handle redirection if parent is changed
+        if ($isSameParent || $blogPage->parent_id !== $request->parent_id) {
             $this->handleRedirectionForParentChange($request, $blogPage, $validatedData, $isSameParent);
         }
-        $isParentPage = BlogPage::where('parent_id', $blogPage->id)->exists();
-        if ($isParentPage && $blogPage->parent_id !== $request->parent_id) {
+
+        // If the slug is changed and is a parent of another page        
+        if (
+            $blogPage->parent_id !== $request->parent_id &&
+            BlogPage::where('parent_id', $blogPage->id)->exists()
+        ) {
             BulkImportRedirectionService::addRedirectionForNewHost($blogPage->slug, $validatedData['slug']);
         }
 
