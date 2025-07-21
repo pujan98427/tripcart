@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Blog;
 
+use App\CacheService\BlogPageCacheService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Blog\PageRequest;
 use App\Http\Resources\Blog\PageResource;
@@ -92,6 +93,12 @@ class PageController extends Controller
             BlogPage::where('parent_id', $blogPage->id)->exists()
         ) {
             BulkImportRedirectionService::addRedirectionForNewHost($blogPage->slug, $validatedData['slug']);
+            // Resetting the cache of all child pages
+            $childPages = BlogPage::where('parent_id', $blogPage->id)->get();
+            $blogPageCacheService = new BlogPageCacheService();
+            foreach ($childPages as $childPage) {
+                $blogPageCacheService->resetCache($childPage);
+            }
         }
         $isSameParent = $request->parent_id && $blogPage->parent_id && $request->parent_id === $blogPage->parent_id;
         // Create redirection if the slug is changed and update menu if slug or title is changed
