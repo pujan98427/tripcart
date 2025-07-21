@@ -379,8 +379,7 @@ class AuthController extends Controller
                 }
                 $user->update([
                     'first_name' => $request->first_name,
-                    'last_name' => $request->last_name,
-                    'designation' => $request->designation,
+                    'last_name' => $request->last_name
                 ]);
                 $returnMessage = 'User updated successfully.';
             }else{
@@ -399,15 +398,12 @@ class AuthController extends Controller
             /**
              * Add user to multi agency table (user_agencies)
              */
-            $checkUserAgency = UserAgency::where('user_id', $user->id)->where('agency_id', $agency->id)->exists();
-            if (!$checkUserAgency) {
-                UserAgency::create([
-                    'user_id' => $user->id,
-                    'agency_id' => $agency->id,
-                    'designation' => $request->designation
-                ]);
-            }
-
+            UserAgency::updateOrCreate([
+                'user_id' => $user->id,
+                'agency_id' => $agency->id
+            ],[
+                'designation' => $request->designation
+            ]);            
             /*
              * Assign roles to user
              */
