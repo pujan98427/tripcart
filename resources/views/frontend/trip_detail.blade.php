@@ -1728,7 +1728,7 @@
 
                     // round the numericPrice if decimalRound is enabled
                     if (formatInfo.decimalRound) {
-                        formattedValue = Math.round(Number(formattedValue));
+                        formattedValue = Math.round(Number(formattedValue)).toString();
                     }
 
                     // Apply separators (first convert to string with decimal point)
