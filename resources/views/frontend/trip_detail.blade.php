@@ -54,7 +54,7 @@
         .editor-content h5 {
             font-size: clamp(1.12em, 1vw + 0.75em, 1.223em) !important;
         }
-        
+
 
         .editor-content h6 {
             font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
@@ -117,7 +117,7 @@
             />
         </div>
     </div>
-    
+
 
 
     <div
@@ -960,7 +960,7 @@
                         class="border-b border-[rgb(var(--base-color-30))] mb-4"
                     ></div>
 
-                    
+
 
                     @if ($packages && count($packages) && $tripType == "single day")
                         <div class="">
@@ -1022,7 +1022,7 @@
                         ></div>
                     @endif
 
-                    
+
 
                     <div class="px-8 space-y-2 ">
                         <template
@@ -1208,8 +1208,8 @@
                             </div>
                         </template>
                     </div>
-                    <div 
-                        class="px-8 mt-2" 
+                    <div
+                        class="px-8 mt-2"
                         x-show="showDateMaxPaxWarning"
                         x-transition:enter="transition ease-out duration-300"
                         x-transition:enter-start="opacity-0 transform scale-95 translate-y-2"
@@ -1229,7 +1229,7 @@
                             </div>
                         </div>
                     </div>
-                   
+
                     <div class="px-8">
                         <span
                             class="text-alert-red error-element text-[14px] font-normal items-start my-2 scroll-mt-12 hidden"
@@ -1454,7 +1454,7 @@
                 // Get marker position
                 const markerRect = marker.getBoundingClientRect();
                 const isMarkerVisible = markerRect.bottom > 0;
-                
+
                 // Show sticky nav only if user has scrolled AND marker is not visible
                 if (hasScrolled && !isMarkerVisible) {
                     showStickyNav();
@@ -1723,13 +1723,13 @@
                     // Convert price to number and apply exchange rate
                     let numericPrice = parseFloat(price) * formatInfo.exchangeRate;
 
+                    // Format the number with the exact number of decimal places from settings
+                    let formattedValue = numericPrice.toFixed(Math.min(formatInfo.decimal, 2));
+
                     // round the numericPrice if decimalRound is enabled
                     if (formatInfo.decimalRound) {
-                        numericPrice = Math.round(numericPrice);
+                        formattedValue = Math.round(Number(formattedValue));
                     }
-
-                    // Format the number with the exact number of decimal places from settings
-                    let formattedValue = numericPrice.toFixed(formatInfo.decimal);
 
                     // Apply separators (first convert to string with decimal point)
                     const parts = formattedValue.split('.');
