@@ -32,7 +32,7 @@ class ContentRouteUpdateService
     {
         if ($model->slug !== $newSlug) {
             $seo = userAgency()->seo;
-            BulkImportRedirectionService::addNewRediretcion($model->slug, $newSlug, $seo->$seoType);
+            BulkImportRedirectionService::addNewRedirection($model->slug, $newSlug, $seo->$seoType);
         }
     }
 
