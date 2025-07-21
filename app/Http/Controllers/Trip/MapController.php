@@ -34,7 +34,7 @@ class MapController extends Controller
             }
         }
         $trip->update([
-            'is_published' => booleanValToNum($request->is_published),
+            'is_published' => $request->has('is_published') ? booleanValToNum($request->is_published) : $trip->is_published,
             'published_on' => $request->has('published_on') && $request->published_on ? $request->published_on : $trip->published_on
         ]);
         if (!$trip->wasChanged()){

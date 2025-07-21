@@ -197,7 +197,7 @@ class PriceController extends Controller
 
 
             $tripUpdateData = [
-                'is_published' => booleanValToNum($request->is_published),
+                'is_published' => $request->has('is_published') ? booleanValToNum($request->is_published) : $trip->is_published,
                 'deposit_type' => $request->deposit_type,
                 'deposit_value' => $request->deposit_value,
                 'package_type' => TripPackageType::SINGLE->value,

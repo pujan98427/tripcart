@@ -55,7 +55,7 @@ class IncludeExcludeController extends Controller
             'excludes_list' => json_encode($request->excludes_list, JSON_THROW_ON_ERROR)
         ]);
         $trip->update([
-            'is_published' => booleanValToNum($request->is_published), 
+            'is_published' => $request->has('is_published') ? booleanValToNum($request->is_published) : $trip->is_published, 
             'inclusion_type' => $request->inclusion_type??'custom', 
             'exclude_type' => $request->exclude_type??'custom',
             'published_on' => $request->has('published_on') && $request->published_on ? $request->published_on : $trip->published_on
