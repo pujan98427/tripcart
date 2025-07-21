@@ -422,11 +422,13 @@ option[disabled]:not([value="null"]) {
 }
 
 .accordion-title-flex {
-    @apply flex justify-between items-center my-2;
+    @apply flex flex-col md:flex-row justify-between items-stretch my-2 gap-2 md:h-11;
 }
-
+.accordion-title-controls {
+    @apply h-full;
+}
 .accordion-heading-selector {
-    @apply text-xs px-2 py-1 border border-base-30 rounded bg-white text-base-80 font-medium min-w-24;
+    @apply px-3 py-1 h-full text-xs border border-base-30 rounded bg-white text-base-80 font-medium min-w-[136px];
 }
 
 .accordion-block--read-only :is(.accordion-title, .accordion-title > *) {

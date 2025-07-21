@@ -153,20 +153,20 @@ export default class FAQsBlock {
                         </svg>
                     </button>
                     <div class="accordion-title-wrapper">
+                        <label class="accordion-label accordion-label--title">Title</label>
                         <div class="accordion-title-flex">
-                            <label class="accordion-label accordion-label--title">Title</label>
+                            <div class="accordion-title cdx-input cdx-quote__text" contenteditable="true" data-placeholder="Enter title..."></div>
                             <div class="accordion-title-controls">
                                 <select class="accordion-heading-selector">
-                                    <option value="h2">H2</option>
-                                    <option value="h3">H3</option>
-                                    <option value="h4">H4</option>
-                                    <option value="h5">H5</option>
-                                    <option value="h6">H6</option>
+                                    <option value="h2">Heading 2</option>
+                                    <option value="h3">Heading 3</option>
+                                    <option value="h4">Heading 4</option>
+                                    <option value="h5">Heading 5</option>
+                                    <option value="h6">Heading 6</option>
                                     <option value="div">No Heading</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="accordion-title cdx-input cdx-quote__text" contenteditable="true" data-placeholder="Enter title..."></div>
                     </div>
                     <label class="accordion-label accordion-label--content">Content</label>
                     <div class="accordion-content cdx-input cdx-quote__text" contenteditable="true" data-placeholder="Enter content..."></div>
