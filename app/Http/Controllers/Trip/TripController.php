@@ -416,6 +416,9 @@ class TripController extends Controller
                 'is_published' => booleanValToNum($request->is_published),
                 'published_on' => $request->has('published_on') ? $request->published_on : ''
             ])->save();
+            if (!$trip->wasChanged()) {
+                app(TripCacheService::class)->updateCache($trip);
+            }
             return ApiResponse::created('Other info stored successfully', Response::HTTP_OK);
         } else {
             return ApiResponse::error([], 'Tour not found');
