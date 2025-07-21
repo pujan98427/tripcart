@@ -136,52 +136,32 @@ class BulkImportRedirectionService
     }
     
 
-    public static function addNewRediretcion($oldSlug, $newSlug, $seoSlug = null) 
+    public static function addNewRedirection($oldSlug, $newSlug, $seoSlug = null) 
     {
         // Get the formatted url for redirection
         $oldUrl = self::getFullUrl($seoSlug, $oldSlug);
         $newUrl = self::getFullUrl($seoSlug, $newSlug);
 
         // Create the redirection array
-        $redirection = [
-            'from' => $oldUrl,
-            'to' => $newUrl,
-            'type' => [
-                'name'=> "301 - Permanent Redirect",
-                'value'=> "301" 
-            ]
-        ];
-
-        $agency = userAgency();
-        $feature = $agency->feature;
-        if (!$feature) {
-            Log::error("BulkImportRedirectionService:: Feature not found for the agency.");
-            return;
-        }
-        // Validate the redirection with the rules
-        $validatedRedirection = self::validateAllRedirections([$redirection]);
-
-        // Checking if an existing redirection with same from or to url exists
-        if(count($validatedRedirection['errorIndex']) > 0){
-            $existingRedirection = $feature->redirections()->where('from', $redirection['from'])->orWhere('from', $redirection['to'])->get();
-            if(count($existingRedirection) > 0){
-                foreach($existingRedirection as $existedRedirection){
-                    $existedRedirection->delete();
-                }
-            }
-        }
+        $redirection = self::buildRedirection($oldUrl, $newUrl);
 
         // Create the redirection
-        $feature->redirections()->create([
-            'agency_id' => $agency->id,
-            'feature_id' => $feature->id,
-            'from' => $redirection['from'],
-            'to' => $redirection['to'],
-            'type' => json_encode([
-                'name' => $redirection['type']['name'],
-                'value' => $redirection['type']['value'],
-            ]),
-        ]);
+        self::handleRedirectionCreation($redirection);
+    }
+
+    public static function addRedirectionForParentOrSlugChange($oldSlug, $newSlug, $newParentSlug, $isParentChanged = true, $oldParentSlug = null)
+    {
+        // If the parent is changed, and there was an old parent, set oldUrl using oldParentSlug
+        $oldUrl = self::getFullUrl($oldParentSlug, $oldSlug);
+        $newUrl = self::getFullUrl($isParentChanged ? $newParentSlug : null, $newSlug);
+
+        self::handleRedirectionCreation(self::buildRedirection($oldUrl, $newUrl));
+
+        // Check if any redirection with just slug update exists, then update the redirection urls
+        $tempToUrl = self::getFullUrl(null, $newSlug);
+        if ($tempToUrl !== $newUrl) {
+            self::handleRedirectionCreation(self::buildRedirection($tempToUrl, $newUrl));
+        }
     }
 
     public static function addRedirectionForNewHost($oldHost, $newHost)
@@ -219,5 +199,60 @@ class BulkImportRedirectionService
                 
             }
         }
+    }
+
+    /**
+     * Helper Functions
+     */
+    private static function buildRedirection(string $from, string $to): array
+    {
+        return [
+            'from' => $from,
+            'to' => $to,
+            'type' => [
+                'name' => "301 - Permanent Redirect",
+                'value' => "301"
+            ]
+        ];
+    }
+    
+    /**
+     * This function handles the redirection creation.
+     * It validates the redirection, removes conflicting redirections, and creates a new redirection.
+     * @param array $redirection
+     * @return void
+     */
+    public static function handleRedirectionCreation($redirection)
+    {
+        $agency = userAgency();
+        $feature = $agency->feature;
+        if (!$feature) {
+            Log::error("BulkImportRedirectionService:: Feature not found for the agency.");
+            return;
+        }
+        // Validate the redirection with the rules
+        $validatedRedirection = self::validateAllRedirections([$redirection]);
+
+        // Checking if an existing redirection with same from or to url exists
+        if (count($validatedRedirection['errorIndex']) > 0) {
+            $existingRedirection = $feature->redirections()->where('from', $redirection['from'])->orWhere('from', $redirection['to'])->get();
+            if (count($existingRedirection) > 0) {
+                foreach ($existingRedirection as $existedRedirection) {
+                    $existedRedirection->delete();
+                }
+            }
+        }
+
+        // Create the redirection
+        $feature->redirections()->create([
+            'agency_id' => $agency->id,
+            'feature_id' => $feature->id,
+            'from' => $redirection['from'],
+            'to' => $redirection['to'],
+            'type' => json_encode([
+                'name' => $redirection['type']['name'],
+                'value' => $redirection['type']['value'],
+            ]),
+        ]);
     }
 }
