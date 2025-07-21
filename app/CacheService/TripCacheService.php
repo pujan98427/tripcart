@@ -36,7 +36,7 @@ class TripCacheService extends BaseCacheService
     public function updateCache($tour): void
     {
         try {
-            $this->redisService->flushAll("homepage-tour-list");
+            $this->resetCache($tour);
             $tourDetails = $this->tourService->tripDetail($tour);
             if ($tourDetails) {
                 try{
