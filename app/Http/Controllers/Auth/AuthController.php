@@ -360,10 +360,7 @@ class AuthController extends Controller
     }
 
     public function storeAgencyUser(AgencyUserRequest $request): JsonResponse
-    {
-        if (!$this->canAddUser()) {
-            return ApiResponse::error([], "You have exceeded the user limit.", 422);
-        }
+    {        
         DB::beginTransaction();
         try {
             /*
@@ -383,6 +380,9 @@ class AuthController extends Controller
                 ]);
                 $returnMessage = 'User updated successfully.';
             }else{
+                if (!$this->canAddUser()) {
+                    return ApiResponse::error([], "You have exceeded the user limit.", 422);
+                }
                 $user = User::create([
                     'password' => Hash::make(config('travel-sass.default_password')),
                     'slug' => Str::slugify(User::class, $request->first_name . ' ' . $request->last_name),
