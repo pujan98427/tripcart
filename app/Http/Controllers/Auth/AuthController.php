@@ -369,10 +369,8 @@ class AuthController extends Controller
             /*
              * Get agency and Auth user
              */
-            $authUser = auth()->user();
             $agency = userAgency();
-            $newUser = $request->has('id') && $request->id ? false : true;
-            
+            $newUser = $request->has('id') && $request->id ? false : true;           
 
             if(!$newUser){
                 $user = User::find($request->id);
@@ -463,6 +461,7 @@ class AuthController extends Controller
                 $reset->email = $user->email;
                 $reset->token = $token;
                 $reset->save();
+                $authUser = auth()->user();
                 $user->notify(new UserAddedNotification($authUser, $user, $agency, $url));
                 if (!$newUser) {
                     $permissions = $user->getPermissionNames()->toArray();
