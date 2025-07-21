@@ -87,21 +87,20 @@ class PageController extends Controller
         $validatedData              = $request->validated();
         $validatedData["agency_id"] = userAgency('id');
 
-        if(BlogPage::where('parent_id', $blogPage->id)->exists()){
-            BulkImportRedirectionService::addRedirectionForNewHost($blogPage->slug, $validatedData['slug']);
-        }
 
         $isSameParent = $request->parent_id && $blogPage->parent_id && $request->parent_id === $blogPage->parent_id;
         // Create redirection if the slug is changed and update menu if slug or title is changed
         if ($blogPage && ($blogPage->slug != $validatedData['slug'] || $blogPage->title != $validatedData['title'])) {
             // Kept the service uniform for updating menu across sections 
             $validatedData['name'] = $validatedData['title'];
-            if(!$isSameParent){
-                ContentRouteUpdateService::handle($blogPage, $validatedData);
-            }
+            ContentRouteUpdateService::handle($blogPage, $validatedData);
         }
         if($isSameParent || $blogPage->parent_id !== $request->parent_id){
             $this->handleRedirectionForParentChange($request, $blogPage, $validatedData, $isSameParent);
+        }
+        $isParentPage = BlogPage::where('parent_id', $blogPage->id)->exists();
+        if ($isParentPage && $blogPage->parent_id !== $request->parent_id) {
+            BulkImportRedirectionService::addRedirectionForNewHost($blogPage->slug, $validatedData['slug']);
         }
 
         $blogPage->update($validatedData);
@@ -241,6 +240,8 @@ class PageController extends Controller
      */
     public function handleRedirectionForParentChange(Request $request, BlogPage $blogPage, $validatedData, $isSameParent = false)
     {
+        $parentSlug = null;
+        $oldParentSlug = null;
         if($isSameParent){
             $parentSlug = $blogPage->parent->slug;
             BulkImportRedirectionService::addRedirectionForParentOrSlugChange($blogPage->slug, $validatedData['slug'], $parentSlug, true, $parentSlug);
