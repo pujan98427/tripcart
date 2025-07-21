@@ -87,7 +87,12 @@ class PageController extends Controller
         $validatedData              = $request->validated();
         $validatedData["agency_id"] = userAgency('id');
 
-
+        // If the slug is changed and is a parent of another page        
+        if (
+            BlogPage::where('parent_id', $blogPage->id)->exists()
+        ) {
+            BulkImportRedirectionService::addRedirectionForNewHost($blogPage->slug, $validatedData['slug']);
+        }
         $isSameParent = $request->parent_id && $blogPage->parent_id && $request->parent_id === $blogPage->parent_id;
         // Create redirection if the slug is changed and update menu if slug or title is changed
         if ($blogPage && ($blogPage->slug != $validatedData['slug'] || $blogPage->title != $validatedData['title'])) {
@@ -98,14 +103,6 @@ class PageController extends Controller
         // Handle redirection if parent is changed
         if ($isSameParent || $blogPage->parent_id !== $request->parent_id) {
             $this->handleRedirectionForParentChange($request, $blogPage, $validatedData, $isSameParent);
-        }
-
-        // If the slug is changed and is a parent of another page        
-        if (
-            $blogPage->parent_id !== $request->parent_id &&
-            BlogPage::where('parent_id', $blogPage->id)->exists()
-        ) {
-            BulkImportRedirectionService::addRedirectionForNewHost($blogPage->slug, $validatedData['slug']);
         }
 
         $blogPage->update($validatedData);
