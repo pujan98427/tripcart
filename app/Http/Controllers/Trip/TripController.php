@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\CacheService\TripCacheService;
 use App\Enums\DepositType;
 use App\Enums\DurationType;
 use App\Http\Controllers\Controller;
@@ -672,8 +673,7 @@ class TripController extends Controller
         ], [
             'description' => $request->custom_tour_setting
         ]);
-        $this->redisService->flushAll("$trip->slug");
-        $this->redisService->flushAll("$trip->slug-custom-tour-tab");
+        app(TripCacheService::class)->updateCache($trip);
         return ApiResponse::success([], 'Custom tour setting updated successfully');
     }
 }
