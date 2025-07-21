@@ -46,7 +46,7 @@ class ItineraryController extends Controller
             $trip->update([
                 'itinerary_title' => $request->itinerary_title,
                 'altitude_chart_desc' => $request->altitude_chart_desc,
-                'is_published' => booleanValToNum($request->is_published),
+                'is_published' => $request->has('is_published') ? booleanValToNum($request->is_published) : $trip->is_published,
             ]);
 
             $validatedData = $validated['itineraries'] ?? [];
