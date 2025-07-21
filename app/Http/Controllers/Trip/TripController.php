@@ -330,12 +330,18 @@ class TripController extends Controller
             if (request()->has('services')) {
                 $services = request()->services;
                 if ($trip = Trip::where(['slug' => $trip_slug, 'agency_id' => userAgency('id')])->first()) {
-                    updatePublishedOn(request()->has('published_on') ? request()->published_on : '', $trip->id);
                     DB::table('trip_extra_services')->where('trip_id', $trip->id)->delete();
                     foreach ($services as $index => $service) {
                         if ($extraService = ExtraService::where(['slug' => $service, 'agency_id' => userAgency('id')])->first()) {
                             TripExtraService::updateOrCreate(['trip_id' => $trip->id, 'extra_service_id' => $extraService->id], ['order' => $index]);
                         }
+                    }
+                    $trip->update([
+                        'is_published' => booleanValToNum(request()->is_published),
+                        'published_on' => request()->has('published_on') && request()->published_on ? request()->published_on : $trip->published_on
+                    ]);
+                    if (!$trip->wasChanged()) {
+                        app(TripCacheService::class)->updateCache($trip);
                     }
                 }
                 return ApiResponse::success([], 'Services arranged successfully');
