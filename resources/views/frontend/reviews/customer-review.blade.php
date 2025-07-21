@@ -1,5 +1,5 @@
 <div>
-    @if(!empty($selectedReviews))
+    @if(isset($selectedReviews) && !empty($selectedReviews))
     <div class="border-b border-[rgb(var(--base-color-20))]">
         <nav aria-label="review-tabs" class="-mb-px flex justify-center">
             @foreach ($selectedReviews as $index => $review)
