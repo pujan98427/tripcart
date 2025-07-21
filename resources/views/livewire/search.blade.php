@@ -1783,4 +1783,33 @@
         initializeSliderIndicators();
     })();
 </script>
+
+<script>
+    // Handle browser back button for pagination
+    document.addEventListener('livewire:init', () => {
+        // Listen for URL updates from Livewire
+        Livewire.on('url-updated', (data) => {
+            console.log('URL update event received:', data);
+            if (data.page) {
+                const url = new URL(window.location);
+                url.searchParams.set('page', data.page);
+                window.history.pushState({}, '', url);
+                console.log('URL updated to:', url.toString());
+            }
+        });
+
+        // Handle browser back/forward button
+        window.addEventListener('popstate', (event) => {
+            const url = new URL(window.location);
+            const page = url.searchParams.get('page');
+            
+            // If page parameter changed, trigger Livewire update
+            if (page) {
+                @this.call('gotoPage', parseInt(page));
+            } else {
+                @this.call('gotoPage', 1);
+            }
+        });
+    });
+</script>
 @endpush

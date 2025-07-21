@@ -25,7 +25,7 @@ return [
     /**
      * Search page per item count
      */
-    'search_per_page' => env('SEARCH_PER_PAGE', 9),
+    'search_per_page' => env('SEARCH_PER_PAGE', 3),
 
     /**
      * Local route subdomain or sub-domain usage
