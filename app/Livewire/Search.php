@@ -18,12 +18,16 @@ use App\Services\Redis\Client\RedisService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Livewire\Attributes\On;
+use Livewire\Attributes\Session;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class Search extends Component
 {
     use WithPagination;
+
+    public $page = 1;
+    protected $queryString = ['page'];
 
     public $seoTripSlug;
     public $seoDestinationSlug;
@@ -333,8 +337,11 @@ class Search extends Component
 
 
         if (!blank(request('difficulty'))) {
-            $difficulty_level = $this->difficultyLevels->where('slug', request('difficulty'))->first();
-            $this->filterDifficultyLevels = [$difficulty_level->id];
+            $difficultyLevelsCollection = is_object($this->difficultyLevels) ? $this->difficultyLevels : collect($this->difficultyLevels ?: []);
+            $difficulty_level = $difficultyLevelsCollection->where('slug', request('difficulty'))->first();
+            if ($difficulty_level) {
+                $this->filterDifficultyLevels = [$difficulty_level->id];
+            }
         }
         $this->tourCustomFilters = CustomTourCategory::with(['subCategories'=>function($query) use ($agency){
             $query->withCount(['trips' => function ($builder) use ($agency) {
@@ -530,6 +537,25 @@ class Search extends Component
     {
 
     }
+    
+    /**
+     * Handle pagination state updates after page change
+     */
+    public function updatedPage($value)
+    {
+        // Update URL when page changes
+        $this->dispatch('url-updated', ['page' => $value]);
+    }
+
+    /**
+     * Handle page navigation and update URL
+     */
+    public function gotoPage($page)
+    {
+        $this->setPage($page);
+        $this->dispatch('url-updated', ['page' => $page]);
+    }
+
     public function handleScrollToTop()
     {
         $this->dispatch('scroll-to-top');
