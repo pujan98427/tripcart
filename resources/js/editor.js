@@ -1,11 +1,46 @@
 import EditorJS from "@editorjs/editorjs";
+import DOMPurify from "dompurify";
 
 // Define an object mapping block types to their corresponding dynamic import functions
 const blocksUsed = {
     header: () => import("@editorjs/header"),
     delimiter: () => import("@editorjs/delimiter"),
     link: () => import("@editorjs/link"),
-    RawTool: () => import("@editorjs/raw"),
+    RawTool: async () => {
+        const RawTool = await import("@editorjs/raw");
+        return {
+            default: class CustomRawTool extends RawTool.default {
+                render() {
+                    const wrapper = document.createElement("div");
+    
+                    const rawHTML = this.data?.html || this.data?.text || "";
+    
+                    // Sanitize HTML before rendering
+                    const sanitizedHTML = DOMPurify.sanitize(rawHTML, {
+                        // USE_PROFILES: { html: true } // allow only safe HTML
+                        FORBID_TAGS: ["script", "object", "meta"],
+                        FORBID_ATTR: ["onerror", "onclick", "onload"],
+                        ADD_TAGS: ["iframe"],
+                        ADD_ATTR: ["src", "width", "height", "frameborder", "allowfullscreen", "allow"]
+                    });
+    
+                    wrapper.innerHTML = sanitizedHTML;
+    
+                    return wrapper;
+                }
+    
+                save(blockContent) {
+                    return {
+                        html: blockContent.innerHTML
+                    };
+                }
+    
+                validate(savedData) {
+                    return typeof savedData?.html === "string" && savedData.html.trim() !== "";
+                }
+            }
+        };
+    },
     quote: async () => {
         const Quote = await import("@editorjs/quote");
         return {
