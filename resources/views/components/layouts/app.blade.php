@@ -22,7 +22,7 @@
         // Define all delayed scripts that should be loaded on user interaction
         $delayedScripts = [
             'carousel' => Vite::asset('resources/js/carousel.js'),
-           
+            'instant' => Vite::asset('resources/js/instant.js'),
         ];
     @endphp
     @stack('styles')
@@ -53,12 +53,7 @@
     </div>
 @livewireScripts
 @stack('scripts')
-@php
-// Define all delayed scripts that should be loaded on user interaction
-$delayedScripts = [
-    'instant' => Vite::asset('resources/js/instant.js'),
-];
-@endphp
+
 <script>
   // Track loaded scripts to prevent duplicate loading
   const loadedScripts = new Set();
