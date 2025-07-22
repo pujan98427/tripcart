@@ -1754,6 +1754,15 @@
                     behavior: 'smooth'
                 });
             });
+
+            // Initialize carousels when content changes
+            Livewire.on('contentChanged', () => {
+                // Use setTimeout to ensure DOM is updated
+                setTimeout(() => {
+                    initializeCarousels();
+                    initializeSliderIndicators();
+                }, 100);
+            });
         }
 
         // Check if we should initialize immediately
@@ -1772,6 +1781,22 @@
             // Add interaction listeners
             ['mousemove', 'click', 'scroll', 'touchstart'].forEach(event => {
                 document.addEventListener(event, handleInteraction, { once: true });
+            });
+        }
+
+        // Initialize carousels
+        function initializeCarousels() {
+            const carousels = document.querySelectorAll('[data-te-carousel-init]');
+            carousels.forEach(carousel => {
+                // Check if carousel is already initialized
+                if (!carousel.hasAttribute('data-te-carousel-initialized')) {
+                    // Initialize the carousel
+                    if (typeof initTE !== 'undefined') {
+                        initTE({ Carousel });
+                    }
+                    // Mark as initialized to prevent double initialization
+                    carousel.setAttribute('data-te-carousel-initialized', 'true');
+                }
             });
         }
 
@@ -1830,6 +1855,7 @@
         }
 
         initializeSliderIndicators();
+        initializeCarousels();
     })();
 </script>
 
