@@ -50,5 +50,6 @@
 @if($customHeaders && $customHeaders->custom_scripts_footer)
     {!! json_decode($customHeaders->custom_scripts_footer) !!}
 @endif
+
 </body>
 </html>

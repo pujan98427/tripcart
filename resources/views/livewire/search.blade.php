@@ -1757,11 +1757,9 @@
 
             // Initialize carousels when content changes
             Livewire.on('contentChanged', () => {
-                // Use setTimeout to ensure DOM is updated
-                setTimeout(() => {
-                    initializeCarousels();
-                    initializeSliderIndicators();
-                }, 100);
+                if (typeof window.handleContentChange === 'function') {
+                    window.handleContentChange();
+                }
             });
         }
 
@@ -1784,78 +1782,9 @@
             });
         }
 
-        // Initialize carousels
-        function initializeCarousels() {
-            const carousels = document.querySelectorAll('[data-te-carousel-init]');
-            carousels.forEach(carousel => {
-                // Check if carousel is already initialized
-                if (!carousel.hasAttribute('data-te-carousel-initialized')) {
-                    // Initialize the carousel
-                    if (typeof initTE !== 'undefined') {
-                        initTE({ Carousel });
-                    }
-                    // Mark as initialized to prevent double initialization
-                    carousel.setAttribute('data-te-carousel-initialized', 'true');
-                }
-            });
-        }
 
-        // Slider indicators
-        function initializeSliderIndicators() {
-            const wrappers = document.querySelectorAll('.slider-wrapper');
-            wrappers.forEach(wrapper => {
-                updateSliderIndicators(wrapper);
-            });
-        }
 
-        function updateSliderIndicators(wrapper) {
-            const indicatorsToShow = 4;
-            const indicatorWidth = 18; // 12px width + 6px margin (3px on each side)
 
-            const indicatorsContainer = wrapper.querySelector('[data-te-carousel-indicators]');
-            const indicators = wrapper.querySelectorAll('.carousel-indicator');
-            if (!indicatorsContainer || indicators.length <= indicatorsToShow) return;
-
-            let currentActiveIndex = 0;
-
-            function updateIndicatorsPosition(activeIndex) {
-                let translateX = 0;
-                if (activeIndex == 0) {
-                    translateX = 0;
-                }
-                else if(activeIndex >= Math.floor(indicatorsToShow / 2)) {
-                    const centerPosition = Math.floor(indicatorsToShow / 2);
-                    const maxTranslate = (indicators.length - indicatorsToShow) * indicatorWidth;
-
-                    if (activeIndex <= indicators.length - Math.ceil(indicatorsToShow / 2)) {
-                        translateX = (activeIndex - centerPosition) * indicatorWidth;
-                    } else {
-                        translateX = maxTranslate;
-                    }
-                }
-                indicatorsContainer.style.transform = `translateX(-${translateX}px)`;
-            }
-
-            updateIndicatorsPosition(currentActiveIndex);
-
-            // Listen for carousel slide event (Tailwind Elements events)
-            wrapper.addEventListener('slide.te.carousel', (e) => {
-                if (e && typeof e.to !== 'undefined') {
-                    currentActiveIndex = e.to;
-                    updateIndicatorsPosition(currentActiveIndex);
-                }
-            });
-
-            wrapper.addEventListener('slide.te.carousel', (e) => {
-                if (e && typeof e.to !== 'undefined') {
-                    currentActiveIndex = e.to;
-                    updateIndicatorsPosition(currentActiveIndex);
-                }
-            });
-        }
-
-        initializeSliderIndicators();
-        initializeCarousels();
     })();
 </script>
 
