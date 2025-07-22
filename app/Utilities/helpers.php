@@ -1101,6 +1101,11 @@ if (!function_exists('formatCurrency')) {
                 $amount = round($amount);
             }
 
+            $truncate = function($amount, $decimal){
+                $factor = pow(10, $decimal);
+                return floor($amount * $factor) / $factor;
+            };
+
             // Format the amount with proper separators if settings exist
             if ($currencySetting->decimal_separator && $currencySetting->thousand_separator) {
                 $decimalSeparator = $decimalSeparator ?? $currencySetting->decimal_separator;
@@ -1109,14 +1114,14 @@ if (!function_exists('formatCurrency')) {
 
                 // Format the number with specified separators and decimals
                 $formattedAmount = number_format(
-                    (float)$amount,
+                    (float)$truncate($amount, $decimal),
                     $decimal,
                     $decimalSeparator,
                     $thousandSeparator
                 );
             } else {
                 // Default formatting if no specific separators defined
-                $formattedAmount = number_format((float)$amount, 2);
+                $formattedAmount = number_format((float)$truncate($amount, $decimal), 2);
             }
 
 
