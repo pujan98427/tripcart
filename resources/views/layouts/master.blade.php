@@ -47,11 +47,30 @@
         </footer>
         @livewireScripts
         @stack("scripts")
-        @vite("resources/js/instant.js")
+        @push('delayed-scripts')
+            loadScript("{{ Vite::asset('resources/js/instant.js') }}", "instant");
+        @endpush
 
         @if($customHeaders && $customHeaders->custom_scripts_footer)
         @livewire('custom-script-footer', ['customScriptFooter' => json_decode($customHeaders->custom_scripts_footer)])
-    @endif
+        @endif
+        <script>
+            const loadedScripts = new Set();
+            function loadScript(src, scriptName = '') {
+                if (loadedScripts.has(src)) return;
+                const s = document.createElement('script');
+                s.src = src;
+                s.type = 'module';
+                s.onload = () => loadedScripts.add(src);
+                document.head.appendChild(s);
+            }
+            const userInteractionEvents = ['scroll', 'click', 'touchstart'];
+            const scriptHandler = () => {
+                @stack('delayed-scripts')
+                userInteractionEvents.forEach(e => window.removeEventListener(e, scriptHandler));
+            };
+            userInteractionEvents.forEach(e => window.addEventListener(e, scriptHandler, { once: true }));
+        </script>
 
     </body>
 </html>
