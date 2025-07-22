@@ -1105,7 +1105,7 @@ if (!function_exists('formatCurrency')) {
             if ($currencySetting->decimal_separator && $currencySetting->thousand_separator) {
                 $decimalSeparator = $decimalSeparator ?? $currencySetting->decimal_separator;
                 $thousandSeparator = $thousandSeparator ?? $currencySetting->thousand_separator;
-                $decimal = $currencySetting->display_currency_switcher && $currencySetting->decimal ? (min($currencySetting->decimal, 2)) : null;
+                $decimal = $currencySetting->display_currency_switcher && $currencySetting->decimal ? ($currencySetting->decimal) : null;
 
                 // Format the number with specified separators and decimals
                 $formattedAmount = number_format(
