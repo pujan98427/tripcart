@@ -243,6 +243,9 @@ class BulkImportRedirectionService
             }
         }
 
+        if($redirection['from'] === $redirection['to']){
+            return;
+        }
         // Create the redirection
         $feature->redirections()->create([
             'agency_id' => $agency->id,
