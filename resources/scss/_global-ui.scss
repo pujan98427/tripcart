@@ -417,6 +417,9 @@ option[disabled]:not([value="null"]) {
     @apply relative;
 }
 
+.accordion-title svg{
+    @apply flex-shrink-0;
+}
 .accordion-title-wrapper {
     @apply mb-4;
 }
