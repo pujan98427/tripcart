@@ -432,7 +432,7 @@ option[disabled]:not([value="null"]) {
 }
 
 .accordion-block--read-only :is(.accordion-title, .accordion-title > *) {
-    @apply text-base font-medium;
+    @apply text-base font-medium !important;
 }
 
 .accordion-block--read-only .accordion-item {
