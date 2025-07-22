@@ -1,6 +1,6 @@
 import Header from "@editorjs/header";
 import Delimiter from "@editorjs/delimiter";
-import CustomRawTool from "./CustomRawTool";
+import RawTool from "@editorjs/raw";
 import Quote from "@editorjs/quote";
 import Table from "@editorjs/table";
 import Checklist from "@editorjs/checklist";
@@ -31,7 +31,7 @@ export const editorTools = {
         },
     },
     RawTool: {
-        class: CustomRawTool,
+        class: RawTool,
         inlineToolbar: true
     },
     quote: {
