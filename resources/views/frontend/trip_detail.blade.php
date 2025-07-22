@@ -1774,6 +1774,6 @@
             @endforeach
         @endif
     </script>
-    @vite("resources/js/livewire.js")
+
     @vite("resources/js/multi_editor.js")
 @endpush

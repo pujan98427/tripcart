@@ -315,5 +315,5 @@
         @endforeach
 
     </script>
-    @vite('resources/js/livewire.js')
+       @vite("resources/js/carousel.js")
 @endpush
