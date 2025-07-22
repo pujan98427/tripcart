@@ -185,7 +185,7 @@ class BulkImportRedirectionService
                 $newToUrl = str_replace($oldHost, $newHost, $toUrl);
             }
 
-            if($newToUrl){
+            if($newToUrl && $newToUrl !== $toUrl){
                 $feature->redirections()->create([
                     'agency_id' => $agency->id,
                     'feature_id' => $feature->id,
