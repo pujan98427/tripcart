@@ -407,7 +407,7 @@ option[disabled]:not([value="null"]) {
 }
 
 .accordion-block--edit .accordion-title {
-    @apply font-normal text-base;
+    @apply font-normal text-base pb-1.5 pt-1.5;
 }
 .accordion-block--edit .accordion-content {
     @apply min-h-28;
@@ -422,13 +422,13 @@ option[disabled]:not([value="null"]) {
 }
 
 .accordion-title-flex {
-    @apply flex flex-col md:flex-row justify-between items-stretch my-2 gap-2 md:h-11;
+    @apply flex flex-col md:flex-row justify-between items-stretch my-2 gap-2 ;
 }
 .accordion-title-controls {
-    @apply h-full;
+    @apply h-full h-11;
 }
 .accordion-heading-selector {
-    @apply px-3 py-1 h-full text-xs border border-base-30 rounded bg-white text-base-80 font-medium min-w-[136px];
+    @apply px-3 py-1 h-full text-sm border border-base-30 rounded bg-white text-base-80 font-medium min-w-[136px];
 }
 
 .accordion-block--read-only :is(.accordion-title, .accordion-title > *) {
@@ -452,7 +452,7 @@ option[disabled]:not([value="null"]) {
         @apply rotate-0;
     }
 
-    &:is(:hover, :focus, :focus-visible) >* {
+    &:hover >* {
         @apply transition-all duration-300 ease-in-out text-primary-100 !important ;
     }
 }
