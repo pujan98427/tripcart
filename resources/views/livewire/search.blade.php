@@ -1529,14 +1529,14 @@
     </div>
 </div>
 @push('scripts')
-
+@if(isset($description) && !empty($description))
 @vite('resources/js/editor.js')
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         window.reInitializeEditor();
     });
 </script>
-
+@endif
 <script>
     (function() {
         let isInitialized = false;
