@@ -1,46 +1,11 @@
 import EditorJS from "@editorjs/editorjs";
-// import DOMPurify from "dompurify";
+import { extractScriptData, executeScriptsAfterInteraction } from "./utils/scriptExecutor";
 
 // Define an object mapping block types to their corresponding dynamic import functions
 const blocksUsed = {
     header: () => import("@editorjs/header"),
     delimiter: () => import("@editorjs/delimiter"),
     link: () => import("@editorjs/link"),
-    // RawTool: async () => {
-    //     const RawTool = await import("@editorjs/raw");
-    //     return {
-    //         default: class CustomRawTool extends RawTool.default {
-    //             render() {
-    //                 const wrapper = document.createElement("div");
-    
-    //                 const rawHTML = this.data?.html || this.data?.text || "";
-    
-    //                 // Sanitize HTML before rendering
-    //                 const sanitizedHTML = DOMPurify.sanitize(rawHTML, {
-    //                     // USE_PROFILES: { html: true } // allow only safe HTML
-    //                     FORBID_TAGS: ["script", "object", "meta"],
-    //                     FORBID_ATTR: ["onerror", "onclick", "onload"],
-    //                     ADD_TAGS: ["iframe"],
-    //                     ADD_ATTR: ["src", "width", "height", "frameborder", "allowfullscreen", "allow"]
-    //                 });
-    
-    //                 wrapper.innerHTML = sanitizedHTML;
-    
-    //                 return wrapper;
-    //             }
-    
-    //             save(blockContent) {
-    //                 return {
-    //                     html: blockContent.innerHTML
-    //                 };
-    //             }
-    
-    //             validate(savedData) {
-    //                 return typeof savedData?.html === "string" && savedData.html.trim() !== "";
-    //             }
-    //         }
-    //     };
-    // },
     RawTool: async () => {
         const RawTool = await import("@editorjs/raw");
         return {
@@ -52,32 +17,11 @@ const blocksUsed = {
                     // Insert HTML content
                     wrapper.innerHTML = htmlContent;
                     
-                    // Store scripts for later execution after user interaction
-                    const scripts = wrapper.querySelectorAll("script");
-                    const scriptData = [];
-                    
-                    scripts.forEach(oldScript => {
-                        const scriptInfo = {
-                            attributes: {},
-                            content: oldScript.textContent
-                        };
-                        
-                        // Store all attributes
-                        Array.from(oldScript.attributes).forEach(attr => {
-                            scriptInfo.attributes[attr.name] = attr.value;
-                        });
-                        
-                        scriptData.push(scriptInfo);
-                        
-                        // Remove the original script to prevent double loading
-                        oldScript.remove();
-                    });
-                    
-                    // Execute scripts after page load and user interaction
+                    // Use reusable utility to extract and execute scripts
+                    const scriptData = extractScriptData(wrapper);
                     if (scriptData.length > 0) {
                         executeScriptsAfterInteraction(scriptData, wrapper);
                     }
-                    
                     return wrapper;
                 }
             }
@@ -186,63 +130,7 @@ async function getBlockConfig(blockNames) {
     return result;
 }
 
-// Function to execute scripts after page load and user interaction
-function executeScriptsAfterInteraction(scriptData, wrapper) {
-    let scriptsExecuted = false;
-    let pageLoaded = false;
-    
-    // Check if page is loaded
-    if (document.readyState === "complete") {
-        pageLoaded = true;
-    } else {
-        window.addEventListener("load", () => {
-            pageLoaded = true;
-            checkAndExecuteScripts();
-        });
-    }
-    
-    // Function to check conditions and execute scripts
-    function checkAndExecuteScripts() {
-        if (pageLoaded && scriptsExecuted) {
-            return;
-        }
-        
-        if (pageLoaded && !scriptsExecuted) {
-            // Execute all stored scripts
-            scriptData.forEach(scriptInfo => {
-                const newScript = document.createElement("script");
-                
-                // Set all attributes
-                Object.keys(scriptInfo.attributes).forEach(attrName => {
-                    newScript.setAttribute(attrName, scriptInfo.attributes[attrName]);
-                });
-                
-                // Set script content
-                newScript.textContent = scriptInfo.content;
-                
-                // Append to wrapper to execute
-                wrapper.appendChild(newScript);
-            });
-            
-            scriptsExecuted = true;
-        }
-    }
-    
-    // Event listeners for user interaction
-    const interactionEvents = ["mousedown", "mousemove", "keypress", "scroll", "touchstart", "click"];
-    
-    interactionEvents.forEach(eventType => {
-        document.addEventListener(eventType, () => {
-            if (!scriptsExecuted) {
-                scriptsExecuted = true;
-                checkAndExecuteScripts();
-            }
-        }, { once: true, passive: true });
-    });
-    
-    // Initial check
-    checkAndExecuteScripts();
-}
+
 
 // Function to initialize the EditorJS instance
 async function initializeEditor(blocks = {}) {
