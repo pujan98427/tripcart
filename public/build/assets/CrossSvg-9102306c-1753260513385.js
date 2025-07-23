@@ -1,0 +1,2 @@
+import{_ as o,e as t,j as r,g as s}from"./app-3d5f6dd4-1753260513385.js";const n={},c={width:"24",height:"24",viewBox:"0 0 24 24",fill:"none",xmlns:"http://www.w3.org/2000/svg"};function i(l,e){return t(),r("svg",c,e[0]||(e[0]=[s("path",{d:"M18 6L6 18M6 6L18 18",stroke:"currentcolor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"},null,-1)]))}const d=o(n,[["render",i]]);export{d as C};
+//# sourceMappingURL=CrossSvg-9102306c-1753260513385.js.map

@@ -1,2 +1,0 @@
-import{p as a}from"./app-236ac57f-1753260318833.js";async function l(e){return await a().get("/reusable-blocks",{params:e})}async function t(e){return await a().delete(`/reusable-blocks/${e}`)}async function c(e){return await a().post("/delete-selected-reusable-blocks",{reusable_blocks_slugs:e})}async function o(e){return await a().post("/reusable-block/clone",{slug:e})}export{c as a,o as c,t as d,l as g};
-//# sourceMappingURL=index-822811b3-1753260318833.js.map

@@ -1,0 +1,2 @@
+import{p as n}from"./app-3d5f6dd4-1753260513385.js";async function e(){return await n().get("/navigations")}async function s(a){return await n().post("/navigations",a)}async function u(){return await n().get("/navigations/lists")}async function o(a){return await n().get(`/navigations/${a}`)}async function g(a,t){return await n().put(`/navigations/${a}`,t)}async function r(a){return await n().delete(`/navigations/${a}`)}export{o as a,e as b,r as d,u as g,s,g as u};
+//# sourceMappingURL=index-c6a7c2c0-1753260513385.js.map
