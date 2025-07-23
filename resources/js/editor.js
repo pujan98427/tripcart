@@ -1,5 +1,4 @@
 import EditorJS from "@editorjs/editorjs";
-import { extractScriptData, executeScriptsAfterInteraction } from "./utils/scriptExecutor";
 
 // Define an object mapping block types to their corresponding dynamic import functions
 const blocksUsed = {
@@ -7,6 +6,7 @@ const blocksUsed = {
     delimiter: () => import("@editorjs/delimiter"),
     link: () => import("@editorjs/link"),
     RawTool: async () => {
+        const { extractScriptData, executeScriptsAfterInteraction } = await import("./utils/scriptExecutor");
         const RawTool = await import("@editorjs/raw");
         return {
             default: class CustomRawTool extends RawTool.default {

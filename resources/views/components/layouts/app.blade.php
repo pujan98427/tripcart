@@ -62,7 +62,7 @@
         s.onload = () => loadedScripts.add(src);
         document.head.appendChild(s);
     }
-    const userInteractionEvents = ['scroll', 'click', 'touchstart'];
+    const userInteractionEvents = ['scroll', 'click', 'touchstart','mouseenter'];
     const scriptHandler = () => {
         @stack('delayed-scripts')
         userInteractionEvents.forEach(e => window.removeEventListener(e, scriptHandler));
