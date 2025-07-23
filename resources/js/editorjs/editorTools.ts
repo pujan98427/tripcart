@@ -1,6 +1,7 @@
 import Header from "@editorjs/header";
 import Delimiter from "@editorjs/delimiter";
 import RawTool from "@editorjs/raw";
+import CustomRawTool from "./CustomRawTool";
 import Quote from "@editorjs/quote";
 import Table from "@editorjs/table";
 import Checklist from "@editorjs/checklist";
@@ -31,7 +32,7 @@ export const editorTools = {
         },
     },
     RawTool: {
-        class: RawTool,
+        class: CustomRawTool,
         inlineToolbar: true
     },
     quote: {
@@ -79,13 +80,13 @@ export const editorTools = {
 
 export const getAllTools = (filterArr = ["list"]) => {
     const filteredTools = { ...editorTools };
-    filterArr.forEach((key) => {
+    filterArr.forEach((key: keyof typeof editorTools) => {
         delete filteredTools[key];
     });
     return filteredTools;
 };
 
-export const getSelectedTools = (tools) => {
+export const getSelectedTools = (tools: (keyof typeof editorTools)[]) => {
     return tools.reduce((selectedTools, tool) => {
         selectedTools[tool] = editorTools[tool];
         return selectedTools;
