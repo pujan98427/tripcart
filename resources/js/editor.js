@@ -1,11 +1,32 @@
 import EditorJS from "@editorjs/editorjs";
+import { extractScriptData, executeScriptsAfterInteraction } from "./utils/scriptExecutor";
 
 // Define an object mapping block types to their corresponding dynamic import functions
 const blocksUsed = {
     header: () => import("@editorjs/header"),
     delimiter: () => import("@editorjs/delimiter"),
     link: () => import("@editorjs/link"),
-    RawTool: () => import("@editorjs/raw"),
+    RawTool: async () => {
+        const RawTool = await import("@editorjs/raw");
+        return {
+            default: class CustomRawTool extends RawTool.default {
+                render() {
+                    const wrapper = document.createElement("div");
+                    const htmlContent = this.data.html || this.data.text || "";
+                    
+                    // Insert HTML content
+                    wrapper.innerHTML = htmlContent;
+                    
+                    // Use reusable utility to extract and execute scripts
+                    const scriptData = extractScriptData(wrapper);
+                    if (scriptData.length > 0) {
+                        executeScriptsAfterInteraction(scriptData, wrapper);
+                    }
+                    return wrapper;
+                }
+            }
+        };
+    },
     quote: async () => {
         const Quote = await import("@editorjs/quote");
         return {
@@ -108,6 +129,8 @@ async function getBlockConfig(blockNames) {
 
     return result;
 }
+
+
 
 // Function to initialize the EditorJS instance
 async function initializeEditor(blocks = {}) {

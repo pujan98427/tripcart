@@ -1,6 +1,7 @@
 import Header from "@editorjs/header";
 import Delimiter from "@editorjs/delimiter";
 import RawTool from "@editorjs/raw";
+import CustomRawTool from "./CustomRawTool";
 import Quote from "@editorjs/quote";
 import Table from "@editorjs/table";
 import Checklist from "@editorjs/checklist";
@@ -9,7 +10,8 @@ import Marker from "@editorjs/marker";
 import Alert from "editorjs-alert";
 import Iframe from "@hammaadhrasheedh/editorjs-iframe";
 import EditorJsCustomList from "../editorjs/CustomEditorList";
-import Underline from '@editorjs/underline';
+import Underline from "@editorjs/underline";
+
 export const editorTools = {
     header: {
         class: Header,
@@ -30,7 +32,7 @@ export const editorTools = {
         },
     },
     RawTool: {
-        class: RawTool,
+        class: CustomRawTool,
         inlineToolbar: true
     },
     quote: {
@@ -65,11 +67,11 @@ export const editorTools = {
     alert: {
         class: Alert,
         inlineToolbar: true,
-        shortcut: 'CMD+SHIFT+A',
+        shortcut: "CMD+SHIFT+A",
         config: {
-            alertTypes: ['primary', 'secondary', 'info', 'success', 'warning', 'danger', 'light', 'dark'],
-            defaultType: 'primary',
-            messagePlaceholder: 'Enter something',
+            alertTypes: ["primary", "secondary", "info", "success", "warning", "danger", "light", "dark"],
+            defaultType: "primary",
+            messagePlaceholder: "Enter something",
         },
     },
     iframe: Iframe,
@@ -82,11 +84,11 @@ export const getAllTools = (filterArr = ["list"]) => {
         delete filteredTools[key];
     });
     return filteredTools;
-}
+};
 
 export const getSelectedTools = (tools: (keyof typeof editorTools)[]) => {
     return tools.reduce((selectedTools, tool) => {
         selectedTools[tool] = editorTools[tool];
         return selectedTools;
     }, {});
-}
+};
