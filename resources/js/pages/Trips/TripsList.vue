@@ -165,8 +165,10 @@ const deleteTrip = async (tripSlug) => {
 
 const cloneTrip = async (tripId) => {
     try {
+        loading.value = true;
         const response = await cloneTripData(tripId);
         await fetchTripList();
+        loading.value = false;
         toast.success("Tour Duplicated Successfully.");
     } catch (error) {
         toast.error(error.response.data.message);

@@ -48,7 +48,23 @@ const blocksUsed = {
     reusableBlock: () => import("./editorjs/ReusableBlock"),
     marker: () => import("@editorjs/marker"),
     alert: () => import("editorjs-alert"),
-    iframe: () => import("@hammaadhrasheedh/editorjs-iframe"),
+    iframe: async () => {
+        const Iframe = (await import("@hammaadhrasheedh/editorjs-iframe")).default || (await import("@hammaadhrasheedh/editorjs-iframe"));
+        return {
+            default: class CustomIframeTool extends Iframe {
+                render() {
+                    const wrapper = super.render();
+                    setTimeout(() => {
+                        const iframe = wrapper.querySelector("iframe");
+                        if (iframe) {
+                            iframe.setAttribute("loading", "lazy");
+                        }
+                    }, 0);
+                    return wrapper;
+                }
+            }
+        };
+    },
 };
 
 // Getting tools in formatted way

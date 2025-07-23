@@ -69,7 +69,7 @@ class TripFrontController extends Controller
         $this->soldOutFormService = $soldOutFormService;
     }
 
-    public function tripDetail(Request $request, $slug)
+    public function tripDetail(Request $request, $slug, TripCacheService $tripCacheService)
     {
         $isPreview = explode('/', $request->path())[0] == "preview";
         if ($isPreview && !session()->has('guest_session_id')) {
@@ -146,10 +146,21 @@ class TripFrontController extends Controller
                         ]
                     ];
                     $savedInfos = $this->redisService->get("$slug-user-trip-info");
+                    if(is_null($savedInfos)) {
+                        $tripCacheService->userTripInfo(new Trip($trip));
+                        $savedInfos = $this->redisService->get("$slug-user-trip-info");
+                    }
 
                     if ($savedInfos && count($savedInfos) < 1) {
                         $savedInfos = $this->redisService->get("$slug-custom-trip-info");
+
+                        if(is_null($savedInfos)) {
+                            $tripCacheService->customTripInfo(new Trip($trip));
+                            $savedInfos = $this->redisService->get("$slug-custom-trip-info");
+                        }
                     }
+                    $savedInfos = $savedInfos ?? [];
+
                     $related_trips = $this->redisService->get("$slug-related-tours");
                     $packages = $this->redisService->get("$slug-packages");
                     $defaultPackage = null;
