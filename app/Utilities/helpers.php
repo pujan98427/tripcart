@@ -979,6 +979,7 @@ if (!function_exists('setGeoLocation')) {
         // fallback for localhost
         if ($ip == '127.0.0.1' || $ip == '::1') {
             $ip = '8.8.8.8'; // fallback IP for testing
+            $ip = env('TEST_IP_NEPAL');
         }
 
         $response = Http::get('https://ipwhois.app/json/' . $ip);
@@ -1096,13 +1097,16 @@ if (!function_exists('formatCurrency')) {
                 $amount = $amount * $exchangeRate;
             }
 
+            $decimal = $currencySetting->display_currency_switcher && $currencySetting->decimal ? ($currencySetting->decimal) : null;
+
             // Apply decimal rounding if enabled
             if ($amount != null && isset($currencySetting->decimal_round) && $currencySetting->decimal_round) {
                 $amount = round($amount);
+                $decimal = 0;
             }
 
-            $truncate = function($amount, $decimal){
-                $factor = pow(10, $decimal);
+            $truncate = function($amount, $dec){
+                $factor = pow(10, $dec);
                 return floor($amount * $factor) / $factor;
             };
 
@@ -1110,7 +1114,6 @@ if (!function_exists('formatCurrency')) {
             if ($currencySetting->decimal_separator && $currencySetting->thousand_separator) {
                 $decimalSeparator = $decimalSeparator ?? $currencySetting->decimal_separator;
                 $thousandSeparator = $thousandSeparator ?? $currencySetting->thousand_separator;
-                $decimal = $currencySetting->display_currency_switcher && $currencySetting->decimal ? ($currencySetting->decimal) : null;
 
                 // Format the number with specified separators and decimals
                 $formattedAmount = number_format(
@@ -1123,8 +1126,6 @@ if (!function_exists('formatCurrency')) {
                 // Default formatting if no specific separators defined
                 $formattedAmount = number_format((float)$truncate($amount, $decimal), 2);
             }
-
-
 
 
             // Replace placeholders in the display format and if amountPlaceholder is true return :amount
