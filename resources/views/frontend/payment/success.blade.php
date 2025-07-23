@@ -522,7 +522,7 @@
                         @endif
                     </div>
                 </div>
-                <div class="max-w-[603px] mx-auto px-6 mt-6">
+                <div class="max-w-[603px] mx-auto mt-6">
                     <h3 class="text-tc_2xl leading-[1.5]">
                         {{ $trip->name }}
                     </h3>
@@ -642,7 +642,7 @@
                         </div>
                     @endif
                 </div>
-                <div class="max-w-[603px] px-6 mx-auto">
+                <div class="max-w-[603px] mx-auto">
                     <x-traveller-info 
                         :travellers="$booking->travellers" 
                         :translations="$translations" 
@@ -651,7 +651,7 @@
 
                 @if ($bankDetails)
                     <div
-                        class="max-w-[603px] mt-6 px-6 md:mt-10 w-full mx-auto bg-[#F5F6F7] p-8 rounded-xl"
+                        class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto bg-[#F5F6F7] p-8 rounded-xl"
                     >
                         <h3 class="text-tc_2xl mb-2">
                             {{ $translations["Bank Details"] }}:
@@ -673,7 +673,7 @@
                 @endif
 
                 @if ($customerNote)
-                    <div class="max-w-[603px] mx-auto px-6">
+                    <div class="max-w-[603px] mx-auto">
                         <div
                             class="border-b border-[rgb(var(--base-color-30))] mb-4"
                         ></div>
@@ -687,7 +687,7 @@
                     </div>
                 @endif
 
-                <div class="max-w-[603px] px-6 mx-auto mt-6">
+                <div class="max-w-[603px] mx-auto mt-6">
                     <x-button
                         link="true"
                         href="{{ url('/') }}"

@@ -195,12 +195,23 @@ class DateService extends RepeatDateService
             // Handle non-repeating dates
             if (!$date->repeat_enabled) {
                 if (static::$bufferDuration === 0 || $date->starting_at->gte($bufferDate)) {
+                    $bookedSeats = DB::table('trip_booking_status')
+                        ->where('trip_date_id', $date->id)
+                        ->get(['booking_count', 'starts_at'])
+                        ->keyBy('starts_at')
+                        ->map(function ($item) {
+                            return [
+                                'booking_count' => $item->booking_count,
+                            ];
+                        })
+                        ->toArray();
                     $expandedDates->push(
                         $dateProcessor->straightDate(
                             $date->starting_at,
                             $date,
                             $dates,
-                            $hasGroupDiscount
+                            $hasGroupDiscount,
+                            $bookedSeats
                         ),
                     );
                 }

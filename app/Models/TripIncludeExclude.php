@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class TripIncludeExclude extends Model
 {
-    use HasFactory, Cacheable;
+    use HasFactory;
 
     protected $fillable = [
         'trip_id', 'includes_title', 'includes_list', 'excludes_title', 'excludes_list'

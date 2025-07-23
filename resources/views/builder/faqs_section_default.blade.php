@@ -86,4 +86,5 @@
         </div>
     @endif
 </div>
+@vite("resources/js/multi_editor.js")
 

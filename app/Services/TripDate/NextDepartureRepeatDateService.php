@@ -47,8 +47,8 @@ class NextDepartureRepeatDateService
         }
 
 
-        // Get available pax for the date
-        $availabilityCount = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'), false , $bookedSeats);
+        // Get available pax and seats booked count for the date
+        $bookingData       = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'), true, $bookedSeats);
 
         return [
             'start' => [
@@ -60,7 +60,8 @@ class NextDepartureRepeatDateService
             'date'=>$startingDate,
             'end' => static::endDateGenerator(clone $startingDate),
             'price' => static::$datePrice,
-            'available' => $availabilityCount,
+            'available' => $bookingData['availableSeats'],
+            'seatsBooked'       => $bookingData['bookedSeats'],
             'booking' => static::checkoutURIUsingStatic(
                 static::useStaticAgencyHomePage(static::$agency),
                 static::$tripSlug,

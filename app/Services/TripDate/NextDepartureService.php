@@ -126,7 +126,17 @@ class NextDepartureService extends NextDepartureRepeatDateService
 //                }
 //            });
             if (!$date->repeat_enabled && (static::$bufferDuration == 0 || $date->starting_at->gte($startingDateAfterBuffer))) {
-                $expandedDates->push(static::provisionDatePrice($date)->straightDate($date->starting_at, $date, $trip));
+                $bookedSeats = DB::table('trip_booking_status')
+                    ->where('trip_date_id', $date->id)
+                    ->get(['booking_count', 'starts_at'])
+                    ->keyBy('starts_at')
+                    ->map(function ($item) {
+                        return [
+                            'booking_count' => $item->booking_count,
+                        ];
+                    })
+                    ->toArray();
+                $expandedDates->push(static::provisionDatePrice($date)->straightDate($date->starting_at, $date, $trip, $bookedSeats));
             }
             if ($date->repeat_enabled) {
                 $expandedDates->push(...static::provisionDatePrice($date)->repeatedDate($date, $trip, $hasGroupDiscount));

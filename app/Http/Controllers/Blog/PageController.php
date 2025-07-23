@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Blog;
 
+use App\CacheService\BlogPageCacheService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Blog\PageRequest;
 use App\Http\Resources\Blog\PageResource;
@@ -86,12 +87,31 @@ class PageController extends Controller
         $blogPage                   = BlogPage::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
         $validatedData              = $request->validated();
         $validatedData["agency_id"] = userAgency('id');
+
+        // If the slug is changed and is a parent of another page        
+        if (
+            BlogPage::where('parent_id', $blogPage->id)->exists()
+        ) {
+            BulkImportRedirectionService::addRedirectionForNewHost($blogPage->slug, $validatedData['slug']);
+            // Resetting the cache of all child pages
+            $childPages = BlogPage::where('parent_id', $blogPage->id)->get();
+            $blogPageCacheService = new BlogPageCacheService();
+            foreach ($childPages as $childPage) {
+                $blogPageCacheService->resetCache($childPage);
+            }
+        }
+        $isSameParent = $request->parent_id && $blogPage->parent_id && $request->parent_id === $blogPage->parent_id;
         // Create redirection if the slug is changed and update menu if slug or title is changed
         if ($blogPage && ($blogPage->slug != $validatedData['slug'] || $blogPage->title != $validatedData['title'])) {
             // Kept the service uniform for updating menu across sections 
             $validatedData['name'] = $validatedData['title'];
             ContentRouteUpdateService::handle($blogPage, $validatedData);
         }
+        // Handle redirection if parent is changed
+        if ($isSameParent || $blogPage->parent_id !== $request->parent_id) {
+            $this->handleRedirectionForParentChange($request, $blogPage, $validatedData, $isSameParent);
+        }
+
         $blogPage->update($validatedData);
 
         $blogPage->parentSlug = $blogPage->parent?->slug;
@@ -219,5 +239,31 @@ class PageController extends Controller
         return ApiResponse::success([
             'customerReviewHtml' => $view,
         ], 'Fetched successfully');
+    }
+
+    /**
+     * Handle redirection for parent change
+     * @param Request $request
+     * @param BlogPage $blogPage
+     * @return void
+     */
+    public function handleRedirectionForParentChange(Request $request, BlogPage $blogPage, $validatedData, $isSameParent = false)
+    {
+        $parentSlug = null;
+        $oldParentSlug = null;
+        if($isSameParent){
+            $parentSlug = $blogPage->parent->slug;
+            BulkImportRedirectionService::addRedirectionForParentOrSlugChange($blogPage->slug, $validatedData['slug'], $parentSlug, true, $parentSlug);
+        }else {
+            if ($request->parent_id) {
+                $parent = BlogPage::find($request->parent_id);
+                $parentSlug = $parent?->slug;
+            }
+            if ($blogPage->parent_id) {
+                $oldParentSlug = $blogPage->parent->slug;
+            }
+            $parentChanged = (is_null($blogPage->parent_id) && !is_null($request->parent_id)) || ((!is_null($blogPage->parent_id) && $blogPage->parent_id != $request->parent_id));
+            BulkImportRedirectionService::addRedirectionForParentOrSlugChange($blogPage->slug, $validatedData['slug'], $parentSlug, $parentChanged, $oldParentSlug);
+        }
     }
 }

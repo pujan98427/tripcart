@@ -277,7 +277,12 @@ class CustomFormService
 
         $nextPage = $reviews->currentPage() + 1;
         $hasMorePages = $reviews->hasMorePages();
-        $averageRating = ceil(RatingReview::average('rating') * 10) / 10;
+        
+        // Calculate average rating for the selected review type
+        $averageRating = RatingReview::where(['agency_id' => agency('id'), 'type' => $selectedReview])
+            ->where('disable_review', false)
+            ->avg('rating');
+        $averageRating = $averageRating ? round((float) $averageRating, 1) : 0;
         $totalReviews = RatingReview::where(['agency_id' => agency('id'), 'type' => $selectedReview])->count();
 
         $reviews= [

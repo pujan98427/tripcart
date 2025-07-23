@@ -696,7 +696,7 @@ const tourTypeOptions = [
                 @file-selected="updateSelectedImages"
             />
             <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[200px] inline-flex items-center gap-1.5">
+                <div class="tablet-md:basis-[200px] inline-flex items-center gap-1.5">
                     <label
                         class="text-sm font-semibold text-base-100"
                         for="email_address"
@@ -716,7 +716,7 @@ const tourTypeOptions = [
             </div>
             <!-- field  -->
             <div class="flex flex-col mt-6 tablet-md:flex-row gap-4 w-full">
-                <div class="basis-[200px] inline-flex items-center gap-1.5">
+                <div class="tablet-md:basis-[200px] inline-flex items-center gap-1.5">
                     <label
                         class="text-sm font-semibold text-base-100"
                         for="email_address"
@@ -779,12 +779,12 @@ const tourTypeOptions = [
                     >
                 </div>
             </div>
-            <div class="flex gap-8 mt-6">
+            <div class="flex flex-col lg:flex-row gap-8 mt-6">
                 <div class="space-y-6 flex-1">
                      <!-- field  -->
                      <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[200px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 class="text-sm font-semibold text-base-100"
@@ -803,7 +803,7 @@ const tourTypeOptions = [
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[200px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 class="text-sm font-semibold text-base-100"
@@ -861,7 +861,7 @@ const tourTypeOptions = [
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[200px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 class="text-sm font-semibold text-base-100"
@@ -903,7 +903,7 @@ const tourTypeOptions = [
                         class="flex flex-col items-center tablet-md:flex-row gap-4"
                     >
                         <div
-                            class="basis-[200px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 class="text-sm font-semibold text-base-100"
@@ -1059,7 +1059,7 @@ const tourTypeOptions = [
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[200px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 class="text-sm font-semibold text-base-100"
@@ -1110,7 +1110,7 @@ const tourTypeOptions = [
                     <!-- Difficulty level field -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[200px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 class="text-sm font-semibold text-base-100"
@@ -1155,7 +1155,7 @@ const tourTypeOptions = [
                         v-if="isVideoURL"
                     >
                         <div
-                            class="basis-[200px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 class="text-sm font-semibold text-base-100"
@@ -1177,7 +1177,7 @@ const tourTypeOptions = [
                         </div>
                     </div>
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[200px] inline-flex items-center gap-1.5">
+                        <div class="tablet-md:basis-[200px] inline-flex items-center gap-1.5">
                             <label
                                 class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
                             >
@@ -1208,7 +1208,7 @@ const tourTypeOptions = [
                     </div>
                     <div class="flex flex-col tablet-md:flex-row gap-4" v-for="(category,catIndex) in customCategoriesData" :key="catIndex">
                         <div
-                            class="basis-[200px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 class="text-sm font-semibold text-base-100"
@@ -1246,7 +1246,7 @@ const tourTypeOptions = [
                         </div>
                     </div>
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[200px] inline-flex items-center gap-1.5">
+                        <div class="tablet-md:basis-[200px] inline-flex items-center gap-1.5">
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="excerpt"
@@ -1265,11 +1265,11 @@ const tourTypeOptions = [
                     </div>
                 </div>
 
-                <div class="max-w-[250px] xl:max-w-[352px] w-full">
+                <div class="lg:max-w-[250px] xl:max-w-[352px] w-full">
                     <!-- field  -->
                     <div class="">
                         <div
-                            class="basis-[165px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 class="text-sm font-semibold text-base-100"
@@ -1402,7 +1402,7 @@ const tourTypeOptions = [
                     <!-- field -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[200px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 class="text-sm font-semibold text-base-100"
@@ -1424,7 +1424,7 @@ const tourTypeOptions = [
                     <!-- field -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[200px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 class="text-sm font-semibold text-base-100"
@@ -1478,7 +1478,7 @@ const tourTypeOptions = [
                     <!-- field -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[200px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 class="text-sm font-semibold text-base-100"
@@ -1613,9 +1613,6 @@ const tourTypeOptions = [
 .general-editor .codex-editor__redactor{
     padding-bottom: 50px !important;
 }
-.general-editor .ce-toolbar__actions.ce-toolbar__actions--opened{
-    display: flex;
-    flex-direction: column;
- }
+
 </style>
 

@@ -158,10 +158,15 @@
     </div>
 
     @foreach ($packages as $package)
+    @php
+        $hasGallery = $package?->galleries?->count() > 0;
+        $hasDescription = checkEditorNodeHasValue($package?->description);
+    @endphp
+    @if($hasGallery || $hasDescription)
         <div class="mt-6">
             <div x-show="$store.packageStore.selectedPackage?.id === {{ $package->id }}" x-cloak
                 class="flex border border-[rgb(var(--base-color-20))] p-2 rounded-2xl flex-col md:flex-row">
-                @if ($package->galleries->count() > 0)
+                @if ($hasGallery)
                     <div class="w-full md:max-w-[320px] lg:max-w-[250px] xl:max-w-[320px] ">
                         <div id="packageCarousel-{{ $package->id }}"
                             class="relative w-full group z-[1] slider-wrapper" data-te-carousel-init
@@ -281,6 +286,7 @@
                 </div>
             </div>
         </div>
+        @endif
     @endforeach
 </div>
 
@@ -309,5 +315,5 @@
         @endforeach
 
     </script>
-    @vite('resources/js/livewire.js')
+       @vite("resources/js/carousel.js")
 @endpush

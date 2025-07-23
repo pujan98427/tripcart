@@ -70,6 +70,8 @@ class TripSummary extends Component
     public $trip_package_id = null;
     public $paymentGateway = null;
     public int $nomadTraveller = 0;
+    public bool $initialized = false;
+    public bool $displayToast = false;
 
     public function mount(
         Trip $trip,
@@ -153,6 +155,11 @@ class TripSummary extends Component
         if (!$this->paymentGateway) {
             $this->updateDefaultPaymentGatewayConsent();
         }
+    }
+
+    #[On('initialized-successfully')]
+    public function initializedSuccessfully() {
+        $this->initialized = true;
     }
 
     public function updateDefaultPaymentGatewayConsent()
@@ -599,5 +606,12 @@ class TripSummary extends Component
             return $subTotal + $this->travellerBookingFee();
         }
         return $subTotal;
+    }
+
+    // Show the toast when the add button is disabled
+    #[On('check-max-pax-reached')]
+    public function checkMaxPaxReached($hasReached = false)
+    {
+        $this->displayToast = $hasReached;
     }
 }

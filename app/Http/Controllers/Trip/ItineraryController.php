@@ -3,9 +3,7 @@
 namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Trip\AltitudeChartDescRequest;
 use App\Http\Requests\Trip\ItineraryRequest;
-use App\Http\Requests\Trip\ItineraryTitleRequest;
 use App\Http\Resources\Trip\TripItineraryResource;
 use App\Models\Feature;
 use App\Models\Tour\ItineraryInfo;
@@ -17,6 +15,7 @@ use App\Models\Widget\AltitudeChartConfig;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -39,16 +38,34 @@ class ItineraryController extends Controller
         try {
             $trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
             if (!$trip) {
-                ApiResponse::error([], 'Tour not found');
+                return ApiResponse::error([], 'Tour not found');
             }
+
+            $validated = $request->validated();
 
             $trip->update([
                 'itinerary_title' => $request->itinerary_title,
                 'altitude_chart_desc' => $request->altitude_chart_desc,
-                'is_published' => booleanValToNum($request->is_published),
+                'is_published' => $request->has('is_published') ? booleanValToNum($request->is_published) : $trip->is_published,
             ]);
 
-            $validatedData = $request->validated()['itineraries'];
+            $validatedData = $validated['itineraries'] ?? [];
+
+            // Get existing itinerary IDs for this trip
+            $existingItineraryIds = TripItinerary::where('trip_id', $trip->id)->pluck('id')->toArray();
+
+            // Get itinerary IDs from the request (excluding null/empty IDs for new itineraries)
+            $sentItineraryIds = collect($validatedData)
+                ->pluck('id')
+                ->filter()
+                ->toArray();
+
+            // Delete itineraries that exist but weren't sent in the request
+            $itinerariesToDelete = array_diff($existingItineraryIds, $sentItineraryIds);
+            if (!empty($itinerariesToDelete)) {
+                TripItinerary::whereIn('id', $itinerariesToDelete)->delete();
+                TourAltitudeChart::whereIn('trip_itinerary_id', $itinerariesToDelete)->delete();
+            }
 
             foreach ($validatedData as $data) {
                 $data['trip_id'] = $trip->id;
@@ -107,7 +124,7 @@ class ItineraryController extends Controller
             }
             DB::commit();
         } catch (\Exception $e) {
-            \Log::info($e->getMessage());
+            Log::info($e->getMessage());
             DB::rollBack();
 
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);

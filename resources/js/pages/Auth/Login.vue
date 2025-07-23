@@ -71,7 +71,7 @@ const handlePostLogin = async () => {
      */
     if(authStore.user){
         let ip = localStorage.getItem('user_ip') || '';
-        
+
         if(!ip) {
             try {
                 const response = await fetch('https://api64.ipify.org?format=json');
@@ -82,11 +82,15 @@ const handlePostLogin = async () => {
                 console.error("Error fetching IP:", error);
             }
         }
-        proxy.$posthog.identify(authStore.user.id, {
-            email: authStore.user.email,
-            name: authStore.user.name,
-            ip: ip
-        })
+
+        const posthog = (proxy as any)?.$posthog;
+        if (posthog) {
+            posthog.identify(authStore.user.id, {
+                email: authStore.user.email,
+                name: authStore.user.name,
+                ip: ip
+            });
+        }
     }
     if (authStore.user.agencies?.length > 1) {
         await router.push({ name: "my-agencies" });

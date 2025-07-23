@@ -18,13 +18,16 @@ use App\Services\Redis\Client\RedisService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Livewire\Attributes\On;
+use Livewire\Attributes\Session;
 use Livewire\Component;
-use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
 
 class Search extends Component
 {
-    use WithPagination, WithoutUrlPagination;
+    use WithPagination;
+
+    public $page = 1;
+    protected $queryString = ['page'];
 
     public $seoTripSlug;
     public $seoDestinationSlug;
@@ -87,6 +90,7 @@ class Search extends Component
     public function mount(): void
     {
         $redisService = new RedisService();
+        
         if (request()->has('date')) {
             $this->filterDates = request()->get('date');
         }
@@ -333,8 +337,11 @@ class Search extends Component
 
 
         if (!blank(request('difficulty'))) {
-            $difficulty_level = $this->difficultyLevels->where('slug', request('difficulty'))->first();
-            $this->filterDifficultyLevels = [$difficulty_level->id];
+            $difficultyLevelsCollection = is_object($this->difficultyLevels) ? $this->difficultyLevels : collect($this->difficultyLevels ?: []);
+            $difficulty_level = $difficultyLevelsCollection->where('slug', request('difficulty'))->first();
+            if ($difficulty_level) {
+                $this->filterDifficultyLevels = [$difficulty_level->id];
+            }
         }
         $this->tourCustomFilters = CustomTourCategory::with(['subCategories'=>function($query) use ($agency){
             $query->withCount(['trips' => function ($builder) use ($agency) {
@@ -530,6 +537,27 @@ class Search extends Component
     {
 
     }
+    
+    /**
+     * Handle pagination state updates after page change
+     */
+    public function updatedPage($value)
+    {
+        // Update URL when page changes
+        $this->dispatch('url-updated', ['page' => $value]);
+        $this->dispatch('contentChanged');
+    }
+
+    /**
+     * Handle page navigation and update URL
+     */
+    public function gotoPage($page)
+    {
+        $this->setPage($page);
+        $this->dispatch('url-updated', ['page' => $page]);
+        $this->dispatch('contentChanged');
+    }
+
     public function handleScrollToTop()
     {
         $this->dispatch('scroll-to-top');
@@ -541,7 +569,7 @@ class Search extends Component
         $this->resetPage();
         $this->applySearch();
         $this->dispatch('remove-body-overflow');
-        // $this->dispatch('contentChanged');
+        $this->dispatch('contentChanged');
     }
 
     #[On('clear-filters')]
@@ -566,24 +594,28 @@ class Search extends Component
         }
         $this->resetPage();
         $this->applySearch();
+        $this->dispatch('contentChanged');
     }
 
     public function updatedSearchQuery()
     {
         $this->searchKey = $this->searchQuery;
         $this->resetPage();
+        $this->dispatch('contentChanged');
     }
 
     public function searchByKey(): void
     {
         $this->searchKey = $this->searchQuery;
         $this->resetPage();
+        $this->dispatch('contentChanged');
     }
 
     public function setSorting($sortData): void
     {
         $this->resetPage();
         [$this->sortField, $this->sortDirection] = explode(',', $sortData);
+        $this->dispatch('contentChanged');
     }
 
     #[On('set-filter-durations')]
@@ -591,6 +623,7 @@ class Search extends Component
     {
         $this->resetPage();
         $this->filterDurations = $filterDurations;
+        $this->dispatch('contentChanged');
     }
 
     #[On('set-filter-prices')]
@@ -599,6 +632,7 @@ class Search extends Component
         $this->resetPage();
         $filterPrices = array_map('intval', $filterPrices);
         $this->filterPrices = $filterPrices;
+        $this->dispatch('contentChanged');
     }
 
     public function toggleShowAllActivityFilters()
@@ -609,5 +643,15 @@ class Search extends Component
             $this->reset('showAllActivityFiltersText');
         }
         $this->showAllActivityFilters = !$this->showAllActivityFilters;
+    }
+
+    /**
+     * Handle pagination state updates after page change
+     */
+ 
+
+    public function getPageName()
+    {
+        return 'page';
     }
 }

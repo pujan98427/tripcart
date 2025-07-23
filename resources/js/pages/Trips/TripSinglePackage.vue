@@ -525,7 +525,7 @@ defineExpose({
                                         class="flex flex-col tablet-md:flex-row gap-4"
                                     >
                                         <div
-                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                            class="tablet-md:tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 for="email_address"
@@ -553,7 +553,7 @@ defineExpose({
                                         </div>
                                         <div class="flex-1">
                                             <div
-                                                class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
+                                                class="flex items-center gap-1.5 tablet-md:max-w-[320px] pl-1 rounded border border-base-30"
                                             >
                                                 <span
                                                     v-if="
@@ -590,7 +590,7 @@ defineExpose({
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div
-                                        class="basis-[280px] inline-flex items-center gap-1.5"
+                                        class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             for="email_address"
@@ -619,7 +619,7 @@ defineExpose({
                                     </div>
                                     <div class="flex-1">
                                         <div
-                                            class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
+                                            class="flex items-center gap-1.5 tablet-md:max-w-[320px] pl-1 rounded border border-base-30"
                                         >
                                             <span
                                                 v-if="
@@ -657,7 +657,7 @@ defineExpose({
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div
-                                        class="basis-[280px] inline-flex items-center gap-1.5"
+                                        class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             for="email_address"
@@ -728,7 +728,7 @@ defineExpose({
                                         class="flex flex-col tablet-md:flex-row gap-4"
                                     >
                                         <div
-                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                            class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 class="text-sm font-semibold text-base-100"
@@ -775,7 +775,7 @@ defineExpose({
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div
-                                        class="basis-[280px] w-full inline-flex items-center gap-1.5"
+                                        class="tablet-md:basis-[280px] w-full inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             class="text-sm font-semibold text-base-100"
