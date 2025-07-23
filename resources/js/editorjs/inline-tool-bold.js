@@ -52,7 +52,7 @@ export default class CustomBold {
     }
 
     unwrap(range) {
-        const mark = this.api.selection.findParentTag(this.tag, CustomBold.CSS_CLASS);
+        const mark = this.api.selection.findParentTag(this.tag);
         if (!mark) return;
 
         const text = document.createTextNode(mark.textContent);
@@ -77,5 +77,3 @@ export default class CustomBold {
         this._state = val;
     }
 }
-
-CustomBold.CSS_CLASS = 'cdx-bold';
