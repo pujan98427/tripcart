@@ -1,5 +1,6 @@
 import EditorJS from "@editorjs/editorjs";
-import DOMPurify from "dompurify";
+import { extractScriptData, executeScriptsAfterInteraction } from "./utils/scriptExecutor";
+// import DOMPurify from "dompurify";
 
 // Define an object mapping block types to their corresponding dynamic import functions
 const blocksUsed = {
@@ -12,31 +13,17 @@ const blocksUsed = {
             default: class CustomRawTool extends RawTool.default {
                 render() {
                     const wrapper = document.createElement("div");
-    
-                    const rawHTML = this.data?.html || this.data?.text || "";
-    
-                    // Sanitize HTML before rendering
-                    const sanitizedHTML = DOMPurify.sanitize(rawHTML, {
-                        // USE_PROFILES: { html: true } // allow only safe HTML
-                        FORBID_TAGS: ["script", "object", "meta"],
-                        FORBID_ATTR: ["onerror", "onclick", "onload"],
-                        ADD_TAGS: ["iframe"],
-                        ADD_ATTR: ["src", "width", "height", "frameborder", "allowfullscreen", "allow"]
-                    });
-    
-                    wrapper.innerHTML = sanitizedHTML;
-    
+                    const htmlContent = this.data.html || this.data.text || "";
+                    
+                    // Insert HTML content
+                    wrapper.innerHTML = htmlContent;
+                    
+                    // Use reusable utility to extract and execute scripts
+                    const scriptData = extractScriptData(wrapper);
+                    if (scriptData.length > 0) {
+                        executeScriptsAfterInteraction(scriptData, wrapper);
+                    }
                     return wrapper;
-                }
-    
-                save(blockContent) {
-                    return {
-                        html: blockContent.innerHTML
-                    };
-                }
-    
-                validate(savedData) {
-                    return typeof savedData?.html === "string" && savedData.html.trim() !== "";
                 }
             }
         };
