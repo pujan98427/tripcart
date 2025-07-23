@@ -320,6 +320,9 @@ export const customPayment = defineStore("customPayment", () => {
                     is_lead_traveler: customBookingData.value?.lead_traveler?.is_lead_traveler || true
                 }
             };
+            dateSlot.value.start_at = customBookingData.value?.start_at ? new Date(customBookingData.value?.start_at).toISOString().split("T")[0] : "";
+            dateSlot.value.end_at = customBookingData.value?.end_at ? new Date(customBookingData.value?.end_at).toISOString().split("T")[0] : "";
+            timeSlot.value = convertTo12HourFormat(customBookingData.value?.time);
         } else if (currentTab.value == "invoice") {
             formField.value = {
                 booking_code: invoiceData.value?.booking_code || "",
