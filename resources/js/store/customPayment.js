@@ -251,7 +251,7 @@ export const customPayment = defineStore("customPayment", () => {
 
     const mapFields = async () => {
         await defineFields();
-        if (currentTab.value == "custom-booking") {
+        if (currentTab.value == "custom-booking" && !trips?.value?.length) {
             await fetchTours();
         }
         if (route?.params?.code && isUpdate.value) {
