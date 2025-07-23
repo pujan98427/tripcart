@@ -315,5 +315,7 @@
         @endforeach
 
     </script>
-       @vite("resources/js/carousel.js")
+    @push('delayed-scripts')
+        loadScript("{{ Vite::asset('resources/js/carousel.js') }}", "carousel");
+    @endpush
 @endpush
