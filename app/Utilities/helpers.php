@@ -979,7 +979,6 @@ if (!function_exists('setGeoLocation')) {
         // fallback for localhost
         if ($ip == '127.0.0.1' || $ip == '::1') {
             $ip = '8.8.8.8'; // fallback IP for testing
-            $ip = env('TEST_IP_NEPAL');
         }
 
         $response = Http::get('https://ipwhois.app/json/' . $ip);
