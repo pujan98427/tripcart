@@ -53,6 +53,8 @@ export const customPayment = defineStore("customPayment", () => {
         booking: false,
         paymentFetching: false,
     });
+    const customBookingData = ref({});
+    const invoiceData = ref({});
     const formField = ref({
         booking_code: "",
         title: "",
@@ -103,7 +105,17 @@ export const customPayment = defineStore("customPayment", () => {
     watch(
         () => currentTab.value,
         (tab, oldValue) => {
-            mapFields();
+            switch (oldValue) {
+                case "custom-booking":
+                    customBookingData.value = formField.value;
+                    break;
+                case "invoice":
+                    invoiceData.value = formField.value;
+                    break;
+            }
+            setTimeout(() => {
+                mapFields();
+            }, 100);
         },
         { deep: true }
     );
@@ -289,37 +301,37 @@ export const customPayment = defineStore("customPayment", () => {
         await $reset();
         bookingCode.value = isUpdate.value ? route.params.code : "";
         if (currentTab.value == "custom-booking") {
-            formField.value = {
-                booking_code: "",
-                title: "",
-                description: "",
-                trip: "",
-                start_at: "",
-                end_at: "",
-                time: "",
-                max_travelers: "",
-                payment_type: 0,
-                price: "",
+            formField.value =  {
+                booking_code: customBookingData.value?.booking_code || "",
+                title: customBookingData.value?.title || "",
+                description: customBookingData.value?.description || "",
+                trip: customBookingData.value?.trip || "",
+                start_at: customBookingData.value?.start_at || "",
+                end_at: customBookingData.value?.end_at || "",
+                time: customBookingData.value?.time || "",
+                max_travelers: customBookingData.value?.max_travelers || "",
+                payment_type: customBookingData.value?.payment_type || 0,
+                price: customBookingData.value?.price || "",
                 lead_traveler: {
-                    first_name: "",
-                    last_name: "",
-                    email: "",
-                    notes: "",
-                    is_lead_traveler: true
+                    first_name: customBookingData.value?.lead_traveler?.first_name || "",
+                    last_name: customBookingData.value?.lead_traveler?.last_name || "",
+                    email: customBookingData.value?.lead_traveler?.email || "",
+                    notes: customBookingData.value?.lead_traveler?.notes || "",
+                    is_lead_traveler: customBookingData.value?.lead_traveler?.is_lead_traveler || true
                 }
             };
         } else if (currentTab.value == "invoice") {
             formField.value = {
-                booking_code: "",
-                title: "",
-                description: "",
-                price: "",
+                booking_code: invoiceData.value?.booking_code || "",
+                title: invoiceData.value?.title || "",
+                description: invoiceData.value?.description || "",
+                price: invoiceData.value?.price || "",
                 lead_traveler: {
-                    first_name: "",
-                    last_name: "",
-                    email: "",
-                    notes: "",
-                    is_lead_traveler: true
+                    first_name: invoiceData.value?.lead_traveler?.first_name || "",
+                    last_name: invoiceData.value?.lead_traveler?.last_name || "",
+                    email: invoiceData.value?.lead_traveler?.email || "",
+                    notes: invoiceData.value?.lead_traveler?.notes || "",
+                    is_lead_traveler: invoiceData.value?.lead_traveler?.is_lead_traveler || true
                 }
             };
         }
