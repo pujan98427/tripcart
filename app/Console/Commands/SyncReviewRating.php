@@ -136,7 +136,7 @@ class SyncReviewRating extends Command
                             $ratingReview = RatingReview::updateOrCreate([
                                 'type' => ReviewType::GOOGLE,
                                 'agency_id' => $agency->id,
-                                'username' => $google_review['user_name'],
+                                'username' => $google_review['user_name'] ?? '',
                                 'description' => $google_review['review_text'],
                                 'review_time' => Carbon::createFromTimestamp($google_review["review_timestamp"] / 1000000)->format("Y-m-d H:i:s"),
                             ],
@@ -146,7 +146,7 @@ class SyncReviewRating extends Command
                                 'user_avatar' => $google_review['user_avatar'] ?? null,
                                 'review_time' => Carbon::createFromTimestamp($google_review["review_timestamp"] / 1000000)->format("Y-m-d H:i:s"),
                             ]);
-                            if (array_key_exists("review_photos", $google_review)) {
+                            if (isset($google_review["review_photos"]) && !empty($google_review["review_photos"])) {
                                 foreach ($google_review["review_photos"] as $photo) {
                                     RatingReviewImage::updateOrCreate([
                                         'rating_review_id' => $ratingReview->id,
