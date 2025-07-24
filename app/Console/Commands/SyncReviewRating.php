@@ -57,34 +57,61 @@ class SyncReviewRating extends Command
 
     private function processSyncForAgency($agency)
     {
-        $this->info("******************* Syncing reviews for agency: {$agency->title} *******************");
+        $this->info("************************************* Syncing reviews for agency: {$agency->title} *************************************");
         $this->syncGoogleReviews($agency);
         $this->syncTripadvisorReviews($agency);
         $this->syncTrustpilotReviews($agency);
-        $this->info("******************* Review sync operation completed for agency: {$agency->title} *******************");
+        $this->info("************************************* Review sync operation completed for agency: {$agency->title} *************************************");
     }
 
     private function syncGoogleReviews($agency)
     {
         if ($agency->review->show_google_review) {
-            $this->info("***** Syncing google reviews for agency: {$agency->title} *****");
-            $this->info("***** Google reviews synced for agency: {$agency->title} *****");
+            $this->info("***************** Syncing google reviews for agency: {$agency->title} ******************");
+            $this->fetchGoogleReviews($agency);
+            $this->info("***************** Google reviews synced for agency: {$agency->title} ******************");
         }
     }
 
     private function syncTripadvisorReviews($agency)
     {
         if ($agency->review->show_tripadvisor_review) {
-            $this->info("***** Syncing tripadvisor reviews for agency: {$agency->title} *****");
-            $this->info("***** Tripadvisor reviews synced for agency: {$agency->title} *****");
+            $this->info("***************** Syncing tripadvisor reviews for agency: {$agency->title} ******************");
+            $this->fetchTripadvisorReviews($agency);
+            $this->info("***************** Tripadvisor reviews synced for agency: {$agency->title} ******************");
         }
     }
 
     private function syncTrustpilotReviews($agency)
     {
         if ($agency->review->show_trustpilot_review) {
-            $this->info("***** Syncing trustpilot reviews for agency: {$agency->title} *****");
-            $this->info("***** Trustpilot reviews synced for agency: {$agency->title} *****");
+            $this->info("***************** Syncing trustpilot reviews for agency: {$agency->title} ******************");
+            $this->fetchTrustpilotReviews($agency);
+            $this->info("***************** Trustpilot reviews synced for agency: {$agency->title} ******************");
+        }
+    }
+
+    private function fetchGoogleReviews($agency)
+    {
+        if ($agency->review->show_google_review) {
+            $this->info("******** Fetching google reviews for agency: {$agency->title} ********");
+            $this->info("******** Google reviews fetched for agency: {$agency->title} ********");
+        }
+    }
+
+    private function fetchTripadvisorReviews($agency)
+    {
+        if ($agency->review->show_tripadvisor_review) {
+            $this->info("******** Fetching tripadvisor reviews for agency: {$agency->title} ********");
+            $this->info("******** Tripadvisor reviews fetched for agency: {$agency->title} ********");
+        }
+    }
+
+    private function fetchTrustpilotReviews($agency)
+    {
+        if ($agency->review->show_trustpilot_review) {
+            $this->info("******** Fetching trustpilot reviews for agency: {$agency->title} ********");
+            $this->info("******** Trustpilot reviews fetched for agency: {$agency->title} ********");
         }
     }
 }
