@@ -34,6 +34,7 @@ export function extractScriptData(wrapper) {
 export function executeScriptsAfterInteraction(scriptData, wrapper) {
     let scriptsExecuted = false;
     let pageLoaded = false;
+    let userInteracted = false;
 
     // Check if page is loaded
     if (document.readyState === "complete") {
@@ -47,10 +48,11 @@ export function executeScriptsAfterInteraction(scriptData, wrapper) {
 
     // Function to check conditions and execute scripts
     function checkAndExecuteScripts() {
-        if (pageLoaded && scriptsExecuted) {
+        if (scriptsExecuted) {
             return;
         }
-        if (pageLoaded && !scriptsExecuted) {
+        // Only execute scripts if page is loaded AND user has interacted
+        if (pageLoaded && userInteracted) {
             // Execute all stored scripts
             scriptData.forEach(scriptInfo => {
                 const newScript = document.createElement("script");
@@ -71,13 +73,13 @@ export function executeScriptsAfterInteraction(scriptData, wrapper) {
     const interactionEvents = ["mousedown", "mousemove", "keypress", "scroll", "touchstart", "click"];
     interactionEvents.forEach(eventType => {
         document.addEventListener(eventType, () => {
-            if (!scriptsExecuted) {
-                scriptsExecuted = true;
+            if (!userInteracted) {
+                userInteracted = true;
                 checkAndExecuteScripts();
             }
         }, { once: true, passive: true });
     });
 
-    // Initial check
+    // Initial check (but won't execute without interaction)
     checkAndExecuteScripts();
 } 
