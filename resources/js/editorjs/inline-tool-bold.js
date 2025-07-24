@@ -52,7 +52,8 @@ export default class CustomBold {
     }
 
     unwrap(range) {
-        const mark = this.api.selection.findParentTag(this.tag);
+        const mark = this.api.selection.findParentTag(this.tag) ||
+            this.api.selection.findParentTag('STRONG');
         if (!mark) return;
 
         const text = document.createTextNode(mark.textContent);
@@ -61,7 +62,8 @@ export default class CustomBold {
     }
 
     checkState(selection) {
-        const mark = this.api.selection.findParentTag(this.tag);
+        const mark = this.api.selection.findParentTag(this.tag) ||
+            this.api.selection.findParentTag('STRONG');
         this.state = !!mark;
 
         if (this.button) {
