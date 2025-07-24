@@ -53,10 +53,13 @@ const fetchGatewayMethods = async (): void => {
             if (defaultGateway) {
                 gatewayMethodConsent.value = { ...defaultGateway };
             } else {
+                // const defaultGatewaySelection =
+                //     paymentGatewayOptions.value.find(
+                //         (gateway) => gateway.type == "book_now_and_pay_later",
+                //     );
                 const defaultGatewaySelection =
-                    paymentGatewayOptions.value.find(
-                        (gateway) => gateway.type == "book_now_and_pay_later",
-                    );
+                    paymentGatewayOptions.value[0];
+
                 if (defaultGatewaySelection) {
                     gatewayMethodConsent.value.default_gateway = {
                         ...defaultGatewaySelection,
@@ -183,28 +186,32 @@ watch(
                                 name="slide-up"
                                 appear
                             > -->
-                            <ul  class="space-y-4 list-none">
-                    <draggable
-                        v-model="gatewayMethods"
-                        item-key="id"
-                        @update="arrangePaymentMethods"
-                        handle=".handle"
-                       name="flip-list"
-                        :animation="200"
-                        tag="transition-group"
-                        v-bind="dragOptions"
-                        @start="drag = true"
-                        @end="drag = false"
-                    >
-                        <template #item="{ element: gatewayMethod, index: methodIndex }">
-                            <transition-group
-                                            tag="li"
-                                            class="flex items-center justify-between"
-                                            name="slide-up"
-                                            :animation="200"
-                                            appear
-                                        >
-
+                    <ul class="space-y-4 list-none">
+                        <draggable
+                            v-model="gatewayMethods"
+                            item-key="id"
+                            @update="arrangePaymentMethods"
+                            handle=".handle"
+                            name="flip-list"
+                            :animation="200"
+                            tag="transition-group"
+                            v-bind="dragOptions"
+                            @start="drag = true"
+                            @end="drag = false"
+                        >
+                            <template
+                                #item="{
+                                    element: gatewayMethod,
+                                    index: methodIndex,
+                                }"
+                            >
+                                <transition-group
+                                    tag="li"
+                                    class="flex items-center justify-between"
+                                    name="slide-up"
+                                    :animation="200"
+                                    appear
+                                >
                                     <div class="inline-flex items-center gap-3">
                                         <CheckBox
                                             @click.prevent="
@@ -231,8 +238,7 @@ watch(
                                     >
                                         <DragSvg />
                                     </span>
-
-                            </transition-group>
+                                </transition-group>
                             </template>
                         </draggable>
                     </ul>
