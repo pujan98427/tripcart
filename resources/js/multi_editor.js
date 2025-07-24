@@ -7,7 +7,6 @@ const blocksUsed = {
     delimiter: () => import("@editorjs/delimiter"),
     link: () => import("@editorjs/link"),
     RawTool: async () => {
-        const { extractScriptData, executeScriptsAfterInteraction } = await import("./utils/scriptExecutor");
         const RawTool = await import("@editorjs/raw");
         return {
             default: class CustomRawTool extends RawTool.default {
@@ -18,10 +17,15 @@ const blocksUsed = {
                     // Insert HTML content
                     wrapper.innerHTML = htmlContent;
                     
-                    // Use reusable utility to extract and execute scripts
-                    const scriptData = extractScriptData(wrapper);
-                    if (scriptData.length > 0) {
-                        executeScriptsAfterInteraction(scriptData, wrapper);
+                    // Only run script extraction and execution if there are actual script tags
+                    if (htmlContent.includes("<script")) {
+                        // Dynamically import script utilities only when needed
+                        import("./scriptExecutor.js").then(({ extractScriptData, executeScriptsAfterInteraction }) => {
+                            const scriptData = extractScriptData(wrapper);
+                            if (scriptData.length > 0) {
+                                executeScriptsAfterInteraction(scriptData, wrapper);
+                            }
+                        });
                     }
                     return wrapper;
                 }
