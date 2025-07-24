@@ -2,7 +2,11 @@
 
 namespace App\Console\Commands;
 
+use App\Enums\ReviewType;
 use App\Models\Agency;
+use App\Models\RatingReview;
+use App\Models\RatingReviewImage;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -98,9 +102,13 @@ class SyncReviewRating extends Command
         try {
             if ($agency->review->show_google_review) {
                 $this->info("******** Fetching google reviews for agency: {$agency->title} ********");
-                $cursor = null;
-                $limit = 1;
                 $placeID = $agency->review->google_place_id;
+                $limit = 20;
+                $cursor = null;
+                $googleReviewStatus = DB::table('google_review_status')->where('agency_id', $agency->id)->where('place_id', $placeID)->first();
+                if($googleReviewStatus){
+                    $cursor = $googleReviewStatus->cursor;
+                }
                 $client = new \GuzzleHttp\Client();
                 $response = $client->request('GET', 'https://maps-data.p.rapidapi.com/reviews.php', [
                     'headers' => [
@@ -114,41 +122,70 @@ class SyncReviewRating extends Command
                     ]
                 ]);
                 $result = json_decode($response->getBody(), true);
-                $reviews = $result['data']['reviews'];
-                $reviewCount = count($reviews);
-                $totalReviews = $result['data']['review_count'];
-                $remainingReviews = (int)$totalReviews - $reviewCount;
-                $cursor = $reviews[$reviewCount - 1]['review_cursor'];
-                $googleReviewStatus = DB::table('google_review_status')->where('agency_id', $agency->id)->where('place_id', $placeID)->first();
-                if($googleReviewStatus){
-                    $remainingReviews = (int)$googleReviewStatus->remaining_reviews - $reviewCount;
-                    DB::table('google_review_status')->where('agency_id', $agency->id)->where('place_id', $placeID)->update([
-                        'is_completed' => $remainingReviews > 0 ? false : true,
-                        'remaining_reviews' => $remainingReviews,
-                        'total_reviews' => $totalReviews,
-                        'cursor' => $cursor,
-                        'updated_at' => now(),
-                    ]);
-                }else{
-                    $remainingReviews = (int)$totalReviews - $limit;
-                    DB::table('google_review_status')->insert([
-                        'agency_id' => $agency->id,
-                        'is_completed' => $remainingReviews > 0 ? false : true,
-                        'place_id' => $placeID,
-                        'limit' => $limit,
-                        'cursor' => $cursor,
-                        'total_reviews' => $totalReviews,
-                        'remaining_reviews' => $remainingReviews,
-                        'updated_at' => now(),
-                        'created_at' => now(),
-                    ]);
+                if($result && isset($result['data']['reviews'])){
+                    $reviews = $result['data']['reviews'];
+                    if($reviews){
+                        foreach ($reviews as $google_review) {
+                            $ratingReview = RatingReview::updateOrCreate([
+                                'type' => ReviewType::GOOGLE,
+                                'agency_id' => $agency->id,
+                                'username' => $google_review['user_name'],
+                                'description' => $google_review['review_text'],
+                                'review_time' => Carbon::createFromTimestamp($google_review["review_timestamp"] / 1000000)->format("Y-m-d H:i:s"),
+                            ],
+                            [
+                                'rating' => $google_review['review_rate'],
+                                'title' => null,
+                                'user_avatar' => $google_review['user_avatar'] ?? null,
+                                'review_time' => Carbon::createFromTimestamp($google_review["review_timestamp"] / 1000000)->format("Y-m-d H:i:s"),
+                            ]);
+                            if (array_key_exists("review_photos", $google_review)) {
+                                foreach ($google_review["review_photos"] as $photo) {
+                                    RatingReviewImage::updateOrCreate([
+                                        'rating_review_id' => $ratingReview->id,
+                                        'image_path' => $photo,
+                                    ],[
+                                        'rating_review_id' => $ratingReview->id,
+                                        'image_path' => $photo,
+                                    ]);
+                                }
+                            }
+                        }
+                        $reviewCount = count($reviews);
+                        $totalReviews = $result['data']['review_count'];
+                        $remainingReviews = (int)$totalReviews - $reviewCount;
+                        $cursor = $reviews[$reviewCount - 1]['review_cursor'];
+                        if($googleReviewStatus){
+                            $remainingReviews = (int)$googleReviewStatus->remaining_reviews - $reviewCount;
+                            DB::table('google_review_status')->where('agency_id', $agency->id)->where('place_id', $placeID)->update([
+                                'is_completed' => $remainingReviews > 0 ? false : true,
+                                'remaining_reviews' => $remainingReviews,
+                                'total_reviews' => $totalReviews,
+                                'limit' => $limit,
+                                'cursor' => $cursor,
+                                'updated_at' => now(),
+                            ]);
+                        }else{
+                            $remainingReviews = (int)$totalReviews - $limit;
+                            DB::table('google_review_status')->insert([
+                                'agency_id' => $agency->id,
+                                'is_completed' => $remainingReviews > 0 ? false : true,
+                                'place_id' => $placeID,
+                                'limit' => $limit,
+                                'cursor' => $cursor,
+                                'total_reviews' => $totalReviews,
+                                'remaining_reviews' => $remainingReviews,
+                                'updated_at' => now(),
+                                'created_at' => now(),
+                            ]);
+                        }
+                    }
                 }
                 
                 $this->info("******** Google reviews fetched for agency: {$agency->title} ********");
             }
         } catch (\Exception $e) {
-            $this->error("******** Error fetching google reviews for agency: {$agency->title} ********");
-            $this->error($e->getMessage());
+            Log::error("******** Error fetching google reviews for agency: {$agency->title} ********", ['error' => $e->getMessage()]);
         }
     }
 
