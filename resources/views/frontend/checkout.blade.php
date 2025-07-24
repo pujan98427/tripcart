@@ -886,9 +886,14 @@
             // Watch for coupon code appearing in the summary
             const observer = new MutationObserver(() => {
                 const coupon = document.getElementById('applied-coupon-code');
-                if (coupon && coupon.textContent.trim() !== '') {
-                    // Coupon is applied and visible, enable the button
-                    updateAlpineState(false);
+                const alert = document.getElementById('coupon-alert-message');
+                if (
+                    (coupon && coupon.textContent.trim() !== '') ||
+                    (alert && alert.textContent.trim() !== '')
+                ) {
+                    updateAlpineState(false); // Enable button
+                } else {
+                    updateAlpineState(true); // Disable button
                 }
             });
             // Observe the summary area for changes

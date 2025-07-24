@@ -220,7 +220,7 @@
                         x-transition:leave="transition ease-in duration-300"
                         x-transition:leave-start="opacity-100 transform scale-100"
                         x-transition:leave-end="opacity-0 transform scale-90">
-                        <p class="text-alert-red text-tc_xs my-2">{{ $couponAlertMessage }}</p>
+                        <p id="coupon-alert-message" class="text-alert-red text-tc_xs my-2">{{ $couponAlertMessage }}</p>
                     </div>
 
                     {{-- Coupon discount end --}}
