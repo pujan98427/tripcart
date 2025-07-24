@@ -76,20 +76,21 @@
                     </div>
                 </div>
             </div>
-            @if($isDynamicTraveller) 
-                <x-traveller-info 
-                    :travellers="$booking->travellers" 
-                    :translations="$translations" 
+            @if($isDynamicTraveller)
+                <x-traveller-info
+                    :travellers="$booking->travellers"
+                    :translations="$translations"
                 />
-               
+
             @endif
 
-            @if(!$isDynamicTraveller) 
+            @if(!$isDynamicTraveller)
             <template x-if="selectedBooking && Array.isArray(selectedBooking.travellers)">
                 <template x-for="(traveller, index) in selectedBooking.travellers" :key="index">
                     <div class="">
                         <div class="px-4 py-2.5 mt-6 rounded-lg bg-[rgb(var(--base-color-10))]">
-                            <h3 class="text-tc_lg">{{ $translations["Traveler"] }} <span x-text="index + 1"></span> ({{ $translations["Lead Traveler"] }})</h3>
+                            <p x-text="traveller.email == null"></p>
+                            <h3 class="text-tc_lg">{{ $translations["Traveler"] }} <span x-text="index + 1"></span> <span x-show="traveller.email != null">({{ $translations["Lead Traveler"] }})</span></h3>
                         </div>
                         <div class="flex justify-between  px-4">
                             <div class="space-y-6">
@@ -156,7 +157,7 @@
                 </template>
             </template>
             @endif
-           
+
             <template x-if="selectedBooking && selectedBooking.customer_note">
                 <div class="p-4 rounded-xl border border-[rgb(var(--base-color-30))] mt-6 space-y-2">
                     <h3 class="text-tc_base leading-7 text-[rgb(var(--base-color-100))]">
