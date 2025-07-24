@@ -22,7 +22,6 @@ class TranslationComposer
      */
     public function compose(View $view)
     {
-        \Log::info('TranslationComposer');
         $agencyTranslations = $this->redisService->get('translations');
         if (empty($agencyTranslations)) {
             $agencyTranslations = [];

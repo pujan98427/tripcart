@@ -18,7 +18,7 @@ class TranslationService
                 // Check if agencyTranslations exists and has a translated_value
                 $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
                 // Use translated_value if present, otherwise fallback to the keyword
-                return [strtolower($translation->slug) => $translatedValue ?? $translation->keywords];
+                return [$translation->slug => $translatedValue ?? $translation->keywords];
             })->toArray();
         }
         //check if agencyTranslation is empty array or not
