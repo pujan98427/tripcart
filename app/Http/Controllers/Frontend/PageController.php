@@ -281,7 +281,7 @@ class PageController extends Controller
                     'id'   => $post->id,
                     'type' => Post::class,
                 ];
-
+                $faq_schemas = editorToFAQs($post?->description);
                 return view(
                     'frontend.posts.show',
                     [
@@ -297,6 +297,7 @@ class PageController extends Controller
                         'domain'              => $domain,
                         'seoMataHeaders'      => $seoMataHeaders,
                         'customFormIds'       => $customFormIds,
+                        'faq_schemas'         => $faq_schemas,
                     ]
                 );
             }
