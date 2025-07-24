@@ -89,7 +89,6 @@
                 <template x-for="(traveller, index) in selectedBooking.travellers" :key="index">
                     <div class="">
                         <div class="px-4 py-2.5 mt-6 rounded-lg bg-[rgb(var(--base-color-10))]">
-                            <p x-text="traveller.email == null"></p>
                             <h3 class="text-tc_lg">{{ $translations["Traveler"] }} <span x-text="index + 1"></span> <span x-show="traveller.email != null">({{ $translations["Lead Traveler"] }})</span></h3>
                         </div>
                         <div class="flex justify-between  px-4">
