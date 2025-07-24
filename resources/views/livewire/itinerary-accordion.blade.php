@@ -10,7 +10,7 @@
                 @if($tripType=='single day')
                     {{ $day ? "$day: " : "" }}
                 @else
-                    {{ $day ? (is_numeric(trim(strip_tags($day))) ? $translations['day'].' '.$day.':'  : "$day:") : "" }}
+                    {{ $day ? (is_numeric(trim(strip_tags($day))) ? translation('day').' '.$day.':'  : "$day:") : "" }}
                 @endif
                 {{ $title }}
             </h3>
@@ -166,9 +166,9 @@
                                                 </svg>
                                             </span>
                                         <span class="flex flex-wrap">
-                                            {{ $translations['includes-standard-meals'] }} (
+                                            {{ translation('includes-standard-meals') }} (
                                             @foreach ($meals as $meal)
-                                                <span class="whitespace-normal">{{ $translations[$meal] }}</span>
+                                                <span class="whitespace-normal">{{ translation($meal) }}</span>
                                                 @if (!$loop->last)
                                                     <span class="inline-block">,&nbsp;</span>
                                                 @endif

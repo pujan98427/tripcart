@@ -27,24 +27,24 @@
                         stroke="#F04438" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
             </span>
-            <h2 class="text-tc_5xl mt-6">{{ $translations['payment-failed'] }}</h2>
+            <h2 class="text-tc_5xl mt-6">{{ translation('payment-failed') }}</h2>
             @if (isset($error))
                 <p class="mt-2">{{ $error }}</p>
             @else
-                <p class="mt-2">{{ $translations['booking-unsuccessful'] }}</p>
+                <p class="mt-2">{{ translation('booking-unsuccessful') }}</p>
             @endif
 
             @if (isset($checkout))
                 <a href="{{ $checkout }}"
                     aria-label="link"
                     class="block mt-8 py-2.5 text-tc_sm w-full px-4 group rounded-lg text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom">
-                    {{ $translations['try-again-now'] }}
+                    {{ translation('try-again-now') }}
                 </a>
             @endif
             <a href="{{ $home }}"
                 aria-label="link"
                 class="inline-flex text-tc_sm items-center font-semibold relative before:content-[''] before:absolute before:border-b before:w-full before:h-1 before:border-base-100 before:left-0  before:-bottom-1 hover:before:-bottom-1.5 before:block hover:text-[rgb(var(--primary-color-100))] hover:before:border-[rgb(var(--primary-color-100))] before:transition-all before:duration-300 before:ease-in-out mt-6">
-                {{ $translations['go-back-to-home'] }}
+                {{ translation('go-back-to-home') }}
                 <span class="ml-1.5">
                     <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
                          xmlns="http://www.w3.org/2000/svg">

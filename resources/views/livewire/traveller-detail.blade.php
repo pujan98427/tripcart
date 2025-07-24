@@ -31,44 +31,44 @@
         @foreach ($travellers as $traveller_index => $traveller)
             <div class="space-y-4 md:space-y-6">
                 <h4 class="text-tc_lg inline-flex items-center gap-2">
-                    {{ $translations['traveler'] }} {{ $loop->iteration }}
+                    {{ translation('traveler') }} {{ $loop->iteration }}
                     <span>
                     @if($loop->index === 0)
-                        ({{ $translations['lead-traveler'] }})
+                        ({{ translation('lead-traveler') }})
                     {{-- @else --}}
-                        {{-- ({{ $traveller=='Adult' ? $translations['adult'] : ($traveller=='Child' ? $translations['child'] : $traveller) }}) --}}
+                        {{-- ({{ $traveller=='Adult' ? translation('adult') : ($traveller=='Child' ? translation('child') : $traveller) }}) --}}
                     @endif
                     </span>
                 </h4>
                 <input id="category-{{ $traveller_index }}" type="hidden" name="person[{{ $loop->index }}][category]" form="checkout-form" value="{{ $traveller }}"/>
                 <div class="">
-                    <label class="font-semibold text-tc_sm">{{ $translations['full-name'] }} <span
+                    <label class="font-semibold text-tc_sm">{{ translation('full-name') }} <span
                             class="text-alert-red">*</span></label>
                     <div class="flex gap-4 items-center flex-col sm:flex-row mt-3">
 
                         <select id="title-{{ $traveller_index }}"
                             class=" sm:max-w-[120px] sass-ui text-tc_sm border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded"
                             name="person[{{ $loop->index }}][honorific]" form="checkout-form" required />
-                        <option value=''>{{ $translations['title'] }}</option>
+                        <option value=''>{{ translation('title') }}</option>
                         <option
                             {{ isset($oldData['person'][$loop->index]['honorific']) && $oldData['person'][$loop->index]['honorific'] == 'Mr.' ? 'selected' : '' }}
-                            value='Mr.'>{{ $translations['mr'] }}</option>
+                            value='Mr.'>{{ translation('mr') }}</option>
                         <option
                             {{ isset($oldData['person'][$loop->index]['honorific']) && $oldData['person'][$loop->index]['honorific'] == 'Ms.' ? 'selected' : '' }}
-                            value='Ms.'>{{ $translations['ms'] }}</option>
+                            value='Ms.'>{{ translation('ms') }}</option>
                         <option
                             {{ isset($oldData['person'][$loop->index]['honorific']) && $oldData['person'][$loop->index]['honorific'] == 'Mrs.' ? 'selected' : '' }}
-                            value='Mrs.'>{{ $translations['mrs'] }}</option>
+                            value='Mrs.'>{{ translation('mrs') }}</option>
                         <option
                             {{ isset($oldData['person'][$loop->index]['honorific']) && $oldData['person'][$loop->index]['honorific'] == 'Miss' ? 'selected' : '' }}
-                            value='Miss'>{{ $translations['miss'] }}</option>
+                            value='Miss'>{{ translation('miss') }}</option>
 
                         </select>
-                        <input id="first-name-{{ $traveller_index }}" placeholder="{{ $translations['first-name'] }}"
+                        <input id="first-name-{{ $traveller_index }}" placeholder="{{ translation('first-name') }}"
                             type="text" name="person[{{ $loop->index }}][firstName]" form="checkout-form" required
                             value="{{ $oldData['person'][$loop->index]['firstName'] ?? '' }}"
                             class="rounded  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4" />
-                        <input id="last-name-{{ $traveller_index }}" placeholder="{{ $translations['last-name'] }}"
+                        <input id="last-name-{{ $traveller_index }}" placeholder="{{ translation('last-name') }}"
                             type="text" name="person[{{ $loop->index }}][lastName]" form="checkout-form" required
                             value="{{ $oldData['person'][$loop->index]['lastName'] ?? '' }}"
                             class="rounded  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4" />
@@ -112,10 +112,10 @@
                 @if ($loop->index == 0)
                     <div class="flex gap-4 md:gap-6 flex-col md:flex-row">
                         <div class="space-y-3 flex-1">
-                            <label class="font-semibold text-tc_sm">{{ $translations['email-address'] }} <span
+                            <label class="font-semibold text-tc_sm">{{ translation('email-address') }} <span
                                     class="text-alert-red">*</span></label>
                             <input id="email-{{ $traveller_index }}"
-                                placeholder="{{ $translations['email-address'] }}" type="email"
+                                placeholder="{{ translation('email-address') }}" type="email"
                                 name="person[{{ $loop->index }}][email]" form="checkout-form" required
                                 wire:change="setLeadEmail($event.target.value)"
                                 value="{{ $oldData['person'][$loop->index]['email'] ?? '' }}"
@@ -136,7 +136,7 @@
                             @endif
                         </div>
                         <div class="space-y-3 flex-1">
-                            <label class="font-semibold text-tc_sm">{{ $translations['phone-number'] }} <span
+                            <label class="font-semibold text-tc_sm">{{ translation('phone-number') }} <span
                                     class="text-alert-red">*</span></label>
                             <input id="phone-{{ $traveller_index }}" placeholder="+1 1234567890" type="tel"
                                 name="person[{{ $loop->index }}][phone]" form="checkout-form" required
@@ -161,21 +161,21 @@
                 @endif
                 <div class="flex gap-6 flex-col md:flex-row">
                     <div class="space-y-3 flex-1">
-                        <label class="font-semibold text-tc_sm">{{ $translations['date-of-birth'] }} <span
+                        <label class="font-semibold text-tc_sm">{{ translation('date-of-birth') }} <span
                                 class="text-alert-red">*</span></label>
                         <div class="flex gap-4 items-center mt-3">
-                            <input id="dob-day-{{ $traveller_index }}" placeholder="{{ $translations['dd'] }}"
+                            <input id="dob-day-{{ $traveller_index }}" placeholder="{{ translation('dd') }}"
                                 type="number" name="person[{{ $loop->index }}][dob_day]" form="checkout-form"
                                 max="31" min="1" required
                                 value="{{ $oldData['person'][$loop->index]['dob_day'] ?? '' }}"
                                 class="rounded  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
 
-                            <input id="dob-month-{{ $traveller_index }}" placeholder="{{ $translations['mm'] }}"
+                            <input id="dob-month-{{ $traveller_index }}" placeholder="{{ translation('mm') }}"
                                 type="number" name="person[{{ $loop->index }}][dob_month]" form="checkout-form"
                                 max="12" min="1" required
                                 value="{{ $oldData['person'][$loop->index]['dob_month'] ?? '' }}"
                                 class="rounded  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
-                            <input id="dob-year-{{ $traveller_index }}" placeholder="{{ $translations['yyyy'] }}"
+                            <input id="dob-year-{{ $traveller_index }}" placeholder="{{ translation('yyyy') }}"
                                 type="number" name="person[{{ $loop->index }}][dob_year]" form="checkout-form"
                                 required min="1900" max="{{ $currentyear }}"
                                 value="{{ $oldData['person'][$loop->index]['dob_year'] ?? '' }}"
@@ -225,13 +225,13 @@
                     </div>
 
                     <div class="space-y-3 flex-1">
-                        <label class="font-semibold text-tc_sm">{{ $translations['nationality'] }} <span
+                        <label class="font-semibold text-tc_sm">{{ translation('nationality') }} <span
                                 class="text-alert-red">*</span></label>
 
                         <select id="nationality-{{ $traveller_index }}"
                             class=" sass-ui text-[16px] border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded"
                             name='person[{{ $loop->index }}][nationality]' form="checkout-form" required>
-                            <option value=''>{{ $translations['select-nationality'] }}</option>
+                            <option value=''>{{ translation('select-nationality') }}</option>
 
                             @foreach ($_nationalities as $nationality)
                                 <option

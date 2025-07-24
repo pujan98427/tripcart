@@ -59,7 +59,7 @@ checkVisibility() {
                     href="{{ $url }}"
                     target="_blank"
                     class="lg:translate-x-0 lg:translate-y-0 last:lg:border-b lg:border-t lg:border-x  lg:border-[rgb(var(--base-color-30))] lg:hover:translate-x-1 lg:focus-visible:translate-x-1 transition-all duration-200 ease-in-out cursor-pointer text-[rgb(var(--base-color-100))] group absolute top-0 lg:relative max-lg:scale-[0.8] "
-                    title="{{ $translations['share-on'] }} {{ ucfirst($platform) }}"
+                    title="{{ translation('share-on') }} {{ ucfirst($platform) }}"
                     x-bind:style="isOpen ? `transform: translateY(-${35 * {{ $loop->iteration }}}px) scale(1)` : ''"
                 >
                     <div
@@ -120,7 +120,7 @@ checkVisibility() {
                             <span
                                 class="text-tc_xs text-[rgb(var(--white-color))] font-semibold text-[12px]"
                             >
-                                {{ $translations['share-on'] }}
+                                {{ translation('share-on') }}
                                 {{ ucfirst($platform) }}
                             </span>
                         </div>

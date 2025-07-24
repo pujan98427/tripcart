@@ -24,7 +24,7 @@
                             stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </span>
-                {{ $translations['secure-payment'] }}
+                {{ translation('secure-payment') }}
             </div>
         </div>
     </div>

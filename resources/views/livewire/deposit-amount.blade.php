@@ -2,7 +2,7 @@
     @if ($isDepositAmountEnabled && $depositValue and $paymentMethod !== 'book_now_and_pay_later')
             <div class="mt-8 flex items-center flex-wrap gap-3 @if(!$isDepositBooking && $paymentMethod !== 'book_now_and_pay_later') hidden @endif">
                 <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
-                    {{ $translations['choose-payment-option'] }}
+                    {{ translation('choose-payment-option') }}
                 </label>
                 <div class="flex items-center flex-wrap gap-6">
 
@@ -15,7 +15,7 @@
                                 class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
                         </label>
                         <label class="text-[rgb(var(--base-color-100))] cursor-pointer" for="full_amount">
-                            {{ $translations['pay-full-amount'] }}
+                            {{ translation('pay-full-amount') }}
                         </label>
                     </span>
 
@@ -28,7 +28,7 @@
                                 class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
                         </label>
                         <label for="deposit_amount" class="text-[rgb(var(--base-color-100))] cursor-pointer">
-                            {{ $translations['pay-deposit'] }}
+                            {{ translation('pay-deposit') }}
                             @if ($depositType === 'percentage')
                                 ({{ $depositValue }}%)
                             @else

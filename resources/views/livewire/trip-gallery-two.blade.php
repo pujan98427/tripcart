@@ -77,7 +77,7 @@
                         />
                     </svg>
                 </span>
-                {{ $translations['show-all-photos'] }}
+                {{ translation('show-all-photos') }}
             </button>
         @endif
     </div>

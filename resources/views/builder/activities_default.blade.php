@@ -74,7 +74,7 @@
                         </a>
                     </h3>
                     <p class="   mt-1 act-description">
-                        {{ $activity->trips_count }} {{ $activity->trips_count>1 ? $translations['tours']  :  $translations['tour'] }}
+                        {{ $activity->trips_count }} {{ $activity->trips_count>1 ? translation('tours')  :  translation('tour') }}
                     </p>
                 </div>
             </div>

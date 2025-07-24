@@ -46,7 +46,7 @@
                             stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </span>
-                {{ $translations['show-all-photos'] }}
+                {{ translation('show-all-photos') }}
             </button>
         @endif
     </div>

@@ -12,7 +12,7 @@
                             stroke="currentcolor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </span>
-                <span class=""> {{ $translations['previous'] ?? "Previous" }} </span>
+                <span class=""> {{ translation('previous') ?? "Previous" }} </span>
             </button>
         @else
             <a
@@ -25,7 +25,7 @@
                             stroke="currentcolor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </span>
-                <span class=""> {{ $translations['previous'] ?? "Previous" }} </span>
+                <span class=""> {{ translation('previous') ?? "Previous" }} </span>
             </a>
 
         @endif
@@ -73,7 +73,7 @@
                 aria-label="link"
                 href="{{ $paginator->nextPageUrl() }}"
                 class="flex items-center gap-2 justify-center bg-white cursor-pointer font-semibold text-tc_xs leading-5 text-[rgb(var(--base-color-70))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 px-4 py-2.5 h-full hover:text-white border rounded border-[rgb(var(--base-color-30))] md:border-t-0 md:border-r-0 md:border-b-0 md:rounded-e md:rounded-s-none">
-                <span class="">{{ $translations['next'] ?? "Next" }}</span>
+                <span class="">{{ translation('next') ?? "Next" }}</span>
 
                 <span class="inline-block">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -89,7 +89,7 @@
                 aria-label="link"
                 class="flex items-center gap-2 justify-center bg-white cursor-pointer font-semibold text-tc_xs leading-5 text-[rgb(var(--base-color-70))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 px-4 py-2.5 h-full hover:text-white opacity-50 border rounded border-[rgb(var(--base-color-30))] md:border-none md:rounded-e md:rounded-s-none"
                 disabled>
-                <span class="">{{ $translations['next'] ?? "Next" }}</span>
+                <span class="">{{ translation('next') ?? "Next" }}</span>
 
                 <span class="inline-block">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">

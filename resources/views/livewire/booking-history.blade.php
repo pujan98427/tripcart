@@ -60,14 +60,14 @@
                                 <div
                                     class="flex tablet-md:gap-8 max-tablet-md:justify-between tablet-md:items-baseline dest-list text-tc_sm"
                                 >
-                                    <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">{{ $translations['departure'] }}:</span>
+                                    <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">{{ translation('departure') }}:</span>
                                     <span class="font-semibold text-[rgb(var(--base-color-100))] leading-6" x-text="booking.departure_date"></span>
                                 </div>
                                 <div
                                     class="flex tablet-md:gap-8 max-tablet-md:justify-between tablet-md:items-baseline dest-list text-tc_sm"
                                 >
                                     <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">
-                                        {{ $translations['booking-status'] }}:
+                                        {{ translation('booking-status') }}:
                                     </span>
                                     <span class="font-semibold leading-6"
                                           :class="{'text-alert-yellow': booking.status === 'Partial Paid', 'text-success': booking.status === 'Completed', 'text-alert-red': !['Partial Paid', 'Completed'].includes(booking.status)}"
@@ -78,7 +78,7 @@
                                     class="flex tablet-md:gap-8 max-tablet-md:justify-between tablet-md:items-baseline dest-list"
                                 >
                                     <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px] text-tc_sm">
-                                        {{ $translations['total'] }}:
+                                        {{ translation('total') }}:
                                     </span>
                                     <span
                                         class="font-semibold text-[rgb(var(--base-color-100))] leading-6"
@@ -89,7 +89,7 @@
                                 <div
                                     class="flex tablet-md:gap-8 max-tablet-md:justify-between tablet-md:items-baseline dest-list text-tc_sm"
                                 >
-                                    <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">{{ $translations['deposit'] }}:</span>
+                                    <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">{{ translation('deposit') }}:</span>
                                     <span
                                         class="font-semibold text-[rgb(var(--base-color-100))] leading-6"
                                         x-text="'-'+booking.deposit"
@@ -100,7 +100,7 @@
                                     <div
                                         class="flex tablet-md:gap-8 max-tablet-md:justify-between tablet-md:items-baseline dest-list text-tc_sm"
                                     >
-                                        <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">{{ $translations['amount-due'] }}:</span>
+                                        <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">{{ translation('amount-due') }}:</span>
                                         <span
                                             class="font-semibold text-[rgb(var(--base-color-100))] leading-6"
                                             x-text="booking.due"
@@ -116,7 +116,7 @@
                                 class="w-full px-4 block py-2.5 tour-btn text-center"
                                 x-on:click="singleBooking = true; selectedBooking = booking"
                             >
-                                {{ $translations['view-details'] }}
+                                {{ translation('view-details') }}
                             </x-button>
                         </div>
                     </div>
@@ -147,11 +147,11 @@
                             </svg>
                         </span>
                         <span class="text-[rgb(var(--base-color-100))] leading-6">
-                            {{ $translations['due'] }}
+                            {{ translation('due') }}
                             <strong class="font-semibold" x-text="booking.due"></strong>
-                            {{ $translations['needs-to-be-paid-by'] }}
+                            {{ translation('needs-to-be-paid-by') }}
                             <strong class="font-semibold" x-text="booking.departure_date"></strong>.
-                            <a href="#checkout" x-on:click="singleBooking = true; selectedBooking = booking" class="text-alert-yellow underline underline-offset-4 transition-all duration-300 ease-in-out hover:underline-offset-[6px] font-semibold">{{ $translations['pay-now'] }}</a>
+                            <a href="#checkout" x-on:click="singleBooking = true; selectedBooking = booking" class="text-alert-yellow underline underline-offset-4 transition-all duration-300 ease-in-out hover:underline-offset-[6px] font-semibold">{{ translation('pay-now') }}</a>
                         </span>
                     </div>
                 </template>

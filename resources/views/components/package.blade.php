@@ -93,7 +93,7 @@
 <div x-data="{
     selectedPackage: $store.packageStore.selectedPackage
 }" x-init="$store.packageStore.setSelectedPackage(@js($packages->where('is_default')->first() ?? $packages->first()))">
-    <h2 class="text-tc_4xl mb-8 package-main-title">{{ $translations['choose-a-package'] }}</h2>
+    <h2 class="text-tc_4xl mb-8 package-main-title">{{ translation('choose-a-package') }}</h2>
 
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 package-container">
         @foreach ($packages as $package)
@@ -122,14 +122,14 @@
                         <div class="px-4 space-y-1">
                             @foreach ($package->tripPrices as $tripPrice)
                                 <div class="flex items-start gap-2">
-                                    <span class="text-tc_xxs font-medium whitespace-nowrap leading-6">{{ $translations['from'] }}</span>
+                                    <span class="text-tc_xxs font-medium whitespace-nowrap leading-6">{{ translation('from') }}</span>
                                     @if ($tripPrice->crossed_price)
                                         <del
                                             class="text-tc_xs text-alert-red leading-6">{{ formatCurrency($tripPrice->crossed_price)  }}</del>
                                     @endif
                                     <span class="text-tc_xs font-bold text-[rgb(var(--base-color-100))] leading-6">
                                         {{ formatCurrency($tripPrice->selling_price) }}
-                                        /{{ $tripPrice->TripPriceCategory && $tripPrice->TripPriceCategory->label=='Adult' ? $translations['adult'] : ($tripPrice->TripPriceCategory && $tripPrice->TripPriceCategory->label=='Child' ? $translations['child'] : $tripPrice->TripPriceCategory->label) }}
+                                        /{{ $tripPrice->TripPriceCategory && $tripPrice->TripPriceCategory->label=='Adult' ? translation('adult') : ($tripPrice->TripPriceCategory && $tripPrice->TripPriceCategory->label=='Child' ? translation('child') : $tripPrice->TripPriceCategory->label) }}
                                     </span>
                                 </div>
                             @endforeach
@@ -210,7 +210,7 @@
                                         class="absolute bottom-2 right-2 z-[1] gallery-btn bg-white text-[rgb(var(--base-color-100))] rounded-full px-3 py-0.5 font-medium text-tc_xs leading-5"
                                         data-images="{{ json_encode($package->galleries->pluck('image')->toArray()) }}"
                                         aria-label="Show all photos">
-                                        + {{ $package->galleries->count() }} {{ $translations['photos'] }}
+                                        + {{ $package->galleries->count() }} {{ translation('photos') }}
                                     </button>
                                 @endif
                                 @if ($package->galleries->count() > 1)
@@ -225,7 +225,7 @@
                                         </span>
                                         <span
                                             class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
-                                            {{ $translations['previous'] }}
+                                            {{ translation('previous') }}
                                         </span>
                                     </button>
                                     <!--Carousel controls - next item-->
@@ -239,7 +239,7 @@
                                         </span>
                                         <span
                                             class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
-                                            {{ $translations['next'] }}
+                                            {{ translation('next') }}
                                         </span>
                                     </button>
                                 @endif
@@ -276,7 +276,7 @@
                         <textarea type="hidden" id="blocksPackage{{ $package->id }}" class="hidden" name="blocks" hidden>{{ $package->description }}</textarea>
                     </div>
                     <x-button link="true" href="#availability" class="mt-4 py-2.5 px-6 inline-block">
-                        {{ $translations['choose-a-date'] }}
+                        {{ translation('choose-a-date') }}
                     </x-button>
                 </div>
             </div>

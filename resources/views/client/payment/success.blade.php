@@ -79,13 +79,13 @@
                                 stroke="#12B76A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     </span>
-                    <h2 class="text-tc_5xl mt-6">{{ $translations['thank-you'] }}</h2>
+                    <h2 class="text-tc_5xl mt-6">{{ translation('thank-you') }}</h2>
                     <p class="mt-2">Your payment has been completed 🎉</p>
                 </div>
 
 
                 <div class="max-w-[603px] mt-6  w-full mx-auto bg-[#F5F6F7] p-8 rounded-xl">
-                    <h3 class="text-tc_2xl mb-4">{{ $translations['payment-summary'] }}:</h3>
+                    <h3 class="text-tc_2xl mb-4">{{ translation('payment-summary') }}:</h3>
                     <div class="space-y-4">
                         <div class="flex justify-between">
                             <p class="inline-flex text-tc_sm items-center gap-3 text-[rgb(var(--base-color-70))]">
@@ -115,7 +115,7 @@
                                             stroke-linejoin="round" />
                                     </svg>
                                 </span>
-                                {{ $translations['total'] }}:
+                                {{ translation('total') }}:
                             </p>
                             <p class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
                                 {{ $currency }}{{ $payment->amount }}
@@ -132,7 +132,7 @@
                                             stroke-linejoin="round" />
                                     </svg>
                                 </span>
-                                {{ $translations['payment-method'] }}:
+                                {{ translation('payment-method') }}:
                             </p>
                             <p class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
                                 {{ $paymentLabel }}
@@ -149,20 +149,20 @@
                         <div class="flex items-center justify-between mt-6">
                             <div class="max-w-[156px]">
                                 <span
-                                    class="text-tc_sm text-[rgb(var(--base-color-70))]">{{ $translations['starts-on'] }}:</span>
+                                    class="text-tc_sm text-[rgb(var(--base-color-70))]">{{ translation('starts-on') }}:</span>
                                 @if ($booking->bookingDate)
                                     <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">
                                         {{ \Carbon\Carbon::parse($booking->bookingDate->date)->format('d') }}
-                                        {{ $translations[\Carbon\Carbon::parse($booking->bookingDate->date)->format('M')] }},
+                                        {{ translation(\Carbon\Carbon::parse($booking->bookingDate->date)->format('M')) }},
                                         {{ \Carbon\Carbon::parse($booking->bookingDate->date)->format('Y') }}
-                                        ({{ $translations[\Carbon\Carbon::parse($booking->bookingDate->date)->format('D')] }})
+                                        ({{ translation(\Carbon\Carbon::parse($booking->bookingDate->date)->format('D')) }})
                                     </strong>
                                 @else
                                     <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">
                                         {{ $booking->starts_at->format('j') }}
-                                        {{ $translations[$booking->starts_at->format('M')] }},
+                                        {{ translation($booking->starts_at->format('M')) }},
                                         {{ $booking->starts_at->format('Y') }}
-                                        ({{ $translations[$booking->starts_at->format('D')] }})
+                                        ({{ translation($booking->starts_at->format('D')) }})
                                     </strong>
                                 @endif
                             </div>
@@ -174,7 +174,7 @@
                                 </div>
                                 <div class="max-w-[156px]">
                                     <span
-                                        class="text-tc_sm text-[rgb(var(--base-color-70))]">{{ $translations['duration'] }}:</span>
+                                        class="text-tc_sm text-[rgb(var(--base-color-70))]">{{ translation('duration') }}:</span>
                                     <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block">
                                         {{ $trip->hours ? "$trip->hours hrs" : '' }}
                                         {{ $trip->minutes ? "$trip->minutes min" : '' }}
@@ -190,7 +190,7 @@
 
                                 <div class="max-w-[156px]">
                                     <span
-                                        class="text-tc_sm text-[rgb(var(--base-color-70))]">{{ $translations['time'] }}:</span>
+                                        class="text-tc_sm text-[rgb(var(--base-color-70))]">{{ translation('time') }}:</span>
                                     <strong
                                         class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">{{ \Carbon\Carbon::parse($booking->bookingDate->time)->format('h:i A') }}</strong>
                                 </div>
@@ -200,13 +200,13 @@
                         <div class="flex items-center justify-between mt-6">
                             <div class="max-w-[156px]">
                                 <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                    {{ $translations['starts-on'] }}:
+                                    {{ translation('starts-on') }}:
                                 </span>
                                 <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">
                                     {{ $booking->starts_at->format('j') }}
-                                    {{ $translations[$booking->starts_at->format('M')] }},
+                                    {{ translation($booking->starts_at->format('M')) }},
                                     {{ $booking->starts_at->format('Y') }}
-                                    ({{ $translations[$booking->starts_at->format('D')] }})
+                                    ({{ translation($booking->starts_at->format('D')) }})
                                 </strong>
                             </div>
                             <div class="">
@@ -216,11 +216,11 @@
                             </div>
                             <div class="max-w-[156px]">
                                 <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                    {{ $translations['ends-on'] }}:
+                                    {{ translation('ends-on') }}:
                                 </span>
                                 <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block">
-                                    {{ $endsOn->format('j') }} {{ $translations[$endsOn->format('M')] }},
-                                    {{ $endsOn->format('Y') }} ({{ $translations[$endsOn->format('D')] }})
+                                    {{ $endsOn->format('j') }} {{ translation($endsOn->format('M')) }},
+                                    {{ $endsOn->format('Y') }} ({{ translation($endsOn->format('D')) }})
                                 </strong>
                             </div>
                         </div>
@@ -229,7 +229,7 @@
                     <div class="max-w-[603px] px-6 mx-auto mt-6">
                         <x-button  link="true"
                         href="{{route('client.dashboard')}}" class="font-semibold px-6 py-2.5 text-center block uppercase" >
-                            {{ $translations['go-to-dashboard'] }}
+                            {{ translation('go-to-dashboard') }}
                         </x-button>
                 </div>
             </div>

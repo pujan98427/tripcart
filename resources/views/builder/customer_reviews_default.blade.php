@@ -124,7 +124,7 @@
                             </span>
                             <span
                                 class="sr-only">
-                                {{ $translations['previous'] }}
+                                {{ translation('previous') }}
                             </span>
                         </button>
                         <!-- Next button -->
@@ -135,7 +135,7 @@
                             </span>
                             <span
                                 class="sr-only">
-                                {{ $translations['next'] }}
+                                {{ translation('next') }}
                             </span>
                         </button>
                         <!-- Reviews slides -->

@@ -20,7 +20,7 @@
                 <button
                     class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"
                     onclick="showMoreCategories('{{$tripId}}-{{ Str::slug($categoryTitle) }}')">
-                    +{{ $remainingCount }} {{ $translations['more'] }}
+                    +{{ $remainingCount }} {{ translation('more') }}
                 </button>
             @endif
         </span>
@@ -33,7 +33,7 @@
             <button
                 class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"
                 onclick="showLessCategories('{{$tripId}}-{{ Str::slug($categoryTitle) }}')">
-                {{ $translations['show-less'] }}
+                {{ translation('show-less') }}
             </button>
         </span>
     </div>
