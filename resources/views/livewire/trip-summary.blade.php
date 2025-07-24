@@ -39,9 +39,9 @@
                         <label class="max-w-[130px] w-full" for="">{{ translation('date') }}:</label>
                         <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
                             {{ \Carbon\Carbon::parse($params['on'])->format('d') }}
-                            {{ translation(\Carbon\Carbon::parse($params['on'))->format('M')] }},
+                            {{ translation(\Carbon\Carbon::parse($params['on']))->format('M') }},
                             {{ \Carbon\Carbon::parse($params['on'])->format('Y') }}
-                            ({{ translation(\Carbon\Carbon::parse($params['on'))->format('D')] }})
+                            ({{ translation(\Carbon\Carbon::parse($params['on']))->format('D') }})
                         </span>
                     </div>
 
