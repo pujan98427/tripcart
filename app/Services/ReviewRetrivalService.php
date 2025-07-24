@@ -27,7 +27,7 @@ class ReviewRetrivalService
             $reviews = static::getTripAdvisorReviews($pageId, $rapidapikey, $agency, $returnAllReviews);
             return $reviews;
         } catch (\Throwable $th) {
-            Log::error('Failed to fetch Tripadvisor reviews.');
+            Log::error('Failed to fetch Tripadvisor reviews.', ['error' => $th->getMessage()]);
         }
     }
 
@@ -94,7 +94,7 @@ class ReviewRetrivalService
             $reviews = static::getTrustPilotReviews($businessId, $rapidapikey, $agency, $returnAllReviews);
             return $reviews;
         } catch (\Throwable $th) {
-            Log::error('Failed to fetch Trustpilot reviews.');
+            Log::error('Failed to fetch Trustpilot reviews.', ['error' => $th->getMessage()]);
         }
     }
 
@@ -148,7 +148,7 @@ class ReviewRetrivalService
             $reviews = static::getGoogleReviews($placeId, $rapidapikey, $agency, $returnAllReviews);
             return $reviews;
         } catch (\Throwable $th) {
-            Log::error('Failed to fetch Google reviews.');
+            Log::error('Failed to fetch Google reviews.', ['error' => $th->getMessage()]);
         }
     }
 

@@ -17,7 +17,7 @@ class TripadvisorRatingRetrivalService
             $reviews = static::getTripAdvisorReviews($pageId, $rapidapikey, $tripadvisor_offset, $limit);
             return $reviews;
         } catch (\Throwable $th) {
-            Log::error('Failed to fetch Tripadvisor reviews.');
+            Log::error('Failed to fetch Tripadvisor reviews.', ['error' => $th->getMessage()]);
         }
     }
 
