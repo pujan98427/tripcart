@@ -107,7 +107,12 @@ class SyncReviewRating extends Command
                 $cursor = null;
                 $googleReviewStatus = DB::table('google_review_status')->where('agency_id', $agency->id)->where('place_id', $placeID)->first();
                 if($googleReviewStatus){
+                    if($googleReviewStatus->is_completed){
+                        $this->info("******** Google reviews already fetched for agency: {$agency->title} ********");
+                        return;
+                    }
                     $cursor = $googleReviewStatus->cursor;
+                    $limit = $googleReviewStatus->limit;
                 }
                 $client = new \GuzzleHttp\Client();
                 $response = $client->request('GET', 'https://maps-data.p.rapidapi.com/reviews.php', [
