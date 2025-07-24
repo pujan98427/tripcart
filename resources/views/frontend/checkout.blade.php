@@ -881,19 +881,23 @@
             }
         });
     </script>
-    <script>
+      <script>
         document.addEventListener('DOMContentLoaded', function() {
             // Watch for coupon code appearing in the summary
             const observer = new MutationObserver(() => {
                 const coupon = document.getElementById('applied-coupon-code');
                 const alert = document.getElementById('coupon-alert-message');
-                if (
-                    (coupon && coupon.textContent.trim() !== '') ||
-                    (alert && alert.textContent.trim() !== '')
-                ) {
-                    updateAlpineState(false); // Enable button
+                
+                // Check if coupon is applied (has content)
+                const hasCoupon = coupon && coupon.textContent.trim() !== '';
+                // Check if there's an error message
+                const hasAlert = alert && alert.textContent.trim() !== '';
+                
+                if (hasCoupon || hasAlert) {
+                    updateAlpineState(false); // Enable button when coupon is applied or error shown
                 } else {
-                    updateAlpineState(true); // Disable button
+                    // If no coupon and no alert, enable the button (coupon was removed)
+                    updateAlpineState(false);
                 }
             });
             // Observe the summary area for changes
@@ -904,9 +908,11 @@
         });
     </script>
     <script>
-        // Re-enable button when coupon is removed
-        Livewire.on('coupon-removed', function() {
-            updateAlpineState(false);
+        // Re-enable button when coupon is removed (fallback)
+        document.addEventListener('livewire:load', function () {
+            Livewire.on('coupon-removed', function() {
+                updateAlpineState(false);
+            });
         });
     </script>
 @endpush
