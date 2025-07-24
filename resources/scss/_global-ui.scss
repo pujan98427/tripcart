@@ -434,7 +434,7 @@ option[disabled]:not([value="null"]) {
     @apply px-3 py-1 h-full text-sm border border-base-30 rounded bg-white text-base-80 font-medium min-w-[136px];
 }
 
-.accordion-block--read-only :is(.accordion-title, .accordion-title > *) {
+.accordion-block--read-only .accordion-title :is(h2, h3, h4, h5, h6) {
     @apply text-base font-medium !important;
 }
 
