@@ -113,11 +113,6 @@ class TripFrontController extends Controller
                     $seoMetaHeaders = $this->redisService->get("$slug-seo-meta-header");
                     $faq_schemas = $this->redisService->get("$slug-faq-schemas");
 
-                    $translations = $this->redisService->get('translations');
-                    if (!$translations) {
-                        $this->translationService->setCache($agency);
-                        $translations = $this->redisService->get('translations');
-                    }
                     $breadcrumbSettings = $this->redisService->get("breadcrumb-settings");
                     if (!$breadcrumbSettings) {
                         $this->redisService->set("breadcrumb-settings", [

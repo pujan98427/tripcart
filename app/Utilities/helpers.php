@@ -2,6 +2,7 @@
 
 use App\CacheService\AgencyCacheService;
 use App\CacheService\CurrencyCacheService;
+use App\CacheService\TranslationCacheService;
 use App\Enums\PaymentGatewayType;
 use App\Http\Resources\AgencySubscriptionResource;
 use App\Http\Resources\layoutSettingMapper;
@@ -193,7 +194,7 @@ if (!function_exists('generateMonthlyArray')) {
                 $redisService->set('translations', $agencyTranslations);
                 $translations = $redisService->get('translations');
             }
-            $key = $translations[$startDate->format('F')] . ', ' . $startDate->format('Y');
+            $key = translation($startDate->format('F')) . ', ' . $startDate->format('Y');
             $value = $startDate->format('Y-m'); // Format for the value 'YYYY-MM'
 
             // Add the formatted date to the array
@@ -922,9 +923,12 @@ if (!function_exists('translation')) {
         $redisService = new ClientRedisService;
         $translations = $redisService->get('translations');
 
+        // If cache is empty, set the cache
         if (empty($translations)) {
             $agencyTranslations = [];
             if ($agency = agency()) {
+                $translationService = new TranslationCacheService;
+                $translationService->setCache($agency);
                 $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
                     $query->where([
                         'agency_id' => $agency->id,
@@ -936,7 +940,7 @@ if (!function_exists('translation')) {
                     // Check if agencyTranslations exists and has a translated_value
                     $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
                     // Use translated_value if present, otherwise fallback to the keyword
-                    return [strtolower($translation->slug) => $translatedValue ?? $translation->keywords];
+                    return [$translation->slug => $translatedValue ?? $translation->keywords];
                 })->toArray();
             }
 
