@@ -111,7 +111,7 @@ class SyncReviewRating extends Command
                 $googleReviewStatus = DB::table('google_review_status')->where('agency_id', $agency->id)->where('place_id', $placeID)->first();
                 if($googleReviewStatus){
                     if($googleReviewStatus->is_completed){
-                        $this->info("******** Google reviews already fetched for agency: {$agency->title} ********");
+                        $this->error("******** Google reviews already fetched for agency: {$agency->title} ********");
                         return;
                     }
                     $cursor = $googleReviewStatus->cursor;
@@ -217,7 +217,7 @@ class SyncReviewRating extends Command
                 $tripadvisorReviewStatus = DB::table('trip_advisor_review_status')->where('agency_id', $agency->id)->where('location_id', $pageId)->first();
                 if($tripadvisorReviewStatus){
                     if($tripadvisorReviewStatus->is_completed){
-                        $this->info("******** Tripadvisor reviews already fetched for agency: {$agency->title} ********");
+                        $this->error("******** Tripadvisor reviews already fetched for agency: {$agency->title} ********");
                         return;
                     }
                     $offset = $tripadvisorReviewStatus->offset;
@@ -239,30 +239,28 @@ class SyncReviewRating extends Command
                     $reviews = $result['data'];
                     if($reviews){
                         foreach ($reviews as $tripadvisor_review) {
-                            if(isset($tripadvisor_review["user"])){
-                                $ratingReview = RatingReview::updateOrCreate([
-                                    'type' => ReviewType::TRIPADVISOR,
-                                    'agency_id' => $agency->id,
-                                    'username' => $tripadvisor_review["user"]["name"] ? $tripadvisor_review["user"]["name"] : $tripadvisor_review["user"]["username"],
-                                    'title' => $tripadvisor_review['title'],
-                                    'description' => $tripadvisor_review['text'],
-                                    'review_time' => Carbon::parse($tripadvisor_review["published_date"]),
-                                ],[
-                                    'rating' => $tripadvisor_review['rating'],
-                                    'user_avatar' => $tripadvisor_review["user"]["avatar"]["small"]["url"],
-                                    'review_time' => Carbon::parse($tripadvisor_review["published_date"]),
-                                ]);
-                                if (isset($tripadvisor_review["photos"]) && !empty($tripadvisor_review["photos"])) {
-                                    foreach ($tripadvisor_review["photos"] as $photo) {
-                                        if ($photo && array_key_exists("images", $photo) && array_key_exists("large", $photo["images"])) {
-                                            RatingReviewImage::updateOrCreate([
-                                                'rating_review_id' => $ratingReview->id,
-                                                'image_path' => $photo["images"]["large"]["url"]
-                                            ],[
-                                                'rating_review_id' => $ratingReview->id,
-                                                'image_path' => $photo["images"]["large"]["url"]
-                                            ]);
-                                        }
+                            $ratingReview = RatingReview::updateOrCreate([
+                                'type' => ReviewType::TRIPADVISOR,
+                                'agency_id' => $agency->id,
+                                'username' => $tripadvisor_review["user"]["username"] ?? $tripadvisor_review["user"]["name"] ?? "",
+                                'title' => $tripadvisor_review['title'],
+                                'description' => $tripadvisor_review['text'],
+                                'review_time' => Carbon::parse($tripadvisor_review["published_date"]),
+                            ],[
+                                'rating' => $tripadvisor_review['rating'],
+                                'user_avatar' => $tripadvisor_review["user"]["avatar"]["small"]["url"] ?? null,
+                                'review_time' => Carbon::parse($tripadvisor_review["published_date"]),
+                            ]);
+                            if (isset($tripadvisor_review["photos"]) && !empty($tripadvisor_review["photos"])) {
+                                foreach ($tripadvisor_review["photos"] as $photo) {
+                                    if ($photo && array_key_exists("images", $photo) && array_key_exists("large", $photo["images"])) {
+                                        RatingReviewImage::updateOrCreate([
+                                            'rating_review_id' => $ratingReview->id,
+                                            'image_path' => $photo["images"]["large"]["url"]
+                                        ],[
+                                            'rating_review_id' => $ratingReview->id,
+                                            'image_path' => $photo["images"]["large"]["url"]
+                                        ]);
                                     }
                                 }
                             }
