@@ -919,7 +919,6 @@ if (!function_exists('translation')) {
      */
     function translation($word = null)
     {
-        \Log::info(strtolower($word));
         $redisService = new ClientRedisService;
         $translations = $redisService->get('translations');
 
@@ -950,10 +949,16 @@ if (!function_exists('translation')) {
             $translations = $redisService->get('translations');
         }
 
-        \Log::info(strtolower($word));
         // If word is provided, return its translation or the original word
         if ($word !== null) {
-            return $translations[strtolower($word)] ?? $word;
+            $returnWord = $translations[strtolower($word)] ?? null;
+            if(is_null($returnWord)){
+                $returnWord = Translation::where('slug', strtolower($word))->first();
+                if($returnWord){
+                    $returnWord = $returnWord->keywords;
+                }
+            }
+            return $returnWord;
         }
 
         // Return all translations if no specific word requested
