@@ -913,59 +913,60 @@ if (!function_exists('currencyDetails')) {
 
 if (!function_exists('translation')) {
     /**
-     * Get translation for a word or return all translations
+     * Retrieve translation for a specific word or all translations.
      *
-     * @param string|null $word The word to translate
-     * @return string|array Returns translated value for the word or all translations
+     * @param string|null $word The keyword to translate (slug). If null, returns all translations.
+     * @return string|array|null
      */
-    function translation($word = null)
+    function translation(?string $word = null)
     {
         $redisService = new ClientRedisService;
         $translations = $redisService->get('translations');
 
-        // If cache is empty, set the cache
+        // If translations are not cached, rebuild and cache them
         if (empty($translations)) {
-            $agencyTranslations = [];
+            $translations = [];
+
             if ($agency = agency()) {
                 $translationService = new TranslationCacheService;
                 $translationService->setCache($agency);
-                $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-                    $query->where([
-                        'agency_id' => $agency->id,
-                        'language_id' => $agency->language_id
-                    ]);
-                }])->get();
 
-                $agencyTranslations = $translations->mapWithKeys(function ($translation) {
-                    // Check if agencyTranslations exists and has a translated_value
-                    $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
-                    // Use translated_value if present, otherwise fallback to the keyword
-                    return [$translation->slug => $translatedValue ?? $translation->keywords];
+                $agencyTranslations = Translation::with([
+                    'agencyTranslations' => fn($query) => $query->where([
+                        'agency_id'   => $agency->id,
+                        'language_id' => $agency->language_id,
+                    ])
+                ])->get();
+
+                $translations = $agencyTranslations->mapWithKeys(function ($translation) {
+                    $translated = optional($translation->agencyTranslations->first())->translated_value;
+                    return [$translation->slug => $translated ?? $translation->keywords];
                 })->toArray();
             }
 
-            // If no agency translations found, use default English translations
-            if (empty($agencyTranslations)) {
-                $agencyTranslations = Translation::pluck('english', 'slug')->toArray();
+            // Fallback to default English translations if agency translations are not found
+            if (empty($translations)) {
+                $translations = Translation::pluck('english', 'slug')->toArray();
             }
 
-            $redisService->set('translations', $agencyTranslations);
-            $translations = $redisService->get('translations');
+            $redisService->set('translations', $translations);
         }
 
-        // If word is provided, return its translation or the original word
+        // Return specific translation if word is given
         if ($word !== null) {
-            $returnWord = $translations[strtolower($word)] ?? null;
-            if(is_null($returnWord)){
-                $returnWord = Translation::where('slug', strtolower($word))->first();
-                if($returnWord){
-                    $returnWord = $returnWord->keywords;
-                }
+            $key = strtolower($word);
+            $translated = $translations[$key] ?? null;
+
+            // Fallback to DB lookup if not found in cached translations
+            if (is_null($translated)) {
+                $record = Translation::where('slug', $key)->first();
+                $translated = $record?->keywords ?? $key;
             }
-            return $returnWord;
+
+            return $translated;
         }
 
-        // Return all translations if no specific word requested
+        // Return all cached translations
         return $translations;
     }
 }
