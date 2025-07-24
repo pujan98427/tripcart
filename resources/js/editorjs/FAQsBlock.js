@@ -153,7 +153,7 @@ export default class FAQsBlock {
                         </svg>
                     </button>
                     <div class="accordion-title-wrapper">
-                        <label class="accordion-label accordion-label--title">Title</label>
+                        <label class="accordion-label accordion-label--title">Question</label>
                         <div class="accordion-title-flex">
                             <div class="accordion-title cdx-input cdx-quote__text" contenteditable="true" data-placeholder="Enter title..."></div>
                             <div class="accordion-title-controls">
@@ -168,7 +168,7 @@ export default class FAQsBlock {
                             </div>
                         </div>
                     </div>
-                    <label class="accordion-label accordion-label--content">Content</label>
+                    <label class="accordion-label accordion-label--content">Answer</label>
                     <div class="accordion-content cdx-input cdx-quote__text" contenteditable="true" data-placeholder="Enter content..."></div>
                 </div>
             `;
