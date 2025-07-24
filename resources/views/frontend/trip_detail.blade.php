@@ -454,7 +454,6 @@
                         @else
                             <livewire:custom-booking-link
                                 :custom_booking_link="$custom_booking_link"
-                                :translations="$translations"
                                 :show_custom_booking_link="$show_custom_booking_link"
                                 :custom_booking_link="$custom_booking_link"
                             />

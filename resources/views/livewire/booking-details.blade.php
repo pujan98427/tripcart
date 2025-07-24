@@ -79,7 +79,6 @@
             @if($isDynamicTraveller) 
                 <x-traveller-info 
                     :travellers="$booking->travellers" 
-                    :translations="$translations" 
                 />
                
             @endif

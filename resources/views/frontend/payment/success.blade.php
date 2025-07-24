@@ -645,7 +645,6 @@
                 <div class="max-w-[603px] px-6 mx-auto">
                     <x-traveller-info 
                         :travellers="$booking->travellers" 
-                        :translations="$translations" 
                     />
                 </div>
 

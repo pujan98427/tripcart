@@ -11,7 +11,7 @@ class CustomBookingLink extends Component
     public $custom_booking_link;
     public $translations;
     public $show_custom_booking_link;
-    public function mount($parentClass = '', $anchorClass = '', $custom_booking_link = null, $translations = [], $show_custom_booking_link = false)
+    public function mount($parentClass = '', $anchorClass = '', $custom_booking_link = null, $show_custom_booking_link = false)
     {
         $this->parentClass = $parentClass;
         $this->anchorClass = $anchorClass;

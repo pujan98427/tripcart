@@ -1248,13 +1248,13 @@
                                                         @if (in_array('destination', $activeTourInfoIn) && $trip->destinations && $trip->destinations->count() > 0 && $show_destination_info)
                                                             <x-destinations-comma-separated :showLabel="true"
                                                                 :destinations="$trip->destinations" :$seoDestinationSlug :tripId="$trip->id"
-                                                                :showMore="false" :class="'text-tc_xs'" :translations="$translations" :key="'destinations-' . $trip->id" />
+                                                                :showMore="false" :class="'text-tc_xs'" :key="'destinations-' . $trip->id" />
                                                         @endif
 
                                                         @if (in_array('activities', $activeTourInfoIn) && $trip->activities && $trip->activities->count() > 0 && $show_activity_info)
                                                             <x-activities-comma-separated :activities="$trip->activities"
                                                                 :seoActivitySlug="$seoActivitySlug" :tripId="$trip->id" :showMore="false"
-                                                                :translations="$translations" :key="'activities-' . $trip->id" />
+                                                                :key="'activities-' . $trip->id" />
                                                         @endif
 
                                                         @if (in_array('difficulty', $activeTourInfoIn) && $trip->difficultyLevel && $show_difficulty_level)

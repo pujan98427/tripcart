@@ -116,7 +116,6 @@
                                 :tripId="$trip->id"
                                 :showMore="false"
                                 :class="'text-tc_sm'"
-                                :translations="$translations"
                                 :key="'destinations-' . $trip->destinations"
                             />
                             @endif

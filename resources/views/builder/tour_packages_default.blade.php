@@ -112,7 +112,6 @@
                                 :seoDestinationSlug="$seoDestinationSlug"
                                 :tripId="$trip->id"
                                 :class="'text-tc_sm'"
-                                :translations="$translations"
                                 :key="'destinations-' . $trip->destinations"
                             />
                             @endif

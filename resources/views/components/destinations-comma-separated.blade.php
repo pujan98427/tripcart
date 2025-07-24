@@ -1,4 +1,4 @@
-@props(['destinations', 'tripId', 'showLabel' => true, 'showMore' => true, 'class' => '', 'translations' => []])
+@props(['destinations', 'tripId', 'showLabel' => true, 'showMore' => true, 'class' => ''])
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {

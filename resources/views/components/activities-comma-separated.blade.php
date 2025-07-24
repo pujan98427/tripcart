@@ -1,4 +1,4 @@
-@props(['activities', 'seoActivitySlug', 'tripId', 'showMore' => true, 'translations' => []])
+@props(['activities', 'seoActivitySlug', 'tripId', 'showMore' => true])
 
 <div class="flex max-[991px]:justify-between activities text-tc_xs">
     <strong class="font-semibold title  flex-[0_0_110px] ">{{ translation('activities') ?? 'Activities' }}:</strong>
