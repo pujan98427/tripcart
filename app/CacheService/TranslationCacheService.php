@@ -30,6 +30,7 @@ class TranslationCacheService extends BaseCacheService
     public function updateCache($translation): void
     {
         $translation_data = $this->translationService->loadRelations();
+        \Log::info($translation_data);
         $this->redisService->set('translations', $translation_data);
     }
     public function setCache($agency = null): void

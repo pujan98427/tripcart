@@ -289,7 +289,7 @@
                         @endforeach
                     @endforeach
 
-                    <x-select :type="$translations['Destinations']" :options="$destinations" />
+                    <x-select :type="$translations['destinations']" :options="$destinations" />
                 </div>
                 <div
                     class="relative pl-7 text-tc_sm search-item flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
@@ -306,7 +306,7 @@
                         <?php $activities[$activity["name"]] = $activity["slug"]; ?>
                     @endforeach
 
-                    <x-select :type="$translations['Activities']" :options="$activities" />
+                    <x-select :type="$translations['activities']" :options="$activities" />
                 </div>
 
                 <div
@@ -450,7 +450,7 @@
                     >
                         <x-svgs.CalenderCheckSvg />
                     </span>
-                    <x-select :type="$translations['Choose a Date']" :options="$dateLists" />
+                    <x-select :type="$translations['choose-a-date']" :options="$dateLists" />
                 </div>
 
                 <div class="flex items-center search-item basis-[57px]">
@@ -534,7 +534,7 @@ async function loadNoUiSlider() {
     function budgetComponent() {
         return {
             open: false,
-            budgetLable: "{{ $translations['Budget'] }}",
+            budgetLable: "{{ $translations['budget'] }}",
             minPrice: 0,
             maxPrice: {{ $maxPrice }},
             scriptLoaded: false,
@@ -596,7 +596,7 @@ async function loadNoUiSlider() {
     function durationComponent() {
         return {
             open: false,
-            durationLable: "{{ $translations['Duration'] }}",
+            durationLable: "{{ $translations['duration'] }}",
             startDuration: 0,
             endDuration: "{{ $endDuration }}",
             scriptLoaded: false,
@@ -656,27 +656,27 @@ async function loadNoUiSlider() {
 
     document.addEventListener('DOMContentLoaded', function () {
         window.addEventListener('selected', function (event) {
-            if (event.detail.type === "{{ $translations['Duration'] }}") {
+            if (event.detail.type === "{{ $translations['duration'] }}") {
                 const data = JSON.parse(event.detail.value);
                 startDuration = data[0];
                 endDuration = data[1];
                 generateUrl();
             }
-            if (event.detail.type === "{{ $translations['Budget'] }}") {
+            if (event.detail.type === "{{ $translations['budget'] }}") {
                 const data = JSON.parse(event.detail.value);
                 minPrice = data[0];
                 maxPrice = data[1];
                 generateUrl();
             }
-            if (event.detail.type === "{{ $translations['Activities'] }}") {
+            if (event.detail.type === "{{ $translations['activities'] }}") {
                 filterActivity = event.detail.value;
                 generateUrl();
             }
-            if (event.detail.type === "{{ $translations['Destinations'] }}") {
+            if (event.detail.type === "{{ $translations['destinations'] }}") {
                 filterDestination = event.detail.value;
                 generateUrl();
             }
-            if (event.detail.type === "{{ $translations['Choose a Date'] }}") {
+            if (event.detail.type === "{{ $translations['choose-a-date'] }}") {
                 date = event.detail.value;
                 generateUrl();
             }

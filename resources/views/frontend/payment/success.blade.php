@@ -90,23 +90,23 @@
                         </svg>
                     </span>
                     <h2 class="text-tc_5xl mt-6">
-                        {{ $translations["Thank You!"] }}
+                        {{ $translations['thank-you'] }}
                     </h2>
                     <p class="mt-2">
-                        {{ $translations["Your tour has been booked!"] }} 🎉
+                        {{ $translations['your-tour-has-been-booked'] }} 🎉
                     </p>
                 </div>
                 <div
                     class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto bg-[#F5F6F7] p-8 rounded-xl"
                 >
                     <h3 class="text-tc_2xl mb-4">
-                        {{ $translations["Payment Summary"] }}:
+                        {{ $translations['payment-summary'] }}:
                     </h3>
                     <div class="space-y-2">
                         <div class="">
                             <p class="text-[rgb(var(--base-color-100))]">
                                 <label class="text-tc_sm block font-semibold">
-                                    {{ $translations["Traveler(s)"] }}:
+                                    {{ $translations['traveler-s'] }}:
                                 </label>
                                 @foreach ($booking->bookkeepings as $keeping)
                                     @if ($keeping->accountable_type === "App\\Models\\TripPriceCategory")
@@ -116,7 +116,7 @@
                                             <span
                                                 class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]"
                                             >
-                                                {{ $keeping->accountable->label == "Adult" ? $translations["Adult"] : ($keeping->accountable->label == "Child" ? $translations["Child"] : $keeping->accountable->label) }}:
+                                                {{ $keeping->accountable->label == "Adult" ? $translations['adult'] : ($keeping->accountable->label == "Child" ? $translations['child'] : $keeping->accountable->label) }}:
                                                 {{ $keeping->quantity }} x
                                                 {{ $currency }}{{ $keeping->base_price }}
                                                 @if ($booking->discount > 0 && $keeping->base_price > 0)
@@ -130,7 +130,7 @@
                                                         class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
                                                     >
                                                         {{ roundOff(($keeping->discount_amount / ($keeping->base_price + $keeping->discount_amount)) * 100) }}%
-                                                        {{ $translations["Off"] }}
+                                                        {{ $translations['off'] }}
                                                     </span>
                                                 @endif
                                             </span>
@@ -147,7 +147,7 @@
                         @if ($tripRoomPrice > 0)
                             <div class="">
                                 <label class="text-tc_sm block font-semibold">
-                                    {{ $translations["Accommodation(s)"] }}:
+                                    {{ $translations['accommodation-s'] }}:
                                 </label>
                                 @foreach ($booking->bookkeepings as $keeping)
                                     @if ($keeping->accountable_type === "App\\Models\\TripRoomSetting")
@@ -183,7 +183,7 @@
                                         <label
                                             class="text-tc_sm block font-semibold"
                                         >
-                                            {{ $translations["Add-ons"] }}
+                                            {{ $translations['add-ons'] }}
                                         </label>
                                         @foreach ($booking->bookkeepings as $keeping)
                                             @if ($keeping->accountable_type === "App\\Models\\ExtraServiceItem")
@@ -265,7 +265,7 @@
                         ></div>
                         <div class="flex r justify-between gap-4">
                             <label class="text-tc_xs" for="">
-                                {{ $translations["Discount"] ?? "Discount" }}:
+                                {{ $translations['discount'] ?? "Discount" }}:
                             </label>
                             <span
                                 class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"
@@ -282,7 +282,7 @@
                         class="flex items-center text-[rgb(var(--base-color-100))] font-semibold justify-between"
                     >
                         <p class="text-tc_sm">
-                            {{ $translations["Total Price"] }}
+                            {{ $translations['total-price'] }}
                         </p>
                         <p class="text-tc_lg">
                             {{ $currency }}{{ $booking->amount }}
@@ -295,7 +295,7 @@
                         ></div>
                         <div class="flex r justify-between gap-4">
                             <label class="text-tc_xs" for="">
-                                {{ $translations["Deposit Today"] }}:
+                                {{ $translations['deposit-today'] }}:
                             </label>
                             <span
                                 class="font-semibold text-tc_xl text-[rgb(var(--base-color-100))]"
@@ -324,31 +324,31 @@
                         <label
                             class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                         >
-                            {{ $translations["Payment Status"] }}:
+                            {{ $translations['payment-status'] }}:
                         </label>
                         @if ($booking->status == "Completed")
                             <span
                                 class="text-alert-green text-tc_sm font-semibold"
                             >
-                                {{ $translations["Completed"] }}
+                                {{ $translations['completed'] }}
                             </span>
                         @elseif ($booking->status == "Pending")
                             <span
                                 class="text-alert-red text-tc_sm font-semibold"
                             >
-                                {{ $translations["Pending"] }}
+                                {{ $translations['pending'] }}
                             </span>
                         @elseif ($booking->status == "Processing")
                             <span
                                 class="text-alert-yellow text-tc_sm font-semibold"
                             >
-                                {{ $translations["Processing"] }}
+                                {{ $translations['processing'] }}
                             </span>
                         @else
                             <span
                                 class="text-alert-yellow text-tc_sm font-semibold"
                             >
-                                {{ $translations["Partial Paid"] }}
+                                {{ $translations['partial-paid'] }}
                             </span>
                         @endif
                     </div>
@@ -357,7 +357,7 @@
                     class="max-w-[603px] mt-6 w-full mx-auto bg-[#F5F6F7] p-8 rounded-xl"
                 >
                     <h3 class="text-tc_2xl mb-4">
-                        {{ $translations["Booking Details"] }}:
+                        {{ $translations['booking-details'] }}:
                     </h3>
                     <div class="space-y-4">
                         <div class="flex justify-between">
@@ -381,7 +381,7 @@
                                         />
                                     </svg>
                                 </span>
-                                {{ $translations["Date of Booking"] }}:
+                                {{ $translations['date-of-booking'] }}:
                             </p>
                             <p
                                 class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]"
@@ -410,7 +410,7 @@
                                         />
                                     </svg>
                                 </span>
-                                {{ $translations["Total"] }}:
+                                {{ $translations['total'] }}:
                             </p>
                             <p
                                 class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
@@ -439,7 +439,7 @@
                                         />
                                     </svg>
                                 </span>
-                                {{ $translations["Payment Method"] }}:
+                                {{ $translations['payment-method'] }}:
                             </p>
                             <p
                                 class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
@@ -466,7 +466,7 @@
                                             />
                                         </svg>
                                     </span>
-                                    {{ $translations["Group Size"] }}:
+                                    {{ $translations['group-size'] }}:
                                 </p>
                                 <p
                                     class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
@@ -511,7 +511,7 @@
                                             />
                                         </svg>
                                     </span>
-                                    {{ $translations["Package"] }}:
+                                    {{ $translations['package'] }}:
                                 </p>
                                 <p
                                     class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
@@ -532,7 +532,7 @@
                                 <span
                                     class="text-tc_sm text-[rgb(var(--base-color-70))]"
                                 >
-                                    {{ $translations["Starts on"] }}:
+                                    {{ $translations['starts-on'] }}:
                                 </span>
                                 @if ($booking->bookingDate)
                                     <strong
@@ -566,7 +566,7 @@
                                     <span
                                         class="text-tc_sm text-[rgb(var(--base-color-70))]"
                                     >
-                                        {{ $translations["Duration"] }}:
+                                        {{ $translations['duration'] }}:
                                     </span>
                                     <strong
                                         class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block"
@@ -590,7 +590,7 @@
                                     <span
                                         class="text-tc_sm text-[rgb(var(--base-color-70))]"
                                     >
-                                        {{ $translations["Time"] }}:
+                                        {{ $translations['time'] }}:
                                     </span>
                                     <strong
                                         class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block"
@@ -606,7 +606,7 @@
                                 <span
                                     class="text-tc_sm text-[rgb(var(--base-color-70))]"
                                 >
-                                    {{ $translations["Starts on"] }}:
+                                    {{ $translations['starts-on'] }}:
                                 </span>
                                 <strong
                                     class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block"
@@ -628,7 +628,7 @@
                                 <span
                                     class="text-tc_sm text-[rgb(var(--base-color-70))]"
                                 >
-                                    {{ $translations["Ends on"] }}:
+                                    {{ $translations['ends-on'] }}:
                                 </span>
                                 <strong
                                     class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block"
@@ -654,7 +654,7 @@
                         class="max-w-[603px] mt-6 px-6 md:mt-10 w-full mx-auto bg-[#F5F6F7] p-8 rounded-xl"
                     >
                         <h3 class="text-tc_2xl mb-2">
-                            {{ $translations["Bank Details"] }}:
+                            {{ $translations['bank-details'] }}:
                         </h3>
                         <div class="custom-account">
                             {{-- @dd($bankDetails) --}}
@@ -678,7 +678,7 @@
                             class="border-b border-[rgb(var(--base-color-30))] mb-4"
                         ></div>
                         <h3 class="text-tc_2xl leading-[1.5] mb-4">
-                            {{ $translations["Special Requests/Comments"] }}
+                            {{ $translations['special-requests-comments'] }}
                         </h3>
                         <div
                             class="border-b border-[rgb(var(--base-color-30))] my-4"
@@ -693,7 +693,7 @@
                         href="{{ url('/') }}"
                         class="font-semibold px-6 py-2.5 text-center block uppercase"
                     >
-                        {{ $translations["GO TO HOMEPAGE"] }}
+                        {{ $translations['go-to-homepage'] }}
                     </x-button>
                 </div>
             </div>

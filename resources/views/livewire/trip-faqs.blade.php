@@ -8,7 +8,7 @@
             <span
                 class="text-[rgb(var(--base-color-80))] text-tc_xs font-medium whitespace-nowrap expand-btn"
             >
-                {{ $translations['Expand all'] }}
+                {{ $translations['expand-all'] }}
             </span>
             {{-- <livewire:switch-toggle :component="'faq'"/> --}}
             <button

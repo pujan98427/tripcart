@@ -20,7 +20,7 @@
                     for="first_name"
                     class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                 >
-                    {{ $translations["First Name"] }}
+                    {{ $translations['first-name'] }}
                     <span class="text-alert-red">*</span>
                 </label>
             </div>
@@ -29,7 +29,7 @@
                     type="text"
                     id="first_name"
                     wire:model="first_name"
-                    placeholder="{{ $translations["First Name"] }}"
+                    placeholder="{{ $translations['first-name'] }}"
                     class="rounded shadow-1 h-14 border border-[rgb(var(--base-color-20))] text-[rgb(var(--base-color-100))] placeholder-[rgb(var(--base-color-50))] text-sm py-2.5 px-4 w-full"
                 />
                 <x-validationErrorMessage props="first_name" />
@@ -43,7 +43,7 @@
                     for="last_name"
                     class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                 >
-                    {{ $translations["Last Name"] }}
+                    {{ $translations['last-name'] }}
                     <span class="text-alert-red">*</span>
                 </label>
             </div>
@@ -52,7 +52,7 @@
                     type="text"
                     id="last_name"
                     wire:model="last_name"
-                    placeholder="{{ $translations["Last Name"] }}"
+                    placeholder="{{ $translations['last-name'] }}"
                     class="rounded shadow-1 h-14 border border-[rgb(var(--base-color-20))] text-[rgb(var(--base-color-100))] placeholder-[rgb(var(--base-color-50))] text-sm py-2.5 px-4 w-full"
                 />
                 <x-validationErrorMessage props="last_name" />
@@ -66,7 +66,7 @@
                     for="email"
                     class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                 >
-                    {{ $translations["Email"] }}
+                    {{ $translations['email'] }}
                     <span class="text-alert-red">*</span>
                 </label>
             </div>
@@ -87,10 +87,10 @@
         <!-- Password Section -->
         <div>
             <h2 class="text-tc_lg text-[rgb(var(--base-color-100))]">
-                {{ $translations["Change Password"] }}?
+                {{ $translations['change-password'] }}?
             </h2>
             <p class="text-tc_sm mt-2">
-                {{ $translations["Please enter your current password to change your password"] }}
+                {{ $translations['please-enter-your-current-password-to-change-your-password'] }}
             </p>
         </div>
 
@@ -101,7 +101,7 @@
                     for="current_password"
                     class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                 >
-                    {{ $translations["Current Password"] }}
+                    {{ $translations['current-password'] }}
                 </label>
             </div>
             <div class="sm:flex-1">
@@ -138,7 +138,7 @@
                     for="new_password"
                     class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                 >
-                    {{ $translations["New Password"] }}
+                    {{ $translations['new-password'] }}
                 </label>
             </div>
             <div class="sm:flex-1">
@@ -175,7 +175,7 @@
                     for="new_password_confirmation"
                     class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                 >
-                    {{ $translations["Confirm New Password"] }}
+                    {{ $translations['confirm-new-password'] }}
                 </label>
             </div>
             <div class="sm:flex-1">
@@ -211,7 +211,7 @@
                 type="submit"
                 class="px-6 py-2.5 text-tc_sm rounded-lg font-semibold"
             >
-                {{ $translations["Save Details"] }}
+                {{ $translations['save-details'] }}
             </x-button>
         </div>
     </form>

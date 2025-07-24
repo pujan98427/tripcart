@@ -141,27 +141,27 @@
 
 <script>
     const MONTH_NAMES = [
-        "{{ $translations['January'] }}",
-        "{{ $translations['February'] }}",
-        "{{ $translations['March'] }}",
-        "{{ $translations['April'] }}",
-        "{{ $translations['May'] }}",
-        "{{ $translations['June'] }}",
-        "{{ $translations['July'] }}",
-        "{{ $translations['August'] }}",
-        "{{ $translations['September'] }}",
-        "{{ $translations['October'] }}",
-        "{{ $translations['November'] }}",
-        "{{ $translations['December'] }}",
+        "{{ $translations['january'] }}",
+        "{{ $translations['february'] }}",
+        "{{ $translations['march'] }}",
+        "{{ $translations['april'] }}",
+        "{{ $translations['may'] }}",
+        "{{ $translations['june'] }}",
+        "{{ $translations['july'] }}",
+        "{{ $translations['august'] }}",
+        "{{ $translations['september'] }}",
+        "{{ $translations['october'] }}",
+        "{{ $translations['november'] }}",
+        "{{ $translations['december'] }}",
     ];
     const DAYS = [
-        "{{ $translations['Sun'] }}",
-        "{{ $translations['Mon'] }}",
-        "{{ $translations['Tue'] }}",
-        "{{ $translations['Wed'] }}",
-        "{{ $translations['Thu'] }}",
-        "{{ $translations['Fri'] }}",
-        "{{ $translations['Sat'] }}",
+        "{{ $translations['sun'] }}",
+        "{{ $translations['mon'] }}",
+        "{{ $translations['tue'] }}",
+        "{{ $translations['wed'] }}",
+        "{{ $translations['thu'] }}",
+        "{{ $translations['fri'] }}",
+        "{{ $translations['sat'] }}",
     ];
 
     function app(dates, currency, counterEvent) {

@@ -919,6 +919,7 @@ if (!function_exists('translation')) {
      */
     function translation($word = null)
     {
+        \Log::info(strtolower($word));
         $redisService = new ClientRedisService;
         $translations = $redisService->get('translations');
 
@@ -936,22 +937,23 @@ if (!function_exists('translation')) {
                     // Check if agencyTranslations exists and has a translated_value
                     $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
                     // Use translated_value if present, otherwise fallback to the keyword
-                    return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                    return [strtolower($translation->slug) => $translatedValue ?? $translation->keywords];
                 })->toArray();
             }
 
             // If no agency translations found, use default English translations
             if (empty($agencyTranslations)) {
-                $agencyTranslations = Translation::pluck('english', 'keywords')->toArray();
+                $agencyTranslations = Translation::pluck('english', 'slug')->toArray();
             }
 
             $redisService->set('translations', $agencyTranslations);
             $translations = $redisService->get('translations');
         }
 
+        \Log::info(strtolower($word));
         // If word is provided, return its translation or the original word
         if ($word !== null) {
-            return $translations[$word] ?? $word;
+            return $translations[strtolower($word)] ?? $word;
         }
 
         // Return all translations if no specific word requested

@@ -1,7 +1,7 @@
 <div>
     <div x-data="bookingComponent()" x-init="init" x-effect="handlePackageChange($store.packageStore.selectedPackage)">
         <div>
-            <h2 class="text-tc_4xl title">{{ $translations["Booking"] }}</h2>
+            <h2 class="text-tc_4xl title">{{ $translations['booking'] }}</h2>
 
             <div class="mt-8">
                 <template x-if="dates.selectors.length > 1">
@@ -54,7 +54,7 @@
                         class="lg:mt-9 mb-7 py-1 sticky px-1 top-[46px] space-y-2 z-10 bg-white space-x-2"
                     >
                         <strong class="text-tc_sm inline-block">
-                            {{ $translations["Select Group Size"] }}:
+                            {{ $translations['select-group-size'] }}:
                         </strong>
                         <template
                             x-for="(item, index) in groupSizeTitles"
@@ -116,7 +116,7 @@
                                             <button
                                                 class="font-semibold capitalize peer px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-tc_xxs sm:text-tc_xs relative z-[0]"
                                             >
-                                                {{ $translations["Group Discount Available"] }}
+                                                {{ $translations['group-discount-available'] }}
                                             </button>
 
                                             <div
@@ -129,12 +129,12 @@
                                                         <strong
                                                             class="font-medium traveller-count"
                                                         >
-                                                            {{ $translations["No. of Travelers"] }}
+                                                            {{ $translations['no-of-travelers'] }}
                                                         </strong>
                                                         <strong
                                                             class="font-medium price-per-person"
                                                         >
-                                                            {{ $translations["Price/Person"] }}
+                                                            {{ $translations['price-person'] }}
                                                         </strong>
                                                     </div>
                                                     <div
@@ -164,7 +164,7 @@
                                                                             <span
                                                                                 x-text="discount.max_person ? discount.max_person : '∞'"
                                                                             ></span>
-                                                                            {{ $translations["Pax"] }}
+                                                                            {{ $translations['pax'] }}
                                                                         </span>
                                                                         <span
                                                                             class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"
@@ -195,7 +195,7 @@
                                                                         <span
                                                                             x-text="discount.max_person ? discount.max_person : '∞'"
                                                                         ></span>
-                                                                        {{ $translations["Pax"] }}
+                                                                        {{ $translations['pax'] }}
                                                                     </span>
                                                                     <span
                                                                         class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"
@@ -218,12 +218,12 @@
                                             class="absolute text-tc_xxs sm:text-tc_xs -top-[10px] right-[24px] inline-block text-[14px] font-bold px-3 py-[5px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
                                             x-text="
                                                 getDatePrice(date).group_discount_type == 'group_range_discount'
-                                                    ? getDatePrice(date).discount_percentage + '%' + ' {{ $translations["Off"] }}'
+                                                    ? getDatePrice(date).discount_percentage + '%' + ' {{ $translations['off'] }}'
                                                     : getDatePrice(date)?.group_size_details[
                                                           groupSizeTitles[selectedGroupSizeIndex]?.group_name
                                                       ]?.discount_percentage +
                                                       '%' +
-                                                      ' {{ $translations["Off"] }}'
+                                                      ' {{ $translations['off'] }}'
                                             "
                                         ></span>
                                     </template>
@@ -301,7 +301,7 @@
                                                         <span
                                                             class="block text-[rgb(var(--base-color-100))] break-normal"
                                                         >
-                                                            {{ $translations["available"] }}
+                                                            {{ $translations['available'] }}
                                                         </span>
                                                         <template
                                                             x-if="date.seatsBooked != 0"
@@ -313,7 +313,7 @@
                                                                     x-text="date.seatsBooked"
                                                                 ></span>
                                                                 <span>
-                                                                    {{ $translations["Booked"] }}
+                                                                    {{ $translations['booked'] }}
                                                                 </span>
                                                             </span>
                                                         </template>
@@ -325,7 +325,7 @@
                                                     <span
                                                         class="block text-[#F04438]"
                                                     >
-                                                        {{ $translations["Sold Out"] }}
+                                                        {{ $translations['sold-out'] }}
                                                     </span>
                                                 </template>
                                             </div>
@@ -359,7 +359,7 @@
                                                         aria-disabled="true"
                                                         aria-label="link"
                                                     >
-                                                        {{ $translations["Sold Out"] }}
+                                                        {{ $translations['sold-out'] }}
                                                     </a>
                                                 @endif
                                             </template>
@@ -372,7 +372,7 @@
                                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap w-full xl:w-auto mt-5 xl:mt-0 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                                                             aria-label="link"
                                                         >
-                                                            {{ $translations["Book Now"] }}
+                                                            {{ $translations['book-now'] }}
                                                         </a>
                                                     @else
                                                         <a
@@ -380,7 +380,7 @@
                                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap w-full xl:w-auto mt-5 xl:mt-0 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                                                             aria-label="link"
                                                         >
-                                                            {{ $translations["Book Now"] }}
+                                                            {{ $translations['book-now'] }}
                                                         </a>
                                                     @endif
                                                 @else

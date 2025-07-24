@@ -39,14 +39,14 @@
                         :class="{'tab': true, 'tab-active text-[rgb(var(--primary-color-100))]  border-[rgb(var(--primary-color-100))]': selectedBookingTab === 0,'border-transparent hover:border-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]  ': selectedBookingTab !== 0}"
                         @click="selectBookingTab(0)"
                     >
-                        {{ $translations["Upcoming Tours"] }}
+                        {{ $translations['upcoming-tours'] }}
                     </button>
                     <button
                         class="inline-flex items-center border-b px-1 py-3 text-xs font-semibold"
                         :class="{'tab': true, 'tab-active text-[rgb(var(--primary-color-100))]  border-[rgb(var(--primary-color-100))]': selectedBookingTab === 1,'border-transparent hover:border-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]  ': selectedBookingTab !== 1}"
                         @click="selectBookingTab(1)"
                     >
-                        {{ $translations["Booking History"] }}
+                        {{ $translations['booking-history'] }}
                     </button>
                 </nav>
             </div>
@@ -80,8 +80,8 @@
                   data-billingaddressoptions="{'show':true, 'required':false}"
                   data-apiloginid="{{ $authorize_net_keys['loginId'] ?? '' }}"
                   data-clientkey="{{ $authorize_net_keys['clientKey'] ?? '' }}"
-                  data-acceptuiformbtntxt="{{ $translations['Confirm & Pay'] }}"
-                  data-acceptuiformheadertxt="{{ $translations['Card Information'] }}"
+                  data-acceptuiformbtntxt="{{ $translations['confirm-pay'] }}"
+                  data-acceptuiformheadertxt="{{ $translations['card-information'] }}"
                   data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}"
                   data-responsehandler="anetResponseHandler" style="display: none;">
             <input class="hidden" type="text" id="transaction_details"
@@ -172,9 +172,9 @@
                 selectedBooking: "",
                 selectedBookingTab: 0, // Default to first tab
                 statusTranslations: {!! json_encode([
-                'Partial Paid' => $translations['Partial Paid'] ?? 'Partial Paid',
-                'Completed' => $translations['Completed'] ?? 'Completed',
-                'Pending' => $translations['Pending'] ?? 'Pending',
+                'Partial Paid' => $translations['partial-paid'] ?? 'Partial Paid',
+                'Completed' => $translations['completed'] ?? 'Completed',
+                'Pending' => $translations['pending'] ?? 'Pending',
                 'Cancelled' => $translations['Cancelled'] ?? 'Cancelled'
             ]) !!},
                 getTranslatedStatus(status) {

@@ -205,7 +205,7 @@
                                     link="true"
                                     href="{{ $url }}"
                                 >
-                                    {{ $translations['View All Tours'] }}
+                                    {{ $translations['view-all-tours'] }}
                                 </x-button>
                             </div>
                         </div>
@@ -328,7 +328,7 @@
                                     link="true"
                                     href="{{ $url }}"
                                 >
-                                    {{ $translations['View All Tours'] }}
+                                    {{ $translations['view-all-tours'] }}
                                 </x-button>
                             </div>
                         </div>

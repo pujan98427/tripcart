@@ -66,12 +66,12 @@
 
                 <div class="space-y-4 md:space-y-6" wire:key="traveller-{{ $traveller_index }}">
                     <h4 class="text-tc_lg traveller-title inline-flex items-center gap-2">
-                        {{ $translations["Traveler"] }} {{ $loop->iteration }}
+                        {{ $translations['traveler'] }} {{ $loop->iteration }}
                         <span>
                             @if ($traveller_index === 0)
-                                ({{ $translations["Lead Traveler"] }})
+                                ({{ $translations['lead-traveler'] }})
                             {{-- @else --}}
-                                {{-- ({{ $traveller == "Adult" ? $translations["Adult"] : ($traveller == "Child" ? $translations["Child"] : $traveller) }}) --}}
+                                {{-- ({{ $traveller == "Adult" ? $translations['adult'] : ($traveller == "Child" ? $translations['child'] : $traveller) }}) --}}
                             @endif
                         </span>
                     </h4>

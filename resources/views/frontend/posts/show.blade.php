@@ -78,7 +78,7 @@
                 class="mt-4 inline-flex text-tc_sm items-center flex-col md:flex-row gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-80),0.4)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2 post-author">
                 @if ($post->author)
                     <span>
-                {{ $translations["Written by"] }}: <a
+                {{ $translations['written-by'] }}: <a
                             aria-label="link"
                             class="author text-[rgba(var(--base-color-80),1)] hover:text-[rgba(var(--primary-color-100),1)]"
                             href="{{ route("author.index", ["username" => $post->author->slug ??
@@ -86,7 +86,7 @@
             </span>
                 @endif
                 <span>
-                {{ $translations["Published On"] }} {{ \Carbon\Carbon::parse($post->published_on)->format("M d, Y") }}
+                {{ $translations['published-on'] }} {{ \Carbon\Carbon::parse($post->published_on)->format("M d, Y") }}
             </span>
 
             </div>
@@ -140,7 +140,7 @@
                             aria-label="link"
                             class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded py-2 px-3.5 inline-flex items-center gap-2 btn">
                             <x-svgs.ArrowLeftSvg />
-                            {{ $translations["Previous"] }}
+                            {{ $translations['previous'] }}
                         </a>
 
                             <a aria-label="link" class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg max-w-[356px] mt-6 block title" href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
@@ -155,7 +155,7 @@
                         <a href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
                             aria-label="link"
                             class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded py-2 px-3.5 inline-flex items-center gap-2 ml-auto btn">
-                            {{ $translations["Next"] }}
+                            {{ $translations['next'] }}
                             <span class="rotate-180">
                                 <x-svgs.ArrowLeftSvg />
                             </span>
@@ -259,7 +259,7 @@
     @if ($related_posts->count())
         <div class="container-1320 mx-auto mt-10 md:mt-24 related-posts">
             {{-- related posts --}}
-            <h2 class="text-center text-tc_5xl mb-10 md:mb-16 title">{{ $translations["Related Posts"] }}</h2>
+            <h2 class="text-center text-tc_5xl mb-10 md:mb-16 title">{{ $translations['related-posts'] }}</h2>
             <div
                 class="flex justify-center max-lg:flex-wrap gap-5 md:gap-[22px] posts"
             >
@@ -322,7 +322,7 @@
                                 aria-label="link"
                                 class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] group post-btn"
                             >
-                                {{ $translations["Read More"] }}
+                                {{ $translations['read-more'] }}
                                 <span
                                     class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1"
                                 >

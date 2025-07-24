@@ -130,14 +130,14 @@
                             <span>
                                 <x-svgs.TripadvisorSvg />
                             </span>
-                            {{ $translations['Write a Review'] }}
+                            {{ $translations['write-a-review'] }}
                         </x-button>
                         @if ($currentTripadvisorIndex < count($tripadvisor_reviews["reviews"]))
                             <button
                                 wire:click="loadMoreData('tripadvisor')"
                                 class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
                             >
-                                {{ $translations['Load More Reviews'] }}
+                                {{ $translations['load-more-reviews'] }}
                             </button>
                         @endif
                     </div>
@@ -168,7 +168,7 @@
                             class="flex gap-2 sm:gap-4 items-center flex-wrap flex-row"
                         >
                             <span class="text-[rgb(var(--base-color-100))]">
-                                {{ $google_reviews["average_rating"] }} {{ $translations['Stars'] }}
+                                {{ $google_reviews["average_rating"] }} {{ $translations['stars'] }}
                             </span>
                             <span class="relative">
                                 <span class="whitespace-nowrap text-base-30 -space-x-[4px]">
@@ -281,14 +281,14 @@
                             <span>
                                 <x-svgs.GoogleSvg />
                             </span>
-                            {{ $translations['Write a Review on Google'] }}
+                            {{ $translations['write-a-review-on-google'] }}
                         </x-button>
                         @if ($currentGoogleIndex < count($google_reviews["reviews"]))
                             <button
                                 wire:click="loadMoreData('google')"
                                 class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
                             >
-                                {{ $translations['Load More Reviews'] }}
+                                {{ $translations['load-more-reviews'] }}
                             </button>
                         @endif
                     </div>
@@ -316,7 +316,7 @@
                         <div class="flex items-center flex-wrap gap-2">
                             <span class="text-[rgb(var(--base-color-100))]">
                                 {{ $trustpilot_reviews["average_rating"] }}
-                                {{ $translations['Stars'] }}
+                                {{ $translations['stars'] }}
                             </span>
                             <span class="relative">
                                 <span class="whitespace-nowrap text-base-30">
@@ -434,14 +434,14 @@
                             <span>
                                 <x-svgs.TrustpilotSvg />
                             </span>
-                            {{ $translations['Write a Review on Trustpilot'] }}
+                            {{ $translations['write-a-review-on-trustpilot'] }}
                         </x-button>
                         @if ($currentTrustpilotIndex < count($trustpilot_reviews["reviews"]))
                             <button
                                 wire:click="loadMoreData('trustpilot')"
                                 class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
                             >
-                                {{ $translations['Load More Reviews'] }}
+                                {{ $translations['load-more-reviews'] }}
                             </button>
                         @endif
                     </div>

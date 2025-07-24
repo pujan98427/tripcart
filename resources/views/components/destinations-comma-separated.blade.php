@@ -45,7 +45,7 @@
 
 
     @if ($showLabel)
-        <strong class="font-semibold title flex-[0_0_110px]">{{ $translations['Destinations'] ?? 'Destinations' }}:</strong>
+        <strong class="font-semibold title flex-[0_0_110px]">{{ $translations['destinations'] ?? 'Destinations' }}:</strong>
     @endif
     <span class="dest-list-wrapper" id="destinations-show-less-{{$tripId}}">
         @foreach ($destinations->slice(0,2) as $destination)
@@ -75,7 +75,7 @@
             type="button"
             class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"
             onclick="showLessDestinations({{$tripId}})">
-            {{ $translations['show less'] ?? 'show less' }}
+            {{ $translations['show-less'] ?? 'show less' }}
         </button>
     </span>
 </div>

@@ -51,7 +51,7 @@
                                 >
                                     1
                                 </span>
-                                {{ $translations['Add Traveler Details'] }}
+                                {{ $translations['add-traveler-details'] }}
                             </h3>
                             <div
                                 class="border-b border-[rgb(var(--base-color-30))] my-4"
@@ -70,7 +70,7 @@
                                 >
                                     2
                                 </span>
-                                {{ $translations['Special Requests/Comments'] }}
+                                {{ $translations['special-requests-comments'] }}
                             </h3>
                             <div
                                 class="border-b border-[rgb(var(--base-color-30))] my-4"
@@ -97,7 +97,7 @@
                                 >
                                     3
                                 </span>
-                                {{ $translations["Add Payment Details"] }}
+                                {{ $translations['add-payment-details'] }}
                             </h3>
                             <div
                                 class="border-b border-[rgb(var(--base-color-30))] my-4"
@@ -122,7 +122,7 @@
                                     </svg>
                                 </span>
                                 <span>
-                                    {{ $translations["This is a secure and SSL-encrypted payment. Your credit card details are safe."] }}
+                                    {{ $translations['this-is-a-secure-and-ssl-encrypted-payment-your-credit-card-details-are-safe'] }}
                                 </span>
                             </div>
                             <div>
@@ -148,7 +148,7 @@
                                         <label
                                             class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg"
                                         >
-                                            {{ $translations["Select Your Payment Method"] }}
+                                            {{ $translations['select-your-payment-method'] }}
                                             <span class="text-alert-red">
                                                 *
                                             </span>
@@ -337,21 +337,21 @@
 
                                     <div class="mt-6 booking-button">
                                         <x-button class="py-3 w-full px-4" id="paymentButton">
-                                            {{ $translations["Book Now"] }}
+                                            {{ $translations['book-now'] }}
                                         </x-button>
-                                        <x-button class="py-3 w-full px-4" id="Authorize-net" style="display: none;">{{ $translations['Book Now'] }}</x-button>
+                                        <x-button class="py-3 w-full px-4" id="Authorize-net" style="display: none;">{{ $translations['book-now'] }}</x-button>
                                         @if ($show_authorize_button)
                                             <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI"
                                                 data-billingaddressoptions="{'show':true, 'required':false}"
                                                 data-apiloginid="{{ $authorize_net_keys['loginId'] }}"
                                                 data-clientkey="{{ $authorize_net_keys['clientKey'] }}"
-                                                data-acceptuiformbtntxt="{{ $translations['Confirm & Pay'] }}"
-                                                data-acceptuiformheadertxt="{{ $translations['Card Information'] }}"
+                                                data-acceptuiformbtntxt="{{ $translations['confirm-pay'] }}"
+                                                data-acceptuiformheadertxt="{{ $translations['card-information'] }}"
                                                 data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}"
                                                 data-responsehandler="anetResponseHandler" style="display: none;">
                                                 <input class="hidden" type="text" id="transaction_details"
                                                     name="transaction_details" />
-                                                {{ $translations['Book Now'] }}
+                                                {{ $translations['book-now'] }}
                                             </x-button>
                                         @endif
                                     </div>

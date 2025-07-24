@@ -29,7 +29,7 @@
                     <button class="show-more-btn text-[rgb(var(--primary-color-100))] inline-block text-tc_sm hover:text-[rgba(var(--primary-color-100),0.9)] font-normal transition-colors duration-200"
                             onclick="TripInfoManager.toggleInfo(this, true)">
                         +{{ $remainingCount }}
-                        {{ $translations["more"] }}
+                        {{ $translations['more'] }}
                     </button>
                 @endif
             </span>
@@ -45,7 +45,7 @@
 
                 <button class="show-less-btn text-[rgb(var(--primary-color-100))] inline-block text-tc_sm hover:text-[rgba(var(--primary-color-100),0.9)] font-normal transition-colors duration-200"
                         onclick="TripInfoManager.toggleInfo(this, false)">
-                    {{ $translations["show less"] }}
+                    {{ $translations['show-less'] }}
                 </button>
             </span>
         </div>

@@ -62,7 +62,7 @@
                         after:bottom-[33px] after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A] trip-badge
                     ">
                     <span class="bg-[#FF754C] text-center absolute text-[14px] font-bold -left-[25px] w-[255px] rotate-45 top-[30px] text-[rgb(var(--white-color))] px-[10px] py-[4px] transform-gpu backface-visibility-hidden"
-                        ">{{ $pricing['discount_percentage'] }}% {{ $translations['Off'] }}</span>
+                        ">{{ $pricing['discount_percentage'] }}% {{ $translations['off'] }}</span>
                 </div>
             @endif
             @if(isCurrencySwitcherEnabled())
@@ -73,13 +73,13 @@
                     @if($priceCategory['selling_price'])
                         <div class="trip-price">
                             @if($priceCategory['crossed_price'] > $priceCategory['selling_price'])
-                            <span class="text-tc_sm font-semibold mb-1"> {{ $translations['From'] }} <del
+                            <span class="text-tc_sm font-semibold mb-1"> {{ $translations['from'] }} <del
                                     class="text-alert-red crossed-price">
                                     {{ formatCurrency($priceCategory['crossed_price']) }}
                                 </del></span>
                             @endif
                             <strong class="{{($pricing['starting_price'] > $pricing['discount_price']) ? 'text-tc_2xl' : 'text-tc_4xl' }} text-[rgb(var(--base-color-100))] block discount-price">
-                                {{ formatCurrency($priceCategory['selling_price']) }} <span class="text-[rgba(var(--base-color-70),0.4)] align-middle font-normal text-[16px]"> /{{ $priceCategory['label']=='Adult' ? $translations['Adult'] :( $priceCategory['label']=='Child' ? $translations['Child'] : $priceCategory['label']) }}</span>
+                                {{ formatCurrency($priceCategory['selling_price']) }} <span class="text-[rgba(var(--base-color-70),0.4)] align-middle font-normal text-[16px]"> /{{ $priceCategory['label']=='Adult' ? $translations['adult'] :( $priceCategory['label']=='Child' ? $translations['child'] : $priceCategory['label']) }}</span>
                             </strong>
                         </div>
                     @endif
@@ -142,12 +142,12 @@
                 @if(!$show_custom_booking_link)
                     @if($preview)
                         <x-button class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                            {{ $booking_button_label ?? $translations['Choose your date'] }}
+                            {{ $booking_button_label ?? $translations['choose-your-date'] }}
                         </x-button>
                     @else
                         <x-button x-on:click="toggleDate = !toggleDate"
                         class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                            {{ $booking_button_label ?? $translations['Choose your date'] }}
+                            {{ $booking_button_label ?? $translations['choose-your-date'] }}
                         </x-button>
                     @endif
                 @else
@@ -164,7 +164,7 @@
             @else
             <x-button link="true" href="{{ $packages ? '#packages' : '#availability' }}"
                 class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                    {{ $booking_button_label ?? $translations['Choose your date'] }}
+                    {{ $booking_button_label ?? $translations['choose-your-date'] }}
             </x-button>
             @endif
             @endif

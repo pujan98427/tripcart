@@ -8,13 +8,13 @@
     <h2
         class="text-tc_lg my-6 px-4 py-2.5 rounded-lg bg-[rgb(var(--base-color-10))]"
     >
-        {{ $translations["Traveler"] }}
+        {{ $translations['traveler'] }}
         {{ $index + 1 }}
 
         @if (isset($traveller->email) || $index === 0)
-            ({{ $translations["Lead Traveler"] }})
+            ({{ $translations['lead-traveler'] }})
         {{-- @elseif (isset($traveller->category) && isset($traveller->category->label)) --}}
-            {{-- ({{ $traveller->category->label == "Adult" ? $translations["Adult"] : ($traveller->category->label == "Child" ? $translations["Child"] : $traveller->category->label) }}) --}}
+            {{-- ({{ $traveller->category->label == "Adult" ? $translations['adult'] : ($traveller->category->label == "Child" ? $translations['child'] : $traveller->category->label) }}) --}}
         @endif
     </h2>
 
@@ -26,7 +26,7 @@
                         <span
                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                         >
-                            {{ $translations["Full Name"] }}:
+                            {{ $translations['full-name'] }}:
                         </span>
                         <strong
                             class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]"
@@ -42,7 +42,7 @@
                         <span
                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                         >
-                            {{ $translations["Email Address"] }}:
+                            {{ $translations['email-address'] }}:
                         </span>
                         <strong
                             class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]"
@@ -57,7 +57,7 @@
                         <span
                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                         >
-                            {{ $translations["Phone"] }}:
+                            {{ $translations['phone'] }}:
                         </span>
                         <strong
                             class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] block"
@@ -72,7 +72,7 @@
                         <span
                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                         >
-                            {{ $translations["Nationality"] }}:
+                            {{ $translations['nationality'] }}:
                         </span>
                         <strong
                             class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] block"
@@ -87,7 +87,7 @@
                         <span
                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                         >
-                            {{ $translations["Date of Birth"] }}:
+                            {{ $translations['date-of-birth'] }}:
                         </span>
                         <strong
                             class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]"

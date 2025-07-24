@@ -4,7 +4,7 @@
 
         @if($shouldShowItineraryButton)
         <div class="flex items-center gap-2 itinerary-btn" >
-            <span class="[rgb(var(--base-color-80))] expand-btn text-tc_xs font-medium whitespace-nowrap">{{ $translations['Expand all'] }}</span>
+            <span class="[rgb(var(--base-color-80))] expand-btn text-tc_xs font-medium whitespace-nowrap">{{ $translations['expand-all'] }}</span>
             <button type="button"
                     @click="enable_switch = !enable_switch; $dispatch('state-show-all-itineraries', enable_switch)"
                     class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-all duration-200 ease-in-out focus:outline-none  "

@@ -113,13 +113,13 @@
                         class="rounded-[32px] px-6 py-8 border border-[rgb(var(--base-color-20))] shadow-6 filter-bar">
                         <div class="flex justify-between items-center">
                             <strong class="text-tc_xl font-semibold filter-title text-[rgb(var(--base-color-100))]">
-                                {{ $translations['Sort & Filter'] }}
+                                {{ $translations['sort-filter'] }}
                             </strong>
 
                             <div>
                                 <button onclick="clearFilters()" area-label="clear filters"
                                     class="underline-offset-4 clear-btn font-normal text-tc_sm !bg-white hover:underline-offset-[6px] underline !text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
-                                    {{ $translations['Clear all'] }}
+                                    {{ $translations['clear-all'] }}
                                 </button>
                             </div>
                         </div>
@@ -139,7 +139,7 @@
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDuration = !activeDuration; $nextTick(() => checkFilterBarHeight())">
                                 <strong
-                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Duration'] }}</strong>
+                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['duration'] }}</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeDuration ? 'rotate-0' : 'rotate-180'">
@@ -187,7 +187,7 @@
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDate = !activeDate; $nextTick(() => checkFilterBarHeight())">
                                 <strong
-                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Dates'] }}</strong>
+                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['dates'] }}</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeDate ? 'rotate-0' : 'rotate-180'">
@@ -237,7 +237,7 @@
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activePrice = !activePrice; $nextTick(() => checkFilterBarHeight())">
                                 <strong
-                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Price'] }}</strong>
+                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['price'] }}</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activePrice ? 'rotate-0' : 'rotate-180'">
@@ -289,7 +289,7 @@
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDestination = !activeDestination; $nextTick(() => checkFilterBarHeight())">
                                 <strong
-                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Destination'] }}</strong>
+                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['destination'] }}</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeDestination ? 'rotate-0' : 'rotate-180'">
@@ -369,7 +369,7 @@
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeActivities = !activeActivities; $nextTick(() => checkFilterBarHeight())">
                                 <strong
-                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Activities'] }}</strong>
+                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['activities'] }}</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeActivities ? 'rotate-0' : 'rotate-180'">
@@ -461,7 +461,7 @@
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDifficulty = !activeDifficulty; $nextTick(() => checkFilterBarHeight())">
                                 <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
-                                    {{ $translations['Difficulty Level'] }}
+                                    {{ $translations['difficulty-level'] }}
                                 </strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
@@ -567,7 +567,7 @@
                             <div class="relative flex-1">
                                 <input type="text"
                                     wire:model.live.debounce.800ms="searchQuery"
-                                    placeholder="{{$translations["Search"]}}..."
+                                    placeholder="{{$translations['search']}}..."
                                     class="rounded-full bg-[rgb(var(--base-color-20))] text-tc_xs border border-transparent placeholder:text-[rgb(var(--base-color-50))] pr-3.5 pl-[42px] py-3 w-full">
                                 <button aria-label="Search"
                                     type="button"
@@ -581,7 +581,7 @@
                                     class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded hidden min-[1201px]:block max-w-[260px]">
                                     <option value="published_on,desc"
                                         {{ $sorting === 'published_on,desc' ? 'selected' : '' }}>
-                                        {{ $translations['Latest'] }}
+                                        {{ $translations['latest'] }}
                                     </option>
                                     <option value="name,asc" {{ $sorting === 'name,asc' ? 'selected' : '' }}>
                                         A-Z
@@ -614,7 +614,7 @@
                                         <span
                                             class="block w-1 group-hover:w-5 h-0.5 transition-all group-hover:bg-[rgb(var(--white-color))] duration-300 mx-auto bg-[rgb(var(--base-color-50))]"></span>
                                     </span>
-                                    <span class="hidden sm:block">{{ $translations['Sort & Filter'] }}</span>
+                                    <span class="hidden sm:block">{{ $translations['sort-filter'] }}</span>
                                 </button>
                                 <div
                                     class="pointer-events-none fixed mobile-filter-content  right-0 top-0  h-full flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full">
@@ -628,11 +628,11 @@
                                                     <x-svgs.CrossSvg />
                                                 </button>
                                                 <strong class=" font-medium filter-title">
-                                                    {{ $translations['Sort & Filter'] }}
+                                                    {{ $translations['sort-filter'] }}
                                                 </strong>
                                                 <button onclick="clearFilters()"
                                                     class="underline-offset-4 clear-btn text-tc_sm font-normal hover:underline-offset-[6px] underline text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
-                                                    {{ $translations['Clear all'] }}
+                                                    {{ $translations['clear-all'] }}
                                                 </button>
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
@@ -655,7 +655,7 @@
                                                     x-on:click="activeDuration = !activeDuration; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
-                                                        {{ $translations['Duration'] }}
+                                                        {{ $translations['duration'] }}
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
@@ -707,7 +707,7 @@
                                                     x-on:click="activePrice = !activePrice; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
-                                                        {{ $translations['Price'] }}
+                                                        {{ $translations['price'] }}
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
@@ -757,7 +757,7 @@
                                                     x-on:click="activeDestination = !activeDestination; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
-                                                        {{ $translations['Destination'] }}
+                                                        {{ $translations['destination'] }}
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
@@ -848,7 +848,7 @@
                                                     x-on:click="activeActivities = !activeActivities; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
-                                                        {{ $translations['Activities'] }}
+                                                        {{ $translations['activities'] }}
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
@@ -904,7 +904,7 @@
                                                     x-on:click="activeDate = !activeDate; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
-                                                        {{ $translations['Dates'] }}
+                                                        {{ $translations['dates'] }}
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
@@ -948,7 +948,7 @@
                                                     x-on:click="activeDifficulty = !activeDifficulty; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
-                                                        {{ $translations['Difficulty Level'] }}
+                                                        {{ $translations['difficulty-level'] }}
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
@@ -1051,7 +1051,7 @@
                                     class="sass-ui trip-filter text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl block lg:hidden max-w-[260px]">
                                     <option value="published_on,desc"
                                         {{ $sorting === 'published_on,desc' ? 'selected' : '' }}>
-                                        {{ $translations['Latest'] }}
+                                        {{ $translations['latest'] }}
                                     </option>
                                     <option value="name,asc" {{ $sorting === 'name,asc' ? 'selected' : '' }}>
                                         A-Z
@@ -1175,7 +1175,7 @@
                                                                     </span>
                                                                     <span
                                                                         class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
-                                                                        {{ $translations['Previous'] }}
+                                                                        {{ $translations['previous'] }}
                                                                     </span>
                                                                 </button>
                                                                 <!--Carousel controls - next item-->
@@ -1190,7 +1190,7 @@
                                                                     </span>
                                                                     <span
                                                                         class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
-                                                                        {{ $translations['Next'] }}
+                                                                        {{ $translations['next'] }}
                                                                     </span>
                                                                 </button>
                                                             @endif
@@ -1222,7 +1222,7 @@
                                                                         {{ $trip->defaultPrice->selling_price }},
                                                                     )
                                                                 "></span>%
-                                                                {{ $translations['Off'] }}
+                                                                {{ $translations['off'] }}
                                                             </span>
                                                         </span>
                                                     @endif
@@ -1262,7 +1262,7 @@
                                                                 class="flex max-[991px]:justify-between difficulty-wrapper">
                                                                 <strong
                                                                     class="font-semibold flex-[0_0_110px] title text-tc_xs">
-                                                                    {{ $translations['Difficulty'] }}:
+                                                                    {{ $translations['difficulty'] }}:
                                                                 </strong>
 
                                                                 <span
@@ -1290,7 +1290,7 @@
                                                             <div
                                                                 class="flex max-[991px]:justify-between age-range-wrapper text-tc_xs">
                                                                 <strong class="font-semibold title flex-[0_0_110px]">
-                                                                    {{ $translations['Age Range'] }}:
+                                                                    {{ $translations['age-range'] }}:
                                                                 </strong>
                                                                 <span class="age-range">
                                                                     {{ implode('-', $trip->age_range) }}
@@ -1301,14 +1301,14 @@
                                                         @php
                                                             $groupSize = $trip->prices && count($trip->prices) ? [
                                                                 $trip->prices->first()->min_pax??0,
-                                                                $trip->prices->first()->max_pax ?: $translations['Unlimited']
+                                                                $trip->prices->first()->max_pax ?: $translations['unlimited']
                                                             ] : null;
                                                         @endphp
                                                         @if (in_array('group-size', $activeTourInfoIn) && $show_group_size_info && $groupSize)
                                                             <div
                                                                 class="flex max-[991px]:justify-between age-range-wrapper text-tc_xs">
                                                                 <strong class="font-semibold title flex-[0_0_110px]">
-                                                                    {{ $translations['Group Size'] }}:
+                                                                    {{ $translations['group-size'] }}:
                                                                 </strong>
                                                                 <span class="age-range">
                                                                     {{ is_array($groupSize) ? implode('-', $groupSize) : $groupSize }}
@@ -1341,7 +1341,7 @@
                                                                 @if ($trip->type != 'single day' && $trip->duration_value_day)
                                                                     <p
                                                                         class="text-tc_xs price-per text-[rgb(var(--base-color-100))]">
-                                                                        {{ $translations['Price/day'] }}
+                                                                        {{ $translations['price-day'] }}
                                                                     </p>
                                                                     <strong
                                                                         class="text-tc_sm actual-price text-[rgb(var(--base-color-100))] mb-2">
@@ -1356,11 +1356,11 @@
                                                                     class="text-tc_xs duration-label text-[rgb(var(--base-color-100))]">
                                                                     @if ($trip->type == 'single day')
                                                                         @if ($trip->hours || $trip->minutes)
-                                                                            {{ $translations['Duration'] }}
+                                                                            {{ $translations['duration'] }}
                                                                         @endif
                                                                     @else
                                                                         @if ($trip->duration_value_day)
-                                                                            {{ $trip->duration_value_day > 1 ? $translations['Days'] : $translations['Day'] }}
+                                                                            {{ $trip->duration_value_day > 1 ? $translations['days'] : $translations['day'] }}
                                                                         @endif
                                                                     @endif
                                                                 </p>
@@ -1380,7 +1380,7 @@
                                                                 @if ($trip->defaultPrice->crossed_price)
                                                                     <p
                                                                         class="text-tc_xs cross-price text-[rgb(var(--base-color-100))]">
-                                                                        {{ $translations['From'] }}
+                                                                        {{ $translations['from'] }}
                                                                         <del class="text-[#DE2D2D]">
                                                                             @if ($trip->defaultPrice !== null)
                                                                             {{ formatCurrency($trip->defaultPrice->crossed_price) }}
@@ -1399,7 +1399,7 @@
                                                                 @if ($trip->defaultPrice->crossed_price)
                                                                     <p
                                                                         class="text-tc_xxs cross-price font-medium text-[rgb(var(--base-color-100))]">
-                                                                        {{ $translations['You save'] }}
+                                                                        {{ $translations['you-save'] }}
                                                                         @if ($trip->defaultPrice !== null)
                                                                         {{ formatCurrency($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) }}
                                                                             {{-- {{ $currency }}{{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }} --}}
@@ -1414,7 +1414,7 @@
                                                     <x-button
                                                         class="mt-4 block view-detail px-6 py-2.5 tour-btn text-center"
                                                         link="true" href='{{ "/$seoTripSlug/$trip->slug/" }}'>
-                                                        {{ $translations['View Details'] }}
+                                                        {{ $translations['view-details'] }}
                                                     </x-button>
                                                     @php
                                                         $nextDepartures = $trip->nextDepartures();
@@ -1424,7 +1424,7 @@
                                                         <div class="mt-2 next-departure">
                                                             <span
                                                                 class="text-tc_xs leading-[1.71] text-[rgb(var(--base-color-100))]">
-                                                                {{ $translations['Next Departures'] }}
+                                                                {{ $translations['next-departures'] }}
                                                             </span>
                                                             <ul class="list-none departure-list">
                                                                 @foreach ($nextDepartures as $nextDeparture)

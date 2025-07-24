@@ -8,7 +8,7 @@
                     href="{{ $url }}"
                     target="_blank"
                     class="translate-x-0 translate-y-0 hover:translate-x-1 focus-visible:translate-x-1 transition duration-200 ease-in-out cursor-pointer text-[rgb(var(--base-color-100))] group relative"
-                    title="{{ $translations["Share on"] }} {{ ucfirst($platform) }}"
+                    title="{{ $translations['share-on'] }} {{ ucfirst($platform) }}"
                 >
                     <div
                         class="flex items-center justify-center bg-[rgb(var(--white-color))] aspect-square h-10 w-10 rounded-full shadow-[0px_4px_8px_0px_#0000001A]"
@@ -56,7 +56,7 @@
                             <span
                                 class="text-tc_xs text-[rgb(var(--white-color))] font-semibold text-[12px]"
                             >
-                                {{ $translations["Share on"] }}
+                                {{ $translations['share-on'] }}
                                 {{ ucfirst($platform) }}
                             </span>
                         </div>
