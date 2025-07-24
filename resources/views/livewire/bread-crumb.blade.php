@@ -3,7 +3,7 @@
         @if (!$loop->last)
             <span class="inline-block first-letter:uppercase align-middle">
                 <a class="hover:text-[rgb(var(--primary-color-100))]  label" href="{{ $breadcrumb['url'] }}" aria-label="{{ $breadcrumb['label'] }}">
-                    {{ translation(($breadcrumb['label'))] ?? str_replace('-', ' ', $breadcrumb['label']) }}
+                    {{ translation(($breadcrumb['label'])) ?? str_replace('-', ' ', $breadcrumb['label']) }}
                 </a>
             </span>            
             @if ($breadcrumb_settings['separator']=='slash_divider')
@@ -17,7 +17,7 @@
             @endif
         @else
             <span class="inline-block align-middle font-medium first-letter:uppercase  label text-[rgb(var(--base-color-100))]">
-                <span>{{ translation(($breadcrumb['label'))] ?? str_replace('-', ' ', $breadcrumb['label']) }}</span>
+                <span>{{ translation(($breadcrumb['label'])) ?? str_replace('-', ' ', $breadcrumb['label']) }}</span>
             </span>
         @endif
     @endforeach
