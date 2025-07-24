@@ -36,7 +36,7 @@
     <meta name="msapplication-TileImage" content="{{ asset('images/favicon.ico') }}" />
     <meta property="msapplication-TileImage" content="{{ asset('images/favicon.ico') }}" />
 
-    @if(!Str::startsWith(str_replace(['https://', 'http://'], '', request()->fullUrl()), str_replace(['https://', 'http://'], '', env('APP_URL'))))
+    @if (!Str::contains(request()->fullUrl(), str_replace(['https://', 'http://'], '', env('APP_URL'))))
         <meta name="robots" content="noindex, nofollow" />
     @endif
 

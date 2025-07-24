@@ -11,7 +11,7 @@
         // Determine robots meta tag
         $robots = "";
         $isRedirected = str_contains(request()->headers->get('referer'), 'author') && \Route::currentRouteName()=="agency.home";
-        if(Str::contains(request()->path(), 'not-found') || $isRedirected){
+        if(Str::contains(request()->path(), 'not-found') || Str::contains(request()->path(), 'login') || $isRedirected){
             $robots = "noindex, nofollow";
         }else{
             if (isset($seoMataHeaders)) {
