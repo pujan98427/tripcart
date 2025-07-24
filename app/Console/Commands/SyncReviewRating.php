@@ -27,6 +27,9 @@ class SyncReviewRating extends Command
      */
     protected $description = 'Sync review ratings for a specific agency or for all agencies if no agency_id is provided';
 
+    private $google_review_limit = 20;
+    private $tripadvisor_review_limit = 20;
+    private $trustpilot_review_limit = 20;
     /**
      * Execute the console command.
      */
@@ -103,7 +106,7 @@ class SyncReviewRating extends Command
             if ($agency->review->show_google_review) {
                 $this->info("******** Fetching google reviews for agency: {$agency->title} ********");
                 $placeID = $agency->review->google_place_id;
-                $limit = 20;
+                $limit = $this->google_review_limit;
                 $cursor = null;
                 $googleReviewStatus = DB::table('google_review_status')->where('agency_id', $agency->id)->where('place_id', $placeID)->first();
                 if($googleReviewStatus){
@@ -198,7 +201,7 @@ class SyncReviewRating extends Command
             if ($agency->review->show_tripadvisor_review) {
                 $this->info("******** Fetching tripadvisor reviews for agency: {$agency->title} ********");
                 $offset = 0;
-                $limit = 1;
+                $limit = $this->tripadvisor_review_limit;
                 // Use regex to extract page id information of the Tripadvisor URL
                 $regex = '/tripadvisor\.[^\/]+\/(?:.*?)-(d\d+)-[^\/]*\.html/i';
                 preg_match($regex, $agency->review->tripadvisor_business_url, $matches);
