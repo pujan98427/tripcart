@@ -1441,7 +1441,7 @@
                                                                             $translated_month =
                                                                                 $date_split[0] .
                                                                                 ' ' .
-                                                                                translation($date_split[1)];
+                                                                                translation($date_split[1]);
                                                                         @endphp
                                                                         {{ $translated_month }}
                                                                         <span class="italic">

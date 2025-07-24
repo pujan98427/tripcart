@@ -16,7 +16,7 @@
                 class="tripNav-item border-b-2 whitespace-nowrap px-1  pb-2 inline-block font-semibold text-[rgb(var(--base-color-70))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] border-white {{ $menuName["id"] === $currentSection ? "active" : "" }}"
                 aria-label="{{ $menuName["name"] }}"
             >
-                {{ array_key_exists($menuName["name"], $translations) ? translation($menuName["name")] : $menuName["name"] }}
+                {{ array_key_exists($menuName["name"], $translations) ? translation($menuName["name"]) : $menuName["name"] }}
             </a>
         </li>
     @endforeach

@@ -83,7 +83,7 @@
                                 $start_date =
                                     $exploded_date[0] .
                                     ' ' .
-                                    translation($month[0)] .
+                                    translation($month[0]) .
                                     ', ' .
                                     $exploded_date[2] .
                                     ' (' .
@@ -104,7 +104,7 @@
                                 $end_date =
                                     $exploded_date[0] .
                                     ' ' .
-                                    translation($month[0)] .
+                                    translation($month[0]) .
                                     ', ' .
                                     $exploded_date[2] .
                                     ' (' .
