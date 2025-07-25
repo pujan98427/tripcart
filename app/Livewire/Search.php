@@ -87,6 +87,7 @@ class Search extends Component
     public int|float $exchangeRate = 1;
     public $tourCustomFilters=[];
     public $activeTourInfoIn=[];
+    public $faq_schemas = [];
     public function mount(): void
     {
         $redisService = new RedisService();
@@ -229,6 +230,8 @@ class Search extends Component
             //seo data populate
             if ($destination->description !== "" && $destination->description !== '""' && $destination->description !== null && $destination->description !== 'null') {
                 $this->decodedDescription = $destination && $destination->description ? $destination->description : null;
+                // Generate FAQ schemas from destination description
+                $this->faq_schemas = editorToFAQs($destination->description);
             }
         }
 
@@ -272,6 +275,8 @@ class Search extends Component
             //seo data populate
             if ($activity->description !== "" && $activity->description !== '""' && $activity->description !== null && $activity->description !== 'null') {
                 $this->decodedDescription = $activity && $activity->description ? $activity->description : null;
+                // Generate FAQ schemas from activity description
+                $this->faq_schemas = editorToFAQs($activity->description);
             }
         }
 
@@ -372,7 +377,12 @@ class Search extends Component
     // #[Layout('layouts.app')]
     public function render()
     {
-        return view('livewire.search', ['trips' => $this->applySearch(), "params" => $this->params, 'monthLists' => $this->getMonthlyTripCounts()])
+        return view('livewire.search', [
+            'trips' => $this->applySearch(), 
+            'params' => $this->params, 
+            'monthLists' => $this->getMonthlyTripCounts(),
+            'faq_schemas' => $this->faq_schemas
+        ])
             ->layout('components.layouts.app', ['title' => $this->title]);
     }
 
