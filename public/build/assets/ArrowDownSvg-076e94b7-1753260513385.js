@@ -1,2 +1,0 @@
-import{_ as o,e as r,j as t,g as n}from"./app-3d5f6dd4-1753260513385.js";const s={},c={width:"16",height:"16",viewBox:"0 0 16 16",fill:"none",xmlns:"http://www.w3.org/2000/svg"};function i(l,e){return r(),t("svg",c,e[0]||(e[0]=[n("path",{d:"M8.00004 3.33337V12.6667M8.00004 12.6667L12.6667 8.00004M8.00004 12.6667L3.33337 8.00004",stroke:"currentcolor","stroke-width":"0.888889","stroke-linecap":"round","stroke-linejoin":"round"},null,-1)]))}const d=o(s,[["render",i]]);export{d as A};
-//# sourceMappingURL=ArrowDownSvg-076e94b7-1753260513385.js.map
