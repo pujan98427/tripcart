@@ -89,9 +89,7 @@ class SyncReviewRatingForGoogle extends Command
                 'event_date' => Carbon::now()->format('Y-m-d')
             ],
             [
-                'event_max_id' => isset($processAgency['target_id']) && $processAgency['target_id'] !== null
-                    ? (int)$processAgency['target_id'] + 1
-                    : 1
+                'event_max_id' => $processAgency['target_id'] ? (int)$processAgency['target_id'] + 1 : 1
             ]
         );
     }
@@ -131,7 +129,7 @@ class SyncReviewRatingForGoogle extends Command
         $result = $query->first();
 
         return [
-            'agency_id' => $result->agency_id ?? '',
+            'agency_id' => $result?->agency_id ?? '',
             'target_id' => $targetId,
         ];
     }
