@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Enums\ReviewType;
 use App\Models\Agency;
+use App\Models\ConsoleEventStatus;
 use App\Models\RatingReview;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
@@ -57,12 +58,71 @@ class SyncReviewRatingForTrustPilot extends Command
 
     private function syncReviewsForAllAgencies()
     {
-        $agency = Agency::first();
-        if ($agency) {
-            $this->processSyncForAgency($agency);
-        } else {
+        $processAgency = $this->getNextAgencyForSync();
+
+        if (empty($processAgency['agency_id'])) {
             Log::error("No agencies found for Trustpilot review sync.");
+            return;
         }
+
+        $agency = Agency::find($processAgency['agency_id']);
+
+        if (!$agency) {
+            Log::error("Agency with ID {$processAgency['agency_id']} not found for Trustpilot review sync.");
+            return;
+        }
+
+        $this->processSyncForAgency($agency);
+
+        ConsoleEventStatus::updateOrCreate(
+            [
+                'event_flag' => 'sync_review_rating_for_trustpilot',
+                'event_date' => Carbon::now()->format('Y-m-d')
+            ],
+            [
+                'event_max_id' => $processAgency['target_id'] ? (int)$processAgency['target_id'] + 1 : 1
+            ]
+        );
+    }
+
+    private function getNextAgencyForSync()
+    {
+        $today = Carbon::now()->format('Y-m-d');
+        $yesterday = Carbon::now()->subDay()->format('Y-m-d');
+
+        $eventStatus = ConsoleEventStatus::where([
+            'event_flag' => 'sync_review_rating_for_trustpilot',
+            'event_date' => $today
+        ])->first();
+
+        if (!$eventStatus) {
+            $eventStatus = ConsoleEventStatus::where([
+                'event_flag' => 'sync_review_rating_for_trustpilot',
+                'event_date' => $yesterday
+            ])->first();
+        }
+
+        $targetId = null;
+        if ($eventStatus) {
+            $maxReviewStatusId = DB::table('trust_pilot_review_status')->max('id');
+            $eventMaxId = $eventStatus->event_max_id;
+            $targetId = ($eventMaxId !== null && $eventMaxId < $maxReviewStatusId) ? $eventMaxId : null;
+        }
+
+        $query = DB::table('trust_pilot_review_status')
+            ->select('agency_id')
+            ->orderBy('id', 'asc');
+
+        if ($targetId !== null) {
+            $query->where('id', $targetId);
+        }
+
+        $result = $query->first();
+
+        return [
+            'agency_id' => $result?->agency_id ?? '',
+            'target_id' => $targetId,
+        ];
     }
 
     private function processSyncForAgency($agency)
