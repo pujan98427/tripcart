@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Enums\ReviewType;
 use App\Models\Agency;
+use App\Models\ConsoleEventStatus;
 use App\Models\RatingReview;
 use App\Models\RatingReviewImage;
 use Carbon\Carbon;
@@ -66,14 +67,74 @@ class SyncReviewRatingForGoogle extends Command
 
     private function syncReviewsForAllAgencies()
     {
-        // If you want to sync for all agencies, you can loop through all agencies here.
-        // For now, keeping the original logic (first agency).
-        $agency = Agency::first();
-        if ($agency) {
-            $this->processSyncForAgency($agency);
-        } else {
+        $lastProcessedAgencyId = $this->getProcesAgencyId();
+
+        $agency = Agency::select('id', 'domain', 'has_custom_domain', 'custom_domain')
+            ->where('id', '>=', $lastProcessedAgencyId)
+            ->orderBy('id', 'asc')
+            ->first();
+
+        if (!$agency) {
             Log::error("No agencies found for Google review sync.");
+            return;
         }
+
+        $this->processSyncForAgency($agency);
+
+        $googleReviewStatus = DB::table('google_review_status')
+            ->select('id')
+            ->where('agency_id', $agency->id)
+            ->first();
+
+        if ($googleReviewStatus) {
+            ConsoleEventStatus::updateOrCreate(
+                [
+                    'event_flag' => 'sync_review_rating_for_google',
+                    'event_date' => Carbon::now()->format('Y-m-d')
+                ],
+                [
+                    'event_max_id' => $googleReviewStatus->id
+                ]
+            );
+        } else {
+            Log::warning("No google_review_status found for agency ID {$agency->id} after sync.");
+        }
+    }
+
+    private function getProcesAgencyId()
+    {
+        $today = Carbon::now()->format('Y-m-d');
+        $yesterday = Carbon::now()->subDay()->format('Y-m-d');
+
+        $eventStatus = ConsoleEventStatus::where([
+            'event_flag' => 'sync_review_rating_for_google',
+            'event_date' => $today
+        ])->first();
+
+        if (!$eventStatus) {
+            $eventStatus = ConsoleEventStatus::where([
+                'event_flag' => 'sync_review_rating_for_google',
+                'event_date' => $yesterday
+            ])->first();
+        }
+
+        // Determine the target google_review_status id to resume from
+        $targetId = null;
+        if ($eventStatus) {
+            $maxReviewStatusId = DB::table('google_review_status')->max('id');
+            $eventMaxId = $eventStatus->event_max_id;
+            $targetId = ($eventMaxId == $maxReviewStatusId) ? null : $eventMaxId;
+        }
+
+        // Build the query to get the next agency_id to process
+        $query = DB::table('google_review_status')
+            ->select('agency_id')
+            ->orderBy('id', 'asc');
+        if ($targetId) {
+            $query->where('id', $targetId);
+        }
+        $result = $query->first();
+        return $result->agency_id ?? '';
     }
 
     private function processSyncForAgency($agency)
