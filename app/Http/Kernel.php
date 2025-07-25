@@ -3,7 +3,6 @@
 namespace App\Http;
 
 use App\Http\Middleware\DomainValidation;
-use App\Http\Middleware\DynamicSessionDomain;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\ExcludeVueRoutes;
 use App\Http\Middleware\GuestSession;
@@ -21,7 +20,6 @@ class Kernel extends HttpKernel
      * @var array<int, class-string|string>
      */
     protected $middleware = [
-        DynamicSessionDomain::class,
         // \App\Http\Middleware\TrustHosts::class,
         \App\Http\Middleware\TrustProxies::class,
         \Illuminate\Http\Middleware\HandleCors::class,
