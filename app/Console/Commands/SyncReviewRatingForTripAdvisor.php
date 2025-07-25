@@ -11,6 +11,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+
 class SyncReviewRatingForTripAdvisor extends Command
 {
     /**
@@ -25,9 +26,15 @@ class SyncReviewRatingForTripAdvisor extends Command
      *
      * @var string
      */
-    protected $description = 'Sync review ratings for tripadvisor for a specific agency or for all agencies if no agency_id is provided';
+    protected $description = 'Sync review ratings for Tripadvisor for a specific agency or for all agencies if no agency_id is provided';
 
-    private $tripadvisor_review_limit = 20;
+    /**
+     * Number of reviews to fetch per request.
+     *
+     * @var int
+     */
+    private $tripadvisorReviewLimit = 20;
+
     /**
      * Execute the console command.
      */
@@ -35,7 +42,7 @@ class SyncReviewRatingForTripAdvisor extends Command
     {
         $agencyId = $this->argument('agency_id');
 
-        $this->info("################################# Starting Tripadvisor Review Sync Operation #################################");
+        Log::info(str_repeat('#', 15) . ' Starting Tripadvisor Review Sync Operation ' . str_repeat('#', 15));
 
         if ($agencyId) {
             $this->syncReviewsForAgency($agencyId);
@@ -43,14 +50,14 @@ class SyncReviewRatingForTripAdvisor extends Command
             $this->syncReviewsForAllAgencies();
         }
 
-        $this->info("################################# Tripadvisor Review Sync Operation Completed #################################");
+        Log::info(str_repeat('#', 15) . ' Tripadvisor Review Sync Operation Completed ' . str_repeat('#', 15));
     }
 
     private function syncReviewsForAgency($agencyId)
     {
         $agency = Agency::find($agencyId);
         if (!$agency) {
-            $this->error("Agency with ID {$agencyId} not found for tripadvisor review sync.");
+            Log::error("Agency with ID {$agencyId} not found for Tripadvisor review sync.");
             return 1;
         }
         $this->processSyncForAgency($agency);
@@ -58,102 +65,131 @@ class SyncReviewRatingForTripAdvisor extends Command
 
     private function syncReviewsForAllAgencies()
     {
+        // If you want to sync for all agencies, you can use Agency::all() and loop.
+        // For now, keeping the original logic.
         $agency = Agency::first();
-        $this->processSyncForAgency($agency);
+        if ($agency) {
+            $this->processSyncForAgency($agency);
+        } else {
+            Log::error("No agencies found for Tripadvisor review sync.");
+        }
     }
 
     private function processSyncForAgency($agency)
     {
-        $this->info("************************************* Syncing tripadvisor reviews for agency: {$agency->title} *************************************");
+        Log::info(str_repeat('*', 37) . " Syncing Tripadvisor reviews for agency: {$agency->title} " . str_repeat('*', 37));
         $this->syncTripadvisorReviews($agency);
-        $this->info("************************************* Tripadvisor reviews sync operation completed for agency: {$agency->title} *************************************");
+        Log::info(str_repeat('*', 37) . " Tripadvisor reviews sync operation completed for agency: {$agency->title} " . str_repeat('*', 37));
     }
 
     private function syncTripadvisorReviews($agency)
     {
-        if ($agency->review->show_tripadvisor_review) {
-            $this->info("***************** Syncing tripadvisor reviews for agency: {$agency->title} ******************");
+        if (!empty($agency->review) && $agency->review->show_tripadvisor_review) {
+            Log::info(str_repeat('*', 17) . " Syncing Tripadvisor reviews for agency: {$agency->title} " . str_repeat('*', 17));
             $this->fetchTripadvisorReviews($agency);
-            $this->info("***************** Tripadvisor reviews synced for agency: {$agency->title} ******************");
+            Log::info(str_repeat('*', 17) . " Tripadvisor reviews synced for agency: {$agency->title} " . str_repeat('*', 17));
         }
     }
 
     private function fetchTripadvisorReviews($agency)
     {
-        try{
-            if ($agency->review->show_tripadvisor_review) {
-                $this->info("******** Fetching tripadvisor reviews for agency: {$agency->title} ********");
-                $offset = 0;
-                $limit = $this->tripadvisor_review_limit;
-                // Use regex to extract page id information of the Tripadvisor URL
-                $regex = '/tripadvisor\.[^\/]+\/(?:.*?)-(d\d+)-[^\/]*\.html/i';
-                preg_match($regex, $agency->review->tripadvisor_business_url, $matches);
-                if (empty($matches)) {
-                    Log::error("******** Invalid Tripadvisor URL for agency: {$agency->title} ********");
+        try {
+            if (empty($agency->review) || !$agency->review->show_tripadvisor_review) {
+                return;
+            }
+
+            Log::info(str_repeat('*', 8) . " Fetching Tripadvisor reviews for agency: {$agency->title} " . str_repeat('*', 8));
+            $offset = 0;
+            $limit = $this->tripadvisorReviewLimit;
+
+            // Use regex to extract page id information of the Tripadvisor URL
+            $regex = '/tripadvisor\.[^\/]+\/(?:.*?)-(d\d+)-[^\/]*\.html/i';
+            preg_match($regex, $agency->review->tripadvisor_business_url, $matches);
+
+            if (empty($matches)) {
+                Log::error("******** Invalid Tripadvisor URL for agency: {$agency->title} ********");
+                return;
+            }
+
+            // Extract the page ID from the URL and remove the 'd' prefix
+            $pageId = isset($matches[1]) ? ltrim($matches[1], 'd') : null;
+            $rapidApiKey = $agency->review->rapid_api_key;
+
+            $reviewStatus = DB::table('trip_advisor_review_status')
+                ->where('agency_id', $agency->id)
+                ->where('location_id', $pageId)
+                ->first();
+
+            if ($reviewStatus) {
+                if ($reviewStatus->is_completed) {
+                    Log::error("******** Tripadvisor reviews already fetched for agency: {$agency->title} ********");
                     return;
                 }
-                // Extract the page ID from the URL
-                $pageId = $matches[1] ?? null;
-                // Remove the 'd' prefix from the page ID
-                $pageId = substr($pageId, 1);
-                $rapidapikey = $agency->review->rapid_api_key;
-                $tripadvisorReviewStatus = DB::table('trip_advisor_review_status')->where('agency_id', $agency->id)->where('location_id', $pageId)->first();
-                if($tripadvisorReviewStatus){
-                    if($tripadvisorReviewStatus->is_completed){
-                        $this->error("******** Tripadvisor reviews already fetched for agency: {$agency->title} ********");
-                        return;
-                    }
-                    $offset = $tripadvisorReviewStatus->offset;
-                }
-                $client = new \GuzzleHttp\Client();
-                $response = $client->request('GET', 'https://tripadvisor.p.rapidapi.com/reviews/list', [
-                    'query' => [
-                        'location_id' => $pageId,
-                        'offset' => $offset,
-                        'limit' => $limit
-                    ],
-                    'headers' => [
-                        'x-rapidapi-key' => $rapidapikey,
-                        'x-rapidapi-host' => 'travel-advisor.p.rapidapi.com'
-                    ]
-                ]);
-                $result = json_decode($response->getBody(), true);
-                if($result && isset($result['data'])){
-                    $reviews = $result['data'];
-                    if($reviews){
-                        foreach ($reviews as $tripadvisor_review) {
-                            $ratingReview = RatingReview::updateOrCreate([
-                                'type' => ReviewType::TRIPADVISOR,
-                                'agency_id' => $agency->id,
-                                'username' => $tripadvisor_review["user"]["username"] ?? $tripadvisor_review["user"]["name"] ?? "",
-                                'title' => $tripadvisor_review['title'],
-                                'description' => $tripadvisor_review['text'],
-                                'review_time' => Carbon::parse($tripadvisor_review["published_date"]),
-                            ],[
-                                'rating' => $tripadvisor_review['rating'],
-                                'user_avatar' => $tripadvisor_review["user"]["avatar"]["small"]["url"] ?? null,
-                                'review_time' => Carbon::parse($tripadvisor_review["published_date"]),
-                            ]);
-                            if (isset($tripadvisor_review["photos"]) && !empty($tripadvisor_review["photos"])) {
-                                foreach ($tripadvisor_review["photos"] as $photo) {
-                                    if ($photo && array_key_exists("images", $photo) && array_key_exists("large", $photo["images"])) {
-                                        RatingReviewImage::updateOrCreate([
-                                            'rating_review_id' => $ratingReview->id,
-                                            'image_path' => $photo["images"]["large"]["url"]
-                                        ],[
-                                            'rating_review_id' => $ratingReview->id,
-                                            'image_path' => $photo["images"]["large"]["url"]
-                                        ]);
-                                    }
+                $offset = $reviewStatus->offset;
+            }
+
+            $client = new \GuzzleHttp\Client();
+            $response = $client->request('GET', 'https://tripadvisor.p.rapidapi.com/reviews/list', [
+                'query' => [
+                    'location_id' => $pageId,
+                    'offset' => $offset,
+                    'limit' => $limit
+                ],
+                'headers' => [
+                    'x-rapidapi-key' => $rapidApiKey,
+                    'x-rapidapi-host' => 'travel-advisor.p.rapidapi.com'
+                ]
+            ]);
+
+            $result = json_decode($response->getBody(), true);
+
+            if ($result && isset($result['data']) && is_array($result['data'])) {
+                $reviews = $result['data'];
+                if (!empty($reviews)) {
+                    foreach ($reviews as $review) {
+                        $username = $review["user"]["username"] ?? $review["user"]["name"] ?? "";
+                        $avatar = $review["user"]["avatar"]["small"]["url"] ?? null;
+                        $reviewTime = isset($review["published_date"]) ? Carbon::parse($review["published_date"]) : null;
+
+                        $ratingReview = RatingReview::updateOrCreate([
+                            'type' => ReviewType::TRIPADVISOR,
+                            'agency_id' => $agency->id,
+                            'username' => $username,
+                            'title' => $review['title'],
+                            'description' => $review['text'],
+                            'review_time' => $reviewTime,
+                        ], [
+                            'rating' => $review['rating'],
+                            'user_avatar' => $avatar,
+                            'review_time' => $reviewTime,
+                        ]);
+
+                        if (!empty($review["photos"])) {
+                            foreach ($review["photos"] as $photo) {
+                                $imageUrl = $photo["images"]["large"]["url"] ?? null;
+                                if ($imageUrl) {
+                                    RatingReviewImage::updateOrCreate([
+                                        'rating_review_id' => $ratingReview->id,
+                                        'image_path' => $imageUrl
+                                    ], [
+                                        'rating_review_id' => $ratingReview->id,
+                                        'image_path' => $imageUrl
+                                    ]);
                                 }
                             }
                         }
-                        $reviewCount = count($reviews);
-                        $totalReviews = $result['paging']['total_results'];
-                        $offset = $offset + $limit;
-                        if($tripadvisorReviewStatus){
-                            $remainingReviews = (int)$tripadvisorReviewStatus->remaining_reviews - $reviewCount;
-                            DB::table('trip_advisor_review_status')->where('agency_id', $agency->id)->where('location_id', $pageId)->update([
+                    }
+
+                    $reviewCount = count($reviews);
+                    $totalReviews = $result['paging']['total_results'] ?? $reviewCount;
+                    $offset += $limit;
+
+                    if ($reviewStatus) {
+                        $remainingReviews = (int)$reviewStatus->remaining_reviews - $reviewCount;
+                        DB::table('trip_advisor_review_status')
+                            ->where('agency_id', $agency->id)
+                            ->where('location_id', $pageId)
+                            ->update([
                                 'is_completed' => $remainingReviews > 0 ? false : true,
                                 'remaining_reviews' => $remainingReviews,
                                 'total_reviews' => $totalReviews,
@@ -161,26 +197,28 @@ class SyncReviewRatingForTripAdvisor extends Command
                                 'offset' => $offset,
                                 'updated_at' => now(),
                             ]);
-                        }else{
-                            $remainingReviews = (int)$totalReviews - $reviewCount;
-                            DB::table('trip_advisor_review_status')->insert([
-                                'agency_id' => $agency->id,
-                                'is_completed' => $remainingReviews > 0 ? false : true,
-                                'location_id' => $pageId,
-                                'limit' => $limit,
-                                'offset' => $offset,
-                                'total_reviews' => $totalReviews,
-                                'remaining_reviews' => $remainingReviews,
-                                'updated_at' => now(),
-                                'created_at' => now(),
-                            ]);
-                        }
+                    } else {
+                        $remainingReviews = (int)$totalReviews - $reviewCount;
+                        DB::table('trip_advisor_review_status')->insert([
+                            'agency_id' => $agency->id,
+                            'is_completed' => $remainingReviews > 0 ? false : true,
+                            'location_id' => $pageId,
+                            'limit' => $limit,
+                            'offset' => $offset,
+                            'total_reviews' => $totalReviews,
+                            'remaining_reviews' => $remainingReviews,
+                            'updated_at' => now(),
+                            'created_at' => now(),
+                        ]);
                     }
                 }
-                $this->info("******** Tripadvisor reviews fetched for agency: {$agency->title} ********");
             }
-        }catch(\Exception $e){
-            Log::error("******** Error fetching tripadvisor reviews for agency: {$agency->title} ********", ['error' => $e->getMessage()]);
+
+            Log::info(str_repeat('*', 8) . " Tripadvisor reviews fetched for agency: {$agency->title} " . str_repeat('*', 8));
+        } catch (\Exception $e) {
+            Log::error("******** Error fetching Tripadvisor reviews for agency: {$agency->title} ********", [
+                'error' => $e->getMessage()
+            ]);
         }
     }
 }

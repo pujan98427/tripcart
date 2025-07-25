@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Log;
 
 class SyncReviewRating extends Command
 {
@@ -28,7 +29,11 @@ class SyncReviewRating extends Command
     {
         $agencyId = $this->argument('agency_id');
 
-        $this->info(str_repeat('#', 33) . ' Starting Review Sync Operation ' . str_repeat('#', 33));
+        $startMsg = str_repeat('#', 50) . ' Starting Review Sync Operation ' . str_repeat('#', 50);
+        $endMsg = str_repeat('#', 50) . ' Review Sync Operation Completed ' . str_repeat('#', 50);
+
+        $this->info($startMsg);
+        Log::info($startMsg);
 
         $commands = [
             'app:sync-review-rating-for-google',
@@ -38,16 +43,31 @@ class SyncReviewRating extends Command
 
         foreach ($commands as $command) {
             if ($agencyId) {
-                $this->info(str_repeat('*', 10) . ' Starting ' . $command . ' for agency: ' . $agencyId . ' ' . str_repeat('*', 10));
+                $startCmdMsg = str_repeat('*', 10) . ' Starting ' . $command . ' for agency: ' . $agencyId . ' ' . str_repeat('*', 10);
+                $endCmdMsg = str_repeat('*', 10) . ' ' . $command . ' completed for agency: ' . $agencyId . ' ' . str_repeat('*', 10);
+
+                $this->info($startCmdMsg);
+                Log::info($startCmdMsg);
+
                 Artisan::call($command, ['agency_id' => $agencyId]);
-                $this->info(str_repeat('*', 10) . ' ' . $command . ' completed for agency: ' . $agencyId . ' ' . str_repeat('*', 10));
+
+                $this->info($endCmdMsg);
+                Log::info($endCmdMsg);
             } else {
-                $this->info(str_repeat('*', 10) . ' Starting ' . $command . ' ' . str_repeat('*', 10));
+                $startCmdMsg = str_repeat('*', 10) . ' Starting ' . $command . ' ' . str_repeat('*', 10);
+                $endCmdMsg = str_repeat('*', 10) . ' ' . $command . ' completed ' . str_repeat('*', 10);
+
+                $this->info($startCmdMsg);
+                Log::info($startCmdMsg);
+
                 Artisan::call($command);
-                $this->info(str_repeat('*', 10) . ' ' . $command . ' completed ' . str_repeat('*', 10));
+
+                $this->info($endCmdMsg);
+                Log::info($endCmdMsg);
             }
         }
 
-        $this->info(str_repeat('#', 33) . ' Review Sync Operation Completed ' . str_repeat('#', 33));
+        $this->info($endMsg);
+        Log::info($endMsg);
     }
 }
