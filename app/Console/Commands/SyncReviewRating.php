@@ -38,9 +38,13 @@ class SyncReviewRating extends Command
 
         foreach ($commands as $command) {
             if ($agencyId) {
+                $this->info(str_repeat('*', 10) . ' Starting ' . $command . ' for agency: ' . $agencyId . ' ' . str_repeat('*', 10));
                 Artisan::call($command, ['agency_id' => $agencyId]);
+                $this->info(str_repeat('*', 10) . ' ' . $command . ' completed for agency: ' . $agencyId . ' ' . str_repeat('*', 10));
             } else {
+                $this->info(str_repeat('*', 10) . ' Starting ' . $command . ' ' . str_repeat('*', 10));
                 Artisan::call($command);
+                $this->info(str_repeat('*', 10) . ' ' . $command . ' completed ' . str_repeat('*', 10));
             }
         }
 
