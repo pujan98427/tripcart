@@ -29,7 +29,6 @@ class SyncReviewRating extends Command
 
     private $google_review_limit = 20;
     private $tripadvisor_review_limit = 20;
-    private $trustpilot_review_limit = 20;
     /**
      * Execute the console command.
      */
