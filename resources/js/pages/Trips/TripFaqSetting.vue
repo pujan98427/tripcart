@@ -366,7 +366,7 @@ const faqToGlobal = async (faq: any, index: number) => {
         <div class="space-y-6">
             <!-- field -->
             <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                <div class="tablet-md:basis-[248px] inline-flex items-center gap-1.5">
                     <label
                         for="email_address"
                         class="text-sm font-semibold text-base-100"
@@ -423,7 +423,7 @@ const faqToGlobal = async (faq: any, index: number) => {
                                                     class="flex flex-col tablet-md:flex-row gap-4"
                                                 >
                                                     <div
-                                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                                        class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                                                     >
                                                         <label
                                                             for="email_address"
@@ -461,7 +461,7 @@ const faqToGlobal = async (faq: any, index: number) => {
                                                 class="flex flex-col items-start tablet-md:flex-row gap-4"
                                             >
                                                 <div
-                                                    class="basis-[248px] inline-flex items-center gap-1.5"
+                                                    class="tablet-md:basis-[248px] inline-flex items-center gap-1.5"
                                                 >
                                                     <label
                                                         for="email_address"

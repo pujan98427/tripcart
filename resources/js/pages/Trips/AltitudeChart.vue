@@ -41,7 +41,7 @@ const deleteLocation = (index, locationIndex) => {
         <div class="border-b border-base-20 my-6"></div>
         <div class="px-[19px]">
             <div class="flex flex-col items-center md:flex-row">
-                <div class="max-w-[280px] w-full">
+                <div class="max-w-[200px] tablet-md:max-w-[280px] w-full">
                     <label for="short-description" class="text-sm font-semibold text-base-100">
                         Short Description
                     </label>
@@ -60,15 +60,15 @@ const deleteLocation = (index, locationIndex) => {
             </div>
         </div>
         <div class="border-b border-base-20 my-6"></div>
-        <div class="py-5 px-[19px]">
+        <div class="py-5 pt-0 px-[19px]">
             <div
                 v-for="(altitudePoint, index) in itinerariesList"
                 :key="index"
-                class="border-b border-base-20 pb-5 mb-5"
+                class=""
             >
                 <div class="flex flex-col md:flex-row">
-                    <div class="max-w-[280px] w-full gap-8">
-                        <span class="text-sm text-base-100">
+                    <div class="max-w-[200px] tablet-md:max-w-[280px] w-full gap-8">
+                        <span class="text-sm text-base-100 inline-block pr-6">
                             {{ generalTrip.type=='single day'?altitudePoint.day:`Day ${altitudePoint.day}` }}
                         </span>
                     </div>
@@ -135,6 +135,7 @@ const deleteLocation = (index, locationIndex) => {
                         </div>
                     </div>
                 </div>
+                <div class="border-b border-base-20 pb-5 mb-5" v-if="index !== itinerariesList.length - 1"></div>
             </div>
         </div>
     </div>

@@ -50,7 +50,7 @@
         $depositPayment = data_get($agencyUsages, 'deposit_payment');
     @endphp
 
-    <div class="bg-base-20 min-h-full">
+    <div class="bg-base-20 min-h-full" x-data="{processing: false, calculationsInProgress: false}" id="checkout-main" x-init="window.checkoutAlpineComponent = this;">
         @livewire('checkout-header')
         <div class="container-1200 pb-16 mx-auto mt-8" id="checkout-container">
             <h2 class="text-tc_4xl">{{ $translations['Confirm & Pay'] }}</h2>
@@ -339,9 +339,16 @@
                                         </div>
                                     @endif
                                     <div class="mt-6 booking-button">
-                                        <x-button class="py-3 w-full px-4" id="paymentButton">
-                                            {{ $translations['Book Now'] }}
-                                        </x-button>
+                                        <button type="submit" class="py-3 w-full px-4 bg-[rgb(var(--primary-color-100))] text-white rounded-lg font-medium hover:bg-[rgb(var(--primary-color-90))] transition-colors disabled:opacity-50 disabled:cursor-not-allowed" id="paymentButton" x-init="window.paymentButton = this.$el;">
+                                            <span style="display: inline;">{{ $translations['Book Now'] }}</span>
+                                            <span style="display: none;" class="flex items-center gap-2">
+                                                <div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                                                Calculating...
+                                            </span>
+                                        </button>
+                                        
+
+                                        
                                         @if ($show_authorize_button)
                                             <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI"
                                                 data-billingaddressoptions="{'show':true, 'required':false}"
@@ -416,6 +423,77 @@
     @endif
     <script>
         let totalPrice = null;
+        
+        // Helper function to safely update Alpine.js state and button
+        window.updateAlpineState = function(calculationsInProgress) {
+            // Update Alpine.js state
+            let alpineUpdated = false;
+            
+            // Try global reference first
+            if (window.checkoutAlpineComponent) {
+                window.checkoutAlpineComponent.calculationsInProgress = calculationsInProgress;
+                alpineUpdated = true;
+            }
+            
+            // Fallback to DOM element
+            if (!alpineUpdated) {
+                const element = document.getElementById('checkout-main');
+                if (element && element.__x && element.__x.$data) {
+                    element.__x.$data.calculationsInProgress = calculationsInProgress;
+                    alpineUpdated = true;
+                }
+            }
+            
+            // Manually update button disabled state
+            if (window.paymentButton) {
+                window.paymentButton.disabled = calculationsInProgress;
+                
+                // Update button text
+                const bookNowSpan = window.paymentButton.querySelector('span:first-child');
+                const calculatingSpan = window.paymentButton.querySelector('span:last-child');
+                
+                if (calculationsInProgress) {
+                    if (bookNowSpan) bookNowSpan.style.display = 'none';
+                    if (calculatingSpan) calculatingSpan.style.display = 'flex';
+                } else {
+                    if (bookNowSpan) bookNowSpan.style.display = 'inline';
+                    if (calculatingSpan) calculatingSpan.style.display = 'none';
+                }
+            } else {
+                // Fallback to find button by ID
+                const buttonById = document.getElementById('paymentButton');
+                if (buttonById) {
+                    buttonById.disabled = calculationsInProgress;
+                }
+            }
+            
+            return alpineUpdated;
+        }
+        
+        // Disable button immediately when traveller count changes
+        Livewire.on('update-traveller-count', function(type, id) {
+            updateAlpineState(true);
+        });
+        
+        // Re-enable button when traveller count is updated in trip summary
+        Livewire.on('traveller-count-updated-in-summary', function(id, count) {
+            // Small delay to ensure UI has updated
+            setTimeout(() => {
+                updateAlpineState(false);
+            }, 100);
+        });
+        
+        // Re-enable button when paying amount is calculated (fallback)
+        Livewire.on('payingAmount', function(total) {
+            totalPrice = total;
+            // Only re-enable if not already enabled by traveller-count-updated-in-summary
+            if (window.paymentButton && window.paymentButton.disabled) {
+                updateAlpineState(false);
+            }
+        });
+        
+
+        
         Livewire.on('payingAmount', function(total) {
             totalPrice = total;
         });
@@ -801,6 +879,40 @@
                 removeUnrequiredTripSummary();
                 document.querySelector('#AcceptUI').click();
             }
+        });
+    </script>
+     <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Watch for coupon code appearing in the summary
+            const observer = new MutationObserver(() => {
+                const coupon = document.getElementById('applied-coupon-code');
+                const alert = document.getElementById('coupon-alert-message');
+                
+                // Check if coupon is applied (has content)
+                const hasCoupon = coupon && coupon.textContent.trim() !== '';
+                // Check if there's an error message
+                const hasAlert = alert && alert.textContent.trim() !== '';
+                
+                if (hasCoupon || hasAlert) {
+                    updateAlpineState(false); // Enable button when coupon is applied or error shown
+                } else {
+                    // If no coupon and no alert, enable the button (coupon was removed)
+                    updateAlpineState(false);
+                }
+            });
+            // Observe the summary area for changes
+            const summary = document.querySelector('.trip-summary-component');
+            if (summary) {
+                observer.observe(summary, { childList: true, subtree: true });
+            }
+        });
+    </script>
+    <script>
+        // Re-enable button when coupon is removed (fallback)
+        document.addEventListener('livewire:load', function () {
+            Livewire.on('coupon-removed', function() {
+                updateAlpineState(false);
+            });
         });
     </script>
 @endpush

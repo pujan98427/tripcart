@@ -31,6 +31,7 @@ class CounterComponent extends Component
     public $oldCount = 0;
     public $categoryMaxPax = null;
     public $categoryMinPax = null;
+    public bool $initialized = false;
 
     public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount = 0, $counter = 0, $category = null): void
     {
@@ -107,8 +108,10 @@ class CounterComponent extends Component
     public function addNum(): void
     {
         if (!$this->checkAddBtn || !$this->isAddAllowed) {
+            $this->dispatch('check-max-pax-reached', hasReached: true);
             return;
         }
+        $this->dispatch('check-max-pax-reached', hasReached: false);
         if (!$this->categoryMaxPax || ($this->travellerCount < $this->categoryMaxPax)) {
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
@@ -118,6 +121,7 @@ class CounterComponent extends Component
 
     public function subNum(): void
     {
+        $this->dispatch('check-max-pax-reached', hasReached: false);
         if (!$this->checkSubBtn || !$this->isSubAllowed) {
             return;
         }
@@ -130,6 +134,10 @@ class CounterComponent extends Component
 
     public function checkBtnDisability($type)
     {
+        if(!$this->initialized) {
+            $this->initialized = true;
+            $this->dispatch('initialized-successfully');
+        }
         $this->btnClickCount++;
         if ($type == 'sub') {
             $this->btnClickCount = 1;

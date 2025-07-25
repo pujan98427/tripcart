@@ -1,11 +1,37 @@
 import EditorJS from "@editorjs/editorjs";
 
+
 // Define an object mapping block types to their corresponding dynamic import functions
 const blocksUsed = {
     header: () => import("@editorjs/header"),
     delimiter: () => import("@editorjs/delimiter"),
     link: () => import("@editorjs/link"),
-    RawTool: () => import("@editorjs/raw"),
+    RawTool: async () => {
+        const RawTool = await import("@editorjs/raw");
+        return {
+            default: class CustomRawTool extends RawTool.default {
+                render() {
+                    const wrapper = document.createElement("div");
+                    const htmlContent = this.data.html || this.data.text || "";
+                    
+                    // Insert HTML content
+                    wrapper.innerHTML = htmlContent;
+                    
+                    // Only run script extraction and execution if there are actual script tags
+                    if (htmlContent.includes("<script")) {
+                        // Dynamically import script utilities only when needed
+                        import("./scriptExecutor.js").then(({ extractScriptData, executeScriptsAfterInteraction }) => {
+                            const scriptData = extractScriptData(wrapper);
+                            if (scriptData.length > 0) {
+                                executeScriptsAfterInteraction(scriptData, wrapper);
+                            }
+                        });
+                    }
+                    return wrapper;
+                }
+            }
+        };
+    },
     quote: () => import("@editorjs/quote"),
     table: () => import("@editorjs/table"),
     checklist: () => import("@editorjs/checklist"),
@@ -15,7 +41,23 @@ const blocksUsed = {
     unorderedList: () => import("@editorjs/list"),
     embed: () => import("@editorjs/embed"),
     alert: () => import("editorjs-alert"),
-    iframe: () => import("@hammaadhrasheedh/editorjs-iframe"),
+    iframe: async () => {
+        const Iframe = (await import("@hammaadhrasheedh/editorjs-iframe")).default || (await import("@hammaadhrasheedh/editorjs-iframe"));
+        return {
+            default: class CustomIframeTool extends Iframe {
+                render() {
+                    const wrapper = super.render();
+                    setTimeout(() => {
+                        const iframe = wrapper.querySelector("iframe");
+                        if (iframe) {
+                            iframe.setAttribute("loading", "lazy");
+                        }
+                    }, 0);
+                    return wrapper;
+                }
+            }
+        };
+    },
     marker: () => import("@editorjs/marker"),
     reusableBlock: () => import("./editorjs/ReusableBlock"),
     faqsBlock: () => import("./editorjs/FAQsBlock.js"),

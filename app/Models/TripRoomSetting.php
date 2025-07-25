@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class TripRoomSetting extends Model
 {
-    use HasFactory, Cacheable;
+    use HasFactory;
 
     protected $fillable = [
         'trip_id',

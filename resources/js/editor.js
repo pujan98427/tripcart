@@ -5,7 +5,32 @@ const blocksUsed = {
     header: () => import("@editorjs/header"),
     delimiter: () => import("@editorjs/delimiter"),
     link: () => import("@editorjs/link"),
-    RawTool: () => import("@editorjs/raw"),
+    RawTool: async () => {
+        const RawTool = await import("@editorjs/raw");
+        return {
+            default: class CustomRawTool extends RawTool.default {
+                render() {
+                    const wrapper = document.createElement("div");
+                    const htmlContent = this.data.html || this.data.text || "";
+                    
+                    // Insert HTML content
+                    wrapper.innerHTML = htmlContent;
+                    
+                    // Only run script extraction and execution if there are actual script tags
+                    if (htmlContent.includes("<script")) {
+                        // Dynamically import script utilities only when needed
+                        import("./scriptExecutor.js").then(({ extractScriptData, executeScriptsAfterInteraction }) => {
+                            const scriptData = extractScriptData(wrapper);
+                            if (scriptData.length > 0) {
+                                executeScriptsAfterInteraction(scriptData, wrapper);
+                            }
+                        });
+                    }
+                    return wrapper;
+                }
+            }
+        };
+    },
     quote: async () => {
         const Quote = await import("@editorjs/quote");
         return {
@@ -48,8 +73,24 @@ const blocksUsed = {
     reusableBlock: () => import("./editorjs/ReusableBlock"),
     marker: () => import("@editorjs/marker"),
     alert: () => import("editorjs-alert"),
-    iframe: () => import("@hammaadhrasheedh/editorjs-iframe"),
     faqsBlock: () => import("./editorjs/FAQsBlock.js"),
+    iframe: async () => {
+        const Iframe = (await import("@hammaadhrasheedh/editorjs-iframe")).default || (await import("@hammaadhrasheedh/editorjs-iframe"));
+        return {
+            default: class CustomIframeTool extends Iframe {
+                render() {
+                    const wrapper = super.render();
+                    setTimeout(() => {
+                        const iframe = wrapper.querySelector("iframe");
+                        if (iframe) {
+                            iframe.setAttribute("loading", "lazy");
+                        }
+                    }, 0);
+                    return wrapper;
+                }
+            }
+        };
+    },
 };
 
 // Getting tools in formatted way
@@ -115,6 +156,8 @@ async function getBlockConfig(blockNames) {
 
     return result;
 }
+
+
 
 // Function to initialize the EditorJS instance
 async function initializeEditor(blocks = {}) {
