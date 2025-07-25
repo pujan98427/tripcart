@@ -60,6 +60,7 @@ const blocksUsed = {
     },
     marker: () => import("@editorjs/marker"),
     reusableBlock: () => import("./editorjs/ReusableBlock"),
+    faqsBlock: () => import("./editorjs/FAQsBlock.js"),
 };
 
 // Getting tools in formatted way
@@ -94,6 +95,13 @@ function getModuleValues(module, blockName) {
             config: {
                 defaultStyle: "unordered",
             },
+        };
+        break;
+
+    case "faqsBlock":
+        values = {
+            class: module.default || module,
+            config: { readOnly: true },
         };
         break;
 

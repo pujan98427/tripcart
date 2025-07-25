@@ -10,6 +10,7 @@ import Marker from "@editorjs/marker";
 import Alert from "editorjs-alert";
 import Iframe from "@hammaadhrasheedh/editorjs-iframe";
 import EditorJsCustomList from "../editorjs/CustomEditorList";
+import FAQsBlock from "./FAQsBlock";
 import Underline from "@editorjs/underline";
 
 export const editorTools = {
@@ -75,7 +76,11 @@ export const editorTools = {
         },
     },
     iframe: Iframe,
-    underline: Underline
+    underline: Underline,
+    faqsBlock: {
+        class: FAQsBlock,
+        inlineToolbar: true,
+    },
 };
 
 export const getAllTools = (filterArr = ["list"]) => {

@@ -73,6 +73,7 @@ const blocksUsed = {
     reusableBlock: () => import("./editorjs/ReusableBlock"),
     marker: () => import("@editorjs/marker"),
     alert: () => import("editorjs-alert"),
+    faqsBlock: () => import("./editorjs/FAQsBlock.js"),
     iframe: async () => {
         const Iframe = (await import("@hammaadhrasheedh/editorjs-iframe")).default || (await import("@hammaadhrasheedh/editorjs-iframe"));
         return {
@@ -124,6 +125,12 @@ function getModuleValues(module, blockName) {
             config: {
                 defaultStyle: "unordered",
             },
+        };
+        break;
+    case "faqsBlock":
+        values = {
+            class: module.default || module,
+            config: { readOnly: true },
         };
         break;
 
