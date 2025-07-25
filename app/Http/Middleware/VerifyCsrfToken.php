@@ -17,7 +17,6 @@ class VerifyCsrfToken extends Middleware
         "payments/cancel/*",
         "payments/declined/*",
         "page-form",
-        "webhooks/*",
-        'livewire/*'
+        "webhooks/*"
     ];
 }
