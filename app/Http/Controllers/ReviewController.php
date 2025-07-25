@@ -118,7 +118,6 @@ class ReviewController extends Controller
                 }
             }
         }
-        Artisan::call('app:sync-review-rating', ['agency_id' => userAgency('id')]);
         // If there are any validation errors, throw a ValidationException
         if ($validator->errors()->isNotEmpty()) {
             throw new ValidationException($validator);
@@ -137,8 +136,9 @@ class ReviewController extends Controller
             'show_trustpilot_review' => $request->show_trustpilot_review??false,
             'trustpilot_business_url' => $request->trustpilot_business_url,
         ]);
+        Artisan::call('app:sync-review-rating', ['agency_id' => userAgency('id')]);
         $this->redisService->flushAll('homepage-review-list');
-        ReviewRetrivalService::syncRatingReviews(userAgency());
+        // ReviewRetrivalService::syncRatingReviews(userAgency());
         $this->redisService->deleteMatching('review');
         return response()->json([
             'message' => "Saved successfully"
