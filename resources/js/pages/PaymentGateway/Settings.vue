@@ -48,7 +48,7 @@ const fetchGatewayMethods = async (): void => {
                 },
             );
             const defaultGateway = paymentGateways.value.find(
-                (item) => item.is_default == true,
+                (item) => item.is_default == 1,
             );
             if (defaultGateway) {
                 gatewayMethodConsent.value = { ...defaultGateway };
