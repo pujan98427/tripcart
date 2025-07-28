@@ -15,6 +15,21 @@
             if (value >= 100) {
                 event.target.value = 100;
             }
+            
+            // Disable the "Book Now" button when quantity changes
+            if (window.updateAlpineState) {
+                window.updateAlpineState(true);
+            }
         }
+    });
+    
+    // Listen for Livewire events to re-enable the button
+    document.addEventListener('livewire:load', function () {
+        Livewire.on('payingAmount', function(total) {
+            // Re-enable the button when calculations are complete
+            if (window.updateAlpineState) {
+                window.updateAlpineState(false);
+            }
+        });
     });
 </script>
