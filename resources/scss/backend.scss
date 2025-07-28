@@ -337,7 +337,6 @@ input[type="color"]::-webkit-color-swatch-wrapper {
         @apply text-primary-100 underline hover:no-underline;
     }
 }
-
 .ce-toolbar__content {
     max-width: 100%;
 }
@@ -615,4 +614,10 @@ input.radioUIBlack {
 .codex-editor__redactor .ce-block__content > .reusable-block-wrapper.synced > *{
     pointer-events: none;
 }
-
+.codex-editor .ce-toolbar__actions.ce-toolbar__actions--opened{
+    display: flex;
+    flex-direction: column;
+ }
+ .ct--bottom{
+    display: none;
+ }

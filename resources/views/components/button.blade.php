@@ -5,6 +5,7 @@
     "link" => false,
     "href" => "#",
     "outline" => false,
+    "disabled" => false,
 ])
 
 @php
@@ -12,6 +13,11 @@
     $filledClasses = "text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] ";
     $goshClasses = "text-[rgb(var(--primary-color-100))] bg-[rgb(var(--white-color))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]";
     $finalClasses = $outline ? $goshClasses : $filledClasses;
+    
+    // Add disabled styles if button is disabled
+    if ($disabled) {
+        $finalClasses .= " opacity-50 cursor-not-allowed pointer-events-none";
+    }
 @endphp
 
 @if ($link)
@@ -28,6 +34,7 @@
         id="{{ $id }}"
         {{ $attributes->merge(["class" => $class . " " . $baseClasses . " " . $finalClasses]) }}
         aria-label="{{$id}}"
+        @if($disabled) disabled @endif
     >
         {{ $slot }}
     </button>

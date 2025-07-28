@@ -40,16 +40,16 @@ class CurrencyExchangeRateService
     private function updateRate(AgencyCurrencySetting $agencyCurrency, $exchangeRate, $currencyCode = null): void
     {
         $currencies = Currency::all();
-        $decimal = $agencyCurrency->decimal ?? 2;
+//        $decimal = $agencyCurrency->decimal ?? 2;
 
         // Function to cap exchange rates to the specified decimal places
-        $capExchangeRate = function ($rate) use ($decimal) {
-            return number_format((float)$rate, $decimal, '.', '');
-        };
+//        $capExchangeRate = function ($rate) use ($decimal) {
+//            return number_format((float)$rate, $decimal, '.', '');
+//        };
 
         // Apply decimal cap to all exchange rates
         foreach ($exchangeRate as $code => $rate) {
-            $exchangeRate[$code] = $capExchangeRate($rate);
+            $exchangeRate[$code] = $rate;
         }
 
         $currentRates = json_decode($agencyCurrency->exchange_rate, true) ?? [];

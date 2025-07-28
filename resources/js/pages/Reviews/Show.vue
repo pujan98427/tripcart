@@ -88,7 +88,7 @@ const fetchReviews = async () => {
         loading.value = false;
         if (
             reviews.value && reviews.value.data && reviews.value.data.length < 1 &&
-            filters.value.search_review.length > 0
+            filters.value.search_review && filters.value.search_review.length > 0
         ) {
             emptyMessage.value.title = `${filters.value.search_review} doesn't exist`;
         }

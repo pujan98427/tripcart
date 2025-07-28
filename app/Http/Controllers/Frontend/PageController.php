@@ -210,7 +210,7 @@ class PageController extends Controller
                     'id'   => $page->id,
                     'type' => BlogPage::class,
                 ];
-
+                $faq_schemas = editorToFAQs($page?->description);
                 return view(
                     'frontend.pages.show',
                     [
@@ -221,6 +221,7 @@ class PageController extends Controller
                         'breadcrumb_settings' => $breadcrumb_settings,
                         'site_url'            => $site_url,
                         'seoMataHeaders'      => $seoMataHeaders,
+                        'faq_schemas'         => $faq_schemas,
                     ]
                 );
             }
@@ -276,7 +277,7 @@ class PageController extends Controller
                     'id'   => $post->id,
                     'type' => Post::class,
                 ];
-
+                $faq_schemas = editorToFAQs($post?->description);
                 return view(
                     'frontend.posts.show',
                     [
@@ -292,6 +293,7 @@ class PageController extends Controller
                         'domain'              => $domain,
                         'seoMataHeaders'      => $seoMataHeaders,
                         'customFormIds'       => $customFormIds,
+                        'faq_schemas'         => $faq_schemas,
                     ]
                 );
             }

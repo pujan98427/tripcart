@@ -147,15 +147,15 @@ class MultiPackagePriceStoreRequest extends FormRequest
             'packages.*.details.gallery'              => ['nullable', 'array'],
             'packages.*.details.highlights'           => ['nullable'],
 //            'packages.*.details.description'          => ['required'],
-            'packages.*.details.description'          => [
-                'required',
-                'array',
-                function ($attribute, $value, $fail) {
-                    if (empty($value['blocks'])) {
-                        $fail('The description is required.');
-                    }
-                },
-            ],
+            // 'packages.*.details.description'          => [
+            //     'required',
+            //     'array',
+            //     function ($attribute, $value, $fail) {
+            //         if (empty($value['blocks'])) {
+            //             $fail('The description is required.');
+            //         }
+            //     },
+            // ],
             'packages.*.details.confirm_while_delete' => ['nullable', 'boolean'],
 
             'is_published'  => ['required', 'boolean'],
