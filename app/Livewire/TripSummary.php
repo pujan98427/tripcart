@@ -247,6 +247,14 @@ class TripSummary extends Component
         $this->dispatch('update-deposit-amount');
         $this->dispatch('update-full-payment-discount', 'full', $this->paymentGateway ?? null, true);
         $this->applyDiscountCoupon();
+        
+        // Dispatch payingAmount event to re-enable the "Book Now" button after calculations
+        $total = $this->actualSubTotal() - $this->fullPaymentDiscountValue - $this->couponDiscount + $this->travellerBookingFee();
+        if ($this->partialPayment) {
+            $this->dispatch('payingAmount', $this->depositAmount());
+        } else {
+            $this->dispatch('payingAmount', $total);
+        }
     }
 
     #[On('update-total-rooms')] public function updateTripRoomPrice(array $trip_rooms, int $nomadTraveller = 0): void
