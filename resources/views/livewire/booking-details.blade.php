@@ -7,7 +7,7 @@
         </button>
         <strong
             class="text-[rgb(var(--base-color-100))] text-tc_sm font-semibold">
-            {{ $translations["Back to Booking"] }}
+            {{ translation('back-to-booking') }}
         </strong>
     </div>
 
@@ -35,9 +35,9 @@
                     </svg>
                 </span>
                 <span class="text-[rgb(var(--base-color-100))]">
-                    {{ $translations["Due"] }}
+                    {{ translation('due') }}
                     <strong class="font-semibold" x-text="selectedBooking && selectedBooking.due"></strong>
-                    {{ $translations["needs to be paid by"] }}
+                    {{ translation('needs-to-be-paid-by') }}
                     <strong class="font-semibold" x-text="selectedBooking && selectedBooking.departure_date"></strong>
                     .
                 </span>
@@ -45,7 +45,7 @@
             <a
                 href="#checkout"
                 class="bg-alert-yellow hover:bg-alert-yellow/90 text-tc_sm leading-4 py-2.5 px-5 text-white rounded text-alert-yellow transition-all text-center duration-300 ease-in-out font-semibold">
-                {{ $translations["Pay now"] }}
+                {{ translation('pay-now') }}
             </a>
         </div>
     </template>
@@ -55,7 +55,7 @@
                 <div class="flex items-center justify-between  max-w-[450px]">
                     <div class="max-w-[156px]">
                         <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                            {{ $translations["Starts on"] }}:
+                            {{ translation('starts-on') }}:
                         </span>
                         <strong
                             class="mt-2 text-tc_sm text-[rgb(var(--base-color-100))] font-semibold block"
@@ -68,7 +68,7 @@
                     </div>
                     <div class="max-w-[156px]">
                         <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                            {{ $translations["Ends on"] }}:
+                            {{ translation('ends-on') }}:
                         </span>
                         <strong
                             class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] mt-2 block"
@@ -79,7 +79,6 @@
             @if($isDynamicTraveller) 
                 <x-traveller-info 
                     :travellers="$booking->travellers" 
-                    :translations="$translations" 
                 />
                
             @endif
@@ -89,14 +88,14 @@
                 <template x-for="(traveller, index) in selectedBooking.travellers" :key="index">
                     <div class="">
                         <div class="px-4 py-2.5 mt-6 rounded-lg bg-[rgb(var(--base-color-10))]">
-                            <h3 class="text-tc_lg">{{ $translations["Traveler"] }} <span x-text="index + 1"></span> ({{ $translations["Lead Traveler"] }})</h3>
+                            <h3 class="text-tc_lg">{{ translation('traveler') }} <span x-text="index + 1"></span> ({{ translation('lead-traveler') }})</h3>
                         </div>
                         <div class="flex justify-between  px-4">
                             <div class="space-y-6">
                                 <template x-if="traveller.honorific && traveller.full_name">
                                     <div>
                                         <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                            {{ $translations["Full Name"] }}:
+                                            {{ translation('full-name') }}:
                                         </span>
                                         <strong
                                             class="font-semibold block text-tc_sm text-[rgb(var(--base-color-100))]"
@@ -107,7 +106,7 @@
                                 <template x-if="traveller.phone">
                                     <div>
                                         <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                            {{ $translations["Phone"] }}:
+                                            {{ translation('phone') }}:
                                         </span>
                                         <strong
                                             class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] block"
@@ -119,7 +118,7 @@
                                     <div>
                                         <span
                                             class="mt-6 text-tc_sm text-[rgb(var(--base-color-70))]">
-                                            {{ $translations["Date of Birth"] }}:
+                                            {{ translation('date-of-birth') }}:
                                         </span>
                                         <strong
                                             class="font-semibold block text-tc_sm text-[rgb(var(--base-color-100))]"
@@ -132,7 +131,7 @@
                                 <template x-if="traveller.email">
                                     <div>
                                         <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                            {{ $translations["Email Address"] }}:
+                                            {{ translation('email-address') }}:
                                         </span>
                                         <strong
                                             class="font-semibold block text-tc_sm text-[rgb(var(--base-color-100))]"
@@ -143,7 +142,7 @@
                                 <template x-if="traveller.nationality">
                                     <div>
                                         <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                            {{ $translations["Nationality"] }}:
+                                            {{ translation('nationality') }}:
                                         </span>
                                         <strong
                                             class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] block"
@@ -160,7 +159,7 @@
             <template x-if="selectedBooking && selectedBooking.customer_note">
                 <div class="p-4 rounded-xl border border-[rgb(var(--base-color-30))] mt-6 space-y-2">
                     <h3 class="text-tc_base leading-7 text-[rgb(var(--base-color-100))]">
-                        {{ $translations["Special Requests/Comments"] }}:
+                        {{ translation('special-requests-comments') }}:
                     </h3>
                     <p class="text-tc_sm text-[rgb(var(--base-color-80))]" x-text="selectedBooking.customer_note"></p>
                 </div>
@@ -171,7 +170,7 @@
                 <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))] mt-6" id="checkout">
                     <div class="text-[rgb(var(--base-color-100))]">
                         <h3 class="w-full text-tc_base leading-7 inline-flex items-center justify-between gap-4">
-                            {{ $translations["Amount Due"] }}:
+                            {{ translation('amount-due') }}:
                             <span x-text="selectedBooking && selectedBooking.due"></span>
                         </h3>
                     </div>
@@ -187,7 +186,7 @@
                         </svg>
                     </span>
                         <span>
-                        {{ $translations['This is a secure and SSL-encrypted payment. Your credit card details are safe.'] }}
+                        {{ translation('this-is-a-secure-and-ssl-encrypted-payment-your-credit-card-details-are-safe') }}
                     </span>
                     </div>
 
@@ -199,7 +198,7 @@
                             @if ($paymentGateways && count($paymentGateways) > 0)
                                 <div class="">
                                     <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
-                                        {{ $translations['Select Your Payment Method'] }}
+                                        {{ translation('select-your-payment-method') }}
                                         <span class="text-alert-red">
                                         *
                                     </span>
@@ -333,12 +332,12 @@
 
                                 <div class="mt-6 booking-button">
                                     <x-button class="py-3 w-full px-4" id="paymentButton">
-                                        {{ $translations['Pay Now'] ?? "Pay Now"  }}
+                                        {{ translation('Pay Now') ?? "Pay Now"  }}
                                     </x-button>
                                 </div>
                             @endif
                         </form>
-                        <x-button type="button" @click="showAuthorizeNetForm" class="py-3 w-full px-4" id="Authorize-net" style="display: none;">{{ $translations['Pay Now'] ?? "Pay Now" }}</x-button>
+                        <x-button type="button" @click="showAuthorizeNetForm" class="py-3 w-full px-4" id="Authorize-net" style="display: none;">{{ translation('Pay Now') ?? "Pay Now" }}</x-button>
                     </div>
                     <div class="fixed z-[99999] bg-base-100/50   inset-0  items-center justify-center hidden loader"
                          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="transform opacity-0 scale-95"
@@ -354,11 +353,11 @@
         <div class="lg:max-w-[536px] w-full">
             <div class="  bg-[rgb(var(--base-color-10))] rounded-lg px-8 py-6">
                 <h4 class="text-tc_2xl text-[rgb(var(--base-color-100))]" x-text="selectedBooking && selectedBooking.trip && selectedBooking.trip.name"></h4>
-                <a class="mt-4 text-sm text-primary-100 font-medium transition-all duration-300 ease-in-out underline underline-offset-2 hover:underline-offset-4" target="_blank"  x-bind:href="selectedBooking && selectedBooking.tripUrl">{{ $translations["View Details"] }}</a>
+                <a class="mt-4 text-sm text-primary-100 font-medium transition-all duration-300 ease-in-out underline underline-offset-2 hover:underline-offset-4" target="_blank"  x-bind:href="selectedBooking && selectedBooking.tripUrl">{{ translation('view-details') }}</a>
 
                 <div class=" border-[rgb(var(--base-color-30))] border-b my-5"></div>
                 <h4 class="text-tc_lg leading-7 text-[rgb(var(--base-color-100))]">
-                    {{ $translations["Payment Summary"] }}:
+                    {{ translation('payment-summary') }}:
                 </h4>
 
                 <div class="space-y-2 mt-4">
@@ -366,7 +365,7 @@
                     <div>
                         <p class="text-[rgb(var(--base-color-100))]">
                             <label class="text-sm block font-semibold">
-                                {{ $translations["Traveler(s)"] }}:
+                                {{ translation('traveler-s') }}:
                             </label>
                         </p>
                         @foreach($travellers as $traveller)
@@ -393,7 +392,7 @@
                     @if(count($tripRooms))
                     <div>
                         <label class="text-sm block text-[rgb(var(--base-color-100))] font-semibold">
-                            {{ $translations["Accommodation(s)"] }}:
+                            {{ translation('accommodation-s') }}:
                         </label>
                         @foreach($tripRooms as $room)
                         <p
@@ -414,7 +413,7 @@
                     @if(count($addOns))
                     <div class=" space-y-1">
                         <label class="text-sm block font-semibold text-[rgb(var(--base-color-100))]">
-                            {{ $translations["Add-ons"] }}:
+                            {{ translation('add-ons') }}:
                         </label>
                         @foreach($addOns as $addOn)
                         <div
@@ -471,17 +470,17 @@
                     <div class="my-3 border-[rgb(var(--base-color-30))] border-b"></div>
                     <div
                         class="flex items-center text-[rgb(var(--base-color-100))] justify-between mt-2">
-                        <p class="text-tc_xs text-[rgb(var(--base-color-70))]">{{ $translations["Deposit Today"] }}</p>
+                        <p class="text-tc_xs text-[rgb(var(--base-color-70))]">{{ translation('deposit-today') }}</p>
                         <p class=" font-semibold text-tc_sm" x-text="selectedBooking && selectedBooking.deposit"></p>
                     </div>
                     <div
                         class="flex items-center text-[rgb(var(--base-color-100))] justify-between mt-1">
-                        <p class="text-tc_xs text-[rgb(var(--base-color-70))]">{{ $translations["Amount Due"] }}</p>
+                        <p class="text-tc_xs text-[rgb(var(--base-color-70))]">{{ translation('amount-due') }}</p>
                         <p class=" text-tc_sm font-semibold" x-text="selectedBooking && selectedBooking.due"></p>
                     </div>
                     <div class="flex mt-3 items-center gap-2 mx-[-16px] justify-between bg-white py-0.5 px-4 rounded-[30px]">
                         <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
-                            {{ $translations["Payment Status"] }}:
+                            {{ translation('payment-status') }}:
                         </label>
                         <span class="text-tc_sm font-semibold"
                             :class="{'text-alert-yellow': selectedBooking && selectedBooking.status === 'Partial Paid', 'text-success': selectedBooking && selectedBooking.status === 'Completed', 'text-alert-red': selectedBooking && !['Partial Paid', 'Completed'].includes(selectedBooking.status)}"
@@ -490,14 +489,14 @@
 
                     <div class="my-5 border-[rgb(var(--base-color-30))] border-b"></div>
                     <div class="">
-                        <h3 class="text-tc_lg leading-7 text-[rgb(var(--base-color-100))] mb-4">{{ $translations["Booking Details"] }}:</h3>
+                        <h3 class="text-tc_lg leading-7 text-[rgb(var(--base-color-100))] mb-4">{{ translation('booking-details') }}:</h3>
                         <div class="space-y-4">
                             <div class="flex justify-between">
                                 <p class="inline-flex text-tc_sm items-center gap-3 text-[rgb(var(--base-color-70))]">
                                     <span class="  ">
                                         <x-svgs.CalendarDateSvg />
                                     </span>
-                                    {{ $translations["Date of Booking"] }}:
+                                    {{ translation('date-of-booking') }}:
                                 </p>
                                 <p class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]" x-text="selectedBooking && selectedBooking.date_of_booking"></p>
                             </div>
@@ -506,7 +505,7 @@
                                     <span class="  ">
                                         <x-svgs.ReceiptCheckSvg />
                                     </span>
-                                    {{ $translations["Total"] }}:
+                                    {{ translation('total') }}:
                                 </p>
                                 <p class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]" x-text="selectedBooking && selectedBooking.total"></p>
                             </div>
@@ -515,7 +514,7 @@
                                     <span class="  ">
                                         <x-svgs.CreditCardSvg />
                                     </span>
-                                    {{ $translations["Payment Method"] }}:
+                                    {{ translation('payment-method') }}:
                                 </p>
                                 <p class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
                                     {{ $paymentMethod }}

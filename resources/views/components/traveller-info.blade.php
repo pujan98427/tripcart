@@ -8,13 +8,13 @@
     <h2
         class="text-tc_lg my-6 px-4 py-2.5 rounded-lg bg-[rgb(var(--base-color-10))]"
     >
-        {{ $translations["Traveler"] }}
+        {{ translation('traveler') }}
         {{ $index + 1 }}
 
         @if (isset($traveller->email) || $index === 0)
-            ({{ $translations["Lead Traveler"] }})
+            ({{ translation('lead-traveler') }})
         {{-- @elseif (isset($traveller->category) && isset($traveller->category->label)) --}}
-            {{-- ({{ $traveller->category->label == "Adult" ? $translations["Adult"] : ($traveller->category->label == "Child" ? $translations["Child"] : $traveller->category->label) }}) --}}
+            {{-- ({{ $traveller->category->label == "Adult" ? translation('adult') : ($traveller->category->label == "Child" ? translation('child') : $traveller->category->label) }}) --}}
         @endif
     </h2>
 
@@ -26,12 +26,12 @@
                         <span
                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                         >
-                            {{ $translations["Full Name"] }}:
+                            {{ translation('full-name') }}:
                         </span>
                         <strong
                             class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]"
                         >
-                            {{ isset($traveller->honorific) ? $translations[$traveller->honorific] : "" }}
+                            {{ isset($traveller->honorific) ? translation($traveller->honorific) : "" }}
                             {{ isset($traveller->full_name) ? $traveller->full_name : "" }}
                         </strong>
                     </div>
@@ -42,7 +42,7 @@
                         <span
                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                         >
-                            {{ $translations["Email Address"] }}:
+                            {{ translation('email-address') }}:
                         </span>
                         <strong
                             class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]"
@@ -57,7 +57,7 @@
                         <span
                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                         >
-                            {{ $translations["Phone"] }}:
+                            {{ translation('phone') }}:
                         </span>
                         <strong
                             class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] block"
@@ -72,7 +72,7 @@
                         <span
                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                         >
-                            {{ $translations["Nationality"] }}:
+                            {{ translation('nationality') }}:
                         </span>
                         <strong
                             class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] block"
@@ -87,13 +87,13 @@
                         <span
                             class="text-tc_sm text-[rgb(var(--base-color-70))]"
                         >
-                            {{ $translations["Date of Birth"] }}:
+                            {{ translation('date-of-birth') }}:
                         </span>
                         <strong
                             class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]"
                         >
                             {{ $traveller->dob->format("j") }}
-                            {{ $translations[$traveller->dob->format("M")] }},
+                            {{ translation($traveller->dob->format("M")) }},
                             {{ $traveller->dob->format("Y") }}
                         </strong>
                     </div>

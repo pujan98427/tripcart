@@ -53,7 +53,7 @@
     <div class="bg-base-20 min-h-full" x-data="{processing: false, calculationsInProgress: false}" id="checkout-main" x-init="window.checkoutAlpineComponent = this;">
         @livewire('checkout-header')
         <div class="container-1200 pb-16 mx-auto mt-8" id="checkout-container">
-            <h2 class="text-tc_4xl">{{ $translations['Confirm & Pay'] }}</h2>
+            <h2 class="text-tc_4xl">{{ translation('confirm-pay') }}</h2>
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
                 <div class="flex-1 space-y-8">
                     <div
@@ -63,10 +63,10 @@
                                 class="bg-[rgb(var(--primary-color-100))] text-tc_sm align-middle text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
-                            {{ $translations['Travelers'] }}
+                            {{ translation('travelers') }}
                             <span class="text-alert-red hidden error-element text-[14px] font-normal  items-start my-2 scroll-mt-12" id="traveller-count-error">
                                     <span
-                                        class="error-message-label">{{ $translations['Please select at least 1 traveler.'] }}</span>
+                                        class="error-message-label">{{ translation('please-select-at-least-1-traveler') }}</span>
                                 </span>
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
@@ -87,7 +87,7 @@
                                     class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                     {{ $order++ }}
                                 </span>
-                                {{ $translations['Accommodation'] }}
+                                {{ translation('accommodation') }}
                             </h3>
 
                             <livewire:accommodation :trip-rooms="$tripRooms" :oldData="old()" :currency="$currency" :categories="$priceCategories" />
@@ -102,7 +102,7 @@
                                     class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                     {{ $order++ }}
                                 </span>
-                                {{ $translations['Add-ons'] }}
+                                {{ translation('add-ons') }}
                             </h3>
 
                             <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
@@ -117,7 +117,7 @@
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
-                            {{ $translations['Add Traveler Details'] }}
+                            {{ translation('add-traveler-details') }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         @if($travellerFormElements['custom_checkout_enabled'])
@@ -144,12 +144,12 @@
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
-                            {{ $translations['Special Requests/Comments'] }}
+                            {{ translation('special-requests-comments') }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
 
                         <textarea rows="2" class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
-                            placeholder="{{ $translations['Enter your notes here'] }}..." name="customerNote" form="checkout-form"></textarea>
+                            placeholder="{{ translation('enter-your-notes-here') }}..." name="customerNote" form="checkout-form"></textarea>
                     </div>
 
                     <div
@@ -159,7 +159,7 @@
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
-                            {{ $translations['Add Payment Details'] }}
+                            {{ translation('add-payment-details') }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
@@ -173,7 +173,7 @@
                                 </svg>
                             </span>
                             <span>
-                                {{ $translations['This is a secure and SSL-encrypted payment. Your credit card details are safe.'] }}
+                                {{ translation('this-is-a-secure-and-ssl-encrypted-payment-your-credit-card-details-are-safe') }}
                             </span>
                         </div>
                         <div>
@@ -206,7 +206,7 @@
                                 @if ($paymentGateways && count($paymentGateways) > 0)
                                     <div class="">
                                         <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
-                                            {{ $translations['Select Your Payment Method'] }}
+                                            {{ translation('select-your-payment-method') }}
                                             <span class="text-alert-red">
                                                 *
                                             </span>
@@ -231,7 +231,7 @@
                                                         <label
                                                             class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize"
                                                             for="{{ $paymentGateway['type'] }}">
-                                                            {{ $paymentGateway->label->payment_label ? $translations[$paymentGateway->label->payment_label] ?? $paymentGateway->label->payment_label : $paymentGateway->name }}
+                                                            {{ $paymentGateway->label->payment_label ? translation($paymentGateway->label->payment_label) ?? $paymentGateway->label->payment_label : $paymentGateway->name }}
                                                         </label>
                                                     </span>
 
@@ -341,20 +341,20 @@
                                     <div class="mt-6 booking-button">
                                         <button type="submit" class="py-3 w-full px-4 bg-[rgb(var(--primary-color-100))] text-white rounded-lg font-medium hover:bg-[rgb(var(--primary-color-100),0.9)]  transition-colors group disabled:opacity-50 disabled:cursor-not-allowed" id="paymentButton" x-init="window.paymentButton = this.$el;">
                                                 <span class="w-3 h-3 border-2 inline-block align-baseline group-disabled:visible invisible group-disabled:opacity-100 opacity-0 border-white border-t-transparent rounded-full animate-spin"></span>
-                                                {{ $translations['Book Now'] }}
+                                                {{ translation('book-now') }}
                                         </button>
                                         @if ($show_authorize_button)
                                             <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI"
                                                 data-billingaddressoptions="{'show':true, 'required':false}"
                                                 data-apiloginid="{{ $authorize_net_keys['loginId'] }}"
                                                 data-clientkey="{{ $authorize_net_keys['clientKey'] }}"
-                                                data-acceptuiformbtntxt="{{ $translations['Confirm & Pay'] }}"
-                                                data-acceptuiformheadertxt="{{ $translations['Card Information'] }}"
+                                                data-acceptuiformbtntxt="{{ translation('confirm-pay') }}"
+                                                data-acceptuiformheadertxt="{{ translation('card-information') }}"
                                                 data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}"
                                                 data-responsehandler="anetResponseHandler" style="display: none;">
                                                 <input class="hidden" type="text" id="transaction_details"
                                                     name="transaction_details" />
-                                                {{ $translations['Book Now'] }}
+                                                {{ translation('book-now') }}
                                             </x-button>
                                         @endif
                                     </div>
@@ -367,7 +367,7 @@
                             </form>
                             @endif
                             <x-button class="py-3 w-full px-4" id="Authorize-net"
-                                style="display: none;">{{ $translations['Book Now'] }}</x-button>
+                                style="display: none;">{{ translation('book-now') }}</x-button>
                         </div>
                     </div>
                 </div>
