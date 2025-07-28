@@ -115,23 +115,23 @@
         }
 
         .description.editor-content h2 {
-            font-size: clamp(1.333em, 1vw + 1em, 1.556em) !important;
+            font-size: clamp(1.333em, 1vw + 1em, 1.556em);
         }
 
         .description.editor-content h3 {
-            font-size: clamp(1.222em, 1vw + 0.75em, 1.333em) !important;
+            font-size: clamp(1.222em, 1vw + 0.75em, 1.333em);
         }
 
         .description.editor-content h4 {
-            font-size: clamp(1.12em, 1vw + 0.75em, 1.223em) !important;
+            font-size: clamp(1.12em, 1vw + 0.75em, 1.223em);
         }
 
         .description.editor-content h5 {
-            font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
+            font-size: clamp(1em, 2vw + 0.5em, 1.111em);
         }
 
         .description.editor-content h6 {
-            font-size: 1em !important;
+            font-size: 1em;
         }
     </style>
     @stack('styles')

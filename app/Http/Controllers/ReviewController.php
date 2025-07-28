@@ -12,6 +12,8 @@ use App\Services\Form\CustomFormService;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\ReviewRetrivalService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
@@ -84,7 +86,8 @@ class ReviewController extends Controller
         if ($request->show_tripadvisor_review) {
             if (!$review || ($review && $review->tripadvisor_business_url != $request->tripadvisor_business_url)) {
                 try {
-                    ReviewRetrivalService::fetchTripadvisorReviews($request->tripadvisor_business_url, $request->rapid_api_key, userAgency());
+                    DB::table('trip_advisor_review_status')->where('agency_id', userAgency('id'))->delete();
+                    // ReviewRetrivalService::fetchTripadvisorReviews($request->tripadvisor_business_url, $request->rapid_api_key, userAgency());
                     RatingReview::where('agency_id', userAgency('id'))->where('type', ReviewType::TRIPADVISOR)->delete();
                 } catch (\Throwable $th) {
                     $validator->errors()->add('tripadvisor_business_url', "We can't find tripadvisor account.");
@@ -95,7 +98,8 @@ class ReviewController extends Controller
         if ($request->show_google_review) {
             if (!$review || ($review && $review->google_place_id != $request->google_place_id)) {
                 try {
-                    ReviewRetrivalService::fetchGoogleReviews($request->google_place_id, $request->rapid_api_key, userAgency());
+                    DB::table('google_review_status')->where('agency_id', userAgency('id'))->delete();
+                    // ReviewRetrivalService::fetchGoogleReviews($request->google_place_id, $request->rapid_api_key, userAgency());
                     RatingReview::where('agency_id', userAgency('id'))->where('type', ReviewType::GOOGLE)->delete();
                 } catch (\Throwable $th) {
                     $validator->errors()->add('google_place_id', "We can't find google place.");
@@ -106,7 +110,8 @@ class ReviewController extends Controller
         if ($request->show_trustpilot_review) {
             if (!$review || ($review && $review->trustpilot_business_url != $request->trustpilot_business_url)) {
                 try {
-                    ReviewRetrivalService::fetchTrustPilotReviews($request->trustpilot_business_url, $request->rapid_api_key, userAgency());
+                    DB::table('trust_pilot_review_status')->where('agency_id', userAgency('id'))->delete();
+                    // ReviewRetrivalService::fetchTrustPilotReviews($request->trustpilot_business_url, $request->rapid_api_key, userAgency());
                     RatingReview::where('agency_id', userAgency('id'))->where('type', ReviewType::TRUSTPILOT)->delete();
                 } catch (\Throwable $th) {
                     $validator->errors()->add('trustpilot_business_url', "We can't find trustpilot business account.");
@@ -131,8 +136,9 @@ class ReviewController extends Controller
             'show_trustpilot_review' => $request->show_trustpilot_review??false,
             'trustpilot_business_url' => $request->trustpilot_business_url,
         ]);
+        Artisan::call('app:sync-review-rating', ['agency_id' => userAgency('id')]);
         $this->redisService->flushAll('homepage-review-list');
-        ReviewRetrivalService::syncRatingReviews(userAgency());
+        // ReviewRetrivalService::syncRatingReviews(userAgency());
         $this->redisService->deleteMatching('review');
         return response()->json([
             'message' => "Saved successfully"

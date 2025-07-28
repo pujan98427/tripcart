@@ -17,7 +17,7 @@ class GoogleRatingRetrivalService
             $reviews = static::getGoogleReviews($placeId, $rapidapikey, $cursor);
             return $reviews;
         } catch (\Throwable $th) {
-            Log::error('Failed to fetch Google reviews.');
+            Log::error('Failed to fetch Google reviews.', ['error' => $th->getMessage()]);
         }
     }
 

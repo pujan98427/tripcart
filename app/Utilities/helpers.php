@@ -1528,6 +1528,48 @@ if (!function_exists('getAgencyCacheValue')) {
     }
 }
 
+
+if (!function_exists('editorToFAQs')) {
+    function editorToFAQs($description = '')
+    {
+        $faq_schemas = [];
+        if (empty($description)) {
+            return $faq_schemas;
+        }
+        $decoded = json_decode($description, true);
+        if (!isset($decoded['blocks']) || !is_array($decoded['blocks'])) {
+            return $faq_schemas;
+        }
+        // Flatten all 'items' arrays from each 'faqsBlock' into a single array
+        return collect($decoded['blocks'])
+            ->where('type', 'faqsBlock')
+            ->flatMap(function ($block) {
+                return isset($block['data']['items']) && is_array($block['data']['items'])
+                    ? $block['data']['items']
+                    : [];
+            })
+            ->map(function ($faq) {
+                if (!empty($faq['title']) && !empty($faq['content'])) {
+                    // Remove \n and trim/strip tags from content
+                    $cleanContent = str_replace("\n", ' ', strip_tags($faq['content']));
+                    $cleanContent = preg_replace('/\s+/', ' ', $cleanContent); // collapse multiple spaces
+                    return [
+                        '@type'          => "Question",
+                        'name'           => trim(strip_tags($faq['title'])),
+                        'acceptedAnswer' => [
+                            '@type' => "Answer",
+                            'text'  => trim($cleanContent),
+                        ],
+                    ];
+                }
+                return null;
+            })
+            ->filter()
+            ->values()
+            ->toArray();
+    }
+}
+
 if (!function_exists('checkEditorNodeHasValue')) {
     /**
      * Checks if the given Editor.js JSON description contains at least one non-empty block (ignoring whitespace and &nbsp;).
@@ -1581,3 +1623,4 @@ if (!function_exists('checkEditorNodeHasValue')) {
         return false;
     }
 }
+

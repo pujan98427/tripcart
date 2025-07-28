@@ -864,7 +864,9 @@
             }
         });
     </script>
-      <script>
+
+
+     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // Watch for coupon code appearing in the summary
             const observer = new MutationObserver(() => {

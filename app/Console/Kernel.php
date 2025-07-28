@@ -31,6 +31,9 @@ class Kernel extends ConsoleKernel
         $schedule->job(new ExpireClientRememberToken)->everyTenMinutes()->withoutOverlapping();
         // $schedule->command('reviews:sync')->dailyAt('06:00');
         $schedule->job(new UpdateCurrencyExchangeRate())->timezone('Asia/Kathmandu')->dailyAt('05:00');
+        $schedule->command('app:sync-review-rating-for-tripadvisor')->everyTwoMinutes()->withoutOverlapping();
+        $schedule->command('app:sync-review-rating-for-google')->everyTwoMinutes()->withoutOverlapping();
+        $schedule->command('app:sync-review-rating-for-trustpilot')->everyTwoMinutes()->withoutOverlapping();
     }
 
     /**
