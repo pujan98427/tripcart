@@ -61,6 +61,7 @@ const syncReviews = async () => {
                         </a>
                         <Button
                             v-if="currentActiveReview.key == 'all-reviews'"
+                            :disabled="syncLoading"
                             @click="syncReviews"
                         class="inline-flex items-center gap-2"
                     >
