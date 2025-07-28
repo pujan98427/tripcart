@@ -106,12 +106,12 @@ class SyncReviewRatingForTrustPilot extends Command
 
         $targetId = null;
         if ($eventStatus) {
-            $maxReviewStatusId = DB::table('trust_pilot_review_status')->max('id');
+            $maxReviewStatusId = DB::table('trust_pilot_review_status')->where('is_completed', false)->max('id');
             $eventMaxId = $eventStatus->event_max_id ?? $maxReviewStatusId;
             $targetId = $eventMaxId <= $maxReviewStatusId ? $eventMaxId : null;
         }
 
-        $query = DB::table('trust_pilot_review_status')->select('id', 'agency_id');
+        $query = DB::table('trust_pilot_review_status')->where('is_completed', false)->select('id', 'agency_id');
         if ($targetId !== null) {
             $query->where('id', $targetId);
         }
