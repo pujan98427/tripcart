@@ -339,7 +339,7 @@
                                         </div>
                                     @endif
                                     <div class="mt-6 booking-button">
-                                        <button type="submit" class="py-3 w-full px-4 bg-[rgb(var(--primary-color-100))] text-white rounded-lg font-medium hover:bg-[rgb(var(--primary-color-90))]  transition-colors group disabled:opacity-50 disabled:cursor-not-allowed" id="paymentButton" x-init="window.paymentButton = this.$el;">
+                                        <button type="submit" class="py-3 w-full px-4 bg-[rgb(var(--primary-color-100))] text-white rounded-lg font-medium hover:bg-[rgb(var(--primary-color-100),0.9)]  transition-colors group disabled:opacity-50 disabled:cursor-not-allowed" id="paymentButton" x-init="window.paymentButton = this.$el;">
                                                 <span class="w-3 h-3 border-2 inline-block align-baseline group-disabled:visible invisible group-disabled:opacity-100 opacity-0 border-white border-t-transparent rounded-full animate-spin"></span>
                                                 {{ $translations['Book Now'] }}
                                         </button>
