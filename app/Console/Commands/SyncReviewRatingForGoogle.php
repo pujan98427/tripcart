@@ -82,16 +82,17 @@ class SyncReviewRatingForGoogle extends Command
         }
 
         $this->processSyncForAgency($agency);
-
-        ConsoleEventStatus::updateOrCreate(
-            [
-                'event_flag' => 'sync_review_rating_for_google',
-                'event_date' => Carbon::now()->format('Y-m-d')
-            ],
-            [
-                'event_max_id' => $processAgency['target_id'] ? (int)$processAgency['target_id'] + 1 : 1
-            ]
-        );
+        if($processAgency['next_target']){
+            ConsoleEventStatus::updateOrCreate(
+                [
+                    'event_flag' => 'sync_review_rating_for_google',
+                    'event_date' => Carbon::now()->format('Y-m-d')
+                ],
+                [
+                    'event_max_id' => $processAgency['next_target']
+                ]
+            );
+        }
     }
 
     private function getNextAgencyForSync()
@@ -114,23 +115,21 @@ class SyncReviewRatingForGoogle extends Command
         $targetId = null;
         if ($eventStatus) {
             $maxReviewStatusId = DB::table('google_review_status')->max('id');
-            $eventMaxId = $eventStatus->event_max_id;
-            $targetId = ($eventMaxId !== null && $eventMaxId < $maxReviewStatusId) ? $eventMaxId : null;
+            $eventMaxId = $eventStatus->event_max_id ?? $maxReviewStatusId;
+            $targetId = $eventMaxId <= $maxReviewStatusId ? $eventMaxId : null;
         }
 
-        $query = DB::table('google_review_status')
-            ->select('agency_id')
-            ->orderBy('id', 'asc');
-
+        $query = DB::table('google_review_status')->select('id', 'agency_id');
         if ($targetId !== null) {
             $query->where('id', $targetId);
         }
-
         $result = $query->first();
-
+        if ($result) {
+            $targetId = (int)$result->id + 1;
+        }
         return [
             'agency_id' => $result?->agency_id ?? '',
-            'target_id' => $targetId,
+            'next_target' => $targetId,
         ];
     }
 
