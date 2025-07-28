@@ -10,6 +10,7 @@ class UserAgency extends Model
     protected $fillable = [
         'user_id',
         'agency_id',
+        'designation'
     ];
     use HasFactory;
 

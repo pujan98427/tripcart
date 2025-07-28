@@ -36,7 +36,7 @@ class TripCacheService extends BaseCacheService
     public function updateCache($tour): void
     {
         try {
-            $this->redisService->flushAll("homepage-tour-list");
+            $this->resetCache($tour);
             $tourDetails = $this->tourService->tripDetail($tour);
             if ($tourDetails) {
                 try{
@@ -307,7 +307,7 @@ class TripCacheService extends BaseCacheService
                         'best_rating'    => $best_tripadvisor_rating,
                         'worst_rating'   => $worst_tripadvisor_rating,
                         'review_count'   => $tripadvisor_reviews->count(),
-                        'review_link'    => $review->tripadvisor_business_url,
+                        'review_link'    => $review->tripadvisor_business_url?str_replace(" ","", $review->tripadvisor_business_url):null,
                         'average_rating' => round($average_rating, 1),
                         'rating_schemas' => $rating_schemas_tripadvisor
                     ];
@@ -391,7 +391,7 @@ class TripCacheService extends BaseCacheService
                         'best_rating'    => $best_trustpilot_rating,
                         'worst_rating'   => $worst_trustpilot_rating,
                         'review_count'   => $trustpilot_reviews->count(),
-                        'review_link'    => $review->trustpilot_business_url,
+                        'review_link'    => $review->trustpilot_business_url?str_replace(" ","", $review->trustpilot_business_url):null,
                         'average_rating' => round($average_rating, 1),
                         'rating_schemas' => $rating_schemas_trustpilot
                     ];

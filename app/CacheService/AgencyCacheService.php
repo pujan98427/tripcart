@@ -30,6 +30,7 @@ class AgencyCacheService extends BaseCacheService
     public function updateCache($agency): void
     {
         if($agency){
+            $this->redisService->deleteMatching("-selected-currency");
             $agency = $agency->load(['countryDetails', 'agencyValues', "defaultOfManyMenu" => fn($q) => $q->with([
                 'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ]), "seo", "feature"]);

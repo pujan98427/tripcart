@@ -218,7 +218,7 @@ const globalInfos = ref([
         <div class=" ">
             <div
                 v-if="infos.length"
-                class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6"
+                class="grid grid-cols-1 tablet-md:grid-cols-2 gap-x-12 gap-y-6"
             >
                 <div
                     class="flex flex-col md:flex-row gap-4 w-full"
@@ -229,7 +229,7 @@ const globalInfos = ref([
                     "
                 >
                     <div
-                        class="basis-[180px] xl:basis-[248px] inline-flex items-center gap-1.5"
+                        class="md:basis-[180px] xl:basis-[248px] inline-flex items-center gap-1.5"
                     >
                         <label
                             for="name"

@@ -447,7 +447,7 @@ if (!function_exists('planUsagesMapper')) {
             ->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)
             ->whereHas('label')
             ->first();
-            
+
         if ($gatewayStatus) {
             $bookingLink = (bool) $gatewayStatus->label->is_active && (bool)$customBookingLink;
         }
@@ -833,7 +833,7 @@ if (!function_exists('roundOff')) {
 //        if (is_null($agency)) {
 //            $agency = userAgency() ? userAgency() : agency();
 //        }
-        $roundOffDiscount = roundOffDiscount();
+        $roundOffDiscount = roundOffDiscount($agency);
         if ($roundOffDiscount == 1) {
             return round($field);
         } else {
@@ -843,9 +843,11 @@ if (!function_exists('roundOff')) {
 }
 
 if (!function_exists('roundOffDiscount')) {
-    function roundOffDiscount(): int
+    function roundOffDiscount($agency = null): int
     {
-        $agency = userAgency() ? userAgency() : agency();
+        if (is_null($agency)) {
+            $agency = userAgency() ? userAgency() : agency();
+        }
         return is_null($agency?->getValue("round_off_discount")) ? 1 : $agency->getValue("round_off_discount");
     }
 }
@@ -1094,30 +1096,35 @@ if (!function_exists('formatCurrency')) {
                 $amount = $amount * $exchangeRate;
             }
 
+            $decimal = $currencySetting->display_currency_switcher && $currencySetting->decimal ? ($currencySetting->decimal) : null;
+
             // Apply decimal rounding if enabled
             if ($amount != null && isset($currencySetting->decimal_round) && $currencySetting->decimal_round) {
                 $amount = round($amount);
+                $decimal = 0;
             }
+
+            $truncate = function($amount, $dec){
+                $factor = pow(10, $dec);
+                return floor($amount * $factor) / $factor;
+            };
 
             // Format the amount with proper separators if settings exist
             if ($currencySetting->decimal_separator && $currencySetting->thousand_separator) {
                 $decimalSeparator = $decimalSeparator ?? $currencySetting->decimal_separator;
                 $thousandSeparator = $thousandSeparator ?? $currencySetting->thousand_separator;
-                $decimal = $currencySetting->display_currency_switcher && $currencySetting->decimal ? $currencySetting->decimal : null;
 
                 // Format the number with specified separators and decimals
                 $formattedAmount = number_format(
-                    (float)$amount,
+                    (float)$truncate($amount, $decimal),
                     $decimal,
                     $decimalSeparator,
                     $thousandSeparator
                 );
             } else {
                 // Default formatting if no specific separators defined
-                $formattedAmount = number_format((float)$amount, 2);
+                $formattedAmount = number_format((float)$truncate($amount, $decimal), 2);
             }
-
-
 
 
             // Replace placeholders in the display format and if amountPlaceholder is true return :amount
@@ -1326,11 +1333,11 @@ if (!function_exists('getSetting')) {
         if (!$settings || !isset($settings[$index])) {
             return $default;
         }
-        
+
         if ($option && isset($settings[$index]->options->$option)) {
             return $settings[$index]->options->$option->value;
         }
-        
+
         return $settings[$index]->value ?? $default;
     }
 }
@@ -1438,7 +1445,7 @@ if (!function_exists('mapTravellerFieldInfo')) {
             return null;
         }
 
-        // The issue: $nameWithValues is defined in the parent function, but inside the closure (map), 
+        // The issue: $nameWithValues is defined in the parent function, but inside the closure (map),
         // assigning to $nameWithValues[$fieldName] = ... only affects a local variable, not the parent scope.
         // To fix this, we need to use the 'use' keyword with '&$nameWithValues' to pass by reference.
 
@@ -1520,3 +1527,100 @@ if (!function_exists('getAgencyCacheValue')) {
         return $key ? $redisService->get($key) : null;
     }
 }
+
+
+if (!function_exists('editorToFAQs')) {
+    function editorToFAQs($description = '')
+    {
+        $faq_schemas = [];
+        if (empty($description)) {
+            return $faq_schemas;
+        }
+        $decoded = json_decode($description, true);
+        if (!isset($decoded['blocks']) || !is_array($decoded['blocks'])) {
+            return $faq_schemas;
+        }
+        // Flatten all 'items' arrays from each 'faqsBlock' into a single array
+        return collect($decoded['blocks'])
+            ->where('type', 'faqsBlock')
+            ->flatMap(function ($block) {
+                return isset($block['data']['items']) && is_array($block['data']['items'])
+                    ? $block['data']['items']
+                    : [];
+            })
+            ->map(function ($faq) {
+                if (!empty($faq['title']) && !empty($faq['content'])) {
+                    // Remove \n and trim/strip tags from content
+                    $cleanContent = str_replace("\n", ' ', strip_tags($faq['content']));
+                    $cleanContent = preg_replace('/\s+/', ' ', $cleanContent); // collapse multiple spaces
+                    return [
+                        '@type'          => "Question",
+                        'name'           => trim(strip_tags($faq['title'])),
+                        'acceptedAnswer' => [
+                            '@type' => "Answer",
+                            'text'  => trim($cleanContent),
+                        ],
+                    ];
+                }
+                return null;
+            })
+            ->filter()
+            ->values()
+            ->toArray();
+    }
+}
+
+if (!function_exists('checkEditorNodeHasValue')) {
+    /**
+     * Checks if the given Editor.js JSON description contains at least one non-empty block (ignoring whitespace and &nbsp;).
+     *
+     * @param string|array|null $description
+     * @return bool
+     */
+    function checkEditorNodeHasValue($description = null)
+    {
+        if (empty($description)) {
+            return false;
+        }
+
+        // Accept both JSON string and array input
+        if (is_string($description)) {
+            $decoded = json_decode($description, true);
+        } elseif (is_array($description)) {
+            $decoded = $description;
+        } else {
+            return false;
+        }
+
+        if (empty($decoded['blocks']) || !is_array($decoded['blocks'])) {
+            return false;
+        }
+
+        // Only check the first block for non-empty content
+        $block = $decoded['blocks'][0];
+
+        if (isset($block['data']['text'])) {
+            $text = $block['data']['text'];
+            $plain = trim(str_replace("\xc2\xa0", '', html_entity_decode(strip_tags(str_replace('&nbsp;', '', $text)))));
+            return $plain !== '';
+        } elseif (isset($block['data']['items']) && is_array($block['data']['items']) && isset($block['data']['items'][0])) {
+            $item = $block['data']['items'][0];
+            $plain = trim(str_replace("\xc2\xa0", '', html_entity_decode(strip_tags(str_replace('&nbsp;', '', $item)))));
+            return $plain !== '';
+        } else {
+            $data = $block['data'] ?? null;
+            if (is_string($data)) {
+                $plain = trim(str_replace("\xc2\xa0", '', html_entity_decode(strip_tags(str_replace('&nbsp;', '', $data)))));
+                return $plain !== '';
+            } elseif (is_array($data) && !empty($data)) {
+                $firstValue = reset($data);
+                if (is_string($firstValue)) {
+                    $plain = trim(str_replace("\xc2\xa0", '', html_entity_decode(strip_tags(str_replace('&nbsp;', '', $firstValue)))));
+                    return $plain !== '';
+                }
+            }
+        }
+        return false;
+    }
+}
+

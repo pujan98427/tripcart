@@ -5,6 +5,7 @@ interface PropsInterface {
     error?:string,
     errors?: Array<string>,
     field?: string,
+    class?: string,
 }
 
 const props = defineProps<PropsInterface>();
@@ -13,6 +14,7 @@ const props = defineProps<PropsInterface>();
 <template>
     <span
         class="text-alert-red text-sm flex items-start my-2"
+        :class="props.class"
         v-if="props.errors"
         v-for="(error, index) in props.errors"
         :key="index"
@@ -24,6 +26,7 @@ const props = defineProps<PropsInterface>();
     </span>
     <span
         class="text-alert-red text-sm flex items-start my-2"
+        :class="props.class"
         v-if="props.error"
     >
         <span class="inline-block mr-2 align-middle">

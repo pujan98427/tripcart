@@ -131,8 +131,8 @@ const handleInputChange = () => {
         </div>
   
         <form v-else @change="handleInputChange" class="mt-6 space-y-6" >
-            <div  class="flex flex-col tablet-md:flex-row gap-4 relative">
-                <div class="basis-[248px] inline-flex items-center gap-1.5">
+            <div  class="flex flex-col sm:flex-row gap-4 relative">
+                <div class="sm:basis-[248px] inline-flex items-center gap-1.5">
                     <label
                         for="booking_link_type"
                         class="text-sm font-semibold text-base-100"
@@ -147,7 +147,7 @@ const handleInputChange = () => {
             </div>
             <div class="space-y-6 bg-base-10 p-6 mt-6 rounded-lg border border-base-20" v-if="tripCustomBookingLink">
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                <div class="tablet-md:basis-[248px] inline-flex items-center gap-1.5">
                     <label
                         for="booking_link_type"
                         class="text-sm font-semibold text-base-100"
@@ -165,7 +165,7 @@ const handleInputChange = () => {
                 </div>
              
                 <div v-if="bookingLinkType === 'external_link'" class="flex flex-col tablet-md:flex-row gap-4" >
-                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                <div class="tablet-md:basis-[248px] inline-flex items-center gap-1.5">
                     <label
                         for="booking_link_type"
                         class="text-sm font-semibold text-base-100"

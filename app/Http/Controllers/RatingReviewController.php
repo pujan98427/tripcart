@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\CacheService\TripCacheService;
 use App\Http\Requests\RatingReview\IndexRequest;
 use App\Http\Resources\RatingReviewResource;
 use App\Models\RatingReview;
@@ -11,6 +12,7 @@ use App\Services\Redis\Agency\RedisService;
 use App\Services\ReviewRetrivalService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Pipeline\Pipeline;
 
 class RatingReviewController extends Controller
 {
@@ -21,10 +23,28 @@ class RatingReviewController extends Controller
 
     public function index()
     {
-        $averageRating = RatingReview::where('agency_id', userAgency('id'))->avg('rating');
+        // Create a query with the same filters as the review list
+        $baseQuery = RatingReview::query()
+            ->where('agency_id', userAgency('id'));
+
+        // Apply the same filters using Pipeline
+        $filteredQuery = app(Pipeline::class)
+            ->send($baseQuery)
+            ->through([
+                \App\QueryFilters\SearchReview::class,
+                \App\QueryFilters\SearchType::class,
+                \App\QueryFilters\SearchRating::class,
+                \App\QueryFilters\ShowDisableReview::class,
+            ])
+            ->thenReturn();
+
+        // Calculate average rating from the filtered query
+        $averageRating = $filteredQuery->avg('rating');
+        
         $meta = [
-            'average_rating' => round($averageRating, 1)
+            'average_rating' => $averageRating ? round($averageRating, 1) : 0
         ];
+        
         return RatingReviewResource::collection(RatingReview::filteredRatingReviewList())->additional([
             'meta' => $meta
         ]);
@@ -144,9 +164,12 @@ class RatingReviewController extends Controller
             $trip->update([
                 'show_review'=>$request->show_review == 'true' ? true : false,
                 'published_on' => $request->published_on??$trip->published_on,
-                'is_published' => booleanValToNum($request->is_published),
+                'is_published' => $request->has('is_published') ? booleanValToNum($request->is_published) : $trip->is_published,
             ]);
             $this->redisService->delete('homepage-review-list');
+            if (!$trip->wasChanged()) {
+                app(TripCacheService::class)->updateCache($trip);
+            }
             return response()->json([
                 'message' => 'Reviews stored successfully'
             ]);

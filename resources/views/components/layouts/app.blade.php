@@ -17,9 +17,12 @@
     @endif
     @livewire("show-master")
     @livewireStyles
-    @vite('resources/scss/app.scss')
-    @vite('resources/scss/frontend.scss')
-    @vite('resources/js/livewire.js')
+    @vite(["resources/scss/app.scss","resources/scss/frontend.scss"])
+
+     @push('delayed-scripts')
+     loadScript("{{ Vite::asset('resources/js/carousel.js') }}", "carousel");
+     loadScript("{{ Vite::asset('resources/js/instant.js') }}", "instant");
+    @endpush
     @stack('styles')
     @livewire("custom-css")
 
@@ -47,10 +50,29 @@
         </footer>
     </div>
 @livewireScripts
-@vite("resources/js/instant.js")
 @stack('scripts')
+
+<script>
+    const loadedScripts = new Set();
+    function loadScript(src, scriptName = '') {
+        if (loadedScripts.has(src)) return;
+        const s = document.createElement('script');
+        s.src = src;
+        s.type = 'module';
+        s.onload = () => loadedScripts.add(src);
+        document.head.appendChild(s);
+    }
+    const userInteractionEvents = ['scroll', 'click', 'touchstart','mouseenter'];
+    const scriptHandler = () => {
+        @stack('delayed-scripts')
+        userInteractionEvents.forEach(e => window.removeEventListener(e, scriptHandler));
+    };
+    userInteractionEvents.forEach(e => window.addEventListener(e, scriptHandler, { once: true }));
+</script>
+
 @if($customHeaders && $customHeaders->custom_scripts_footer)
     {!! json_decode($customHeaders->custom_scripts_footer) !!}
 @endif
+
 </body>
 </html>

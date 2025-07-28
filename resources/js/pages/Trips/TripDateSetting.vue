@@ -928,8 +928,8 @@ const dayNight = ref([
         <div class="">
             <div class="space-y-6">
                 <!-- field -->
-                <div class="flex flex-col tablet-md:flex-row gap:4 md:gap-8">
-                    <div class="basis-[280px] inline-flex items-center gap-1.5">
+                <div class="flex flex-col tablet-md:flex-row gap-4 tablet-md:gap-8">
+                    <div class="tablet-md:basis-[280px] inline-flex items-center gap-1.5">
                         <label
                             for="email_address"
                             class="text-sm font-medium text-base-100"
@@ -950,7 +950,7 @@ const dayNight = ref([
                             </span>
                         </label>
                     </div>
-                    <div class="flex items-center gap-1.5 w-full max-w-[336px]">
+                    <div class="flex items-center gap-1.5 w-full tablet-md:max-w-[336px]">
                         <!-- <Input
                             type="number"
                             placeholder="2"
@@ -968,12 +968,12 @@ const dayNight = ref([
                             v-model="generalTrip.bufferTime.duration"
                         /> -->
                         <div
-                            class="flex items-center gap-1.5 max-w-[152px] pr-1 rounded border border-base-30"
+                            class="flex items-center gap-1.5 tablet-md:max-w-[152px] pr-1 rounded border border-base-30"
                         >
                             <Input
                                 v-model="generalTrip.bufferTime.time"
                                 v-numericOnly
-                                class="max-w-[163px] border-transparent remove-spin-button"
+                                class="tablet-md:max-w-[163px] border-transparent remove-spin-button"
                                 type="number"
                             />
                             <label
@@ -985,8 +985,8 @@ const dayNight = ref([
                     </div>
                 </div>
                 <!-- field -->
-                <div class="flex flex-col tablet-md:flex-row gap:4 md:gap-8">
-                    <div class="basis-[280px] inline-flex items-center gap-1.5">
+                <div class="flex flex-col tablet-md:flex-row gap-4 tablet-md:gap-8">
+                    <div class="tablet-md:basis-[280px] inline-flex items-center gap-1.5">
                         <label
                             for="email_address"
                             class="text-sm font-medium text-base-100"
@@ -999,7 +999,7 @@ const dayNight = ref([
                             :min-date="new Date()"
                             placeholder="Select starting date..."
                             :enable-time-picker="false"
-                            class="w-full max-w-[336px] text-sm"
+                            class="w-full tablet-md:max-w-[336px] text-sm"
                             v-model="localDate"
                             format="yyyy-MM-dd"
                             @update:model-value="createDate"
@@ -1087,10 +1087,10 @@ const dayNight = ref([
                                         <!-- field -->
                                         <div>
                                             <div
-                                                class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                                class="flex flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
                                             >
                                                 <div
-                                                    class="basis-[280px] inline-flex items-center gap-1.5"
+                                                    class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                                 >
                                                     <label
                                                         for="email_address"
@@ -1109,7 +1109,7 @@ const dayNight = ref([
                                                         :enable-time-picker="
                                                             false
                                                         "
-                                                        class="w-full max-w-[336px]"
+                                                        class="w-full tablet-md:max-w-[336px]"
                                                         v-model="
                                                             date.startingDate
                                                         "
@@ -1136,10 +1136,10 @@ const dayNight = ref([
                                         <!-- field -->
                                         <div>
                                             <div
-                                                class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                                class="flex flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
                                             >
                                                 <div
-                                                    class="basis-[280px] inline-flex items-center gap-1.5"
+                                                    class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                                 >
                                                     <label
                                                         for="email_address"
@@ -1189,10 +1189,10 @@ const dayNight = ref([
                                             ></div>
                                             <div>
                                                 <div
-                                                    class="flex flex-col tablet-md:flex-row gap:4 md:gap-8 mt-4"
+                                                    class="flex flex-col tablet-md:flex-row gap-4 tablet-md:gap-8 mt-4"
                                                 >
                                                     <div
-                                                        class="basis-[280px] inline-flex items-center gap-1.5"
+                                                        class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                                     >
                                                         <label
                                                             for="email_address"
@@ -1269,10 +1269,10 @@ const dayNight = ref([
                                             >
                                                 <div>
                                                     <div
-                                                        class="flex flex-col tablet-md:flex-row gap:4 md:gap-8 mt-4"
+                                                        class="flex flex-col tablet-md:flex-row gap-4 tablet-md:gap-8 mt-4"
                                                     >
                                                         <div
-                                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                                            class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                                         >
                                                             <label
                                                                 for="email_address"
@@ -1396,13 +1396,13 @@ const dayNight = ref([
                                             "
                                         ></div>
                                         <div
-                                            class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                            class="flex flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
                                             v-if="
                                                 generalTrip.type == 'single day'
                                             "
                                         >
                                             <div
-                                                class="basis-[280px] inline-flex items-center gap-1.5"
+                                                class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                             >
                                                 <label
                                                     for="email_address"
@@ -1511,10 +1511,10 @@ const dayNight = ref([
                                             class="border-b border-base-20 my-4"
                                         ></div>
                                         <div
-                                            class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                            class="flex flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
                                         >
                                             <div
-                                                class="basis-[280px] inline-flex items-center gap-1.5"
+                                                class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                             >
                                                 <label
                                                     for="email_address"
@@ -1790,10 +1790,10 @@ const dayNight = ref([
                                             <!-- field -->
                                             <div>
                                                 <div
-                                                    class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                                    class="flex flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
                                                 >
                                                     <div
-                                                        class="basis-[280px] inline-flex items-center gap-1.5"
+                                                        class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                                     >
                                                         <label
                                                             for="email_address"
@@ -1819,7 +1819,7 @@ const dayNight = ref([
                                                             :enable-time-picker="
                                                                 false
                                                             "
-                                                            class="w-full max-w-[336px]"
+                                                            class="w-full tablet-md:max-w-[336px]"
                                                             v-model="
                                                                 date.repeatUntil
                                                             "
@@ -1890,10 +1890,10 @@ const dayNight = ref([
 
                 <form @submit.prevent="saveBlockDates" class="px-6 pb-5">
                     <div
-                        class="flex flex-col tablet-md:flex-row gap:4 md:gap-8"
+                        class="flex flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
                     >
                         <div
-                            class="basis-[280px] inline-flex items-center gap-1.5"
+                            class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"
@@ -1920,7 +1920,7 @@ const dayNight = ref([
                                 :min-date="new Date()"
                                 placeholder="Select starting date..."
                                 :enable-time-picker="false"
-                                class="w-full max-w-[336px] text-sm"
+                                class="w-full tablet-md:max-w-[336px] text-sm"
                                 format="yyyy-MM-dd"
                                 range
                                 utc

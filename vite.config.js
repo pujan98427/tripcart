@@ -26,7 +26,7 @@ export default defineConfig((configEnv) => {
                     "resources/scss/animation.scss",
                     "resources/js/app.js",
                     "resources/js/oauth-message.js",
-                    "resources/js/livewire.js",
+                    "resources/js/carousel.js",
                     "resources/js/editor.js",
                     "resources/js/multi_editor.js",
                     "resources/js/instant.js"

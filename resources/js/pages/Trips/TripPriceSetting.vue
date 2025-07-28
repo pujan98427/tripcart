@@ -239,9 +239,9 @@ onBeforeUnmount(() => {
 <template>
     <div>
         <div
-            class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+            class="flex tablet-md:items-center flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
         >
-            <div class="basis-[280px] inline-flex items-center gap-1.5">
+            <div class="tablet-md:basis-[280px] inline-flex items-center gap-1.5">
                 <label
                     class="text-sm font-medium text-base-100"
                     for="package_type"
@@ -260,7 +260,7 @@ onBeforeUnmount(() => {
                     </ToolTip>
                 </span>
             </div>
-            <div class="basis-[399px]">
+            <div class="tablet-md:basis-[399px]">
                 <RadioButtonGroup
                     v-model="packageStore.packageType"
                     :options="[
@@ -273,9 +273,9 @@ onBeforeUnmount(() => {
         </div>
 
         <div
-            class="flex md:items-center flex-col mt-4 tablet-md:flex-row gap:4 md:gap-8"
+            class="flex tablet-md:items-center flex-col mt-4 tablet-md:flex-row gap-4 tablet-md:gap-8"
         >
-            <div class="basis-[280px] inline-flex items-center gap-1.5">
+            <div class="tablet-md:basis-[280px] inline-flex items-center gap-1.5">
                 <label
                     class="text-sm font-medium text-base-100"
                     for="package_type"
@@ -294,7 +294,7 @@ To create price categories, go to Dashboard → Tour Settings → Price Category
                     >
                 </span>
             </div>
-            <div class="basis-[399px]">
+            <div class="tablet-md:basis-[399px]">
                 <v-select
                     v-model="useTrip.primaryPriceCategorySlug"
                     :options="useTrip.priceCategories"
