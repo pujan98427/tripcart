@@ -36,14 +36,9 @@ class ActivityController extends Controller
         $agencyDomainURL     = agencyDomainURL();
         $site_url            = "$agencyDomainURL/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $translations        = $this->redisService->get('translations');
-        if (empty($translations)) {
-            $this->translationService->setCache($agency);
-            $translations = $this->redisService->get('translations');
-        }
         $breadcrumbs         = [
             ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => '#', 'label' => $translations['Activities'] ?? 'Activities'],
+            ['url' => '#', 'label' => translation('Activities') ?? 'Activities'],
         ];
         // Check if activities listing is cached
         $cachedActivities = $this->redisService->get('activities_listing');

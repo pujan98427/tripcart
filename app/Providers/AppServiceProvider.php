@@ -7,7 +7,6 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\View;
 use App\Http\View\Composers\CustomScriptComposer;
-use App\Http\View\Composers\TranslationComposer;
 use App\Repositories\CurrencyExchange\CurrencyExchange;
 use App\Repositories\CurrencyExchange\ExchangeRateApi;
 use Illuminate\Support\Facades\File;
@@ -45,10 +44,6 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             '*', // This means the composer will be applied to all views
             CustomScriptComposer::class
-        );
-        View::composer(
-            '*', // This means the composer will be applied to all views
-            TranslationComposer::class
         );
         // Log viewer permission to run in production
         LogViewer::auth(function ($request) {

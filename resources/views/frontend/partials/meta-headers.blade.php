@@ -298,7 +298,8 @@
                 }
             }
         </script>
-        @if (isset($faq_schemas))
+        @endif
+        @if (isset($faq_schemas) && $faq_schemas)
             <script type="application/ld+json">
                 {
                     "@context": "https://schema.org",
@@ -307,7 +308,6 @@
                 }
             </script>
         @endif
-    @endif
 
     <script type="application/ld+json">
         {

@@ -2,11 +2,9 @@
 
 namespace App\Livewire;
 
-use App\Models\Translation;
 use Illuminate\Database\Eloquent\Collection;
 use Livewire\Component;
 use Livewire\Attributes\On;
-use App\Services\Redis\Client\RedisService;
 
 class Accommodation extends Component
 {
@@ -34,30 +32,6 @@ class Accommodation extends Component
     {
         $this->categories = $categories;
         $oldTripRooms = collect($oldData['trip_rooms'] ?? []);
-        $redisService = new RedisService();
-        $translations = $redisService->get('translations');
-        if (empty($translations)) {
-            $agencyTranslations = [];
-            if ($agency = agency()) {
-                $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-                    $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
-                }])->get();
-                $agencyTranslations = $translations->mapWithKeys(function ($translation) {
-                    // Check if agencyTranslations exists and has a translated_value
-                    $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
-                    // Use translated_value if present, otherwise fallback to the keyword
-                    return [$translation->keywords => $translatedValue ?? $translation->keywords];
-                })->toArray();
-            }
-            //check if agencyTranslation is empty array or not
-            if (empty($agencyTranslations)) {
-                $agencyTranslations = Translation::pluck('english', 'keywords')->toArray();
-            }
-            $redisService->set('translations', $agencyTranslations);
-            $translations = $redisService->get('translations');
-            $this->showAccommodationDetail = true;
-        }
-
         // Convert collection to array and add quantity = 0 to all trip rooms
         $this->tripRooms = $tripRooms->map(function ($tripRoom) use ($oldTripRooms) {
             $tripRoom['quantity']            = 0;
@@ -84,12 +58,12 @@ class Accommodation extends Component
         }
 
         $this->travellers = [
-            0 => '0 ' . $translations['Traveler'],
-            1 => '1 ' . $translations['Traveler'],
+            0 => '0 ' . translation('Traveler'),
+            1 => '1 ' . translation('Traveler'),
         ];
 
         for ($i = 2; $i <= $this->travellerCount; $i++) {
-            $this->travellers[$i] = $i . ' ' . $translations['Travelers'];
+            $this->travellers[$i] = $i . ' ' . translation('Travelers');
         }
 
         $this->currency = $currency;
@@ -119,28 +93,6 @@ class Accommodation extends Component
         if (!$category->accommodation) {
             return;
         }
-        $redisService = new RedisService();
-        $translations = $redisService->get('translations');
-        if (empty($translations)) {
-            $agencyTranslations = [];
-            if ($agency = agency()) {
-                $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-                    $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
-                }])->get();
-                $agencyTranslations = $translations->mapWithKeys(function ($translation) {
-                    // Check if agencyTranslations exists and has a translated_value
-                    $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
-                    // Use translated_value if present, otherwise fallback to the keyword
-                    return [$translation->keywords => $translatedValue ?? $translation->keywords];
-                })->toArray();
-            }
-            //check if agencyTranslation is empty array or not
-            if (empty($agencyTranslations)) {
-                $agencyTranslations = Translation::pluck('english', 'keywords')->toArray();
-            }
-            $redisService->set('translations', $agencyTranslations);
-            $translations = $redisService->get('translations');
-        }
         $this->tripRooms = array_map(function ($tripRoom) {
             $tripRoom['quantity']                 = 0;
             $tripRoom['travellers_count']         = 0;
@@ -150,8 +102,8 @@ class Accommodation extends Component
         }, $this->tripRooms);
 
         $this->travellers = [
-            0 => '0 ' . $translations['Traveler'],
-            1 => '1 ' . $translations['Traveler'],
+            0 => '0 ' . translation('Traveler'),
+            1 => '1 ' . translation('Traveler'),
         ];
 
         if ($type === 'add') {
@@ -161,7 +113,7 @@ class Accommodation extends Component
         }
 
         for ($i = 2; $i <= $this->travellerCount; $i++) {
-            $this->travellers[$i] = $i . ' ' . $translations['Travelers'];
+            $this->travellers[$i] = $i . ' ' . translation('Travelers');
         }
 
         $this->nomadTraveller = $this->travellerCount;

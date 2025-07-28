@@ -36,7 +36,7 @@
                 @if($detail->start_at)
                 <div class="flex items-center text-tc_xs gap-4 lg:gap-12">
                     <label class="max-w-[130px] w-full" for="">
-                        {{ $translations['Starts on'] }}:
+                        {{ translation('starts-on') }}:
                     </label>
                     <span
                         class="flex-1 font-semibold text-[rgb(var(--base-color-100))]"
@@ -47,7 +47,7 @@
                 @endif
                 @if($detail->end_at)
                 <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
-                    <label class="max-w-[130px] w-full" for="">{{ $translations['Ends on'] }}:</label>
+                    <label class="max-w-[130px] w-full" for="">{{ translation('ends-on') }}:</label>
                     <span
                         class="flex-1 font-semibold text-[rgb(var(--base-color-100))]"
                     >
@@ -57,7 +57,7 @@
                 @endif
                 @if($detail->time)
                 <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
-                    <label class="max-w-[130px] w-full" for="">{{ $translations['Time'] }}:</label>
+                    <label class="max-w-[130px] w-full" for="">{{ translation('time') }}:</label>
                     <span
                         class="flex-1 font-semibold text-[rgb(var(--base-color-100))]"
                     >

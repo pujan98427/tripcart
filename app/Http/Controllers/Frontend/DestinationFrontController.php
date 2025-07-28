@@ -47,14 +47,9 @@ class DestinationFrontController extends Controller
         $homeUrl                = $this->useAgencyHomePage($agency);
         $breadcrumb_settings    = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
 
-        $translations = $this->redisService->get('translations');
-        if (empty($translations)) {
-            $this->translationService->setCache($agency);
-            $translations = $this->redisService->get('translations');
-        }
         $breadcrumbs            = [
             ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => '#', 'label' => $translations['Destinations'] ?? 'Destinations'],
+            ['url' => '#', 'label' => translation('Destinations') ?? 'Destinations'],
         ];
         $formatted_destinations = $this->redisService->get('destination-list');
 
@@ -155,17 +150,13 @@ class DestinationFrontController extends Controller
         //all difficulty level in filter
         $difficulty_levels = DifficultyLevel::where('agency_id', $agency->id)->withCount('trips')->get();
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $translations = $this->redisService->get('translations');
-        if (empty($translations)) {
-            $this->translationService->setCache($agency);
-            $translations = $this->redisService->get('translations');
-        }
+
         if ($destination_url === $seo->destination) {
             if ($destination = TripDestination::whereSlug($destintation_slug)->where('agency_id', $agency->id)->first()) {
                 $destination = new DestinationIndexResource($destination);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => $translations['Destinations']],
+                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => translation('Destinations')],
                     ['url' => "#", 'label' => $destination->name],
                 ];
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
@@ -177,7 +168,7 @@ class DestinationFrontController extends Controller
                 $activity    = new ActivityIndexResource($activity);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => $translations['Activities']],
+                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => translation('Activities')],
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
@@ -205,18 +196,13 @@ class DestinationFrontController extends Controller
         //all difficulty level in filter
         $difficulty_levels = DifficultyLevel::where('agency_id', $agency->id)->withCount('trips')->get();
 
-        $translations = $this->redisService->get('translations');
-        if (empty($translations)) {
-            $this->translationService->setCache($agency);
-            $translations = $this->redisService->get('translations');
-        }
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         if ($destination_url === $seo->destination) {
             if ($destination = TripDestination::whereSlug($destintation_slug)->where('agency_id', $agency->id)->first()) {
                 $destination = new DestinationIndexResource($destination);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => $translations['Destinations']],
+                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => translation('Destinations')],
                     ['url' => "#", 'label' => $destination->name],
                 ];
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
@@ -228,7 +214,7 @@ class DestinationFrontController extends Controller
                 $activity    = new ActivityIndexResource($activity);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => $translations['Activities']],
+                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => translation('Activities')],
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);

@@ -72,7 +72,7 @@ class ReusableBlockController extends Controller
         $validatedData              = $request->validated();
         // Create redirection if the slug is changed
         if ($reusableBlock && $reusableBlock->slug != $validatedData['slug']) {
-            BulkImportRedirectionService::addNewRediretcion($reusableBlock->slug, $validatedData['slug']);
+            BulkImportRedirectionService::addNewRedirection($reusableBlock->slug, $validatedData['slug']);
         }
         $reusableBlock->update($validatedData);
 

@@ -33,12 +33,12 @@ class TranslationComposer
                         // Check if agencyTranslations exists and has a translated_value
                         $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
                         // Use translated_value if present, otherwise fallback to the keyword
-                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                        return [strtolower($translation->slug) => $translatedValue ?? $translation->keywords];
                     })->toArray();
             }
             //check if agencyTranslation is empty array or not
             if (empty($agencyTranslations)) {
-                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+                $agencyTranslations = Translation::pluck('english','slug')->toArray();
             }
             $this->redisService->set('translations', $agencyTranslations);
             $agencyTranslations = $this->redisService->get('translations');
