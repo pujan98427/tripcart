@@ -11,8 +11,8 @@ use App\Models\Trip;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\ReviewRetrivalService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Pipeline\Pipeline;
-
 
 class RatingReviewController extends Controller
 {
@@ -205,7 +205,8 @@ class RatingReviewController extends Controller
 
     public function syncPlatformReviews()
     {
-        ReviewRetrivalService::syncRatingReviews(userAgency());
+        // ReviewRetrivalService::syncRatingReviews(userAgency());
+        Artisan::call('app:sync-review-rating', ['agency_id' => userAgency('id')]);
         $this->redisService->flushAll();
         return response()->json([
             'message' => 'Reviews synced successfully'

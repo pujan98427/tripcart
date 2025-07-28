@@ -17,7 +17,7 @@ class TrustpilotRatingRetrivalService
             $reviews = static::getTrustpilotReviews($businessId, $rapidapikey, $page);
             return $reviews;
         } catch (\Throwable $th) {
-            Log::error('Failed to fetch Trustpilot reviews.');
+            Log::error('Failed to fetch Trustpilot reviews.', ['error' => $th->getMessage()]);
         }
     }
 
