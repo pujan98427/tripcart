@@ -1,4 +1,5 @@
 <div>
+    @if(isset($selectedReviews) && !empty($selectedReviews))
     <div class="border-b border-[rgb(var(--base-color-20))]">
         <nav aria-label="review-tabs" class="-mb-px flex justify-center">
             @foreach ($selectedReviews as $index => $review)
@@ -11,7 +12,6 @@
             @endforeach
         </nav>
     </div>
-
     <div class="pt-7 lg:pt-14 w-full mx-auto">
         <div>
             <div class="mx-auto">
@@ -173,4 +173,11 @@
             </div>
         </div>
     </div>
+    @else
+    <div class="text-center">
+        <p class="text-tc_base text-[rgb(var(--base-color-100))]">
+            No reviews found
+        </p>
+    </div>
+    @endif
 </div>

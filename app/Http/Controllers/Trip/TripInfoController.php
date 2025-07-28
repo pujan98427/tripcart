@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\CacheService\TripCacheService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\CustomTripInfoRequest;
 use App\Http\Requests\Trip\TripInfoRequest;
@@ -40,7 +41,6 @@ class TripInfoController extends Controller
         if (!$trip) {
             ApiResponse::error([], 'Tour not found', Response::HTTP_NOT_FOUND);
         }
-        updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
 
         $index = 1;
         foreach ($request->infos as $info) {
@@ -59,7 +59,13 @@ class TripInfoController extends Controller
             ]);
             $index++;
         }
-        $trip->update(['is_published'=>booleanValToNum($request->is_published)]);
+        $trip->update([
+            'is_published'=>$request->has('is_published') ? booleanValToNum($request->is_published) : $trip->is_published, 
+            'published_on' => $request->has('published_on') && $request->published_on ? $request->published_on : $trip->published_on
+        ]);
+        if (!$trip->wasChanged()) {
+            app(TripCacheService::class)->updateCache($trip);
+        }
         return ApiResponse::created('Created successfully');
     }
 

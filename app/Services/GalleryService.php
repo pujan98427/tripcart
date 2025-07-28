@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use kornrunner\Blurhash\Blurhash;
 use Intervention\Image\ImageManager;
@@ -48,26 +49,69 @@ class GalleryService
 
     public static function makeThumbnail($image, $storagePath, $scaleWidth, $scaleHeight = null)
     {
-        $fileLocation = 'storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', auth()->user()->id) . DIRECTORY_SEPARATOR . $image;
-        file_exists($storagePath) || mkdir($storagePath,  775, true);
-        $manager = new ImageManager(new Driver());
-        $thumbnailImage = $manager->read($fileLocation);
-
-        if ($scaleHeight) {
-            // Use coverDown() to resize and crop while maintaining aspect ratio
-            // This prevents upscaling and potential quality loss
-            $thumbnailImage->coverDown($scaleWidth, $scaleHeight);
-        } else {
-            // Scale proportionally based on width only
-            $thumbnailImage->scale(width: $scaleWidth);
+        try {
+            $fileLocation = 'storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', auth()->user()->id) . DIRECTORY_SEPARATOR . $image;
+            
+            // Ensure the source file exists
+            if (!file_exists($fileLocation)) {
+                throw new \Exception("Source image not found: {$fileLocation}");
+            }
+            
+            // Create storage directory if it doesn't exist
+            if (!file_exists($storagePath)) {
+                mkdir($storagePath, 0755, true);
+            }
+            
+            $manager = new ImageManager(new Driver());
+            $thumbnailImage = $manager->read($fileLocation);
+            
+            // Get original dimensions
+            $originalWidth = $thumbnailImage->width();
+            $originalHeight = $thumbnailImage->height();
+            
+            if ($scaleHeight) {
+                // Both width and height specified - use coverDown for best quality
+                // This maintains aspect ratio and prevents upscaling
+                $thumbnailImage->coverDown($scaleWidth, $scaleHeight);
+            } else {
+                // Only width specified - scale proportionally
+                // Calculate height to maintain aspect ratio
+                $aspectRatio = $originalWidth / $originalHeight;
+                $calculatedHeight = (int) ($scaleWidth / $aspectRatio);
+                
+                // Use scaleDown to prevent upscaling if the calculated size is larger than original
+                if ($scaleWidth > $originalWidth || $calculatedHeight > $originalHeight) {
+                    $thumbnailImage->scaleDown($scaleWidth);
+                } else {
+                    $thumbnailImage->scale(width: $scaleWidth);
+                }
+            }
+            
+            $thumbnailPath = $storagePath . $image;
+            $thumbnailDir = dirname($thumbnailPath);
+            
+            // Create thumbnail directory if it doesn't exist
+            if (!file_exists($thumbnailDir)) {
+                mkdir($thumbnailDir, 0755, true);
+            }
+            
+            // Save with quality optimization
+            $thumbnailImage->save($thumbnailPath, quality: 85);
+            
+            return $thumbnailPath;
+            
+        } catch (\Exception $e) {
+            // Log the error for debugging
+            Log::error('Thumbnail creation failed: ' . $e->getMessage(), [
+                'image' => $image,
+                'storagePath' => $storagePath,
+                'scaleWidth' => $scaleWidth,
+                'scaleHeight' => $scaleHeight
+            ]);
+            
+            // Return false or throw the exception based on your error handling strategy
+            return false;
         }
-
-        $thumbnailPath = $storagePath . $image;
-        if (!file_exists(dirname($thumbnailPath))) {
-            mkdir(dirname($thumbnailPath), 775, true);
-        }
-        $thumbnailImage->save($thumbnailPath);
-        return $thumbnailPath;
     }
 
     public static function storeBlobImages(Request $request)
@@ -266,7 +310,7 @@ class GalleryService
     private static function getImageHash($img): string
     {
         $path = Storage::disk('public')->path(storageOrigin('gallery', auth()->id()) . DIRECTORY_SEPARATOR . $img);
-        $fullPath = File::get($path);
+        $fullPath = file_get_contents($path);
 
         $image = imagecreatefromstring($fullPath);
         $width = imagesx($image);

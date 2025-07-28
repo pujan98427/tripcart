@@ -11,8 +11,7 @@
 
         @livewire("show-master")
         @livewireStyles
-        @vite("resources/scss/app.scss")
-        @vite("resources/scss/frontend.scss")
+        @vite(["resources/scss/app.scss","resources/scss/frontend.scss"])
         @stack("styles")
         @livewire("custom-css")
         @if($customHeaders && $customHeaders->custom_scripts_header)
@@ -48,11 +47,30 @@
         </footer>
         @livewireScripts
         @stack("scripts")
-        @vite("resources/js/instant.js")
+        @push('delayed-scripts')
+            loadScript("{{ Vite::asset('resources/js/instant.js') }}", "instant");
+        @endpush
 
         @if($customHeaders && $customHeaders->custom_scripts_footer)
         @livewire('custom-script-footer', ['customScriptFooter' => json_decode($customHeaders->custom_scripts_footer)])
-    @endif
+        @endif
+        <script>
+            const loadedScripts = new Set();
+            function loadScript(src, scriptName = '') {
+                if (loadedScripts.has(src)) return;
+                const s = document.createElement('script');
+                s.src = src;
+                s.type = 'module';
+                s.onload = () => loadedScripts.add(src);
+                document.head.appendChild(s);
+            }
+            const userInteractionEvents = ['scroll', 'click', 'touchstart','mouseenter'];
+            const scriptHandler = () => {
+                @stack('delayed-scripts')
+                userInteractionEvents.forEach(e => window.removeEventListener(e, scriptHandler));
+            };
+            userInteractionEvents.forEach(e => window.addEventListener(e, scriptHandler, { once: true }));
+        </script>
 
     </body>
 </html>

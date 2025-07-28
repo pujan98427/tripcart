@@ -130,10 +130,14 @@ class TripPackageService
             if(request()->has('is_deposit_amount_enabled')){
                 $tripUpdateData['is_deposit_amount_enabled'] = booleanValToNum($request['is_deposit_amount_enabled']);
             }
+            if(request()->has('published_on') && request()->published_on){
+                $tripUpdateData['published_on'] = request()->published_on;
+            }
+
             $trip->update($tripUpdateData);
 
             DB::commit();
-            if (!$trip->wasRecentlyUpdated) {
+            if (!$trip->wasChanged()) {
                 app(TripCacheService::class)->updateCache($trip);
             }
             return true;
