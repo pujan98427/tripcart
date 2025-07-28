@@ -19,7 +19,7 @@
             <div class="space-y-1.5 mt-4">
                 @if ($tripPackageName)
                     <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
-                        <label class="max-w-[130px] w-full" for="">{{ $translations['Package'] }}:</label>
+                        <label class="max-w-[130px] w-full" for="">{{ translation('package') }}:</label>
                         <span
                             class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">{{ $tripPackageName }}</span>
                     </div>
@@ -28,7 +28,7 @@
                 @if ($trip['type'] == 'single day')
                     @if ($trip->hours || $trip->minutes)
                         <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
-                            <label class="max-w-[130px] w-full" for="">{{ $translations['Duration'] }}:</label>
+                            <label class="max-w-[130px] w-full" for="">{{ translation('duration') }}:</label>
                             <span
                                 class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">{{ $trip->hours ? "$trip->hours hrs" : '' }}
                                 {{ $trip->minutes ? "$trip->minutes min" : '' }}</span>
@@ -36,18 +36,18 @@
                     @endif
 
                     <div class="flex items-center text-tc_xs gap-4 lg:gap-12">
-                        <label class="max-w-[130px] w-full" for="">{{ $translations['Date'] }}:</label>
+                        <label class="max-w-[130px] w-full" for="">{{ translation('date') }}:</label>
                         <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
                             {{ \Carbon\Carbon::parse($params['on'])->format('d') }}
-                            {{ $translations[\Carbon\Carbon::parse($params['on'])->format('M')] }},
+                            {{ translation(\Carbon\Carbon::parse($params['on'])->format('M')) }},
                             {{ \Carbon\Carbon::parse($params['on'])->format('Y') }}
-                            ({{ $translations[\Carbon\Carbon::parse($params['on'])->format('D')] }})
+                            ({{ translation(\Carbon\Carbon::parse($params['on'])->format('D')) }})
                         </span>
                     </div>
 
                     @if (isset($params['time']) && $params['time'])
                         <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
-                            <label class="max-w-[130px] w-full" for="">{{ $translations['Time'] }}:</label>
+                            <label class="max-w-[130px] w-full" for="">{{ translation('time') }}:</label>
                             <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
                                 {{ isset($params['time']) && $params['time'] ? Carbon\Carbon::parse($params['time'])->format('h:i A') : '-' }}
                             </span>
@@ -56,11 +56,11 @@
                 @else
                     @if ($trip->duration_value_day)
                         <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
-                            <label class="max-w-[130px] w-full" for="">{{ $translations['Duration'] }}:</label>
+                            <label class="max-w-[130px] w-full" for="">{{ translation('duration') }}:</label>
                             @if (strtolower($trip->duration_type) === 'day')
                                 <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
                                     {{ $trip->duration_value_day }}
-                                    {{ $trip->duration_value_day > 1 ? $translations['Days'] : $translations['Day'] }}
+                                    {{ $trip->duration_value_day > 1 ? translation('days') : translation('day') }}
                                 </span>
                             @endif
 
@@ -74,7 +74,7 @@
                     @endif
 
                     <div class="flex items-center text-tc_xs gap-4 lg:gap-12">
-                        <label class="max-w-[130px] w-full" for="">{{ $translations['Starts on'] }}:</label>
+                        <label class="max-w-[130px] w-full" for="">{{ translation('starts-on') }}:</label>
                         <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
                             @php
                                 $exploded_date = explode(' ', $tripDates['start']);
@@ -83,11 +83,11 @@
                                 $start_date =
                                     $exploded_date[0] .
                                     ' ' .
-                                    $translations[$month[0]] .
+                                    translation($month[0]) .
                                     ', ' .
                                     $exploded_date[2] .
                                     ' (' .
-                                    $translations[$day] .
+                                    translation($day) .
                                     ')';
                             @endphp
                             {{ $start_date }}
@@ -95,7 +95,7 @@
                     </div>
 
                     <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
-                        <label class="max-w-[130px] w-full" for="">{{ $translations['Ends on'] }}:</label>
+                        <label class="max-w-[130px] w-full" for="">{{ translation('ends-on') }}:</label>
                         <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
                             @php
                                 $exploded_date = explode(' ', $tripDates['end']);
@@ -104,11 +104,11 @@
                                 $end_date =
                                     $exploded_date[0] .
                                     ' ' .
-                                    $translations[$month[0]] .
+                                    translation($month[0]) .
                                     ', ' .
                                     $exploded_date[2] .
                                     ' (' .
-                                    $translations[$day] .
+                                    translation($day) .
                                     ')';
                             @endphp
                             {{ $end_date }}
@@ -117,7 +117,7 @@
                 @endif
                 <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
                     <label class="max-w-[130px] w-full" for="">
-                        {{ $translations['No. of Travelers'] }}:
+                        {{ translation('no-of-travelers') }}:
                     </label>
                     <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]" id="total-traveller">
                         {{ $this->totalTraveller }}
@@ -217,7 +217,7 @@
                                 <span
                                     class="text-tc_xs leading-6 cursor-pointer text-[rgb(var(--primary-color-100))] font-medium underline underline-offset-4 mb-2"
                                     x-show="!coupon" @click="coupon = !coupon">
-                                    {{ $translations['Have a discount coupon?'] }}</span>
+                                    {{ translation('have-a-discount-coupon') }}</span>
                                 <div class="relative" x-show="coupon" x-cloak
                                     x-transition:enter="transition ease-out duration-300"
                                     x-transition:enter-start="opacity-0 transform scale-90"
@@ -251,11 +251,11 @@
                     @endif
                    
                
-                        <h4 class="text-tc_base">{{ $translations['Price Details'] }}</h4>
+                        <h4 class="text-tc_base">{{ translation('price-details') }}</h4>
                         <div class="border-t border-base-30 "></div>
                         <div class="space-y-1">
                             <label
-                                class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">{{ $translations['Traveler(s)'] }}:</label>
+                                class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">{{ translation('traveler-s') }}:</label>
                             <label class=" block align-middle w-full leading-[1.5] space-y-1" for="">
                                 @foreach ($initialPriceForReference as $price)
                                     @if ($travellerDetail[$price['category']] > 0)
@@ -263,7 +263,7 @@
                                             <div class="text-tc_xs" wire:key="{{ strtolower($price['label']) }}">
                                                 <div class="{{ $price['discount_percentage'] ? 'has-group-discount' : '' }}">
                                                     <span>
-                                                        {{ $price['label']=='Adult' ? $translations['Adult'] : ($price['label']=='Child' ? $translations['Child'] : $price['label']) }}:
+                                                        {{ $price['label']=='Adult' ? translation('adult') : ($price['label']=='Child' ? translation('child') : $price['label']) }}:
                                                     </span>
                                                     <span>
                                                         {{ $travellerDetail[$price['category']] }}
@@ -280,7 +280,7 @@
                                                         <span
                                                             class="bg-alert-green  py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white">
                                                             {{ roundOff($price['discount_percentage']) }}%
-                                                            {{ $translations['Off'] }}
+                                                            {{ translation('off') }}
                                                         </span>
                                                     @endif
                                                 </div>
@@ -313,7 +313,7 @@
                         @if (count($tripRoomsSummary))
                             <div class="space-y-1">
                                 <label
-                                    class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">{{ $translations['Accommodation'] }}</label>
+                                    class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">{{ translation('accommodation') }}</label>
                                 <div class="space-y-1">
                                     @foreach ($tripRoomsSummary as $tripRoom)
                                         <div class="flex justify-between items-center gap-4 ">
@@ -349,7 +349,7 @@
         
                         @if (count($initialServicesForReference))
                             <div class="space-y-1">
-                                <label class="text-tc_sm font-semibold block">{{ $translations['Add-ons'] }}</label>
+                                <label class="text-tc_sm font-semibold block">{{ translation('add-ons') }}</label>
                                 <div class="space-y-1">
                                     @foreach ($initialServicesForReference as $service)
                                         @if ($service['quantity'] > 0)
@@ -384,7 +384,7 @@
         
                         <div class="discount justify-between gap-4 text-tc_sm hidden">
                             <label class="max-w-[160px] text-alert-green w-full" for="">
-                                {{ $translations['Discount'] }}
+                                {{ translation('discount') }}
                             </label>
                             <span class="text-alert-green font-semibold text-[rgb(var(--base-color-100))]">
                                 {{ $currency }}{{ $travellerDiscount }}
@@ -439,7 +439,7 @@
                         @if ($couponDiscount)
                             <div class="flex justify-between items-center gap-4 text-tc_xs leading-6 text-alert-green">
                                 <span>
-                                    {{ $translations['Discount'] }}
+                                    {{ translation('discount') }}
                                     @if ($selectedCoupon->value_type == 'percentage')
                                         ({{ $selectedCoupon->value ?? '' }}%)
                                     @endif
@@ -456,7 +456,7 @@
                         @if ($fullPaymentDiscountApplied)
                             <div class="flex justify-between items-center gap-4 text-tc_xs leading-6 text-alert-green">
                                 <span>
-                                    {{ $translations['Discount'] }}
+                                    {{ translation('discount') }}
                                     ({{ $fullPaymentDiscountPercent ?? '' }}%)
                                 </span>
                                 <span class="font-semibold">
@@ -471,7 +471,7 @@
                 <div class="flex  justify-between gap-4 bg-base-10 rounded-[60px] py-2.5 px-3 mt-3 mx-[-12px]">
                     <label
                         class=" text-[rgb(var(--base-color-100))] font-semibold {{ !$partialPayment ? 'text-tc_base' : 'text-tc_sm' }}"
-                        for="">{{ $translations['Total'] }}: </label>
+                        for="">{{ translation('total') }}: </label>
                     <span
                         class="font-semibold  text-[rgb(var(--base-color-100))] {{ !$partialPayment ? 'text-tc_base' : 'text-tc_sm' }}">
                         {{ $currency }}{{ $this->travellerTotalGrandPrice() }}
@@ -489,13 +489,13 @@
                         x-transition:leave-end="opacity-0 transform scale-90">
                         <div class="flex items-center justify-between gap-4 mt-3">
                             <label class="text-tc_xs font-semibold text-[rgb(var(--base-color-100))]"
-                                for="">{{ $translations['Deposit Today'] }}:</label>
+                                for="">{{ translation('deposit-today') }}:</label>
                             <span class="font-semibold text-tc_base text-[rgb(var(--base-color-100))]">
                                 {{ $currency }}{{ $this->depositAmount() }}
                             </span>
                         </div>
                         <div class="flex items-center justify-between gap-4 mt-1">
-                            <label class="text-tc_xs" for="">{{ $translations['Amount Due'] }}:</label>
+                            <label class="text-tc_xs" for="">{{ translation('amount-due') }}:</label>
                             <span class="font-semibold text-sm text-[rgb(var(--base-color-100))]">
                                 {{ $currency }}{{ $this->travellerTotalGrandPrice() - $this->depositAmount() }}
                             </span>
@@ -516,7 +516,7 @@
             x-transition:leave-start="translate-x-0 opacity-100" x-transition:leave-end="translate-x-full opacity-0"
             class="toast-counter-summary fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]">
             <div class="rounded py-4 px-6 font-medium text-tc_xs bg-alert-red/10 border border-alert-red">
-                <p>{{ $translations['You have reached the maximum capacity for selected date'] ?? 'You have reached the maximum capacity for selected date' }}.
+                <p>{{ translation('you-have-reached-the-maximum-capacity-for-selected-date') ?? 'You have reached the maximum capacity for selected date' }}.
                 </p>
             </div>
         </div>

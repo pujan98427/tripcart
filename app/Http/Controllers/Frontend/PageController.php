@@ -169,11 +169,6 @@ class PageController extends Controller
             }
         }
 
-        $translations = $this->redisService->get('translations');
-        if (empty($translations)) {
-            $this->translationService->setCache($agency);
-            $translations = $this->redisService->get('translations');
-        }
         if ($page && gettype($page) == 'object' && get_class($page) == BlogPage::class) {
             if ((bool) $page['published'] == !$isPreview) {
                 if ($page->parent) {
@@ -257,7 +252,7 @@ class PageController extends Controller
 
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => route("agency.blog"), 'label' => $seo->post_label ?: $translations['Blog']],
+                    ['url' => route("agency.blog"), 'label' => $seo->post_label ?: translation('Blog')],
                     ['url' => '#', 'label' => $post->title],
                 ];
 

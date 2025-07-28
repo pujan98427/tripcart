@@ -121,11 +121,6 @@ class TripFrontController extends Controller
                         $description_faq_schemas ?? [],
                         $other_info_faq_schemas ?? []
                     );
-                    $translations = $this->redisService->get('translations');
-                    if (!$translations) {
-                        $this->translationService->setCache($agency);
-                        $translations = $this->redisService->get('translations');
-                    }
                     $breadcrumbSettings = $this->redisService->get("breadcrumb-settings");
                     if (!$breadcrumbSettings) {
                         $this->redisService->set("breadcrumb-settings", [

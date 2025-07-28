@@ -140,7 +140,7 @@
                                 aria-label="link"
                                 class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group"
                             >
-                                {{ $translations["Read More"] }}
+                                {{ translation('read-more') }}
                                 <span
                                     class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1"
                                 >

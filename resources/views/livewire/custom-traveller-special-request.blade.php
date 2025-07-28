@@ -7,6 +7,6 @@
     <label
         class="absolute cursor-text bg-white px-1 left-[10px] top-[16px] text-[rgb(var(--primary-color-100))] text-sm transition-all transform origin-left peer-focus:-top-2 peer-focus:left-2.5 peer-focus:text-xs peer-focus:text-[rgb(var(--primary-color-100))] scale-0 peer-focus:scale-95"
     >
-    {{ $translations['Special Requests/Comments'] }}
+    {{ translation('special-requests-comments') }}
     </label>
 </div>

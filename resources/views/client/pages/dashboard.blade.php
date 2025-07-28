@@ -8,14 +8,14 @@
             <div class="container-1320 mx-auto pt-8  md:pt-14 ">
                 <div class="pb-16 md:pb-16 flex sm:items-center gap-4 flex-col sm:flex-row">
                     <div class="flex-1">
-                        <h1 class="text-tc_6xl">{{ $translations["My Account"] }}</h1>
+                        <h1 class="text-tc_6xl">{{ translation('my-account') }}</h1>
                         <span
                             class="text-tc_2xl leading-9 font-semibold inline-block mt-3 sm:mt-6 text-[rgb(var(--base-color-100))]"
                         >
-                            {{ $translations["Hello"] }} {{ authClientUser('first_name') }}!
+                            {{ translation('hello') }} {{ authClientUser('first_name') }}!
                         </span>
                         <p class="leading-7 mt-2 sm:mt-3 text-[rgb(var(--base-color-100))]">
-                            {{ $translations["You can manage your booking and profile from here."] }}
+                            {{ translation('you-can-manage-your-booking-and-profile-from-here') }}
                         </p>
                     </div>
                     <div class="">
@@ -39,7 +39,7 @@
                                     />
                                 </svg>
                             </span>
-                            {{ $translations["Log Out"] }}
+                            {{ translation('log-out') }}
                         </a>
                     </div>
                 </div>
@@ -49,21 +49,21 @@
                         :class="{'tab': true, 'tab-active bg-[rgb(var(--primary-color-100))]  text-[rgb(var(--white-color))]': selectedTab === 0,'text-[rgb(var(--base-color-100))]  bg-[rgba(var(--base-color-100),0.06)]': selectedTab !== 0}"
                         @click="selectTab(0)"
                         >
-                    {{ $translations["Booking"] }}
+                    {{ translation('booking') }}
                     </button>
                     <button
                         class="hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]  inline-flex items-center b  px-3 sm:px-8 py-3 text-tc_xs sm:text-tc_sm  font-medium transition-all duration-300 ease-in-out"
                      :class="{'tab': true, 'tab-active bg-[rgb(var(--primary-color-100))]  text-[rgb(var(--white-color))]': selectedTab === 1,'text-[rgb(var(--base-color-100))]  bg-[rgba(var(--base-color-100),0.06)]': selectedTab !== 1}"
                      @click="selectTab(1)"
                         >
-                    {{ $translations["Address"] }}
+                    {{ translation('address') }}
                     </button>
                     <button
                         class="hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]  inline-flex items-center b  px-3 sm:px-8 py-3 text-tc_xs sm:text-tc_sm  font-medium transition-all duration-300 ease-in-out"
                      :class="{'tab': true, 'tab-active bg-[rgb(var(--primary-color-100))]  text-[rgb(var(--white-color))]': selectedTab === 2,'text-[rgb(var(--base-color-100))]  bg-[rgba(var(--base-color-100),0.06)]': selectedTab !== 2}"
                      @click="selectTab(2)"
                         >
-                    {{ $translations["Account Details"] }}
+                    {{ translation('account-details') }}
                     </button>
                 </nav>
             </div>

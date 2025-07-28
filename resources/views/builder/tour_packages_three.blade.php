@@ -87,7 +87,7 @@
                             <span
                                 class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center inline-block min-w-[83px] px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[var(--batchBackgroundColor)] before:[filter:brightness(0.8)] tour-badge"
                             >
-                                <span>{{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}</span>% {{ $translations['Off'] }}
+                                <span>{{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}</span>% {{ translation('off') }}
                             </span>
                         @endif
 
@@ -116,7 +116,6 @@
                                 :tripId="$trip->id"
                                 :showMore="false"
                                 :class="'text-tc_sm'"
-                                :translations="$translations"
                                 :key="'destinations-' . $trip->destinations"
                             />
                             @endif
@@ -178,7 +177,7 @@
                                                 {{ $trip->minutes?"$trip->minutes min":"" }}
                                             @else
                                                 {{ $trip->duration_value_day }}
-                                                {{ $trip->duration_value_day > 1 ? $translations['Days'] : $translations['Day'] }}
+                                                {{ $trip->duration_value_day > 1 ? translation('days') : translation('day') }}
                                             @endif
                                         </span>
                                     </li>
@@ -209,7 +208,7 @@
                                                 </svg>
                                             </span>
                                             {{ $trip->defaultPrice->max_pax }}
-                                            {{ $trip->defaultPrice->max_pax > 0 ? $translations['People'] : $translations['Person'] }}
+                                            {{ $trip->defaultPrice->max_pax > 0 ? translation('people') : translation('person') }}
                                         </span>
                                     </li>
                                 @endif
@@ -271,7 +270,7 @@
                                 href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                                 class="inline-block whitespace-nowrap px-6 py-3.5 text-center tour-btn"
                             >
-                                {{ $translations['View Details'] }}
+                                {{ translation('view-details') }}
                             </x-button>
                         </div>
                     </div>
