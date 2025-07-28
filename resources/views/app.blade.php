@@ -36,6 +36,10 @@
     <meta name="msapplication-TileImage" content="{{ asset('images/favicon.ico') }}" />
     <meta property="msapplication-TileImage" content="{{ asset('images/favicon.ico') }}" />
 
+    @if (!Str::contains(request()->fullUrl(), str_replace(['https://', 'http://'], '', env('APP_URL'))))
+        <meta name="robots" content="noindex, nofollow" />
+    @endif
+
     <title>{{ config('app.name') }}</title>
     @vite(['resources/scss/app.scss','resources/scss/backend.scss'])
     {{-- Goole Tag Manager --}}
