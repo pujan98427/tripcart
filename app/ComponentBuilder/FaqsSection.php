@@ -30,6 +30,65 @@ class FaqsSection extends ComponentBuilder
                 'componentIndex' => $componentIndex,
             ]
         );
+    }
 
+    /**
+     * Generate FAQ schemas in JSON-LD format for SEO
+     * 
+     * @return array
+     */
+    public function generateFaqSchemas(): array
+    {
+        $faqSchemas = [];
+        
+        if (!$this->layoutSettings || !$this->layoutSettings->faqs) {
+            return $faqSchemas;
+        }
+
+        foreach ($this->layoutSettings->faqs as $faq) {
+            $question = collect($faq)->firstWhere('name', 'question')?->value ?? null;
+            $answerField = collect($faq)->firstWhere('type', 'editor_js');
+            
+            if ($question && $answerField && $answerField->value) {
+                // Extract text from editor.js blocks
+                $answer = $this->extractTextFromEditorJs($answerField->value);
+                
+                if ($answer) {
+                    $faqSchemas[] = [
+                        '@type' => 'Question',
+                        'name' => $question,
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => $answer
+                        ],
+                    ];
+                }
+            }
+        }
+
+        return $faqSchemas;
+    }
+
+    /**
+     * Extract plain text from editor.js data structure
+     * 
+     * @param mixed $editorData
+     * @return string|null
+     */
+    private function extractTextFromEditorJs($editorData): ?string
+    {
+        if (!is_object($editorData) || !isset($editorData->blocks)) {
+            return null;
+        }
+
+        $text = '';
+        foreach ($editorData->blocks as $block) {
+            if (isset($block->data->text)) {
+                // Strip HTML tags and get plain text
+                $text .= strip_tags($block->data->text) . ' ';
+            }
+        }
+
+        return trim($text) ?: null;
     }
 }

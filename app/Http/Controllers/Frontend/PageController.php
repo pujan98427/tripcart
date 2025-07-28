@@ -111,14 +111,19 @@ class PageController extends Controller
             return Redirect::to(env('APP_URL'));
         }
 
+        // Get both rendered HTML and FAQ schemas from page builder components
+        $pageResult = $this->userPageBlockService->renderPageWithSchemas($pageType, $agency->user_id);
+        $renderedHtmlComponents = $pageResult['html'];
+        $componentFaqSchemas = $pageResult['faq_schemas'];
 
-        $renderedHtmlComponents = $this->userPageBlockService->renderPage($pageType, $agency->user_id);
-        $domain                 = $agency->domain;
-        $seoMataHeaders         = $this->seoMetaHeaders();
-        $agencyTitle            = $agency->title;
+        $domain = $agency->domain;
+        $seoMataHeaders = $this->seoMetaHeaders();
+        $agencyTitle = $agency->title;
+
+        // Pass FAQ schemas to the view so they can be included in meta-headers
         return view(
             'organization.home_builder',
-            compact('domain', 'renderedHtmlComponents', 'seoMataHeaders', 'agencyTitle')
+            compact('domain', 'renderedHtmlComponents', 'seoMataHeaders', 'agencyTitle', 'componentFaqSchemas')
         );
     }
 

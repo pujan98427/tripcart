@@ -59,19 +59,35 @@ class UserPageBlockService
 
     public function renderPage(PageType $pageType, $userId)
     {
+        $result = $this->renderPageWithSchemas($pageType, $userId);
+        return $result['html'];
+    }
+
+    public function renderPageWithSchemas(PageType $pageType, $userId): array
+    {
         $page = $this->pageRepository->findPageByIdentifier($pageType);
 
-        $renderedHtml   = '';
+        $renderedHtml = '';
+        $allFaqSchemas = [];
         $userPageBlocks = $this->userPageBlockRepository->getPageBlocks($userId, $page->id);
 
         foreach ($userPageBlocks as $userPageBlock) {
             $componentBuilder = $this->getComponentBuilder(data_get($userPageBlock, 'blockLayout.block.identifier'), $userId);
             if ($componentBuilder) {
                 $renderedHtml .= $componentBuilder->renderPage($userPageBlock);
+                
+                // Collect FAQ schemas from FaqsSection components
+                if ($componentBuilder instanceof \App\ComponentBuilder\FaqsSection) {
+                    $faqSchemas = $componentBuilder->generateFaqSchemas();
+                    $allFaqSchemas = array_merge($allFaqSchemas, $faqSchemas);
+                }
             }
         }
 
-        return $renderedHtml;
+        return [
+            'html' => $renderedHtml,
+            'faq_schemas' => $allFaqSchemas
+        ];
     }
 
     public function getPageBlocks(Page $page): Collection

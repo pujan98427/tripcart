@@ -1,6 +1,9 @@
 @extends('layouts.master', ['class' => 'home'])
 @section('meta')
-    @include('frontend.partials.meta-headers', ['section_title' => $agencyTitle])
+    @include('frontend.partials.meta-headers', [
+        'section_title' => $agencyTitle,
+        'faq_schemas' => $componentFaqSchemas ?? []
+    ])
 @endsection
 @push("styles")
     @vite('resources/scss/animation.scss')
