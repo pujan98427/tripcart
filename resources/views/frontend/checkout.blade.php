@@ -339,16 +339,10 @@
                                         </div>
                                     @endif
                                     <div class="mt-6 booking-button">
-                                        <button type="submit" class="py-3 w-full px-4 bg-[rgb(var(--primary-color-100))] text-white rounded-lg font-medium hover:bg-[rgb(var(--primary-color-90))] transition-colors disabled:opacity-50 disabled:cursor-not-allowed" id="paymentButton" x-init="window.paymentButton = this.$el;">
-                                            <span style="display: inline;">{{ $translations['Book Now'] }}</span>
-                                            <span style="display: none;" class="flex items-center gap-2">
-                                                <div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                                                Calculating...
-                                            </span>
+                                        <button type="submit" class="py-3 w-full px-4 bg-[rgb(var(--primary-color-100))] text-white rounded-lg font-medium hover:bg-[rgb(var(--primary-color-90))]  transition-colors group disabled:opacity-50 disabled:cursor-not-allowed" id="paymentButton" x-init="window.paymentButton = this.$el;">
+                                                <span class="w-3 h-3 border-2 inline-block align-baseline group-disabled:visible invisible group-disabled:opacity-100 opacity-0 border-white border-t-transparent rounded-full animate-spin"></span>
+                                                {{ $translations['Book Now'] }}
                                         </button>
-                                        
-
-                                        
                                         @if ($show_authorize_button)
                                             <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI"
                                                 data-billingaddressoptions="{'show':true, 'required':false}"
@@ -447,23 +441,12 @@
             // Manually update button disabled state
             if (window.paymentButton) {
                 window.paymentButton.disabled = calculationsInProgress;
-                
-                // Update button text
-                const bookNowSpan = window.paymentButton.querySelector('span:first-child');
-                const calculatingSpan = window.paymentButton.querySelector('span:last-child');
-                
-                if (calculationsInProgress) {
-                    if (bookNowSpan) bookNowSpan.style.display = 'none';
-                    if (calculatingSpan) calculatingSpan.style.display = 'flex';
-                } else {
-                    if (bookNowSpan) bookNowSpan.style.display = 'inline';
-                    if (calculatingSpan) calculatingSpan.style.display = 'none';
-                }
             } else {
                 // Fallback to find button by ID
                 const buttonById = document.getElementById('paymentButton');
                 if (buttonById) {
                     buttonById.disabled = calculationsInProgress;
+
                 }
             }
             
