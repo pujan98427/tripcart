@@ -112,7 +112,15 @@ class TripFrontController extends Controller
                     $pagable = $this->redisService->get("$slug-pagable");
                     $seoMetaHeaders = $this->redisService->get("$slug-seo-meta-header");
                     $faq_schemas = $this->redisService->get("$slug-faq-schemas");
-
+                    $description_faq_schemas = editorToFAQs($trip['description']);
+                    $other_info_faq_schemas = editorToFAQs($trip['other_info']);
+                    
+                    // Merge all FAQ schemas
+                    $merged_faq_schemas = array_merge(
+                        $faq_schemas ?? [],
+                        $description_faq_schemas ?? [],
+                        $other_info_faq_schemas ?? []
+                    );
                     $breadcrumbSettings = $this->redisService->get("breadcrumb-settings");
                     if (!$breadcrumbSettings) {
                         $this->redisService->set("breadcrumb-settings", [
@@ -288,7 +296,7 @@ class TripFrontController extends Controller
                         'agency'                     => $agency,
                         'pageable'                   => $pagable,
                         'seo'                        => $seo,
-                        'faq_schemas'                => $faq_schemas,
+                        'faq_schemas'                => $merged_faq_schemas,
                         'itineraries'                => $trip['itineraries'],
                         'breadcrumbs'                => $breadcrumbs,
                         'breadcrumb_settings'        => $breadcrumbSettings,

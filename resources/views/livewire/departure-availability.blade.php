@@ -522,12 +522,18 @@
                 // Convert price to number and apply exchange rate
                 let numericPrice = parseFloat(price) * formatInfo.exchangeRate;
 
+                let truncate = function(num, decimals) {
+                    return (Math.floor(num * 10 ** decimals) / 10 ** decimals).toFixed(decimals);
+                };
+
+                // Format the number with the exact number of decimal places from settings
+                // let formattedValue = numericPrice.toFixed(Math.min(formatInfo.decimal, 2));
+                let formattedValue = truncate(numericPrice, formatInfo.decimal);
+
                 // round the numericPrice if decimalRound is enabled
                 if (formatInfo.decimalRound) {
-                    numericPrice = Math.round(numericPrice);
+                    formattedValue = Math.round(Number(formattedValue)).toString();
                 }
-                // Format the number with the exact number of decimal places from settings
-                let formattedValue = numericPrice.toFixed(formatInfo.decimal);
 
                 // Apply separators (first convert to string with decimal point)
                 const parts = formattedValue.split('.');

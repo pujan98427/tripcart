@@ -40,20 +40,63 @@
             border-radius: var(--range-radius);
         }
 
-        .noUi-target .noUi-handle:after,
+        /* .noUi-target .noUi-handle:after,
         .noUi-handle:before {
             display: none;
-        }
+        } */
 
         .noUi-handle {
             cursor: grab;
             background: var(--slider-handle-bg, #fff) !important;
-            border: var(--slider-handle-border, 0) !important;
+            border: 0px !important;
             border-radius: 9999px;
             height: var(--slider-handle-height, 16px) !important;
+            transition: outline 0.2s ease-in-out ;
             /* right: calc(var(--slider-handle-width, 16px)/2*-1);
                                                     top: calc((var(--slider-handle-height, 16px) - var(--slider-height, 6px))/2*-1 + -1px); */
             width: var(--slider-handle-width, 16px) !important;
+        }
+        .noUi-handle::before {
+            all: unset;
+            content: "" !important;
+            position: absolute;
+            inset: 0;
+            width:0px;
+            height:0px;
+            outline:1px solid rgba(var(--primary-color-100),1);
+            height: var(--slider-handle-width, 16px) ;
+            width: var(--slider-handle-width, 16px);
+            transition: box-shadow 0.2s ease;
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+
+        }
+        .noUi-handle::after {
+            all: unset;
+            content: "" !important;
+            position: absolute;
+            inset: 0;
+            width:0px;
+            height:0px;
+            box-shadow:0 0 0 0 rgba(var(--primary-color-100),0.2);
+            height: var(--slider-handle-width, 16px) ;
+            width: var(--slider-handle-width, 16px);
+            transition: box-shadow 0.2s ease;
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+
+        }
+        .noUi-handle:hover::before {
+           outline-width:2px !important;
+           outline-color:rgba(var(--primary-color-100),0.9) !important;
+        }
+        .noUi-handle:hover::after {
+            box-shadow: 0 0 0 7px rgba(var(--primary-color-100),0.2);
         }
 
         .noUi-handle .noUi-active {
@@ -72,23 +115,23 @@
         }
 
         .description.editor-content h2 {
-            font-size: clamp(1.333em, 1vw + 1em, 1.556em) !important;
+            font-size: clamp(1.333em, 1vw + 1em, 1.556em);
         }
 
         .description.editor-content h3 {
-            font-size: clamp(1.222em, 1vw + 0.75em, 1.333em) !important;
+            font-size: clamp(1.222em, 1vw + 0.75em, 1.333em);
         }
 
         .description.editor-content h4 {
-            font-size: clamp(1.12em, 1vw + 0.75em, 1.223em) !important;
+            font-size: clamp(1.12em, 1vw + 0.75em, 1.223em);
         }
 
         .description.editor-content h5 {
-            font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
+            font-size: clamp(1em, 2vw + 0.5em, 1.111em);
         }
 
         .description.editor-content h6 {
-            font-size: 1em !important;
+            font-size: 1em;
         }
     </style>
     @stack('styles')
@@ -148,11 +191,11 @@
                             </div>
                             <div class="transition-all filter-content "
                                 x-show="activeDuration" x-cloak x-transition:enter="transition-all duration-300 ease-out"
-        x-transition:enter-start="opacity-0 max-h-0"
-        x-transition:enter-end="opacity-100 max-h-[10000px]"
-        x-transition:leave="transition-all duration-150 ease-in"
-        x-transition:leave-start="opacity-100 max-h-[10000px]"
-        x-transition:leave-end="opacity-0 max-h-0">
+                                x-transition:enter-start="opacity-0 max-h-0"
+                                x-transition:enter-end="opacity-100 max-h-[10000px]"
+                                x-transition:leave="transition-all duration-150 ease-in"
+                                x-transition:leave-start="opacity-100 max-h-[10000px]"
+                                x-transition:leave-end="opacity-0 max-h-0">
                                 <ul class="mt-4 date-list-wrapper space-y-6">
                                     <div class="mt-4">
                                         <div class="duration-section">
@@ -196,11 +239,11 @@
                             </div>
                             <div class="overflow-hidden transition-all text-tc_sm filter-content  ease-[cubic-bezier(0.5,0,0,1.25)]"
                                 x-show="activeDate" x-cloak x-transition:enter="transition-all duration-300 ease-out"
-        x-transition:enter-start="opacity-0 max-h-0"
-        x-transition:enter-end="opacity-100 max-h-[10000px]"
-        x-transition:leave="transition-all duration-150 ease-in"
-        x-transition:leave-start="opacity-100 max-h-[10000px]"
-        x-transition:leave-end="opacity-0 max-h-0">
+                                x-transition:enter-start="opacity-0 max-h-0"
+                                x-transition:enter-end="opacity-100 max-h-[10000px]"
+                                x-transition:leave="transition-all duration-150 ease-in"
+                                x-transition:leave-start="opacity-100 max-h-[10000px]"
+                                x-transition:leave-end="opacity-0 max-h-0">
                                 <ul class="mt-4 date-list-wrapper space-y-6">
                                     @foreach ($monthLists as $key => $month)
                                         <li class="flex gap-3 items-center justify-between">
@@ -209,7 +252,7 @@
                                                     <input type="radio" wire:model.live="filterDates"   type="radio"
                                                         name="filterDate" id="{{ $month['date'] }}"
                                                         value="{{ $month['date'] }}"
-                                                        class="peer relative h-5 w-5 cursor-pointer appearance-none openInput rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all duration-300 ease-in-out checked:border-[rgb(var(--primary-color-100))]" />
+                                                        class="peer relative h-5 w-5 cursor-pointer appearance-none openInput rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all duration-300 ease-in-out checked:border-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] " />
                                                     <span
                                                         class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
                                                 </span>
@@ -246,11 +289,11 @@
                             </div>
                             <div class="transition-all  filter-content"
                                 x-show="activePrice" x-cloak x-transition:enter="transition-all duration-300 ease-out"
-        x-transition:enter-start="opacity-0 max-h-0"
-        x-transition:enter-end="opacity-100 max-h-[10000px]"
-        x-transition:leave="transition-all duration-150 ease-in"
-        x-transition:leave-start="opacity-100 max-h-[10000px]"
-        x-transition:leave-end="opacity-0 max-h-0">
+                                x-transition:enter-start="opacity-0 max-h-0"
+                                x-transition:enter-end="opacity-100 max-h-[10000px]"
+                                x-transition:leave="transition-all duration-150 ease-in"
+                                x-transition:leave-start="opacity-100 max-h-[10000px]"
+                                x-transition:leave-end="opacity-0 max-h-0">
                                 <ul class="mt-4 date-list-wrapper space-y-6">
                                     <div class="price-section mt-4">
                                         <div class="pr-[18px] pl-[7px]">
@@ -298,11 +341,11 @@
                             </div>
                             <div class="overflow-hidden filter-content transition-all "
                                 x-show="activeDestination" x-cloak x-transition:enter="transition-all duration-300 ease-out"
-        x-transition:enter-start="opacity-0 max-h-0"
-        x-transition:enter-end="opacity-100 max-h-[10000px]"
-        x-transition:leave="transition-all duration-150 ease-in"
-        x-transition:leave-start="opacity-100 max-h-[10000px]"
-        x-transition:leave-end="opacity-0 max-h-0">
+                                x-transition:enter-start="opacity-0 max-h-0"
+                                x-transition:enter-end="opacity-100 max-h-[10000px]"
+                                x-transition:leave="transition-all duration-150 ease-in"
+                                x-transition:leave-start="opacity-100 max-h-[10000px]"
+                                x-transition:leave-end="opacity-0 max-h-0">
                                 <div class="mt-4 space-y-6 destination-list">
                                     @if (is_countable($destinations) && count($destinations))
                                         @foreach ($destinations as $destination)
@@ -314,7 +357,7 @@
                                                             class="hidden simple-checkbox" type="checkbox"
                                                             id="{{ $destination->slug }}" />
                                                         <label for="{{ $destination->slug }}"
-                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                     </span>
                                                     <label for="{{ $destination->slug }}"
                                                         class="ml-3 text-tc_sm cursor-pointer">
@@ -336,7 +379,7 @@
                                                                         class="hidden simple-checkbox" type="checkbox"
                                                                         id="{{ $childDestination->slug }}" />
                                                                     <label for="{{ $childDestination->slug }}"
-                                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer ursor-pointer transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                                 </span>
                                                                 <label for="{{ $childDestination->slug }}"
                                                                     class="ml-3 text-tc_sm cursor-pointer">
@@ -403,7 +446,7 @@
                                                         wire:model.live="filterActivities"
                                                         value="{{ $activity->id }}" id="{{ $activity->slug }}" />
                                                     <label for="{{ $activity->slug }}"
-                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                 </span>
                                                 <label for="{{ $activity->slug }}"
                                                     class="ml-3 text-tc_sm cursor-pointer">
@@ -426,7 +469,7 @@
                                                             value="{{ $activity->id }}"
                                                             id="{{ $activity->slug }}" />
                                                         <label for="{{ $activity->slug }}"
-                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                     </span>
                                                     <label for="{{ $activity->slug }}"
                                                         class="ml-3 text-tc_sm cursor-pointer">
@@ -487,7 +530,7 @@
                                                         {{ $difficultyLevel->slug == ($params['difficulty'] ?? null) ? 'checked' : '' }}"
                                                         id="{{ $difficultyLevel->slug }}" />
                                                     <label for="{{ $difficultyLevel->slug }}"
-                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                 </span>
                                                 <label for="{{ $difficultyLevel->slug }}"
                                                     class="ml-3 text-tc_sm cursor-pointer">
@@ -540,7 +583,7 @@
                                                         {{ $subCategory['id'] == ($params[$customFilter['slug']] ?? null) ? 'checked' : '' }}"
                                                         id="{{ $subCategory['id'] }}" />
                                                     <label for="{{ $subCategory['id'] }}"
-                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                 </span>
                                                 <label for="{{ $subCategory['id'] }}"
                                                     class="ml-3 text-tc_sm cursor-pointer">
@@ -674,7 +717,7 @@
                                                     >
                                                     <div class="mt-4">
                                                         <div class="duration-section">
-                                                            <div class="pr-[18px] pl-[7px]">
+                                                            <div class="pr-[24px] pl-[13px]">
                                                                 <div class="durationSlider"  wire:ignore></div>
                                                             </div>
                                                             <div
@@ -720,7 +763,7 @@
 
                                                     >
                                                     <div class="price-section mt-4">
-                                                        <div class="pr-[18px] pl-[7px]">
+                                                        <div class="pr-[24px] pl-[13px]">
                                                             <div class="priceSlider"  wire:ignore></div>
                                                         </div>
                                                         <div
@@ -782,7 +825,7 @@
                                                                                 id="{{ $destination->slug }}-mobile" />
                                                                             <label
                                                                                 for="{{ $destination->slug }}-mobile"
-                                                                                class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                                class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                                         </span>
                                                                         <label for="{{ $destination->slug }}-mobile"
                                                                             class="ml-3 text-tc_sm cursor-pointer">
@@ -810,7 +853,7 @@
                                                                                             id="{{ $childDestination->slug }}-mobile" />
                                                                                         <label
                                                                                             for="{{ $childDestination->slug }}-mobile"
-                                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))] " ></label>
                                                                                     </span>
                                                                                     <label
                                                                                         for="{{ $childDestination->slug }}-mobile"
@@ -871,7 +914,7 @@
                                                                             type="checkbox"
                                                                             id="{{ $activity->slug }}-mobile" />
                                                                         <label for="{{ $activity->slug }}-mobile"
-                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                                     </span>
                                                                     <label for="{{ $activity->slug }}-mobile"
                                                                         class="ml-3 text-tc_sm cursor-pointer">
@@ -918,17 +961,23 @@
                                                     >
                                                     <ul class="mt-4 space-y-6 date-list">
                                                         @foreach ($monthLists as $key => $month)
-                                                            <li class="flex gap-3 items-center">
-                                                                <input type="radio" wire:model.live="filterDates"
-                                                                    name="payment_type"
-                                                                    id="{{ $month['date'] }}-mobile"
-                                                                    value="{{ $month['date'] }}"
-                                                                    class="h-4 w-4 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput" />
-
-                                                                <label class="cursor-pointer"
-                                                                    for="{{ $month['date'] }}-mobile">
-                                                                    {{ $key }}
+                                                            <li class="flex gap-3 items-center justify-between">
+                                                                <label class="inline-flex gap-3 items-center" for="{{ $month['date'] }}-mobile">
+                                                                    <span class="relative flex items-center rounded-full cursor-pointer">
+                                                                        <input type="radio" wire:model.live="filterDates"   type="radio"
+                                                                            name="filterDate"   id="{{ $month['date'] }}-mobile"
+                                                                            value="{{ $month['date'] }}"
+                                                                            class="peer relative h-5 w-5 cursor-pointer appearance-none openInput rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all duration-300 ease-in-out checked:border-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] " />
+                                                                        <span
+                                                                            class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
+                                                                    </span>
+                                                                    <span class="cursor-pointer">
+                                                                        {{ $key }}
+                                                                    </span>
                                                                 </label>
+                                                                <span class="text-tc_sm text-[rgb(var(--base-color-50))]">
+                                                                    {{ $month['count'] }}
+                                                                </span>
                                                             </li>
                                                         @endforeach
                                                     </ul>
@@ -972,7 +1021,7 @@
                                                                             id="{{ $difficultyLevel->slug }}-mobile" />
                                                                         <label
                                                                             for="{{ $difficultyLevel->slug }}-mobile"
-                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                                     </span>
                                                                     <label for="{{ $difficultyLevel->slug }}-mobile"
                                                                         class="ml-3 text-tc_sm cursor-pointer">
@@ -1025,7 +1074,7 @@
                                                                             {{ $subCategory['id'] == ($params[$customFilter['slug']] ?? null) ? 'checked' : '' }}"
                                                                             id="{{ $subCategory['id'] }}" />
                                                                         <label for="{{ $subCategory['id'] }}"
-                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                                     </span>
                                                                     <label for="{{ $subCategory['id'] }}"
                                                                         class="ml-3 text-tc_sm cursor-pointer">
@@ -1480,14 +1529,14 @@
     </div>
 </div>
 @push('scripts')
-
+@if(isset($description) && !empty($description))
 @vite('resources/js/editor.js')
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         window.reInitializeEditor();
     });
 </script>
-
+@endif
 <script>
     (function() {
         let isInitialized = false;
@@ -1705,6 +1754,13 @@
                     behavior: 'smooth'
                 });
             });
+
+            // Initialize carousels when content changes
+            Livewire.on('contentChanged', () => {
+                if (typeof window.handleContentChange === 'function') {
+                    window.handleContentChange();
+                }
+            });
         }
 
         // Check if we should initialize immediately
@@ -1726,61 +1782,38 @@
             });
         }
 
-        // Slider indicators
-        function initializeSliderIndicators() {
-            const wrappers = document.querySelectorAll('.slider-wrapper');
-            wrappers.forEach(wrapper => {
-                updateSliderIndicators(wrapper);
-            });
-        }
 
-        function updateSliderIndicators(wrapper) {
-            const indicatorsToShow = 4;
-            const indicatorWidth = 18; // 12px width + 6px margin (3px on each side)
 
-            const indicatorsContainer = wrapper.querySelector('[data-te-carousel-indicators]');
-            const indicators = wrapper.querySelectorAll('.carousel-indicator');
-            if (!indicatorsContainer || indicators.length <= indicatorsToShow) return;
 
-            let currentActiveIndex = 0;
-
-            function updateIndicatorsPosition(activeIndex) {
-                let translateX = 0;
-                if (activeIndex == 0) {
-                    translateX = 0;
-                }
-                else if(activeIndex >= Math.floor(indicatorsToShow / 2)) {
-                    const centerPosition = Math.floor(indicatorsToShow / 2);
-                    const maxTranslate = (indicators.length - indicatorsToShow) * indicatorWidth;
-
-                    if (activeIndex <= indicators.length - Math.ceil(indicatorsToShow / 2)) {
-                        translateX = (activeIndex - centerPosition) * indicatorWidth;
-                    } else {
-                        translateX = maxTranslate;
-                    }
-                }
-                indicatorsContainer.style.transform = `translateX(-${translateX}px)`;
-            }
-
-            updateIndicatorsPosition(currentActiveIndex);
-
-            // Listen for carousel slide event (Tailwind Elements events)
-            wrapper.addEventListener('slide.te.carousel', (e) => {
-                if (e && typeof e.to !== 'undefined') {
-                    currentActiveIndex = e.to;
-                    updateIndicatorsPosition(currentActiveIndex);
-                }
-            });
-
-            wrapper.addEventListener('slide.te.carousel', (e) => {
-                if (e && typeof e.to !== 'undefined') {
-                    currentActiveIndex = e.to;
-                    updateIndicatorsPosition(currentActiveIndex);
-                }
-            });
-        }
-
-        initializeSliderIndicators();
     })();
+</script>
+
+<script>
+    // Handle browser back button for pagination
+    document.addEventListener('livewire:init', () => {
+        // Listen for URL updates from Livewire
+        Livewire.on('url-updated', (data) => {
+            console.log('URL update event received:', data);
+            if (data.page) {
+                const url = new URL(window.location);
+                url.searchParams.set('page', data.page);
+                window.history.pushState({}, '', url);
+                console.log('URL updated to:', url.toString());
+            }
+        });
+
+        // Handle browser back/forward button
+        window.addEventListener('popstate', (event) => {
+            const url = new URL(window.location);
+            const page = url.searchParams.get('page');
+            
+            // If page parameter changed, trigger Livewire update
+            if (page) {
+                @this.call('gotoPage', parseInt(page));
+            } else {
+                @this.call('gotoPage', 1);
+            }
+        });
+    });
 </script>
 @endpush

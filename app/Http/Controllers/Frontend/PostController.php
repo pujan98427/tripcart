@@ -76,8 +76,8 @@ class PostController extends Controller
             $posts = $this->redisService->get('posts_'.($request->page ?? 1));
         } else {
             $paginated_posts = $paginatedCachedPosts;
-            $posts = collect($posts);
         }
+        $posts = collect($posts);
 
         $seoMataHeaders = $this->seoMetaHeaders();
         

@@ -188,19 +188,19 @@ class BookingController extends Controller
                         $bookkeeping->save();
                     }
                 }
-                $bookkeepings = $booking->bookkeepings->map(function ($bookkeeping) {
-                    $bookkeeping->subtotal = $bookkeeping->quantity * $bookkeeping->base_price;
-                    $bookkeeping->discount = $bookkeeping->quantity * ($bookkeeping->discount_amount ?? 0);
-
-                    return $bookkeeping;
-                });
+//                $bookkeepings = $booking->bookkeepings->map(function ($bookkeeping) {
+//                    $bookkeeping->subtotal = $bookkeeping->quantity * $bookkeeping->base_price;
+//                    $bookkeeping->discount = $bookkeeping->quantity * ($bookkeeping->discount_amount ?? 0);
+//
+//                    return $bookkeeping;
+//                });
             }
 
-            $booking->subtotal   = $bookkeepings->sum("subtotal");
-            $booking->discount   = $bookkeepings->sum("discount");
-            if(!$isStatusChanged){
-                $booking->amount     = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
-            }
+//            $booking->subtotal   = $bookkeepings->sum("subtotal");
+//            $booking->discount   = $bookkeepings->sum("discount");
+//            if(!$isStatusChanged){
+//                $booking->amount     = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
+//            }
             // update date only if its changed
             if(Carbon::hasFormat($request["booking"]["date"]["start"], 'Y-m-d')){
                 $booking->starts_at  = Carbon::createFromFormat('Y-m-d', $request["booking"]["date"]["start"])->format('Y-m-d H:i:s');
@@ -235,7 +235,7 @@ class BookingController extends Controller
                     ];
                 }else{
                     $dob = $traveller["dob"];
-                    
+
                     return [
                         'id' => $traveller['id'] ?? null,
                         "honorific"   => $traveller["honorific"],
@@ -660,7 +660,7 @@ class BookingController extends Controller
 
             // Make client user
             $this->makeClientUser($booking);
-            
+
             DB::commit();
 
             return ApiResponse::success([], 'Booking created successfully');

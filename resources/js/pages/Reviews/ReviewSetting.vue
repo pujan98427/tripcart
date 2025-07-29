@@ -85,6 +85,7 @@ const fetchReviewData = async () => {
     <AlertBox class="mb-6">
         Get your RapidAPI key <a class="text-primary-100" href="https://docs.rapidapi.com/docs/keys-and-key-rotation#creating-or-rotating-a-rapid-api-key" target="_blank" rel="noopener noreferrer nofollow">here</a>. Use the links under each platform to configure review integration.
     </AlertBox>
+ 
     
     <template v-if="loading">
         <TableLoader />
@@ -227,7 +228,9 @@ const fetchReviewData = async () => {
             </div>
         </template>
         <div class="border-t border-base-20 mt-6 mb-8"></div>
-
+        <AlertBox class="mb-6" v-if="submitting">
+            Hang tight! We're importing your first 20 reviews from each platform. The rest will sync automatically in the background every couple of minutes.
+        </AlertBox>
         <Button
             :loading="submitting"
             type="submit"

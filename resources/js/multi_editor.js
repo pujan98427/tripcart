@@ -1,11 +1,37 @@
 import EditorJS from "@editorjs/editorjs";
 
+
 // Define an object mapping block types to their corresponding dynamic import functions
 const blocksUsed = {
     header: () => import("@editorjs/header"),
     delimiter: () => import("@editorjs/delimiter"),
     link: () => import("@editorjs/link"),
-    RawTool: () => import("@editorjs/raw"),
+    RawTool: async () => {
+        const RawTool = await import("@editorjs/raw");
+        return {
+            default: class CustomRawTool extends RawTool.default {
+                render() {
+                    const wrapper = document.createElement("div");
+                    const htmlContent = this.data.html || this.data.text || "";
+                    
+                    // Insert HTML content
+                    wrapper.innerHTML = htmlContent;
+                    
+                    // Only run script extraction and execution if there are actual script tags
+                    if (htmlContent.includes("<script")) {
+                        // Dynamically import script utilities only when needed
+                        import("./scriptExecutor.js").then(({ extractScriptData, executeScriptsAfterInteraction }) => {
+                            const scriptData = extractScriptData(wrapper);
+                            if (scriptData.length > 0) {
+                                executeScriptsAfterInteraction(scriptData, wrapper);
+                            }
+                        });
+                    }
+                    return wrapper;
+                }
+            }
+        };
+    },
     quote: () => import("@editorjs/quote"),
     table: () => import("@editorjs/table"),
     checklist: () => import("@editorjs/checklist"),
@@ -34,6 +60,7 @@ const blocksUsed = {
     },
     marker: () => import("@editorjs/marker"),
     reusableBlock: () => import("./editorjs/ReusableBlock"),
+    faqsBlock: () => import("./editorjs/FAQsBlock.js"),
 };
 
 // Getting tools in formatted way
@@ -71,6 +98,13 @@ function getModuleValues(module, blockName) {
         };
         break;
 
+    case "faqsBlock":
+        values = {
+            class: module.default || module,
+            config: { readOnly: true },
+        };
+        break;
+
     default:
         values = {
             class: module.default || module,
@@ -99,12 +133,8 @@ async function initializeEditor(editorId, blocksId) {
         document.getElementById(blocksId).value.replace("&quot;", "") || "{}",
     );
 
-    // Get the different block types used in the overall editor
     const blockTypes = data?.blocks.map((block) => block.type);
-    // Get only unique block types from used components
     const uniqueBlockTypes = [...new Set(blockTypes)];
-
-    // Get the used tools dynamically in required format
     const tools = await getBlockConfig(uniqueBlockTypes);
 
     return new EditorJS({
@@ -112,6 +142,16 @@ async function initializeEditor(editorId, blocksId) {
         readOnly: true,
         data: data,
         tools: tools,
+        onReady: () => {
+            // Remove event listeners interfering with selection
+            document.querySelectorAll(`#${editorId} .ce-block`).forEach((block) => {
+                // Skip if block has interactive content
+                if (block.querySelector("iframe, video, audio, button")) return;
+                block.addEventListener("mousedown", (e) => {
+                    e.stopPropagation(); // Let browser handle selection
+                }, true);
+            });
+        },
     });
 }
 
