@@ -93,7 +93,7 @@
         }
         .noUi-handle:hover::before {
            outline-width:2px !important;
-           outline-color:rgb(var(--primary-color-90)) !important;
+           outline-color:rgba(var(--primary-color-100),0.9) !important;
         }
         .noUi-handle:hover::after {
             box-shadow: 0 0 0 7px rgba(var(--primary-color-100),0.2);
