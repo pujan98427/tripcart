@@ -1,2 +1,0 @@
-import{_ as o,e as t,j as r,g as n}from"./app-43b4d613-1753414230052.js";const s={},c={width:"20",height:"20",viewBox:"0 0 20 20",fill:"none",xmlns:"http://www.w3.org/2000/svg"};function i(d,e){return t(),r("svg",c,e[0]||(e[0]=[n("path",{d:"M10.0001 4.16667V15.8333M4.16675 10H15.8334",stroke:"currentcolor","stroke-width":"1.66667","stroke-linecap":"round","stroke-linejoin":"round"},null,-1)]))}const a=o(s,[["render",i]]);export{a as A};
-//# sourceMappingURL=AddSvg-bcbfd2dc-1753414230052.js.map
