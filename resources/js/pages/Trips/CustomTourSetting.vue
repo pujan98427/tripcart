@@ -9,6 +9,7 @@ import { checkTripExists, updateTripCustomTourSetting,fetchCustomTourSetting } f
 import { onMounted, onUnmounted, watch } from "vue";
 import { useEventBus } from '@/eventBus';
 import { getAllTools } from "@/editorjs/editorTools.ts";
+import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
 import moment from "moment";
 import { computed, ref } from "vue";
 
@@ -41,7 +42,7 @@ const saveNote = (note) => {
 onMounted(async () => {
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'CustomTourSetting'){
-            updateCustomTourSetting({...data,is_toster:true});
+            safeTripSave(updateCustomTourSetting, tripStore, "CustomTourSetting", data);
         }
       });
     fetchCustomTourData(currentSection.value,generalTrip.value.id);
@@ -49,7 +50,7 @@ onMounted(async () => {
 onUnmounted(() => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
-        updateCustomTourSetting({is_toster:false});
+        safeTripSave(updateCustomTourSetting, tripStore, "CustomTourSetting", {is_toster:false});
     }
     tripStore.$resetLoading()
 });
@@ -103,9 +104,16 @@ const updateCustomTourSetting = async (payload:any) => {
 
 const fetchCustomTourData = async (tourTabId:string,tripId:string) => {
     loading.value = true;
-    const response = await fetchCustomTourSetting(tourTabId,tripId);
-    custom_description.value = response.data.data.customTourTab?JSON.parse(response.data.data.customTourTab.description):null;
-    loading.value = false;
+    try {
+        await withDataLoading(async () => {
+            const response = await fetchCustomTourSetting(tourTabId,tripId);
+            custom_description.value = response.data.data.customTourTab?JSON.parse(response.data.data.customTourTab.description):null;
+        }, tripStore);
+    } catch (error) {
+        console.error("Error fetching custom tour data:", error);
+    } finally {
+        loading.value = false;
+    }
 }
 watch(
     generalTrip,

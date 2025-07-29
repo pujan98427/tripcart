@@ -58,6 +58,9 @@ import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import DragSvg from "@/svgs/DragSvg.vue";
 import PreviewLink from "@/components/PreviewLink.vue";
 import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
+import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
+import TableLoader from "@/components/TableLoader.vue";
+import TripLoader from "@/components/TripLoader.vue";
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
@@ -149,9 +152,9 @@ onMounted(async () => {
     fetchSeo();
     tripStore.fetchCategories(true);
     window.addEventListener("click", emitAfterClickOutside, false);
-    onEvent("tripChangeEventHandler", (data) => {
+    onEvent("tripChangeEventHandler", async (data) => {
         if (data.component == "TripGeneralSetting") {
-            updateTrip({ ...data, is_toster: true });
+            await safeTripSave(updateTrip, tripStore, "TripGeneralSetting", { ...data });
         }
     });
 });
@@ -198,13 +201,15 @@ const savedImageIds = ref([]);
 
 const fetchTripData = async () => {
     try {
-        const response = await getTripBySlug(generalTrip.value.slug);
-        showDescription.value = true;
-        generalTrip.value = response.data.data.trip;
-        tripStore.setOldSlug(generalTrip.value.slug);
-        generalTrip.value.selectedImages.map((image) => {
-            savedImageIds.value.push(image.id);
-        });
+        await withDataLoading(async () => {
+            const response = await getTripBySlug(generalTrip.value.slug);
+            showDescription.value = true;
+            generalTrip.value = response.data.data.trip;
+            tripStore.setOldSlug(generalTrip.value.slug);
+            generalTrip.value.selectedImages.map((image) => {
+                savedImageIds.value.push(image.id);
+            });
+        }, tripStore);
     } catch (error) {
         toast.error("Unable to fetch trip data");
     }
@@ -399,7 +404,6 @@ const updateTrip = async (payload: any): void => {
             validationErrors.value = error.response?.data?.errors;
         }
     } finally {
-        tripStore.$resetLoading()
         if (showToast && !isCatchError) {
             emitEvent("tripSavedEventHandler");
         }
@@ -654,12 +658,11 @@ const emitAfterClickOutside = (event) => {
     }
 };
 
-onUnmounted(() => {
+onUnmounted(async () => {
     offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        updateTrip({ is_toster: false });
+        await safeTripSave(updateTrip, tripStore, "TripGeneralSetting", { is_toster: false });
     }
-    tripStore.$resetLoading()
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
 const saveNote = (note) => {
@@ -687,6 +690,15 @@ const tourTypeOptions = [
 </script>
 
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader 
+        :data-loading="tripCheckerStack.data_loading"
+        :draft-loading="tripCheckerStack.draft_loading"
+        :save-loading="tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <form @submit.prevent="updateTrip">
         <div>
             <select-file

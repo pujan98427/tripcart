@@ -19,6 +19,7 @@ import { useRoute, useRouter } from "vue-router";
 import { getTripFaqs, syncFaqToGlobal, createGlobalFaq, checkTripExists, deleteFaqItem } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
 import { getSelectedTools } from "@/editorjs/editorTools.ts";
+import { safeTripSave } from "@/utils/tripDataLoader";
 import CheckBox from "@/components/CheckBox.vue";
 import GlobeMapSvg from "@/svgs/GlobeMapSvg.vue";
 import Modal from "@/components/Modal.vue";
@@ -214,14 +215,14 @@ onMounted(async () => {
 
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripFaqSetting'){
-            save({...data,is_toster:true,is_emitable:true});
+            safeTripSave(save, useTrip, "TripFaqSetting", {...data, is_emitable:true});
         }
       });
 });
 onUnmounted(() => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
-        save({is_toster:false,is_emitable:false});
+        safeTripSave(save, useTrip, "TripFaqSetting", {is_toster:false,is_emitable:false});
     }
     useTrip.$resetLoading()
 });

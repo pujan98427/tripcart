@@ -13,6 +13,8 @@ import { onMounted,onUnmounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { checkTripExists, createTripInfo, getTripInfo } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
+import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
+import TripLoader from "@/components/TripLoader.vue";
 
 const toast = createToaster();
 const router = useRouter();
@@ -33,18 +35,17 @@ const newTripInfoModal = ref(false);
 onMounted(() => {
     useTrip.fetchInfos();
     getGlobaltripInfos();
-    onEvent('tripChangeEventHandler', (data) => {
+    onEvent('tripChangeEventHandler', async (data) => {
         if(data.component== 'TripInfoSetting'){
-            save({...data,is_toster:true});
+            await safeTripSave(save, useTrip, "TripInfoSetting", data);
         }
       });
 });
-onUnmounted(() => {
+onUnmounted(async () => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
-        save({is_toster:false});
+        await safeTripSave(save, useTrip, "TripInfoSetting", {is_toster:false});
     }
-    useTrip.$resetLoading()
 });
 interface InfoError {
     value?: Array<string>;
@@ -91,31 +92,33 @@ const checkIfTripExists = async (slug = "") => {
 
 const getGlobaltripInfos = async () => {
     try {
-        const response = await getTripInfo();
-        // checking if any custom trip infos are added globally, if yes then pushing it to the infos as per required
-        response.data.data.forEach((globalInfo) => {
-            const existingInfo = infos.value.find((userTripInfo) => globalInfo.slug === userTripInfo.slug);
-            if (!existingInfo) {
-                // Add the extra info that is not in infos.value
-                const newInfo = {
-                    id: globalInfo.id,
-                    name: globalInfo.name,
-                    type: null,
-                    value: null,
-                    order: infos.value.length + 1,
-                    slug: globalInfo.slug,
-                    trip_info: {
+        await withDataLoading(async () => {
+            const response = await getTripInfo();
+            // checking if any custom trip infos are added globally, if yes then pushing it to the infos as per required
+            response.data.data.forEach((globalInfo) => {
+                const existingInfo = infos.value.find((userTripInfo) => globalInfo.slug === userTripInfo.slug);
+                if (!existingInfo) {
+                    // Add the extra info that is not in infos.value
+                    const newInfo = {
                         id: globalInfo.id,
-                        slug: globalInfo.slug,
                         name: globalInfo.name,
-                        placeholder: null,
                         type: null,
-                        icon: globalInfo.icon,
-                    },
-                };
-                infos.value.push(newInfo);
-            }
-        });
+                        value: null,
+                        order: infos.value.length + 1,
+                        slug: globalInfo.slug,
+                        trip_info: {
+                            id: globalInfo.id,
+                            slug: globalInfo.slug,
+                            name: globalInfo.name,
+                            placeholder: null,
+                            type: null,
+                            icon: globalInfo.icon,
+                        },
+                    };
+                    infos.value.push(newInfo);
+                }
+            });
+        }, useTrip);
     } catch (error) {
         console.log(error);
     }
@@ -150,7 +153,6 @@ const save = async (payload:any): void => {
             }
         }).finally(() => {
             setTimeout(()=>{
-                useTrip.$resetLoading()
                 if (showToast && !isCatchError) {
                     emitEvent('tripSavedEventHandler');
                 }
@@ -214,6 +216,15 @@ const globalInfos = ref([
 ]);
 </script>
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader
+        :data-loading="tripCheckerStack.data_loading"
+        :draft-loading="tripCheckerStack.draft_loading"
+        :save-loading="tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <div class="">
         <div class=" ">
             <div

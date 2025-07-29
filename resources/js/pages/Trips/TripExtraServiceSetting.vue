@@ -20,6 +20,7 @@ import "vue-select/dist/vue-select.css";
 import { storeToRefs } from "pinia";
 import ValidationError from "@/components/ValidationError.vue";
 import { useEventBus } from "@/eventBus";
+import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import draggable from "vuedraggable";
 import DragSvg from "@/svgs/DragSvg.vue";
@@ -135,7 +136,7 @@ onMounted(async () => {
     }
     onEvent("tripChangeEventHandler", (data) => {
         if (data.component == "TripExtraServiceSetting") {
-            createTripExtraService({ ...data, is_toster: true });
+            safeTripSave(createTripExtraService, useTrip, "TripExtraServiceSetting", data);
         }
     });
 });
@@ -143,7 +144,7 @@ onMounted(async () => {
 onUnmounted(() => {
     offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        createTripExtraService({ is_toster: false });
+        safeTripSave(createTripExtraService, useTrip, "TripExtraServiceSetting", { is_toster: false });
     }
     useTrip.$resetLoading();
 });
@@ -193,10 +194,12 @@ const getCurrencies = async () => {
 
 const fetchTripExtraService = async () => {
     try {
-        const response = await getTripExtraService(routeSlug.value);
-        selectExtraServices.value = response.data.data.extraServices.map(
-            (data) => ({ label: data.title, slug: data.slug }),
-        );
+        await withDataLoading(async () => {
+            const response = await getTripExtraService(routeSlug.value);
+            selectExtraServices.value = response.data.data.extraServices.map(
+                (data) => ({ label: data.title, slug: data.slug }),
+            );
+        }, useTrip);
     } catch (error) {
         console.log(error);
     }
@@ -208,11 +211,13 @@ const fetchTripExtraService = async () => {
 
 const fetchExtraService = async () => {
     try {
-        const response = await getExtraServiceByParent();
-        extraService.value = response.data.data.extraServices.map((data) => ({
-            label: data.title,
-            slug: data.slug,
-        }));
+        await withDataLoading(async () => {
+            const response = await getExtraServiceByParent();
+            extraService.value = response.data.data.extraServices.map((data) => ({
+                label: data.title,
+                slug: data.slug,
+            }));
+        }, useTrip);
     } catch (error) {
         console.log(error);
     }

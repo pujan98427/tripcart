@@ -22,6 +22,8 @@ import {
 } from "@/services/global-include-exclude";
 import List from "@editorjs/list";
 import CheckBox from "@/components/CheckBox.vue";
+import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
+import TripLoader from "@/components/TripLoader.vue";
 const pagination = ref({
     includes: {
         currentPage: 1,
@@ -132,32 +134,40 @@ const checkIfTripExists = async (slug = "") => {
 };
 const getIncludesExcludes = async () => {
     try {
-        const response = await getTripIncludesExcludes(tripSlug);
-        showdescription.value = true;
-        const res = response.data.data.includes_excludes;
-        if (res !== null) {
-            includesExcludes.value = {
-                ...res,
-                inclusion_type: response.data.data.inclusion_type ?? "custom",
-                exclude_type: response.data.data.exclude_type ?? "custom",
-                predefined_includes:
-                    response.data.data.predefined_includes ?? [],
-                predefined_excludes:
-                    response.data.data.predefined_excludes ?? [],
-            };
-        }
+        await withDataLoading(async () => {
+            const response = await getTripIncludesExcludes(tripSlug);
+            showdescription.value = true;
+            const res = response.data.data.includes_excludes;
+            if (res !== null) {
+                includesExcludes.value = {
+                    ...res,
+                    inclusion_type: response.data.data.inclusion_type ?? "custom",
+                    exclude_type: response.data.data.exclude_type ?? "custom",
+                    predefined_includes:
+                        response.data.data.predefined_includes ?? [],
+                    predefined_excludes:
+                        response.data.data.predefined_excludes ?? [],
+                };
+            }
+        }, tripStore);
     } catch (error) {}
 };
+
 const fetchGlobalIncludes = async () => {
     try {
-        const response = await getGlobalInclude(tripSlug);
-        globalIncludes.value = response.data.data;
+        await withDataLoading(async () => {
+            const response = await getGlobalInclude(tripSlug);
+            globalIncludes.value = response.data.data;
+        }, tripStore);
     } catch (error) {}
 };
+
 const fetchGlobalExcludes = async () => {
     try {
-        const response = await getGlobalExclude(tripSlug);
-        globalExcludes.value = response.data.data;
+        await withDataLoading(async () => {
+            const response = await getGlobalExclude(tripSlug);
+            globalExcludes.value = response.data.data;
+        }, tripStore);
     } catch (error) {}
 };
 
@@ -183,18 +193,18 @@ onMounted(async () => {
     await getIncludesExcludes();
     await fetchGlobalIncludes();
     await fetchGlobalExcludes();
-    onEvent("tripChangeEventHandler", (data) => {
+    onEvent("tripChangeEventHandler", async (data) => {
         if (data.component == "TripIncludesSetting") {
-            createIncludeExcludes({ ...data, is_toster: true });
+            await safeTripSave(createIncludeExcludes, tripStore, "TripIncludesSetting", data);
         }
     });
 });
-onUnmounted(() => {
+
+onUnmounted(async () => {
     offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        createIncludeExcludes({ is_toster: false });
+        await safeTripSave(createIncludeExcludes, tripStore, "TripIncludesSetting", { is_toster: false });
     }
-    tripStore.$resetLoading();
 });
 watch(
     includesExcludes,
@@ -254,6 +264,15 @@ const showLessExcludes = () => {
 };
 </script>
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader 
+        :data-loading="tripCheckerStack.data_loading"
+        :draft-loading="tripCheckerStack.draft_loading"
+        :save-loading="tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <div class="">
         <div class="  ">
             <form

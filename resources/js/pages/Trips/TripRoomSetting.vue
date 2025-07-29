@@ -20,6 +20,8 @@ import AlertBox from "@/components/AlertBox.vue";
 import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 import YoutubeSvg from "@/svgs/YoutubeSvg.vue";
 import moment from "moment";
+import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
+
 const useAuth = useAuthStore();
 
 const toast = createToaster();
@@ -56,14 +58,15 @@ onMounted(async () => {
 
     onEvent("tripChangeEventHandler", (data) => {
         if (data.component == "TripRoomSetting") {
-            update();
+            safeTripSave(update, tripStore, "TripRoomSetting", data);
         }
     });
 });
+
 onUnmounted(() => {
     offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        update(false);
+        safeTripSave(update, tripStore, "TripRoomSetting", { is_toster: false });
     }
     tripStore.$resetLoading();
 });
@@ -71,24 +74,27 @@ onUnmounted(() => {
 const getCurrencies = async () => {
     currency.value = useAuth.user.currency;
 };
+
 const fetchTripRooms = async (tripSlug) => {
     try {
-        const response = await fetchTripRoomSetting(tripSlug);
-        if (response.data.data.rooms.length > 0) {
-            tripRooms.value = globalRoomSettings.value.map((room) => {
-                let tripRoom = response.data.data.rooms.find(
-                    (tripRoom) => tripRoom.global_room_setting_id === room.id,
-                );
-                return {
-                    global_room_setting_id: room.id,
-                    room_type: room.room_type,
-                    trip_id: generalTrip.value.id,
-                    price: tripRoom.price,
-                    no_of_guests: room.no_of_guests,
-                    status: tripRoom.status,
-                };
-            });
-        }
+        await withDataLoading(async () => {
+            const response = await fetchTripRoomSetting(tripSlug);
+            if (response.data.data.rooms.length > 0) {
+                tripRooms.value = globalRoomSettings.value.map((room) => {
+                    let tripRoom = response.data.data.rooms.find(
+                        (tripRoom) => tripRoom.global_room_setting_id === room.id,
+                    );
+                    return {
+                        global_room_setting_id: room.id,
+                        room_type: room.room_type,
+                        trip_id: generalTrip.value.id,
+                        price: tripRoom.price,
+                        no_of_guests: room.no_of_guests,
+                        status: tripRoom.status,
+                    };
+                });
+            }
+        }, tripStore);
     } catch (error) {
         console.log(error.message);
     } finally {

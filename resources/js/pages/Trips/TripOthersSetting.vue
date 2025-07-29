@@ -10,6 +10,7 @@ import { onMounted, onUnmounted, watch } from "vue";
 import { useEventBus } from '@/eventBus';
 import { getAllTools } from "@/editorjs/editorTools.ts";
 import moment from "moment";
+import { safeTripSave } from "@/utils/tripDataLoader";
 
 const toast = createToaster();
 const router = useRouter();
@@ -23,17 +24,19 @@ const emits = defineEmits<{
 const saveNote = (note) => {
     generalTrip.value.other_info = note;
 };
+
 onMounted(() => {
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripOthersSetting'){
-            updateOtherInfo({...data,is_toster:true});
+            safeTripSave(updateOtherInfo, tripStore, "TripOthersSetting", data);
         }
       });
 });
+
 onUnmounted(() => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
-        updateOtherInfo({is_toster:false});
+        safeTripSave(updateOtherInfo, tripStore, "TripOthersSetting", {is_toster:false});
     }
     tripStore.$resetLoading()
 });

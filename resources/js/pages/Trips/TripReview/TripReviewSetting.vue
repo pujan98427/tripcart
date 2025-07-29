@@ -13,6 +13,8 @@ import { createToaster } from "@/toast";
 import { useEventBus } from "@/eventBus";
 import { getTripReviews, storeTripReviews, deleteTripReview } from "@/services/trip";
 import moment from "moment";
+import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
+
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const tripStore = useTripStore();
@@ -21,11 +23,12 @@ const loading = ref(true);
 const { generalTrip, tripCheckerStack, reviews } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
 const selectedReviews = ref([]);
+
 onMounted(async () => {
     await fetchReviews();
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripReviewSetting'){
-            storeReviews({...data,is_toster:true});
+            safeTripSave(storeReviews, tripStore, "TripReviewSetting", data);
         }
       });
 });
@@ -33,17 +36,19 @@ onMounted(async () => {
 onUnmounted(() => {
     offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        storeReviews({is_toster:false});
+        safeTripSave(storeReviews, tripStore, "TripReviewSetting", {is_toster:false});
     }
     tripStore.$resetLoading();
 });
 
 async function fetchReviews(){
     try {
-        const response = await getTripReviews(tripSlug);
-        reviews.value = response.data.data;
-        selectedReviews.value = response.data.data.selected_reviews;
-        loading.value = false;
+        await withDataLoading(async () => {
+            const response = await getTripReviews(tripSlug);
+            reviews.value = response.data.data;
+            selectedReviews.value = response.data.data.selected_reviews;
+            loading.value = false;
+        }, tripStore);
     } catch (error) {
         toast.error("Error fetching reviews");
     }

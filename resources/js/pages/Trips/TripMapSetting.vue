@@ -13,6 +13,7 @@ import { checkTripExists, deleteTripMap, getTripMap, updateTripMap } from "@/ser
 import { useEventBus } from '@/eventBus';
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import moment from "moment";
+import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
 
 const toast = createToaster();
 const router = useRouter();
@@ -41,7 +42,7 @@ onMounted(async () => {
     await fetchTripMap();
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripMapSetting'){
-            createMapSetting({...data,is_toster:true});
+            safeTripSave(createMapSetting, tripStore, "TripMapSetting", data);
         }
       });
 });
@@ -49,7 +50,7 @@ onMounted(async () => {
 onUnmounted(() => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
-        createMapSetting({is_toster:false});
+        safeTripSave(createMapSetting, tripStore, "TripMapSetting", {is_toster:false});
     }
     tripStore.$resetLoading()
 });
@@ -111,20 +112,22 @@ const createMapSetting = async (payload:any): void => {
 
 const fetchTripMap = async () => {
     try{
-        const response = await getTripMap(tripSlug);
-        const res = response.data.data.map;
-        if (res !== null) {
-            map.value = response.data.data.map;
+        await withDataLoading(async () => {
+            const response = await getTripMap(tripSlug);
+            const res = response.data.data.map;
+            if (res !== null) {
+                map.value = response.data.data.map;
 
-            if (response.data.data.map.image_id) {
-                const imageId = response.data.data.map.image_id;
-                map.value.selectedImage = {
-                    ...response.data.data.map.selectedImage,
-                    path: response.data.data.map.image,
-                };
-                map.value.originalImageId = imageId;
+                if (response.data.data.map.image_id) {
+                    const imageId = response.data.data.map.image_id;
+                    map.value.selectedImage = {
+                        ...response.data.data.map.selectedImage,
+                        path: response.data.data.map.image,
+                    };
+                    map.value.originalImageId = imageId;
+                }
             }
-        }
+        }, tripStore);
     }catch (error) {
         console.log(error);
     }

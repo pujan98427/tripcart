@@ -7,6 +7,7 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import { getCustomBookingLink, updateCustomBookingLink } from '@/services/trip';
 import { useRoute } from 'vue-router';
 import { useEventBus } from '@/eventBus';
+import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
 import { createToaster } from "@/toast";
@@ -36,18 +37,19 @@ const bookingLinkTypeOptions = [
 // Fetch existing data
 const fetchBookingLink = async () => {
     try {
-        const response = await getCustomBookingLink(route.params.slug as string);
-        const data = response.data.data;
-        tripCustomBookingLink.value = data.enabled;
-        bookingLinkType.value = data.type;
-        bookingLink.value = data.link || '';
-        openInNewTab.value = data.open_in_new_tab ?? true;
-        htmlCode.value = data.html_code || '';
+        await withDataLoading(async () => {
+            const response = await getCustomBookingLink(route.params.slug as string);
+            if (response.data.data) {
+                tripCustomBookingLink.value = response.data.data.enabled;
+                bookingLinkType.value = response.data.data.type;
+                bookingLink.value = response.data.data.link || '';
+                openInNewTab.value = response.data.data.open_in_new_tab ?? true;
+                htmlCode.value = response.data.data.html_code || '';
+            }
+        }, tripStore);
     } catch (error) {
-        console.error('Error fetching booking link:', error);
-        toast.error("Unable to load booking link settings");
-    }
-    finally {
+        console.error("Error fetching booking link:", error);
+    } finally {
         loading.value = false;
     }
 };
@@ -88,9 +90,9 @@ const save = async (payload: any = {}): Promise<void> => {
 onMounted(() => {
     fetchBookingLink();
 
-onEvent('tripChangeEventHandler', (data) => {
+    onEvent('tripChangeEventHandler', (data) => {
         if (data.component === 'CustomBookingLink') {
-            save({ ...data, is_toster: false, is_emitable: true });
+            safeTripSave(save, tripStore, "CustomBookingLink", { ...data, is_emitable: true });
         }
     });
 });
@@ -98,7 +100,7 @@ onEvent('tripChangeEventHandler', (data) => {
 onUnmounted(() => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
-        save({ is_toster: false, is_emitable: false });
+        safeTripSave(save, tripStore, "CustomBookingLink", { is_toster: false, is_emitable: false });
     }
     tripStore.$resetLoading();
 });
