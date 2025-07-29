@@ -5,7 +5,7 @@
     ]
 )
 @php
-    $tripTitle = $trip["title"] . ($trip["type"] == "single day" ? "" : " - " . $trip["duration_value_day"] . " " . ($trip["duration_value_day"] == 1 ? $translations["Day"] : $translations["Days"]));
+    $tripTitle = $trip["title"] . ($trip["type"] == "single day" ? "" : " - " . $trip["duration_value_day"] . " " . ($trip["duration_value_day"] == 1 ? translation('day') : translation('days')));
 @endphp
 
 @section("meta")
@@ -55,10 +55,13 @@
             font-size: clamp(1.12em, 1vw + 0.75em, 1.223em) !important;
         }
 
+
         .editor-content h6 {
             font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
         }
-
+        .editor-content .codex-editor__redactor:first-child:has(.ce-header) .ce-header {
+            padding-top: 0;
+        }
         .trip--map__container > iframe,
         .trip--map__container > img {
             width: 100%;
@@ -114,7 +117,7 @@
             />
         </div>
     </div>
-    
+
 
 
     <div
@@ -406,7 +409,7 @@
                                 class="text-tc_xxs font-medium text-[rgb(var(--base-color-70))] leading-5"
                             >
                                 /
-                                {{ $defaultPriceCategory["label"] == "Adult" ? $translations["Adult"] : ($defaultPriceCategory["label"] == "Child" ? $translations["Child"] : $defaultPriceCategory["label"]) }}
+                                {{ $defaultPriceCategory["label"] == "Adult" ? translation('adult') : ($defaultPriceCategory["label"] == "Child" ? translation('child') : $defaultPriceCategory["label"]) }}
                             </span>
                         </div>
                         @if (! $show_custom_booking_link)
@@ -430,14 +433,14 @@
                                             <x-button
                                                 class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full group rounded text-[rgb(var(--white-color))] font-medium transition-all z-[9999]"
                                             >
-                                                {{ $agency->getValue("booking_button_label") ?? $translations["Choose your date"] }}
+                                                {{ $agency->getValue("booking_button_label") ?? translation('choose-your-date') }}
                                             </x-button>
                                         @else
                                             <x-button
                                                 x-on:click="toggleDate = !toggleDate"
                                                 class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full group rounded text-[rgb(var(--white-color))] font-medium transition-all z-[9999]"
                                             >
-                                                {{ $agency->getValue("booking_button_label") ?? $translations["Choose your date"] }}
+                                                {{ $agency->getValue("booking_button_label") ?? translation('choose-your-date') }}
                                             </x-button>
                                         @endif
                                     @else
@@ -446,7 +449,7 @@
                                             href="#availability"
                                             class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full group rounded text-[rgb(var(--white-color))] font-medium transition-all z-[9999]"
                                         >
-                                            {{ $agency->getValue("booking_button_label") ?? $translations["Choose your date"] }}
+                                            {{ $agency->getValue("booking_button_label") ?? translation('choose-your-date') }}
                                         </x-button>
                                     @endif
                                 </div>
@@ -454,7 +457,6 @@
                         @else
                             <livewire:custom-booking-link
                                 :custom_booking_link="$custom_booking_link"
-                                :translations="$translations"
                                 :show_custom_booking_link="$show_custom_booking_link"
                                 :custom_booking_link="$custom_booking_link"
                             />
@@ -779,7 +781,7 @@
                                                         >
                                                             +
                                                             {{ $package->galleries->count() }}
-                                                            {{ $translations["Photos"] }}
+                                                            {{ translation('photos') }}
                                                         </button>
                                                     @endif
 
@@ -799,7 +801,7 @@
                                                             <span
                                                                 class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]"
                                                             >
-                                                                {{ $translations["Previous"] }}
+                                                                {{ translation('previous') }}
                                                             </span>
                                                         </button>
                                                         <!--Carousel controls - next item-->
@@ -817,7 +819,7 @@
                                                             <span
                                                                 class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]"
                                                             >
-                                                                {{ $translations["Next"] }}
+                                                                {{ translation('next') }}
                                                             </span>
                                                         </button>
                                                     @endif
@@ -893,7 +895,7 @@
                         :seoTripSlug="$seo->trip"
                         :seoDestinationSlug="$seo->destination"
                         :currency="$currency"
-                        :title="$translations['Related Tours']"
+                        :title="translation('related-tours')"
                     />
                 </section>
             </div>
@@ -938,7 +940,7 @@
                         class="flex items-center mt-0 single-activity-booking-widget-header transition-all ease-in-out duration-300 px-8 py-4 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
                     >
                         <h2 class="text-tc_2xl filter-title">
-                            {{ $translations["Booking"] }}
+                            {{ translation('booking') }}
                         </h2>
 
                         <button
@@ -957,14 +959,14 @@
                         class="border-b border-[rgb(var(--base-color-30))] mb-4"
                     ></div>
 
-                    
+
 
                     @if ($packages && count($packages) && $tripType == "single day")
                         <div class="">
                             <label
                                 class="text-tc_sm px-8 font-semibold text-[rgb(var(--base-color-100))]"
                             >
-                                {{ $translations["Choose a Package"] }}:
+                                {{ translation('choose-a-package') }}:
                             </label>
                             <div class="px-8 space-y-2 mt-2">
                                 @foreach ($packages as $package)
@@ -1008,7 +1010,7 @@
                                             "
                                             class="text-tc_xs text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out"
                                         >
-                                            {{ $translations["View Details"] }}
+                                            {{ translation('view-details') }}
                                         </button>
                                     </label>
                                 @endforeach
@@ -1019,7 +1021,7 @@
                         ></div>
                     @endif
 
-                    
+
 
                     <div class="px-8 space-y-2 ">
                         <template
@@ -1035,14 +1037,14 @@
                                             x-if="category.label === 'Adult'"
                                         >
                                             <span>
-                                                {{ $translations["Adult"] }}
+                                                {{ translation('adult') }}
                                             </span>
                                         </template>
                                         <template
                                             x-if="category.label === 'Child'"
                                         >
                                             <span>
-                                                {{ $translations["Child"] }}
+                                                {{ translation('child') }}
                                             </span>
                                         </template>
                                         <template
@@ -1103,12 +1105,12 @@
                                                         <strong
                                                             class="font-medium traveller-count"
                                                         >
-                                                            {{ $translations["No. of Travelers"] }}
+                                                            {{ translation('no-of-travelers') }}
                                                         </strong>
                                                         <strong
                                                             class="font-medium price-per-person"
                                                         >
-                                                            {{ $translations["Price/Person"] }}
+                                                            {{ translation('price-person') }}
                                                         </strong>
                                                     </div>
                                                     <div
@@ -1135,7 +1137,7 @@
                                                                     <span
                                                                         x-text="discount.max_person ? discount.max_person : '∞'"
                                                                     ></span>
-                                                                    {{ $translations["Pax"] }}
+                                                                    {{ translation('pax') }}
                                                                 </span>
                                                                 <span
                                                                     class="text-base-90 border-b border-base-40 border-dashed flex-1 max-w-[80px] mx-1 w-full"
@@ -1205,8 +1207,8 @@
                             </div>
                         </template>
                     </div>
-                    <div 
-                        class="px-8 mt-2" 
+                    <div
+                        class="px-8 mt-2"
                         x-show="showDateMaxPaxWarning"
                         x-transition:enter="transition ease-out duration-300"
                         x-transition:enter-start="opacity-0 transform scale-95 translate-y-2"
@@ -1226,7 +1228,7 @@
                             </div>
                         </div>
                     </div>
-                   
+
                     <div class="px-8">
                         <span
                             class="text-alert-red error-element text-[14px] font-normal items-start my-2 scroll-mt-12 hidden"
@@ -1236,7 +1238,7 @@
                                 <x-svgs.ErrorSvg />
                             </span>
                             <span class="error-message-label">
-                                {{ $translations["Please select at least 1 traveler."] }}
+                                {{ translation('please-select-at-least-1-traveler') }}
                             </span>
                         </span>
                         <div class="border-t border-base-30 mt-4 pt-4"></div>
@@ -1245,7 +1247,7 @@
                         <label
                             class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                         >
-                            {{ $translations["Choose a Date"] }}
+                            {{ translation('choose-a-date') }}
                             <span class="text-alert-red">*</span>
                         </label>
                         <div class="mt-3">
@@ -1266,7 +1268,7 @@
                         <label
                             class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                         >
-                            {{ $translations["Choose a Time"] }}
+                            {{ translation('choose-a-time') }}
                             <span class="text-alert-red">*</span>
                         </label>
 
@@ -1357,7 +1359,7 @@
                                                         x-if="slot.status=='Available'"
                                                     >
                                                         <span
-                                                            x-text="`- {{ $translations["available"] }}`"
+                                                            x-text="`- {{ translation('available') }}`"
                                                             class="text-alert-green capitalize"
                                                         ></span>
                                                     </template>
@@ -1365,7 +1367,7 @@
                                                         x-if="slot.status!='Available'"
                                                     >
                                                         <span
-                                                            x-text="`- {{ $translations["Sold Out"] }}`"
+                                                            x-text="`- {{ translation('sold-out') }}`"
                                                             class="text-alert-red"
                                                         ></span>
                                                     </template>
@@ -1385,7 +1387,7 @@
                             class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4"
                         >
                             <strong class="font-semibold">
-                                {{ $translations["Price"] }}
+                                {{ translation('price') }}
                             </strong>
                             <strong
                                 x-text="$store.packageStore.getPriceWithCurrency(selectedPrice)"
@@ -1405,7 +1407,7 @@
                             }"
                             :disabled="!selectedDate || (timeSlots.length && bookingTime === 'Time')"
                         >
-                            {{ $translations["Book Now"] }}
+                            {{ translation('book-now') }}
                         </a>
                     </div>
                 </div>
@@ -1451,7 +1453,7 @@
                 // Get marker position
                 const markerRect = marker.getBoundingClientRect();
                 const isMarkerVisible = markerRect.bottom > 0;
-                
+
                 // Show sticky nav only if user has scrolled AND marker is not visible
                 if (hasScrolled && !isMarkerVisible) {
                     showStickyNav();
@@ -1553,7 +1555,7 @@
                 },
                 formatTimeWithMeridian(time) {
                     if (time === 'Time') {
-                        return '{{ $translations["Time"] }}';
+                        return '{{ translation('time') }}';
                     }
                     let [hour, minute] = time.split(':');
                     hour = parseInt(hour, 10);
@@ -1720,13 +1722,18 @@
                     // Convert price to number and apply exchange rate
                     let numericPrice = parseFloat(price) * formatInfo.exchangeRate;
 
-                    // round the numericPrice if decimalRound is enabled
-                    if (formatInfo.decimalRound) {
-                        numericPrice = Math.round(numericPrice);
-                    }
+                    let truncate = function(num, decimals) {
+                        return (Math.floor(num * 10 ** decimals) / 10 ** decimals).toFixed(decimals);
+                    };
 
                     // Format the number with the exact number of decimal places from settings
-                    let formattedValue = numericPrice.toFixed(formatInfo.decimal);
+                    // let formattedValue = numericPrice.toFixed(Math.min(formatInfo.decimal, 2));
+                    let formattedValue = truncate(numericPrice, formatInfo.decimal);
+
+                    // round the numericPrice if decimalRound is enabled
+                    if (formatInfo.decimalRound) {
+                        formattedValue = Math.round(Number(formattedValue)).toString();
+                    }
 
                     // Apply separators (first convert to string with decimal point)
                     const parts = formattedValue.split('.');
@@ -1766,6 +1773,6 @@
             @endforeach
         @endif
     </script>
-    @vite("resources/js/livewire.js")
+
     @vite("resources/js/multi_editor.js")
 @endpush

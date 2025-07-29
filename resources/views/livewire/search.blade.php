@@ -40,20 +40,63 @@
             border-radius: var(--range-radius);
         }
 
-        .noUi-target .noUi-handle:after,
+        /* .noUi-target .noUi-handle:after,
         .noUi-handle:before {
             display: none;
-        }
+        } */
 
         .noUi-handle {
             cursor: grab;
             background: var(--slider-handle-bg, #fff) !important;
-            border: var(--slider-handle-border, 0) !important;
+            border: 0px !important;
             border-radius: 9999px;
             height: var(--slider-handle-height, 16px) !important;
+            transition: outline 0.2s ease-in-out ;
             /* right: calc(var(--slider-handle-width, 16px)/2*-1);
                                                     top: calc((var(--slider-handle-height, 16px) - var(--slider-height, 6px))/2*-1 + -1px); */
             width: var(--slider-handle-width, 16px) !important;
+        }
+        .noUi-handle::before {
+            all: unset;
+            content: "" !important;
+            position: absolute;
+            inset: 0;
+            width:0px;
+            height:0px;
+            outline:1px solid rgba(var(--primary-color-100),1);
+            height: var(--slider-handle-width, 16px) ;
+            width: var(--slider-handle-width, 16px);
+            transition: box-shadow 0.2s ease;
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+
+        }
+        .noUi-handle::after {
+            all: unset;
+            content: "" !important;
+            position: absolute;
+            inset: 0;
+            width:0px;
+            height:0px;
+            box-shadow:0 0 0 0 rgba(var(--primary-color-100),0.2);
+            height: var(--slider-handle-width, 16px) ;
+            width: var(--slider-handle-width, 16px);
+            transition: box-shadow 0.2s ease;
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+
+        }
+        .noUi-handle:hover::before {
+           outline-width:2px !important;
+           outline-color:rgba(var(--primary-color-100),0.9) !important;
+        }
+        .noUi-handle:hover::after {
+            box-shadow: 0 0 0 7px rgba(var(--primary-color-100),0.2);
         }
 
         .noUi-handle .noUi-active {
@@ -72,23 +115,23 @@
         }
 
         .description.editor-content h2 {
-            font-size: clamp(1.333em, 1vw + 1em, 1.556em) !important;
+            font-size: clamp(1.333em, 1vw + 1em, 1.556em);
         }
 
         .description.editor-content h3 {
-            font-size: clamp(1.222em, 1vw + 0.75em, 1.333em) !important;
+            font-size: clamp(1.222em, 1vw + 0.75em, 1.333em);
         }
 
         .description.editor-content h4 {
-            font-size: clamp(1.12em, 1vw + 0.75em, 1.223em) !important;
+            font-size: clamp(1.12em, 1vw + 0.75em, 1.223em);
         }
 
         .description.editor-content h5 {
-            font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
+            font-size: clamp(1em, 2vw + 0.5em, 1.111em);
         }
 
         .description.editor-content h6 {
-            font-size: 1em !important;
+            font-size: 1em;
         }
     </style>
     @stack('styles')
@@ -113,13 +156,13 @@
                         class="rounded-[32px] px-6 py-8 border border-[rgb(var(--base-color-20))] shadow-6 filter-bar">
                         <div class="flex justify-between items-center">
                             <strong class="text-tc_xl font-semibold filter-title text-[rgb(var(--base-color-100))]">
-                                {{ $translations['Sort & Filter'] }}
+                                {{ translation('sort-filter') }}
                             </strong>
 
                             <div>
                                 <button onclick="clearFilters()" area-label="clear filters"
                                     class="underline-offset-4 clear-btn font-normal text-tc_sm !bg-white hover:underline-offset-[6px] underline !text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
-                                    {{ $translations['Clear all'] }}
+                                    {{ translation('clear-all') }}
                                 </button>
                             </div>
                         </div>
@@ -139,7 +182,7 @@
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDuration = !activeDuration; $nextTick(() => checkFilterBarHeight())">
                                 <strong
-                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Duration'] }}</strong>
+                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ translation('duration') }}</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeDuration ? 'rotate-0' : 'rotate-180'">
@@ -148,11 +191,11 @@
                             </div>
                             <div class="transition-all filter-content "
                                 x-show="activeDuration" x-cloak x-transition:enter="transition-all duration-300 ease-out"
-        x-transition:enter-start="opacity-0 max-h-0"
-        x-transition:enter-end="opacity-100 max-h-[10000px]"
-        x-transition:leave="transition-all duration-150 ease-in"
-        x-transition:leave-start="opacity-100 max-h-[10000px]"
-        x-transition:leave-end="opacity-0 max-h-0">
+                                x-transition:enter-start="opacity-0 max-h-0"
+                                x-transition:enter-end="opacity-100 max-h-[10000px]"
+                                x-transition:leave="transition-all duration-150 ease-in"
+                                x-transition:leave-start="opacity-100 max-h-[10000px]"
+                                x-transition:leave-end="opacity-0 max-h-0">
                                 <ul class="mt-4 date-list-wrapper space-y-6">
                                     <div class="mt-4">
                                         <div class="duration-section">
@@ -187,7 +230,7 @@
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDate = !activeDate; $nextTick(() => checkFilterBarHeight())">
                                 <strong
-                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Dates'] }}</strong>
+                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ translation('dates') }}</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeDate ? 'rotate-0' : 'rotate-180'">
@@ -196,11 +239,11 @@
                             </div>
                             <div class="overflow-hidden transition-all text-tc_sm filter-content  ease-[cubic-bezier(0.5,0,0,1.25)]"
                                 x-show="activeDate" x-cloak x-transition:enter="transition-all duration-300 ease-out"
-        x-transition:enter-start="opacity-0 max-h-0"
-        x-transition:enter-end="opacity-100 max-h-[10000px]"
-        x-transition:leave="transition-all duration-150 ease-in"
-        x-transition:leave-start="opacity-100 max-h-[10000px]"
-        x-transition:leave-end="opacity-0 max-h-0">
+                                x-transition:enter-start="opacity-0 max-h-0"
+                                x-transition:enter-end="opacity-100 max-h-[10000px]"
+                                x-transition:leave="transition-all duration-150 ease-in"
+                                x-transition:leave-start="opacity-100 max-h-[10000px]"
+                                x-transition:leave-end="opacity-0 max-h-0">
                                 <ul class="mt-4 date-list-wrapper space-y-6">
                                     @foreach ($monthLists as $key => $month)
                                         <li class="flex gap-3 items-center justify-between">
@@ -209,7 +252,7 @@
                                                     <input type="radio" wire:model.live="filterDates"   type="radio"
                                                         name="filterDate" id="{{ $month['date'] }}"
                                                         value="{{ $month['date'] }}"
-                                                        class="peer relative h-5 w-5 cursor-pointer appearance-none openInput rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all duration-300 ease-in-out checked:border-[rgb(var(--primary-color-100))]" />
+                                                        class="peer relative h-5 w-5 cursor-pointer appearance-none openInput rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all duration-300 ease-in-out checked:border-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] " />
                                                     <span
                                                         class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
                                                 </span>
@@ -237,7 +280,7 @@
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activePrice = !activePrice; $nextTick(() => checkFilterBarHeight())">
                                 <strong
-                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Price'] }}</strong>
+                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ translation('price') }}</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activePrice ? 'rotate-0' : 'rotate-180'">
@@ -246,11 +289,11 @@
                             </div>
                             <div class="transition-all  filter-content"
                                 x-show="activePrice" x-cloak x-transition:enter="transition-all duration-300 ease-out"
-        x-transition:enter-start="opacity-0 max-h-0"
-        x-transition:enter-end="opacity-100 max-h-[10000px]"
-        x-transition:leave="transition-all duration-150 ease-in"
-        x-transition:leave-start="opacity-100 max-h-[10000px]"
-        x-transition:leave-end="opacity-0 max-h-0">
+                                x-transition:enter-start="opacity-0 max-h-0"
+                                x-transition:enter-end="opacity-100 max-h-[10000px]"
+                                x-transition:leave="transition-all duration-150 ease-in"
+                                x-transition:leave-start="opacity-100 max-h-[10000px]"
+                                x-transition:leave-end="opacity-0 max-h-0">
                                 <ul class="mt-4 date-list-wrapper space-y-6">
                                     <div class="price-section mt-4">
                                         <div class="pr-[18px] pl-[7px]">
@@ -289,7 +332,7 @@
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDestination = !activeDestination; $nextTick(() => checkFilterBarHeight())">
                                 <strong
-                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Destination'] }}</strong>
+                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ translation('destination') }}</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeDestination ? 'rotate-0' : 'rotate-180'">
@@ -298,11 +341,11 @@
                             </div>
                             <div class="overflow-hidden filter-content transition-all "
                                 x-show="activeDestination" x-cloak x-transition:enter="transition-all duration-300 ease-out"
-        x-transition:enter-start="opacity-0 max-h-0"
-        x-transition:enter-end="opacity-100 max-h-[10000px]"
-        x-transition:leave="transition-all duration-150 ease-in"
-        x-transition:leave-start="opacity-100 max-h-[10000px]"
-        x-transition:leave-end="opacity-0 max-h-0">
+                                x-transition:enter-start="opacity-0 max-h-0"
+                                x-transition:enter-end="opacity-100 max-h-[10000px]"
+                                x-transition:leave="transition-all duration-150 ease-in"
+                                x-transition:leave-start="opacity-100 max-h-[10000px]"
+                                x-transition:leave-end="opacity-0 max-h-0">
                                 <div class="mt-4 space-y-6 destination-list">
                                     @if (is_countable($destinations) && count($destinations))
                                         @foreach ($destinations as $destination)
@@ -314,7 +357,7 @@
                                                             class="hidden simple-checkbox" type="checkbox"
                                                             id="{{ $destination->slug }}" />
                                                         <label for="{{ $destination->slug }}"
-                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                     </span>
                                                     <label for="{{ $destination->slug }}"
                                                         class="ml-3 text-tc_sm cursor-pointer">
@@ -336,7 +379,7 @@
                                                                         class="hidden simple-checkbox" type="checkbox"
                                                                         id="{{ $childDestination->slug }}" />
                                                                     <label for="{{ $childDestination->slug }}"
-                                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer ursor-pointer transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                                 </span>
                                                                 <label for="{{ $childDestination->slug }}"
                                                                     class="ml-3 text-tc_sm cursor-pointer">
@@ -369,7 +412,7 @@
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeActivities = !activeActivities; $nextTick(() => checkFilterBarHeight())">
                                 <strong
-                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Activities'] }}</strong>
+                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ translation('activities') }}</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeActivities ? 'rotate-0' : 'rotate-180'">
@@ -403,7 +446,7 @@
                                                         wire:model.live="filterActivities"
                                                         value="{{ $activity->id }}" id="{{ $activity->slug }}" />
                                                     <label for="{{ $activity->slug }}"
-                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                 </span>
                                                 <label for="{{ $activity->slug }}"
                                                     class="ml-3 text-tc_sm cursor-pointer">
@@ -426,7 +469,7 @@
                                                             value="{{ $activity->id }}"
                                                             id="{{ $activity->slug }}" />
                                                         <label for="{{ $activity->slug }}"
-                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                     </span>
                                                     <label for="{{ $activity->slug }}"
                                                         class="ml-3 text-tc_sm cursor-pointer">
@@ -443,7 +486,7 @@
                                     @if ($activities && $activities->count() > 4)
                                         <x-button-primary-blue wire:click="toggleShowAllActivityFilters()"
                                             class="py-[11px] text-tc_xs px-6 w-full mt-6">
-                                            {{ $translations[$showAllActivityFiltersText] }}
+                                            {{ translation($showAllActivityFiltersText) }}
                                         </x-button-primary-blue>
                                     @endif
                                 </div>
@@ -461,7 +504,7 @@
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDifficulty = !activeDifficulty; $nextTick(() => checkFilterBarHeight())">
                                 <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
-                                    {{ $translations['Difficulty Level'] }}
+                                    {{ translation('difficulty-level') }}
                                 </strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
@@ -487,7 +530,7 @@
                                                         {{ $difficultyLevel->slug == ($params['difficulty'] ?? null) ? 'checked' : '' }}"
                                                         id="{{ $difficultyLevel->slug }}" />
                                                     <label for="{{ $difficultyLevel->slug }}"
-                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                 </span>
                                                 <label for="{{ $difficultyLevel->slug }}"
                                                     class="ml-3 text-tc_sm cursor-pointer">
@@ -540,7 +583,7 @@
                                                         {{ $subCategory['id'] == ($params[$customFilter['slug']] ?? null) ? 'checked' : '' }}"
                                                         id="{{ $subCategory['id'] }}" />
                                                     <label for="{{ $subCategory['id'] }}"
-                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                 </span>
                                                 <label for="{{ $subCategory['id'] }}"
                                                     class="ml-3 text-tc_sm cursor-pointer">
@@ -567,7 +610,7 @@
                             <div class="relative flex-1">
                                 <input type="text"
                                     wire:model.live.debounce.800ms="searchQuery"
-                                    placeholder="{{$translations["Search"]}}..."
+                                    placeholder="{{translation('search')}}..."
                                     class="rounded-full bg-[rgb(var(--base-color-20))] text-tc_xs border border-transparent placeholder:text-[rgb(var(--base-color-50))] pr-3.5 pl-[42px] py-3 w-full">
                                 <button aria-label="Search"
                                     type="button"
@@ -581,7 +624,7 @@
                                     class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded hidden min-[1201px]:block max-w-[260px]">
                                     <option value="published_on,desc"
                                         {{ $sorting === 'published_on,desc' ? 'selected' : '' }}>
-                                        {{ $translations['Latest'] }}
+                                        {{ translation('latest') }}
                                     </option>
                                     <option value="name,asc" {{ $sorting === 'name,asc' ? 'selected' : '' }}>
                                         A-Z
@@ -614,7 +657,7 @@
                                         <span
                                             class="block w-1 group-hover:w-5 h-0.5 transition-all group-hover:bg-[rgb(var(--white-color))] duration-300 mx-auto bg-[rgb(var(--base-color-50))]"></span>
                                     </span>
-                                    <span class="hidden sm:block">{{ $translations['Sort & Filter'] }}</span>
+                                    <span class="hidden sm:block">{{ translation('sort-filter') }}</span>
                                 </button>
                                 <div
                                     class="pointer-events-none fixed mobile-filter-content  right-0 top-0  h-full flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full">
@@ -628,11 +671,11 @@
                                                     <x-svgs.CrossSvg />
                                                 </button>
                                                 <strong class=" font-medium filter-title">
-                                                    {{ $translations['Sort & Filter'] }}
+                                                    {{ translation('sort-filter') }}
                                                 </strong>
                                                 <button onclick="clearFilters()"
                                                     class="underline-offset-4 clear-btn text-tc_sm font-normal hover:underline-offset-[6px] underline text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
-                                                    {{ $translations['Clear all'] }}
+                                                    {{ translation('clear-all') }}
                                                 </button>
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
@@ -655,7 +698,7 @@
                                                     x-on:click="activeDuration = !activeDuration; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
-                                                        {{ $translations['Duration'] }}
+                                                        {{ translation('duration') }}
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
@@ -674,7 +717,7 @@
                                                     >
                                                     <div class="mt-4">
                                                         <div class="duration-section">
-                                                            <div class="pr-[18px] pl-[7px]">
+                                                            <div class="pr-[24px] pl-[13px]">
                                                                 <div class="durationSlider"  wire:ignore></div>
                                                             </div>
                                                             <div
@@ -707,7 +750,7 @@
                                                     x-on:click="activePrice = !activePrice; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
-                                                        {{ $translations['Price'] }}
+                                                        {{ translation('price') }}
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
@@ -720,7 +763,7 @@
 
                                                     >
                                                     <div class="price-section mt-4">
-                                                        <div class="pr-[18px] pl-[7px]">
+                                                        <div class="pr-[24px] pl-[13px]">
                                                             <div class="priceSlider"  wire:ignore></div>
                                                         </div>
                                                         <div
@@ -757,7 +800,7 @@
                                                     x-on:click="activeDestination = !activeDestination; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
-                                                        {{ $translations['Destination'] }}
+                                                        {{ translation('destination') }}
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
@@ -782,7 +825,7 @@
                                                                                 id="{{ $destination->slug }}-mobile" />
                                                                             <label
                                                                                 for="{{ $destination->slug }}-mobile"
-                                                                                class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                                class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                                         </span>
                                                                         <label for="{{ $destination->slug }}-mobile"
                                                                             class="ml-3 text-tc_sm cursor-pointer">
@@ -810,7 +853,7 @@
                                                                                             id="{{ $childDestination->slug }}-mobile" />
                                                                                         <label
                                                                                             for="{{ $childDestination->slug }}-mobile"
-                                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))] " ></label>
                                                                                     </span>
                                                                                     <label
                                                                                         for="{{ $childDestination->slug }}-mobile"
@@ -848,7 +891,7 @@
                                                     x-on:click="activeActivities = !activeActivities; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
-                                                        {{ $translations['Activities'] }}
+                                                        {{ translation('activities') }}
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
@@ -871,7 +914,7 @@
                                                                             type="checkbox"
                                                                             id="{{ $activity->slug }}-mobile" />
                                                                         <label for="{{ $activity->slug }}-mobile"
-                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                                     </span>
                                                                     <label for="{{ $activity->slug }}-mobile"
                                                                         class="ml-3 text-tc_sm cursor-pointer">
@@ -904,7 +947,7 @@
                                                     x-on:click="activeDate = !activeDate; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
-                                                        {{ $translations['Dates'] }}
+                                                        {{ translation('dates') }}
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
@@ -918,17 +961,23 @@
                                                     >
                                                     <ul class="mt-4 space-y-6 date-list">
                                                         @foreach ($monthLists as $key => $month)
-                                                            <li class="flex gap-3 items-center">
-                                                                <input type="radio" wire:model.live="filterDates"
-                                                                    name="payment_type"
-                                                                    id="{{ $month['date'] }}-mobile"
-                                                                    value="{{ $month['date'] }}"
-                                                                    class="h-4 w-4 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput" />
-
-                                                                <label class="cursor-pointer"
-                                                                    for="{{ $month['date'] }}-mobile">
-                                                                    {{ $key }}
+                                                            <li class="flex gap-3 items-center justify-between">
+                                                                <label class="inline-flex gap-3 items-center" for="{{ $month['date'] }}-mobile">
+                                                                    <span class="relative flex items-center rounded-full cursor-pointer">
+                                                                        <input type="radio" wire:model.live="filterDates"   type="radio"
+                                                                            name="filterDate"   id="{{ $month['date'] }}-mobile"
+                                                                            value="{{ $month['date'] }}"
+                                                                            class="peer relative h-5 w-5 cursor-pointer appearance-none openInput rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all duration-300 ease-in-out checked:border-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] " />
+                                                                        <span
+                                                                            class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
+                                                                    </span>
+                                                                    <span class="cursor-pointer">
+                                                                        {{ $key }}
+                                                                    </span>
                                                                 </label>
+                                                                <span class="text-tc_sm text-[rgb(var(--base-color-50))]">
+                                                                    {{ $month['count'] }}
+                                                                </span>
                                                             </li>
                                                         @endforeach
                                                     </ul>
@@ -948,7 +997,7 @@
                                                     x-on:click="activeDifficulty = !activeDifficulty; $nextTick(() => checkFilterBarHeight())">
                                                     <strong
                                                         class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
-                                                        {{ $translations['Difficulty Level'] }}
+                                                        {{ translation('difficulty-level') }}
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
@@ -972,7 +1021,7 @@
                                                                             id="{{ $difficultyLevel->slug }}-mobile" />
                                                                         <label
                                                                             for="{{ $difficultyLevel->slug }}-mobile"
-                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                                     </span>
                                                                     <label for="{{ $difficultyLevel->slug }}-mobile"
                                                                         class="ml-3 text-tc_sm cursor-pointer">
@@ -1025,7 +1074,7 @@
                                                                             {{ $subCategory['id'] == ($params[$customFilter['slug']] ?? null) ? 'checked' : '' }}"
                                                                             id="{{ $subCategory['id'] }}" />
                                                                         <label for="{{ $subCategory['id'] }}"
-                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer  transition-all duration-200 ease hover:border-[rgb(var(--primary-color-100))]"></label>
                                                                     </span>
                                                                     <label for="{{ $subCategory['id'] }}"
                                                                         class="ml-3 text-tc_sm cursor-pointer">
@@ -1051,7 +1100,7 @@
                                     class="sass-ui trip-filter text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl block lg:hidden max-w-[260px]">
                                     <option value="published_on,desc"
                                         {{ $sorting === 'published_on,desc' ? 'selected' : '' }}>
-                                        {{ $translations['Latest'] }}
+                                        {{ translation('latest') }}
                                     </option>
                                     <option value="name,asc" {{ $sorting === 'name,asc' ? 'selected' : '' }}>
                                         A-Z
@@ -1089,7 +1138,7 @@
                     <div class="max-[1200px]:bg-primary-10 max-[1200px]:px-5 max-[1200px]:py-4" wire:loading.remove  >
                         <p class="text-center lg:text-left text-tc_sm lg:mt-6 mt-4 tour-found">
                             {{ $trips->total() }}
-                            {{ $trips->total() > 1 ? $translations['tours'] : $translations['tour'] }}
+                            {{ $trips->total() > 1 ? translation('tours') : translation('tour') }}
                         </p>
                         @if ($trips->total() > 0)
                             <div
@@ -1175,7 +1224,7 @@
                                                                     </span>
                                                                     <span
                                                                         class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
-                                                                        {{ $translations['Previous'] }}
+                                                                        {{ translation('previous') }}
                                                                     </span>
                                                                 </button>
                                                                 <!--Carousel controls - next item-->
@@ -1190,7 +1239,7 @@
                                                                     </span>
                                                                     <span
                                                                         class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
-                                                                        {{ $translations['Next'] }}
+                                                                        {{ translation('next') }}
                                                                     </span>
                                                                 </button>
                                                             @endif
@@ -1222,7 +1271,7 @@
                                                                         {{ $trip->defaultPrice->selling_price }},
                                                                     )
                                                                 "></span>%
-                                                                {{ $translations['Off'] }}
+                                                                {{ translation('off') }}
                                                             </span>
                                                         </span>
                                                     @endif
@@ -1248,13 +1297,13 @@
                                                         @if (in_array('destination', $activeTourInfoIn) && $trip->destinations && $trip->destinations->count() > 0 && $show_destination_info)
                                                             <x-destinations-comma-separated :showLabel="true"
                                                                 :destinations="$trip->destinations" :$seoDestinationSlug :tripId="$trip->id"
-                                                                :showMore="false" :class="'text-tc_xs'" :translations="$translations" :key="'destinations-' . $trip->id" />
+                                                                :showMore="false" :class="'text-tc_xs'" :key="'destinations-' . $trip->id" />
                                                         @endif
 
                                                         @if (in_array('activities', $activeTourInfoIn) && $trip->activities && $trip->activities->count() > 0 && $show_activity_info)
                                                             <x-activities-comma-separated :activities="$trip->activities"
                                                                 :seoActivitySlug="$seoActivitySlug" :tripId="$trip->id" :showMore="false"
-                                                                :translations="$translations" :key="'activities-' . $trip->id" />
+                                                                :key="'activities-' . $trip->id" />
                                                         @endif
 
                                                         @if (in_array('difficulty', $activeTourInfoIn) && $trip->difficultyLevel && $show_difficulty_level)
@@ -1262,7 +1311,7 @@
                                                                 class="flex max-[991px]:justify-between difficulty-wrapper">
                                                                 <strong
                                                                     class="font-semibold flex-[0_0_110px] title text-tc_xs">
-                                                                    {{ $translations['Difficulty'] }}:
+                                                                    {{ translation('difficulty') }}:
                                                                 </strong>
 
                                                                 <span
@@ -1290,25 +1339,25 @@
                                                             <div
                                                                 class="flex max-[991px]:justify-between age-range-wrapper text-tc_xs">
                                                                 <strong class="font-semibold title flex-[0_0_110px]">
-                                                                    {{ $translations['Age Range'] }}:
+                                                                    {{ translation('age-range') }}:
                                                                 </strong>
                                                                 <span class="age-range">
                                                                     {{ implode('-', $trip->age_range) }}
-                                                                    {{ $translations['years'] }}
+                                                                    {{ translation('years') }}
                                                                 </span>
                                                             </div>
                                                         @endif
                                                         @php
                                                             $groupSize = $trip->prices && count($trip->prices) ? [
                                                                 $trip->prices->first()->min_pax??0,
-                                                                $trip->prices->first()->max_pax ?: $translations['Unlimited']
+                                                                $trip->prices->first()->max_pax ?: translation('unlimited')
                                                             ] : null;
                                                         @endphp
                                                         @if (in_array('group-size', $activeTourInfoIn) && $show_group_size_info && $groupSize)
                                                             <div
                                                                 class="flex max-[991px]:justify-between age-range-wrapper text-tc_xs">
                                                                 <strong class="font-semibold title flex-[0_0_110px]">
-                                                                    {{ $translations['Group Size'] }}:
+                                                                    {{ translation('group-size') }}:
                                                                 </strong>
                                                                 <span class="age-range">
                                                                     {{ is_array($groupSize) ? implode('-', $groupSize) : $groupSize }}
@@ -1341,7 +1390,7 @@
                                                                 @if ($trip->type != 'single day' && $trip->duration_value_day)
                                                                     <p
                                                                         class="text-tc_xs price-per text-[rgb(var(--base-color-100))]">
-                                                                        {{ $translations['Price/day'] }}
+                                                                        {{ translation('price-day') }}
                                                                     </p>
                                                                     <strong
                                                                         class="text-tc_sm actual-price text-[rgb(var(--base-color-100))] mb-2">
@@ -1356,11 +1405,11 @@
                                                                     class="text-tc_xs duration-label text-[rgb(var(--base-color-100))]">
                                                                     @if ($trip->type == 'single day')
                                                                         @if ($trip->hours || $trip->minutes)
-                                                                            {{ $translations['Duration'] }}
+                                                                            {{ translation('duration') }}
                                                                         @endif
                                                                     @else
                                                                         @if ($trip->duration_value_day)
-                                                                            {{ $trip->duration_value_day > 1 ? $translations['Days'] : $translations['Day'] }}
+                                                                            {{ $trip->duration_value_day > 1 ? translation('days') : translation('day') }}
                                                                         @endif
                                                                     @endif
                                                                 </p>
@@ -1380,7 +1429,7 @@
                                                                 @if ($trip->defaultPrice->crossed_price)
                                                                     <p
                                                                         class="text-tc_xs cross-price text-[rgb(var(--base-color-100))]">
-                                                                        {{ $translations['From'] }}
+                                                                        {{ translation('from') }}
                                                                         <del class="text-[#DE2D2D]">
                                                                             @if ($trip->defaultPrice !== null)
                                                                             {{ formatCurrency($trip->defaultPrice->crossed_price) }}
@@ -1399,7 +1448,7 @@
                                                                 @if ($trip->defaultPrice->crossed_price)
                                                                     <p
                                                                         class="text-tc_xxs cross-price font-medium text-[rgb(var(--base-color-100))]">
-                                                                        {{ $translations['You save'] }}
+                                                                        {{ translation('you-save') }}
                                                                         @if ($trip->defaultPrice !== null)
                                                                         {{ formatCurrency($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) }}
                                                                             {{-- {{ $currency }}{{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }} --}}
@@ -1414,7 +1463,7 @@
                                                     <x-button
                                                         class="mt-4 block view-detail px-6 py-2.5 tour-btn text-center"
                                                         link="true" href='{{ "/$seoTripSlug/$trip->slug/" }}'>
-                                                        {{ $translations['View Details'] }}
+                                                        {{ translation('view-details') }}
                                                     </x-button>
                                                     @php
                                                         $nextDepartures = $trip->nextDepartures();
@@ -1424,7 +1473,7 @@
                                                         <div class="mt-2 next-departure">
                                                             <span
                                                                 class="text-tc_xs leading-[1.71] text-[rgb(var(--base-color-100))]">
-                                                                {{ $translations['Next Departures'] }}
+                                                                {{ translation('next-departures') }}
                                                             </span>
                                                             <ul class="list-none departure-list">
                                                                 @foreach ($nextDepartures as $nextDeparture)
@@ -1441,14 +1490,14 @@
                                                                             $translated_month =
                                                                                 $date_split[0] .
                                                                                 ' ' .
-                                                                                $translations[$date_split[1]];
+                                                                                translation($date_split[1]);
                                                                         @endphp
                                                                         {{ $translated_month }}
                                                                         <span class="italic">
                                                                             @php
                                                                                 $availableSeats = $nextDeparture['available'];
-                                                                                $seatLabel = $availableSeats == 1 ? $translations['seat'] : $translations['seats'];
-                                                                                $availableSeats .= " $seatLabel " . $translations['available'];
+                                                                                $seatLabel = $availableSeats == 1 ? translation('seat') : translation('seats');
+                                                                                $availableSeats .= " $seatLabel " . translation('available');
                                                                             @endphp
                                                                             ({{ trim($availableSeats) }})
                                                                         </span>
@@ -1480,14 +1529,14 @@
     </div>
 </div>
 @push('scripts')
-
+@if(isset($description) && !empty($description))
 @vite('resources/js/editor.js')
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         window.reInitializeEditor();
     });
 </script>
-
+@endif
 <script>
     (function() {
         let isInitialized = false;
@@ -1705,6 +1754,13 @@
                     behavior: 'smooth'
                 });
             });
+
+            // Initialize carousels when content changes
+            Livewire.on('contentChanged', () => {
+                if (typeof window.handleContentChange === 'function') {
+                    window.handleContentChange();
+                }
+            });
         }
 
         // Check if we should initialize immediately
@@ -1726,61 +1782,38 @@
             });
         }
 
-        // Slider indicators
-        function initializeSliderIndicators() {
-            const wrappers = document.querySelectorAll('.slider-wrapper');
-            wrappers.forEach(wrapper => {
-                updateSliderIndicators(wrapper);
-            });
-        }
 
-        function updateSliderIndicators(wrapper) {
-            const indicatorsToShow = 4;
-            const indicatorWidth = 18; // 12px width + 6px margin (3px on each side)
 
-            const indicatorsContainer = wrapper.querySelector('[data-te-carousel-indicators]');
-            const indicators = wrapper.querySelectorAll('.carousel-indicator');
-            if (!indicatorsContainer || indicators.length <= indicatorsToShow) return;
 
-            let currentActiveIndex = 0;
-
-            function updateIndicatorsPosition(activeIndex) {
-                let translateX = 0;
-                if (activeIndex == 0) {
-                    translateX = 0;
-                }
-                else if(activeIndex >= Math.floor(indicatorsToShow / 2)) {
-                    const centerPosition = Math.floor(indicatorsToShow / 2);
-                    const maxTranslate = (indicators.length - indicatorsToShow) * indicatorWidth;
-
-                    if (activeIndex <= indicators.length - Math.ceil(indicatorsToShow / 2)) {
-                        translateX = (activeIndex - centerPosition) * indicatorWidth;
-                    } else {
-                        translateX = maxTranslate;
-                    }
-                }
-                indicatorsContainer.style.transform = `translateX(-${translateX}px)`;
-            }
-
-            updateIndicatorsPosition(currentActiveIndex);
-
-            // Listen for carousel slide event (Tailwind Elements events)
-            wrapper.addEventListener('slide.te.carousel', (e) => {
-                if (e && typeof e.to !== 'undefined') {
-                    currentActiveIndex = e.to;
-                    updateIndicatorsPosition(currentActiveIndex);
-                }
-            });
-
-            wrapper.addEventListener('slide.te.carousel', (e) => {
-                if (e && typeof e.to !== 'undefined') {
-                    currentActiveIndex = e.to;
-                    updateIndicatorsPosition(currentActiveIndex);
-                }
-            });
-        }
-
-        initializeSliderIndicators();
     })();
+</script>
+
+<script>
+    // Handle browser back button for pagination
+    document.addEventListener('livewire:init', () => {
+        // Listen for URL updates from Livewire
+        Livewire.on('url-updated', (data) => {
+            console.log('URL update event received:', data);
+            if (data.page) {
+                const url = new URL(window.location);
+                url.searchParams.set('page', data.page);
+                window.history.pushState({}, '', url);
+                console.log('URL updated to:', url.toString());
+            }
+        });
+
+        // Handle browser back/forward button
+        window.addEventListener('popstate', (event) => {
+            const url = new URL(window.location);
+            const page = url.searchParams.get('page');
+            
+            // If page parameter changed, trigger Livewire update
+            if (page) {
+                @this.call('gotoPage', parseInt(page));
+            } else {
+                @this.call('gotoPage', 1);
+            }
+        });
+    });
 </script>
 @endpush

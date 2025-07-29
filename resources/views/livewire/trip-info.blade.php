@@ -14,7 +14,6 @@
                         :tripInfo="$tripInfo"
                         :hours="$hours"
                         :minutes="$minutes"
-                        :translations="$translations"
                         :index="$displayIndex"
                     />
                     @php $displayIndex++; @endphp
@@ -22,7 +21,6 @@
             @else
                 <x-trip-info-item 
                     :tripInfo="$tripInfo"
-                    :translations="$translations"
                     :index="$displayIndex"
                 />
                 @php $displayIndex++; @endphp
@@ -36,7 +34,6 @@
             @if (isset($category['subcategories']) && !empty($category['subcategories']))
                 <x-custom-category-item 
                     :category="$category"
-                    :translations="$translations"
                 />
             @endif
         @endforeach

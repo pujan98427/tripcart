@@ -32,9 +32,9 @@ class Booking extends Component
                 $booking->departure_date  = $booking->starts_at->format('M d, Y');
                 $booking->end_date        = $booking->ends_at->format('M d, Y');
                 $booking->status          = $booking->status; // Add status attribute
-                $booking->total           = $agency->currency.round($booking->amount); // Add total attribute with agency currency
-                $booking->deposit         = $agency->currency.round($booking->paid_amount); // Add deposit attribute with agency currency
-                $booking->due             = $agency->currency.round($booking->amount - $booking->paid_amount); // Add due attribute with agency currency
+                $booking->total           = $agency->currency. ($booking->amount); // Add total attribute with agency currency
+                $booking->deposit         = $agency->currency. ($booking->paid_amount); // Add deposit attribute with agency currency
+                $booking->due             = $agency->currency. ($booking->amount - $booking->paid_amount); // Add due attribute with agency currency
                 $booking->due_amount      = $booking->amount - $booking->paid_amount; // Add due_amount attribute
                 $booking->image           = $booking->trip->defaultImage?->image->image ? asset(DIRECTORY_SEPARATOR.'storage'.DIRECTORY_SEPARATOR.'tour-thumbnails'.DIRECTORY_SEPARATOR.$booking->trip->defaultImage?->image->image) : null ; // Add image attribute
                 $booking->travellers = $booking->travellers->map(function ($traveller) {

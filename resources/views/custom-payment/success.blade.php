@@ -79,16 +79,16 @@
                                 stroke="#12B76A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     </span>
-                    <h2 class="text-tc_5xl mt-6">{{ $translations['Thank You!'] }}</h2>
-                    <p class="mt-2">{{ $translations['Your booking has been successfully made!'] }} 🎉</p>
+                    <h2 class="text-tc_5xl mt-6">{{ translation('thank-you') }}</h2>
+                    <p class="mt-2">{{ translation('your-booking-has-been-successfully-made') }} 🎉</p>
                 </div>
                 <div class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto bg-[#F5F6F7] p-8 rounded-xl">
-                    <h3 class="mb-4">{{ $translations['Payment Summary'] }}:</h3>
+                    <h3 class="mb-4">{{ translation('payment-summary') }}:</h3>
                     <div class="space-y-2">
                         <div class="">
                             <p class="text-[rgb(var(--base-color-100))]">
                                 <label class="text-tc_sm block font-semibold">
-                                    {{ $translations['Traveler(s)'] }}:
+                                    {{ translation('traveler-s') }}:
                                 </label>
                             <div class="flex justify-between items-center gap-4 uppercase">
                                 <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
@@ -102,7 +102,7 @@
                     </div>
                     <div class="block border-t border-[rgb(var(--base-color-30))] my-3"></div>
                     <div class="flex items-center text-[rgb(var(--base-color-100))] font-semibold justify-between">
-                        <p class="text-tc_sm">{{ $translations['Total Price'] }}</p>
+                        <p class="text-tc_sm">{{ translation('total-price') }}</p>
                         <p class="text-tc_lg">
                             {{ $payment->currency }}{{ $payment->amount }}
                         </p>
@@ -110,7 +110,7 @@
                 </div>
 
                 <div class="max-w-[603px] mt-6  w-full mx-auto bg-[#F5F6F7] p-8 rounded-xl">
-                    <h3 class="text-tc_2xl mb-4">{{ $translations['Booking Details'] }}:</h3>
+                    <h3 class="text-tc_2xl mb-4">{{ translation('booking-details') }}:</h3>
                     <div class="space-y-4">
                         <div class="flex justify-between">
                             <p class="inline-flex text-tc_sm items-center gap-3 text-[rgb(var(--base-color-70))]">
@@ -123,7 +123,7 @@
                                             stroke-linejoin="round" />
                                     </svg>
                                 </span>
-                                {{ $translations['Date of Booking'] }}:
+                                {{ translation('date-of-booking') }}:
                             </p>
                             <p class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]">
                                 {{ $payment->created_at->format('d M, Y') }}
@@ -140,7 +140,7 @@
                                             stroke-linejoin="round" />
                                     </svg>
                                 </span>
-                                {{ $translations['Total'] }}:
+                                {{ translation('total') }}:
                             </p>
                             <p class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))] uppercase">
                                 {{ $payment->currency }}{{ $payment->amount }}
@@ -157,7 +157,7 @@
                                             stroke-linejoin="round" />
                                     </svg>
                                 </span>
-                                {{ $translations['Payment Method'] }}:
+                                {{ translation('payment-method') }}:
                             </p>
                             <p class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
                                 {{ $paymentGateway }}
@@ -174,7 +174,7 @@
                             @if ($booking['start_at'])
                                 <div class="max-w-[156px]">
                                     <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                        {{ $translations['Starts on'] }}:
+                                        {{ translation('starts-on') }}:
                                     </span>
                                     <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">
                                         {{ \Carbon\Carbon::createFromFormat('Y-m-d', $booking['start_at'])->format('d M, Y') }}
@@ -191,7 +191,7 @@
                                 @endif
                                 <div class="max-w-[156px]">
                                     <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                        {{ $translations['Ends on'] }}:
+                                        {{ translation('ends-on') }}:
                                     </span>
                                     <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block">
                                         {{ \Carbon\Carbon::createFromFormat('Y-m-d', $booking['end_at'])->format('d M, Y') }}
@@ -208,7 +208,7 @@
                                 @endif
                                 <div class="max-w-[156px]">
                                     <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                        {{ $translations['Time'] }}:
+                                        {{ translation('time') }}:
                                     </span>
                                     <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block">
                                         {{ \Carbon\Carbon::createFromFormat('H:i:s', $booking['time'])->format('h:i A') }}
@@ -222,14 +222,14 @@
                 <div class="max-w-[603px] px-6 mx-auto">
                     <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                     <h2 class="text-tc_2xl mb-4">
-                        {{ $translations['Traveler'] }} {{++$index}}
+                        {{ translation('traveler') }} {{++$index}}
                     </h2>
                     <div class="border-b border-[rgb(var(--base-color-30))]"></div>
                     <div class="flex justify-between mt-6">
                         <div class="space-y-6">
                             <div>
                                 <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                    {{ $translations['Full Name'] }}:
+                                    {{ translation('full-name') }}:
                                 </span>
                                 <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
                                     {{ $traveler['name'] }}
@@ -241,7 +241,7 @@
                             @if ($traveler['email'])
                                 <div>
                                     <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                        {{ $translations['Email Address'] }}:
+                                        {{ translation('email-address') }}:
                                     </span>
                                     <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
                                         {{ $traveler['email'] }}
@@ -256,7 +256,7 @@
                     <div class="max-w-[603px] mx-auto px-6 mt-6 ">
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <h3 class="text-tc_2xl leading-[1.5] mb-4">
-                            {{ $translations['Special Requests/Comments'] }}
+                            {{ translation('special-requests-comments') }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <p class="mt-6">{{ $traveler_details[0]['notes'] }}</p>
@@ -265,7 +265,7 @@
                 <div class="max-w-[603px] px-6 mx-auto mt-6">
                     <x-button link="true" href="{{ url('/') }}"
                         class="font-semibold px-6 py-2.5 text-center block uppercase">
-                        {{ $translations['GO TO HOMEPAGE'] }}
+                        {{ translation('go-to-homepage') }}
                     </x-button>
                 </div>
             </div>

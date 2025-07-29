@@ -169,11 +169,6 @@ class PageController extends Controller
             }
         }
 
-        $translations = $this->redisService->get('translations');
-        if (empty($translations)) {
-            $this->translationService->setCache($agency);
-            $translations = $this->redisService->get('translations');
-        }
         if ($page && gettype($page) == 'object' && get_class($page) == BlogPage::class) {
             if ((bool) $page['published'] == !$isPreview) {
                 if ($page->parent) {
@@ -215,7 +210,7 @@ class PageController extends Controller
                     'id'   => $page->id,
                     'type' => BlogPage::class,
                 ];
-
+                $faq_schemas = editorToFAQs($page?->description);
                 return view(
                     'frontend.pages.show',
                     [
@@ -226,6 +221,7 @@ class PageController extends Controller
                         'breadcrumb_settings' => $breadcrumb_settings,
                         'site_url'            => $site_url,
                         'seoMataHeaders'      => $seoMataHeaders,
+                        'faq_schemas'         => $faq_schemas,
                     ]
                 );
             }
@@ -256,7 +252,7 @@ class PageController extends Controller
 
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => route("agency.blog"), 'label' => $seo->post_label ?: $translations['Blog']],
+                    ['url' => route("agency.blog"), 'label' => $seo->post_label ?: translation('Blog')],
                     ['url' => '#', 'label' => $post->title],
                 ];
 
@@ -281,7 +277,7 @@ class PageController extends Controller
                     'id'   => $post->id,
                     'type' => Post::class,
                 ];
-
+                $faq_schemas = editorToFAQs($post?->description);
                 return view(
                     'frontend.posts.show',
                     [
@@ -297,6 +293,7 @@ class PageController extends Controller
                         'domain'              => $domain,
                         'seoMataHeaders'      => $seoMataHeaders,
                         'customFormIds'       => $customFormIds,
+                        'faq_schemas'         => $faq_schemas,
                     ]
                 );
             }

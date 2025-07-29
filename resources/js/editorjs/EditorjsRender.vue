@@ -2,12 +2,14 @@
 import list from './renderers/list.vue';
 import paragraph from './renderers/parapgraph.vue';
 import heading from './renderers/heading.vue';
+import raw from './renderers/raw.vue';
 
 interface BlockDataInterface {
     style?: 'ordered' | 'unordered';
     items?: string[];
     level?: number;
     text?: string;
+    html?: string;
 }
 
 interface DataInterface {
@@ -35,6 +37,10 @@ const props = defineProps<PropsInterface>();
             v-if="block.type === 'list'"
             :style="block.data.style"
             :items="block.data.items"
+        />
+        <raw
+            v-if="block.type === 'raw' || block.type === 'RawTool'"
+            :html="block.data.html"
         />
     </template>
 </template>

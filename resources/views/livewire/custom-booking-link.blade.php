@@ -15,7 +15,7 @@
                 class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] {{ $anchorClass ?? "" }}"
                 aria-label="booking-link"
             >
-                {{ $translations["Book Now"] }}
+                {{ translation('book-now') }}
             </a>
         @elseif ($custom_booking_link->type == "custom_html")
             {!! $custom_booking_link->html_code !!}
