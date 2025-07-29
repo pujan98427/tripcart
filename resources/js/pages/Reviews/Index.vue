@@ -8,6 +8,7 @@ import ReviewSetting from "./ReviewSetting.vue";
 import Show from "./Show.vue";
 import Button from "@/components/Button.vue";
 import FileSvg from "@/svgs/FileSvg.vue";
+import AlertBox from "@/components/AlertBox.vue";
 
 const currentActiveReview = ref({
     label: "All Reviews",
@@ -86,6 +87,9 @@ const syncReviews = async () => {
                         </Button>
                     </div>
                 </div>
+                <AlertBox class="my-6" v-if="syncLoading">
+                    Hang tight! We're importing your first 20 reviews from each platform. The rest will sync automatically in the background every couple of minutes.
+                </AlertBox>
                 <div class="border-b border-base-20 my-6">
                     <nav aria-label="Tabs" class="-mb-px flex space-x-5">
                         <button
