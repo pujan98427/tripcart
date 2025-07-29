@@ -11,6 +11,7 @@ import { useEventBus } from '@/eventBus';
 import { getAllTools } from "@/editorjs/editorTools.ts";
 import moment from "moment";
 import { safeTripSave } from "@/utils/tripDataLoader";
+import TripLoader from "@/components/TripLoader.vue";
 
 const toast = createToaster();
 const router = useRouter();
@@ -26,19 +27,18 @@ const saveNote = (note) => {
 };
 
 onMounted(() => {
-    onEvent('tripChangeEventHandler', (data) => {
+    onEvent('tripChangeEventHandler', async (data) => {
         if(data.component== 'TripOthersSetting'){
-            safeTripSave(updateOtherInfo, tripStore, "TripOthersSetting", data);
+            await safeTripSave(updateOtherInfo, tripStore, "TripOthersSetting", data);
         }
       });
 });
 
-onUnmounted(() => {
+onUnmounted(async () => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
-        safeTripSave(updateOtherInfo, tripStore, "TripOthersSetting", {is_toster:false});
+        await safeTripSave(updateOtherInfo, tripStore, "TripOthersSetting", {is_toster:false});
     }
-    tripStore.$resetLoading()
 });
 
 const checkIfTripExists = async (slug = "") => {
@@ -80,11 +80,9 @@ const updateOtherInfo = async (payload:any) => {
     } catch (error) {
         isCatchError=true
         toast.error("Unable to save other info");
-    } finally {
-        tripStore.$resetLoading()
-        if (showToast && !isCatchError) {
-            emitEvent('tripSavedEventHandler');
-        }
+    }
+    if (showToast && !isCatchError) {
+        emitEvent('tripSavedEventHandler');
     }
 };
 watch(
@@ -97,6 +95,15 @@ watch(
 const selectedEditorTools = getAllTools(["nestedList"]);
 </script>
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader
+        :data-loading="tripCheckerStack.data_loading"
+        :draft-loading="tripCheckerStack.draft_loading"
+        :save-loading="tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <div class="general-editor">
         <Editor
           :note="generalTrip.other_info"

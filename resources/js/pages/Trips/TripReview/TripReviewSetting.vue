@@ -14,6 +14,7 @@ import { useEventBus } from "@/eventBus";
 import { getTripReviews, storeTripReviews, deleteTripReview } from "@/services/trip";
 import moment from "moment";
 import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
+import TripLoader from "@/components/TripLoader.vue";
 
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
@@ -26,19 +27,18 @@ const selectedReviews = ref([]);
 
 onMounted(async () => {
     await fetchReviews();
-    onEvent('tripChangeEventHandler', (data) => {
+    onEvent('tripChangeEventHandler', async (data) => {
         if(data.component== 'TripReviewSetting'){
-            safeTripSave(storeReviews, tripStore, "TripReviewSetting", data);
+            await safeTripSave(storeReviews, tripStore, "TripReviewSetting", data);
         }
       });
 });
 
-onUnmounted(() => {
+onUnmounted(async () => {
     offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        safeTripSave(storeReviews, tripStore, "TripReviewSetting", {is_toster:false});
+        await safeTripSave(storeReviews, tripStore, "TripReviewSetting", {is_toster:false});
     }
-    tripStore.$resetLoading();
 });
 
 async function fetchReviews(){
@@ -68,7 +68,6 @@ async function storeReviews(payload:any){
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
         if(showToast){
             toast.success("Saved");
-            tripStore.$resetLoading();
             emitEvent('tripSavedEventHandler');
         }
     } catch (error) {
@@ -99,6 +98,15 @@ async function catchDeleteReview(id:string){
 }
 </script>
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader
+        :data-loading="tripCheckerStack.data_loading"
+        :draft-loading="tripCheckerStack.draft_loading"
+        :save-loading="tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <div>
         <div
             class="flex items-start tablet-md:items-center justify-between gap-3 flex-col tablet-md:flex-row border-b border-base-30 pb-6 mb-6"

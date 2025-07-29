@@ -8,6 +8,7 @@ import { getCustomBookingLink, updateCustomBookingLink } from '@/services/trip';
 import { useRoute } from 'vue-router';
 import { useEventBus } from '@/eventBus';
 import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
+import TripLoader from "@/components/TripLoader.vue";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
 import { createToaster } from "@/toast";
@@ -82,27 +83,24 @@ const save = async (payload: any = {}): Promise<void> => {
         }
     } catch (error: any) {
         toast.error(error.response?.data?.message || "Unable to save booking link settings");
-    } finally {
-        tripStore.$resetLoading();
     }
 };
 
 onMounted(() => {
     fetchBookingLink();
 
-    onEvent('tripChangeEventHandler', (data) => {
+    onEvent('tripChangeEventHandler', async (data) => {
         if (data.component === 'CustomBookingLink') {
-            safeTripSave(save, tripStore, "CustomBookingLink", { ...data, is_emitable: true });
+            await safeTripSave(save, tripStore, "CustomBookingLink", { ...data, is_emitable: true });
         }
     });
 });
 
-onUnmounted(() => {
+onUnmounted(async () => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
-        safeTripSave(save, tripStore, "CustomBookingLink", { is_toster: false, is_emitable: false });
+        await safeTripSave(save, tripStore, "CustomBookingLink", { is_toster: false, is_emitable: false });
     }
-    tripStore.$resetLoading();
 });
 
 // Watch for changes and emit events
@@ -114,6 +112,15 @@ const handleInputChange = () => {
 };
 </script>
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader
+        :data-loading="tripCheckerStack.data_loading"
+        :draft-loading="tripCheckerStack.draft_loading"
+        :save-loading="tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <div class="relative">
         <h2 class="text-3xl text-base-90">Custom Booking Link</h2>
         <Subdued>

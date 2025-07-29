@@ -14,6 +14,7 @@ import { useEventBus } from '@/eventBus';
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import moment from "moment";
 import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
+import TripLoader from "@/components/TripLoader.vue";
 
 const toast = createToaster();
 const router = useRouter();
@@ -40,19 +41,18 @@ const emits = defineEmits<{
 
 onMounted(async () => {
     await fetchTripMap();
-    onEvent('tripChangeEventHandler', (data) => {
+    onEvent('tripChangeEventHandler', async (data) => {
         if(data.component== 'TripMapSetting'){
-            safeTripSave(createMapSetting, tripStore, "TripMapSetting", data);
+            await safeTripSave(createMapSetting, tripStore, "TripMapSetting", data);
         }
       });
 });
 
-onUnmounted(() => {
+onUnmounted(async () => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
-        safeTripSave(createMapSetting, tripStore, "TripMapSetting", {is_toster:false});
+        await safeTripSave(createMapSetting, tripStore, "TripMapSetting", {is_toster:false});
     }
-    tripStore.$resetLoading()
 });
 const checkIfTripExists = async (slug = "") => {
     try{
@@ -103,7 +103,6 @@ const createMapSetting = async (payload:any): void => {
         isCatchError=true
         validationError.value = error.response.data.errors;
     } finally {
-        tripStore.$resetLoading()
         if(showToast && !isCatchError){
             emitEvent('tripSavedEventHandler');
         }
@@ -167,6 +166,15 @@ watch(
 );
 </script>
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader
+        :data-loading="tripCheckerStack.data_loading"
+        :draft-loading="tripCheckerStack.draft_loading"
+        :save-loading="tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <div class="">
         <form @submit.prevent="createMapSetting">
             <div class="">

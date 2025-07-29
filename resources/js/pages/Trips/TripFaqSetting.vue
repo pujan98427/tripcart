@@ -20,6 +20,7 @@ import { getTripFaqs, syncFaqToGlobal, createGlobalFaq, checkTripExists, deleteF
 import { useEventBus } from '@/eventBus';
 import { getSelectedTools } from "@/editorjs/editorTools.ts";
 import { safeTripSave } from "@/utils/tripDataLoader";
+import TripLoader from "@/components/TripLoader.vue";
 import CheckBox from "@/components/CheckBox.vue";
 import GlobeMapSvg from "@/svgs/GlobeMapSvg.vue";
 import Modal from "@/components/Modal.vue";
@@ -147,7 +148,6 @@ const save = async (payload:any) => {
             }
         }).finally(async () => {
             await fetchSavedFaqs();
-            useTrip.$resetLoading()
             if (canEmit && !isCatchError) {
                 emitEvent('tripSavedEventHandler');
             }
@@ -213,18 +213,17 @@ onMounted(async () => {
         }
     }
 
-    onEvent('tripChangeEventHandler', (data) => {
+    onEvent('tripChangeEventHandler', async (data) => {
         if(data.component== 'TripFaqSetting'){
-            safeTripSave(save, useTrip, "TripFaqSetting", {...data, is_emitable:true});
+            await safeTripSave(save, useTrip, "TripFaqSetting", {...data, is_emitable:true});
         }
       });
 });
-onUnmounted(() => {
+onUnmounted(async () => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
-        safeTripSave(save, useTrip, "TripFaqSetting", {is_toster:false,is_emitable:false});
+        await safeTripSave(save, useTrip, "TripFaqSetting", {is_toster:false,is_emitable:false});
     }
-    useTrip.$resetLoading()
 });
 
 // Delete modal state
@@ -363,6 +362,15 @@ const faqToGlobal = async (faq: any, index: number) => {
 
 </script>
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader
+        :data-loading="tripCheckerStack.data_loading"
+        :draft-loading="tripCheckerStack.draft_loading"
+        :save-loading="tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <div>
         <div class="space-y-6">
             <!-- field -->

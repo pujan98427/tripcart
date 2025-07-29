@@ -21,6 +21,7 @@ import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 import YoutubeSvg from "@/svgs/YoutubeSvg.vue";
 import moment from "moment";
 import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
+import TripLoader from "@/components/TripLoader.vue";
 
 const useAuth = useAuthStore();
 
@@ -56,19 +57,18 @@ onMounted(async () => {
         await fetchTripRooms(tripSlug);
     }
 
-    onEvent("tripChangeEventHandler", (data) => {
+    onEvent("tripChangeEventHandler", async (data) => {
         if (data.component == "TripRoomSetting") {
-            safeTripSave(update, tripStore, "TripRoomSetting", data);
+            await safeTripSave(update, tripStore, "TripRoomSetting", data);
         }
     });
 });
 
-onUnmounted(() => {
+onUnmounted(async () => {
     offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        safeTripSave(update, tripStore, "TripRoomSetting", { is_toster: false });
+        await safeTripSave(update, tripStore, "TripRoomSetting", { is_toster: false });
     }
-    tripStore.$resetLoading();
 });
 
 const getCurrencies = async () => {
@@ -122,7 +122,6 @@ const fetchGlobalRoomSettings = async () => {
 };
 
 async function update(is_toaster = true) {
-    if (loading.value) return;
     try {
         const response = await updateTripRoomSetting(
             tripSlug,
@@ -139,12 +138,19 @@ async function update(is_toaster = true) {
                 toast.error("Unable to save room setting");
             }
         }
-    } finally {
-        tripStore.$resetLoading();
     }
 }
 </script>
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader
+        :data-loading="tripCheckerStack.data_loading"
+        :draft-loading="tripCheckerStack.draft_loading"
+        :save-loading="tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <div class="relative">
         <div class="flex items-center justify-between">
             <h2 class="text-3xl text-base-90">Accommodation</h2>
