@@ -48,7 +48,6 @@ const packageStore = usePackageStore();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const currency = ref("");
-const isDataLoading = ref(false);
 const showDeleteModal = ref(false);
 const currentIndex = ref(null);
 const deleteId = ref(null);
@@ -851,7 +850,6 @@ function removeBlockDateFromList(index: string | number) {
  * Fetch block dates
  */
 async function fetchBlockDates() {
-    isDataLoading.value = true;
     try {
         const response = await getBlockDates(generalTrip.value.slug);
         if (response) {
@@ -859,9 +857,7 @@ async function fetchBlockDates() {
         }
     } catch (e) {
         toast.error("Error fetching block dates");
-    } finally {
-        isDataLoading.value = false;
-    }
+    } 
 }
 
 /**
@@ -885,7 +881,6 @@ async function saveBlockDates() {
  * Confirm delete
  */
 async function confirmDelete() {
-    isDataLoading.value = true;
     // Delete the unsaved block date as the identifier is null
     if (!deleteId.value) {
         blockDates.value = blockDates.value.filter(
@@ -893,7 +888,6 @@ async function confirmDelete() {
         );
         deleteId.value = null;
         showDeleteModal.value = false;
-        isDataLoading.value = false;
         toast.success("Block date deleted successfully");
         return;
     }
@@ -910,7 +904,6 @@ async function confirmDelete() {
     } finally {
         showDeleteModal.value = false;
         deleteId.value = null;
-        isDataLoading.value = false;
     }
 }
 const dayNight = ref([
@@ -1939,12 +1932,8 @@ const dayNight = ref([
                             />
                         </div>
                     </div>
-                    <template v-if="isDataLoading">
-                        <div class="mt-5">
-                            <ArticleLoader :editor="true" />
-                        </div>
-                    </template>
-                    <template v-else>
+               
+                    <template >
                         <div class="space-y-6 mt-5">
                             <div
                                 class="flex items-start gap-4"

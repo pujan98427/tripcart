@@ -4,11 +4,13 @@
  */
 export const withDataLoading = async (fetchFunction, tripStore) => {
     tripStore.tripCheckerStack.data_loading = true;
+    document.body.style.overflow = 'hidden';
     try {
         const result = await fetchFunction();
         return result;
     } finally {
         tripStore.tripCheckerStack.data_loading = false;
+        document.body.style.overflow = 'auto';
     }
 };
 
@@ -29,12 +31,14 @@ export const safeTripSave = async (saveFunction, tripStore, componentName, data 
     if (isTripDataReady(tripStore)) {
         // Set save loading state
         tripStore.tripCheckerStack.save_loading = true;
+        document.body.style.overflow = 'hidden';
         try {
             const result = await saveFunction({ ...data, is_toster: true });
             return result;
         } finally {
             // Reset loading state
             tripStore.tripCheckerStack.save_loading = false;
+            document.body.style.overflow = 'auto';
         }
     } else {
         console.warn(`Skipping save for ${componentName} - data not ready`);

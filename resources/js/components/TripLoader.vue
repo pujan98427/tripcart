@@ -1,10 +1,10 @@
 <template>
     <!-- Full screen overlay loader for critical operations -->
-    <div v-if="showOverlay && (dataLoading || draftLoading || saveLoading)"
-         class="fixed inset-0 bg-white pl-[282px] pt-32 flex items-center justify-center z-50">
-        <div class="min-h-screen bg-background  w-full max-w-[1139px] p-8 pr-16 laptop-md:pr-20 mx-auto">
+    <div   v-if="showOverlay && (dataLoading || draftLoading || saveLoading)"
+         class="fixed inset-0 h-full w-full bg-white pl-[282px] pt-20  z-[999]">
+        <div class=" bg-background bg-white  w-full max-w-[1139px] p-8 pr-16 laptop-md:pr-20 mx-auto">
             <!-- Header -->
-            <form class="space-y-8">
+            <form class="space-y-8 ">
                 <!-- Tour Name Field -->
                 <div class="flex flex-col md:flex-row gap-4 items-start">
                     <div class="md:basis-[200px]">
