@@ -11,11 +11,35 @@ return [
     |
     */
     'allowed_events' => [
-        'booking.created',
-        'booking.updated',
-        'form.submitted',
-        'payment.completed',
-        'payment.updated',
+        'booking' => [
+            'title' => 'Booking Events',
+            'events' => [
+                ['title' => 'Booking Created', 'event' => 'booking.created'],
+                ['title' => 'Booking Updated', 'event' => 'booking.updated'],
+            ],
+        ],
+        'customer' => [
+            'title' => 'Customer Events',
+            'events' => [
+                ['title' => 'Customer Created', 'event' => 'customer.created'],
+                ['title' => 'Customer Updated', 'event' => 'customer.updated'],
+            ],
+        ],
+        'payment' => [
+            'title' => 'Payment Events',
+            'events' => [
+                ['title' => 'Payment Created', 'event' => 'payment.created'],
+                ['title' => 'Payment Updated', 'event' => 'payment.updated'],
+                ['title' => 'Payment Cancelled', 'event' => 'payment.cancelled'],
+                ['title' => 'Payment Completed', 'event' => 'payment.completed'],
+            ],
+        ],
+        'form' => [
+            'title' => 'Form Events',
+            'events' => [
+                ['title' => 'Form Submitted', 'event' => 'form.submitted'],
+            ],
+        ],
     ],
 
     /*

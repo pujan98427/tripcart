@@ -26,3 +26,16 @@ if (! function_exists('dispatch_webhook_event')) {
             });
     }
 }
+
+
+if (! function_exists('allowed_webhook_events')) {
+    function allowed_webhook_events(): array
+    {
+        return collect(config('webhooks.allowed_events'))
+            ->flatMap(function ($eventGroup) {
+                return collect($eventGroup['events'])->pluck('event');
+            })
+            ->values()
+            ->toArray();
+    }
+}
