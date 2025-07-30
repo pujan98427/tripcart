@@ -9,6 +9,7 @@ use App\Http\Middleware\ExcludeVueRoutes;
 use App\Http\Middleware\GuestSession;
 use App\Http\Middleware\LoginProtector;
 use App\Http\Middleware\SeenTimeRequest;
+use App\Http\Middleware\VerifyWebhookSignature;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
 class Kernel extends HttpKernel
@@ -81,5 +82,6 @@ class Kernel extends HttpKernel
         'seen-time' => SeenTimeRequest::class,
         'active.user' => EnsureUserIsActive::class,
         'auth.api' => CheckApiKey::class,
+        'verify.webhook' => VerifyWebhookSignature::class,
     ];
 }
