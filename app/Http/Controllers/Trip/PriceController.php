@@ -116,6 +116,13 @@ class PriceController extends Controller
                 ->first();
             $categoryArray = $categories->mapWithKeys(fn($category) => [$category->slug => $category->id])->all();
 
+            // Get current categories from request to identify removed ones
+            $requestCategorySlugs = collect($request->pricing)->pluck('for')->toArray();
+            $requestCategoryIds = array_intersect_key($categoryArray, array_flip($requestCategorySlugs));
+
+            // Delete prices and related data for removed categories before bulk delete
+            $this->deleteRemovedCategoryPrices($trip, array_values($requestCategoryIds));
+
             // Bulk delete existing prices and group discounts
             $this->packageService->bulkDeleteExistingData($trip);
 
@@ -123,7 +130,7 @@ class PriceController extends Controller
             $trip->packages()->delete();
 
             // Process prices in chunks
-            foreach ($request->pricing as $key => $price) {
+            foreach ($request->pricing as $price) {
                 // Validate category and pricing
                 if (!array_key_exists($price['for'], $categoryArray)) {
                     continue;
@@ -147,13 +154,17 @@ class PriceController extends Controller
                 $this->packageService->ensureTripHasDate($trip);
 
                 // Create trip date prices
-                $tripDates = TripDate::where('trip_id', $trip->id)->get();
+                $tripDates = TripDate::with('prices')
+                    ->where('trip_id', $trip->id)
+                    ->get();
+
                 foreach ($tripDates as $tripDate) {
-                    $existingPrice = TripDatePrice::where('trip_date_id', $tripDate->id)
+                    $categoryPrice = $tripDate->prices
                         ->where('trip_price_category_id', $categoryArray[$price['for']])
                         ->first();
 
-                    if (!$existingPrice) {
+                    // Create TripDatePrice if it doesn't exist for this category
+                    if (!$categoryPrice) {
                         TripDatePrice::create([
                             'trip_date_id' => $tripDate->id,
                             'trip_price_category_id' => $categoryArray[$price['for']],
@@ -195,7 +206,6 @@ class PriceController extends Controller
                 }
             }
 
-
             $tripUpdateData = [
                 'is_published' => $request->has('is_published') ? booleanValToNum($request->is_published) : $trip->is_published,
                 'deposit_type' => $request->deposit_type,
@@ -204,10 +214,10 @@ class PriceController extends Controller
                 'primary_trip_price_category_id' => $tripPriceCategory->id
             ];
 
-            if($request->has('is_deposit_amount_enabled')){
+            if ($request->has('is_deposit_amount_enabled')) {
                 $tripUpdateData['is_deposit_amount_enabled'] = booleanValToNum($request->is_deposit_amount_enabled);
             }
-            if($request->has('published_on') && $request->published_on){
+            if ($request->has('published_on') && $request->published_on) {
                 $tripUpdateData['published_on'] = $request->published_on;
             }
 
@@ -226,9 +236,49 @@ class PriceController extends Controller
         return ApiResponse::created('Tour price and discount created');
     }
 
+    /**
+     * Delete TripPrice, TripDatePrice records and their group discounts for categories that are no longer in the request
+     */
+    private function deleteRemovedCategoryPrices(Trip $trip, array $keepCategoryIds): void
+    {
+        // Get TripPrice IDs for categories that should be removed
+//        $tripPriceIdsToDelete = $trip->prices()
+//            ->whereNotIn('trip_price_category_id', $keepCategoryIds)
+//            ->pluck('id')
+//            ->toArray();
+//
+//        if (!empty($tripPriceIdsToDelete)) {
+//            // Delete group discounts for the prices being removed
+//            TripGroupDiscount::where('discountable_type', TripPrice::class)
+//                ->whereIn('discountable_id', $tripPriceIdsToDelete)
+//                ->delete();
+//
+//            // Delete the trip prices themselves
+//            TripPrice::whereIn('id', $tripPriceIdsToDelete)->delete();
+//        }
 
+        // Get all trip dates for this trip
+        $tripDateIds = $trip->dates()->pluck('id')->toArray();
 
-// Extract trip date price preparation logic
+        if (!empty($tripDateIds)) {
+            $tripDatePriceIdsToDelete = TripDatePrice::whereIn('trip_date_id', $tripDateIds)
+                ->whereNotIn('trip_price_category_id', $keepCategoryIds)
+                ->pluck('id')
+                ->toArray();
+
+            // Delete group discounts for the date prices being removed
+            TripGroupDiscount::where('discountable_type', TripDatePrice::class)
+                ->whereIn('discountable_id', $tripDatePriceIdsToDelete)
+                ->delete();
+
+            // Delete TripDatePrice records for categories not in the request
+            TripDatePrice::whereIn('trip_date_id', $tripDateIds)
+                ->whereNotIn('trip_price_category_id', $keepCategoryIds)
+                ->delete();
+        }
+    }
+
+    // Extract trip date price preparation logic
     private function prepareTripDatePrices(
         Trip $trip,
         array $categoryArray,
@@ -258,7 +308,7 @@ class PriceController extends Controller
         }
     }
 
-// Extract group discount preparation logic
+    // Extract group discount preparation logic
     private function prepareGroupDiscounts(
         array $categoryArray,
         array $price,
@@ -266,8 +316,10 @@ class PriceController extends Controller
     ): void {
         if ($price['groupDiscountEnabled']) {
             $categoryId = $categoryArray[$price['for']];
-            if (count($price['discounts']) > 0 &&
-                $price['groupDiscountType'] === GroupDiscountType::GROUP_RANGE_DISCOUNT->value) {
+            if (
+                count($price['discounts']) > 0 &&
+                $price['groupDiscountType'] === GroupDiscountType::GROUP_RANGE_DISCOUNT->value
+            ) {
                 foreach ($price['discounts'] as $discount) {
                     $groupDiscounts[$categoryId][] = [
                         'min_person' => $discount['min'],
@@ -277,8 +329,10 @@ class PriceController extends Controller
                 }
             }
 
-            if (count($price['groupSizeDiscounts']) > 0 &&
-                $price['groupDiscountType'] === GroupDiscountType::GROUP_SIZE_DISCOUNT->value) {
+            if (
+                count($price['groupSizeDiscounts']) > 0 &&
+                $price['groupDiscountType'] === GroupDiscountType::GROUP_SIZE_DISCOUNT->value
+            ) {
                 foreach ($price['groupSizeDiscounts'] as $discount) {
                     $groupDiscounts[$categoryId][] = [
                         'group_name' => $discount['group_name'],
