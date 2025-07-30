@@ -371,4 +371,101 @@ option[disabled]:not([value="null"]) {
 }
 .custom-transition {
     transition: all 0.3s cubic-bezier(0.5, 0, 0, 1.25), opacity 0.15s ease-out;
-  }
+}
+
+.accordion-block--edit{
+    @apply border border-base-20 rounded-lg p-[22px] grid grid-flow-row;
+}
+
+.accordion-block--edit .accordion-item {
+    @apply border border-base-30 rounded-lg px-[22px] py-4 bg-[#F9FAFB] mb-4;
+}
+
+.accordion-add-btn {
+    @apply row-[9999] flex justify-center items-center gap-2 rounded p-3 text-xs border font-semibold text-white bg-primary-100 border-primary-100 shadow-1 w-full hover:brightness-110 transition-all duration-300 ease-in-out;
+}
+
+.accordion-remove-btn {
+    @apply block ml-auto text-alert-red hover:text-alert-red/90;
+}
+
+.accordion-label {
+    @apply font-semibold text-xs block;
+}
+.accordion-label--content {
+    @apply mb-1.5;
+}
+.accordion-block--edit {
+    @apply my-2
+}
+.accordion-block--edit :is(.accordion-title, .accordion-content) {
+    @apply bg-white rounded px-3 py-1 mb-0;
+}
+
+.accordion-block--edit .accordion-title {
+    @apply mb-0 min-h-fit;
+}
+
+.accordion-block--edit .accordion-title {
+    @apply font-normal text-base pb-1.5 pt-1.5;
+}
+.accordion-block--edit .accordion-content {
+    @apply min-h-28;
+}
+
+.accordion-title {
+    @apply relative;
+}
+
+.accordion-title svg{
+    @apply flex-shrink-0;
+}
+.accordion-title-wrapper {
+    @apply mb-4;
+}
+
+.accordion-title-flex {
+    @apply flex flex-col md:flex-row justify-between items-stretch my-2 gap-2 ;
+}
+.accordion-title-controls {
+    @apply h-full h-11;
+}
+.accordion-heading-selector {
+    @apply px-3 py-1 h-full text-sm border border-base-30 rounded bg-white text-base-80 font-medium min-w-[136px];
+}
+
+.accordion-block--read-only .accordion-title :is(h2, h3, h4, h5, h6) {
+    @apply text-base font-medium !important;
+}
+
+.accordion-block--read-only .accordion-item {
+    @apply border border-base-30 rounded-lg;
+
+    & + .accordion-item {
+        @apply mt-3;
+    }
+}
+.accordion-block--read-only .accordion-content {
+    @apply pb-4 px-4;
+}
+.accordion-block--read-only .accordion-title {
+    @apply cursor-pointer p-4 flex items-center justify-between gap-2 flex-row-reverse;
+
+    svg {
+        @apply rotate-0;
+    }
+
+    &:hover >* {
+        @apply transition-all duration-300 ease-in-out text-primary-100 !important ;
+    }
+}
+
+.accordion-block--read-only .accordion-item[open] {
+    .accordion-title > * {
+        @apply text-primary-100 !important;
+    }
+
+    .accordion-title > svg {
+        @apply rotate-180 ;
+    }
+}

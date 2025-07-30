@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\CacheService\TripCacheService;
 use App\Enums\GroupDiscountType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\DateStoreRequest;
@@ -69,9 +70,11 @@ class DateController extends Controller
             if (!$trip) {
                 return ApiResponse::error([], 'Trip not found');
             }
-            updatePublishedOn($request->has('published_on') ? $request->published_on : '', $trip->id);
             // Update trip publication status and buffer time
-            $trip->fill(['is_published' => booleanValToNum($request->is_published)]);
+            $trip->fill([
+                'is_published' => $request->has('is_published') ? booleanValToNum($request->is_published) : $trip->is_published,
+                'published_on' => $request->has('published_on') && $request->published_on ? $request->published_on : $trip->published_on
+            ]);
             $trip->buffer_time = json_encode([
                 'time' => $request->bufferTime,
                 'duration' => $request->bufferDuration
@@ -183,6 +186,9 @@ class DateController extends Controller
                 );
             }
             DB::commit();
+            if (!$trip->wasChanged()) {
+                app(TripCacheService::class)->updateCache($trip);
+            }
             return response()->json(['dates' => DateResource::collection($trip->dates), 'message' => 'Created successfully']);
         } catch (\Exception $e) {
             DB::rollBack();

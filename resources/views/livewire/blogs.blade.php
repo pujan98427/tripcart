@@ -136,7 +136,7 @@
                                     class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] group"
                                     aria-label="link"
                                 >
-                                    {{ $translations["Read More"] }}
+                                    {{ translation('read-more') }}
                                     <span
                                         class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1"
                                     >

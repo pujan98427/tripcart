@@ -10,7 +10,6 @@ use App\Models\Agency;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
 use App\Models\Post;
-use App\Models\Translation;
 use App\Services\Redis\Client\RedisService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
@@ -46,11 +45,6 @@ class PostController extends Controller
         $seo                 = $agency->seo ?? $agency->user->seo;
         $home_page_url       = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $translations        = $this->redisService->get('translations');
-        if (empty($translations)) {
-            $this->translationService->setCache($agency);
-            $translations = $this->redisService->get('translations');
-        }
         $breadcrumbs         = [
             [
                 'url'   => $home_page_url,
@@ -58,7 +52,7 @@ class PostController extends Controller
             ],
             [
                 'url'   => null,
-                'label' => $translations['Blog'] ?? 'Blog',
+                'label' => translation('Blog') ?? 'Blog',
             ],
         ];
 
@@ -82,8 +76,8 @@ class PostController extends Controller
             $posts = $this->redisService->get('posts_'.($request->page ?? 1));
         } else {
             $paginated_posts = $paginatedCachedPosts;
-            $posts = collect($posts);
         }
+        $posts = collect($posts);
 
         $seoMataHeaders = $this->seoMetaHeaders();
         

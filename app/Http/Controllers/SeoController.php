@@ -39,29 +39,29 @@ class SeoController extends Controller
         if ($seo) {
             if($seo->trip != $request->trip){
                 BulkImportRedirectionService::addRedirectionForNewHost($seo->trip, $request->trip);
-                BulkImportRedirectionService::addNewRediretcion($seo->trip, $request->trip);
+                BulkImportRedirectionService::addNewRedirection($seo->trip, $request->trip);
                 $isSlugUpdated = true;
             }
             if($seo->destination != $request->destination){
                 BulkImportRedirectionService::addRedirectionForNewHost($seo->destination, $request->destination);
-                BulkImportRedirectionService::addNewRediretcion($seo->destination, $request->destination);
+                BulkImportRedirectionService::addNewRedirection($seo->destination, $request->destination);
                 $isSlugUpdated = true;
             }
             if($seo->activity != $request->activity){
                 BulkImportRedirectionService::addRedirectionForNewHost($seo->activity, $request->activity);
-                BulkImportRedirectionService::addNewRediretcion($seo->activity, $request->activity);
+                BulkImportRedirectionService::addNewRedirection($seo->activity, $request->activity);
                 $isSlugUpdated = true;
             }
             if($seo->post_category != $request->post_category){
-                BulkImportRedirectionService::addNewRediretcion($seo->post_category, $request->post_category);
+                BulkImportRedirectionService::addNewRedirection($seo->post_category, $request->post_category);
                 $isSlugUpdated = true;
             }
             if($seo->client_account != $request->client_account){
-                BulkImportRedirectionService::addNewRediretcion($seo->client_account, $request->client_account);
+                BulkImportRedirectionService::addNewRedirection($seo->client_account, $request->client_account);
                 $isSlugUpdated = true;
             }
             if($seo->post != $request->post){
-                BulkImportRedirectionService::addNewRediretcion($seo->post, $request->post);
+                BulkImportRedirectionService::addNewRedirection($seo->post, $request->post);
                 $isSlugUpdated = true;
             }
             // clear the cache of navigation if slug is updated

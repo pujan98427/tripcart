@@ -2,16 +2,16 @@
     $agency = agency();
 @endphp
 
-@if($agency)
+@if($agency && isset($agency->title) && $agency->title && !empty($agency->title))
     @php
         $currency_code = isset($currency_code) ? $currency_code : "";
         $countryCode = isset($agency->countryDetails) ? $agency->countryDetails->iso2 : "";
         $siteName = $creator = $agency ? $agency->title : env("APP_NAME", "Tripcart");
-        $generator = env("APP_NAME", "Tripcart");
+        $generator = $agency->title ?? env("APP_NAME", "Tripcart");
         // Determine robots meta tag
         $robots = "";
         $isRedirected = str_contains(request()->headers->get('referer'), 'author') && \Route::currentRouteName()=="agency.home";
-        if($isRedirected){
+        if(Str::contains(request()->path(), 'not-found') || Str::contains(request()->path(), 'login') || $isRedirected){
             $robots = "noindex, nofollow";
         }else{
             if (isset($seoMataHeaders)) {
@@ -298,7 +298,8 @@
                 }
             }
         </script>
-        @if (isset($faq_schemas))
+        @endif
+        @if (isset($faq_schemas) && $faq_schemas)
             <script type="application/ld+json">
                 {
                     "@context": "https://schema.org",
@@ -307,7 +308,6 @@
                 }
             </script>
         @endif
-    @endif
 
     <script type="application/ld+json">
         {

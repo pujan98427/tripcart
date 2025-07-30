@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class TripDate extends Model
 {
-    use HasFactory, Cacheable;
+    use HasFactory;
 
     protected $table = 'trip_dates';
 

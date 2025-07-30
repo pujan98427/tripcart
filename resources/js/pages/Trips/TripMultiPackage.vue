@@ -520,10 +520,10 @@ defineExpose({
                                 class="space-y-5 mt-5"
                             >
                                 <div
-                                    class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                    class="flex tablet-md:items-center flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
                                 >
                                     <div
-                                        class="basis-[280px] inline-flex items-center gap-1.5"
+                                        class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             class="text-sm font-medium text-base-100"
@@ -555,10 +555,10 @@ defineExpose({
                                     </div>
                                 </div>
                                 <div
-                                    class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                    class="flex tablet-md:items-center flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
                                 >
                                     <div
-                                        class="basis-[280px] inline-flex items-center gap-1.5"
+                                        class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             class="text-sm font-medium text-base-100"
@@ -587,10 +587,10 @@ defineExpose({
                                     </div>
                                 </div>
                                 <div
-                                    class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                    class="flex tablet-md:items-center flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
                                 >
                                     <div
-                                        class="basis-[280px] inline-flex items-center gap-1.5"
+                                        class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             class="text-sm font-medium text-base-100"
@@ -638,10 +638,10 @@ defineExpose({
                                     class="space-y-5 mt-5"
                                 >
                                     <div
-                                        class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                        class="flex tablet-md:items-center flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
                                     >
                                         <div
-                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                            class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 class="text-sm font-medium text-base-100"
@@ -681,10 +681,10 @@ defineExpose({
                                         </div>
                                     </div>
                                     <div
-                                        class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                        class="flex tablet-md:items-center flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
                                     >
                                         <div
-                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                            class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 class="text-sm font-medium text-base-100"
@@ -724,10 +724,10 @@ defineExpose({
                                         </div>
                                     </div>
                                     <div
-                                        class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                        class="flex tablet-md:items-center flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
                                     >
                                         <div
-                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                            class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 class="text-sm font-medium text-base-100"
@@ -784,7 +784,7 @@ defineExpose({
                                     </div>
                                     <!-- Group Discount -->
                                     <div
-                                        class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                        class="flex tablet-md:items-center flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"
                                     >
                                         <div class="basis-[280px]">
                                             <label
@@ -939,7 +939,7 @@ defineExpose({
                                 class="space-y-5 mt-5"
                             >
                                 <div
-                                    class="flex flex-col tablet-md:flex-row gap:4 md:gap-10"
+                                    class="flex flex-col tablet-md:flex-row gap-4 tablet-md:gap-10"
                                 >
                                     <div class="max-w-[320px] w-full">
                                         <div
@@ -1011,7 +1011,7 @@ defineExpose({
                                     </div>
                                     <div class="flex-1">
                                         <div
-                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                            class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 class="text-sm font-medium text-base-100"
@@ -1044,7 +1044,7 @@ defineExpose({
                                 </div>
                                 <div class="">
                                     <div
-                                        class="basis-[280px] inline-flex items-center gap-1.5"
+                                        class="tablet-md:basis-[280px] inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             class="text-sm font-medium text-base-100"

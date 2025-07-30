@@ -42,11 +42,6 @@ class AuthorController extends Controller
         $seo = $agency->seo ?? $agency->user->seo;
         $home_page_url = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $translations = $this->redisService->get('translations');
-        if (empty($translations)) {
-            $this->translationService->setCache($agency);
-            $translations = $this->redisService->get('translations');
-        }
         $breadcrumbs = [
             [
                 'url'   => $home_page_url,
@@ -54,7 +49,7 @@ class AuthorController extends Controller
             ],
             [
                 'url'   => route("agency.blog"),
-                'label' => $translations['Blog'] ?? 'Blog',
+                'label' => translation('Blog') ?? 'Blog',
             ],
             [
                 'url'   => "#",

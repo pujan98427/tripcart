@@ -37,17 +37,17 @@
                 </svg>
             </span>
             <h2 class="text-tc_5xl mt-6">
-                {{ $translations["Link Expired!"] }}
+                {{ translation('link-expired') }}
             </h2>
             <p class="mt-2">
-                {{ $translations["The link is no longer available for the payment. Please contact the website administrator."] }}
+                {{ translation('the-link-is-no-longer-available-for-the-payment-please-contact-the-website-administrator') }}
             </p>
             <a
                 href="{{ $home }}"
                 aria-label="link"
                 class="inline-flex text-tc_sm items-center font-semibold relative before:content-[''] before:absolute before:border-b before:w-full before:h-1 before:border-base-100 before:left-0 before:-bottom-1 hover:before:-bottom-1.5 before:block hover:text-[rgb(var(--primary-color-100))] hover:before:border-[rgb(var(--primary-color-100))] before:transition-all before:duration-300 before:ease-in-out mt-6"
             >
-                {{ $translations["Go back to home"] }}
+                {{ translation('go-back-to-home') }}
                 <span class="ml-1.5">
                     <svg
                         width="17"

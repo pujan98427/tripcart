@@ -60,7 +60,7 @@
                 wire:model="quantity"
                 type="number"
                 class="max-w-32 sm:max-w-none rounded sm:mt-4 shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] sm:w-full text-tc_xs text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] py-2.5 px-4 extra-service-quantity"
-                wire:change="updateQuantity"
+                wire:input.debounce.500ms="updateQuantity"
                 min="0"
                 max="100"
             />

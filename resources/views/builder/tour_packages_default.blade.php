@@ -86,7 +86,7 @@
                                 <span
                                     class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
                                 >
-                                    {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}% {{ $translations['Off'] }}
+                                    {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}% {{ translation('off') }}
                                 </span>
                             </div>
                         @endif
@@ -112,7 +112,6 @@
                                 :seoDestinationSlug="$seoDestinationSlug"
                                 :tripId="$trip->id"
                                 :class="'text-tc_sm'"
-                                :translations="$translations"
                                 :key="'destinations-' . $trip->destinations"
                             />
                             @endif
@@ -206,14 +205,14 @@
                                                 <span
                                                     class="text-[rgba(var(--base-color-50),1)] text-tc_xs block"
                                                 >
-                                                    {{ $translations['Duration'] }}:
+                                                    {{ translation('duration') }}:
                                                 </span>
                                                 @if($trip->type=='single day')
                                                     {{ $trip->hours?"$trip->hours hrs":"" }}
                                                     {{ $trip->minutes?"$trip->minutes min":"" }}
                                                 @else
                                                     {{ $trip->duration_value_day }}
-                                                    {{ $trip->duration_value_day > 1 ? $translations['Days'] : $translations['Day'] }}
+                                                    {{ $trip->duration_value_day > 1 ? translation('days') : translation('day') }}
                                                 @endif
                                             </span>
                                         </span>
@@ -247,7 +246,7 @@
                                                 <span
                                                     class="text-[rgba(var(--base-color-50),1)] text-tc_xs block"
                                                 >
-                                                    {{ $translations['Grade'] }}
+                                                    {{ translation('grade-1') }}
                                                 </span>
                                                 {{ $trip->difficultyLevel->title }}
                                             </span>

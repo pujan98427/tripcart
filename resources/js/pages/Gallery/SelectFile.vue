@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import Button from "@/components/Button.vue";
-import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
 import { useDebounceFn } from "@vueuse/core";
 import SearchField from "@/components/SearchField.vue";
@@ -10,6 +9,7 @@ import { Image } from "@/services/gallery/types.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import UploadForm from "@/pages/Gallery/UploadForm.vue";
 import UpdateImage from "@/pages/Gallery/UpdateImage.vue";
+import ValidationError from "@/components/ValidationError.vue";
 
 const props = defineProps({
     title: {
@@ -45,11 +45,28 @@ const insertingImage = ref(false);
 const imageId = ref(null);
 const selectedImage = ref<Image | null>(null);
 const clickedImage = ref(null);
-const galleryFormData = ref<Image | null>(<Image>{});
+const galleryFormData = ref<Image | null>(null);
 const galleryKey = ref(null);
+const validationMessage = ref("");
 const emit = defineEmits(["fileSelected"]);
 defineExpose({ openDialog });
-const selectedImageLength = computed(() => selectedImages.value.length);
+
+
+const validImage = computed(() => {
+    if (props.selectMultiple) {
+        // Check if any selected image has width > 2600
+        const hasInvalidImage = selectedImages.value.some(image => {
+            const width = parseInt(image.width);
+            return width > 2600;
+        });
+        return !hasInvalidImage;
+    } else {
+        // Check if single selected image has width > 2600
+        if (!selectedImage.value) return true;
+        const width = parseInt(selectedImage.value.width);
+        return width <= 2600;
+    }
+});
 
 function openDialog(key = null, selectedImagesIds = []) {
     imageModal.value = true;
@@ -69,17 +86,24 @@ async function closeModal() {
     galleryFormData.value = <Image>{};
     selectedImage.value = null;
     clickedImage.value = null;
+    validationMessage.value = "";
     document.body.classList.remove("overflow-hidden");
     imageModal.value = false;
 }
 
-function handleTabChange(event: any) {
+function handleTabChange(event) {
     galleryDirective.selectedOption = event.target.value;
 }
 
 async function selectThisImage() {
     insertingImage.value = true;
-    galleryFormData.value = <Image>{};
+    
+    // Check if images are valid before proceeding
+    if (!validImage.value) {
+        insertingImage.value = false;
+        return;
+    }
+    
     if (props.selectMultiple) {
         emit("fileSelected", selectedImages.value, galleryKey.value);
     } else {
@@ -90,7 +114,7 @@ async function selectThisImage() {
     await closeModal();
 }
 
-const toggleAttachmentDetail = async (image: Image) => {
+const toggleAttachmentDetail = async (image) => {
     galleryFormData.value = image;
     galleryDirective.attachmentDetail = true;
     const imageIds = image.id;
@@ -113,6 +137,7 @@ const toggleAttachmentDetail = async (image: Image) => {
 function imageUploadCallback(image) {
     selectedImages.value = [];
     selectedImage.value = null;
+    validationMessage.value = "";
     if (props.selectMultiple) {
         selectedImages.value.push(...image);
     } else {
@@ -120,7 +145,7 @@ function imageUploadCallback(image) {
     }
 }
 
-function checkSelected(id: number) {
+function checkSelected(id) {
     return selectedImages.value.some((element) => element.id === id);
 }
 
@@ -129,6 +154,34 @@ onMounted(() => {
 });
 
 watch(gallery_search, () => debounceFn(), { deep: true });
+
+// Clear validation message when images change
+watch([selectedImage, selectedImages], () => {
+    // Update validation message based on current selection
+    if (props.selectMultiple) {
+        const invalidImages = selectedImages.value.filter(image => {
+            const width = parseInt(image.width);
+            return width > 2600;
+        });
+        
+        if (invalidImages.length > 0) {
+            validationMessage.value = `${invalidImages.length} selected image(s) have width larger than 2600px. Please select smaller images.`;
+        } else {
+            validationMessage.value = "";
+        }
+    } else {
+        if (selectedImage.value) {
+            const width = parseInt(selectedImage.value.width);
+            if (width > 2600) {
+                validationMessage.value = "Selected image width is larger than 2600px. Please select a smaller image.";
+            } else {
+                validationMessage.value = "";
+            }
+        } else {
+            validationMessage.value = "";
+        }
+    }
+}, { deep: true });
 
 // debounce search
 const debounceFn = useDebounceFn(() => {
@@ -313,8 +366,12 @@ const debounceFn = useDebounceFn(() => {
                 />
             </div>
             <div
-                class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right border-t border-base-30 pr-16 z-10"
+                class="fixed w-full left-[25px] bottom-4  max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right border-t border-base-30 pr-16 z-10"
             >
+                <ValidationError class="absolute top-1/2 -translate-y-1/2 left-0 text-red-500 text-sm text-left px-6 max-w-[610px] !my-0"
+                        v-if="validationMessage"
+                        :errors="validationMessage.split('\n')"
+                    />
                 <span
                     class="mr-2"
                     v-if="selectMultiple && selectedImages.length > 0"
@@ -325,8 +382,8 @@ const debounceFn = useDebounceFn(() => {
                 >
                 <Button
                     v-if="!selectMultiple"
-                    :disabled="!selectedImage"
-                    classes="py-[7px] px-6 inline-flex"
+                    :disabled="!selectedImage || !validImage"
+                    classes="py-[7px] px-6 inline-flex "
                     @click.prevent="selectThisImage()"
                 >
                     <spinner-svg1
@@ -336,7 +393,7 @@ const debounceFn = useDebounceFn(() => {
                 </Button>
                 <Button
                     v-else
-                    :disabled="selectedImages.length <= 0"
+                    :disabled="selectedImages.length <= 0 || !validImage"
                     classes="py-[7px] px-6 inline-flex"
                     @click.prevent="selectThisImage()"
                 >
@@ -345,6 +402,7 @@ const debounceFn = useDebounceFn(() => {
                         v-if="insertingImage"
                     />Insert
                 </Button>
+
             </div>
         </Modal>
     </transition>
