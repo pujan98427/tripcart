@@ -17,4 +17,13 @@ class Webhook extends Model
         'is_active',
         'retry_count',
     ];
+
+    protected $casts = [
+        'events' => 'array',
+    ];
+
+    public function accessCredential()
+    {
+        return $this->belongsTo(AccessCredential::class);
+    }
 }

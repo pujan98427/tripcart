@@ -17,4 +17,13 @@ class WebhookLog extends Model
         'http_status',
         'response',
     ];
+    
+    protected $casts = [
+        'payload' => 'array',
+    ];
+
+    public function webhook()
+    {
+        return $this->belongsTo(Webhook::class);
+    }
 }

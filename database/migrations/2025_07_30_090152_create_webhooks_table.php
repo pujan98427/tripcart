@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('url');
-            $table->json('events');
+            $table->text('events');
             $table->foreignId('access_credential_id')->constrained('access_credentials')->onDelete('cascade');
             $table->boolean('is_active')->default(true);
             $table->unsignedTinyInteger('retry_count')->default(0);

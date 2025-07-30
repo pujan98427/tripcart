@@ -16,7 +16,7 @@ return new class extends Migration
             $table->uuid('event_id')->index();
             $table->foreignId('webhook_id')->constrained('webhooks')->onDelete('cascade');
             $table->string('event');
-            $table->json('payload');
+            $table->text('payload');
             $table->unsignedSmallInteger('http_status')->nullable();
             $table->text('response')->nullable();
             $table->timestamps();
