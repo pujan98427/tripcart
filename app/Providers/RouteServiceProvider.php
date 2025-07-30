@@ -42,9 +42,9 @@ class RouteServiceProvider extends ServiceProvider
         RateLimiter::for('api-key', function (Request $request) {
             $apiKey = $request->header('X-API-Key') ?? 'unknown';
         
-            return Limit::perHour(1000)->by($apiKey);
+            return Limit::perHour(config('webhooks.rate_limit'))->by($apiKey);
         });
-        
+
         $this->routes(function () {
             Route::middleware('web')->group(base_path('routes/webhooks.php'));
             Route::middleware('web')->group(base_path('routes/client.php'));
