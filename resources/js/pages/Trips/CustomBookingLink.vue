@@ -3,7 +3,7 @@ import Input from "@/components/Input.vue";
 import Subdued from "@/components/Subdued.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, onMounted, onUnmounted, watch } from 'vue';
 import { getCustomBookingLink, updateCustomBookingLink } from '@/services/trip';
 import { useRoute } from 'vue-router';
 import { useEventBus } from '@/eventBus';
@@ -42,14 +42,16 @@ const fetchBookingLink = async () => {
             const response = await getCustomBookingLink(route.params.slug as string);
             if (response.data.data) {
                 tripCustomBookingLink.value = response.data.data.enabled;
-                bookingLinkType.value = response.data.data.type;
-                bookingLink.value = response.data.data.link || '';
-                openInNewTab.value = response.data.data.open_in_new_tab ?? true;
-                htmlCode.value = response.data.data.html_code || '';
+                if(tripCustomBookingLink.value){
+                    bookingLinkType.value = response.data.data.type;
+                    bookingLink.value = response.data.data.link || '';
+                    openInNewTab.value = response.data.data.open_in_new_tab ?? true;
+                    htmlCode.value = response.data.data.html_code || '';
+                }
             }
         }, tripStore);
     } catch (error) {
-        console.error("Error fetching booking link:", error);
+            console.error("Error fetching booking link:", error);
     } finally {
         loading.value = false;
     }
@@ -82,13 +84,14 @@ const save = async (payload: any = {}): Promise<void> => {
             emitEvent('tripSavedEventHandler');
         }
     } catch (error: any) {
-        toast.error(error.response?.data?.message || "Unable to save booking link settings");
+        if(tripCustomBookingLink.value){
+            toast.error(error.response?.data?.message || "Unable to save booking link settings");
+        }
     }
 };
 
 onMounted(() => {
     fetchBookingLink();
-
     onEvent('tripChangeEventHandler', async (data) => {
         if (data.component === 'CustomBookingLink') {
             await safeTripSave(save, tripStore, "CustomBookingLink", { ...data, is_emitable: true });
@@ -104,12 +107,20 @@ onUnmounted(async () => {
 });
 
 // Watch for changes and emit events
-const handleInputChange = () => {
-    emitEvent('tripChangeEventHandler', {
-        component: 'CustomBookingLink',
-        is_updated: true
-    });
-};
+// const handleInputChange = () => {
+//     emitEvent('tripChangeEventHandler', {
+//         component: 'CustomBookingLink',
+//         is_updated: true
+//     });
+// };
+
+watch(
+    tripCustomBookingLink,
+    () => {
+        emitEvent("trip-detail-event-handler",{type:"custom-booking-link", tripCustomBookingLink: tripCustomBookingLink.value});
+    },
+    { deep: true },
+);
 </script>
 <template>
     <!-- Trip Loader Component -->
@@ -139,7 +150,7 @@ const handleInputChange = () => {
             <TableLoader />
         </div>
   
-        <form v-else @change="handleInputChange" class="mt-6 space-y-6" >
+        <form v-else  class="mt-6 space-y-6" >
             <div  class="flex flex-col sm:flex-row gap-4 relative">
                 <div class="sm:basis-[248px] inline-flex items-center gap-1.5">
                     <label
