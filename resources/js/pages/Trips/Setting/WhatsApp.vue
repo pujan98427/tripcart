@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import Input from "@/components/Input.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import ValidationError from "@/components/ValidationError.vue";
@@ -29,6 +29,11 @@ const emit = defineEmits(["update:modelValue", "update:whatsAppInfo"]);
 
 const selectedImage = ref(props.whatsAppInfo.photo);
 const agentImage = ref(null);
+
+// Watch for changes in props.whatsAppInfo.photo and update selectedImage accordingly
+watch(() => props.whatsAppInfo.photo, (newPhoto) => {
+    selectedImage.value = newPhoto;
+}, { immediate: true });
 
 function selectAgentPhoto(image) {
     selectedImage.value = image;
