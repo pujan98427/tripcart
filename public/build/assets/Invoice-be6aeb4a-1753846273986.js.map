@@ -1,1 +1,0 @@
-{"version":3,"file":"Invoice-be6aeb4a-1753846273986.js","sources":["../../../resources/js/pages/CustomPayment/Invoice.vue"],"sourcesContent":["<script setup lang=\"ts\">\n\n</script>\n\n<template>\n    <h1>Booking Invoice</h1>\n</template>\n"],"names":["_sfc_render","_ctx","_cache"],"mappings":"qLAKI,SAAAA,EAAAC,EAAAC,EAAA"}
