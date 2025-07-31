@@ -136,14 +136,14 @@
                 @if($previous_post)
                     <div class=" flex-1 prev-post">
 
-                        <a href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
+                        <a href="{{ route("page.show", ["any" => $previous_post->slug]) }}"
                             aria-label="link"
                             class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded py-2 px-3.5 inline-flex items-center gap-2 btn">
                             <x-svgs.ArrowLeftSvg />
                             {{ translation('previous') }}
                         </a>
 
-                            <a aria-label="link" class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg max-w-[356px] mt-6 block title" href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
+                            <a aria-label="link" class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg max-w-[356px] mt-6 block title" href="{{ route("page.show", ["any" => $previous_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $previous_post->title }}
                             </a>
@@ -152,7 +152,7 @@
                 @endif
                 @if($next_post)
                     <div class="text-right flex-1 next-post">
-                        <a href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
+                        <a href="{{ route("page.show", ["any" => $next_post->slug]) }}"
                             aria-label="link"
                             class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded py-2 px-3.5 inline-flex items-center gap-2 ml-auto btn">
                             {{ translation('next') }}
@@ -162,7 +162,7 @@
                         </a>
 
 
-                            <a aria-label="link" class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg  max-w-[356px] mt-6 ml-auto block title" href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
+                            <a aria-label="link" class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg  max-w-[356px] mt-6 ml-auto block title" href="{{ route("page.show", ["any" => $next_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $next_post->title}}
                             </a>
@@ -267,7 +267,7 @@
                     <div class="md:max-w-[32.1%] w-full ">
                         <figure class="aspect-[4/3] post-thumbnail">
                             <a
-                                href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                href="{{ route("page.show", ["any" => $post->slug]) }}/"
                                 aria-label="link"
                             >
                                 @if ($post->featured_image)
@@ -309,7 +309,7 @@
                             </div>
                             <h3 class="text-tc_lg mt-4 break-words post-title">
                                 <a
-                                    href="{{ route("page.show", ["slug" => $post->slug])}}/"
+                                    href="{{ route("page.show", ["any" => $post->slug])}}/"
                                     aria-label="link"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                 >
@@ -318,7 +318,7 @@
                             </h3>
 
                             <a
-                                href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                href="{{ route("page.show", ["any" => $post->slug]) }}/"
                                 aria-label="link"
                                 class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] group post-btn"
                             >
