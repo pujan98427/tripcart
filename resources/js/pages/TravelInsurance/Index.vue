@@ -15,6 +15,8 @@ import { onMounted } from "vue";
 import { usePackageStore } from "@/store/usePackageStore";
 import { useAuthStore } from "@/store/useAuthStore";
 import { ref } from "vue";
+import Button from "@/components/Button.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
 
 interface InsurancePlan {
     id: number;
@@ -357,7 +359,7 @@ onMounted(async () => {
                                     Add Your Travel Insurance Plan
                                 </h2>
                             </div>
-                            <div class="px-2.5 py-4">
+                            <div class="px-2.5 pt-4 pb-2.5">
                                 <div class="rounded-lg bg-base-20 py-3">
                                     <div class="flex justify-between items-center">
                                         <div class="flex-1 min-w-0 flex items-center gap-1.5 px-6">
@@ -385,14 +387,22 @@ onMounted(async () => {
                                         </div>
                                     </div>
                                 </div>
-                                <div class="py-3" v-for="plan in insurancePlans" :key="plan.id">
-                                    <InsurancePlan
-                                        :currency="packageStore.currency"
-                                        :plan="plan"
-                                        @delete="handleDeletePlan(plan.id)"
-                                        @duplicate="handleDuplicatePlan(plan.id)"
-                                    />
+                                <div class="space-y-6 mt-3">
+                                    <template v-for="plan in insurancePlans" :key="plan.id">
+                                        <InsurancePlan
+                                            :currency="packageStore.currency"
+                                            :plan="plan"
+                                            @delete="handleDeletePlan(plan.id)"
+                                            @duplicate="handleDuplicatePlan(plan.id)"
+                                        />
+                                    </template>
                                 </div>
+                                <Button :outline="true" classes="gap-2 inline-flex mt-6">
+                                    <span class="inline-flex">
+                                        <AddSvg />
+                                    </span>
+                                    Add New Insurance Plan
+                                </Button>
                             </div>
                         </div>
                     </div>

@@ -20,12 +20,14 @@ const emit = defineEmits<{
     (e: "delete"): void
     (e: "duplicate"): void
 }>();
+
+const togglePlanDetails = ref(false);
 const pricingType = ref("fixed");
 
 </script>
 
 <template>
-    <div>
+    <div class="space-y-3">
         <div class="flex justify-between items-center">
             <div class="flex-1 min-w-0 flex items-center gap-1.5 pr-6">
                 <Input class="w-full" placeholder="Title" type="string" v-model="plan.title" />
@@ -46,7 +48,9 @@ const pricingType = ref("fixed");
             </div>
             <div class="flex-shrink-0 max-w-[132px] w-full text-center px-5">
                 <div class="flex items-center gap-4">
-                    <button class="relative group text-base-50 hover:text-primary-100 cursor-pointer">
+                    <button class="relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                        :class="{ 'text-primary-100': togglePlanDetails }"
+                        @click="togglePlanDetails = !togglePlanDetails">
                         <EditSvg />
                         <span
                             class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition">
@@ -78,5 +82,12 @@ const pricingType = ref("fixed");
                 </div>
             </div>
         </div>
+        <template v-if="togglePlanDetails">
+            <div class="p-6 bg-base-10 rounded-lg">
+                <div class="flex items-center gap-2">
+                    <span class="text-base-70 text-sm font-medium">Description</span>
+                </div>
+            </div>
+        </template>
     </div>
 </template>
