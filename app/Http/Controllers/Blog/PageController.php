@@ -76,16 +76,20 @@ class PageController extends Controller
             ->where('agency_id', userAgency('id'))
             ->first();
 
-        $parentSlugs = PageService::getSlugFromParents($page);
-        $parentSlug = collect($parentSlugs)->map(function($parent){
-            return is_object($parent) ? $parent->slug : (is_array($parent) ? $parent['slug'] : null);
-        })->filter()->implode('/');
+        $parentSlug = null;
+        if ($page->parent_id) {
+            $parentSlug = $page->parent->slug ?? null;
+            $parentSlugs = PageService::getSlugFromParents($page);
+            $parentSlug = collect($parentSlugs)->map(function($parent){
+                return is_object($parent) ? $parent->slug : (is_array($parent) ? $parent['slug'] : null);
+            })->filter()->implode('/');
+        }
         
 
         $page->description = $customFormService->decodeDescription(data_get($page, 'description'));
         return ApiResponse::success([
-            'page'       => new PageResource($page),
-            'parentSlug' => $parentSlug && !empty($parentSlug) ? $parentSlug : null,
+            'page'       => new PageResource($page, $parentSlug),
+            'parentSlug' => $parentSlug ?? null,
         ]);
     }
 

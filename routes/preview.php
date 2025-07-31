@@ -16,7 +16,10 @@ Route::group(['middleware' => ['guest.auth'], 'prefix' => 'preview', 'as' => 'pr
         $seo = Seo::filterByAgency()->first();
         $seoTrip = data_get($seo, 'trip');
         Route::get("/$seoTrip/{slug}", [TripFrontController::class, 'tripDetail'])->name('trip.detail');
-        Route::get('/{slug}', [PageController::class, 'show'])->name('page.show');
-        Route::get("/{parentSlug}/{slug}", [PageController::class, 'show'])->name('page.detail');
+        // TODO:: after verification, remove this commented code
+
+        // Route::get('/{slug}', [PageController::class, 'show'])->name('page.show');
+        // Route::get("/{parentSlug}/{slug}", [PageController::class, 'show'])->name('page.detail');
+        Route::get('/{any}', [PageController::class, 'show'])->where('any', '.*')->name('page.show');
     }
 });

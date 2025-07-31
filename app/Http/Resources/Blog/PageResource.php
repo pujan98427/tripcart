@@ -15,13 +15,11 @@ class PageResource extends JsonResource
      *
      * @return array<string, mixed>
      */
-    public function toArray(Request $request): array
+    public function toArray(Request $request, $parentSlug = null): array
     {
         $firstGallery = $this->galleries()->first();
 
-
-        $parentSlug = null;
-        if($this->parent_id){
+        if(!$parentSlug && $this->parent_id){
             $parentSlugs = PageService::getSlugFromParents($this->resource);
             $parentSlug = collect($parentSlugs)->map(function ($parent) {
                 return is_object($parent) ? $parent->slug : (is_array($parent) ? $parent['slug'] : null);
