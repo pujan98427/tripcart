@@ -11,6 +11,7 @@ use App\Models\AgencyNavigationMenu;
 use App\Models\BlogPage;
 use App\Models\Galleryable;
 use App\Response\ApiResponse;
+use App\Services\BlogPage\PageService;
 use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
@@ -75,10 +76,16 @@ class PageController extends Controller
             ->where('agency_id', userAgency('id'))
             ->first();
 
+        $parentSlugs = PageService::getSlugFromParents($page);
+        $parentSlug = collect($parentSlugs)->map(function($parent){
+            return is_object($parent) ? $parent->slug : (is_array($parent) ? $parent['slug'] : null);
+        })->filter()->implode('/');
+        
+
         $page->description = $customFormService->decodeDescription(data_get($page, 'description'));
         return ApiResponse::success([
             'page'       => new PageResource($page),
-            'parentSlug' => $page->parent?->slug,
+            'parentSlug' => $parentSlug && !empty($parentSlug) ? $parentSlug : null,
         ]);
     }
 
@@ -193,7 +200,16 @@ class PageController extends Controller
         $pagesQuery = BlogPage::query()
             ->select(['id', 'title as label', 'slug'])
             ->where('agency_id', userAgency('id'))
-            ->whereNull('parent_id')
+            ->where(function($query) use ($request) {
+                $query->whereNull('parent_id');
+                if (!empty($request['slug'])) {
+                    $blogPage = BlogPage::query()
+                        ->where('agency_id', userAgency('id'))
+                        ->where('slug', $request['slug'])
+                        ->first();
+                    $query->orWhere('id', $blogPage->parent_id);
+                }
+            })
             ->whereStatus(true)
             ->latest();
 
