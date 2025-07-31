@@ -10,8 +10,37 @@ import Input from "@/components/Input.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
+import InsurancePlan from "./components/InsurancePlan.vue";
+import { onMounted } from "vue";
+import { usePackageStore } from "@/store/usePackageStore";
+import { useAuthStore } from "@/store/useAuthStore";
+import { ref } from "vue";
 
+interface InsurancePlan {
+    id: number;
+    title: string;
+    price: number;
+}
+
+const insurancePlans = ref<InsurancePlan[]>([
+    {id: 1, title: "Travel Insurance", price: 100},
+    {id: 2, title: "Travel Insurance", price: 250},
+]);
 const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
+const packageStore = usePackageStore();
+const useAuth = useAuthStore();
+
+function handleDeletePlan(id: number) {
+    insurancePlans.value = insurancePlans.value.filter(plan => plan.id !== id);
+}
+
+function handleDuplicatePlan(id: number) {
+    console.log(id);
+}
+
+onMounted(async () => {
+    await packageStore.fetchCurrency(useAuth.user.currency);
+});
 </script>
 
 <template>
@@ -329,9 +358,9 @@ const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
                                 </h2>
                             </div>
                             <div class="px-2.5 py-4">
-                                <div class="rounded-lg bg-base-20 px-6 py-3">
+                                <div class="rounded-lg bg-base-20 py-3">
                                     <div class="flex justify-between items-center">
-                                        <div class="flex-1 min-w-0 flex items-center gap-1.5">
+                                        <div class="flex-1 min-w-0 flex items-center gap-1.5 px-6">
                                             <span class="text-base-70 text-sm font-medium">
                                                 Title
                                             </span>
@@ -348,13 +377,21 @@ const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
                                                 </ToolTip>
                                             </span>
                                         </div>
-                                        <div class="flex-shrink-0 min-w-[184px]">
+                                        <div class="flex-shrink-0 max-w-[224px] w-full px-5">
                                             <span class="text-base-70 text-sm font-medium">Price</span>
                                         </div>
-                                        <div class="flex-shrink-0 min-w-[92px] text-center">
+                                        <div class="flex-shrink-0 max-w-[132px] w-full text-center px-5">
                                             <span class="text-base-70 text-sm font-medium">Action</span>
                                         </div>
                                     </div>
+                                </div>
+                                <div class="py-3" v-for="plan in insurancePlans" :key="plan.id">
+                                    <InsurancePlan
+                                        :currency="packageStore.currency"
+                                        :plan="plan"
+                                        @delete="handleDeletePlan(plan.id)"
+                                        @duplicate="handleDuplicatePlan(plan.id)"
+                                    />
                                 </div>
                             </div>
                         </div>
