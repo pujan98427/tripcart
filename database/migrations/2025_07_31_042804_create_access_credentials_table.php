@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('access_credentials', function (Blueprint $table) {
             $table->id();
             $table->foreignId('agency_id')->constrained('agencies')->onDelete('cascade');
+            $table->string('name');
             $table->string('api_key')->unique();
             $table->string('api_secret')->nullable();
             $table->boolean('is_active')->default(true);

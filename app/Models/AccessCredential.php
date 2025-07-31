@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class AccessCredential extends Model
 {
     use HasFactory;
-    protected $fillable = ['agency_id', 'api_key', 'api_secret', 'is_active'];
+    protected $fillable = ['agency_id', 'name', 'api_key', 'api_secret', 'is_active'];
 
     public function agency()
     {
