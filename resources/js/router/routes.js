@@ -570,9 +570,9 @@ let routes = [
         },
     },
     {
-        path: "/travel-insurance/create",
+        path: "/travel-insurance/",
         name: "travel-insurance-create",
-        component: importPageFromDir("TravelInsurance", "Create"),
+        component: importPageFromDir("TravelInsurance", "Index"),
         meta: {
             title: "Travel Insurance",
         },

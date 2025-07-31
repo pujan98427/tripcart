@@ -1,0 +1,371 @@
+<script setup lang="ts">
+import Header from "@/components/Header.vue";
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import YoutubeSvg from "@/svgs/YoutubeSvg.vue";
+import FileSvg from "@/svgs/FileSvg.vue";
+import Editor from "@/components/Editor.vue";
+import { getSelectedTools } from "@/editorjs/editorTools";
+import Input from "@/components/Input.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
+
+const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
+</script>
+
+<template>
+    <Layout>
+        <Header />
+        <AsideMenu />
+        <main
+            class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
+        >
+            <section
+                class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[80px] bg-white mx-auto"
+            >
+                <div class="space-y-6">
+                    <div class="flex justify-between items-start gap-6">
+                        <div class="flex-1">
+                            <h2 class="text-3xl text-base-90">
+                                Travel Insurance
+                            </h2>
+                            <p class="text-base-70 text-sm mt-2 leading-6">
+                                Let customers add optional or mandatory
+                                insurance at checkout. Supports fixed or
+                                percentage pricing, multiple plans, policy
+                                downloads, and affiliate links.
+                            </p>
+                        </div>
+                        <div
+                            class="inline-flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-30 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
+                        >
+                            <a
+                                href="https://www.youtube.com/watch?v=Bl-J9G97B6U"
+                                rel="noopener noreferrer nofollow"
+                                target="_blank"
+                                class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
+                            >
+                                <span class="text-alert-red">
+                                    <YoutubeSvg />
+                                </span>
+                                Video Tutorial
+                            </a>
+                            <a
+                                href="https://docs.tripcart.com/article/custom-domain/"
+                                rel="noopener noreferrer nofollow"
+                                target="_blank"
+                                class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
+                            >
+                                <span class="text-base-50">
+                                    <FileSvg />
+                                </span>
+                                Documentation
+                            </a>
+                        </div>
+                    </div>
+                    <div class="space-y-5">
+                        <div class="rounded-2xl border border-base-20 p-1.5">
+                            <div class="rounded-xl bg-base-20 px-6 py-4">
+                                <h2 class="text-xl text-base-90">
+                                    Checkout Page Fields Settings
+                                </h2>
+                                <p class="text-base-70 text-sm mt-1 leading-6">
+                                    Choose from flexible travel insurance plans that
+                                    keep you safe and secure, with coverage for
+                                    medical emergencies, lost baggage, trip
+                                    interruptions, and more.
+                                </p>
+                            </div>
+                            <div class="px-2.5 py-4">
+                                <div class="space-y-5">
+                                    <div
+                                        class="flex flex-col md:items-center md:flex-row gap-8"
+                                    >
+                                        <div
+                                            class="max-w-[280px] w-full flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                class="text-sm font-semibold text-base-100"
+                                                for="travel-insurance-title"
+                                            >
+                                                Section Title
+                                            </label>
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="!z-[99999]"
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >
+                                                    Set the title for the section.
+                                                </ToolTip>
+                                            </span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <Input
+                                                id="travel-insurance-title"
+                                                class="w-full"
+                                                placeholder="Travel Insurance Title"
+                                                type="string"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex flex-col md:items-start md:flex-row gap-8"
+                                    >
+                                        <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                                            <label
+                                                class="text-sm font-semibold text-base-100"
+                                                for="travel-insurance-title"
+                                            >
+                                                Description
+                                            </label>
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="!z-[99999]"
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >
+                                                    Set the title for the section.
+                                                </ToolTip>
+                                            </span>
+                                        </div>
+                                        <div
+                                            class="flex-1 border-t border-b border-base-30 px-6 py-3 insurance-description"
+                                        >
+                                            <Editor :tools="selectedEditorTools" />
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex flex-col md:items-center md:flex-row gap-8"
+                                    >
+                                        <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                                            <label
+                                                class="text-sm font-semibold text-base-100"
+                                                for="travel-insurance-question"
+                                            >
+                                                Question for Travel Insurance
+                                            </label>
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="!z-[99999]"
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >
+                                                    Set the title for the section.
+                                                </ToolTip>
+                                            </span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <Input
+                                                id="travel-insurance-question"
+                                                class="w-full"
+                                                placeholder="Question for Travel Insurance"
+                                                type="string"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex flex-col md:items-center md:flex-row gap-8"
+                                    >
+                                        <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                                            <label
+                                                class="text-sm font-semibold text-base-100"
+                                                for="travel-insurance-yes-label"
+                                            >
+                                                Yes Label
+                                            </label>
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="!z-[99999]"
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >
+                                                    Set the title for the section.
+                                                </ToolTip>
+                                            </span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <Input
+                                                id="travel-insurance-yes-label"
+                                                class="w-full"
+                                                placeholder="Yes Label"
+                                                type="string"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex flex-col md:items-center md:flex-row gap-8"
+                                    >
+                                        <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                                            <label
+                                                class="text-sm font-semibold text-base-100"
+                                                for="travel-insurance-no-label"
+                                            >
+                                                No Label
+                                            </label>
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="!z-[99999]"
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >
+                                                    Set the title for the section.
+                                                </ToolTip>
+                                            </span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <Input
+                                                id="travel-insurance-no-label"
+                                                class="w-full"
+                                                placeholder="No Label"
+                                                type="string"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex flex-col md:items-center md:flex-row gap-8"
+                                    >
+                                        <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                                            <label
+                                                class="text-sm font-semibold text-base-100"
+                                                for="travel-insurance-plans-title"
+                                            >
+                                                Travel Insurance Plans Title
+                                            </label>
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="!z-[99999]"
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >
+                                                    Set the title for the section.
+                                                </ToolTip>
+                                            </span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <Input
+                                                id="travel-insurance-plans-title"
+                                                class="w-full"
+                                                placeholder="Travel Insurance Plans Title"
+                                                type="string"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex flex-col md:items-center md:flex-row gap-8"
+                                    >
+                                        <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                                            <label
+                                                class="text-sm font-semibold text-base-100"
+                                                for="travel-insurance-view-details-label"
+                                            >
+                                                View Details Button Label
+                                            </label>
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="!z-[99999]"
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >
+                                                    Set the title for the section.
+                                                </ToolTip>
+                                            </span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <Input
+                                                id="travel-insurance-view-details-label"
+                                                class="w-full"
+                                                placeholder="View Details Button Label"
+                                                type="string"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex flex-col md:items-center md:flex-row gap-8"
+                                    >
+                                        <div class="max-w-[280px] w-full">
+                                            <label
+                                                class="text-sm font-semibold text-base-100"
+                                                for="travel-insurance-display-per-day-price-breakdown"
+                                            >
+                                                Display Per Day Price Breakdown
+                                            </label>
+                                        </div>
+                                        <div class="flex-1">
+                                            <SwitchToggle
+                                                id="travel-insurance-display-per-day-price-breakdown"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rounded-2xl border border-base-20 p-1.5">
+                            <div class="rounded-xl bg-base-20 px-6 py-4">
+                                <h2 class="text-xl text-base-90">
+                                    Add Your Travel Insurance Plan
+                                </h2>
+                            </div>
+                            <div class="px-2.5 py-4">
+                                <div class="rounded-lg bg-base-20 px-6 py-3">
+                                    <div class="flex justify-between items-center">
+                                        <div class="flex-1 min-w-0 flex items-center gap-1.5">
+                                            <span class="text-base-70 text-sm font-medium">
+                                                Title
+                                            </span>
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="!z-[99999]"
+                                                    :centerMode="true"
+                                                    :bottomMode="true"
+                                                >
+                                                    Set the title for the section.
+                                                </ToolTip>
+                                            </span>
+                                        </div>
+                                        <div class="flex-shrink-0 min-w-[184px]">
+                                            <span class="text-base-70 text-sm font-medium">Price</span>
+                                        </div>
+                                        <div class="flex-shrink-0 min-w-[92px] text-center">
+                                            <span class="text-base-70 text-sm font-medium">Action</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </Layout>
+</template>
+<style>
+.insurance-description .codex-editor__redactor { 
+    padding-bottom: 50px !important;
+}
+</style>
