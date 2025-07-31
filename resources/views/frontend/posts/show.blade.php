@@ -256,7 +256,7 @@
         @endif
 
     </div>
-    @if ($related_posts->count())
+    @if ($related_posts && $related_posts->count())
         <div class="container-1320 mx-auto mt-10 md:mt-24 related-posts">
             {{-- related posts --}}
             <h2 class="text-center text-tc_5xl mb-10 md:mb-16 title">{{ translation('related-posts') }}</h2>
