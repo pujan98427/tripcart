@@ -35,6 +35,7 @@ use Illuminate\View\View;
 use Illuminate\Support\Facades\Config;
 use App\Models\EmailIntegration;
 use App\Models\Feature;
+use App\Services\BlogPage\PageService;
 use App\Services\Redis\Client\RedisService as ClientRedisService;
 use Illuminate\Mail\Mailer;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
@@ -135,82 +136,61 @@ class PageController extends Controller
         return $seoMataHeaders;
     }
 
-    public function show(Request $request, $slug)
+    public function show(Request $request, $any)
     {
-        $slug                = $request->route('slug');
-        $parentSlug          = $request->route('parentSlug');
+        $segments            = explode('/', trim($any, '/'));
+        $slug                 = end($segments);
         $agency              = agency();
         $seo                 = data_get($agency, "seo");
+
         if (!isset($seo->page) || !$seo->page) {
-            $redisService = new ClientRedisService;
-            $redisService->delete('agency');
+            (new ClientRedisService)->delete('agency');
             $agency              = agency();
             $seo                 = data_get($agency, "seo");
         }
+
         $domain              = $agency->domain;
         $agencyDomainURL     = agencyDomainURL();
         $site_url            = "$agencyDomainURL/$seo->page";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $isPreview           = explode('/', $request->path())[0] == "preview";
+
         if ($isPreview && !session()->has('guest_session_id')) {
             abort(404);
         }
-        $blogPageCacheService = new BlogPageCacheService();
-        $page = $this->redisService->get("blog-pages-$slug");
-        if (!$page) {
-            $page = BlogPage::query()
-                ->with(["seoSetting", "seoSocialSetting.galleries", "parent:id,slug,title"])
-                ->whereSlug($slug)
-                ->where('agency_id', $agency->id)
-                ->first();
-            if ($page) {
-                $blogPageCacheService->cacheSingleBlogPage($page);
-                $page = $this->redisService->get("blog-pages-$slug");
-            }
-        }
 
-        if ($page && gettype($page) == 'object' && get_class($page) == BlogPage::class) {
+        // Try to resolve full page path based on hierarchy
+        $page = $this->resolvePageBySlug($slug, $agency);
+
+        if ($page && get_class($page) === BlogPage::class) {
             if ((bool) $page['published'] == !$isPreview) {
-                if ($page->parent) {
-                    if ($parentSlug !== $page->parent->slug) {
-                        abort(404);
-                    }
-                    $breadcrumbs = [
-                        ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                        ['url' => route("page.show", [$page->parent->slug]), 'label' => $page->parent->title],
-                        ['url' => '#', 'label' => $page->title],
-                    ];
-                } else {
-                    $breadcrumbs = [
-                        ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                        ['url' => '#', 'label' => $page->title],
+                $parentSlugs = PageService::getBreadcrumbFromParents($page);
+                $breadcrumbs = [
+                    ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
+                ];
+                foreach ($parentSlugs as $parent) {
+                    $breadcrumbs[] = [
+                        'url'   => url($parent['slug']),
+                        'label' => $parent['name'],
                     ];
                 }
+                $breadcrumbs[] = ['url' => '#', 'label' => $page->title];
 
                 $customFormIds = [];
                 if (!empty($description = json_decode($page->description, true))) {
-                    $formIds       = collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
-                        return $block["data"]["customFormId"];
-                    });
+                    $formIds = collect($description["blocks"])->where("type", "customForm")->pluck("data.customFormId");
                     $customFormIds = $formIds->toArray();
                 }
 
-                $page->description    = json_encode(app(CustomFormService::class)->decodeDescription(
-                    $page->description,
-                    \agency("id"),
-                    true
-                ));
-                $page->featured_image = $page->galleries->count() ? BuilderFrontendService::getFeaturedImage(
-                    $page->galleries->first(),
-                    $agency->user_id
-                ) : null;
+                $page->description = json_encode(app(CustomFormService::class)->decodeDescription($page->description, $agency->id, true));
+                $page->featured_image = $page->galleries->count()
+                    ? BuilderFrontendService::getFeaturedImage($page->galleries->first(), $agency->user_id)
+                    : null;
                 $seoMataHeaders       = $page->seoMetaHeaders;
 
-                $pageable = [
-                    'id'   => $page->id,
-                    'type' => BlogPage::class,
-                ];
-                $faq_schemas = editorToFAQs($page?->description);
+                $pageable = ['id' => $page->id, 'type' => BlogPage::class];
+                $faq_schemas = editorToFAQs($page->description);
+
                 return view(
                     'frontend.pages.show',
                     [
@@ -225,59 +205,38 @@ class PageController extends Controller
                     ]
                 );
             }
-        } else {
-            $postCacheService = new PostCacheService();
-            $post             = $this->redisService->get("posts-$slug");
-            if (!$post) {
-                $post = Post::query()
-                    ->where('agency_id', $agency->id)
-                    ->whereSlug($slug)
-                    ->first();
-                if ($post) {
-                    $postCacheService->cacheSinglePost($post);
-                    $post = $this->redisService->get("posts-$slug");
-                }
-            }
+        }
 
-            if (!$post || !is_null($parentSlug)) {
-                abort(404);
-            }
+        // Try resolving post if page not found
+        $post = $this->resolvePostBySlug($slug, $agency);
+
+        if ($post && get_class($post) === Post::class && is_null($segments[-2] ?? null)) {
             if ((bool) $post['published'] == !$isPreview) {
                 $previousPost   = $post->previousPost;
                 $nextPost       = $post->nextPost;
                 $relatedPosts   = $post->relatedPosts;
                 $seoMataHeaders = $post->seoMetaHeaders;
-
-
-
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
                     ['url' => route("agency.blog"), 'label' => $seo->post_label ?: translation('Blog')],
                     ['url' => '#', 'label' => $post->title],
                 ];
 
-                $post->description = json_encode(app(CustomFormService::class)->decodeDescription(
-                    $post->description,
-                    \agency("id"),
-                    true
-                ));
-                $customFormIds     = [];
-                if (!empty($description = json_decode($post->description, true))) {
-                    $formIds       = collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
-                        return $block["data"]["customFormId"];
-                    });
-                    $customFormIds = $formIds->toArray();
-                }
-                $post->featured_image = $post->galleries->count() ? BuilderFrontendService::getFeaturedImage(
-                    $post->galleries->first(),
-                    $agency->user_id
-                ) : null;
+                $post->description = json_encode(app(CustomFormService::class)->decodeDescription($post->description, $agency->id, true));
 
-                $pageable = [
-                    'id'   => $post->id,
-                    'type' => Post::class,
-                ];
-                $faq_schemas = editorToFAQs($post?->description);
+                $formIds = collect(json_decode($post->description, true)["blocks"] ?? [])
+                    ->where("type", "customForm")
+                    ->pluck("data.customFormId");
+
+                $customFormIds = $formIds->toArray();
+
+                $post->featured_image = $post->galleries->count()
+                    ? BuilderFrontendService::getFeaturedImage($post->galleries->first(), $agency->user_id)
+                    : null;
+
+                $pageable = ['id' => $post->id, 'type' => Post::class];
+                $faq_schemas = editorToFAQs($post->description);
+
                 return view(
                     'frontend.posts.show',
                     [
@@ -392,5 +351,45 @@ class PageController extends Controller
             Log::channel('mail')->error($exception);
         }
         return back()->with('message', $customFormSetting->confirmation_message ?? "Submitted Successfully!");
+    }
+
+    /**
+     * Helper Functions
+     */
+    // Resolve Page by Slug
+    protected function resolvePageBySlug($slug, $agency)
+    {
+        $blogPageCacheService = new BlogPageCacheService();
+        $page = $this->redisService->get("blog-pages-$slug");
+        if (!$page) {
+            $page = BlogPage::query()
+                ->with(["seoSetting", "seoSocialSetting.galleries", "parent:id,slug,title"])
+                ->whereSlug($slug)
+                ->where('agency_id', $agency->id)
+                ->first();
+            if ($page) {
+                $blogPageCacheService->cacheSingleBlogPage($page);
+                $page = $this->redisService->get("blog-pages-$slug");
+            }
+        }
+        return $page;
+    }
+
+    // Resolve Post by Slug
+    protected function resolvePostBySlug(string $slug, $agency)
+    {
+        $postCacheService = new PostCacheService();
+        $post             = $this->redisService->get("posts-$slug");
+        if (!$post) {
+            $post = Post::query()
+                ->where('agency_id', $agency->id)
+                ->whereSlug($slug)
+                ->first();
+            if ($post) {
+                $postCacheService->cacheSinglePost($post);
+                $post = $this->redisService->get("posts-$slug");
+            }
+        }
+        return $post;
     }
 }
