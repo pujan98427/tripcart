@@ -98,8 +98,8 @@ const filters = ref({
     search_rating: null,
     search_type: null,
     search_review: null,
-    sort_by: null,
-    sort_order: null,
+    sort_by: 'review_time',
+    sort_order: 'desc',
     page: null,
     perPage: 20,
 });
