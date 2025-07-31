@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Blog;
 
+use App\Services\BlogPage\PageService;
 use App\Services\GalleryService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -18,6 +19,15 @@ class PageResource extends JsonResource
     {
         $firstGallery = $this->galleries()->first();
 
+
+        $parentSlug = null;
+        if($this->parent_id){
+            $parentSlugs = PageService::getSlugFromParents($this->resource);
+            $parentSlug = collect($parentSlugs)->map(function ($parent) {
+                return is_object($parent) ? $parent->slug : (is_array($parent) ? $parent['slug'] : null);
+            })->filter()->implode('/');
+        }
+
         return [
             'id'           => $this->id,
             'author'       => $this->author,
@@ -31,7 +41,7 @@ class PageResource extends JsonResource
             'published_on' => Carbon::parse($this->published_on)->format("d M, Y"),
             'description'  => is_string($this->description) ? json_decode($this->description): $this->description,
             'parent_id'    => $this->parent_id,
-            'parent_slug'  => $this->parent->slug ?? "",
+            'parent_slug'  => $parentSlug ?? "",
             'created_at'   => $this->created_at->format("d M, Y"),
         ];
     }
