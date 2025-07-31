@@ -23,7 +23,6 @@ class PageRequest extends FormRequest
      */
     public function rules(): array
     {
-
         return [
             'title'       => ['required', 'string', 'max:255'],
             'slug'        => ['required', 'string', 'max:255', new UniqueSlug( 'blog_pages', $this->blog_page ?? null, 'slug')],
@@ -35,9 +34,6 @@ class PageRequest extends FormRequest
                 $page = BlogPage::find($val);
                 if (!$page) {
                     $fail('Parent page not found');
-                }
-                if (!is_null($page->parent_id)) {
-                    $fail('Parent page cannot have parent');
                 }
             }],
             'published_on'  => ['nullable', 'date'],
