@@ -163,7 +163,7 @@ export default class FAQsBlock {
                                     <option value="h4">Heading 4</option>
                                     <option value="h5">Heading 5</option>
                                     <option value="h6">Heading 6</option>
-                                    <option value="div">No Heading</option>
+                                    <option value="span">No Heading</option>
                                 </select>
                             </div>
                         </div>
@@ -310,12 +310,10 @@ export default class FAQsBlock {
         if (this.readOnly) {
             // Create the appropriate heading tag inside the summary element
             const headingTag = itemData.titleTag || "h2";
-            if (headingTag !== "div") {
+            if (headingTag) {
                 const headingElement = document.createElement(headingTag);
                 headingElement.innerHTML = itemData.title || "";
                 titleHolder.appendChild(headingElement);
-            } else {
-                titleHolder.innerHTML = itemData.title || "";
             }
             contentHolder.innerHTML = itemData.content || "";
             contentHolder.contentEditable = false;
