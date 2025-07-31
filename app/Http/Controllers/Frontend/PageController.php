@@ -162,7 +162,7 @@ class PageController extends Controller
         // Try to resolve full page path based on hierarchy
         $page = $this->resolvePageBySlug($slug, $agency);
 
-        if ($page && get_class($page) === BlogPage::class) {
+        if ($page && gettype($page) == 'object' && get_class($page) === BlogPage::class) {
             if ((bool) $page['published'] == !$isPreview) {
                 $parentSlugs = PageService::getBreadcrumbFromParents($page);
                 $breadcrumbs = [
@@ -178,18 +178,28 @@ class PageController extends Controller
 
                 $customFormIds = [];
                 if (!empty($description = json_decode($page->description, true))) {
-                    $formIds = collect($description["blocks"])->where("type", "customForm")->pluck("data.customFormId");
+                    $formIds       = collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
+                        return $block["data"]["customFormId"];
+                    });
                     $customFormIds = $formIds->toArray();
                 }
 
-                $page->description = json_encode(app(CustomFormService::class)->decodeDescription($page->description, $agency->id, true));
-                $page->featured_image = $page->galleries->count()
-                    ? BuilderFrontendService::getFeaturedImage($page->galleries->first(), $agency->user_id)
-                    : null;
+                $page->description    = json_encode(app(CustomFormService::class)->decodeDescription(
+                    $page->description,
+                    \agency("id"),
+                    true
+                ));
+                $page->featured_image = $page->galleries->count() ? BuilderFrontendService::getFeaturedImage(
+                    $page->galleries->first(),
+                    $agency->user_id
+                ) : null;
                 $seoMataHeaders       = $page->seoMetaHeaders;
 
-                $pageable = ['id' => $page->id, 'type' => BlogPage::class];
-                $faq_schemas = editorToFAQs($page->description);
+                $pageable = [
+                    'id'   => $page->id,
+                    'type' => BlogPage::class,
+                ];
+                $faq_schemas = editorToFAQs($page?->description);
 
                 return view(
                     'frontend.pages.show',
@@ -205,12 +215,29 @@ class PageController extends Controller
                     ]
                 );
             }
+        } else {
+            $postCacheService = new PostCacheService();
+            $post             = $this->redisService->get("posts-$slug");
+            if (!$post) {
+                $post = Post::query()
+                    ->where('agency_id', $agency->id)
+                    ->whereSlug($slug)
+                    ->first();
+                if ($post) {
+                    $postCacheService->cacheSinglePost($post);
+                    $post = $this->redisService->get("posts-$slug");
+                }
+            }
+        }
+
+        if (!$post || !is_null($segments[-2] ?? null)) {
+            abort(404);
         }
 
         // Try resolving post if page not found
         $post = $this->resolvePostBySlug($slug, $agency);
 
-        if ($post && get_class($post) === Post::class && is_null($segments[-2] ?? null)) {
+        if ($post && get_class($post) === Post::class && get_class($post) === Post::class && is_null($segments[-2] ?? null)) {
             if ((bool) $post['published'] == !$isPreview) {
                 $previousPost   = $post->previousPost;
                 $nextPost       = $post->nextPost;
@@ -222,20 +249,28 @@ class PageController extends Controller
                     ['url' => '#', 'label' => $post->title],
                 ];
 
-                $post->description = json_encode(app(CustomFormService::class)->decodeDescription($post->description, $agency->id, true));
+                $post->description = json_encode(app(CustomFormService::class)->decodeDescription(
+                    $post->description,
+                    \agency("id"),
+                    true
+                ));
+                $customFormIds     = [];
+                if (!empty($description = json_decode($post->description, true))) {
+                    $formIds       = collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
+                        return $block["data"]["customFormId"];
+                    });
+                    $customFormIds = $formIds->toArray();
+                }
+                $post->featured_image = $post->galleries->count() ? BuilderFrontendService::getFeaturedImage(
+                    $post->galleries->first(),
+                    $agency->user_id
+                ) : null;
 
-                $formIds = collect(json_decode($post->description, true)["blocks"] ?? [])
-                    ->where("type", "customForm")
-                    ->pluck("data.customFormId");
-
-                $customFormIds = $formIds->toArray();
-
-                $post->featured_image = $post->galleries->count()
-                    ? BuilderFrontendService::getFeaturedImage($post->galleries->first(), $agency->user_id)
-                    : null;
-
-                $pageable = ['id' => $post->id, 'type' => Post::class];
-                $faq_schemas = editorToFAQs($post->description);
+                $pageable = [
+                    'id'   => $post->id,
+                    'type' => Post::class,
+                ];
+                $faq_schemas = editorToFAQs($post?->description);
 
                 return view(
                     'frontend.posts.show',
