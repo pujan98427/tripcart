@@ -41,6 +41,7 @@ class FeatureResource extends JsonResource
                 'reusable_blocks' => $this->is_reusable_blocks_enabled ?? false,
                 'jquery' => $this->is_jquery_enabled ?? false,
                 'custom_checkout' => $this->custom_checkout ?? false,
+                'travel_insurance' => $this->is_travel_insurance_enabled ?? false,
             ],
             'redirection' => $redirections ?? null,
             'custom_script' => [

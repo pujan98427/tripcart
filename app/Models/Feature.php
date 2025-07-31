@@ -39,6 +39,7 @@ class Feature extends Model
         'is_jquery_enabled',
         'custom_checkout',
         'google_scripts',
+        'is_travel_insurance_enabled',
     ];
     protected $casts = [
         'is_redirection_enabled' => 'boolean',

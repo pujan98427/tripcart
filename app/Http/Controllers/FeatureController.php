@@ -149,6 +149,7 @@ class FeatureController extends Controller
             'reusable_blocks' => 'is_reusable_blocks_enabled',
             'jquery' => 'is_jquery_enabled',
             'custom_checkout' => 'custom_checkout',
+            'travel_insurance' => 'is_travel_insurance_enabled',
         ];
 
         $dbField = $sections[$request->section] ?? null;
