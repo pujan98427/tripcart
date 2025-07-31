@@ -4,6 +4,7 @@
     "scripts": {
         "dev": "vite",
         "build": "vite build",
+        "build:prod": "cp .env.production .env && npm run build && cp .env.local .env",
         "server:build": "npx vite build",
         "lint": "eslint --ext .js,.vue --ignore-path .gitignore --fix src",
         "format": "prettier . --write"

@@ -1,7 +1,7 @@
 /.phpunit.cache
 /node_modules
-/public/build
 /public/hot
+/public/build
 /public/fonts/*/
 !/public/fonts/*
 /public/storage
@@ -13,6 +13,7 @@
 .env.backup
 .env.local
 .env.production
+.env.local
 .env.live
 .env.staging
 .env.development
