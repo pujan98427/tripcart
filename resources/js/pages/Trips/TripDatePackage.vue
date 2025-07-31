@@ -6,6 +6,7 @@ import { useTripStore } from "@/store/useTripStore";
 import { PropType, ref } from 'vue';
 import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
 import { storeToRefs } from "pinia";
+import TripLoader from "@/components/TripLoader.vue";
 
 interface PricingInterface {
   for: string;
@@ -179,6 +180,15 @@ function validateGroupDiscount(discountIndex: number): void {
 </script>
 
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader
+        :data-loading="useTrip.tripCheckerStack.data_loading"
+        :draft-loading="useTrip.tripCheckerStack.draft_loading"
+        :save-loading="useTrip.tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <div class="mt-6">
         <div class="space-y-5">
             <div v-for="(tripPackage, index) in packageStore.packages" :key="index" class="bg-base-20 rounded-xl p-1">
@@ -214,6 +224,7 @@ function validateGroupDiscount(discountIndex: number): void {
                                                 type="text"
                                                 v-model="datePrice.sellingPrice"
                                                 @input="priceChange(datePrice)"
+                                                :disabled="useTrip.tripCheckerStack.save_loading || useTrip.tripCheckerStack.draft_loading"
                                             />
                                         </div>
                                     </div>
@@ -242,6 +253,7 @@ function validateGroupDiscount(discountIndex: number): void {
                                                 class="w-full border-transparent"
                                                 type="text"
                                                 v-model="datePrice.crossedPrice"
+                                                :disabled="useTrip.tripCheckerStack.save_loading || useTrip.tripCheckerStack.draft_loading"
                                             />
                                         </div>
                                         <p
@@ -291,6 +303,7 @@ function validateGroupDiscount(discountIndex: number): void {
                                 min="0"
                                 readonly
                                 tabindex="-1"
+                                :disabled="useTrip.tripCheckerStack.save_loading || useTrip.tripCheckerStack.draft_loading"
                             />
                             <span class="text-black inline-block mx-3">-</span>
                             <Input
@@ -301,6 +314,7 @@ function validateGroupDiscount(discountIndex: number): void {
                                 :data-discount-max="`${selectedPriceIndex}-${discountIndex}`"
                                 @update:model-value="calculatePriceDiscount(discountIndex)"
                                 v-numericOnly
+                                :disabled="useTrip.tripCheckerStack.save_loading || useTrip.tripCheckerStack.draft_loading"
                             />
                         </div>
                     </div>
@@ -322,6 +336,7 @@ function validateGroupDiscount(discountIndex: number): void {
                                 v-model="discount.amount"
                                 type="number"
                                 min="0"
+                                :disabled="useTrip.tripCheckerStack.save_loading || useTrip.tripCheckerStack.draft_loading"
                             />
                         </div>
                     </div>
