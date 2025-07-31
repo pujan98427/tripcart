@@ -162,7 +162,7 @@ class PageController extends Controller
         // Try to resolve full page path based on hierarchy
         $page = $this->resolvePageBySlug($slug, $agency);
 
-        if ($page && gettype($page) == 'object' && get_class($page) === BlogPage::class) {
+        if ($page && gettype($page) == 'object' && get_class($page) == BlogPage::class) {
             if ((bool) $page['published'] == !$isPreview) {
                 $parentSlugs = PageService::getBreadcrumbFromParents($page);
                 $breadcrumbs = [
@@ -200,7 +200,6 @@ class PageController extends Controller
                     'type' => BlogPage::class,
                 ];
                 $faq_schemas = editorToFAQs($page?->description);
-
                 return view(
                     'frontend.pages.show',
                     [
@@ -230,14 +229,7 @@ class PageController extends Controller
             }
         }
 
-        if (!$post || !is_null($segments[-2] ?? null)) {
-            abort(404);
-        }
-
-        // Try resolving post if page not found
-        $post = $this->resolvePostBySlug($slug, $agency);
-
-        if ($post && get_class($post) === Post::class && get_class($post) === Post::class && is_null($segments[-2] ?? null)) {
+        if ($post && get_class($post) === Post::class) {
             if ((bool) $post['published'] == !$isPreview) {
                 $previousPost   = $post->previousPost;
                 $nextPost       = $post->nextPost;
