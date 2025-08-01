@@ -25,9 +25,13 @@ class CreateCouponRequest extends FormRequest
             'id' => 'nullable|exists:coupons|integer',
             'title' => 'required',
             'code' => 'required',
-            'value' => 'required',
+            'value' => ['required', 'numeric', 'min:0', function ($attribute, $value, $fail) {
+                if (request('value_type') === 'percentage' && ($value < 0 || $value > 100)) {
+                    $fail('Percentage value must be between 0 and 100.');
+                }
+            }],
             'value_type' => 'required',
-            'start_date' => 'nullable',
+            'start_date' => 'required',
             'end_date' => 'nullable',
         ];
     }
