@@ -42,9 +42,9 @@ class PageService
      * each with its title and slug, ordered from root to immediate parent.
      *
      * @param  BlogPage  $blogPage
-     * @return array  Each item contains 'name' (title) and 'slug'
+     * @return string  The concatenated slug of all parent pages
      */
-    public static function getSlugFromParents(BlogPage $blogPage): array
+    public static function getSlugFromParents(BlogPage $blogPage): string
     {
         $parentNameAndSlug = [];
         // Traverse up the parent hierarchy and collect each ancestor's title and slug
@@ -56,6 +56,10 @@ class PageService
             ];
         }
 
-        return array_reverse($parentNameAndSlug);
+        $revArray = array_reverse($parentNameAndSlug);
+        $parentSlugs = collect($revArray)->map(function ($parent) {
+            return is_object($parent) ? $parent->slug : (is_array($parent) ? $parent['slug'] : null);
+        })->filter()->implode('/');
+        return $parentSlugs;
     }
 }

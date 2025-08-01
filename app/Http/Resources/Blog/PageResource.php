@@ -20,10 +20,7 @@ class PageResource extends JsonResource
         $firstGallery = $this->galleries()->first();
 
         if(!$parentSlug && $this->parent_id){
-            $parentSlugs = PageService::getSlugFromParents($this->resource);
-            $parentSlug = collect($parentSlugs)->map(function ($parent) {
-                return is_object($parent) ? $parent->slug : (is_array($parent) ? $parent['slug'] : null);
-            })->filter()->implode('/');
+            $parentSlug = PageService::getSlugFromParents($this->resource);
         }
 
         return [

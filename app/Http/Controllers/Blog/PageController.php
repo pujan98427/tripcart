@@ -289,11 +289,7 @@ class PageController extends Controller
         if(!$page->parent_id){
             return null;
         }
-        $parentSlug = $page->parent->slug ?? null;
-        $parentSlugs = PageService::getSlugFromParents($page);
-        $parentSlug = collect($parentSlugs)->map(function ($parent) {
-            return is_object($parent) ? $parent->slug : (is_array($parent) ? $parent['slug'] : null);
-        })->filter()->implode('/');
+        $parentSlug = PageService::getSlugFromParents($page);
         return $parentSlug;
     }
 }
