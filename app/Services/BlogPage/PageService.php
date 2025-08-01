@@ -49,7 +49,7 @@ class PageService
         $parentNameAndSlug = [];
         // Traverse up the parent hierarchy and collect each ancestor's title and slug
         while ($blogPage->parent) {
-            $blogPage = BlogPage::find($blogPage->parent->id);
+            $blogPage = BlogPage::find($blogPage->parent_id);
             $parentNameAndSlug[] = [
                 'name' => $blogPage->title,
                 'slug' => $blogPage->slug,
