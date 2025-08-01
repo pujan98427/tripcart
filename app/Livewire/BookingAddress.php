@@ -35,7 +35,7 @@ class BookingAddress extends Component
 
         try {
             ClientUserAddress::updateOrCreate(
-                ['id' => $this->address['id']],
+                ['id' => $this->address['id']??null],
                 [
                     'company_name'    => $this->address['company_name'],
                     'billing_name'    => $this->address['billing_name'],
