@@ -11,13 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Create the access_credentials table to store API credentials for each agency
         Schema::create('access_credentials', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('agency_id')->constrained('agencies')->onDelete('cascade');
-            $table->string('name');
-            $table->string('api_key')->unique();
-            $table->string('api_secret')->nullable();
-            $table->boolean('is_active')->default(true);
+            $table->foreignId('agency_id')->constrained('agencies')->onDelete('cascade'); // Reference to agencies table
+            $table->string('name'); // Name of the credential set
+            $table->text('access_type')->nullable(); // Type of access (optional)
+            $table->string('api_key')->unique(); // Unique API key
+            $table->string('api_secret')->nullable(); // API secret (optional)
+            $table->boolean('is_active')->default(true); // Whether the credential is active
             $table->timestamps();
         });
     }
