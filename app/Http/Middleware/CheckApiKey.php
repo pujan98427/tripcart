@@ -21,26 +21,25 @@ class CheckApiKey
         $apiKey = $request->header('X-API-Key');
         $apiSecret = $request->header('X-API-Secret');
 
-        if (!$apiKey || !$apiSecret) {
+        if (empty($apiKey) || empty($apiSecret)) {
             return response()->json([
-                'error' => 'Authentication failed: Please provide both your API key and API secret in the request headers.'
+                'error' => 'Authentication failed: Both API key and API secret are required in the request headers.'
             ], Response::HTTP_UNAUTHORIZED);
         }
 
-        $credential = AccessCredential::query()
-            ->where('api_key', $apiKey)
-            ->where('api_secret', $apiSecret)
-            ->where('is_active', true)
-            ->first();
+        $credential = AccessCredential::where([
+                ['api_key', '=', $apiKey],
+                ['api_secret', '=', $apiSecret],
+                ['is_active', '=', true]
+            ])->first();
 
-        if (!$credential) {
+        if (!$credential || empty($credential->agency_id)) {
             return response()->json([
-                'error' => 'Authentication failed: The API key or secret you provided is incorrect or your access has been disabled. Please check your credentials and try again.'
+                'error' => 'Authentication failed: Invalid API key/secret or access disabled.'
             ], Response::HTTP_UNAUTHORIZED);
         }
 
-        // Optionally, you could set the credential globally or on the request for downstream use
-        $request->attributes->set('access_credential', $credential);
+        $request->attributes->set('agency_id', $credential->agency_id);
 
         return $next($request);
     }
