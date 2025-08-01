@@ -223,6 +223,7 @@ const getActivities = async () => {
     try {
         const response = await getTripActivities();
         activitiesData.value = response.data.data.activities;
+        console.log(activitiesData.value);
     } catch (error) {
         toast.error("Unable to fetch activities");
     }

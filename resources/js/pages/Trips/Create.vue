@@ -55,6 +55,8 @@ const customizeField = computed(() => {
             return defineAsyncComponent(() => import("./TripRoomSetting.vue"));
         case "CustomBookingLinkSetting":
             return defineAsyncComponent(() => import("./CustomBookingLink.vue"));
+        case "TravelInsuranceSetting":
+            return defineAsyncComponent(() => import("./TravelInsurance/Index.vue"));
         default:
             return TripGeneralSetting;
     }

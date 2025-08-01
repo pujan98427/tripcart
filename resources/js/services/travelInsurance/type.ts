@@ -28,3 +28,16 @@ export type PricingOptions = {
     label: string;
     value: string;
 }
+
+export type TripTravelInsurance = {
+    id: number;
+    insuranceMandatory: boolean;
+    insuranceType: string;
+    selectedInsurance: number[];
+} 
+
+export type TravelInsuranceType = {
+    id: string;
+    value: string;
+    label: string;
+}

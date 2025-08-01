@@ -1,0 +1,145 @@
+<script setup lang="ts">
+import YoutubeSvg from "@/svgs/YoutubeSvg.vue";
+import Subdued from "@/components/Subdued.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
+import VSelect from "vue-select";
+import "vue-select/dist/vue-select.css";
+import { ref } from "vue";
+import { TripTravelInsurance, TravelInsurancePlan, TravelInsuranceType } from "@/services/travelInsurance/type";
+
+const tripTravelInsurance = ref<TripTravelInsurance>({
+    id: 0,
+    insuranceMandatory: false,
+    insuranceType: "predefined",
+    selectedInsurance: [],
+});
+
+const travelInsurancePlans = ref<TravelInsurancePlan[]>([{
+    id: 1,
+    agencyId: 1,
+    title: "Basic SafeTrip Plan",
+    price: 100,
+    shortDescription: "",
+    pricingType: "",
+    fixedPrice: 0,
+    percentage: 0,
+    coverageDetails: {},
+    label: "",
+}]);
+
+const travelInsuranceTypeOptions: TravelInsuranceType[] = [
+    { id: "predefined", value: "predefined", label: "Predefined" },
+    { id: "affiliate_link", value: "affiliate_link", label: "Affiliate Link" }
+];
+
+</script>
+
+<template>
+    <div class="mb-8">
+        <div class="flex items-center justify-between">
+            <h2 class="text-3xl text-base-90">Travel Insurance</h2>
+            <a
+                href="https://www.youtube.com/watch?v=Bl-J9G97B6U"
+                rel="noopener noreferrer nofollow"
+                target="_blank"
+                class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
+            >
+                <span class="text-alert-red">
+                    <YoutubeSvg />
+                </span>
+                Video Tutorial
+            </a>
+        </div>
+        <div class="border-b border-base-30 mt-3 mb-1"></div>
+        <Subdued>
+            Provide flexible lodging options to suit every guest's preference.
+            From budget to luxury, let customers upgrade their experience at
+            checkout and increase your revenue with upsells. You can add
+            accommodation from global accommodation setting.
+        </Subdued>
+    </div>
+    <div class="space-y-6">
+        <div class="space-y-5">
+            <div class="flex flex-col md:items-center md:flex-row gap-8">
+                <div class="max-w-[280px] w-full">
+                    <label
+                        class="text-sm font-semibold text-base-100"
+                        for="travel-insurance-mandatory"
+                    >
+                        Make Travel Insurance mandatory
+                    </label>
+                </div>
+                <div class="flex-1">
+                    <SwitchToggle v-model="tripTravelInsurance.insuranceMandatory" id="travel-insurance-mandatory" />
+                </div>
+            </div>
+            <div class="flex flex-col md:items-center md:flex-row gap-8">
+                <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                    <label
+                        class="text-sm font-semibold text-base-100"
+                        for="travel-insurance-type"
+                    >
+                        Travel Insurance Type
+                    </label>
+                    <span
+                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                    >
+                        <HelpToolSvg />
+                        <ToolTip
+                            class="!z-[99999]"
+                            :centerMode="true"
+                            :bottomMode="true"
+                        >
+                            Set the title for the section.
+                        </ToolTip>
+                    </span>
+                </div>
+                <div class="flex-1 max-w-[512px]">
+                    <RadioButtonGroup
+                        v-model="tripTravelInsurance.insuranceType"
+                        :options="travelInsuranceTypeOptions"
+                        name="travel_insurance_type"
+                    />
+                </div>
+            </div>
+            <div class="flex flex-col md:items-center md:flex-row gap-8">
+                <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                    <label
+                        class="text-sm font-semibold text-base-100"
+                        for="travel-insurance-type"
+                    >
+                        Choose Travel Insurance
+                    </label>
+                    <span
+                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                    >
+                        <HelpToolSvg />
+                        <ToolTip
+                            class="!z-[99999]"
+                            :centerMode="true"
+                            :bottomMode="true"
+                        >
+                            Set the title for the section.
+                        </ToolTip>
+                    </span>
+                </div>
+                <div class="flex-1 max-w-[512px]">
+                    <v-select
+                        v-model="tripTravelInsurance.selectedInsurance"
+                        :options="travelInsurancePlans"
+                        class="w-full text-[12px] font-medium"
+                        clearable
+                        multiple
+                        placeholder="Select Travel Insurance"
+                        selectOnTab
+                        :reduce="option => option.id"
+                        label="title"
+                    />
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
